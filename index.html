@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Germán López Pineda</title>
+  <meta name="description" content="Ingeniero geotécnico. Herramientas de cálculo geotécnico abiertas en Python y Streamlit, datos y machine learning aplicados al terreno.">
+  <meta name="author" content="Germán López Pineda">
+  <meta name="theme-color" content="#0c2f24">
+  <link rel="canonical" href="https://me1lopig.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Germán López Pineda">
+  <meta property="og:title" content="Germán López Pineda">
+  <meta property="og:description" content="Ingeniero geotécnico. Herramientas de cálculo geotécnico abiertas en Python y Streamlit, datos y machine learning aplicados al terreno.">
+  <meta property="og:url" content="https://me1lopig.github.io/">
+  <meta property="og:image" content="https://me1lopig.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+</head>
+<body data-seccion="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="/" aria-label="Germán López Pineda, inicio">
+        <span class="marca-logo" aria-hidden="true">GL</span>
+        <span class="marca-nombre">Germán López Pineda</span>
+      </a>
+      <button class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul>
+          <li><a href="/" data-seccion="inicio">Inicio</a></li>
+          <li><a href="/proyectos/" data-seccion="proyectos">Proyectos</a></li>
+          <li><a href="/blog/" data-seccion="blog">Blog</a></li>
+          <li><a href="/investigacion/" data-seccion="investigacion">Investigación</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="contenedor hero-interior">
+        <div>
+          <span class="antetitulo">Ingeniería geotécnica · Software · Datos</span>
+          <h1>Germán López Pineda</h1>
+          <p class="hero-lead">Ingeniero geotécnico. Convierto normas y métodos de cálculo en herramientas Python abiertas, probadas y fáciles de usar, y trabajo con datos y machine learning.</p>
+          <div class="hero-acciones">
+            <a class="boton boton-primario" href="/proyectos/">Ver proyectos</a>
+            <a class="boton boton-claro" href="#contacto">Contactar</a>
+          </div>
+          <div class="hero-datos">
+            <div class="hero-dato"><strong data-numero-proyectos>13</strong><span>proyectos publicados</span></div>
+            <div class="hero-dato"><strong data-numero-demos>3</strong><span>proyectos con demo en línea</span></div>
+            <div class="hero-dato"><strong>CTE · GCOC · DGC</strong><span>normas y guías de referencia</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+<svg class="perfil-geotecnico" viewBox="0 0 520 440" role="img" aria-labelledby="perfil-titulo perfil-desc">
+  <title id="perfil-titulo">Perfil geotécnico ilustrativo</title>
+  <desc id="perfil-desc">Corte del terreno con cuatro estratos, un sondeo y la curva de golpeo de un ensayo SPT que aumenta con la profundidad.</desc>
+  <defs>
+    <clipPath id="recorte-terreno"><rect x="0" y="0" width="520" height="440" rx="20"/></clipPath>
+    <pattern id="trama-grava" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.8" fill="#0c2f24" opacity=".35"/><circle cx="11" cy="10" r="1.3" fill="#0c2f24" opacity=".3"/>
+    </pattern>
+    <pattern id="trama-arcilla" width="18" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4h10" stroke="#0c2f24" stroke-width="1.2" opacity=".25"/>
+    </pattern>
+    <pattern id="trama-roca" width="26" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8h26M13 0v8M0 16V8M26 16V8" stroke="#fff" stroke-width="1" opacity=".18" fill="none"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#recorte-terreno)">
+    <rect width="520" height="440" fill="#123f31"/>
+    <!-- cielo / rejilla -->
+    <g stroke="#2a8f66" stroke-width=".6" opacity=".35">
+      <path d="M0 40h520M0 80h520"/>
+    </g>
+    <!-- estratos -->
+    <path d="M0 112 C 90 96, 170 120, 260 104 S 430 92, 520 100 V440 H0Z" fill="#a9d5bf"/>
+    <path d="M0 168 C 110 158, 210 180, 300 166 S 450 156, 520 162 V440 H0Z" fill="#5fb08a"/>
+    <path d="M0 168 C 110 158, 210 180, 300 166 S 450 156, 520 162 V440 H0Z" fill="url(#trama-arcilla)"/>
+    <path d="M0 252 C 120 240, 230 262, 330 248 S 470 238, 520 244 V440 H0Z" fill="#2a8f66"/>
+    <path d="M0 252 C 120 240, 230 262, 330 248 S 470 238, 520 244 V440 H0Z" fill="url(#trama-grava)"/>
+    <path d="M0 340 C 130 330, 250 350, 360 336 S 480 328, 520 332 V440 H0Z" fill="#17573f"/>
+    <path d="M0 340 C 130 330, 250 350, 360 336 S 480 328, 520 332 V440 H0Z" fill="url(#trama-roca)"/>
+    <!-- superficie -->
+    <path d="M0 112 C 90 96, 170 120, 260 104 S 430 92, 520 100" fill="none" stroke="#e3f2ea" stroke-width="2.5"/>
+    <!-- nivel freático -->
+    <path d="M0 214 H520" stroke="#e3f2ea" stroke-width="1.4" stroke-dasharray="6 6" opacity=".7"/>
+    <path d="M392 206 l7 8 l7 -8z" fill="#e3f2ea" opacity=".85"/>
+    <text x="412" y="210" font-family="Outfit, sans-serif" font-size="12" fill="#0c2f24" opacity=".8">N.F.</text>
+  </g>
+
+  <!-- sondeo -->
+  <g>
+    <rect x="148" y="96" width="22" height="300" rx="3" fill="#fbf8f3" opacity=".95"/>
+    <rect x="148" y="112" width="22" height="54" fill="#d9eee3"/>
+    <rect x="148" y="166" width="22" height="84" fill="#8cc6a9"/>
+    <rect x="148" y="250" width="22" height="86" fill="#4fa37c"/>
+    <rect x="148" y="336" width="22" height="60" fill="#2d6f55"/>
+    <path d="M140 96 h38" stroke="#fbf8f3" stroke-width="3" stroke-linecap="round"/>
+    <text x="159" y="86" text-anchor="middle" font-family="Sora, sans-serif" font-size="12" font-weight="600" fill="#fbf8f3">S-1</text>
+    <!-- escala de profundidad -->
+    <g font-family="Outfit, sans-serif" font-size="11" fill="#0c2f24" opacity=".75">
+      <text x="136" y="170" text-anchor="end">5 m</text>
+      <text x="136" y="254" text-anchor="end">10 m</text>
+      <text x="136" y="340" text-anchor="end">15 m</text>
+    </g>
+  </g>
+
+  <!-- curva SPT -->
+  <g>
+    <path d="M220 112 V400" stroke="#0c2f24" stroke-width="1" opacity=".35"/>
+    <path class="curva-spt" d="M226 130 L248 160 L238 196 L276 226 L300 262 L332 292 L360 318 L402 350 L446 382"
+          fill="none" stroke="#ff6b4a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#ff6b4a" stroke="#fbf8f3" stroke-width="2">
+      <circle cx="226" cy="130" r="5"/><circle cx="248" cy="160" r="5"/><circle cx="238" cy="196" r="5"/>
+      <circle cx="276" cy="226" r="5"/><circle cx="300" cy="262" r="5"/><circle cx="332" cy="292" r="5"/>
+      <circle cx="360" cy="318" r="5"/><circle cx="402" cy="350" r="5"/><circle cx="446" cy="382" r="5"/>
+    </g>
+    <g font-family="Sora, sans-serif" font-size="11.5" font-weight="600" fill="#fbf8f3">
+      <rect x="456" y="368" width="52" height="24" rx="12" fill="#0c2f24"/>
+      <text x="482" y="384" text-anchor="middle">N=48</text>
+      <rect x="258" y="144" width="48" height="24" rx="12" fill="#0c2f24"/>
+      <text x="282" y="160" text-anchor="middle">N=9</text>
+    </g>
+  </g>
+
+  <!-- leyenda -->
+  <g transform="translate(24 408)" font-family="Outfit, sans-serif" font-size="11.5" fill="#e3f2ea">
+    <rect x="0" y="-9" width="12" height="12" rx="3" fill="#ff6b4a"/><text x="18" y="1">Golpeo SPT</text>
+    <rect x="104" y="-9" width="12" height="12" rx="3" fill="#a9d5bf"/><text x="122" y="1">Estratos</text>
+  </g>
+</svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-areas">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div>
+            <span class="etiqueta-seccion">Qué hago</span>
+            <h2 id="titulo-areas">Del ensayo de campo a la herramienta de cálculo</h2>
+          </div>
+        </div>
+        <div class="rejilla-areas">
+          <article class="area aparecer">
+            <div class="area-icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 20V10h12v10M9 10V5h6v5M3 15c3-1 6 1 9 0s6-1 9 0"/></svg></div>
+            <h3>Cálculo geotécnico</h3>
+            <p>Cimentaciones superficiales y profundas, micropilotes, anclajes, taludes, consolidación y mejora del terreno, siguiendo el CTE DB-SE-C, la GCOC y las guías de la Dirección General de Carreteras.</p>
+            <ul class="lista-marcas"><li class="chip">Zapatas</li><li class="chip">Pilotes</li><li class="chip">Taludes</li><li class="chip">Asientos</li><li class="chip">SPT</li></ul>
+          </article>
+          <article class="area aparecer">
+            <div class="area-icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+            <h3>Software de ingeniería</h3>
+            <p>Aplicaciones en Python y Streamlit con el motor de cálculo separado de la interfaz, pruebas automáticas con pytest e informes en Word, PDF, Excel o DXF.</p>
+            <ul class="lista-marcas"><li class="chip">Python</li><li class="chip">Streamlit</li><li class="chip">pytest</li><li class="chip">MEF</li><li class="chip">OpenSees</li></ul>
+          </article>
+          <article class="area aparecer">
+            <div class="area-icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></div>
+            <h3>Datos e IA</h3>
+            <p>Ingeniería de datos y machine learning aplicados al terreno: datos abiertos del IGME y del IGN, cartografía geológica, modelos digitales del terreno y bases de parámetros con fuentes citadas.</p>
+            <ul class="lista-marcas"><li class="chip">Machine learning</li><li class="chip">IGME</li><li class="chip">PNOA-LiDAR</li><li class="chip">Cartografía</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-alterna" aria-labelledby="titulo-destacados">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div>
+            <span class="etiqueta-seccion">Proyectos</span>
+            <h2 id="titulo-destacados">Proyectos destacados</h2>
+            <p>Herramientas de código abierto para el día a día del cálculo geotécnico. Las marcadas como demo se pueden usar en el navegador.</p>
+          </div>
+          <a class="boton boton-secundario" href="/proyectos/">Ver todos</a>
+        </div>
+        <div class="rejilla-proyectos" data-proyectos="destacados">
+          <noscript><div class="estado">Activa JavaScript o visita <a href="https://github.com/me1lopig">mi perfil de GitHub</a>.</div></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-blog">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <div>
+            <span class="etiqueta-seccion">Blog</span>
+            <h2 id="titulo-blog">Últimos artículos</h2>
+          </div>
+          <a class="boton boton-secundario" href="/blog/">Ir al blog</a>
+        </div>
+        <div class="lista-articulos" data-articulos="3"></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <div class="contacto">
+          <div>
+            <span class="antetitulo">Contacto</span>
+            <h2 id="titulo-contacto">¿Hablamos?</h2>
+            <p>Si te interesa alguna de las herramientas, quieres colaborar en un proyecto o tienes una propuesta de trabajo, escríbeme.</p>
+          </div>
+          <div class="contacto-acciones">
+            <a class="boton boton-primario" href="mailto:me1lopig@uco.es">me1lopig@uco.es</a>
+            <a class="boton boton-claro" href="https://github.com/me1lopig" target="_blank" rel="noopener">github.com/me1lopig</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p>© <span data-anio>2026</span> Germán López Pineda · Ingeniería geotécnica y software</p>
+      <div class="pie-enlaces">
+        <a href="mailto:me1lopig@uco.es">me1lopig@uco.es</a>
+        <a href="https://github.com/me1lopig" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
