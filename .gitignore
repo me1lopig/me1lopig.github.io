@@ -1,24 +1,14 @@
-# Dependencies
-/vendor/
-.sass-cache/
-
-# Jekyll
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-
-# Node.js
-node_modules/
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# OS
+# Sistema
 .DS_Store
 Thumbs.db
 
-# Logs
-*.log
+# Editores
+.idea/
+.vscode/
+*.swp
+
+# Restos de la versión Jekyll
+_site/
+.jekyll-cache/
+.sass-cache/
+vendor/

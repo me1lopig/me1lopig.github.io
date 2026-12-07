@@ -1,0 +1,174 @@
+[
+  {
+    "nombre": "GeoPerfil 2D",
+    "categoria": "Perfiles y ensayos",
+    "descripcion": "Dibuja perfiles geológicos a partir de los libros de campaña (sondeos, penetrómetros, SPT y laboratorio). Incluye un MiniCAD para trazar contactos y lentejones, y exporta a PDF, SVG, DXF y Excel con trazabilidad de cada dato.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "Plotly",
+      "DXF",
+      "pytest"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/geoperfil",
+    "demo": "",
+    "destacado": true
+  },
+  {
+    "nombre": "Asientos de zapata (MEF)",
+    "categoria": "Cimentaciones",
+    "descripcion": "Asiento elástico inmediato de cimentaciones rectangulares en terreno estratificado por el método de Steinbrenner, con un modelo 3D de elementos finitos opcional (OpenSees) e informe en Word.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "OpenSees",
+      "MEF"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/AsientosZapata",
+    "demo": "https://appasientosfem4py-hscfwqmwyszn2tmc9cq5rr.streamlit.app",
+    "destacado": true
+  },
+  {
+    "nombre": "Pilotes CTE",
+    "categoria": "Pilotes",
+    "descripcion": "Capacidad de pilotes por punta y fuste según el CTE DB-SE-C (Anexo F.2): estratigrafía, nivel freático, tope estructural y comparación de diámetros y longitudes, con informe en Word.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "CTE DB-SE-C"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/PilotesCTE",
+    "demo": "https://pilotescte2py-xe6oqkrpdr6mdpcqxucrmx.streamlit.app",
+    "destacado": true
+  },
+  {
+    "nombre": "Consolidación 1D",
+    "categoria": "Cimentaciones",
+    "descripcion": "Simulador académico de consolidación unidimensional según la teoría de Terzaghi para cargas extensas: evolución de presiones intersticiales y asientos con el tiempo.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "Terzaghi"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/Consolidacion",
+    "demo": "",
+    "destacado": true
+  },
+  {
+    "nombre": "GeoTalud",
+    "categoria": "Taludes",
+    "descripcion": "Análisis preliminar de estabilidad de taludes por equilibrio límite con superficies circulares (Fellenius y Bishop simplificado), perfil multicapa Mohr-Coulomb y nivel freático.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "Equilibrio límite"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/GeoTalud",
+    "demo": "",
+    "destacado": true
+  },
+  {
+    "nombre": "CALFEM para Python",
+    "categoria": "Elementos finitos",
+    "descripcion": "Fork de CALFEM, la librería de la Universidad de Lund para aprender y aplicar el método de los elementos finitos. Incluye una app Streamlit de vigas biapoyadas con diagramas de esfuerzos y deformada.",
+    "tecnologias": [
+      "Python",
+      "MEF",
+      "Streamlit"
+    ],
+    "repo": "https://github.com/me1lopig/calfem-python_ITQ",
+    "demo": "",
+    "destacado": true
+  },
+  {
+    "nombre": "Correlaciones geotécnicas",
+    "categoria": "Perfiles y ensayos",
+    "descripcion": "Estimación de parámetros geotécnicos mediante correlaciones trazables basadas en el SPT, otros ensayos de campo y las tablas orientativas del CTE DB-SE-C.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "SPT"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/Correlaciones",
+    "demo": "",
+    "destacado": false
+  },
+  {
+    "nombre": "Análisis de ensayos SPT",
+    "categoria": "Perfiles y ensayos",
+    "descripcion": "Procesado e interpretación de ensayos de penetración estándar para caracterizar el perfil del terreno y servir de base a cálculos de cimentación y estabilidad.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "SPT"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/spt",
+    "demo": "",
+    "destacado": false
+  },
+  {
+    "nombre": "Zapatas GCOC",
+    "categoria": "Cimentaciones",
+    "descripcion": "Dimensionamiento y comprobación de cimentaciones superficiales según la Guía de Cimentaciones en Obras de Carretera.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "GCOC"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/ZapatasGCOC",
+    "demo": "",
+    "destacado": false
+  },
+  {
+    "nombre": "Micropilotes",
+    "categoria": "Pilotes",
+    "descripcion": "Diseño paramétrico axial de micropilotes mediante correlaciones empíricas de adherencia límite.",
+    "tecnologias": [
+      "Python",
+      "Streamlit"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/micropilotes",
+    "demo": "",
+    "destacado": false
+  },
+  {
+    "nombre": "Columnas de grava",
+    "categoria": "Mejora del terreno",
+    "descripcion": "Mejora del terreno con columnas de grava: influencia de la geometría, la malla y el espaciado, parámetros equivalentes del terreno tratado e informes automáticos en Excel y Word.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "Word/Excel"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/ColumnasGrava",
+    "demo": "",
+    "destacado": false
+  },
+  {
+    "nombre": "Tablas de parámetros del terreno",
+    "categoria": "Perfiles y ensayos",
+    "descripcion": "Base de consulta de propiedades de suelos presentadas por separado según su fuente documental, para citar siempre de dónde sale cada valor.",
+    "tecnologias": [
+      "Python",
+      "Streamlit",
+      "Datos"
+    ],
+    "repo": "https://github.com/me1lopig/Exterior/tree/main/tablas",
+    "demo": "",
+    "destacado": false
+  },
+  {
+    "nombre": "ITQweb",
+    "categoria": "Otros",
+    "descripcion": "Web satírica del Instituto Tecnológico de Quentar, una consultora ficticia que parodia la jerga corporativa y la cultura startup.",
+    "tecnologias": [
+      "HTML",
+      "CSS",
+      "Humor"
+    ],
+    "repo": "https://github.com/me1lopig/ITQweb",
+    "demo": "https://me1lopig.github.io/ITQweb/",
+    "destacado": false,
+    "texto_demo": "Ver la web"
+  }
+]

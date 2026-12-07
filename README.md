@@ -1,127 +1,113 @@
 # me1lopig.github.io
 
-Página web personal de **Germán López Pineda**, construida con **Jekyll** y alojada en **GitHub Pages**.
+Web personal de **Germán López Pineda**: ingeniería geotécnica, herramientas de cálculo en Python/Streamlit, datos e IA.
 
-## 📜 Descripción
+Publicada en <https://me1lopig.github.io> con GitHub Pages.
 
-Esta página web sirve como:
-- **Portal centralizado** para todos mis repositorios de GitHub.
-- **Blog técnico** donde comparto posts sobre desarrollo, mecánica y más.
+## Tecnología
 
-## 🗂️ Estructura del proyecto
+HTML, CSS y JavaScript sin compilación ni dependencias locales. El archivo `.nojekyll` indica a GitHub Pages que publique los archivos tal cual, sin pasar por Jekyll.
+
+Recursos externos:
+
+- Fuentes [Sora y Outfit](https://fonts.google.com) (Google Fonts).
+- [marked](https://marked.js.org) y [DOMPurify](https://github.com/cure53/DOMPurify) (jsDelivr), solo en la página de artículo, para convertir el Markdown de los posts de forma segura.
+- API pública de GitHub para la lista de repositorios (sin autenticación, 60 peticiones/hora por visitante; la respuesta se guarda 10 minutos en la sesión del navegador).
+
+## Estructura
+
+```text
+.
+├── index.html               # Inicio
+├── proyectos/index.html     # Catálogo de apps + todos los repos (API de GitHub)
+├── blog/
+│   ├── index.html           # Lista de artículos
+│   ├── articulo.html        # Plantilla que muestra un artículo (?a=slug)
+│   ├── articulos.json       # Índice de artículos
+│   └── posts/*.md           # Artículos en Markdown
+├── investigacion/index.html # Líneas de trabajo, publicaciones y charlas
+├── 404.html
+├── data/
+│   ├── proyectos.json       # Catálogo de proyectos
+│   └── investigacion.json   # Publicaciones y charlas
+└── assets/
+    ├── css/style.css
+    ├── js/app.js
+    └── img/                 # favicon.svg, og.png (imagen para redes)
+```
+
+## Cómo actualizar el contenido
+
+### Añadir un proyecto
+
+Añade un objeto a `data/proyectos.json`:
+
+```json
+{
+  "nombre": "Nombre de la app",
+  "categoria": "Cimentaciones",
+  "descripcion": "Qué hace, en una o dos frases.",
+  "tecnologias": ["Python", "Streamlit"],
+  "repo": "https://github.com/me1lopig/...",
+  "demo": "https://....streamlit.app",
+  "destacado": true
+}
+```
+
+- `demo` vacío (`""`) oculta el botón de la app.
+- `destacado: true` lo muestra también en la portada (conviene que sean 6).
+- `texto_demo` (opcional) cambia el texto del botón, por ejemplo `"Ver la web"`.
+- Las categorías de los filtros se crean solas a partir del campo `categoria`.
+
+### Publicar un artículo
+
+1. Escribe el artículo en Markdown en `blog/posts/mi-articulo.md` (sin título: se toma del índice).
+2. Añádelo al principio de `blog/articulos.json`:
+
+```json
+{
+  "slug": "mi-articulo",
+  "titulo": "Título del artículo",
+  "fecha": "2027-01-15",
+  "resumen": "Una o dos frases.",
+  "etiquetas": ["Geotecnia"]
+}
+```
+
+El `slug` solo puede tener minúsculas, números y guiones, y debe coincidir con el nombre del archivo `.md`.
+
+### Publicaciones y charlas
+
+Rellena `data/investigacion.json`. Mientras una lista esté vacía, su apartado no aparece en la web.
+
+```json
+{
+  "publicaciones": [
+    {
+      "titulo": "Título",
+      "autores": "G. López Pineda, ...",
+      "medio": "Revista o congreso",
+      "anio": 2027,
+      "doi": "https://doi.org/...",
+      "resumen": "Opcional"
+    }
+  ],
+  "charlas": [
+    { "titulo": "Título", "evento": "Evento", "fecha": "2027-03-10", "enlace": "" }
+  ]
+}
+```
+
+### Cabecera y pie
+
+La cabecera, el menú y el pie se repiten en cada página HTML. Si cambias el menú, cámbialo en las seis páginas (`index.html`, `proyectos/`, `blog/index.html`, `blog/articulo.html`, `investigacion/`, `404.html`).
+
+## Probar en local
+
+Los datos se cargan con `fetch`, así que hace falta un servidor (abrir el archivo con doble clic no funciona):
 
 ```bash
-me1lopig.github.io/
-├── _config.yml              # Configuración de Jekyll
-├── _data/                   # Datos estáticos (repositorios, redes sociales)
-│   ├── repos.yml            # Lista de repositorios (opcional)
-│   └── social.yml           # Enlaces a redes sociales
-├── _includes/               # Componentes reutilizables
-│   ├── header.html          # Encabezado del sitio
-│   ├── footer.html          # Pie de página
-│   ├── repo-card.html       # Tarjeta de repositorio
-│   └── ...
-├── _layouts/                # Plantillas
-│   ├── default.html         # Plantilla base
-│   ├── home.html            # Plantilla para la página principal
-│   ├── page.html            # Plantilla para páginas estáticas
-│   └── post.html            # Plantilla para posts
-├── _posts/                  # Posts del blog
-│   └── 2024-06-28-bienvenidos.md
-├── assets/                  # Archivos estáticos
-│   ├── css/                 # Hojas de estilo
-│   │   └── main.css         # Estilos principales
-│   ├── js/                  # Scripts
-│   │   ├── main.js          # Script principal
-│   │   └── repos.js         # Script para repositorios
-│   └── images/              # Imágenes
-├── repos/                   # Página de repositorios
-│   └── index.html
-├── posts/                   # Página de blog
-│   └── index.html
-├── index.md                 # Página principal
-├── 404.html                 # Página de error 404
-├── Gemfile                  # Dependencias de Ruby
-├── Gemfile.lock
-└── README.md
+python3 -m http.server 8000
 ```
 
-## 🚀 Cómo ejecutar localmente
-
-1. **Instalar Ruby y Jekyll**:
-   ```bash
-   # Instalar Ruby (en Linux)
-   sudo apt-get install ruby-full build-essential
-   
-   # Instalar Bundler y Jekyll
-   gem install bundler jekyll
-   ```
-
-2. **Instalar dependencias**:
-   ```bash
-   bundle install
-   ```
-
-3. **Ejecutar el servidor de desarrollo**:
-   ```bash
-   bundle exec jekyll serve
-   ```
-
-4. **Abrir en el navegador**:
-   - [http://localhost:4000](http://localhost:4000)
-
-## 📝 Cómo añadir contenido
-
-### Añadir un nuevo post
-1. Crea un archivo en `_posts/` con el formato `AAAA-MM-DD-titulo.md`.
-2. Añade el front matter:
-   ```markdown
-   ---
-   layout: post
-   title: "Título del post"
-   date: 2024-06-28 10:00:00 +0200
-   categories: [Categoría]
-   tags: [tag1, tag2]
-   author: Germán López Pineda
-   excerpt: "Resumen del post"
-   ---
-   ```
-3. Escribe el contenido en Markdown.
-
-### Añadir un repositorio
-Los repositorios se cargan automáticamente desde la **API de GitHub** en la página principal y en `/repos/`.
-
-Si prefieres usar datos estáticos, edita `_data/repos.yml`:
-```yaml
-- name: nombre-del-repo
-  description: Descripción del repositorio
-  html_url: https://github.com/me1lopig/nombre-del-repo
-  language: Python
-  stargazers_count: 10
-  forks_count: 2
-  updated_at: 2024-06-28
-  homepage: https://demo.example.com
-  topics: [tag1, tag2]
-  featured: true
-```
-
-## ⚙️ Configuración
-
-Edita `_config.yml` para personalizar:
-- Título y descripción del sitio.
-- Información del autor (nombre, email, redes sociales).
-- Configuración de Jekyll (plugins, paginación, etc.).
-
-## 📜 Licencia
-
-Este proyecto está bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más detalles.
-
-## 🤝 Contribuciones
-
-Las contribuciones son bienvenidas. Si encuentras algún error o tienes alguna sugerencia, abre un **issue** o envía un **pull request**.
-
-## 📧 Contacto
-
-- **Email**: [me1lopig@uco.es](mailto:me1lopig@uco.es)
-- **GitHub**: [me1lopig](https://github.com/me1lopig)
-- **LinkedIn**: [Germán López Pineda](https://linkedin.com/in/germán-lópez-pineda-1a2b3c4)
+y abre <http://localhost:8000>.

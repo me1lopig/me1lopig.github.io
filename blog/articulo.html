@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Germán López Pineda</title>
+  <meta name="description" content="Artículo del blog de Germán López Pineda.">
+  <meta name="author" content="Germán López Pineda">
+  <meta name="theme-color" content="#0c2f24">
+  <link rel="canonical" href="https://me1lopig.github.io/blog/articulo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Germán López Pineda">
+  <meta property="og:title" content="Blog · Germán López Pineda">
+  <meta property="og:description" content="Artículo del blog de Germán López Pineda.">
+  <meta property="og:url" content="https://me1lopig.github.io/blog/articulo.html">
+  <meta property="og:image" content="https://me1lopig.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" defer></script>
+</head>
+<body data-seccion="blog">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="/" aria-label="Germán López Pineda, inicio">
+        <span class="marca-logo" aria-hidden="true">GL</span>
+        <span class="marca-nombre">Germán López Pineda</span>
+      </a>
+      <button class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul>
+          <li><a href="/" data-seccion="inicio">Inicio</a></li>
+          <li><a href="/proyectos/" data-seccion="proyectos">Proyectos</a></li>
+          <li><a href="/blog/" data-seccion="blog">Blog</a></li>
+          <li><a href="/investigacion/" data-seccion="investigacion">Investigación</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <div class="articulo">
+          <span class="antetitulo">Blog</span>
+          <h1 id="articulo-titulo">Cargando…</h1>
+          <div class="articulo-meta" id="articulo-meta"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <article class="articulo prosa" data-articulo></article>
+        <div class="articulo"><a class="volver" href="/blog/">← Volver al blog</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p>© <span data-anio>2026</span> Germán López Pineda · Ingeniería geotécnica y software</p>
+      <div class="pie-enlaces">
+        <a href="mailto:me1lopig@uco.es">me1lopig@uco.es</a>
+        <a href="https://github.com/me1lopig" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

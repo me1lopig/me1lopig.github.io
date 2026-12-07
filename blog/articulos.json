@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "nueva-web",
+    "titulo": "Nueva web: herramientas geotécnicas abiertas",
+    "fecha": "2026-12-07",
+    "resumen": "He rehecho esta web desde cero para reunir en un solo sitio las aplicaciones de cálculo geotécnico que desarrollo en Python y Streamlit.",
+    "etiquetas": ["Web", "Geotecnia", "Streamlit"]
+  }
+]
