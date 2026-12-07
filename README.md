@@ -1,0 +1,39 @@
+# 📚 me1lopig.github.io
+
+Directorio de los repositorios públicos de **Germán López Pineda**, clasificados por área temática.
+
+🌐 **Web:** <https://me1lopig.github.io>
+
+## ✨ Qué incluye
+
+- 🗂️ **62 repositorios públicos** agrupados en 9 áreas: geotecnia y cimentaciones, taludes, datos del terreno y cartografía, estructuras y MEF, matemáticas, ciencia de datos e IA, desarrollo web, C++ y cursos.
+- 📝 Descripción de cada repositorio basada en su `README.md`.
+- ⭐ Selección de proyectos destacados.
+- 🔎 Buscador sin distinción de tildes, filtros por área y lenguaje, orden por área, fecha o nombre, y opción para ocultar forks.
+- 🔗 Enlaces al código y, cuando existen, a las aplicaciones en línea.
+
+## 🗂️ Estructura
+
+```text
+.
+├── index.html              # Directorio (HTML pre-renderizado)
+├── 404.html
+├── repos.json              # Datos de los repositorios en JSON
+├── assets/
+│   ├── css/style.css
+│   ├── js/directorio.js    # Búsqueda y filtros
+│   └── img/                # favicon.svg, og.png
+└── .nojekyll               # Publica los archivos tal cual en GitHub Pages
+```
+
+## 🛠️ Tecnología
+
+HTML, CSS y JavaScript sin dependencias ni compilación. Las tarjetas están en el propio HTML, así que la web funciona y se indexa aunque JavaScript esté desactivado; el script solo añade la búsqueda y los filtros. Fuentes Sora y Outfit de Google Fonts.
+
+## 🔄 Actualizar el directorio
+
+Las fichas se generan a partir de los repositorios y sus README. Para añadir o cambiar uno a mano, edita en `index.html` la tarjeta (`<article class="tarjeta">`) del área correspondiente y su entrada en `repos.json`.
+
+## 👤 Autor
+
+**Germán López Pineda** · [GitHub @me1lopig](https://github.com/me1lopig)

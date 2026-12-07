@@ -1,0 +1,961 @@
+{
+ "generado": "2026-12-07",
+ "areas": [
+  {
+   "id": "geotecnia",
+   "nombre": "Geotecnia y cimentaciones",
+   "descripcion": "Cálculo de cimentaciones, tensiones, asientos, consolidación y obras subterráneas."
+  },
+  {
+   "id": "taludes",
+   "nombre": "Taludes y estabilidad",
+   "descripcion": "Análisis de estabilidad de taludes y preparación de modelos."
+  },
+  {
+   "id": "terreno",
+   "nombre": "Datos del terreno y cartografía",
+   "descripcion": "Cartografía geológica, campañas de prospección y estadística de ensayos."
+  },
+  {
+   "id": "estructuras",
+   "nombre": "Estructuras, MEF y física",
+   "descripcion": "Placas, elementos finitos y cálculos de física."
+  },
+  {
+   "id": "matematicas",
+   "nombre": "Matemáticas y cálculo simbólico",
+   "descripcion": "Mathematica, Wolfram Alpha y teoría de números."
+  },
+  {
+   "id": "datos",
+   "nombre": "Ciencia de datos e IA",
+   "descripcion": "Machine learning, estadística y aplicaciones con modelos de IA."
+  },
+  {
+   "id": "web",
+   "nombre": "Desarrollo web",
+   "descripcion": "Sitios web, cursos de HTML, CSS y JavaScript."
+  },
+  {
+   "id": "cpp",
+   "nombre": "Programación en C++",
+   "descripcion": "Fundamentos, punteros, recursividad, POO y STL."
+  },
+  {
+   "id": "formacion",
+   "nombre": "Cursos y otros lenguajes",
+   "descripcion": "Material de cursos en Python, Java y Julia."
+  }
+ ],
+ "repositorios": [
+  {
+   "nombre": "Exterior",
+   "cat": "geotecnia",
+   "desc": "Suite de aplicaciones Streamlit de ingeniería geotécnica: GeoPerfil 2D para perfiles geológicos a partir de libros de campaña, asientos de zapatas (con MEF), pilotes según el CTE, consolidación, taludes, correlaciones SPT y columnas de grava.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "HTML"
+   ],
+   "fecha": "2026-12-03",
+   "demos": [
+    [
+     "Pilotes CTE",
+     "https://pilotescte2py-xe6oqkrpdr6mdpcqxucrmx.streamlit.app"
+    ],
+    [
+     "Asientos de zapata",
+     "https://appasientosfem4py-hscfwqmwyszn2tmc9cq5rr.streamlit.app"
+    ]
+   ],
+   "url": "https://github.com/me1lopig/Exterior"
+  },
+  {
+   "nombre": "Correlaciones",
+   "cat": "geotecnia",
+   "desc": "Conjunto de aplicaciones Streamlit para trabajar con parámetros del suelo: visor de ensayos de laboratorio (SPT, granulometría, Atterberg, CBR, químicos) y correlaciones geotécnicas con perfiles por profundidad.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-07-28",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Correlaciones"
+  },
+  {
+   "nombre": "Consolidacion_1D",
+   "cat": "geotecnia",
+   "desc": "Modelo numérico de consolidación unidimensional según la teoría de Terzaghi: evolución de la presión intersticial y del asiento con el tiempo.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "Jupyter"
+   ],
+   "fecha": "2026-07-28",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Consolidacion_1D"
+  },
+  {
+   "nombre": "TensionesTerreno",
+   "cat": "geotecnia",
+   "desc": "Tensiones y asientos bajo cargas de terraplén y cargas rectangulares en terreno estratificado, con soluciones elásticas de Holl y Poulos & Davis y salida a Excel y Word.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "Python",
+    "Jupyter"
+   ],
+   "fecha": "2026-02-16",
+   "demos": [],
+   "url": "https://github.com/me1lopig/TensionesTerreno"
+  },
+  {
+   "nombre": "Tensiones_Terraplen_final",
+   "cat": "geotecnia",
+   "desc": "Cálculo tenso-deformacional del terreno bajo cargas de terraplén, con cuadernos Jupyter y hojas de datos de ejemplo.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-06-04",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Tensiones_Terraplen_final"
+  },
+  {
+   "nombre": "Tensiones_Terraplen_web",
+   "cat": "geotecnia",
+   "desc": "Versión web en Streamlit del cálculo tenso-deformacional bajo cargas de terraplén.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-06-01",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Tensiones_Terraplen_web"
+  },
+  {
+   "nombre": "tensiones",
+   "cat": "geotecnia",
+   "desc": "Aplicación Streamlit que calcula las componentes de tensión a partir del tensor de tensiones introducido.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-03-25",
+   "demos": [],
+   "url": "https://github.com/me1lopig/tensiones"
+  },
+  {
+   "nombre": "CargaAdmisible",
+   "cat": "geotecnia",
+   "desc": "Carga admisible de cimentaciones superficiales rectangulares a partir de la geometría, el peso específico, la cohesión y el ángulo de rozamiento del terreno.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "Jupyter"
+   ],
+   "fecha": "2024-11-15",
+   "demos": [],
+   "url": "https://github.com/me1lopig/CargaAdmisible"
+  },
+  {
+   "nombre": "PySigmaP",
+   "cat": "geotecnia",
+   "desc": "Pruebas con la librería PySigmaP para obtener la presión de preconsolidación a partir de ensayos edométricos.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-07-13",
+   "demos": [],
+   "url": "https://github.com/me1lopig/PySigmaP"
+  },
+  {
+   "nombre": "PresionPreconsolidac",
+   "cat": "geotecnia",
+   "desc": "Presión de preconsolidación con R y la librería soilphysics, comparando los métodos de Casagrande, Pacheco Silva y de regresión.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "R"
+   ],
+   "fecha": "2024-10-08",
+   "demos": [],
+   "url": "https://github.com/me1lopig/PresionPreconsolidac"
+  },
+  {
+   "nombre": "Consolidacion_CV",
+   "cat": "geotecnia",
+   "desc": "Coeficiente de consolidación (cv) por el método computacional de Sivaram y Swamee (1976) y por correlaciones.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "Jupyter"
+   ],
+   "fecha": "2022-12-11",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Consolidacion_CV"
+  },
+  {
+   "nombre": "redFlujoPantalla",
+   "cat": "geotecnia",
+   "desc": "Flujo bidimensional bajo pantallas y tablestacas por diferencias finitas, con interfaz Streamlit, red de flujo e informe de resultados.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-06-20",
+   "demos": [],
+   "url": "https://github.com/me1lopig/redFlujoPantalla"
+  },
+  {
+   "nombre": "RevestimientoTunel",
+   "cat": "geotecnia",
+   "desc": "Versiones del programa de cálculo del revestimiento de túneles, desarrollado inicialmente en C#.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "C#"
+   ],
+   "fecha": "2022-06-10",
+   "demos": [],
+   "url": "https://github.com/me1lopig/RevestimientoTunel"
+  },
+  {
+   "nombre": "Sismica",
+   "cat": "geotecnia",
+   "desc": "Scripts de ingeniería sísmica: aceleración sísmica de cálculo a partir de los espesores y tipos de terreno de cada unidad.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-03-31",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Sismica"
+  },
+  {
+   "nombre": "PySlope",
+   "cat": "taludes",
+   "desc": "Estabilidad de taludes por el método de Bishop simplificado con la librería pyslope e interfaces Streamlit: análisis por capas, variación de geometría y nivel freático e informes en Word.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "Jupyter"
+   ],
+   "fecha": "2026-10-12",
+   "demos": [],
+   "url": "https://github.com/me1lopig/PySlope"
+  },
+  {
+   "nombre": "excel_taludes",
+   "cat": "taludes",
+   "desc": "Hojas Excel con los resultados de cálculos de estabilidad realizados con PySlope.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Excel"
+   ],
+   "fecha": "2025-04-16",
+   "demos": [],
+   "url": "https://github.com/me1lopig/excel_taludes"
+  },
+  {
+   "nombre": "Perfil_Scoops3D",
+   "cat": "taludes",
+   "desc": "Herramienta para obtener perfiles a partir de puntos y preparar los archivos de entrada de Scoops3D (análisis 3D de estabilidad de laderas).",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-04-02",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Perfil_Scoops3D"
+  },
+  {
+   "nombre": "xslope",
+   "cat": "taludes",
+   "desc": "Fork usado como base de desarrollo de GeoPerfil 2D: perfiles geológicos a partir de sondeos y ensayos de campo, con MiniCAD y exportación a DXF y PDF.",
+   "destacado": false,
+   "fork": true,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "Jupyter"
+   ],
+   "fecha": "2026-11-03",
+   "demos": [],
+   "url": "https://github.com/me1lopig/xslope"
+  },
+  {
+   "nombre": "GeoCat",
+   "cat": "terreno",
+   "desc": "Generador de cartografía geológica de Cataluña con datos del ICGC: mapa 1:50.000, leyenda de unidades, capas de fondo y datos vectoriales para SIG.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-11-12",
+   "demos": [],
+   "url": "https://github.com/me1lopig/GeoCat"
+  },
+  {
+   "nombre": "geostadistica",
+   "cat": "terreno",
+   "desc": "Procesado estadístico de ensayos de laboratorio de sondeos y calicatas: tablas resumen y análisis de agrupamiento para definir unidades geotécnicas.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-04-01",
+   "demos": [],
+   "url": "https://github.com/me1lopig/geostadistica"
+  },
+  {
+   "nombre": "CTEpuntosprospeccion",
+   "cat": "terreno",
+   "desc": "Distribución de puntos de prospección dentro de una parcela mediante un retículo hexagonal optimizado, con exportación a CSV, DXF e informe en Word.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-03-12",
+   "demos": [],
+   "url": "https://github.com/me1lopig/CTEpuntosprospeccion"
+  },
+  {
+   "nombre": "GoogleMaps",
+   "cat": "terreno",
+   "desc": "Visor de Google Maps en Streamlit: muestra unas coordenadas con el nivel de zoom elegido.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-05-25",
+   "demos": [],
+   "url": "https://github.com/me1lopig/GoogleMaps"
+  },
+  {
+   "nombre": "calfem-python_ITQ",
+   "cat": "estructuras",
+   "desc": "Fork de CALFEM para Python, la herramienta de la Universidad de Lund para aprender y aplicar el método de los elementos finitos, con documentación en español y una app de vigas en Streamlit.",
+   "destacado": true,
+   "fork": true,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "MATLAB",
+    "Jupyter"
+   ],
+   "fecha": "2026-08-24",
+   "demos": [],
+   "url": "https://github.com/me1lopig/calfem-python_ITQ"
+  },
+  {
+   "nombre": "MatLab_placas_rectangulares",
+   "cat": "estructuras",
+   "desc": "Scripts de MATLAB para placas rectangulares simplemente apoyadas mediante series de Fourier: flechas, momentos y esfuerzos para distintos tipos de carga.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "MATLAB"
+   ],
+   "fecha": "2026-10-12",
+   "demos": [],
+   "url": "https://github.com/me1lopig/MatLab_placas_rectangulares"
+  },
+  {
+   "nombre": "MatLab_placas_circulares",
+   "cat": "estructuras",
+   "desc": "Script de MATLAB para placas circulares con carga uniforme.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "MATLAB"
+   ],
+   "fecha": "2017-12-07",
+   "demos": [],
+   "url": "https://github.com/me1lopig/MatLab_placas_circulares"
+  },
+  {
+   "nombre": "Mathematica_Placas_Rectangulares",
+   "cat": "estructuras",
+   "desc": "Cuadernos de Mathematica para placas simplemente apoyadas con carga puntual y carga uniformemente repartida.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Mathematica"
+   ],
+   "fecha": "2017-11-18",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Mathematica_Placas_Rectangulares"
+  },
+  {
+   "nombre": "Fisica",
+   "cat": "estructuras",
+   "desc": "Scripts de física y astronomía, como una calculadora de masa estelar con unidades astronómicas.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-08-24",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Fisica"
+  },
+  {
+   "nombre": "wolframAlpha",
+   "cat": "matematicas",
+   "desc": "Wolfram Alpha Visual Explorer: aplicación Streamlit que consulta la API de Wolfram Alpha y muestra los resultados como imágenes.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-08-01",
+   "demos": [],
+   "url": "https://github.com/me1lopig/wolframAlpha"
+  },
+  {
+   "nombre": "Mathematica_Integracion",
+   "cat": "matematicas",
+   "desc": "Integración de Python con el motor de Wolfram Language (Mathematica) mediante wolframclient, con ejemplos de uso mixto.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "Mathematica"
+   ],
+   "fecha": "2026-12-07",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Mathematica_Integracion"
+  },
+  {
+   "nombre": "Mathematica_Th_numeros",
+   "cat": "matematicas",
+   "desc": "Cuadernos de Mathematica y programas en C++ de teoría de números.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Mathematica",
+    "C++"
+   ],
+   "fecha": "2017-11-19",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Mathematica_Th_numeros"
+  },
+  {
+   "nombre": "NumerosPrimos",
+   "cat": "matematicas",
+   "desc": "Búsqueda de parejas de números primos separados por una distancia dada: primos gemelos, primos primos y primos sexis.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-06-01",
+   "demos": [],
+   "url": "https://github.com/me1lopig/NumerosPrimos"
+  },
+  {
+   "nombre": "TextAudio",
+   "cat": "datos",
+   "desc": "Generador de audio para pódcast a partir de guiones de texto: limpieza del Markdown, elección de voz y síntesis con Edge TTS o gTTS en una interfaz Streamlit.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-10-12",
+   "demos": [],
+   "url": "https://github.com/me1lopig/TextAudio"
+  },
+  {
+   "nombre": "CapturaRadio",
+   "cat": "datos",
+   "desc": "Grabación y procesamiento de emisiones de radio en onda corta con un receptor XHDATA D-808, herramientas de código abierto y modelos de Mistral AI para transcribir y analizar.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2026-06-28",
+   "demos": [],
+   "url": "https://github.com/me1lopig/CapturaRadio"
+  },
+  {
+   "nombre": "Precticas-ML_DL_BD",
+   "cat": "datos",
+   "desc": "Prácticas de machine learning con scikit-learn: regresión lineal simple y múltiple y regresión logística, con sus datos.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "Python"
+   ],
+   "fecha": "2025-07-26",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Precticas-ML_DL_BD"
+  },
+  {
+   "nombre": "Estadistica",
+   "cat": "datos",
+   "desc": "Estadística aplicada con R: distribuciones de probabilidad, contraste de hipótesis, regresión y casos prácticos.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "R",
+    "Jupyter"
+   ],
+   "fecha": "2024-12-08",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Estadistica"
+  },
+  {
+   "nombre": "Ciencia-de-datos_ITQ",
+   "cat": "datos",
+   "desc": "Fork de un repositorio de libros y cuadernos de Google Colab sobre programación, análisis de datos y machine learning con Python.",
+   "destacado": false,
+   "fork": true,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Jupyter"
+   ],
+   "fecha": "2026-08-23",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Ciencia-de-datos_ITQ"
+  },
+  {
+   "nombre": "machinelearning-az",
+   "cat": "datos",
+   "desc": "Fork del repositorio del curso «Machine Learning de A a la Z: R y Python para Data Science».",
+   "destacado": false,
+   "fork": true,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "R",
+    "Jupyter"
+   ],
+   "fecha": "2021-07-16",
+   "demos": [],
+   "url": "https://github.com/me1lopig/machinelearning-az"
+  },
+  {
+   "nombre": "CursoUdemyMachineLearning",
+   "cat": "datos",
+   "desc": "Ejercicios del curso de machine learning de Udemy, en Python y R.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Python",
+    "R"
+   ],
+   "fecha": "2022-12-06",
+   "demos": [],
+   "url": "https://github.com/me1lopig/CursoUdemyMachineLearning"
+  },
+  {
+   "nombre": "RStudio",
+   "cat": "datos",
+   "desc": "Repositorio reservado para proyectos en R con RStudio.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "R"
+   ],
+   "fecha": "2020-01-02",
+   "demos": [],
+   "url": "https://github.com/me1lopig/RStudio"
+  },
+  {
+   "nombre": "ITQweb",
+   "cat": "web",
+   "desc": "Web satírica del Instituto Tecnológico de Quentar, una consultora ficticia que parodia la jerga corporativa, las metodologías ágiles y la cultura startup.",
+   "destacado": true,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "fecha": "2026-12-06",
+   "demos": [
+    [
+     "Ver la web",
+     "https://me1lopig.github.io/ITQweb/"
+    ]
+   ],
+   "url": "https://github.com/me1lopig/ITQweb"
+  },
+  {
+   "nombre": "web_anaya",
+   "cat": "web",
+   "desc": "Ejercicios del curso de desarrollo web con HTML, CSS y JavaScript.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "HTML",
+    "CSS"
+   ],
+   "fecha": "2024-05-19",
+   "demos": [],
+   "url": "https://github.com/me1lopig/web_anaya"
+  },
+  {
+   "nombre": "web_2",
+   "cat": "web",
+   "desc": "Proyecto web del curso de desarrollo web: páginas HTML, hojas de estilo y JavaScript.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "fecha": "2020-11-04",
+   "demos": [],
+   "url": "https://github.com/me1lopig/web_2"
+  },
+  {
+   "nombre": "CursoWeb-main",
+   "cat": "web",
+   "desc": "Sitio de práctica del curso de desarrollo web.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "CSS",
+    "HTML",
+    "JavaScript"
+   ],
+   "fecha": "2020-11-02",
+   "demos": [],
+   "url": "https://github.com/me1lopig/CursoWeb-main"
+  },
+  {
+   "nombre": "pruebaweb",
+   "cat": "web",
+   "desc": "Pruebas de publicación de un sitio web del curso.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "CSS",
+    "HTML"
+   ],
+   "fecha": "2022-11-18",
+   "demos": [],
+   "url": "https://github.com/me1lopig/pruebaweb"
+  },
+  {
+   "nombre": "Javascript",
+   "cat": "web",
+   "desc": "Ejercicios básicos de JavaScript con Node.js: variables, funciones, funciones flecha y cadenas.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "JavaScript",
+    "C++"
+   ],
+   "fecha": "2024-10-19",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Javascript"
+  },
+  {
+   "nombre": "POO",
+   "cat": "cpp",
+   "desc": "Programación orientada a objetos en C++: clases, constructores, sobrecarga, herencia simple y múltiple, clases abstractas y composición.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "C++",
+    "Python"
+   ],
+   "fecha": "2020-07-13",
+   "demos": [],
+   "url": "https://github.com/me1lopig/POO"
+  },
+  {
+   "nombre": "Recursividad",
+   "cat": "cpp",
+   "desc": "Algoritmos recursivos y de vuelta atrás en C++: factorial, Fibonacci, mergesort, torres de Hanói, ocho reinas y salto del caballo.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2021-01-07",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Recursividad"
+  },
+  {
+   "nombre": "Punteros",
+   "cat": "cpp",
+   "desc": "Punteros y memoria dinámica en C++: aritmética de punteros, arreglos, matrices dinámicas y estructuras.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2020-02-16",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Punteros"
+  },
+  {
+   "nombre": "Funciones_C",
+   "cat": "cpp",
+   "desc": "Ejercicios de funciones en C++: paso por referencia, recursividad, plantillas, vectores, matrices y fechas.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2020-01-18",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Funciones_C"
+  },
+  {
+   "nombre": "bibliotecaSTL",
+   "cat": "cpp",
+   "desc": "Ejemplos de la biblioteca estándar de C++ (STL): contenedores, iteradores y algoritmos.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2021-01-24",
+   "demos": [],
+   "url": "https://github.com/me1lopig/bibliotecaSTL"
+  },
+  {
+   "nombre": "Genericidad",
+   "cat": "cpp",
+   "desc": "Programación genérica en C++ con plantillas de función.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2020-09-03",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Genericidad"
+  },
+  {
+   "nombre": "Estructuras",
+   "cat": "cpp",
+   "desc": "Estructuras de datos (struct) en C++: estructuras anidadas, registros de alumnos y ficheros.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2020-01-05",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Estructuras"
+  },
+  {
+   "nombre": "Ordenacion",
+   "cat": "cpp",
+   "desc": "Algoritmos de ordenación en C++: burbuja, inserción, selección, Shell y Quicksort.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2019-12-28",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Ordenacion"
+  },
+  {
+   "nombre": "Busqueda",
+   "cat": "cpp",
+   "desc": "Algoritmos de búsqueda en C++.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2019-12-28",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Busqueda"
+  },
+  {
+   "nombre": "Bloque_1",
+   "cat": "cpp",
+   "desc": "Primer bloque de ejercicios de programación en C++.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2019-12-29",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Bloque_1"
+  },
+  {
+   "nombre": "Pilas",
+   "cat": "cpp",
+   "desc": "Ejemplos de pilas.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2020-02-16",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Pilas"
+  },
+  {
+   "nombre": "ficheros",
+   "cat": "cpp",
+   "desc": "Lectura y escritura de ficheros en C++.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2020-04-27",
+   "demos": [],
+   "url": "https://github.com/me1lopig/ficheros"
+  },
+  {
+   "nombre": "Librerias_C",
+   "cat": "cpp",
+   "desc": "Espacio para las librerías compartidas de los ejercicios de C++.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "C++"
+   ],
+   "fecha": "2020-01-12",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Librerias_C"
+  },
+  {
+   "nombre": "cursoPythonUdemy",
+   "cat": "formacion",
+   "desc": "Archivos y cuadernos del curso de Python de Udemy.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Jupyter",
+    "Python"
+   ],
+   "fecha": "2021-10-02",
+   "demos": [],
+   "url": "https://github.com/me1lopig/cursoPythonUdemy"
+  },
+  {
+   "nombre": "Udemy",
+   "cat": "formacion",
+   "desc": "Ejercicios en Java de un curso de Udemy, preparados para Visual Studio Code.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Java"
+   ],
+   "fecha": "2021-10-31",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Udemy"
+  },
+  {
+   "nombre": "Java",
+   "cat": "formacion",
+   "desc": "Repositorio de programas en Java.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": false,
+   "lenguajes": [
+    "Java"
+   ],
+   "fecha": "2021-04-19",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Java"
+  },
+  {
+   "nombre": "Julia",
+   "cat": "formacion",
+   "desc": "Primeros pasos con el lenguaje Julia: consola, bucles y gráficos con Plots.",
+   "destacado": false,
+   "fork": false,
+   "readme_nuevo": true,
+   "lenguajes": [
+    "Julia",
+    "Jupyter"
+   ],
+   "fecha": "2022-06-16",
+   "demos": [],
+   "url": "https://github.com/me1lopig/Julia"
+  }
+ ]
+}
