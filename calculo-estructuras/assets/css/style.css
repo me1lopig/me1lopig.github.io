@@ -208,3 +208,10 @@ td strong { color: var(--verde-900); }
 .lista-enlaces a { font-weight: 600; }
 .lista-enlaces span { color: var(--tinta-2); font-size: .94rem; }
 .tarjetas-enlaces { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.1rem; }
+
+/* Galería de la portada */
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-bottom: 1.6rem; }
+@media (max-width: 760px) { .galeria { grid-template-columns: 1fr; } }
+.galeria figure { margin: 0; background: var(--blanco); border: 1px solid var(--arena-200); border-radius: var(--radio); box-shadow: var(--sombra); overflow: hidden; }
+.galeria img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.galeria figcaption { padding: .65rem 1rem; font: 600 .95rem var(--f-tit); color: var(--verde-900); }
