@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-07",
+ "generado": "2026-12-08",
  "excluidos": [
   "me1lopig.github.io",
   "Exterior"
@@ -127,7 +127,7 @@
     "Python",
     "Jupyter"
    ],
-   "fecha": "2026-02-16",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/TensionesTerreno"
   },
@@ -212,7 +212,7 @@
    "lenguajes": [
     "R"
    ],
-   "fecha": "2024-10-08",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/PresionPreconsolidac"
   },
@@ -383,7 +383,7 @@
    "lenguajes": [
     "Python"
    ],
-   "fecha": "2025-05-25",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/GoogleMaps"
   },
@@ -513,7 +513,7 @@
    "lenguajes": [
     "Python"
    ],
-   "fecha": "2025-06-01",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/NumerosPrimos"
   },
@@ -555,7 +555,7 @@
    "lenguajes": [
     "Python"
    ],
-   "fecha": "2025-07-26",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Precticas-ML_DL_BD"
   },
@@ -570,7 +570,7 @@
     "R",
     "Jupyter"
    ],
-   "fecha": "2024-12-08",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Estadistica"
   },
@@ -629,7 +629,7 @@
    "lenguajes": [
     "R"
    ],
-   "fecha": "2020-01-02",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/RStudio"
   },
@@ -727,7 +727,7 @@
     "JavaScript",
     "C++"
    ],
-   "fecha": "2024-10-19",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Javascript"
   },
@@ -742,7 +742,7 @@
     "C++",
     "Python"
    ],
-   "fecha": "2020-07-13",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/POO"
   },
@@ -756,7 +756,7 @@
    "lenguajes": [
     "C++"
    ],
-   "fecha": "2021-01-07",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Recursividad"
   },
@@ -770,7 +770,7 @@
    "lenguajes": [
     "C++"
    ],
-   "fecha": "2020-02-16",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Punteros"
   },
@@ -784,7 +784,7 @@
    "lenguajes": [
     "C++"
    ],
-   "fecha": "2020-01-18",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Funciones_C"
   },
@@ -798,7 +798,7 @@
    "lenguajes": [
     "C++"
    ],
-   "fecha": "2021-01-24",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/bibliotecaSTL"
   },
@@ -812,7 +812,7 @@
    "lenguajes": [
     "C++"
    ],
-   "fecha": "2020-09-03",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Genericidad"
   },
@@ -910,7 +910,7 @@
    "lenguajes": [
     "C++"
    ],
-   "fecha": "2020-01-12",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Librerias_C"
   },
@@ -968,10 +968,22 @@
     "Julia",
     "Jupyter"
    ],
-   "fecha": "2022-06-16",
+   "fecha": "2026-12-07",
    "demos": [],
    "url": "https://github.com/me1lopig/Julia"
   }
  ],
- "pendientes": []
+ "pendientes": [
+  {
+   "nombre": "fichero",
+   "cat": "",
+   "desc": "ejemplos de uso de ficheros",
+   "destacado": false,
+   "fork": false,
+   "lenguajes": [],
+   "fecha": "2020-04-26",
+   "demos": [],
+   "url": "https://github.com/me1lopig/fichero"
+  }
+ ]
 }
