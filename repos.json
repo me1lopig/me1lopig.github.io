@@ -1,50 +1,89 @@
 {
  "generado": "2026-12-07",
+ "excluidos": [
+  "me1lopig.github.io",
+  "Exterior"
+ ],
  "areas": [
   {
    "id": "geotecnia",
    "nombre": "Geotecnia y cimentaciones",
-   "descripcion": "Cálculo de cimentaciones, tensiones, asientos, consolidación y obras subterráneas."
+   "descripcion": "Cálculo de cimentaciones, tensiones, asientos, consolidación y obras subterráneas.",
+   "icono": "<path d=\"M3 21h18\"/><path d=\"M5 21V11l7-5 7 5v10\"/><path d=\"M9 21v-6h6v6\"/><path d=\"M2 16c2.5-1 4.5 1 7 0s4.5-1 7 0 4.5 1 6 0\" opacity=\".5\"/>"
   },
   {
    "id": "taludes",
    "nombre": "Taludes y estabilidad",
-   "descripcion": "Análisis de estabilidad de taludes y preparación de modelos."
+   "descripcion": "Análisis de estabilidad de taludes y preparación de modelos.",
+   "icono": "<path d=\"m3 20 6.5-11 4 6 2.5-3.5L21 20Z\"/><path d=\"M14.5 6.5a1.5 1.5 0 1 0 0-.01\"/>"
   },
   {
    "id": "terreno",
    "nombre": "Datos del terreno y cartografía",
-   "descripcion": "Cartografía geológica, campañas de prospección y estadística de ensayos."
+   "descripcion": "Cartografía geológica, campañas de prospección y estadística de ensayos.",
+   "icono": "<path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z\"/><path d=\"M9 3v15M15 6v15\"/>"
   },
   {
    "id": "estructuras",
    "nombre": "Estructuras, MEF y física",
-   "descripcion": "Placas, elementos finitos y cálculos de física."
+   "descripcion": "Placas, elementos finitos y cálculos de física.",
+   "icono": "<path d=\"M3 20h18M5 20V9M19 20V9M3 9h18\"/><path d=\"m5 9 7 6 7-6\"/><path d=\"M12 15v5\"/>"
   },
   {
    "id": "matematicas",
    "nombre": "Matemáticas y cálculo simbólico",
-   "descripcion": "Mathematica, Wolfram Alpha y teoría de números."
+   "descripcion": "Mathematica, Wolfram Alpha y teoría de números.",
+   "icono": "<path d=\"M18 5H6l6 7-6 7h12\"/>"
   },
   {
    "id": "datos",
    "nombre": "Ciencia de datos e IA",
-   "descripcion": "Machine learning, estadística y aplicaciones con modelos de IA."
+   "descripcion": "Machine learning, estadística y aplicaciones con modelos de IA.",
+   "icono": "<path d=\"M4 19V5\"/><path d=\"M4 19h16\"/><path d=\"m7 15 4-5 3 3 5-6\"/><circle cx=\"19\" cy=\"7\" r=\"1.2\"/>"
   },
   {
    "id": "web",
    "nombre": "Desarrollo web",
-   "descripcion": "Sitios web, cursos de HTML, CSS y JavaScript."
+   "descripcion": "Sitios web, cursos de HTML, CSS y JavaScript.",
+   "icono": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>"
   },
   {
    "id": "cpp",
    "nombre": "Programación en C++",
-   "descripcion": "Fundamentos, punteros, recursividad, POO y STL."
+   "descripcion": "Fundamentos, punteros, recursividad, POO y STL.",
+   "icono": "<path d=\"m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16\"/>"
   },
   {
    "id": "formacion",
    "nombre": "Cursos y otros lenguajes",
-   "descripcion": "Material de cursos en Python, Java y Julia."
+   "descripcion": "Material de cursos en Python, Java y Julia.",
+   "icono": "<path d=\"m2 9 10-5 10 5-10 5Z\"/><path d=\"M6 11v5c2 2 10 2 12 0v-5\"/><path d=\"M22 9v6\"/>"
+  }
+ ],
+ "sitios": [
+  {
+   "ruta": "calculo-estructuras",
+   "titulo": "Cálculo de Estructuras",
+   "desc": "Material docente de cálculo de estructuras y geotecnia (Departamento de Mecánica, Universidad de Córdoba): docencia, apuntes, vídeos, software y normativa.",
+   "secciones": [
+    "Docencia",
+    "Apuntes",
+    "Vídeos",
+    "Software",
+    "Normativa",
+    "Enlaces"
+   ]
+  },
+  {
+   "ruta": "laberinto-de-falken",
+   "titulo": "El laberinto de Falken",
+   "desc": "Guía de herramientas para el cálculo científico: entornos de programación, sistemas de cálculo, computación cuántica y distribuciones Linux.",
+   "secciones": [
+    "Entornos de programación",
+    "Sistemas de cálculo",
+    "Computación cuántica",
+    "Distribuciones Linux"
+   ]
   }
  ],
  "repositorios": [
@@ -933,5 +972,6 @@
    "demos": [],
    "url": "https://github.com/me1lopig/Julia"
   }
- ]
+ ],
+ "pendientes": []
 }
