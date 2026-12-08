@@ -1,8 +1,11 @@
-# Sincroniza repos.json con los repositorios públicos de GitHub cada semana
-# y abre (o actualiza) un pull request con los cambios.
+# Sincroniza repos.json con los repositorios públicos de GitHub cada semana.
 #
-# Requiere en Settings → Actions → General → Workflow permissions:
-# «Allow GitHub Actions to create and approve pull requests».
+# Si hay cambios y pasan las comprobaciones, los sube directamente a main
+# y pide a GitHub Pages que publique la web. Dos salvaguardas:
+#   - Si la sincronización quitaría más de 3 repositorios de golpe (por
+#     ejemplo, por un fallo de la API), no publica y abre un PR para revisar.
+#   - Si aparecen repositorios nuevos sin clasificar, abre una incidencia
+#     (issue) para avisar, porque no se publican hasta asignarles área.
 name: Actualizar el directorio
 
 on:
@@ -13,13 +16,21 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: actualizar-directorio
+  cancel-in-progress: false
 
 jobs:
   actualizar:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      RAMA: actualizacion-automatica
+      MAX_ELIMINADOS: 3
+      RAMA_REVISION: actualizacion-automatica
+      TITULO_AVISO: Repositorios nuevos pendientes de clasificar
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,26 +38,54 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install pytest
 
       - name: Sincronizar con GitHub y regenerar
         run: python3 generar.py --actualizar --resumen resumen.md
 
-      - name: Abrir o actualizar el pull request
+      - name: Comprobar
+        run: |
+          python3 generar.py --comprobar
+          python3 -m pytest -q tests
+
+      - name: Publicar los cambios
+        id: publicar
         run: |
           if git diff --quiet; then
-            echo "Sin cambios."
+            echo "Sin cambios." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           cat resumen.md >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$RAMA"
-          git commit -am "Actualiza el directorio con los cambios de GitHub"
-          git push --force origin "$RAMA"
-          if gh pr view "$RAMA" --json state --jq .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$RAMA" --body-file resumen.md
+          eliminados=$(grep -c '^- Eliminado' resumen.md || true)
+          if [ "$eliminados" -gt "$MAX_ELIMINADOS" ]; then
+            echo "Se quitarían $eliminados repositorios: se abre un PR para revisarlo." | tee -a "$GITHUB_STEP_SUMMARY"
+            git checkout -B "$RAMA_REVISION"
+            git commit -am "Actualiza el directorio con los cambios de GitHub (revisar)"
+            git push --force origin "$RAMA_REVISION"
+            if gh pr view "$RAMA_REVISION" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+              gh pr edit "$RAMA_REVISION" --body-file resumen.md
+            else
+              gh pr create --head "$RAMA_REVISION" --base main \
+                --title "Revisar: la sincronización quitaría $eliminados repositorios" \
+                --body-file resumen.md
+            fi
           else
-            gh pr create --head "$RAMA" --base main \
-              --title "Actualiza el directorio con los cambios de GitHub" \
-              --body-file resumen.md
+            git commit -am "Actualiza el directorio con los cambios de GitHub" -m "$(cat resumen.md)"
+            git push origin HEAD:main
+            # Los push hechos con GITHUB_TOKEN no lanzan GitHub Pages: se pide la publicación
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent \
+              && echo "Publicación en GitHub Pages solicitada." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Avisar de repositorios nuevos
+        run: |
+          grep '^- Nuevo repositorio pendiente' resumen.md > nuevos.md 2>/dev/null || exit 0
+          printf '\nEstán en `pendientes` de `repos.json` y no se publican hasta que se les asigne `cat` y `desc` y se muevan a `repositorios` (o se añadan a `excluidos`).\n' >> nuevos.md
+          numero=$(gh issue list --state open --search "in:title \"$TITULO_AVISO\"" --json number --jq '.[0].number')
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --body-file nuevos.md
+          else
+            gh issue create --title "$TITULO_AVISO" --body-file nuevos.md
           fi
