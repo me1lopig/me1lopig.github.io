@@ -20,6 +20,7 @@ Directorio de los repositorios públicos de **Germán López Pineda**, clasifica
 ├── 404.html
 ├── repos.json              # Datos de los repositorios en JSON
 ├── laberinto-de-falken/    # El laberinto de Falken: guía de herramientas de cálculo científico
+├── calculo-estructuras/    # Cálculo de Estructuras: material docente
 ├── assets/
 │   ├── css/style.css
 │   ├── js/directorio.js    # Búsqueda y filtros
@@ -30,6 +31,10 @@ Directorio de los repositorios públicos de **Germán López Pineda**, clasifica
 ## 🧭 El laberinto de Falken
 
 La carpeta `laberinto-de-falken/` contiene una guía de herramientas para el cálculo científico (antes en Google Sites), publicada en <https://me1lopig.github.io/laberinto-de-falken/>. Tiene su propio [README](laberinto-de-falken/README.md).
+
+## 🏗️ Cálculo de Estructuras
+
+La carpeta `calculo-estructuras/` contiene el material docente de cálculo de estructuras y geotecnia (antes en Google Sites), publicado en <https://me1lopig.github.io/calculo-estructuras/>. Tiene su propio [README](calculo-estructuras/README.md).
 
 ## 🛠️ Tecnología
 
