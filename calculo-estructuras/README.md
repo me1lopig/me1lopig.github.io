@@ -19,7 +19,7 @@ Material docente de **Germán López Pineda** (Área de Mecánica de los Medios 
 └── assets/
     ├── css/style.css
     ├── js/main.js    # Menú móvil, correo protegido y vídeos con carga diferida
-    └── img/          # favicon.svg, celosia.svg
+    └── img/          # favicon.svg, celosia.svg y fotos de la portada
 ```
 
 ## 🛠️ Tecnología
