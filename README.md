@@ -71,13 +71,18 @@ Los recuentos (repositorios, áreas, lenguajes, año de inicio) se calculan solo
 
 ### Sincronización automática
 
-Cada lunes, `actualizar.yml` consulta la API de GitHub y abre un pull request si hay cambios:
+Cada lunes, `actualizar.yml` consulta la API de GitHub y, si hay cambios:
 
 - actualiza la fecha del último push y si el repositorio es un fork;
 - quita los repositorios que se han borrado o han pasado a privados;
 - añade los nuevos a `pendientes`, que **no se publican** hasta que les asignes área y descripción y los muevas a `repositorios` (o los añadas a `excluidos`).
 
-También se puede lanzar a mano desde la pestaña *Actions*. Para que pueda abrir el pull request hay que activar *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
+Después regenera la web, pasa `--comprobar` y las pruebas y, si todo va bien, **sube los cambios directamente a `main`** y pide a GitHub Pages que publique. Salvaguardas:
+
+- Si se quitarían más de 3 repositorios de una vez (por ejemplo, por un fallo de la API), no publica: abre un pull request para revisarlo.
+- Si aparecen repositorios nuevos, abre una incidencia (*issue*) «Repositorios nuevos pendientes de clasificar» para avisar.
+
+El resumen de cada ejecución se ve en la pestaña *Actions*, donde también se puede lanzar a mano (*Run workflow*).
 
 ## 👤 Autor
 
