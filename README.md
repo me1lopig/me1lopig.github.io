@@ -11,6 +11,7 @@ Directorio de los repositorios públicos de **Germán López Pineda**, clasifica
 - ⭐ Selección de proyectos destacados.
 - 🔎 Buscador sin distinción de tildes, filtros por área y lenguaje, orden por área, fecha o nombre, y opción para ocultar forks.
 - 🔗 Enlaces al código y, cuando existen, a las aplicaciones en línea.
+- 🧭 Sección «Otros sitios» con enlaces a Cálculo de Estructuras y El laberinto de Falken.
 
 ## 🗂️ Estructura
 
@@ -19,6 +20,8 @@ Directorio de los repositorios públicos de **Germán López Pineda**, clasifica
 ├── index.html              # Directorio (HTML pre-renderizado)
 ├── 404.html
 ├── repos.json              # Datos de los repositorios en JSON
+├── sitemap.xml             # Mapa del sitio (las 15 páginas)
+├── robots.txt
 ├── laberinto-de-falken/    # El laberinto de Falken: guía de herramientas de cálculo científico
 ├── calculo-estructuras/    # Cálculo de Estructuras: material docente
 ├── assets/
@@ -42,7 +45,7 @@ HTML, CSS y JavaScript sin dependencias ni compilación. Las tarjetas están en 
 
 ## 🔄 Actualizar el directorio
 
-Las fichas se generan a partir de los repositorios y sus README. Para añadir o cambiar uno a mano, edita en `index.html` la tarjeta (`<article class="tarjeta">`) del área correspondiente y su entrada en `repos.json`.
+Las fichas se generan a partir de los repositorios y sus README. Para añadir o cambiar uno a mano, edita en `index.html` la tarjeta (`<article class="tarjeta">`) del área correspondiente y su entrada en `repos.json`. Si añades una página nueva, añádela también a `sitemap.xml`.
 
 ## 👤 Autor
 
