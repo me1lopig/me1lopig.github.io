@@ -154,3 +154,6 @@ p { margin: 0; }
 /* Tarjetas de sitios */
 .sitio-imagen { width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0; }
 .tarjeta-sitio .lenguajes .leng { padding: .15rem .55rem; border-radius: 999px; background: var(--arena-100); }
+
+/* Sprite de iconos (definiciones <symbol> reutilizadas con <use>) */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }

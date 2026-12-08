@@ -1,0 +1,52 @@
+# Sincroniza repos.json con los repositorios públicos de GitHub cada semana
+# y abre (o actualiza) un pull request con los cambios.
+#
+# Requiere en Settings → Actions → General → Workflow permissions:
+# «Allow GitHub Actions to create and approve pull requests».
+name: Actualizar el directorio
+
+on:
+  schedule:
+    - cron: "43 6 * * 1"   # lunes a las 06:43 UTC (07:43 en Madrid en invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RAMA: actualizacion-automatica
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sincronizar con GitHub y regenerar
+        run: python3 generar.py --actualizar --resumen resumen.md
+
+      - name: Abrir o actualizar el pull request
+        run: |
+          if git diff --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          cat resumen.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$RAMA"
+          git commit -am "Actualiza el directorio con los cambios de GitHub"
+          git push --force origin "$RAMA"
+          if gh pr view "$RAMA" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$RAMA" --body-file resumen.md
+          else
+            gh pr create --head "$RAMA" --base main \
+              --title "Actualiza el directorio con los cambios de GitHub" \
+              --body-file resumen.md
+          fi
