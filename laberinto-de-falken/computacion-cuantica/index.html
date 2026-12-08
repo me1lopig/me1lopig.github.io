@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computación cuántica · El laberinto de Falken</title>
+  <meta name="description" content="Kits de desarrollo para programar y simular circuitos cuánticos: Qiskit, Microsoft QDK, Cirq, PennyLane, pyQuil y ProjectQ.">
+  <meta name="author" content="Germán López Pineda">
+  <meta name="theme-color" content="#0c2f24">
+  <link rel="canonical" href="https://me1lopig.github.io/laberinto-de-falken/computacion-cuantica/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="El laberinto de Falken">
+  <meta property="og:title" content="Computación cuántica · El laberinto de Falken">
+  <meta property="og:description" content="Kits de desarrollo para programar y simular circuitos cuánticos: Qiskit, Microsoft QDK, Cirq, PennyLane, pyQuil y ProjectQ.">
+  <meta property="og:url" content="https://me1lopig.github.io/laberinto-de-falken/computacion-cuantica/">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="../">
+        <img src="../assets/img/favicon.svg" alt="" width="38" height="38">
+        <span class="marca-nombre">El laberinto de Falken</span>
+      </a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menú</button>
+      <nav aria-label="Principal">
+        <ul class="nav" id="menu">
+          <li><a href="../">Inicio</a></li>
+          <li><a href="../entornos-de-programacion/">Entornos de programación</a></li>
+          <li><a href="../sistemas-de-computacion/">Sistemas de cálculo</a></li>
+          <li><a href="../computacion-cuantica/" aria-current="page">Computación cuántica</a></li>
+          <li><a href="../distribuciones-linux/">Distribuciones Linux</a></li>
+          <li><a href="../acerca-de/">Acerca de</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero ">
+      <div class="contenedor">
+        <div class="hero-interior">
+          <p class="migas"><a href="../">Inicio</a></p>
+          <span class="antetitulo">Sección</span>
+          <h1>Computación cuántica</h1>
+          <p class="hero-lead">Herramientas para programar, simular y ejecutar circuitos cuánticos. Todas se pueden aprender en un simulador desde tu ordenador, sin necesidad de acceder a una máquina real.</p>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="caja" style="margin-bottom:2.4rem">
+          <h2>En dos párrafos</h2>
+          <p>Un ordenador cuántico trabaja con <strong>cúbits</strong>, que, a diferencia de los bits, pueden estar en una superposición de 0 y 1 y quedar entrelazados entre sí. Para ciertos problemas, como la factorización de números grandes, la simulación de moléculas o algunos de optimización, esto permite algoritmos mucho más rápidos que los clásicos.</p>
+          <p>Los procesadores actuales todavía tienen pocos cúbits y mucho ruido, así que la mayor parte del trabajo se hace en simuladores. Las herramientas de esta página se usan todas desde Python o VS Code. Lo más recomendable para empezar es Qiskit o PennyLane en un cuaderno Jupyter.</p>
+        </div>
+        
+        <div class="leyenda" aria-label="Leyenda de las etiquetas">
+          <span><span class="insignia insignia-libre">Libre / gratuito</span></span>
+          <span><span class="insignia insignia-pago">De pago</span></span>
+          <span><span class="insignia insignia-inactiva">Sin mantenimiento</span></span>
+          <span><span class="insignia">Plataformas</span></span>
+        </div>
+
+        <section class="grupo">
+          <div class="grupo-cabecera">
+            <h2>Kits de desarrollo cuántico</h2>
+            <p>Ordenados de más a menos recomendable para empezar.</p>
+          </div>
+          <div class="fichas">
+          <article class="ficha">
+            <div class="ficha-cabecera">
+              <h3>Qiskit e IBM Quantum Platform</h3>
+              <span class="ficha-autor">IBM</span>
+            </div>
+            <ul class="insignias"><li class="insignia insignia-libre">Código abierto</li><li class="insignia">Python</li><li class="insignia">Acceso a hardware real</li></ul>
+            <p class="ficha-desc">Qiskit es el kit de desarrollo cuántico más extendido. Permite construir circuitos, optimizarlos y ejecutarlos en simuladores locales o en los procesadores de IBM a través de la nube, que ofrece un plan gratuito con tiempo limitado. IBM Quantum Platform incluye además cursos y tutoriales.</p>
+            <p class="ficha-uso"><strong>Cuándo usarlo:</strong> es el mejor punto de partida para aprender: tiene la mayor comunidad, mucho material docente y acceso gratuito a máquinas reales.</p>
+            <div class="ficha-pie"><div class="enlaces"><a class="enlace" href="https://www.ibm.com/quantum/qiskit" target="_blank" rel="noopener">Qiskit<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5"/></svg></a><a class="enlace" href="https://quantum.cloud.ibm.com/" target="_blank" rel="noopener">IBM Quantum Platform<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5"/></svg></a></div></div>
+          </article>
+          <article class="ficha">
+            <div class="ficha-cabecera">
+              <h3>Microsoft Quantum Development Kit (QDK)</h3>
+              <span class="ficha-autor">Microsoft</span>
+            </div>
+            <ul class="insignias"><li class="insignia insignia-libre">Código abierto</li><li class="insignia">VS Code</li><li class="insignia">Python</li></ul>
+            <p class="ficha-desc">Extensión para Visual Studio Code y paquete de Python con el lenguaje Q# y soporte de OpenQASM. Es interoperable con Qiskit y Cirq, e incluye simuladores locales, estimación de recursos y envío de trabajos a hardware a través de Azure Quantum.</p>
+            <p class="ficha-uso"><strong>Cuándo usarlo:</strong> estimar qué recursos necesitaría un algoritmo en un ordenador cuántico tolerante a fallos, o si quieres un lenguaje cuántico específico como Q#.</p>
+            <div class="ficha-pie"><div class="enlaces"><a class="enlace" href="https://learn.microsoft.com/azure/quantum/qdk-main-overview" target="_blank" rel="noopener">Documentación del QDK<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5"/></svg></a></div></div>
+          </article>
+          <article class="ficha">
+            <div class="ficha-cabecera">
+              <h3>Cirq</h3>
+              <span class="ficha-autor">Google Quantum AI</span>
+            </div>
+            <ul class="insignias"><li class="insignia insignia-libre">Código abierto</li><li class="insignia">Python</li></ul>
+            <p class="ficha-desc">Biblioteca de Python para escribir, optimizar y simular circuitos cuánticos, pensada para los procesadores ruidosos actuales y con control fino sobre la disposición de puertas y cúbits.</p>
+            <p class="ficha-uso"><strong>Cuándo usarlo:</strong> investigación en algoritmos para hardware actual, cuando importa el detalle de cómo se coloca el circuito en el chip.</p>
+            <div class="ficha-pie"><div class="enlaces"><a class="enlace" href="https://quantumai.google/cirq" target="_blank" rel="noopener">quantumai.google/cirq<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5"/></svg></a></div></div>
+          </article>
+          <article class="ficha">
+            <div class="ficha-cabecera">
+              <h3>PennyLane</h3>
+              <span class="ficha-autor">Xanadu</span>
+            </div>
+            <ul class="insignias"><li class="insignia insignia-libre">Código abierto</li><li class="insignia">Python</li></ul>
+            <p class="ficha-desc">Biblioteca orientada al aprendizaje automático cuántico y a los algoritmos variacionales. Calcula gradientes de circuitos cuánticos y se integra con PyTorch y JAX. Puede ejecutar los circuitos en simuladores y en hardware de varios fabricantes.</p>
+            <p class="ficha-uso"><strong>Cuándo usarlo:</strong> combinar computación cuántica con redes neuronales u optimización.</p>
+            <div class="ficha-pie"><div class="enlaces"><a class="enlace" href="https://pennylane.ai/" target="_blank" rel="noopener">pennylane.ai<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5"/></svg></a></div></div>
+          </article>
+          <article class="ficha">
+            <div class="ficha-cabecera">
+              <h3>pyQuil y Rigetti Quantum Cloud Services</h3>
+              <span class="ficha-autor">Rigetti Computing</span>
+            </div>
+            <ul class="insignias"><li class="insignia insignia-libre">Código abierto (pyQuil)</li><li class="insignia">Python</li></ul>
+            <p class="ficha-desc">pyQuil es la biblioteca de Python para escribir programas en Quil, el lenguaje de instrucciones cuánticas de Rigetti. Quantum Cloud Services (QCS) da acceso a sus procesadores superconductores e incluye un simulador local (QVM).</p>
+            <p class="ficha-uso"><strong>Cuándo usarlo:</strong> trabajar directamente con el hardware de Rigetti o estudiar un lenguaje de bajo nivel distinto de OpenQASM.</p>
+            <div class="ficha-pie"><div class="enlaces"><a class="enlace" href="https://docs.rigetti.com/" target="_blank" rel="noopener">Documentación de Rigetti<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5"/></svg></a></div></div>
+          </article>
+          <article class="ficha ficha-inactiva">
+            <div class="ficha-cabecera">
+              <h3>ProjectQ</h3>
+              <span class="ficha-autor">ETH Zúrich</span>
+            </div>
+            <ul class="insignias"><li class="insignia insignia-libre">Código abierto</li><li class="insignia">Python</li><li class="insignia insignia-inactiva">Sin mantenimiento</li></ul>
+            <p class="ficha-desc">Marco de trabajo con una sintaxis cercana a la notación de la física cuántica y un simulador eficiente. Fue uno de los primeros proyectos abiertos del área.</p>
+            <p class="ficha-aviso">Su última versión (0.8.0) es de octubre de 2022 y no se ha desarrollado desde entonces. Se mantiene aquí por su interés histórico y docente.</p>
+            <div class="ficha-pie"><div class="enlaces"><a class="enlace" href="https://projectq.ch/" target="_blank" rel="noopener">projectq.ch<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5"/></svg></a></div></div>
+          </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p>© 2026 Germán López Pineda · Contenido revisado en diciembre de 2026.</p>
+      <p><a href="https://me1lopig.github.io/">Directorio de repositorios</a> · <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/laberinto-de-falken">Código de esta web</a></p>
+    </div>
+  </footer>
+</body>
+</html>
