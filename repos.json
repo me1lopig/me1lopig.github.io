@@ -49,30 +49,6 @@
  ],
  "repositorios": [
   {
-   "nombre": "Exterior",
-   "cat": "geotecnia",
-   "desc": "Suite de aplicaciones Streamlit de ingeniería geotécnica: GeoPerfil 2D para perfiles geológicos a partir de libros de campaña, asientos de zapatas (con MEF), pilotes según el CTE, consolidación, taludes, correlaciones SPT y columnas de grava.",
-   "destacado": true,
-   "fork": false,
-   "readme_nuevo": false,
-   "lenguajes": [
-    "Python",
-    "HTML"
-   ],
-   "fecha": "2026-12-03",
-   "demos": [
-    [
-     "Pilotes CTE",
-     "https://pilotescte2py-xe6oqkrpdr6mdpcqxucrmx.streamlit.app"
-    ],
-    [
-     "Asientos de zapata",
-     "https://appasientosfem4py-hscfwqmwyszn2tmc9cq5rr.streamlit.app"
-    ]
-   ],
-   "url": "https://github.com/me1lopig/Exterior"
-  },
-  {
    "nombre": "Correlaciones",
    "cat": "geotecnia",
    "desc": "Conjunto de aplicaciones Streamlit para trabajar con parámetros del suelo: visor de ensayos de laboratorio (SPT, granulometría, Atterberg, CBR, químicos) y correlaciones geotécnicas con perfiles por profundidad.",

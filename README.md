@@ -6,7 +6,7 @@ Directorio de los repositorios públicos de **Germán López Pineda**, clasifica
 
 ## ✨ Qué incluye
 
-- 🗂️ **62 repositorios públicos** agrupados en 9 áreas: geotecnia y cimentaciones, taludes, datos del terreno y cartografía, estructuras y MEF, matemáticas, ciencia de datos e IA, desarrollo web, C++ y cursos.
+- 🗂️ **61 repositorios públicos** agrupados en 9 áreas: geotecnia y cimentaciones, taludes, datos del terreno y cartografía, estructuras y MEF, matemáticas, ciencia de datos e IA, desarrollo web, C++ y cursos.
 - 📝 Descripción de cada repositorio basada en su `README.md`.
 - ⭐ Selección de proyectos destacados.
 - 🔎 Buscador sin distinción de tildes, filtros por área y lenguaje, orden por área, fecha o nombre, y opción para ocultar forks.
