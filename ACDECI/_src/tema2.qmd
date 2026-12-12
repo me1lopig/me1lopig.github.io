@@ -1,0 +1,611 @@
+---
+title: "Tema 2. Flexión pura"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+description: "Proceso de plastificación de una sección en flexión pura: momentos elástico, elastoplástico y plástico, coeficiente de forma, secciones simétricas y disimétricas y curva momento-curvatura."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador} from "./ojs/comun.js"
+import {nc, nt, kNm, ok} from "./ojs/formato.js"
+import {COLOR, dibujoEstado, dibujoSeccion} from "./ojs/dibujo.js"
+import {rectangular, enT, enTinvertida, dobleT, dobleTdisimetrica, cajon, circular, tubo, triangular, rombo, propiedades, estado, curvaMomentoCurvatura, ACERO} from "./ojs/secciones.js"
+import {ejercicioT} from "./ojs/ejercicios.js"
+SECCIONES = ({
+  "Rectangular 100×200": () => rectangular(100, 200),
+  "En T 200×300 (ala 20, alma 10)": () => enT(200, 300, 20, 10),
+  "En T invertida 200×300": () => enTinvertida(200, 300, 20, 10),
+  "Doble T 150×300 (tipo IPE 300)": () => dobleT(150, 300, 10.7, 7.1),
+  "Doble T disimétrica": () => dobleTdisimetrica(200, 20, 100, 12, 300, 8),
+  "Cajón 200×300, e = 12": () => cajon(200, 300, 12),
+  "Circular Ø250": () => circular(250),
+  "Tubo Ø250, e = 10": () => tubo(250, 10),
+  "Triangular 200×250": () => triangular(200, 250),
+  "Rombo 200×250": () => rombo(200, 250)
+})
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+Cómo plastifica una sección sometida a un momento flector creciente, desde que la fibra más alejada alcanza $\sigma_f$ (momento elástico $M_e$) hasta que plastifica toda la sección (momento plástico $M_p$). Verás el **coeficiente de forma** $\lambda = M_p/M_e$, por qué en las secciones disimétricas la fibra neutra se desplaza durante el proceso y cómo es la curva momento-curvatura.
+:::
+
+## 2.1 Fundamentos
+
+Una rebanada de un elemento estructural está sometida a **flexión pura** cuando las fuerzas que actúan sobre cada cara equivalen a un **par**, contenido en un plano que contiene a la directriz de la pieza:
+
+- Solo actúa un **momento flector** en la sección como resultante de las acciones exteriores. No hay axil ni cortante.
+- Las tensiones son **normales** y las produce ese momento.
+
+Se distinguen dos casos:
+
+- **Secciones simétricas** respecto a un eje perpendicular al plano del momento: la zona comprimida es igual a la traccionada.
+- **Secciones disimétricas**: la distribución de tensiones no es simétrica y el tratamiento es más complejo.
+
+Se admite la **hipótesis de Navier** en todo el proceso: las secciones planas siguen planas y la deformación varía linealmente con la distancia $y$ a la fibra neutra, $\varepsilon = \chi\,y$, donde $\chi$ es la **curvatura**. Lo que deja de ser lineal es la ley de **tensiones**, que se recorta en $\pm\sigma_f$ según el modelo elastoplástico perfecto (0.1).
+
+## 2.2 Secciones simétricas
+
+### Consideraciones básicas
+
+- La **fibra neutra** es el lugar geométrico de los puntos de la sección con tensión normal nula.
+- En una sección simétrica, la fibra neutra pasa por el **centro de gravedad** (coincide con la línea baricéntrica) y **no se mueve** durante la plastificación.
+- En la zona elástica la tensión es la de Navier:
+
+::: {.ec-clave}
+$$
+\sigma_y = \frac{M}{I}\,y
+\tag{2.1}
+$$
+:::
+
+- Cuando una fibra plastifica, su tensión es la de fluencia, $\sigma_y = \sigma_f$.
+- Como no hay axil, los **volúmenes de tracciones y de compresiones son iguales**.
+
+En todos los casos el momento se obtiene integrando las tensiones en la sección de canto $c$ y ancho $b_y$ a la altura $y$:
+
+$$
+M = \int_{-c/2}^{c/2} \sigma_y\, b_y\, y\, dy
+\tag{2.2}
+$$
+
+### Proceso de plastificación
+
+Al aumentar $M$, las tensiones crecen proporcionalmente hasta que las dos **fibras extremas** alcanzan $\sigma_f$, a la vez porque la sección es simétrica (figura 2.1):
+
+1. **Periodo elástico** ($M \le M_e$). El momento que plastifica las fibras extremas es el **momento elástico** $M_e$.
+2. **Periodo elastoplástico** ($M_e < M < M_p$). Como $\sigma_f$ no se puede superar, la plastificación avanza desde los bordes hacia la fibra neutra. Queda un **núcleo elástico** central. Los momentos de esta fase son los **momentos elastoplásticos** $M_{ep}$.
+3. **Periodo plástico** ($M = M_p$). En el límite teórico todas las fibras han plastificado. El momento es el **momento plástico** $M_p$ y la sección se comporta como una **rótula plástica**: gira sin que el momento aumente.
+
+::: {.figura}
+```{ojs}
+//| echo: false
+{
+  const sec = rectangular(100, 200), mat = ACERO, p = propiedades(sec);
+  const Me = mat.fy * p.Wel, Mp = mat.fy * p.Wpl;
+  const casos = [[0.6 * Me, "M < Me"], [Me, "M = Me"], [1.35 * Me, "Me < M < Mp"], [0.99999 * Mp, "M → Mp"]];
+  const W = 640, H = 240, m = 30, alto = 160, ca = 70;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" font-family="Source Sans 3, sans-serif" font-size="12"><rect width="${W}" height="${H}" fill="#fff"/>`;
+  casos.forEach(([M, t], i) => {
+    const est = estado(sec, mat, M, 0, p), x0 = 80 + i * 155;
+    const Y = (y) => m + 20 + alto - (y / sec.h) * alto, X = (sg) => x0 + (sg / mat.fy) * ca * 0.75;
+    const ys = d3.range(0, 201, 2);
+    const der = ys.map((y) => `${X(Math.max(est.sigma(y), 0)).toFixed(1)},${Y(y).toFixed(1)}`).join(" ");
+    const izq = ys.map((y) => `${X(Math.min(est.sigma(y), 0)).toFixed(1)},${Y(y).toFixed(1)}`).join(" ");
+    s += `<polygon points="${x0},${Y(0)} ${der} ${x0},${Y(200)}" fill="${COLOR.tracClaro}" stroke="${COLOR.trac}"/>`;
+    s += `<polygon points="${x0},${Y(0)} ${izq} ${x0},${Y(200)}" fill="${COLOR.compClaro}" stroke="${COLOR.comp}"/>`;
+    s += `<line x1="${x0}" x2="${x0}" y1="${Y(0)}" y2="${Y(200)}" stroke="${COLOR.linea}"/>`;
+    s += `<line x1="${x0 - 60}" x2="${x0 + 60}" y1="${Y(100)}" y2="${Y(100)}" stroke="${COLOR.acento}" stroke-dasharray="6 4"/>`;
+    s += `<text x="${x0}" y="${m}" text-anchor="middle" fill="${COLOR.linea}" font-weight="600">${t}</text>`;
+    s += `<text x="${x0}" y="${H - 8}" text-anchor="middle" fill="${COLOR.suave}">${["elástico", "inicio de plastificación", "elastoplástico", "plástico"][i]}</text>`;
+  });
+  s += `</svg>`;
+  return html([s]);
+}
+```
+Figura 2.1. Proceso de plastificación de una sección rectangular en flexión pura. Compresiones en azul (arriba) y tracciones en rojo (abajo); la línea discontinua es la fibra neutra.
+:::
+
+### Periodo elástico: momento elástico
+
+Del diagrama de tensiones lineal (figura 2.1, segundo dibujo), con $\sigma_f$ en las fibras extremas ($y = \pm c/2$):
+
+$$
+\frac{\sigma_y}{\sigma_f} = \frac{y}{c/2} \quad\Rightarrow\quad \sigma_y = \frac{2y}{c}\,\sigma_f
+$$
+
+Sustituyendo en (2.2):
+
+$$
+M_e = \int_{-c/2}^{c/2} \frac{2y}{c}\,\sigma_f\, b_y\, y\, dy = \frac{2\sigma_f}{c}\int_{-c/2}^{c/2} b_y\, y^2\, dy
+$$
+
+La integral es el momento de inercia $I$ respecto a la fibra neutra, así que:
+
+::: {.ec-clave}
+$$
+M_e = \frac{2\sigma_f}{c}\,I = \sigma_f\,W_{el}, \qquad W_{el} = \frac{I}{c/2}
+\tag{2.3}
+$$
+:::
+
+$W_{el}$ es el **módulo resistente elástico**.
+
+### Periodo plástico: momento plástico
+
+Ahora la ley de tensiones es constante, $|\sigma_y| = \sigma_f$: compresión por encima de la fibra neutra y tracción por debajo. Por simetría las dos mitades aportan lo mismo:
+
+$$
+M_p = \int_{-c/2}^{c/2} \sigma_f\, b_y\, |y|\, dy = 2\sigma_f \int_{0}^{c/2} b_y\, y\, dy
+$$
+
+La integral es el **momento estático** de media sección respecto a la fibra neutra, $m_e$:
+
+::: {.ec-clave}
+$$
+M_p = 2\sigma_f\,m_e = \sigma_f\,W_{pl}
+\tag{2.4}
+$$
+:::
+
+con $m_e = \displaystyle\int_0^{c/2} b_y\, y\, dy$ y $W_{pl} = 2m_e$.
+
+$W_{pl}$ es el **módulo resistente plástico**. Otra forma de verlo: $M_p$ es el par formado por la resultante de compresiones, $\sigma_f\,\Omega/2$, y la de tracciones, separadas por la distancia entre los centros de gravedad de las dos mitades [@gavin2015].
+
+::: {.errata}
+**Corrección.** En las diapositivas originales la segunda integral de $M_p$ iba de $0$ a $c$, y la de $M_f$ tenía los límites invertidos ($\int_{c/2}^{-c/2}$). Los límites correctos son de $0$ a $c/2$ para media sección y de $-c/2$ a $c/2$ para la sección completa.
+:::
+
+### Periodo elastoplástico
+
+Sea $c_1$ el canto del **núcleo elástico** (de $-c_1/2$ a $c_1/2$). La ley de tensiones tiene dos tramos:
+
+$$
+\sigma_y = \frac{2y}{c_1}\,\sigma_f \quad \left(|y| \le \tfrac{c_1}{2}\right), \qquad
+|\sigma_y| = \sigma_f \quad \left(\tfrac{c_1}{2} < |y| \le \tfrac{c}{2}\right)
+$$
+
+Integrando cada tramo como en los dos casos anteriores:
+
+::: {.ec-clave}
+$$
+M_{ep} = 2\sigma_f\left(\frac{I}{c_1} + m_e\right)
+\tag{2.5}
+$$
+:::
+
+donde $I$ es el momento de inercia del **núcleo elástico** y $m_e$ el momento estático de la **parte plastificada** de media sección, ambos respecto a la fibra neutra. Para $c_1 = c$ se recupera $M_e$; para $c_1 \to 0$, $M_p$.
+
+### Coeficiente de forma
+
+::: {.ec-clave}
+$$
+\lambda = \frac{M_p}{M_e} = \frac{W_{pl}}{W_{el}}
+\tag{2.6}
+$$
+:::
+
+Solo depende de la **forma** de la sección. Mide la reserva de resistencia entre la primera plastificación y el agotamiento. Es mayor cuanto más material hay cerca de la fibra neutra, que en el periodo elástico trabaja poco [@ehu_tema6; @rus2008]:
+
+| Sección | $\lambda$ |
+|---|---|
+| Doble T (perfiles laminados, flexión según el eje fuerte) | 1,10 – 1,20 |
+| Cajón y tubo de pared delgada | ≈ 1,15 – 1,30 |
+| Rectangular | 1,50 |
+| Circular maciza | $16/3\pi \approx 1{,}70$ |
+| Rombo (flexión según una diagonal) | 2,00 |
+| Triangular | 2,34 |
+
+: Coeficientes de forma habituales {.striped}
+
+Un coeficiente de forma pequeño, como el de la doble T, significa que la sección aprovecha bien el material ya en régimen elástico: casi toda el área está lejos de la fibra neutra.
+
+::: {.callout-note collapse="true"}
+## Desarrollo: sección rectangular paso a paso
+
+Para $b \times c$: $I = bc^3/12$, así que $M_e = \dfrac{2\sigma_f}{c}\cdot\dfrac{bc^3}{12} = \sigma_f\dfrac{bc^2}{6}$.
+
+Media sección tiene área $bc/2$ con centro de gravedad a $c/4$ de la fibra neutra: $m_e = \dfrac{bc}{2}\cdot\dfrac{c}{4} = \dfrac{bc^2}{8}$. Con (2.4), $M_p = 2\sigma_f\dfrac{bc^2}{8} = \sigma_f\dfrac{bc^2}{4}$.
+
+Coeficiente de forma: $\lambda = \dfrac{bc^2/4}{bc^2/6} = 1{,}5$.
+
+Periodo elastoplástico con núcleo $c_1$: $I = bc_1^3/12$ y la parte plástica de media sección va de $c_1/2$ a $c/2$, con $m_e = b\,\dfrac{(c/2)^2 - (c_1/2)^2}{2}$. Con (2.5):
+
+$$
+M_{ep} = \sigma_f\,\frac{bc^2}{4}\left[1 - \frac13\left(\frac{c_1}{c}\right)^2\right] = M_p\left[1 - \frac13\left(\frac{c_1}{c}\right)^2\right]
+$$
+
+Con $c_1 = c$ sale $M_p \cdot 2/3 = M_e$ ✓.
+:::
+
+## 2.3 Secciones disimétricas
+
+### Consideraciones básicas
+
+Si la sección no es simétrica respecto a la fibra neutra (una T, una doble T con alas distintas, un triángulo):
+
+- $M_e$ es el momento que plastifica la fibra **más alejada** de la fibra neutra. Las dos fibras extremas ya no plastifican a la vez.
+- $M_{ep}$ es el que produce una plastificación parcial, con una parte de la sección aún elástica.
+- $M_p$ es el que plastifica todas las fibras.
+- La fibra neutra **no coincide**, en general, con la baricéntrica durante la plastificación: **se desplaza**.
+- Los volúmenes de compresiones y tracciones se toman en valor absoluto.
+- La incógnita es la posición de la fibra neutra. Conviene tomar un eje de referencia, por ejemplo la fibra inferior.
+
+Para resolver cualquier fase hay que plantear tres condiciones:
+
+1. **Volumen de compresiones = volumen de tracciones** (no hay axil).
+2. **Equilibrio de momentos**: el momento actuante es la suma de los momentos de las resultantes de compresiones y de tracciones.
+3. **Condición geométrica**: canto de la sección = canto comprimido + canto traccionado.
+
+### Periodo elástico
+
+Sean $c_1$ y $c_2$ las distancias de la fibra neutra a la fibra superior (comprimida) y a la inferior (traccionada), con $c_2 > c_1$ por ejemplo. La ley de tensiones es lineal con $\sigma_f$ en la fibra más alejada:
+
+$$
+\sigma_y = \frac{\sigma_f}{c_2}\,y
+$$
+
+Igualando los volúmenes de tracciones y compresiones, el factor $\sigma_f/c_2$ se simplifica:
+
+$$
+\int_0^{c_1} y\,b_y\,dy = \int_0^{c_2} y\,b_y\,dy \quad\Rightarrow\quad m_{e,\text{sup}} = m_{e,\text{inf}}
+\tag{2.7}
+$$
+
+Los momentos estáticos de las dos partes respecto a la fibra neutra son iguales: la fibra neutra elástica pasa por el **centro de gravedad**, como en Resistencia de Materiales. El momento elástico es:
+
+::: {.ec-clave}
+$$
+M_e = \frac{\sigma_f}{c_2}\,I = \frac{\sigma_f\,I}{c_{\max}}
+\tag{2.8}
+$$
+:::
+
+### Periodo plástico
+
+Con $|\sigma_y| = \sigma_f$ en toda la sección, al igualar volúmenes se simplifica $\sigma_f$:
+
+::: {.ec-clave}
+$$
+\int_0^{c_1'} b_y\,dy = \int_{-c_2'}^{0} b_y\,dy \quad\Rightarrow\quad A_{\text{sup}} = A_{\text{inf}} = \frac{\Omega}{2}
+\tag{2.9}
+$$
+:::
+
+La **fibra neutra plástica** divide la sección en **dos partes de igual área**. En una sección disimétrica no pasa por el centro de gravedad. Tomando momentos respecto a ella:
+
+::: {.ec-clave}
+$$
+M_p = \sigma_f\,\big(m_{e,\text{sup}} + m_{e,\text{inf}}\big) = \sigma_f\,W_{pl}
+\tag{2.10}
+$$
+:::
+
+donde los momentos estáticos de las dos mitades se toman respecto a la fibra neutra plástica. Equivale a $M_p = \sigma_f \cdot \frac{\Omega}{2} \cdot d$, con $d$ la distancia entre los centros de gravedad de las dos mitades [@gavin2015].
+
+::: {.figura}
+```{ojs}
+//| echo: false
+{
+  const sec = enT(200, 300, 20, 10), p = propiedades(sec);
+  return html`<div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">${html([dibujoSeccion(sec, p, {ancho: 340, alto: 280})])}${html([dibujoSeccion(triangular(200, 250), propiedades(triangular(200, 250)), {ancho: 340, alto: 280})])}</div>`;
+}
+```
+Figura 2.2. Fibras neutras elástica (por el centro de gravedad G) y plástica (divide el área en dos mitades) en una sección en T y en una triangular.
+:::
+
+### Periodo elastoplástico
+
+Con un núcleo elástico de semicanto $a_0$ a cada lado de la fibra neutra, y plastificación desde $a_0$ hasta $a_1$ (arriba) y hasta $a_2$ (abajo):
+
+- Tramo elástico, $|y| < a_0$: $\sigma_y = \dfrac{\sigma_f}{a_0}\,y$.
+- Tramos plásticos, $a_0 < y < a_1$ y $-a_2 < y < -a_0$: $|\sigma_y| = \sigma_f$.
+
+**Igualdad de volúmenes** (se simplifica $\sigma_f$):
+
+::: {.ec-clave}
+$$
+\frac{1}{a_0}\,m_{e,\text{sup}}^{\text{elást}} + A_{\text{plást,sup}} = \frac{1}{a_0}\,m_{e,\text{inf}}^{\text{elást}} + A_{\text{plást,inf}}
+\tag{2.11}
+$$
+:::
+
+**Momentos** respecto a la fibra neutra, sumando los cuatro tramos:
+
+$$
+M_{ep} = \int_{-a_2}^{-a_0}\!\sigma_f\, b_y\,|y|\,dy + \int_{-a_0}^{a_0}\!\frac{\sigma_f}{a_0}\, b_y\,y^2\,dy + \int_{a_0}^{a_1}\!\sigma_f\, b_y\,y\,dy
+$$
+
+::: {.ec-clave}
+$$
+M_{ep} = \sigma_f\left(\frac{I^{\text{elást}}}{a_0} + m_{e,\text{sup}}^{\text{plást}} + m_{e,\text{inf}}^{\text{plást}}\right)
+\tag{2.12}
+$$
+:::
+
+**Condición geométrica**: $a_1 + a_2 = c$.
+
+Son tres ecuaciones con tres incógnitas ($a_0$, $a_1$, $a_2$) para un $M_{ep}$ dado. En general no tienen solución cerrada: se resuelven por tanteo o numéricamente, que es lo que hace el interactivo 1.
+
+::: {.errata}
+**Corrección.** En las diapositivas, los límites de los momentos estáticos del periodo elástico aparecían como $c/1$ y $c/2$; deben ser $c_1$ y $c_2$. Y la diapositiva de $M_p$ en secciones disimétricas se titulaba «momento elástoplástico».
+:::
+
+## 2.4 Curva momento-curvatura
+
+Por la hipótesis de Navier, el núcleo elástico se acaba donde la deformación vale $\varepsilon_f$: $\chi\,a_0 = \varepsilon_f$. Cuanto mayor es la curvatura, menor es el núcleo. En la sección rectangular, con $\chi_e = \varepsilon_f/(c/2)$ la curvatura de primera plastificación, $c_1/c = \chi_e/\chi$, y la expresión del desarrollo anterior queda [@ehu_tema6; @gavin2015]:
+
+::: {.ec-clave}
+$$
+\frac{M}{M_e} = \begin{cases} \dfrac{\chi}{\chi_e} & \chi \le \chi_e\\[8pt]
+\dfrac32 - \dfrac12\left(\dfrac{\chi_e}{\chi}\right)^2 & \chi > \chi_e \end{cases}
+\tag{2.13}
+$$
+:::
+
+El momento tiende **asintóticamente** a $M_p = 1{,}5\,M_e$: la rótula plástica es el límite de curvatura infinita. Con $\chi = 3\chi_e$ ya se alcanza el 96 % de $M_p$. Por eso en el cálculo de estructuras la curva se simplifica a una **bilineal** (elástica hasta $M_p$ y horizontal) o a una **rígido-plástica** [@rus2008]. En la doble T la aproximación bilineal es muy buena, porque $M_e$ ya está cerca de $M_p$.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Plastificación de la sección en flexión pura
+:::
+
+```{ojs}
+//| echo: false
+viewof fp = Inputs.form({
+  tipo: Inputs.select(Object.keys(SECCIONES), {label: "Sección"}),
+  m: Inputs.range([0, 1], {step: 0.005, value: 0.85, label: tex`M/M_p`}),
+  fy: Inputs.select([235, 275, 355], {value: 275, label: tex`\sigma_f\ (\text{MPa})`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const sec = SECCIONES[fp.tipo]();
+  const mat = {E: ACERO.E, fy: fp.fy};
+  const p = propiedades(sec);
+  const Me = mat.fy * p.Wel, Mp = mat.fy * p.Wpl;
+  const M = Math.min(fp.m, 0.99999) * Mp;
+  const est = estado(sec, mat, M, 0, p);
+  const fase = est.fase.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return html`<div>${html([dibujoEstado(sec, est, mat)])}
+  <table class="tabla-res">
+  <tr><th>Momento elástico M<sub>e</sub> = σ<sub>f</sub>W<sub>el</sub></th><td class="num">${nc(kNm(Me), 2)} kN·m</td></tr>
+  <tr><th>Momento plástico M<sub>p</sub> = σ<sub>f</sub>W<sub>pl</sub></th><td class="num">${nc(kNm(Mp), 2)} kN·m</td></tr>
+  <tr><th>Coeficiente de forma λ = M<sub>p</sub>/M<sub>e</sub></th><td class="num"><b>${nc(p.lambda, 3)}</b></td></tr>
+  <tr><th>Momento actual M</th><td class="num">${nc(kNm(M), 2)} kN·m = ${nc(M / Me, 3)}·M<sub>e</sub></td></tr>
+  <tr><th>Curvatura χ/χ<sub>e</sub></th><td class="num">${nc(est.chiRel, 2)}</td></tr>
+  <tr><th>Fibra neutra elástica (por G), desde abajo</th><td class="num">${nc(p.yG, 1)} mm</td></tr>
+  <tr><th>Fibra neutra plástica, desde abajo</th><td class="num">${nc(p.yP, 1)} mm</td></tr>
+  <tr><th>Fibra neutra actual, desde abajo</th><td class="num"><b>${nc(est.yn, 1)} mm</b></td></tr>
+  </table>
+  <p><span class="fase fase-${fase}">${est.fase}</span> ${est.fase === "elastoplástica" ? ` Núcleo elástico entre y = ${nc(Math.max(0, est.yLim[0]), 1)} y ${nc(Math.min(sec.h, est.yLim[1]), 1)} mm.` : ""}</p>
+  <p class="nota-fuente">Con las secciones disimétricas (T, T invertida, doble T disimétrica, triangular) observa cómo la fibra neutra se desplaza desde G hasta la fibra neutra plástica al aumentar M.</p></div>`;
+}
+```
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Curvas momento-curvatura
+:::
+
+```{ojs}
+//| echo: false
+viewof mc = Inputs.checkbox(Object.keys(SECCIONES), {value: ["Rectangular 100×200", "Doble T 150×300 (tipo IPE 300)", "Circular Ø250", "Triangular 200×250"], label: "Secciones"})
+viewof mcNorm = Inputs.radio(["M/Me", "M/Mp"], {value: "M/Me", label: "Eje vertical"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const datos = [];
+  for (const nombre of mc) {
+    const sec = SECCIONES[nombre](), p = propiedades(sec);
+    const Me = ACERO.fy * p.Wel, Mp = ACERO.fy * p.Wpl;
+    for (const q of curvaMomentoCurvatura(sec, ACERO, 0, 8, 160, p))
+      datos.push({sec: nombre.split(" (")[0], x: q.chiRel, y: q.M / (mcNorm === "M/Me" ? Me : Mp)});
+  }
+  return Plot.plot({
+    width: 640, height: 340, marginLeft: 50, color: {legend: true},
+    x: {label: "χ/χe (curvatura relativa a la de primera plastificación)"}, y: {label: mcNorm, domain: [0, mcNorm === "M/Me" ? 2.5 : 1.05]},
+    marks: [Plot.ruleY([0]), Plot.ruleX([0]), Plot.ruleX([1], {stroke: COLOR.suave, strokeDasharray: "3 3"}),
+      Plot.line(datos, {x: "x", y: "y", stroke: "sec", strokeWidth: 2})]
+  });
+}
+```
+
+Con «M/Me», cada curva tiende a su coeficiente de forma λ. Con «M/Mp», todas tienden a 1, y se ve qué secciones llegan antes a la plastificación completa.
+:::
+
+## Cálculo con código
+
+Deducción simbólica de la sección rectangular y tabla de coeficientes de forma con un integrador numérico propio, independiente del de los interactivos:
+
+```{python}
+import numpy as np
+import sympy as sp
+
+# --- Sección rectangular b×c con sympy ---------------------------------
+b, c, c1, y, sf = sp.symbols("b c c_1 y sigma_f", positive=True)
+Me = sp.integrate(2*y/c*sf*b*y, (y, -c/2, c/2))                       # (2.3)
+Mp = 2*sf*sp.integrate(b*y, (y, 0, c/2))                               # (2.4)
+Mep = 2*sf*(sp.integrate(b*y**2, (y, -c1/2, c1/2))/c1 + sp.integrate(b*y, (y, c1/2, c/2)))  # (2.5)
+print("Me  =", sp.factor(Me))
+print("Mp  =", sp.factor(Mp))
+print("λ   =", sp.simplify(Mp/Me))
+print("Mep/Mp =", sp.simplify(Mep/Mp))
+
+# --- Coeficientes de forma con integración numérica por franjas ---------
+def propiedades(ancho, h, n=20000):
+    """ancho(y) para y de 0 a h; devuelve (Wel, Wpl, λ, yG, yP)."""
+    y = (np.arange(n) + 0.5) * h / n
+    dA = ancho(y) * h / n
+    A = dA.sum(); yG = (y*dA).sum()/A
+    I = ((y - yG)**2 * dA).sum()
+    yP = y[np.searchsorted(np.cumsum(dA), A/2)]          # fibra neutra plástica
+    Wel = I / max(yG, h - yG)
+    Wpl = (np.abs(y - yP) * dA).sum()
+    return Wel, Wpl, Wpl/Wel, yG, yP
+
+D = 250.0
+secciones = {
+    "rectangular 100×200": (lambda y: np.full_like(y, 100.0), 200),
+    "circular Ø250": (lambda y: 2*np.sqrt(np.maximum(0, (D/2)**2 - (y - D/2)**2)), D),
+    "triangular 200×250": (lambda y: 200*(1 - y/250), 250),
+    "rombo 200×250": (lambda y: 200*(1 - np.abs(y - 125)/125), 250),
+    "doble T 150×300": (lambda y: np.where((y < 10.7) | (y > 300 - 10.7), 150, 7.1), 300),
+    "T 200×300": (lambda y: np.where(y > 280, 200, 10), 300),
+}
+print(f"\n{'sección':22s} {'Wel (cm³)':>10s} {'Wpl (cm³)':>10s} {'λ':>7s} {'yG (mm)':>8s} {'yP (mm)':>8s}")
+for nombre, (f, h) in secciones.items():
+    Wel, Wpl, lam, yG, yP = propiedades(f, h)
+    print(f"{nombre:22s} {Wel/1e3:10.1f} {Wpl/1e3:10.1f} {lam:7.3f} {yG:8.1f} {yP:8.1f}")
+print(f"\ncircular, valor exacto 16/(3π) = {16/(3*np.pi):.4f}")
+```
+
+## Cuestionario resuelto
+
+**1.** Calcula $M_e$, $M_p$ y $\lambda$ de una sección rectangular de 100 × 200 mm de acero S275.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$W_{el} = bc^2/6 = 100 \cdot 200^2/6 = 666\,667$ mm³ y $M_e = 275 \cdot 666\,667 = 183{,}3 \cdot 10^6$ N·mm $= 183{,}3$ kN·m.
+
+$W_{pl} = bc^2/4 = 1\,000\,000$ mm³ y $M_p = 275$ kN·m. $\lambda = 275/183{,}3 = 1{,}5$.
+:::
+
+**2.** ¿Qué momento actúa sobre esa sección cuando el núcleo elástico mide la mitad del canto? ¿Y con qué curvatura?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con $c_1/c = 1/2$: $M_{ep} = M_p[1 - \tfrac13 \cdot \tfrac14] = \tfrac{11}{12}M_p = 252{,}1$ kN·m $= 1{,}375\,M_e$. La curvatura es $\chi = \chi_e \cdot c/c_1 = 2\chi_e$, y (2.13) da lo mismo: $1{,}5 - 0{,}5/4 = 1{,}375$ ✓.
+:::
+
+**3.** ¿Por qué la doble T tiene un coeficiente de forma menor que la rectangular?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque casi toda su área está en las alas, lejos de la fibra neutra, y ya trabaja a una tensión cercana a $\sigma_f$ cuando se alcanza $M_e$. Al plastificar, solo gana lo que aporta el alma, que es poco. En la rectangular, en cambio, mucho material cerca de la fibra neutra trabaja muy por debajo de $\sigma_f$ en régimen elástico.
+:::
+
+**4.** En una sección en T con el ala de 200 × 20 mm y el alma de 10 × 280 mm, ¿dónde está la fibra neutra plástica?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Área del ala: 4000 mm². Área del alma: 2800 mm². Total: 6800 mm²; la mitad, 3400 mm². Como el alma solo tiene 2800 mm², la fibra neutra plástica corta el ala: $2800 + 200\,(y_P - 280) = 3400$, así que $y_P = 283$ mm desde la fibra inferior: 3 mm por encima del arranque del ala, dentro de ella. El centro de gravedad está en $y_G = (2800 \cdot 140 + 4000 \cdot 290)/6800 = 228{,}2$ mm: la fibra neutra sube 55 mm al plastificar.
+:::
+
+**5.** ¿Por qué en las secciones disimétricas la fibra neutra se desplaza durante la plastificación?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque la fibra neutra la fija la igualdad de volúmenes de tracciones y compresiones. En régimen elástico eso equivale a igualar **momentos estáticos** (pasa por G, (2.7)); en régimen plástico, a igualar **áreas** (2.9). En una sección disimétrica las dos líneas son distintas y, durante el periodo elastoplástico, la fibra neutra pasa de una a otra.
+:::
+
+**6.** ¿Qué curvatura hace falta en una sección rectangular para alcanzar el 99 % de $M_p$?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$M/M_e = 0{,}99 \cdot 1{,}5 = 1{,}485 = 1{,}5 - 0{,}5(\chi_e/\chi)^2$, de donde $(\chi_e/\chi)^2 = 0{,}03$ y $\chi = 5{,}77\,\chi_e$. La plastificación completa solo se alcanza en el límite de curvatura infinita.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se genera una sección en T nueva (ala arriba). La resolución a mano se contrasta con el motor numérico de los interactivos (✓ o ✗).
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioT();
+  return html`<div class="ejercicio">
+  <p>Una sección en T tiene un ala de ${e.B} × ${e.tf} mm y un canto total de ${e.h} mm, con alma de ${e.tw} mm de espesor. El acero tiene σ<sub>f</sub> = ${e.fy} MPa. Calcula el momento elástico, el momento plástico y el coeficiente de forma para un flector que comprime el ala.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Centro de gravedad</b> (desde la fibra inferior). Alma: ${nc(e.Aw, 0)} mm² con su centro a ${nc((e.h - e.tf) / 2, 1)} mm; ala: ${nc(e.Af, 0)} mm² a ${nc(e.h - e.tf / 2, 1)} mm.</p>`,
+    tex.block`y_G = \frac{${nt(e.Aw, 0)}\cdot${nt((e.h - e.tf) / 2, 1)} + ${nt(e.Af, 0)}\cdot${nt(e.h - e.tf / 2, 1)}}{${nt(e.A, 0)}} = ${nt(e.yG, 2)}\ \text{mm}`,
+    html`<p><b>2. Inercia y momento elástico</b> (Steiner). La fibra más alejada está a ${nc(e.cMax, 2)} mm de G (${e.cMax === e.yG ? "la inferior" : "la superior"}):</p>`,
+    tex.block`I = ${nt(e.I / 1e4, 1)}\ \text{cm}^4,\qquad W_{el} = \frac{I}{c_{\max}} = ${nt(e.Wel / 1e3, 1)}\ \text{cm}^3,\qquad M_e = \sigma_f W_{el} = ${nt(kNm(e.Me), 2)}\ \text{kN}\cdot\text{m}`,
+    html`<p><b>3. Fibra neutra plástica</b>: deja ${nc(e.A / 2, 0)} mm² a cada lado. El alma tiene ${nc(e.Aw, 0)} mm², así que la fibra neutra plástica está en ${e.enAlma ? "el alma" : "el ala"}:</p>`,
+    e.enAlma ? tex.block`${nt(e.tw, 0)}\,y_P = ${nt(e.A / 2, 0)} \;\Rightarrow\; y_P = ${nt(e.yP, 2)}\ \text{mm}`
+             : tex.block`${nt(e.Aw, 0)} + ${nt(e.B, 0)}\,(y_P - ${nt(e.h - e.tf, 0)}) = ${nt(e.A / 2, 0)} \;\Rightarrow\; y_P = ${nt(e.yP, 2)}\ \text{mm}`,
+    html`<p><b>4. Momento plástico</b>: suma de los momentos estáticos de las dos mitades respecto a la fibra neutra plástica (2.10):</p>`,
+    tex.block`W_{pl} = ${nt(e.Wpl / 1e3, 1)}\ \text{cm}^3,\qquad M_p = \sigma_f W_{pl} = ${nt(kNm(e.Mp), 2)}\ \text{kN}\cdot\text{m},\qquad \lambda = \frac{M_p}{M_e} = ${nt(e.lambda, 3)}`,
+    html`<p>Comprobación con la integración numérica del motor (área, G, inercia, fibra neutra plástica y W<sub>pl</sub>) ${ok(e.ok)}. Puedes ver el proceso en el interactivo 1 eligiendo una sección en T.</p>`)}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En flexión pura, el momento elástico Me es el que…",
+  ["plastifica toda la sección", "plastifica la fibra más alejada de la fibra neutra", "anula la tensión en la fibra neutra", "produce una curvatura infinita"], 1,
+  "Es el inicio de la plastificación (2.3), (2.8).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El momento plástico de una sección simétrica vale…",
+  ["σf · I/(c/2)", "2σf · me, con me el momento estático de media sección", "σf · Ω · c", "1,5 σf W para cualquier sección"], 1,
+  "Mp = 2σf me = σf Wpl (2.4).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "La fibra neutra plástica de una sección disimétrica…",
+  ["pasa por el centro de gravedad", "divide la sección en dos partes de igual área", "coincide con la fibra más alejada", "divide la sección en dos partes de igual inercia"], 1,
+  "Igualdad de volúmenes con |σ| = σf → igualdad de áreas (2.9).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "El coeficiente de forma de la sección rectangular es…",
+  ["1,15", "1,5", "1,7", "2,0"], 1,
+  "Wpl/Wel = (bc²/4)/(bc²/6) = 1,5.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "¿Qué sección tiene el menor coeficiente de forma?",
+  ["triangular", "circular maciza", "rectangular", "doble T"], 3,
+  "En la doble T casi todo el material está en las alas: λ ≈ 1,1–1,2.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "En la curva momento-curvatura de una sección rectangular, al crecer χ…",
+  ["M crece linealmente sin límite", "M tiende asintóticamente a Mp = 1,5 Me", "M alcanza Mp en χ = 1,5 χe", "M disminuye tras Me"], 1,
+  "M/Me = 1,5 − 0,5(χe/χ)² (2.13): Mp es el límite de curvatura infinita.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
+
+## Para saber más
+
+El cálculo de $M_p$ como par de las resultantes de las dos mitades de igual área está explicado con ejemplos en Gavin (2015). La curva momento-curvatura de la sección rectangular y los coeficientes de forma habituales están en el tema 6 de la UPV/EHU y en Rus (2008).
