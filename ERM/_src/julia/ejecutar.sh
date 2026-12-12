@@ -3,7 +3,7 @@
 # Uso: ./ejecutar.sh   (desde ERM/_src/julia; necesita julia en el PATH)
 set -euo pipefail
 cd "$(dirname "$0")"
-for f in [0-9]*.jl; do
+for f in *.jl; do
   echo "Ejecutando $f"
   julia --startup-file=no "$f" > "salidas/${f%.jl}.txt"
 done

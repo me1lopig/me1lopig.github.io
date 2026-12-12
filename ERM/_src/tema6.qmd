@@ -1,0 +1,803 @@
+---
+title: "Tema 6. Teoremas energéticos"
+subtitle: "Elasticidad y Resistencia de Materiales"
+description: "Trabajo de las fuerzas exteriores (Clapeyron), energía interna de deformación, energía de distorsión, teoremas de reciprocidad de Betti y Maxwell, teorema de Castigliano, trabajo mínimo (Menabrea) y principio de los trabajos virtuales."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador, svgDesdeTexto, marcadorFlecha} from "./ojs/comun.js"
+import {flechaBiapoyada, energiaEspecifica, voladizo, energiaApoyada, reaccionMenabrea, ejercicioVoladizo} from "./ojs/energia.js"
+import {MATERIALES} from "./ojs/hooke.js"
+import {fmt, fmtT, num, par, signo} from "./ojs/erm.js"
+Plotly = require("https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js")
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A calcular el **trabajo** de las cargas y la **energía** que almacena un sólido al deformarse, y a separarla en una parte de **volumen** y otra de **forma** (distorsión), que será clave en el Tema 7. Con ellas se obtienen herramientas muy potentes para estructuras: los teoremas de **reciprocidad** (Betti y Maxwell), **Castigliano**, el **trabajo mínimo** para hiperestáticos y el **principio de los trabajos virtuales**.
+:::
+
+## 6.1 Trabajo de las fuerzas exteriores
+
+El trabajo de una fuerza $\vec F$ cuyo punto de aplicación se desplaza $\overrightarrow{dr}$ es:
+
+$$
+dW_{fext} = \vec F\cdot\overrightarrow{dr} = F\,ds\,\cos\theta,\qquad |\overrightarrow{dr}| = ds
+\tag{6.1}
+$$
+
+Si la fuerza y el desplazamiento tienen la misma dirección:
+
+$$
+dW_{fext} = F\,ds \;\rightarrow\; W_{fext} = \int F\,ds
+\tag{6.2}
+$$
+
+Sea un sólido en equilibrio con cargas $P_1, P_2, \dots, P_n$ que producen en sus puntos de aplicación desplazamientos $\Delta_1, \Delta_2, \dots, \Delta_n$. La proyección de cada desplazamiento sobre la dirección de su fuerza es el **desplazamiento eficaz** $d_i$.
+
+![Figura 6.2. Sólido deformable con cargas aplicadas y desplazamientos eficaces.](figuras/t6/fig-6-2-solido.png){.figura-original fig-align="center" width="55%"}
+
+Se admiten estas **hipótesis**:
+
+- el sólido está apoyado de forma que no puede moverse como sólido rígido;
+- las cargas se aplican **estáticamente**, creciendo lentamente desde cero, sin aceleraciones ni energía cinética;
+- no hay rozamientos en los apoyos;
+- el material cumple la ley de **Hooke**, con pequeñas deformaciones y desplazamientos, de modo que vale el **principio de superposición**.
+
+Así, todo el trabajo de las fuerzas exteriores se transforma en **energía interna de deformación** $U$ (energía potencial elástica):
+
+::: {.ec-clave}
+$$
+W_{fext} = U
+\tag{6.3}
+$$
+:::
+
+Como el trabajo exterior solo depende de los estados inicial y final, no del orden de aplicación de las cargas, la energía interna también es una **magnitud conservativa**.
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: fórmula de Clapeyron (6.4)–(6.7)
+
+Se carga el sólido de forma proporcional: en un estado intermedio las cargas valen $\rho P_i$, con $\rho$ entre 0 y 1 (6.4). Por Hooke, los desplazamientos eficaces valen $\rho\,d_i$ (6.5).
+
+![Figura 6.3. Estados intermedios de carga y desplazamiento.](figuras/t6/fig-6-3-carga.png){.figura-original fig-align="center" width="42%"}
+
+El trabajo elemental es:
+
+$$
+dW_{fext} = \sum_i \rho P_i\,d(\rho d_i) = \sum_i \rho P_i\,d_i\,d\rho = \left(\sum_i P_i\,d_i\right)\rho\,d\rho
+\tag{6.6}
+$$
+
+e integrando entre $\rho = 0$ y $\rho = 1$, con $\int_0^1\rho\,d\rho = \tfrac12$, se obtiene (6.7). Geométricamente, el trabajo de cada carga es el **área del triángulo** $OBB'$ de la figura 6.3.
+:::
+
+::: {.ec-clave}
+$$
+W_{fext} = \sum_{i=1}^{n}\frac12\,P_i\,d_i
+\tag{6.7}
+$$
+:::
+
+Es la **fórmula de Clapeyron**. Para pares, $P_i\,d_i$ se sustituye por $M_i\,\theta_i$; en torsión, por ejemplo, $U = \tfrac12 M_T\,\varphi$. Con fuerzas de volumen y de superficie:
+
+$$
+W_{fext} = \sum_{i=1}^{n}\frac12 P_i\,d_i + \frac12\iiint_V \vec f_v\cdot\vec u\,dV + \frac12\iint_\Omega \vec f_\Omega\cdot\vec u\,dA
+\tag{6.8}
+$$
+
+::: {.callout-warning}
+## El trabajo NO cumple el principio de superposición
+
+$W_{fext}$ es una función **cuadrática** de las cargas. El trabajo de dos cargas juntas no es la suma de los trabajos de cada una por separado, porque al aplicar la segunda, la primera (que ya está aplicada) hace un **trabajo adicional** sobre los desplazamientos que produce la segunda. Por ejemplo, si duplicas una carga, el trabajo se multiplica por **cuatro**.
+:::
+
+## 6.2 Energía interna de deformación
+
+La energía de todo el sólido es la suma de las energías almacenadas en cada entorno cúbico. Las fuerzas de volumen hacen un trabajo despreciable (infinitésimo de cuarto orden); solo cuentan las fuerzas elásticas en las caras (tercer orden).
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: trabajo de las fuerzas en las caras del cubo (6.9)–(6.15)
+
+En las caras ABCD y EFGH (perpendiculares a $x$) actúan $\sigma_x\,dy\,dz$, $\tau_{xy}\,dy\,dz$ y $\tau_{xz}\,dy\,dz$. Su trabajo, con el factor $\tfrac12$ de Clapeyron, es:
+
+$$
+\tfrac12\sigma_x(u' - u)\,dy\,dz,\qquad \tfrac12\tau_{xy}(v' - v)\,dy\,dz,\qquad \tfrac12\tau_{xz}(w' - w)\,dy\,dz
+\tag{6.9}
+$$
+
+Los desplazamientos relativos entre caras son (3.2)–(3.3) en el espacio (6.10). Entre esas dos caras solo varía $x$ ($dy = dz = 0$):
+
+$$
+u' - u = \frac{\partial u}{\partial x}dx,\qquad v' - v = \frac{\partial v}{\partial x}dx,\qquad w' - w = \frac{\partial w}{\partial x}dx
+\tag{6.11}
+$$
+
+$$
+\frac12\left(\sigma_x\frac{\partial u}{\partial x} + \tau_{xy}\frac{\partial v}{\partial x} + \tau_{xz}\frac{\partial w}{\partial x}\right)dx\,dy\,dz
+\tag{6.12}
+$$
+
+Del mismo modo para las caras perpendiculares a $y$ (6.13) y a $z$ (6.14). Sumando y agrupando:
+
+$$
+dW_{fext} = \frac12\left[\sigma_x\frac{\partial u}{\partial x} + \sigma_y\frac{\partial v}{\partial y} + \sigma_z\frac{\partial w}{\partial z}
++ \tau_{xy}\left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)
++ \tau_{xz}\left(\frac{\partial w}{\partial x} + \frac{\partial u}{\partial z}\right)
++ \tau_{yz}\left(\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right)\right]dx\,dy\,dz
+\tag{6.15}
+$$
+
+Los paréntesis son exactamente las deformaciones (3.6), (3.11) y (3.12).
+:::
+
+$$
+dU = \frac12\left[\sigma_x\varepsilon_x + \sigma_y\varepsilon_y + \sigma_z\varepsilon_z + \tau_{xy}\gamma_{xy} + \tau_{xz}\gamma_{xz} + \tau_{yz}\gamma_{yz}\right]dx\,dy\,dz
+\tag{6.16}
+$$
+
+::: {.ec-clave}
+$$
+U = \frac12\iiint_V \sigma_{ij}\,\varepsilon_{ij}\,dV,\qquad
+U_0 = \frac{dU}{dV} = \frac12\left(\sigma_x\varepsilon_x + \sigma_y\varepsilon_y + \sigma_z\varepsilon_z + \tau_{xy}\gamma_{xy} + \tau_{xz}\gamma_{xz} + \tau_{yz}\gamma_{yz}\right)
+\tag{6.17–6.18}
+$$
+:::
+
+$U_0$ es la **energía específica** (por unidad de volumen). En ejes principales:
+
+$$
+U_0 = \frac12\left(\sigma_1\varepsilon_1 + \sigma_2\varepsilon_2 + \sigma_3\varepsilon_3\right)
+\tag{6.19–6.20}
+$$
+
+En función solo de las **tensiones** (con Hooke, 5.3):
+
+::: {.ec-clave}
+$$
+U_0 = \frac{1}{2E}\left[\sigma_x^2 + \sigma_y^2 + \sigma_z^2 - 2\nu(\sigma_x\sigma_y + \sigma_y\sigma_z + \sigma_x\sigma_z)\right] + \frac{1}{2G}\left(\tau_{xy}^2 + \tau_{xz}^2 + \tau_{yz}^2\right)
+\tag{6.22}
+$$
+:::
+
+$$
+U_0 = \frac{1}{2E}\left[\sigma_1^2 + \sigma_2^2 + \sigma_3^2 - 2\nu(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3)\right]
+\tag{6.23}
+$$
+
+En función solo de las **deformaciones** (con Lamé, 5.13):
+
+$$
+U_0 = \frac12\lambda\,e_v^2 + G(\varepsilon_x^2 + \varepsilon_y^2 + \varepsilon_z^2) + \frac12 G(\gamma_{xy}^2 + \gamma_{xz}^2 + \gamma_{yz}^2)
+\tag{6.25}
+$$
+$$
+U_0 = \frac12\lambda\,e_v^2 + G(\varepsilon_1^2 + \varepsilon_2^2 + \varepsilon_3^2)
+\tag{6.26}
+$$
+
+En tensión plana ($\sigma_z = \tau_{xz} = \tau_{yz} = 0$):
+
+$$
+U = \iint_\Omega\left[\frac{1}{2E}\left(\sigma_x^2 + \sigma_y^2 - 2\nu\sigma_x\sigma_y\right) + \frac{1}{2G}\tau_{xy}^2\right]dx\,dy
+\tag{6.27}
+$$
+
+**$U_0$ es un potencial.** Derivando respecto a una tensión se obtiene la deformación correspondiente, y al revés:
+
+$$
+\frac{\partial U_0}{\partial\sigma_x} = \frac1E\left[\sigma_x - \nu(\sigma_y + \sigma_z)\right] = \varepsilon_x,\quad
+\frac{\partial U_0}{\partial\tau_{xy}} = \frac{\tau_{xy}}{G} = \gamma_{xy},\quad
+\frac{\partial U_0}{\partial\varepsilon_x} = \lambda\,e_v + 2G\varepsilon_x = \sigma_x,\quad
+\frac{\partial U_0}{\partial\gamma_{xy}} = G\,\gamma_{xy} = \tau_{xy}
+$$
+
+### Energía de cambio de volumen y energía de distorsión
+
+Como en el Tema 4, el tensor de tensiones se descompone en una parte esférica, con $\sigma_{oct} = \frac{\sigma_x + \sigma_y + \sigma_z}{3}$, y otra desviadora:
+
+$$
+[T] = \underbrace{\begin{pmatrix}\sigma_{oct} & 0 & 0\\ 0 & \sigma_{oct} & 0\\ 0 & 0 & \sigma_{oct}\end{pmatrix}}_{(a)}
++ \underbrace{\begin{pmatrix}\sigma_x - \sigma_{oct} & \tau_{xy} & \tau_{xz}\\ \tau_{xy} & \sigma_y - \sigma_{oct} & \tau_{yz}\\ \tau_{xz} & \tau_{yz} & \sigma_z - \sigma_{oct}\end{pmatrix}}_{(b)}
+\tag{6.28}
+$$
+
+La parte (a) solo cambia el volumen; la (b) tiene traza nula, así que $e_v = \frac{1 - 2\nu}{E}\cdot 0 = 0$ y solo cambia la forma. La energía se separa en dos:
+
+$$
+U_0 = U_0^{vol} + U_0^{for}
+\tag{6.29}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: energía de volumen y de distorsión
+
+Llevando $\sigma_1 = \sigma_2 = \sigma_3 = \sigma_{oct}$ a (6.23):
+
+$$
+U_0^{vol} = \frac{1}{2E}\left[3\sigma_{oct}^2 - 6\nu\,\sigma_{oct}^2\right] = \frac{3(1 - 2\nu)}{2E}\sigma_{oct}^2 = \frac{1 - 2\nu}{6E}(\sigma_1 + \sigma_2 + \sigma_3)^2
+$$
+
+y por diferencia, $U_0^{for} = U_0 - U_0^{vol}$:
+
+$$
+U_0^{for} = \frac{1}{2E}\left[\sigma_1^2 + \sigma_2^2 + \sigma_3^2 - 2\nu(\sigma_1\sigma_2 + \sigma_2\sigma_3 + \sigma_3\sigma_1)\right] - \frac{1 - 2\nu}{6E}(\sigma_1 + \sigma_2 + \sigma_3)^2
+$$
+
+Desarrollando el cuadrado y agrupando se obtiene (6.30). La comprobación simbólica está en el código de Python.
+:::
+
+::: {.ec-clave}
+$$
+U_0^{vol} = \frac{1 - 2\nu}{6E}(\sigma_1 + \sigma_2 + \sigma_3)^2,\qquad
+U_0^{for} = \frac{1 + \nu}{6E}\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right]
+\tag{6.30}
+$$
+$$
+U_0^{for} = \frac{1 + \nu}{6E}\left[(\sigma_x - \sigma_y)^2 + (\sigma_y - \sigma_z)^2 + (\sigma_z - \sigma_x)^2\right] + \frac{1}{2G}\left(\tau_{xy}^2 + \tau_{xz}^2 + \tau_{yz}^2\right)
+\tag{6.31}
+$$
+:::
+
+La $U_0^{for}$ es la **energía elástica de distorsión**: la base del criterio de **von Mises** (Tema 7). Dos casos extremos:
+
+- **Estado hidrostático** ($\sigma_1 = \sigma_2 = \sigma_3 = \sigma$): $U_0^{vol} = \frac32\frac{1 - 2\nu}{E}\sigma^2$ y $U_0^{for} = 0$. No hay distorsión.
+- **Cortadura pura** ($\sigma_x = \sigma_y = \sigma_z = 0$ y $\tau_{xy} = \tau_{xz} = \tau_{yz} = \tau$): $U_0^{vol} = 0$ y $U_0^{for} = \frac{3(1 + \nu)}{E}\tau^2$. Todo es distorsión.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Energía específica: parte de volumen y parte de forma
+:::
+
+```{ojs}
+//| echo: false
+viewof matE = Inputs.select(Object.keys(MATERIALES).filter((k) => !k.startsWith("Caucho")), {value: "Acero", label: "Material"})
+viewof sE = Inputs.form({
+  sx: Inputs.range([-300, 300], {step: 10, value: 150, label: tex`\sigma_x`}),
+  sy: Inputs.range([-300, 300], {step: 10, value: 50, label: tex`\sigma_y`}),
+  sz: Inputs.range([-300, 300], {step: 10, value: 0, label: tex`\sigma_z`}),
+  txy: Inputs.range([-150, 150], {step: 10, value: 60, label: tex`\tau_{xy}`}),
+  txz: Inputs.range([-150, 150], {step: 10, value: 0, label: tex`\tau_{xz}`}),
+  tyz: Inputs.range([-150, 150], {step: 10, value: 0, label: tex`\tau_{yz}`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const {E, nu} = MATERIALES[matE];
+  const r = energiaEspecifica(sE, E, nu);
+  const kJ = (x) => x * 1000;        // MPa = MJ/m³ → kJ/m³
+  const tot = Math.max(r.U0, 1e-12);
+  const barra = `<div style="display:flex;height:26px;border-radius:6px;overflow:hidden;max-width:560px;border:1px solid #ccc">
+    <div style="width:${100 * r.Uvol / tot}%;background:#1f6fb2"></div><div style="width:${100 * r.Ufor / tot}%;background:#c0392b"></div></div>`;
+  const div = document.createElement("div");
+  div.innerHTML = `<p><b>U₀ = ${fmt(kJ(r.U0), 2)} kJ/m³</b> &nbsp;=&nbsp;
+    <span style="color:#1f6fb2">U₀<sup>vol</sup> = ${fmt(kJ(r.Uvol), 2)}</span> &nbsp;+&nbsp;
+    <span style="color:#c0392b">U₀<sup>for</sup> = ${fmt(kJ(r.Ufor), 2)}</span> kJ/m³
+    &nbsp;(${fmt(100 * r.Ufor / tot, 1)} % de distorsión)</p>${barra}`;
+  return div;
+}
+```
+
+<small>Azul: energía de cambio de volumen. Rojo: energía de distorsión (cambio de forma). Prueba $\sigma_x = \sigma_y = \sigma_z$ sin tangenciales: toda la energía es de volumen. Con solo tangenciales, toda es de distorsión. Las unidades salen solas: 1 MPa = 1 MJ/m³.</small>
+:::
+
+Para una barra con una solicitación general, sumando la energía de cada esfuerzo:
+
+$$
+U = \frac12\int_0^L\frac{N^2\,dx}{E\,\Omega} + \frac12\int_0^L\frac{M_z^2\,dx}{E\,I_z} + \frac12\int_0^L\frac{T_y^2\,dx}{G\,\Omega_1} + \frac12\int_0^L\frac{M_T^2\,dx}{G\,I_T}
+\tag{6.32}
+$$
+
+(6.32) no sale de superponer efectos, porque la energía es cuadrática. Se puede sumar porque, en una barra, los distintos esfuerzos no hacen trabajo sobre las deformaciones de los otros.
+
+## 6.3 Teorema de reciprocidad
+
+Sobre un sólido sin movimiento de sólido rígido actúan dos cargas: $P_i$ en el punto $i$ y $P_j$ en el punto $j$. Se define el **coeficiente de flexibilidad** $f_{ij}$ como el desplazamiento eficaz en $i$ producido por una **carga unidad** en $j$.
+
+![Figura 6.6. Teorema de reciprocidad: estado (a) con las dos cargas.](figuras/t6/fig-6-6-reciprocidad.png){.figura-original fig-align="center" width="42%"}
+
+Si se aplica primero $P_i$ y después $P_j$:
+
+$$
+W_{fext}^{(1)} = \frac12 P_i f_{ii} P_i + \frac12 P_j f_{jj} P_j + P_i\,f_{ij}\,P_j
+\tag{6.33}
+$$
+
+El último término es el **trabajo recíproco**: no lleva $\tfrac12$ porque $P_i$ ya tenía su valor final cuando $P_j$ produjo el desplazamiento $f_{ij}P_j$ en $i$. Si se aplican en orden inverso:
+
+$$
+W_{fext}^{(2)} = \frac12 P_j f_{jj} P_j + \frac12 P_i f_{ii} P_i + P_j\,f_{ji}\,P_i
+\tag{6.34}
+$$
+
+Como el trabajo no depende del orden, igualando (6.33) y (6.34) se obtiene el **teorema de Betti**: el trabajo de las fuerzas de un sistema sobre los desplazamientos producidos por otro es igual al trabajo del segundo sobre los desplazamientos producidos por el primero.
+
+::: {.ec-clave}
+$$
+P_i\,f_{ij}\,P_j = P_j\,f_{ji}\,P_i \;\Rightarrow\; \sum P_i\,f_{ij} = \sum P_j\,f_{ji}
+\tag{6.35}
+$$
+$$
+f_{ij} = f_{ji}
+\tag{6.36}
+$$
+:::
+
+(6.36) es el **teorema de Maxwell**: el desplazamiento eficaz en $i$ por una carga unidad en $j$ es igual al desplazamiento eficaz en $j$ por una carga unidad en $i$. Vale también con momentos unidad, y entonces da giros. Estos teoremas se aplican a todo sistema que cumpla el principio de superposición.
+
+Para $n$ cargas:
+
+$$
+d_i = \sum_j f_{ij}\,P_j \quad\Longrightarrow\quad [d] = [F]\cdot[P]
+\tag{6.37–6.39}
+$$
+
+$[F]$ es la **matriz de flexibilidad**, que por (6.36) es **simétrica**.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Betti y Maxwell en una viga biapoyada
+:::
+
+```{ojs}
+//| echo: false
+viewof bm = Inputs.form({
+  a1: Inputs.range([0.5, 9.5], {step: 0.5, value: 3, label: "Posición de P₁ (m)"}),
+  P1: Inputs.range([0, 100], {step: 5, value: 40, label: "P₁ (kN)"}),
+  a2: Inputs.range([0.5, 9.5], {step: 0.5, value: 7, label: "Posición de P₂ (m)"}),
+  P2: Inputs.range([0, 100], {step: 5, value: 60, label: "P₂ (kN)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const L = 10, EI = 50000;                     // m, kN·m²
+  const {a1, P1, a2, P2} = bm;
+  const f = (x, a) => flechaBiapoyada(x, a, L, EI);
+  const f11 = f(a1, a1), f22 = f(a2, a2), f12 = f(a1, a2), f21 = f(a2, a1);
+  const d1 = f11 * P1 + f12 * P2, d2 = f21 * P1 + f22 * P2;
+  const W12 = 0.5 * P1 * f11 * P1 + 0.5 * P2 * f22 * P2 + P1 * f12 * P2;
+  const W21 = 0.5 * P2 * f22 * P2 + 0.5 * P1 * f11 * P1 + P2 * f21 * P1;
+  // Deformada (ampliada)
+  const W = 620, H = 210, m = 30, k = 1500;
+  const X = (x) => m + (W - 2 * m) * x / L, Y = (y) => 70 + k * y;
+  const pts = Array.from({length: 101}, (_, i) => { const x = L * i / 100; return `${X(x)},${Y(f(x, a1) * P1 + f(x, a2) * P2)}`; }).join(" ");
+  const carga = (a, P, col, et) => P > 0 ? `<line x1="${X(a)}" y1="12" x2="${X(a)}" y2="62" stroke="${col}" stroke-width="2.5" marker-end="url(#m6${col.slice(1)})"/><text x="${X(a) + 5}" y="22" fill="${col}" font-size="13">${et}</text>` : "";
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;font-family:'Source Sans 3',sans-serif">
+    <defs>${marcadorFlecha("#c0392b", "m6c0392b")}${marcadorFlecha("#1f6fb2", "m61f6fb2")}</defs>
+    <line x1="${X(0)}" y1="70" x2="${X(L)}" y2="70" stroke="#bbb" stroke-dasharray="4 3"/>
+    <polygon points="${X(0)},70 ${X(0) - 9},86 ${X(0) + 9},86" fill="none" stroke="#333"/>
+    <polygon points="${X(L)},70 ${X(L) - 9},86 ${X(L) + 9},86" fill="none" stroke="#333"/><line x1="${X(L) - 11}" y1="90" x2="${X(L) + 11}" y2="90" stroke="#333"/>
+    <polyline points="${pts}" fill="none" stroke="#16324f" stroke-width="2.5"/>
+    ${carga(a1, P1, "#c0392b", "P₁")}${carga(a2, P2, "#1f6fb2", "P₂")}
+    <text x="${W - 8}" y="${H - 8}" text-anchor="end" fill="#777" font-size="11">deformada ×${k}, L = 10 m, EI = 5·10⁴ kN·m²</text>
+  </svg>`;
+  const tab = document.createElement("div");
+  tab.innerHTML = `<table class="table table-sm tabla-res" style="max-width:620px"><tbody>
+    <tr><td>Coeficientes de flexibilidad</td><td>f₁₂ = ${fmt(f12 * 1e3, 5)} mm/kN &nbsp; f₂₁ = ${fmt(f21 * 1e3, 5)} mm/kN <b>(Maxwell)</b></td></tr>
+    <tr><td>Flechas bajo las cargas</td><td>d₁ = ${fmt(d1 * 1e3, 3)} mm &nbsp; d₂ = ${fmt(d2 * 1e3, 3)} mm</td></tr>
+    <tr><td>Trabajo recíproco</td><td>P₁·f₁₂·P₂ = ${fmt(P1 * f12 * P2 * 1e3, 3)} &nbsp; P₂·f₂₁·P₁ = ${fmt(P2 * f21 * P1 * 1e3, 3)} kN·mm <b>(Betti)</b></td></tr>
+    <tr><td>W (primero P₁, luego P₂)</td><td>${fmt(W12 * 1e3, 3)} kN·mm</td></tr>
+    <tr><td>W (primero P₂, luego P₁)</td><td>${fmt(W21 * 1e3, 3)} kN·mm &nbsp; = ½(P₁d₁ + P₂d₂) = ${fmt(0.5 * (P1 * d1 + P2 * d2) * 1e3, 3)}</td></tr>
+    </tbody></table>`;
+  const caja = document.createElement("div");
+  caja.append(svgDesdeTexto(svg), tab);
+  return caja;
+}
+```
+
+<small>Las flechas se calculan con las fórmulas clásicas de la viga biapoyada, escritas por separado a cada lado de la carga, **sin imponer** la simetría. Aun así, $f_{12} = f_{21}$ para cualquier posición de las cargas: es el teorema de Maxwell. El trabajo total es el mismo sea cual sea el orden de aplicación.</small>
+:::
+
+## 6.4 Teorema de Castigliano
+
+Con la matriz de flexibilidad, el trabajo de las cargas es una forma cuadrática:
+
+$$
+W_{fext} = \frac12\sum_{i=1}^n P_i\,d_i = \frac12\,[P]^T[F]\,[P]
+\tag{6.40–6.41}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: derivada respecto a $P_i$ (6.42)–(6.46)
+
+Derivando (6.41) respecto a $P_i$ (el vector derivada de $[P]$ es el unitario $e_i$):
+
+$$
+\frac{\partial W_{fext}}{\partial P_i} = \frac12\left[e_i^T[F][P] + [P]^T[F]\,e_i\right]
+= \frac12\left(\sum_j f_{ij}P_j + \sum_j f_{ji}P_j\right)
+\tag{6.42–6.45}
+$$
+
+Por el teorema de Maxwell ($f_{ji} = f_{ij}$), los dos sumatorios son iguales (6.46), y cada uno es $d_i$ según (6.40):
+
+$$
+\frac{\partial W_{fext}}{\partial P_i} = \frac12(d_i + d_i) = d_i
+$$
+
+Con $W_{fext} = U$ (6.3) se obtiene el teorema.
+:::
+
+::: {.ec-clave}
+$$
+d_i = \frac{\partial U}{\partial P_i}
+\tag{6.47}
+$$
+$$
+\theta_i = \frac{\partial U}{\partial M_i}
+\tag{6.48}
+$$
+:::
+
+**Teorema de Castigliano**: el desplazamiento eficaz del punto de aplicación de una carga $P_i$, medido en la dirección de la carga, es igual a la derivada parcial de la energía interna de deformación de todo el sólido respecto a esa carga. Con un momento $M_i$ se obtiene el giro.
+
+::: {.callout-tip}
+## Truco de la carga ficticia
+
+Si quieres el desplazamiento en un punto **donde no hay carga**, aplica allí una carga ficticia $Q$, calcula $\partial U/\partial Q$ y haz después $Q = 0$.
+:::
+
+## 6.5 Sistemas hiperestáticos. Teorema del trabajo mínimo
+
+En un sistema **hiperestático** hay más incógnitas (reacciones) que ecuaciones de la estática. Por ejemplo, una viga continua sobre cinco apoyos tiene grado de hiperestaticidad 3. Se sustituyen los apoyos sobrantes por sus reacciones $X_B$, $X_C$, $X_D$, que pasan a tratarse como cargas:
+
+![Figura 6.11. Viga hiperestática de tercer grado y sistema equivalente.](figuras/t6/fig-6-11-hiperestatica.png){.figura-original fig-align="center" width="80%"}
+
+Como en los apoyos el desplazamiento es nulo, Castigliano da:
+
+::: {.ec-clave}
+$$
+\frac{\partial U}{\partial X_B} = 0,\qquad \frac{\partial U}{\partial X_C} = 0,\qquad \frac{\partial U}{\partial X_D} = 0
+\tag{6.49}
+$$
+:::
+
+**Teorema del trabajo mínimo (Menabrea)**: en un sistema hiperestático, las incógnitas superabundantes toman los valores que hacen **mínima** la energía interna de deformación.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Trabajo mínimo: reacción de una viga empotrada y apoyada
+:::
+
+```{ojs}
+//| echo: false
+viewof mn = Inputs.form({
+  q: Inputs.range([5, 50], {step: 5, value: 20, label: "q (kN/m)"}),
+  L: Inputs.range([2, 10], {step: 0.5, value: 6, label: "L (m)"}),
+  X: Inputs.range([0, 200], {step: 0.5, value: 20, label: "Reacción X (kN)"})
+})
+```
+
+```{ojs}
+//| echo: false
+menDiv = html`<div style="width:100%"></div>`
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const EI = 20000, {q, L, X} = mn;
+  const Xopt = reaccionMenabrea(q, L);
+  const xmax = Math.max(2.2 * Xopt, X * 1.1, 10);
+  const xs = Array.from({length: 201}, (_, i) => xmax * i / 200);
+  const U = (x) => energiaApoyada(x, q, L, EI) * 1000;         // kN·mm
+  Plotly.react(menDiv, [
+    {x: xs, y: xs.map(U), name: "U(X)", line: {color: "#16324f", width: 2.5}},
+    {x: [Xopt], y: [U(Xopt)], mode: "markers+text", text: ["mínimo: X = 3qL/8"], textposition: "top center", marker: {size: 10, color: "#2c7a4b"}, name: "mínimo"},
+    {x: [X], y: [U(X)], mode: "markers", marker: {size: 11, color: "#c0392b"}, name: "X elegido"}
+  ], {
+    height: 330, margin: {l: 60, r: 10, t: 10, b: 45}, showlegend: false, uirevision: "fijo",
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#fff",
+    xaxis: {title: "Reacción en el apoyo X (kN)", gridcolor: "#eee"}, yaxis: {title: "U (kN·mm)", gridcolor: "#eee"}
+  }, {displaylogo: false, responsive: true});
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const EI = 20000, {q, L, X} = mn;
+  const Xopt = reaccionMenabrea(q, L);
+  const h = 1e-4;
+  const dU = (energiaApoyada(X + h, q, L, EI) - energiaApoyada(X - h, q, L, EI)) / (2 * h);   // ∂U/∂X = flecha en el apoyo
+  return tex.block`\begin{gathered}X = ${fmtT(X, 1)}\ \text{kN}\ \Rightarrow\ \frac{\partial U}{\partial X} = ${fmtT(dU * 1000, 3)}\ \text{mm (desplazamiento del apoyo)}\\
+  X_{opt} = \tfrac{3qL}{8} = ${fmtT(Xopt, 2)}\ \text{kN}\end{gathered}`;
+}
+```
+
+<small>Con $M(x) = X\,x - q x^2/2$ (con $x$ medido desde el apoyo), $U(X) = \int_0^L \frac{M^2}{2EI}dx$ es una parábola en $X$. Por Castigliano, su pendiente es el **desplazamiento del apoyo**: hacia arriba si $X$ es demasiado grande y hacia abajo si es pequeño. El apoyo real no se mueve, así que la reacción es la del mínimo: $X = 3qL/8$. EI = 2·10⁴ kN·m².</small>
+:::
+
+## 6.6 Principio de los trabajos virtuales
+
+Un **desplazamiento virtual** es un desplazamiento **imaginario** que se impone arbitrariamente a un sistema; no es el que producen las cargas reales. El trabajo de las fuerzas reales durante un desplazamiento virtual es el **trabajo virtual**. En Estática, para un sólido rígido en equilibrio, el trabajo virtual de todas las fuerzas es nulo. El desplazamiento virtual se toma **muy pequeño**, para que no cambien las líneas de acción de las fuerzas ni la geometría.
+
+En un sólido **deformable** hay que contar también el trabajo virtual de las **fuerzas internas**: las resultantes de esfuerzo (axil, flector, cortante y torsor) que actúan en cada rebanada.
+
+![Figura 6.12. Resultantes de esfuerzos sobre la rebanada.](figuras/t6/fig-6-12-rebanada.png){.figura-original fig-align="center" width="45%"}
+
+A la estructura se le da una deformación virtual **independiente** de los desplazamientos reales, pero **compatible** con los enlaces y que mantenga la continuidad. El trabajo virtual de cada rebanada es:
+
+$$
+dW_e = dW_r + dW_d
+\tag{6.50}
+$$
+
+donde $dW_r$ es el trabajo en el movimiento como sólido rígido y $dW_d$ el asociado a la deformación. Si la rebanada está en equilibrio, $dW_r = 0$:
+
+$$
+dW_e = dW_d \;\rightarrow\; \int dW_e = \int dW_d
+\tag{6.51–6.52}
+$$
+
+En el primer miembro, los trabajos de las caras comunes de rebanadas contiguas se cancelan (fuerzas iguales y opuestas con el mismo desplazamiento). Solo queda el trabajo de las **fuerzas exteriores**, $W_{ext}$. En el segundo, cuando una rebanada se deforma solo trabajan las **resultantes de esfuerzo**: es el **trabajo virtual interno**, $W_{int}$.
+
+::: {.ec-clave}
+$$
+W_{ext} = W_{int}
+\tag{6.53}
+$$
+:::
+
+**Principio de los trabajos virtuales**: para una pequeña deformación virtual de un sólido deformable en equilibrio, el trabajo virtual de las fuerzas externas es igual al de las fuerzas internas. Dicho de otro modo, para cualquier desplazamiento virtual compatible con los enlaces, el trabajo total es nulo:
+
+$$
+W_{ext} - W_{int} = 0
+\tag{6.54}
+$$
+
+El trabajo externo es el producto de cada carga (que ya tiene su valor final, así que **sin el factor ½**) por su desplazamiento virtual. Para el interno se consideran las cuatro deformaciones virtuales de la rebanada:
+
+![Figura 6.13. Tipos de pequeñas deformaciones virtuales.](figuras/t6/fig-6-13-virtuales.png){.figura-original fig-align="center" width="62%"}
+
+$$
+(N + dN)\,d\delta,\qquad (M + dM)\,d\theta,\qquad (T + dT)\,d\lambda,\qquad (M_T + dM_T)\,d\varphi
+\tag{6.55}
+$$
+
+Despreciando productos de diferenciales:
+
+$$
+W_{int} = \int N\,d\delta + \int M\,d\theta + \int T\,d\lambda + \int M_T\,d\varphi
+\tag{6.56–6.57}
+$$
+
+Para un sólido con cargas puntuales, fuerzas de superficie y de volumen, con apoyos fijos:
+
+::: {.ec-clave}
+$$
+\sum_{i=1}^n P_i\,\delta\vec u_i + \int_\Omega\vec f_\Omega\cdot\delta\vec u_i\,d\Omega + \int_V\vec f_v\cdot\delta\vec u_i\,dV = \int_V\sigma_{ij}\,\delta\varepsilon_{ij}\,dV
+\tag{6.58}
+$$
+:::
+
+Es de aplicación **completamente general**: sirve para desplazamientos en sistemas isostáticos e hiperestáticos, para las incógnitas de los hiperestáticos, con asientos de apoyos, variaciones térmicas o tensiones iniciales. Además, **en el principio no intervienen las propiedades del material**: vale para materiales lineales o no lineales, elásticos o inelásticos. Es la base del **método de los elementos finitos**.
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: trabajo virtual interno en el entorno cúbico (6.59)–(6.70)
+
+Se aplican desplazamientos virtuales $\delta(du)$, $\delta(dv)$ y $\delta(dw)$ al entorno cúbico (6.59), con los desplazamientos relativos entre caras dados por (4.39) (6.60). En las caras perpendiculares a $x$ ($dy = dz = 0$):
+
+$$
+du = \varepsilon_x\,dx,\qquad dv = \left(\tfrac12\gamma_{xy} + \omega_{xy}\right)dx,\qquad dw = \left(\tfrac12\gamma_{xz} + \omega_{xz}\right)dx
+\tag{6.62}
+$$
+
+y su trabajo es $\left[\sigma_x\,\delta\varepsilon_x + \tau_{xy}\,\delta(\tfrac12\gamma_{xy} + \omega_{xy}) + \tau_{xz}\,\delta(\tfrac12\gamma_{xz} + \omega_{xz})\right]dx\,dy\,dz$ (6.63). En las perpendiculares a $y$:
+
+$$
+du = \left(\tfrac12\gamma_{xy} - \omega_{xy}\right)dy,\qquad dv = \varepsilon_y\,dy,\qquad dw = \left(\tfrac12\gamma_{yz} + \omega_{yz}\right)dy
+\tag{6.65}
+$$
+
+con trabajo $\left[\tau_{xy}\,\delta(\tfrac12\gamma_{xy} - \omega_{xy}) + \sigma_y\,\delta\varepsilon_y + \tau_{yz}\,\delta(\tfrac12\gamma_{yz} + \omega_{yz})\right]dx\,dy\,dz$ (6.66). Y en las perpendiculares a $z$, $\left[\tau_{xz}\,\delta(\tfrac12\gamma_{xz} - \omega_{xz}) + \tau_{yz}\,\delta(\tfrac12\gamma_{yz} - \omega_{yz}) + \sigma_z\,\delta\varepsilon_z\right]dx\,dy\,dz$ (6.69).
+
+Al sumar, **los giros se cancelan dos a dos**, porque un giro de sólido rígido no realiza trabajo interno:
+
+$$
+dU = \left[\sigma_x\,\delta\varepsilon_x + \sigma_y\,\delta\varepsilon_y + \sigma_z\,\delta\varepsilon_z + \tau_{xy}\,\delta\gamma_{xy} + \tau_{xz}\,\delta\gamma_{xz} + \tau_{yz}\,\delta\gamma_{yz}\right]dx\,dy\,dz
+$$
+
+Integrando en el volumen y añadiendo las fuerzas exteriores se obtiene (6.70), que es (6.58).
+:::
+
+### Cálculo con código
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import sympy as sp
+
+x, L, EI, P, M, q, X = sp.symbols("x L EI P M q X", positive=True)
+
+# 1) Castigliano en un voladizo con P y M en el extremo libre (x desde el extremo)
+Mf = -(P*x + M)
+U = sp.integrate(Mf**2 / (2*EI), (x, 0, L))
+print("U       =", sp.factor(U))
+print("δ = ∂U/∂P =", sp.simplify(sp.diff(U, P)))
+print("θ = ∂U/∂M =", sp.simplify(sp.diff(U, M)))
+
+# 2) Trabajo mínimo: viga empotrada-apoyada con carga uniforme (x desde el apoyo)
+Mf2 = X*x - q*x**2/2
+U2 = sp.integrate(Mf2**2 / (2*EI), (x, 0, L))
+print("X (∂U/∂X = 0) =", sp.solve(sp.diff(U2, X), X)[0])
+
+# 3) Comprobación de (6.30): U0 − U0vol = U0for
+E, nu, s1, s2, s3 = sp.symbols("E nu sigma1 sigma2 sigma3")
+U0 = (s1**2 + s2**2 + s3**2 - 2*nu*(s1*s2 + s2*s3 + s1*s3)) / (2*E)
+Uvol = (1 - 2*nu) / (6*E) * (s1 + s2 + s3)**2
+Ufor = (1 + nu) / (6*E) * ((s1 - s2)**2 + (s2 - s3)**2 + (s3 - s1)**2)
+print("U0 − Uvol − Ufor =", sp.simplify(U0 - Uvol - Ufor))
+```
+
+## Julia
+
+```julia
+{{< include julia/t6_01_energia.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t6_01_energia.txt >}}
+```
+:::
+
+## Cuestionario resuelto
+
+**1.** Si se duplica la carga que actúa sobre un sólido elástico, ¿qué pasa con el trabajo exterior?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Se multiplica por **cuatro**. Con Clapeyron, $W = \tfrac12 P\,d$, y $d$ es proporcional a $P$: $W = \tfrac12 f P^2$. Es una función cuadrática y no cumple el principio de superposición.
+:::
+
+**2.** ¿Por qué el trabajo recíproco $P_i\,f_{ij}\,P_j$ no lleva el factor ½?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque cuando se aplica $P_j$, la carga $P_i$ **ya tiene su valor final** y se mantiene constante mientras su punto se desplaza $f_{ij}P_j$. El trabajo es fuerza constante por desplazamiento (área de un rectángulo), no el área de un triángulo como en la carga gradual.
+:::
+
+**3.** Calcula con Castigliano la flecha en el extremo de un voladizo de luz $L$ con una carga $P$ en el extremo.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con $x$ desde el extremo libre, $M(x) = -P\,x$:
+
+$$
+U = \int_0^L\frac{P^2x^2}{2EI}dx = \frac{P^2L^3}{6EI}
+\quad\Rightarrow\quad
+\delta = \frac{\partial U}{\partial P} = \frac{PL^3}{3EI}
+$$
+
+Es el resultado clásico. Si además hay un momento $M$ en el extremo, $\delta = \frac{PL^3}{3EI} + \frac{ML^2}{2EI}$.
+:::
+
+**4.** ¿Cuál es la reacción en el apoyo de una viga empotrada en un extremo y apoyada en el otro, con carga uniforme $q$?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Es hiperestática de grado 1. Se toma la reacción $X$ del apoyo como incógnita: $M(x) = Xx - qx^2/2$.
+
+$$
+U(X) = \frac{1}{2EI}\int_0^L\left(Xx - \frac{qx^2}{2}\right)^2dx,\qquad
+\frac{\partial U}{\partial X} = \frac1{EI}\left(\frac{XL^3}{3} - \frac{qL^4}{8}\right) = 0
+\;\Rightarrow\; X = \frac{3qL}{8}
+$$
+
+En el empotramiento queda $qL - \frac{3qL}{8} = \frac{5qL}{8}$.
+:::
+
+**5.** En un estado hidrostático, ¿qué parte de la energía es de distorsión? ¿Y en cortadura pura?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+En el hidrostático, **nada**: $U_0^{for} = 0$, porque todas las diferencias $\sigma_i - \sigma_j$ son nulas. En cortadura pura, **toda**: $U_0^{vol} = 0$, porque la traza es nula. Por eso el criterio de von Mises (Tema 7) predice que una presión hidrostática, por grande que sea, no plastifica un metal.
+:::
+
+**6.** ¿Por qué el principio de los trabajos virtuales vale aunque el material no sea elástico?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque solo usa **equilibrio** (de las fuerzas reales) y **compatibilidad** (de los desplazamientos virtuales). En ningún momento aparece la ley de comportamiento del material. Por eso es la base de los métodos numéricos también en plasticidad y en no linealidad.
+:::
+
+## Ejercicios con datos aleatorios
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioVoladizo();
+  const okP = Math.abs(e.dP - e.delta) < 1e-9 * Math.max(1, Math.abs(e.delta)) + 1e-12 ? "✓" : "✗";
+  const okM = Math.abs(e.dM - e.theta) < 1e-9 * Math.max(1, Math.abs(e.theta)) + 1e-12 ? "✓" : "✗";
+  return html`<div class="ejercicio">
+  <p>Un voladizo de luz ${tex`L = ${e.L}`} m y rigidez ${tex`EI = ${num(e.EI)}`} kN·m² tiene en su extremo libre una carga ${tex`P = ${e.P}`} kN (hacia abajo) y un momento ${tex`M = ${e.M}`} kN·m (del mismo sentido que el que produce P). Calcula con el teorema de Castigliano la flecha y el giro del extremo libre, y la energía almacenada.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Ley de momentos</b> (x desde el extremo libre): ${tex`M(x) = -(P\,x + M)`}.</p>`,
+    tex.block`U = \int_0^L \frac{(Px + M)^2}{2EI}dx = \frac{1}{2EI}\left(\frac{P^2L^3}{3} + PML^2 + M^2L\right) = ${num(e.U * 1000, 3)}\ \text{kN}\cdot\text{mm}`,
+    html`<p><b>2. Flecha</b> (6.47) y <b>giro</b> (6.48):</p>`,
+    tex.block`\begin{aligned}
+    \delta &= \frac{\partial U}{\partial P} = \frac{PL^3}{3EI} + \frac{ML^2}{2EI} = \frac{${e.P}\cdot${e.L}^3}{3\cdot${num(e.EI)}} + \frac{${par(e.M)}\cdot${e.L}^2}{2\cdot${num(e.EI)}} = ${num(e.delta * 1000, 3)}\ \text{mm}\\
+    \theta &= \frac{\partial U}{\partial M} = \frac{PL^2}{2EI} + \frac{ML}{EI} = ${num(e.theta * 1000, 4)}\cdot10^{-3}\ \text{rad}
+    \end{aligned}`,
+    html`<p><b>3. Comprobación:</b> derivando numéricamente U respecto a P y a M se obtienen los mismos valores ${okP} ${okM}. Y Clapeyron: ${tex`\tfrac12(P\delta + M\theta) = ${num(0.5 * (e.P * e.delta + e.M * e.theta) * 1000, 3)}`} kN·mm = U ✓</p>`
+  )}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "La fórmula de Clapeyron dice que el trabajo de las fuerzas exteriores es…",
+  ["Σ Pi·di", "½ Σ Pi·di", "Σ Pi²·di", "2 Σ Pi·di"], 1,
+  "Carga gradual: área del triángulo bajo la recta P–d.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El teorema de Maxwell establece que…",
+  ["fij = fji", "fii = fjj", "Wext = 0", "U es mínima"], 0,
+  "La matriz de flexibilidad es simétrica.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Según Castigliano, ∂U/∂Pi es…",
+  ["la energía de la carga Pi", "el desplazamiento eficaz del punto de aplicación de Pi", "la reacción en i", "el giro en i"], 1,
+  "Ecuación (6.47); con un momento se obtiene el giro (6.48).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "En un sistema hiperestático, las reacciones superabundantes…",
+  ["hacen máxima la energía", "hacen mínima la energía interna (Menabrea)", "son nulas", "no se pueden calcular con energías"], 1,
+  "∂U/∂Xi = 0 porque el apoyo no se desplaza.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "La energía de distorsión U0for es nula en…",
+  ["cortadura pura", "tracción simple", "un estado hidrostático", "flexión"], 2,
+  "Todas las diferencias entre tensiones principales son cero.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "El principio de los trabajos virtuales…",
+  ["solo vale para materiales elásticos lineales", "no depende de la ley de comportamiento del material",
+   "exige que el desplazamiento virtual sea el real", "solo vale en sistemas isostáticos"], 1,
+  "Solo usa equilibrio y compatibilidad.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

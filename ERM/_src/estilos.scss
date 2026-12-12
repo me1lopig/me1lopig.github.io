@@ -82,3 +82,38 @@ h2 {
 
 /* Las celdas OJS ocultas no necesitan botón de copiar */
 .cell .code-copy-button, div[id^="ojs-cell"] .code-copy-button { display: none !important; }
+
+/* Ejercicios con datos aleatorios */
+.ejercicio {
+  border: 1px solid #d6e2ee;
+  border-radius: 10px;
+  padding: .9rem 1.2rem .4rem;
+  margin: .8rem 0 1.6rem;
+}
+details.resolucion {
+  margin: .6rem 0 .8rem;
+  summary { cursor: pointer; font-weight: 600; color: $primary; }
+  &[open] summary { margin-bottom: .6rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+}
+
+/* Marcador del test */
+.marcador-test {
+  position: sticky;
+  bottom: .8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #16324f;
+  color: #fff;
+  border-radius: 10px;
+  padding: .7rem 1.1rem;
+  margin: 1.2rem 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  .puntos { font-size: 1.35rem; font-weight: 700; margin-right: .6rem; }
+  .detalle { opacity: .9; }
+  .btn { color: #fff; border-color: #fff; }
+  .btn:hover { background: #fff; color: #16324f; }
+}

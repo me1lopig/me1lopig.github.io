@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Criterios de plastificación: invariantes, tensiones octaédricas, tensor esférico y desviador, espacio de Haig-Westergaard y criterios de Rankine-Lamé, Saint-Venant, Tresca-Guest, Beltrami-Haigh y Von Mises-Hencky.">
+
+<title>Tema 7. Criterios de agotamiento – Elasticidad y Resistencia de Materiales</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./tema6.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d13a2778bcf3ce65eb888e2d3688eb8a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-043dd10ec4913397798d157ff25a5ec5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d13a2778bcf3ce65eb888e2d3688eb8a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Elasticidad y Resistencia de Materiales</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-temas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Temas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-temas">    
+        <li>
+    <a class="dropdown-item" href="./tema1.html">
+ <span class="dropdown-text">1 · Estado tensional en el espacio</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema2.html">
+ <span class="dropdown-text">2 · Estado plano de tensiones</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Análisis de la deformación I</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema4.html">
+ <span class="dropdown-text">4 · Análisis de la deformación II</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema5.html">
+ <span class="dropdown-text">5 · Relación tensiones–deformaciones</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema6.html">
+ <span class="dropdown-text">6 · Teoremas energéticos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema7.html">
+ <span class="dropdown-text">7 · Criterios de agotamiento</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1lopig/me1lopig.github.io/tree/main/ERM"> <i class="bi bi-github" role="img" aria-label="Código fuente">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema7.html">Tema 7. Criterios de agotamiento</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sección">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elasticidad y Resistencia de Materiales</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Temas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 1. Introducción: el estado tensional en el espacio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 2. Estado plano de tensiones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 3. Análisis de la deformación I</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 4. Análisis de la deformación II</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 5. Relación entre tensiones y deformaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 6. Teoremas energéticos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema7.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Tema 7. Criterios de agotamiento</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En este tema</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">7.1 Introducción</a>
+  <ul class="collapse">
+  <li><a href="#tensiones-octaédricas" id="toc-tensiones-octaédricas" class="nav-link" data-scroll-target="#tensiones-octaédricas">Tensiones octaédricas</a></li>
+  <li><a href="#tensor-esférico-y-tensor-desviador" id="toc-tensor-esférico-y-tensor-desviador" class="nav-link" data-scroll-target="#tensor-esférico-y-tensor-desviador">Tensor esférico y tensor desviador</a></li>
+  <li><a href="#el-espacio-de-haig-westergaard" id="toc-el-espacio-de-haig-westergaard" class="nav-link" data-scroll-target="#el-espacio-de-haig-westergaard">El espacio de Haig-Westergaard</a></li>
+  <li><a href="#lo-que-se-alcanza-a-la-vez-en-el-ensayo-de-tracción" id="toc-lo-que-se-alcanza-a-la-vez-en-el-ensayo-de-tracción" class="nav-link" data-scroll-target="#lo-que-se-alcanza-a-la-vez-en-el-ensayo-de-tracción">Lo que se alcanza a la vez en el ensayo de tracción</a></li>
+  </ul></li>
+  <li><a href="#criterio-de-rankine-lamé" id="toc-criterio-de-rankine-lamé" class="nav-link" data-scroll-target="#criterio-de-rankine-lamé">7.2 Criterio de Rankine-Lamé</a></li>
+  <li><a href="#criterio-de-saint-venant-poncelet" id="toc-criterio-de-saint-venant-poncelet" class="nav-link" data-scroll-target="#criterio-de-saint-venant-poncelet">7.3 Criterio de Saint-Venant-Poncelet</a></li>
+  <li><a href="#criterio-de-tresca-guest" id="toc-criterio-de-tresca-guest" class="nav-link" data-scroll-target="#criterio-de-tresca-guest">7.4 Criterio de Tresca-Guest</a></li>
+  <li><a href="#criterio-de-beltrami-y-haigh" id="toc-criterio-de-beltrami-y-haigh" class="nav-link" data-scroll-target="#criterio-de-beltrami-y-haigh">7.5 Criterio de Beltrami y Haigh</a></li>
+  <li><a href="#criterio-de-von-mises-hencky" id="toc-criterio-de-von-mises-hencky" class="nav-link" data-scroll-target="#criterio-de-von-mises-hencky">7.6 Criterio de Von Mises-Hencky</a>
+  <ul class="collapse">
+  <li><a href="#resumen-la-cortadura-pura-como-prueba" id="toc-resumen-la-cortadura-pura-como-prueba" class="nav-link" data-scroll-target="#resumen-la-cortadura-pura-como-prueba">Resumen: la cortadura pura como prueba</a></li>
+  <li><a href="#plastificación-y-rotura" id="toc-plastificación-y-rotura" class="nav-link" data-scroll-target="#plastificación-y-rotura">Plastificación y rotura</a></li>
+  <li><a href="#cálculo-con-código" id="toc-cálculo-con-código" class="nav-link" data-scroll-target="#cálculo-con-código">Cálculo con código</a></li>
+  </ul></li>
+  <li><a href="#cuestionario-resuelto" id="toc-cuestionario-resuelto" class="nav-link" data-scroll-target="#cuestionario-resuelto">Cuestionario resuelto</a></li>
+  <li><a href="#ejercicios-con-datos-aleatorios" id="toc-ejercicios-con-datos-aleatorios" class="nav-link" data-scroll-target="#ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</a></li>
+  <li><a href="#test-de-autoevaluación" id="toc-test-de-autoevaluación" class="nav-link" data-scroll-target="#test-de-autoevaluación">Test de autoevaluación</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema7.html">Tema 7. Criterios de agotamiento</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Tema 7. Criterios de agotamiento</h1>
+<p class="subtitle lead">Elasticidad y Resistencia de Materiales</p>
+</div>
+
+<div>
+  <div class="description">
+    Criterios de plastificación: invariantes, tensiones octaédricas, tensor esférico y desviador, espacio de Haig-Westergaard y criterios de Rankine-Lamé, Saint-Venant, Tresca-Guest, Beltrami-Haigh y Von Mises-Hencky.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="11" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 10;"><span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {plegable<span class="op">,</span> crearTest<span class="op">,</span> botonContador} <span class="im">from</span> <span class="st">"./ojs/comun.js"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {CRITERIOS<span class="op">,</span> equivalente<span class="op">,</span> contornoPlano<span class="op">,</span> seccionPi<span class="op">,</span> aPi<span class="op">,</span> cortaduraPura<span class="op">,</span> ejercicioCriterios} <span class="im">from</span> <span class="st">"./ojs/criterios.js"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {fmt<span class="op">,</span> fmtT<span class="op">,</span> num<span class="op">,</span> par<span class="op">,</span> signo} <span class="im">from</span> <span class="st">"./ojs/erm.js"</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Plotly <span class="op">=</span> <span class="pp">require</span>(<span class="st">"https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Qué vas a aprender en este tema
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A decidir si un estado tensional tridimensional es <strong>seguro</strong> comparándolo con un único dato de laboratorio: el límite elástico <span class="math inline">\(\sigma_e\)</span> del ensayo de tracción. Para ello se separa el tensor en su parte <strong>esférica</strong> y su parte <strong>desviadora</strong>, se representa en el espacio de <strong>Haig-Westergaard</strong> y se estudian cinco criterios clásicos. De ellos, <strong>Tresca</strong> y <strong>Von Mises</strong> son los que mejor reproducen el comportamiento de los metales dúctiles.</p>
+</div>
+</div>
+<section id="introducción" class="level2">
+<h2 class="anchored" data-anchor-id="introducción">7.1 Introducción</h2>
+<p>En el ensayo de tracción, tras el comportamiento elástico aparece el <strong>plástico</strong>. La frontera entre ambos es el <strong>límite elástico</strong> o <strong>tensión de plastificación</strong> <span class="math inline">\(\sigma_e\)</span>, cercana al límite de proporcionalidad. Para estados tensionales más complejos hay que generalizar esa idea: comparar el tensor de tensiones de cada punto con algún valor representativo. Esas reglas son los <strong>criterios de plastificación</strong> o <strong>criterios de agotamiento</strong>, y deben estar de acuerdo con la <strong>evidencia experimental</strong>.</p>
+<p>En general, un criterio de plastificación es una ley que relaciona tensiones, deformaciones plásticas y límite elástico:</p>
+<p><span class="math display">\[
+f(\sigma_{ij}, \varepsilon^p_{ij}, \sigma_e) = 0
+\tag{7.1}
+\]</span></p>
+<p>Si no se estudia la evolución con la deformación plástica, solo depende del estado tensional:</p>
+<p><span class="math display">\[
+f(\sigma_{ij}, \sigma_e) = 0
+\tag{7.2}
+\]</span></p>
+<p>Si <span class="math inline">\(f(\sigma_{ij}) &lt; \sigma_e\)</span> el comportamiento es elástico; si se supera, ya hay deformaciones plásticas y vuelve a hacer falta (7.1). En el espacio de tensiones principales, <span class="math inline">\(f\)</span> dependería de seis datos: las tres tensiones principales y las direcciones principales (7.3). Pero si el material es <strong>isótropo</strong>, no importa la orientación:</p>
+<p><span class="math display">\[
+f(\sigma_1, \sigma_2, \sigma_3, \sigma_e) = 0
+\tag{7.4}
+\]</span></p>
+<p>y, equivalentemente, en función de los <strong>invariantes</strong> (coeficientes del polinomio característico, Tema 1):</p>
+<p><span class="math display">\[
+\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0 \;\Rightarrow\; f(I_1, I_2, I_3) = 0
+\tag{7.5}
+\]</span> <span class="math display">\[
+I_1 = \sigma_1 + \sigma_2 + \sigma_3,\qquad I_2 = \sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3,\qquad I_3 = \sigma_1\sigma_2\sigma_3
+\tag{7.6}
+\]</span></p>
+<section id="tensiones-octaédricas" class="level3">
+<h3 class="anchored" data-anchor-id="tensiones-octaédricas">Tensiones octaédricas</h3>
+<p>El <strong>plano octaédrico</strong> es el que forma ángulos iguales con las tres direcciones principales: <span class="math inline">\(\alpha = \beta = \gamma = 1/\sqrt3\)</span>. El vector tensión sobre él vale <span class="math inline">\(\vec\sigma = (\sigma_1\vec u_1 + \sigma_2\vec u_2 + \sigma_3\vec u_3)/\sqrt3\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Desarrollo completo: módulo del vector tensión y componentes octaédricas (7.7)–(7.11)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+|\vec\sigma|^2 = \frac{\sigma_1^2 + \sigma_2^2 + \sigma_3^2}{3} = \frac{(\sigma_1 + \sigma_2 + \sigma_3)^2 - 2(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3)}{3} = \frac{I_1^2 - 2I_2}{3}
+\tag{7.7}
+\]</span></p>
+<p>Componente normal, proyectando sobre <span class="math inline">\(\vec n = (\vec u_1 + \vec u_2 + \vec u_3)/\sqrt3\)</span>:</p>
+<p><span class="math display">\[
+\sigma_{oct} = \vec\sigma\cdot\vec n = \frac{\sigma_1 + \sigma_2 + \sigma_3}{3} = \frac{I_1}{3}
+\tag{7.8–7.9}
+\]</span></p>
+<p>Componente tangencial:</p>
+<p><span class="math display">\[
+\tau_{oct} = \sqrt{|\vec\sigma|^2 - \sigma_{oct}^2} = \sqrt{\frac{\sigma_1^2 + \sigma_2^2 + \sigma_3^2}{3} - \left(\frac{\sigma_1 + \sigma_2 + \sigma_3}{3}\right)^2}
+= \frac13\sqrt{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}
+\tag{7.10}
+\]</span></p>
+<p>y con (7.7) y (7.9):</p>
+<p><span class="math display">\[
+\tau_{oct} = \sqrt{\frac{I_1^2 - 2I_2}{3} - \frac{I_1^2}{9}} = \sqrt{\frac29 I_1^2 - \frac23 I_2}
+\]</span></p>
+</div>
+</div>
+</div>
+<div class="ec-clave">
+<p><span class="math display">\[
+\sigma_{oct} = \frac{I_1}{3},\qquad \tau_{oct} = \sqrt{\frac29 I_1^2 - \frac23 I_2} = \frac13\sqrt{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}
+\tag{7.9, 7.11}
+\]</span></p>
+</div>
+<p>Las dos dependen solo de los invariantes, así que también son invariantes del estado tensional.</p>
+</section>
+<section id="tensor-esférico-y-tensor-desviador" class="level3">
+<h3 class="anchored" data-anchor-id="tensor-esférico-y-tensor-desviador">Tensor esférico y tensor desviador</h3>
+<p>Como en los temas 4 y 6, el tensor diagonal se descompone en una parte <strong>esférica</strong> y otra <strong>desviadora</strong>:</p>
+<p><span class="math display">\[
+\begin{pmatrix}\sigma_1 &amp; 0 &amp; 0\\ 0 &amp; \sigma_2 &amp; 0\\ 0 &amp; 0 &amp; \sigma_3\end{pmatrix}
+= \underbrace{\begin{pmatrix}\sigma_{oct} &amp; 0 &amp; 0\\ 0 &amp; \sigma_{oct} &amp; 0\\ 0 &amp; 0 &amp; \sigma_{oct}\end{pmatrix}}_{[T^*]^e}
++ \underbrace{\begin{pmatrix}\sigma_1 - \sigma_{oct} &amp; 0 &amp; 0\\ 0 &amp; \sigma_2 - \sigma_{oct} &amp; 0\\ 0 &amp; 0 &amp; \sigma_3 - \sigma_{oct}\end{pmatrix}}_{[T^*]^d}
+\tag{7.12}
+\]</span></p>
+<p>Sus invariantes, en función de los del tensor original:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+I_1^e = I_1,\quad I_2^e = \frac{I_1^2}{3},\quad I_3^e = \frac{I_1^3}{27}
+\qquad\qquad
+I_1^d = 0,\quad I_2^d = I_2 - \frac{I_1^2}{3},\quad I_3^d = I_3 - \frac{I_1 I_2}{3} + \frac{2}{27}I_1^3
+\tag{7.13–7.17}
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Desarrollo completo: invariantes del desviador
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(I_1^d = \sum(\sigma_i - \sigma_{oct}) = I_1 - 3\sigma_{oct} = 0\)</span>. Para el segundo:</p>
+<p><span class="math display">\[
+I_2^d = \sum_{i&lt;j}(\sigma_i - \sigma_{oct})(\sigma_j - \sigma_{oct}) = I_2 - 2\sigma_{oct}I_1 + 3\sigma_{oct}^2 = I_2 + \frac{I_1}{3}\left(3\frac{I_1}{3} - 2I_1\right) = I_2 - \frac{I_1^2}{3}
+\]</span></p>
+<p>El tercero se obtiene igual desarrollando <span class="math inline">\((\sigma_1 - \sigma_{oct})(\sigma_2 - \sigma_{oct})(\sigma_3 - \sigma_{oct})\)</span>. En el código de Python se comprueban los tres de forma simbólica.</p>
+</div>
+</div>
+</div>
+<p>Sobre el plano octaédrico, el vector tensión se separa en <span class="math inline">\(\vec\sigma^{\,e} = \sigma_{oct}(\vec u_1 + \vec u_2 + \vec u_3)/\sqrt3\)</span>, que va en la dirección de la <strong>diagonal principal</strong>, y <span class="math inline">\(\vec\sigma^{\,d}\)</span> (7.18)–(7.20). Su producto escalar es nulo:</p>
+<p><span class="math display">\[
+\vec\sigma^{\,e}\cdot\vec\sigma^{\,d} = \frac13\left[(\sigma_1 + \sigma_2 + \sigma_3)\sigma_{oct} - 3\sigma_{oct}^2\right] = 0
+\tag{7.21}
+\]</span></p>
+<p>Por tanto, <span class="math inline">\(\vec\sigma^{\,d}\)</span> está contenido en el plano octaédrico.</p>
+<p><strong>Resultado experimental clave (Bridgman).</strong> En los metales dúctiles, la plastificación no llega hasta que <span class="math inline">\(\sigma_{oct}\)</span> alcanza valores desmesuradamente altos. Para las tensiones usuales la parte esférica se puede suprimir: <strong>la plastificación es independiente de la presión hidrostática</strong>. Con <span class="math inline">\(I_1^d = 0\)</span>, el criterio se reduce a:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+f(I_2^d, I_3^d, \sigma_e) = 0
+\tag{7.22}
+\]</span></p>
+</div>
+</section>
+<section id="el-espacio-de-haig-westergaard" class="level3">
+<h3 class="anchored" data-anchor-id="el-espacio-de-haig-westergaard">El espacio de Haig-Westergaard</h3>
+<p>Un estado tensional es un punto <span class="math inline">\((\sigma_1, \sigma_2, \sigma_3)\)</span>. Su parte esférica es la proyección sobre la <strong>diagonal principal</strong> y su parte desviadora es la componente perpendicular. Si el criterio depende solo del desviador, la superficie de plastificación <span class="math inline">\(f\)</span> es un <strong>cilindro</strong> con eje la diagonal principal, y basta dibujar su sección con un plano perpendicular a ella: los <strong>planos π</strong>. En esa vista, los tres ejes principales se ven a 120° entre sí.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t7/fig-7-1-haig.png" class="figura-original img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Figura 7.1. Criterio de plastificación en el espacio de Haig-Westergaard.</figcaption>
+</figure>
+</div>
+<p>Un eje principal forma con la diagonal un ángulo <span class="math inline">\(\cos^{-1}(1/\sqrt3) = 54{,}73^\circ\)</span>, así que con el plano π forma <span class="math inline">\(35{,}27^\circ\)</span>. Al proyectarlo, un vector de longitud <span class="math inline">\(n\)</span> medido sobre un eje principal se reduce a:</p>
+<p><span class="math display">\[
+HW = \sqrt{\frac23}\,n
+\tag{7.23}
+\]</span></p>
+<p>El módulo del desviador está ligado a su segundo invariante:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+|\sigma^d|^2 = (\sigma_1 - \sigma_{oct})^2 + (\sigma_2 - \sigma_{oct})^2 + (\sigma_3 - \sigma_{oct})^2 = -2\,I_2^d
+\tag{7.24–7.25}
+\]</span></p>
+</div>
+<p>El signo menos se debe a cómo se ha definido <span class="math inline">\(I_2^d\)</span>, coherente con <span class="math inline">\(I_2\)</span>; muchos textos lo definen con el signo contrario (<span class="math inline">\(J_2 = -I_2^d\)</span>). De la energía específica (6.23) se obtiene:</p>
+<p><span class="math display">\[
+U_0 = \frac{1}{2E}\left[I_1^2 - 2(1 + \nu)I_2\right]
+\tag{7.26–7.27}
+\]</span></p>
+<p>y para el desviador (<span class="math inline">\(I_1^d = 0\)</span>, <span class="math inline">\(G = E/2(1 + \nu)\)</span>) queda la energía de distorsión:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+U_0^{for} = -\frac{1}{2G}\,I_2^d
+\tag{7.29}
+\]</span></p>
+</div>
+<p><strong>Materiales frágiles y suelos.</strong> En ellos la plastificación sí depende de la parte esférica, y el criterio usa también <span class="math inline">\(I_1\)</span>:</p>
+<p><span class="math display">\[
+f(I_1, I_2, I_3) = 0
+\tag{7.30}
+\]</span></p>
+<p>El más antiguo y usado, sobre todo en suelos, es el de <strong>Mohr-Coulomb</strong>.</p>
+</section>
+<section id="lo-que-se-alcanza-a-la-vez-en-el-ensayo-de-tracción" class="level3">
+<h3 class="anchored" data-anchor-id="lo-que-se-alcanza-a-la-vez-en-el-ensayo-de-tracción">Lo que se alcanza a la vez en el ensayo de tracción</h3>
+<p>En el agotamiento del ensayo de tracción se alcanzan simultáneamente cinco magnitudes. Cada criterio clásico elige una de ellas como responsable de la plastificación:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Magnitud en el ensayo de tracción</th>
+<th style="text-align: left;">Valor</th>
+<th style="text-align: left;">Criterio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Tensión principal máxima</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma_1 = \sigma_e\)</span></td>
+<td style="text-align: left;">Rankine-Lamé</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Deformación principal máxima</td>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon_e = \sigma_e/E\)</span></td>
+<td style="text-align: left;">Saint-Venant</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tensión tangencial máxima</td>
+<td style="text-align: left;"><span class="math inline">\(\tau_{max} = \sigma_e/2\)</span></td>
+<td style="text-align: left;">Tresca-Guest</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Energía de deformación por unidad de volumen</td>
+<td style="text-align: left;"><span class="math inline">\(U_0 = \sigma_e^2/2E\)</span></td>
+<td style="text-align: left;">Beltrami-Haigh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Energía de distorsión por unidad de volumen</td>
+<td style="text-align: left;"><span class="math inline">\(U_0^{for} = \frac{1 + \nu}{3E}\sigma_e^2 = \frac{\sigma_e^2}{6G}\)</span></td>
+<td style="text-align: left;">Von Mises-Hencky</td>
+</tr>
+</tbody>
+</table>
+<p>La prueba de fuego de cada uno es la <strong>cortadura pura</strong> (<span class="math inline">\(\sigma_1 = \tau\)</span>, <span class="math inline">\(\sigma_2 = 0\)</span>, <span class="math inline">\(\sigma_3 = -\tau\)</span>): en los ensayos de <strong>Lode</strong>, los metales dúctiles plastifican con <span class="math inline">\(\tau \approx 0{,}56\,\sigma_e\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t7/fig-7-4-cortadura.png" class="figura-original img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Figura 7.4. Estado plano de cortadura y su equivalente en direcciones principales.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="criterio-de-rankine-lamé" class="level2">
+<h2 class="anchored" data-anchor-id="criterio-de-rankine-lamé">7.2 Criterio de Rankine-Lamé</h2>
+<p>No hay plastificación mientras ninguna tensión principal supere <span class="math inline">\(\sigma_e\)</span>:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+|\sigma_1| &lt; \sigma_e;\quad |\sigma_2| &lt; \sigma_e;\quad |\sigma_3| &lt; \sigma_e
+\tag{7.31}
+\]</span></p>
+</div>
+<p>En el espacio de tensiones principales es un <strong>cubo</strong> de lado <span class="math inline">\(2\sigma_e\)</span> centrado en el origen. En tensión plana es un <strong>cuadrado</strong>. En cortadura pura predice <span class="math inline">\(\tau_{max} = \sigma_e\)</span>, muy lejos del <span class="math inline">\(0{,}56\,\sigma_e\)</span> experimental, y da el mismo resultado para estados tan distintos como una cortadura pura y una compresión o tracción biaxial. Solo tiene sentido para <strong>metales frágiles</strong>. Su sección por el plano π que pasa por el origen es un hexágono regular. Con <span class="math inline">\(\sigma_1 = \sigma_e\)</span>, <span class="math inline">\(\sigma_2 = 0\)</span>, <span class="math inline">\(\sigma_3 = -\sigma_e\)</span>:</p>
+<p><span class="math display">\[
+|\sigma^d|^2 = -2I_2^d = -2(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3) = -2\left[\sigma_e(-\sigma_e)\right] = 2\sigma_e^2
+\;\Rightarrow\; R = \sqrt2\,\sigma_e
+\tag{7.32}
+\]</span></p>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Errata del PDF
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En la página 123 aparece <span class="math inline">\(|\sigma^d|^2 = 2\sigma_e\)</span>; debe ser <span class="math inline">\(2\sigma_e^2\)</span> (el resultado <span class="math inline">\(R = \sqrt2\,\sigma_e\)</span> es correcto). La segunda igualdad solo vale aquí porque <span class="math inline">\(I_1 = 0\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="criterio-de-saint-venant-poncelet" class="level2">
+<h2 class="anchored" data-anchor-id="criterio-de-saint-venant-poncelet">7.3 Criterio de Saint-Venant-Poncelet</h2>
+<p>No hay plastificación mientras ninguna deformación principal supere la del ensayo de tracción, <span class="math inline">\(\varepsilon_e = \sigma_e/E\)</span>:</p>
+<p><span class="math display">\[
+|\varepsilon_1| &lt; \varepsilon_e;\quad |\varepsilon_2| &lt; \varepsilon_e;\quad |\varepsilon_3| &lt; \varepsilon_e
+\tag{7.33}
+\]</span></p>
+<p>y con la ley de Hooke (5.1):</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+|\sigma_1 - \nu(\sigma_2 + \sigma_3)| &lt; \sigma_e;\quad |\sigma_2 - \nu(\sigma_1 + \sigma_3)| &lt; \sigma_e;\quad |\sigma_3 - \nu(\sigma_1 + \sigma_2)| &lt; \sigma_e
+\tag{7.34}
+\]</span></p>
+</div>
+<p>Es un romboedro. En cortadura pura: <span class="math inline">\(|\tau - \nu(0 - \tau)| = (1 + \nu)\tau &lt; \sigma_e\)</span>, y con <span class="math inline">\(\nu = 0{,}30\)</span>:</p>
+<p><span class="math display">\[
+\tau = \frac{\sigma_e}{1{,}30} = 0{,}769\,\sigma_e
+\tag{7.35}
+\]</span></p>
+<p>Tampoco concuerda con Lode, así que solo sirve para materiales frágiles. En el plano π del origen es otro hexágono, de radio <span class="math inline">\(R = \sqrt2\,\sigma_e/(1 + \nu)\)</span>.</p>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Errata del PDF
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En la página 124, <span class="math inline">\(|\sigma^d|^2 = -2(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_2)\)</span>: el último producto es <span class="math inline">\(\sigma_2\sigma_3\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="criterio-de-tresca-guest" class="level2">
+<h2 class="anchored" data-anchor-id="criterio-de-tresca-guest">7.4 Criterio de Tresca-Guest</h2>
+<p>En el ensayo de tracción, al plastificar aparecen líneas a 45° del eje de la probeta (líneas de <strong>Lüders-Hartmann</strong>). Son los planos de tensión tangencial máxima, lo que sugiere que el material falla por <strong>deslizamiento</strong>. El criterio dice que no hay plastificación mientras la tensión tangencial máxima no supere la del ensayo de tracción, <span class="math inline">\(\sigma_e/2\)</span>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t7/fig-7-9-tresca.png" class="figura-original img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Figura 7.9. Tensiones tangenciales máximas en el ensayo de tracción y en un estado triaxial.</figcaption>
+</figure>
+</div>
+<div class="ec-clave">
+<p><span class="math display">\[
+|\sigma_1 - \sigma_2| &lt; \sigma_e;\quad |\sigma_2 - \sigma_3| &lt; \sigma_e;\quad |\sigma_1 - \sigma_3| &lt; \sigma_e
+\tag{7.36}
+\]</span></p>
+</div>
+<p>Cada desigualdad representa dos planos <strong>paralelos a la diagonal principal</strong>. Juntas forman un <strong>prisma hexagonal indefinido</strong> con eje la diagonal, cuya sección por el plano π es un hexágono regular de radio:</p>
+<p><span class="math display">\[
+R = \sqrt{\frac23}\,\sigma_e
+\tag{7.37}
+\]</span></p>
+<p>Es el <strong>primero de los criterios que no depende de</strong> <span class="math inline">\(I_1\)</span>: cumple la condición general (7.22). En cortadura pura:</p>
+<p><span class="math display">\[
+|\tau - (-\tau)| &lt; \sigma_e \;\Rightarrow\; \tau = 0{,}5\,\sigma_e
+\tag{7.38}
+\]</span></p>
+<p>que está muy cerca del resultado experimental (queda del lado de la seguridad).</p>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Errata del PDF
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En (7.36) la tercera desigualdad aparece de nuevo como <span class="math inline">\(|\sigma_1 - \sigma_3|\)</span>; debe ser <span class="math inline">\(|\sigma_2 - \sigma_3|\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="criterio-de-beltrami-y-haigh" class="level2">
+<h2 class="anchored" data-anchor-id="criterio-de-beltrami-y-haigh">7.5 Criterio de Beltrami y Haigh</h2>
+<p>La plastificación se produce cuando la <strong>energía de deformación por unidad de volumen</strong> alcanza la del ensayo de tracción, <span class="math inline">\(U_0 = \sigma_e^2/2E\)</span> (7.39). Igualando con (6.23):</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\sigma_1^2 + \sigma_2^2 + \sigma_3^2 - 2\nu(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3) = \sigma_e^2
+\quad\Longleftrightarrow\quad
+I_1^2 - 2(1 + \nu)I_2 = \sigma_e^2
+\tag{7.40–7.41}
+\]</span></p>
+</div>
+<p>Depende de <span class="math inline">\(I_1\)</span>, al contrario que Tresca, así que no cumple (7.22). En cortadura pura: <span class="math inline">\(2(1 + \nu)\tau^2 = \sigma_e^2\)</span>, y con <span class="math inline">\(\nu = 0{,}3\)</span>:</p>
+<p><span class="math display">\[
+\tau = \frac{\sigma_e}{\sqrt{2(1 + \nu)}} \approx 0{,}620\,\sigma_e
+\tag{7.42}
+\]</span></p>
+<p>Es un <strong>elipsoide de revolución</strong> con eje la diagonal principal, con radio <span class="math inline">\(R = \sigma_e/\sqrt{1 + \nu}\)</span> en el plano π del origen. En tensión plana es una elipse: <span class="math inline">\(\sigma_1^2 + \sigma_3^2 - 2\nu\sigma_1\sigma_3 = \sigma_e^2\)</span>. Aunque como criterio es inaceptable, introduce una idea importante: usar una <strong>magnitud escalar energética</strong> como medida del estado tensional.</p>
+</section>
+<section id="criterio-de-von-mises-hencky" class="level2">
+<h2 class="anchored" data-anchor-id="criterio-de-von-mises-hencky">7.6 Criterio de Von Mises-Hencky</h2>
+<p>Von Mises propuso suavizar el hexágono de Tresca con un <strong>cilindro circular</strong> circunscrito, con eje la diagonal principal:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t7/fig-7-13-vonmises.png" class="figura-original img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Figura 7.13. Cilindro de Von Mises y hexágono de Tresca.</figcaption>
+</figure>
+</div>
+<p><span class="math display">\[
+|\sigma^d| &lt; \sqrt{\frac23}\,\sigma_e
+\tag{7.43}
+\]</span></p>
+<p>El radio sale del ensayo de tracción (<span class="math inline">\(\sigma_1 = \sigma_e\)</span>, <span class="math inline">\(\sigma_2 = \sigma_3 = 0\)</span>): <span class="math inline">\(I_2^d = -\sigma_e^2/3\)</span> y, por (7.25), <span class="math inline">\(k^2 = |\sigma^d|^2 = -2I_2^d = \frac23\sigma_e^2\)</span> (7.44)–(7.46).</p>
+<p><strong>Interpretación de Hencky (1924).</strong> Es lo mismo que exigir que la <strong>energía de distorsión</strong> (6.30) no supere la del ensayo de tracción:</p>
+<p><span class="math display">\[
+\frac{1 + \nu}{6E}\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right] &lt; \frac{1 + \nu}{3E}\sigma_e^2
+\]</span></p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\sigma_{VM} = \sqrt{\frac12\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right]} &lt; \sigma_e
+\tag{7.47}
+\]</span> <span class="math display">\[
+-I_2^d = \frac16\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right] &lt; \frac{\sigma_e^2}{3}
+\tag{7.48, 7.50}
+\]</span></p>
+</div>
+<p>Con (7.29), igualar la energía de distorsión a la del ensayo, <span class="math inline">\(-\frac{1}{2G}I_2^d = \frac{1}{6G}\sigma_e^2\)</span>, da exactamente lo mismo (7.52). Además, comparando con (7.10), <span class="math inline">\(\sigma_{VM} = \frac{3}{\sqrt2}\tau_{oct}\)</span>: Von Mises es también un criterio de <strong>tensión tangencial octaédrica</strong>.</p>
+<p>En <strong>tensión plana</strong> (<span class="math inline">\(\sigma_2 = 0\)</span>) es una <strong>elipse</strong> circunscrita al hexágono de Tresca:</p>
+<p><span class="math display">\[
+\sigma_1^2 + \sigma_3^2 - \sigma_1\sigma_3 = \sigma_e^2
+\tag{7.51}
+\]</span></p>
+<p>En cortadura pura, <span class="math inline">\(3\tau^2 = \sigma_e^2\)</span>:</p>
+<p><span class="math display">\[
+\tau = \frac{\sigma_e}{\sqrt3} = 0{,}577\,\sigma_e
+\]</span></p>
+<p>Es muy próximo al <span class="math inline">\(0{,}56\,\sigma_e\)</span> de Lode. En ejes cualesquiera:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\sqrt{\frac12\left[(\sigma_x - \sigma_y)^2 + (\sigma_y - \sigma_z)^2 + (\sigma_z - \sigma_x)^2 + 6(\tau_{xy}^2 + \tau_{xz}^2 + \tau_{yz}^2)\right]} &lt; \sigma_e
+\tag{7.53}
+\]</span></p>
+</div>
+<p>En tensión plana (<span class="math inline">\(\sigma_z = \tau_{xz} = \tau_{yz} = 0\)</span>):</p>
+<p><span class="math display">\[
+(\sigma_x - \sigma_y)^2 + \sigma_y^2 + \sigma_x^2 + 6\tau_{xy}^2 &lt; 2\sigma_e^2
+\quad\Longleftrightarrow\quad
+\sqrt{\sigma_x^2 + \sigma_y^2 - \sigma_x\sigma_y + 3\tau_{xy}^2} &lt; \sigma_e
+\tag{7.54}
+\]</span></p>
+<p>y en una viga a <strong>flexión simple</strong> (<span class="math inline">\(\sigma_y = 0\)</span>) queda la fórmula que se usa en el cálculo de estructuras metálicas:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\sqrt{\sigma_x^2 + 3\tau_{xy}^2} &lt; \sigma_e
+\tag{7.55}
+\]</span></p>
+</div>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Erratas del PDF
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>El apartado aparece numerado como «9.6»; es el 7.6.</li>
+<li>En la página 131, en el caso plano: <span class="math inline">\(-I_2^d = \frac16[\sigma_1^2 + \sigma_3^2 + \sigma_3^2 + \sigma_1^2 - 2\sigma_1\sigma_3] = \frac13[\sigma_1^2 + \sigma_3^2 - \sigma_1\sigma_3]\)</span>. El PDF escribe <span class="math inline">\(\sigma_1\sigma_2\)</span> en lugar de <span class="math inline">\(\sigma_1\sigma_3\)</span>.</li>
+<li>En (7.54), la tensión plana corresponde a <span class="math inline">\(\sigma_z = \tau_{xz} = \tau_{yz} = 0\)</span>; el PDF escribe <span class="math inline">\(\sigma_y = 0\)</span>, que contradice la fórmula que sigue.</li>
+</ul>
+</div>
+</div>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 1 · Los cinco criterios en tensión plana</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="414" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 413;"><span id="cb2-414"><a href="#cb2-414" aria-hidden="true" tabindex="-1"></a>viewof cp <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb2-415"><a href="#cb2-415" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sx</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">400</span><span class="op">,</span> <span class="dv">400</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">180</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_x</span><span class="sc">\ \t</span><span class="vs">ext{(MPa)}`</span>})<span class="op">,</span></span>
+<span id="cb2-416"><a href="#cb2-416" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sy</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">400</span><span class="op">,</span> <span class="dv">400</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="op">-</span><span class="dv">60</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_y</span><span class="sc">\ \t</span><span class="vs">ext{(MPa)}`</span>})<span class="op">,</span></span>
+<span id="cb2-417"><a href="#cb2-417" aria-hidden="true" tabindex="-1"></a>  <span class="dt">txy</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">250</span><span class="op">,</span> <span class="dv">250</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">80</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\t</span><span class="vs">au_{xy}</span><span class="sc">\ \t</span><span class="vs">ext{(MPa)}`</span>})<span class="op">,</span></span>
+<span id="cb2-418"><a href="#cb2-418" aria-hidden="true" tabindex="-1"></a>  <span class="dt">se</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">100</span><span class="op">,</span> <span class="dv">500</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">275</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_e</span><span class="sc">\ \t</span><span class="vs">ext{(MPa)}`</span>})<span class="op">,</span></span>
+<span id="cb2-419"><a href="#cb2-419" aria-hidden="true" tabindex="-1"></a>  <span class="dt">nu</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">0.3</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\n</span><span class="vs">u`</span>})</span>
+<span id="cb2-420"><a href="#cb2-420" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="425" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 424;"><span id="cb3-425"><a href="#cb3-425" aria-hidden="true" tabindex="-1"></a>planoDiv <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="width:100%;max-width:640px"&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="430" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 429;"><span id="cb4-430"><a href="#cb4-430" aria-hidden="true" tabindex="-1"></a>puntoPlano <span class="op">=</span> {</span>
+<span id="cb4-431"><a href="#cb4-431" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> {sx<span class="op">,</span> sy<span class="op">,</span> txy} <span class="op">=</span> cp<span class="op">;</span></span>
+<span id="cb4-432"><a href="#cb4-432" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> C <span class="op">=</span> (sx <span class="op">+</span> sy) <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> R <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">hypot</span>((sx <span class="op">-</span> sy) <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> txy)<span class="op">;</span></span>
+<span id="cb4-433"><a href="#cb4-433" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {<span class="dt">s1</span><span class="op">:</span> C <span class="op">+</span> R<span class="op">,</span> <span class="dt">s2</span><span class="op">:</span> C <span class="op">-</span> R}<span class="op">;</span></span>
+<span id="cb4-434"><a href="#cb4-434" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="440" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 439;"><span id="cb5-440"><a href="#cb5-440" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-441"><a href="#cb5-441" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> {se<span class="op">,</span> nu} <span class="op">=</span> cp<span class="op">,</span> {s1<span class="op">,</span> s2} <span class="op">=</span> puntoPlano<span class="op">;</span></span>
+<span id="cb5-442"><a href="#cb5-442" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> trazas <span class="op">=</span> CRITERIOS<span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> {</span>
+<span id="cb5-443"><a href="#cb5-443" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> k <span class="op">=</span> <span class="fu">contornoPlano</span>(c<span class="op">.</span><span class="at">id</span><span class="op">,</span> se<span class="op">,</span> nu)<span class="op">;</span></span>
+<span id="cb5-444"><a href="#cb5-444" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">x</span><span class="op">:</span> k<span class="op">.</span><span class="at">x</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> k<span class="op">.</span><span class="at">y</span><span class="op">,</span> <span class="dt">name</span><span class="op">:</span> c<span class="op">.</span><span class="at">nombre</span><span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"lines"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> c<span class="op">.</span><span class="at">color</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="fl">2.2</span>}}<span class="op">;</span></span>
+<span id="cb5-445"><a href="#cb5-445" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb5-446"><a href="#cb5-446" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lim <span class="op">=</span> <span class="fl">1.6</span> <span class="op">*</span> se<span class="op">;</span></span>
+<span id="cb5-447"><a href="#cb5-447" aria-hidden="true" tabindex="-1"></a>  trazas<span class="op">.</span><span class="fu">push</span>({<span class="dt">x</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> s1]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> s2]<span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"lines"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> <span class="st">"#555"</span><span class="op">,</span> <span class="dt">dash</span><span class="op">:</span> <span class="st">"dot"</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">1</span>}<span class="op">,</span> <span class="dt">showlegend</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">hoverinfo</span><span class="op">:</span> <span class="st">"skip"</span>})<span class="op">;</span></span>
+<span id="cb5-448"><a href="#cb5-448" aria-hidden="true" tabindex="-1"></a>  trazas<span class="op">.</span><span class="fu">push</span>({<span class="dt">x</span><span class="op">:</span> [s1]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [s2]<span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"markers"</span><span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"estado (σ₁, σ₂)"</span><span class="op">,</span> <span class="dt">marker</span><span class="op">:</span> {<span class="dt">size</span><span class="op">:</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#111"</span><span class="op">,</span> <span class="dt">symbol</span><span class="op">:</span> <span class="st">"x"</span>}})<span class="op">;</span></span>
+<span id="cb5-449"><a href="#cb5-449" aria-hidden="true" tabindex="-1"></a>  Plotly<span class="op">.</span><span class="fu">react</span>(planoDiv<span class="op">,</span> trazas<span class="op">,</span> {</span>
+<span id="cb5-450"><a href="#cb5-450" aria-hidden="true" tabindex="-1"></a>    <span class="dt">height</span><span class="op">:</span> <span class="dv">520</span><span class="op">,</span> <span class="dt">margin</span><span class="op">:</span> {<span class="dt">l</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">t</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> <span class="dv">45</span>}<span class="op">,</span> <span class="dt">uirevision</span><span class="op">:</span> <span class="st">"fijo"</span><span class="op">,</span></span>
+<span id="cb5-451"><a href="#cb5-451" aria-hidden="true" tabindex="-1"></a>    <span class="dt">paper_bgcolor</span><span class="op">:</span> <span class="st">"rgba(0,0,0,0)"</span><span class="op">,</span> <span class="dt">plot_bgcolor</span><span class="op">:</span> <span class="st">"#fff"</span><span class="op">,</span></span>
+<span id="cb5-452"><a href="#cb5-452" aria-hidden="true" tabindex="-1"></a>    <span class="dt">legend</span><span class="op">:</span> {<span class="dt">orientation</span><span class="op">:</span> <span class="st">"h"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.14</span><span class="op">,</span> <span class="dt">font</span><span class="op">:</span> {<span class="dt">size</span><span class="op">:</span> <span class="dv">11</span>}}<span class="op">,</span></span>
+<span id="cb5-453"><a href="#cb5-453" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xaxis</span><span class="op">:</span> {<span class="dt">title</span><span class="op">:</span> <span class="st">"σ₁ (MPa)"</span><span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="op">-</span>lim<span class="op">,</span> lim]<span class="op">,</span> <span class="dt">zeroline</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">zerolinecolor</span><span class="op">:</span> <span class="st">"#999"</span><span class="op">,</span> <span class="dt">gridcolor</span><span class="op">:</span> <span class="st">"#eee"</span>}<span class="op">,</span></span>
+<span id="cb5-454"><a href="#cb5-454" aria-hidden="true" tabindex="-1"></a>    <span class="dt">yaxis</span><span class="op">:</span> {<span class="dt">title</span><span class="op">:</span> <span class="st">"σ₂ (MPa)"</span><span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="op">-</span>lim<span class="op">,</span> lim]<span class="op">,</span> <span class="dt">zeroline</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">zerolinecolor</span><span class="op">:</span> <span class="st">"#999"</span><span class="op">,</span> <span class="dt">gridcolor</span><span class="op">:</span> <span class="st">"#eee"</span><span class="op">,</span> <span class="dt">scaleanchor</span><span class="op">:</span> <span class="st">"x"</span>}</span>
+<span id="cb5-455"><a href="#cb5-455" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> {<span class="dt">displaylogo</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">responsive</span><span class="op">:</span> <span class="kw">true</span>})<span class="op">;</span></span>
+<span id="cb5-456"><a href="#cb5-456" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="461" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 460;"><span id="cb6-461"><a href="#cb6-461" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-462"><a href="#cb6-462" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> {se<span class="op">,</span> nu} <span class="op">=</span> cp<span class="op">,</span> {s1<span class="op">,</span> s2} <span class="op">=</span> puntoPlano<span class="op">;</span></span>
+<span id="cb6-463"><a href="#cb6-463" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> filas <span class="op">=</span> CRITERIOS<span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-464"><a href="#cb6-464" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> eq <span class="op">=</span> <span class="fu">equivalente</span>(c<span class="op">.</span><span class="at">id</span><span class="op">,</span> [s1<span class="op">,</span> s2<span class="op">,</span> <span class="dv">0</span>]<span class="op">,</span> nu)<span class="op">,</span> n <span class="op">=</span> se <span class="op">/</span> eq<span class="op">;</span></span>
+<span id="cb6-465"><a href="#cb6-465" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> ok <span class="op">=</span> n <span class="op">&gt;=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-466"><a href="#cb6-466" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="vs">`&lt;tr&gt;&lt;td&gt;&lt;span style="color:</span><span class="sc">${</span>c<span class="op">.</span><span class="at">color</span><span class="sc">}</span><span class="vs">"&gt;■&lt;/span&gt; </span><span class="sc">${</span>c<span class="op">.</span><span class="at">nombre</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(eq<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td style="color:</span><span class="sc">${</span>ok <span class="op">?</span> <span class="st">"#2c7a4b"</span> <span class="op">:</span> <span class="st">"#c0392b"</span><span class="sc">}</span><span class="vs">"&gt;&lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(n<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; </span><span class="sc">${</span>ok <span class="op">?</span> <span class="st">"elástico"</span> <span class="op">:</span> <span class="st">"plastifica"</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;`</span><span class="op">;</span></span>
+<span id="cb6-467"><a href="#cb6-467" aria-hidden="true" tabindex="-1"></a>  })<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>)<span class="op">;</span></span>
+<span id="cb6-468"><a href="#cb6-468" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">"div"</span>)<span class="op">;</span></span>
+<span id="cb6-469"><a href="#cb6-469" aria-hidden="true" tabindex="-1"></a>  d<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="vs">`&lt;p&gt;Tensiones principales: σ₁ = </span><span class="sc">${</span><span class="fu">fmt</span>(s1<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> MPa, σ₂ = </span><span class="sc">${</span><span class="fu">fmt</span>(s2<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> MPa, σ₃ = 0&lt;/p&gt;</span></span>
+<span id="cb6-470"><a href="#cb6-470" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;table class="table table-sm tabla-res" style="max-width:560px"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Criterio&lt;/th&gt;&lt;th&gt;σ&lt;sub&gt;eq&lt;/sub&gt; (MPa)&lt;/th&gt;&lt;th&gt;Coef. de seguridad σ&lt;sub&gt;e&lt;/sub&gt;/σ&lt;sub&gt;eq&lt;/sub&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;</span><span class="sc">${</span>filas<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;`</span><span class="op">;</span></span>
+<span id="cb6-471"><a href="#cb6-471" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> d<span class="op">;</span></span>
+<span id="cb6-472"><a href="#cb6-472" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Las tensiones principales del estado <span class="math inline">\((\sigma_x, \sigma_y, \tau_{xy})\)</span> se dibujan en el plano <span class="math inline">\((\sigma_1, \sigma_2)\)</span> con <span class="math inline">\(\sigma_3 = 0\)</span>. El coeficiente de seguridad es el factor por el que habría que multiplicar todas las tensiones para llegar al contorno siguiendo la línea de puntos. Fíjate en que la elipse de Von Mises pasa por los vértices del hexágono de Tresca, y en que Rankine y Saint-Venant son los más permisivos en el segundo y cuarto cuadrante (cortadura).</small></p>
+</div>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 2 · El plano π: ¿quién nota la presión hidrostática?</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="485" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 484;"><span id="cb7-485"><a href="#cb7-485" aria-hidden="true" tabindex="-1"></a>viewof pi <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb7-486"><a href="#cb7-486" aria-hidden="true" tabindex="-1"></a>  <span class="dt">p</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="fl">1.5</span><span class="op">,</span> <span class="fl">1.5</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_{oct}/</span><span class="sc">\s</span><span class="vs">igma_e`</span>})<span class="op">,</span></span>
+<span id="cb7-487"><a href="#cb7-487" aria-hidden="true" tabindex="-1"></a>  <span class="dt">nu</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="fl">0.5</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">0.3</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\n</span><span class="vs">u`</span>})</span>
+<span id="cb7-488"><a href="#cb7-488" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="493" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 492;"><span id="cb8-493"><a href="#cb8-493" aria-hidden="true" tabindex="-1"></a>piDiv <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="width:100%;max-width:600px"&gt;&lt;/div&gt;`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="499" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 498;"><span id="cb9-499"><a href="#cb9-499" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-500"><a href="#cb9-500" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> {p<span class="op">,</span> nu} <span class="op">=</span> pi<span class="op">;</span></span>
+<span id="cb9-501"><a href="#cb9-501" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> trazas <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb9-502"><a href="#cb9-502" aria-hidden="true" tabindex="-1"></a>  <span class="co">// ejes principales proyectados (7.23)</span></span>
+<span id="cb9-503"><a href="#cb9-503" aria-hidden="true" tabindex="-1"></a>  [[<span class="st">"σ₁"</span><span class="op">,</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>]]<span class="op">,</span> [<span class="st">"σ₂"</span><span class="op">,</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">0</span>]]<span class="op">,</span> [<span class="st">"σ₃"</span><span class="op">,</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]]]<span class="op">.</span><span class="fu">forEach</span>(([n<span class="op">,</span> e]) <span class="kw">=&gt;</span> {</span>
+<span id="cb9-504"><a href="#cb9-504" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> [x<span class="op">,</span> y] <span class="op">=</span> <span class="fu">aPi</span>(e<span class="op">.</span><span class="fu">map</span>((v) <span class="kw">=&gt;</span> <span class="fl">1.55</span> <span class="op">*</span> v <span class="op">/</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(<span class="dv">2</span> <span class="op">/</span> <span class="dv">3</span>)))<span class="op">;</span></span>
+<span id="cb9-505"><a href="#cb9-505" aria-hidden="true" tabindex="-1"></a>    trazas<span class="op">.</span><span class="fu">push</span>({<span class="dt">x</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> x]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> y]<span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"lines+text"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> [<span class="st">""</span><span class="op">,</span> n]<span class="op">,</span> <span class="dt">textposition</span><span class="op">:</span> <span class="st">"top center"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> <span class="st">"#999"</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">1</span>}<span class="op">,</span> <span class="dt">showlegend</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">hoverinfo</span><span class="op">:</span> <span class="st">"skip"</span><span class="op">,</span> <span class="dt">textfont</span><span class="op">:</span> {<span class="dt">size</span><span class="op">:</span> <span class="dv">14</span>}})<span class="op">;</span></span>
+<span id="cb9-506"><a href="#cb9-506" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb9-507"><a href="#cb9-507" aria-hidden="true" tabindex="-1"></a>  CRITERIOS<span class="op">.</span><span class="fu">forEach</span>((c) <span class="kw">=&gt;</span> {</span>
+<span id="cb9-508"><a href="#cb9-508" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> s <span class="op">=</span> <span class="fu">seccionPi</span>(c<span class="op">.</span><span class="at">id</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> p<span class="op">,</span> nu)<span class="op">;</span></span>
+<span id="cb9-509"><a href="#cb9-509" aria-hidden="true" tabindex="-1"></a>    trazas<span class="op">.</span><span class="fu">push</span>(s <span class="op">?</span> {<span class="dt">x</span><span class="op">:</span> s<span class="op">.</span><span class="at">x</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> s<span class="op">.</span><span class="at">y</span><span class="op">,</span> <span class="dt">name</span><span class="op">:</span> c<span class="op">.</span><span class="at">nombre</span><span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"lines"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> c<span class="op">.</span><span class="at">color</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="fl">2.2</span>}}</span>
+<span id="cb9-510"><a href="#cb9-510" aria-hidden="true" tabindex="-1"></a>                  <span class="op">:</span> {<span class="dt">x</span><span class="op">:</span> [<span class="kw">null</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="kw">null</span>]<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> c<span class="op">.</span><span class="at">nombre</span> <span class="op">+</span> <span class="st">" (agotado)"</span><span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"lines"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> c<span class="op">.</span><span class="at">color</span><span class="op">,</span> <span class="dt">dash</span><span class="op">:</span> <span class="st">"dot"</span>}})<span class="op">;</span></span>
+<span id="cb9-511"><a href="#cb9-511" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb9-512"><a href="#cb9-512" aria-hidden="true" tabindex="-1"></a>  Plotly<span class="op">.</span><span class="fu">react</span>(piDiv<span class="op">,</span> trazas<span class="op">,</span> {</span>
+<span id="cb9-513"><a href="#cb9-513" aria-hidden="true" tabindex="-1"></a>    <span class="dt">height</span><span class="op">:</span> <span class="dv">520</span><span class="op">,</span> <span class="dt">margin</span><span class="op">:</span> {<span class="dt">l</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">t</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> <span class="dv">20</span>}<span class="op">,</span> <span class="dt">uirevision</span><span class="op">:</span> <span class="st">"fijo"</span><span class="op">,</span></span>
+<span id="cb9-514"><a href="#cb9-514" aria-hidden="true" tabindex="-1"></a>    <span class="dt">paper_bgcolor</span><span class="op">:</span> <span class="st">"rgba(0,0,0,0)"</span><span class="op">,</span> <span class="dt">plot_bgcolor</span><span class="op">:</span> <span class="st">"#fff"</span><span class="op">,</span></span>
+<span id="cb9-515"><a href="#cb9-515" aria-hidden="true" tabindex="-1"></a>    <span class="dt">legend</span><span class="op">:</span> {<span class="dt">orientation</span><span class="op">:</span> <span class="st">"h"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.02</span><span class="op">,</span> <span class="dt">font</span><span class="op">:</span> {<span class="dt">size</span><span class="op">:</span> <span class="dv">11</span>}}<span class="op">,</span></span>
+<span id="cb9-516"><a href="#cb9-516" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xaxis</span><span class="op">:</span> {<span class="dt">range</span><span class="op">:</span> [<span class="op">-</span><span class="fl">1.65</span><span class="op">,</span> <span class="fl">1.65</span>]<span class="op">,</span> <span class="dt">showgrid</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">zeroline</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">showticklabels</span><span class="op">:</span> <span class="kw">false</span>}<span class="op">,</span></span>
+<span id="cb9-517"><a href="#cb9-517" aria-hidden="true" tabindex="-1"></a>    <span class="dt">yaxis</span><span class="op">:</span> {<span class="dt">range</span><span class="op">:</span> [<span class="op">-</span><span class="fl">1.5</span><span class="op">,</span> <span class="fl">1.7</span>]<span class="op">,</span> <span class="dt">showgrid</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">zeroline</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">showticklabels</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">scaleanchor</span><span class="op">:</span> <span class="st">"x"</span>}</span>
+<span id="cb9-518"><a href="#cb9-518" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> {<span class="dt">displaylogo</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">responsive</span><span class="op">:</span> <span class="kw">true</span>})<span class="op">;</span></span>
+<span id="cb9-519"><a href="#cb9-519" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="524" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 523;"><span id="cb10-524"><a href="#cb10-524" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-525"><a href="#cb10-525" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> {p<span class="op">,</span> nu} <span class="op">=</span> pi<span class="op">;</span></span>
+<span id="cb10-526"><a href="#cb10-526" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> agotados <span class="op">=</span> CRITERIOS<span class="op">.</span><span class="fu">filter</span>((c) <span class="kw">=&gt;</span> <span class="op">!</span><span class="fu">seccionPi</span>(c<span class="op">.</span><span class="at">id</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> p<span class="op">,</span> nu<span class="op">,</span> <span class="dv">3</span>))<span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> c<span class="op">.</span><span class="at">nombre</span>)<span class="op">;</span></span>
+<span id="cb10-527"><a href="#cb10-527" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;Sección del criterio por el plano π de nivel </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_{oct} = </span><span class="sc">${</span><span class="fu">fmtT</span>(p<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\,\s</span><span class="vs">igma_e`</span><span class="sc">}</span><span class="vs"> (radios en unidades de </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_e`</span><span class="sc">}</span><span class="vs">).</span></span>
+<span id="cb10-528"><a href="#cb10-528" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span>agotados<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;b style="color:#c0392b"&gt;Con esta presión hidrostática ya están agotados: </span><span class="sc">${</span>agotados<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs">.&lt;/b&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/p&gt;`</span><span class="op">;</span></span>
+<span id="cb10-529"><a href="#cb10-529" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Mueve <span class="math inline">\(\sigma_{oct}\)</span>: el hexágono de <strong>Tresca</strong> y el círculo de <strong>Von Mises</strong> no cambian, porque solo dependen del desviador (7.22). Rankine, Saint-Venant y Beltrami se encogen al aumentar la presión, y llegan a predecir plastificación bajo un estado puramente hidrostático, en contra de los ensayos de Bridgman. Con <span class="math inline">\(\sigma_{oct} = 0\)</span>, los radios coinciden con los del texto: <span class="math inline">\(\sqrt2\)</span>, <span class="math inline">\(\sqrt2/(1 + \nu)\)</span>, <span class="math inline">\(\sqrt{2/3}\)</span>, <span class="math inline">\(1/\sqrt{1 + \nu}\)</span> y <span class="math inline">\(\sqrt{2/3}\)</span>.</small></p>
+</div>
+<section id="resumen-la-cortadura-pura-como-prueba" class="level3">
+<h3 class="anchored" data-anchor-id="resumen-la-cortadura-pura-como-prueba">Resumen: la cortadura pura como prueba</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="539" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 538;"><span id="cb11-539"><a href="#cb11-539" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb11-540"><a href="#cb11-540" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> filas <span class="op">=</span> CRITERIOS<span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> <span class="vs">`&lt;tr&gt;&lt;td&gt;&lt;span style="color:</span><span class="sc">${</span>c<span class="op">.</span><span class="at">color</span><span class="sc">}</span><span class="vs">"&gt;■&lt;/span&gt; </span><span class="sc">${</span>c<span class="op">.</span><span class="at">nombre</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(<span class="fu">cortaduraPura</span>(c<span class="op">.</span><span class="at">id</span><span class="op">,</span> <span class="fl">0.3</span>)<span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>c<span class="op">.</span><span class="at">id</span> <span class="op">===</span> <span class="st">"tresca"</span> <span class="op">||</span> c<span class="op">.</span><span class="at">id</span> <span class="op">===</span> <span class="st">"vonmises"</span> <span class="op">?</span> <span class="st">"No"</span> <span class="op">:</span> <span class="st">"Sí"</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>)<span class="op">;</span></span>
+<span id="cb11-541"><a href="#cb11-541" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">"div"</span>)<span class="op">;</span></span>
+<span id="cb11-542"><a href="#cb11-542" aria-hidden="true" tabindex="-1"></a>  d<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="vs">`&lt;table class="table table-sm tabla-res" style="max-width:520px"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Criterio&lt;/th&gt;&lt;th&gt;τ/σ&lt;sub&gt;e&lt;/sub&gt; en cortadura pura (ν = 0,3)&lt;/th&gt;&lt;th&gt;¿Depende de I₁?&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</span></span>
+<span id="cb11-543"><a href="#cb11-543" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tbody&gt;</span><span class="sc">${</span>filas<span class="sc">}</span><span class="vs">&lt;tr&gt;&lt;td&gt;&lt;i&gt;Ensayos de Lode&lt;/i&gt;&lt;/td&gt;&lt;td&gt;&lt;i&gt;≈ 0,56&lt;/i&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;`</span><span class="op">;</span></span>
+<span id="cb11-544"><a href="#cb11-544" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> d<span class="op">;</span></span>
+<span id="cb11-545"><a href="#cb11-545" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="plastificación-y-rotura" class="level3">
+<h3 class="anchored" data-anchor-id="plastificación-y-rotura">Plastificación y rotura</h3>
+<p>Además de la superficie de plastificación existe una <strong>superficie de rotura</strong>. Si la trayectoria de tensiones (OA) corta primero la de plastificación, hay grandes deformaciones plásticas antes de romper: <strong>rotura dúctil</strong>. Si llega a la de rotura sin tocar la de plastificación (OB), rompe sin aviso: <strong>rotura frágil</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t7/fig-7-15-rotura.png" class="figura-original img-fluid figure-img" style="width:58.0%"></p>
+<figcaption>Figura 7.15. Superficies de plastificación y de rotura.</figcaption>
+</figure>
+</div>
+<p>Un mismo material puede comportarse de forma dúctil o frágil según la solicitación (y la velocidad de deformación o la temperatura). Por eso hay que evitar los estados de <strong>tritracción</strong>, que se acercan a la diagonal principal: por ejemplo, tres cordones de soldadura a 90° según los tres ejes. Históricamente han causado graves accidentes en estructuras de acero.</p>
+</section>
+<section id="cálculo-con-código" class="level3">
+<h3 class="anchored" data-anchor-id="cálculo-con-código">Cálculo con código</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Julia</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="5df7165b" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>s1, s2, s3 <span class="op">=</span> sp.symbols(<span class="st">"sigma1 sigma2 sigma3"</span>, real<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>I1 <span class="op">=</span> s1 <span class="op">+</span> s2 <span class="op">+</span> s3</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>I2 <span class="op">=</span> s1<span class="op">*</span>s2 <span class="op">+</span> s1<span class="op">*</span>s3 <span class="op">+</span> s2<span class="op">*</span>s3</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>I3 <span class="op">=</span> s1<span class="op">*</span>s2<span class="op">*</span>s3</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>so <span class="op">=</span> I1<span class="op">/</span><span class="dv">3</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> [s1 <span class="op">-</span> so, s2 <span class="op">-</span> so, s3 <span class="op">-</span> so]</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Invariantes del desviador (7.15)–(7.17)</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>I1d <span class="op">=</span> <span class="bu">sum</span>(d)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>I2d <span class="op">=</span> d[<span class="dv">0</span>]<span class="op">*</span>d[<span class="dv">1</span>] <span class="op">+</span> d[<span class="dv">0</span>]<span class="op">*</span>d[<span class="dv">2</span>] <span class="op">+</span> d[<span class="dv">1</span>]<span class="op">*</span>d[<span class="dv">2</span>]</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>I3d <span class="op">=</span> d[<span class="dv">0</span>]<span class="op">*</span>d[<span class="dv">1</span>]<span class="op">*</span>d[<span class="dv">2</span>]</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"I1d                        ="</span>, sp.simplify(I1d))</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"I2d − (I2 − I1²/3)         ="</span>, sp.simplify(I2d <span class="op">-</span> (I2 <span class="op">-</span> I1<span class="op">**</span><span class="dv">2</span><span class="op">/</span><span class="dv">3</span>)))</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"I3d − (I3 − I1·I2/3 + 2I1³/27) ="</span>, sp.simplify(I3d <span class="op">-</span> (I3 <span class="op">-</span> I1<span class="op">*</span>I2<span class="op">/</span><span class="dv">3</span> <span class="op">+</span> sp.Rational(<span class="dv">2</span>, <span class="dv">27</span>)<span class="op">*</span>I1<span class="op">**</span><span class="dv">3</span>)))</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co"># |σd|² = −2·I2d (7.25) y −I2d = (1/6)Σ(σi − σj)² (7.48)</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>suma <span class="op">=</span> (s1 <span class="op">-</span> s2)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (s2 <span class="op">-</span> s3)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (s3 <span class="op">-</span> s1)<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"|σd|² + 2·I2d              ="</span>, sp.simplify(<span class="bu">sum</span>(x<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> x <span class="kw">in</span> d) <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>I2d))</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"−I2d − Σ/6                 ="</span>, sp.simplify(<span class="op">-</span>I2d <span class="op">-</span> suma<span class="op">/</span><span class="dv">6</span>))</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Von Mises y tensión tangencial octaédrica: σVM = 3/√2 · τoct</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>toct <span class="op">=</span> sp.sqrt(suma)<span class="op">/</span><span class="dv">3</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"σVM² − (3/√2·τoct)²        ="</span>, sp.simplify(suma<span class="op">/</span><span class="dv">2</span> <span class="op">-</span> (<span class="dv">3</span><span class="op">/</span>sp.sqrt(<span class="dv">2</span>)<span class="op">*</span>toct)<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Cortadura pura (σ1 = τ, σ2 = 0, σ3 = −τ) con ν = 0,3</span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>nu <span class="op">=</span> <span class="fl">0.3</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">τ/σe en cortadura pura:"</span>)</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  Rankine     "</span>, <span class="fl">1.0</span>)</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  Saint-Venant"</span>, <span class="bu">round</span>(<span class="dv">1</span><span class="op">/</span>(<span class="dv">1</span> <span class="op">+</span> nu), <span class="dv">4</span>))</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  Tresca      "</span>, <span class="fl">0.5</span>)</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  Beltrami    "</span>, <span class="bu">round</span>(<span class="dv">1</span><span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>(<span class="dv">1</span> <span class="op">+</span> nu))<span class="op">**</span><span class="fl">0.5</span>, <span class="dv">4</span>))</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"  Von Mises   "</span>, <span class="bu">round</span>(<span class="dv">1</span><span class="op">/</span><span class="dv">3</span><span class="op">**</span><span class="fl">0.5</span>, <span class="dv">4</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>I1d                        = 0
+I2d − (I2 − I1²/3)         = 0
+I3d − (I3 − I1·I2/3 + 2I1³/27) = 0
+|σd|² + 2·I2d              = 0
+−I2d − Σ/6                 = 0
+σVM² − (3/√2·τoct)²        = 0
+
+τ/σe en cortadura pura:
+  Rankine      1.0
+  Saint-Venant 0.7692
+  Tresca       0.5
+  Beltrami     0.6202
+  Von Mises    0.5774</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tema 7 · Criterios de agotamiento: tensiones equivalentes de los cinco criterios</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">LinearAlgebra</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>ν <span class="op">=</span> <span class="fl">0.30</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>σe <span class="op">=</span> <span class="fl">275.0</span>                                    <span class="co"># MPa (acero S275)</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Estado tensional general (MPa)</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> [<span class="fl">120.0</span>  <span class="fl">60.0</span>  <span class="fl">0.0</span>;</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>      <span class="fl">60.0</span> <span class="op">-</span><span class="fl">40.0</span> <span class="fl">30.0</span>;</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>       <span class="fl">0.0</span>  <span class="fl">30.0</span> <span class="fl">50.0</span>]</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>σ <span class="op">=</span> <span class="fu">sort</span>(<span class="fu">eigvals</span>(<span class="fu">Symmetric</span>(T)), rev <span class="op">=</span> <span class="cn">true</span>)   <span class="co"># σ1 ≥ σ2 ≥ σ3</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>s1, s2, s3 <span class="op">=</span> σ</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>equivalentes <span class="op">=</span> <span class="fu">Dict</span>(</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rankine-Lamé"</span>     <span class="op">=&gt;</span> <span class="fu">maximum</span>(<span class="fu">abs</span>.(σ)),</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Saint-Venant"</span>     <span class="op">=&gt;</span> <span class="fu">maximum</span>(<span class="fu">abs</span>.([s1 <span class="op">-</span> <span class="fu">ν*</span>(s2 <span class="op">+</span> s3), s2 <span class="op">-</span> <span class="fu">ν*</span>(s1 <span class="op">+</span> s3), s3 <span class="op">-</span> <span class="fu">ν*</span>(s1 <span class="op">+</span> s2)])),</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Tresca-Guest"</span>     <span class="op">=&gt;</span> s1 <span class="op">-</span> s3,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Beltrami-Haigh"</span>   <span class="op">=&gt;</span> <span class="fu">sqrt</span>(s1<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> s2<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> s3<span class="op">^</span><span class="fl">2</span> <span class="op">-</span> <span class="fl">2</span><span class="fu">ν*</span>(s1<span class="op">*</span>s2 <span class="op">+</span> s2<span class="op">*</span>s3 <span class="op">+</span> s1<span class="op">*</span>s3)),</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Von Mises-Hencky"</span> <span class="op">=&gt;</span> <span class="fu">sqrt</span>(((s1 <span class="op">-</span> s2)<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> (s2 <span class="op">-</span> s3)<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> (s3 <span class="op">-</span> s1)<span class="op">^</span><span class="fl">2</span>) <span class="op">/</span> <span class="fl">2</span>),</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Tensiones principales (MPa): "</span>, <span class="fu">round</span>.(σ, digits <span class="op">=</span> <span class="fl">3</span>))</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Criterio              σeq (MPa)   coef. seguridad σe/σeq"</span>)</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> [<span class="st">"Rankine-Lamé"</span>, <span class="st">"Saint-Venant"</span>, <span class="st">"Tresca-Guest"</span>, <span class="st">"Beltrami-Haigh"</span>, <span class="st">"Von Mises-Hencky"</span>]</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">println</span>(<span class="fu">rpad</span>(k, <span class="fl">20</span>), <span class="fu">lpad</span>(<span class="fu">round</span>(equivalentes[k], digits <span class="op">=</span> <span class="fl">2</span>), <span class="fl">10</span>), <span class="fu">lpad</span>(<span class="fu">round</span>(σe <span class="op">/</span> equivalentes[k], digits <span class="op">=</span> <span class="fl">3</span>), <span class="fl">14</span>))</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Von Mises con las componentes cartesianas (7.53) y con el invariante I2 del desviador (7.50)</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>I1 <span class="op">=</span> <span class="fu">tr</span>(T); I2 <span class="op">=</span> (I1<span class="op">^</span><span class="fl">2</span> <span class="op">-</span> <span class="fu">tr</span>(T <span class="op">*</span> T)) <span class="op">/</span> <span class="fl">2</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>I2d <span class="op">=</span> I2 <span class="op">-</span> I1<span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">3</span></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>vm_xyz <span class="op">=</span> <span class="fu">sqrt</span>(((T[<span class="fl">1</span>,<span class="fl">1</span>]<span class="op">-</span>T[<span class="fl">2</span>,<span class="fl">2</span>])<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> (T[<span class="fl">2</span>,<span class="fl">2</span>]<span class="op">-</span>T[<span class="fl">3</span>,<span class="fl">3</span>])<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> (T[<span class="fl">3</span>,<span class="fl">3</span>]<span class="op">-</span>T[<span class="fl">1</span>,<span class="fl">1</span>])<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> <span class="fl">6</span><span class="fu">*</span>(T[<span class="fl">1</span>,<span class="fl">2</span>]<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> T[<span class="fl">1</span>,<span class="fl">3</span>]<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> T[<span class="fl">2</span>,<span class="fl">3</span>]<span class="op">^</span><span class="fl">2</span>)) <span class="op">/</span> <span class="fl">2</span>)</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Von Mises con (7.53): "</span>, <span class="fu">round</span>(vm_xyz, digits <span class="op">=</span> <span class="fl">6</span>), <span class="st">"   con √(−3·I2d): "</span>, <span class="fu">round</span>(<span class="fu">sqrt</span>(<span class="op">-</span><span class="fl">3</span>I2d), digits <span class="op">=</span> <span class="fl">6</span>))</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Una presión hidrostática no cambia Tresca ni Von Mises</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="op">-</span><span class="fl">500.0</span></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>σp <span class="op">=</span> σ <span class="op">.+</span> p</span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Con σ + p·I (p = </span><span class="sc">$</span>p<span class="st">): Tresca = "</span>, <span class="fu">round</span>(σp[<span class="fl">1</span>] <span class="op">-</span> σp[<span class="fl">3</span>], digits <span class="op">=</span> <span class="fl">6</span>),</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>        <span class="st">"   Von Mises = "</span>, <span class="fu">round</span>(<span class="fu">sqrt</span>(((σp[<span class="fl">1</span>]<span class="op">-</span>σp[<span class="fl">2</span>])<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> (σp[<span class="fl">2</span>]<span class="op">-</span>σp[<span class="fl">3</span>])<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> (σp[<span class="fl">3</span>]<span class="op">-</span>σp[<span class="fl">1</span>])<span class="op">^</span><span class="fl">2</span>) <span class="op">/</span> <span class="fl">2</span>), digits <span class="op">=</span> <span class="fl">6</span>))</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Cortadura pura: τ de agotamiento en unidades de σe (ensayos de Lode: ≈ 0,56)</span></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">Cortadura pura τ/σe:  Rankine = 1.000   Saint-Venant = "</span>, <span class="fu">round</span>(<span class="fl">1</span> <span class="op">/</span> (<span class="fl">1</span> <span class="op">+</span> ν), digits <span class="op">=</span> <span class="fl">3</span>),</span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>        <span class="st">"   Tresca = 0.500   Beltrami = "</span>, <span class="fu">round</span>(<span class="fl">1</span> <span class="op">/</span> <span class="fu">sqrt</span>(<span class="fl">2</span>(<span class="fl">1</span> <span class="op">+</span> ν)), digits <span class="op">=</span> <span class="fl">3</span>),</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>        <span class="st">"   Von Mises = "</span>, <span class="fu">round</span>(<span class="fl">1</span> <span class="op">/</span> <span class="fu">sqrt</span>(<span class="fl">3</span>), digits <span class="op">=</span> <span class="fl">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text salida-julia"><code>Tensiones principales (MPa): [141.034, 55.917, -66.952]
+
+Criterio              σeq (MPa)   coef. seguridad σe/σeq
+Rankine-Lamé            141.03          1.95
+Saint-Venant            144.34         1.905
+Tresca-Guest            207.99         1.322
+Beltrami-Haigh          175.16          1.57
+Von Mises-Hencky        181.11         1.518
+
+Von Mises con (7.53): 181.107703   con √(−3·I2d): 181.107703
+Con σ + p·I (p = -500.0): Tresca = 207.986202   Von Mises = 181.107703
+
+Cortadura pura τ/σe:  Rankine = 1.000   Saint-Venant = 0.769   Tresca = 0.500   Beltrami = 0.62   Von Mises = 0.577
+</code></pre>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="cuestionario-resuelto" class="level2">
+<h2 class="anchored" data-anchor-id="cuestionario-resuelto">Cuestionario resuelto</h2>
+<p><strong>1.</strong> ¿Por qué un criterio para metales dúctiles debe poder escribirse como <span class="math inline">\(f(I_2^d, I_3^d) = 0\)</span>?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Porque los ensayos de Bridgman muestran que la presión hidrostática no produce plastificación en los metales, ni siquiera con valores muy altos de <span class="math inline">\(\sigma_{oct}\)</span>. Así que el criterio no puede depender de la parte esférica (<span class="math inline">\(I_1\)</span>), sino solo del desviador. Como <span class="math inline">\(I_1^d = 0\)</span>, solo quedan <span class="math inline">\(I_2^d\)</span> e <span class="math inline">\(I_3^d\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>2.</strong> Calcula <span class="math inline">\(\sigma_{oct}\)</span>, <span class="math inline">\(\tau_{oct}\)</span> y <span class="math inline">\(|\sigma^d|\)</span> para <span class="math inline">\(\sigma_1 = 200\)</span>, <span class="math inline">\(\sigma_2 = 50\)</span> y <span class="math inline">\(\sigma_3 = -100\)</span> MPa.</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+\sigma_{oct} = \frac{200 + 50 - 100}{3} = 50\ \text{MPa},\qquad
+\tau_{oct} = \frac13\sqrt{150^2 + 150^2 + 300^2} = \frac13\sqrt{135000} = 122{,}5\ \text{MPa}
+\]</span></p>
+<p>El desviador es <span class="math inline">\((150, 0, -150)\)</span>, así que <span class="math inline">\(|\sigma^d| = \sqrt{2\cdot150^2} = 212{,}1\)</span> MPa. Se cumple <span class="math inline">\(|\sigma^d| = \sqrt3\,\tau_{oct}\)</span>, porque <span class="math inline">\(|\sigma^d|^2 = 3\tau_{oct}^2\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>3.</strong> Para el estado anterior y <span class="math inline">\(\sigma_e = 275\)</span> MPa, ¿plastifica según Tresca? ¿Y según Von Mises?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Tresca: <span class="math inline">\(\sigma_1 - \sigma_3 = 300 &gt; 275\)</span> → <strong>plastifica</strong> (coeficiente 0,92). Von Mises: <span class="math inline">\(\sigma_{VM} = \sqrt{\tfrac12(150^2 + 150^2 + 300^2)} = 259{,}8 &lt; 275\)</span> → <strong>elástico</strong> (coeficiente 1,06). Tresca es más conservador: la diferencia máxima entre ambos (≈ 15 %) aparece justo en estados de cortadura como este, donde <span class="math inline">\(\sigma_2\)</span> está a mitad de camino entre <span class="math inline">\(\sigma_1\)</span> y <span class="math inline">\(\sigma_3\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>4.</strong> ¿Por qué la elipse de Von Mises pasa por los seis vértices del hexágono de Tresca en tensión plana?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Porque los vértices son la tracción y la compresión simple (<span class="math inline">\(\sigma_1 = \pm\sigma_e\)</span>, <span class="math inline">\(\sigma_2 = 0\)</span>), la tracción y la compresión equibiaxial (<span class="math inline">\(\sigma_1 = \sigma_2 = \pm\sigma_e\)</span>), y sus simétricos. Ahí los dos criterios dan el mismo resultado, porque los dos se ajustan al ensayo de tracción: en la equibiaxial, <span class="math inline">\(\sigma_1^2 + \sigma_2^2 - \sigma_1\sigma_2 = \sigma_e^2\)</span> con <span class="math inline">\(\sigma_1 = \sigma_2 = \sigma_e\)</span> ✓. En el plano π, el círculo de Von Mises es el circunscrito al hexágono, de radio <span class="math inline">\(\sqrt{2/3}\,\sigma_e\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>5.</strong> Una viga de acero S275 tiene en un punto <span class="math inline">\(\sigma_x = 180\)</span> MPa y <span class="math inline">\(\tau_{xy} = 70\)</span> MPa. Comprueba con Von Mises.</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con (7.55): <span class="math inline">\(\sqrt{180^2 + 3\cdot70^2} = \sqrt{32400 + 14700} = 217{,}0\)</span> MPa <span class="math inline">\(&lt; 275\)</span> MPa → <strong>elástico</strong>, con coeficiente de seguridad <span class="math inline">\(275/217 = 1{,}27\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>6.</strong> ¿Qué predice el criterio de Rankine para una pieza sometida a <span class="math inline">\(\sigma_1 = \sigma_2 = \sigma_3 = -2\sigma_e\)</span>? ¿Es razonable?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Que plastifica, porque <span class="math inline">\(|\sigma_i| = 2\sigma_e &gt; \sigma_e\)</span>. No es razonable para un metal: un estado hidrostático no produce distorsión (<span class="math inline">\(U_0^{for} = 0\)</span>) y no hay deslizamientos. Tresca y Von Mises dan <span class="math inline">\(\sigma_{eq} = 0\)</span>, de acuerdo con los ensayos de Bridgman. (Se ve en el interactivo 2 moviendo <span class="math inline">\(\sigma_{oct}\)</span>.)</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicios-con-datos-aleatorios" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb16" data-startfrom="668" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 667;"><span id="cb16-668"><a href="#cb16-668" aria-hidden="true" tabindex="-1"></a>viewof semilla <span class="op">=</span> <span class="fu">botonContador</span>(<span class="st">"🎲 Generar nuevos datos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-12" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb17" data-startfrom="673" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 672;"><span id="cb17-673"><a href="#cb17-673" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb17-674"><a href="#cb17-674" aria-hidden="true" tabindex="-1"></a>  semilla<span class="op">;</span></span>
+<span id="cb17-675"><a href="#cb17-675" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> e <span class="op">=</span> <span class="fu">ejercicioCriterios</span>()<span class="op">;</span></span>
+<span id="cb17-676"><a href="#cb17-676" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> veredicto <span class="op">=</span> (n) <span class="kw">=&gt;</span> n <span class="op">&gt;=</span> <span class="dv">1</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;b style="color:#2c7a4b"&gt;elástico&lt;/b&gt;`</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;b style="color:#c0392b"&gt;plastifica&lt;/b&gt;`</span><span class="op">;</span></span>
+<span id="cb17-677"><a href="#cb17-677" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> okVM <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(e<span class="op">.</span><span class="at">vm</span> <span class="op">-</span> e<span class="op">.</span><span class="at">vmXY</span>) <span class="op">&lt;</span> <span class="fl">1e-9</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> e<span class="op">.</span><span class="at">vm</span>) <span class="op">?</span> <span class="st">"✓"</span> <span class="op">:</span> <span class="st">"✗"</span><span class="op">;</span></span>
+<span id="cb17-678"><a href="#cb17-678" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="ejercicio"&gt;</span></span>
+<span id="cb17-679"><a href="#cb17-679" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;En un punto de una chapa de acero (</span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_e = </span><span class="sc">${</span>e<span class="op">.</span><span class="at">se</span><span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs"> MPa) en tensión plana, </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_x = </span><span class="sc">${</span>e<span class="op">.</span><span class="at">sx</span><span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs">, </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_y = </span><span class="sc">${</span>e<span class="op">.</span><span class="at">sy</span><span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs"> y </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\t</span><span class="vs">au_{xy} = </span><span class="sc">${</span>e<span class="op">.</span><span class="at">txy</span><span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs"> MPa. Comprueba si plastifica según Tresca y según Von Mises, y calcula los coeficientes de seguridad.&lt;/p&gt;</span></span>
+<span id="cb17-680"><a href="#cb17-680" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver resolución paso a paso"</span><span class="op">,</span></span>
+<span id="cb17-681"><a href="#cb17-681" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;1. Tensiones principales&lt;/b&gt; (Tema 2), con </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_3 = 0`</span><span class="sc">}</span><span class="vs">:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb17-682"><a href="#cb17-682" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\b</span><span class="vs">egin{aligned}</span></span>
+<span id="cb17-683"><a href="#cb17-683" aria-hidden="true" tabindex="-1"></a><span class="vs">    C &amp;= </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">\s</span><span class="vs">igma_x + </span><span class="sc">\s</span><span class="vs">igma_y}{2} = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">C</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">,</span><span class="sc">\q</span><span class="vs">quad R = </span><span class="sc">\s</span><span class="vs">qrt{</span><span class="sc">\l</span><span class="vs">eft(</span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">\s</span><span class="vs">igma_x - </span><span class="sc">\s</span><span class="vs">igma_y}{2}</span><span class="sc">\r</span><span class="vs">ight)^2 + </span><span class="sc">\t</span><span class="vs">au_{xy}^2} = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">R</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{MPa}</span><span class="sc">\\</span></span>
+<span id="cb17-684"><a href="#cb17-684" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">\s</span><span class="vs">igma_1 &amp;= C + R = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">s1</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">,</span><span class="sc">\q</span><span class="vs">quad </span><span class="sc">\s</span><span class="vs">igma_2 = C - R = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">s2</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{MPa}</span></span>
+<span id="cb17-685"><a href="#cb17-685" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">\e</span><span class="vs">nd{aligned}`</span><span class="op">,</span></span>
+<span id="cb17-686"><a href="#cb17-686" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;2. Tresca&lt;/b&gt; (7.36): la mayor diferencia entre </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_1`</span><span class="sc">}</span><span class="vs">, </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_2`</span><span class="sc">}</span><span class="vs"> y </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_3 = 0`</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb17-687"><a href="#cb17-687" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_{Tr} = </span><span class="sc">\m</span><span class="vs">ax</span><span class="sc">\l</span><span class="vs">eft(|</span><span class="sc">\s</span><span class="vs">igma_1 - </span><span class="sc">\s</span><span class="vs">igma_2|,</span><span class="sc">\ </span><span class="vs">|</span><span class="sc">\s</span><span class="vs">igma_1|,</span><span class="sc">\ </span><span class="vs">|</span><span class="sc">\s</span><span class="vs">igma_2|</span><span class="sc">\r</span><span class="vs">ight) = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">tr</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{MPa}</span><span class="sc">\q</span><span class="vs">uad</span><span class="sc">\R</span><span class="vs">ightarrow</span><span class="sc">\q</span><span class="vs">uad n = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>e<span class="op">.</span><span class="at">se</span><span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">tr</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">nTr</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb17-688"><a href="#cb17-688" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;→ </span><span class="sc">${</span><span class="fu">veredicto</span>(e<span class="op">.</span><span class="at">nTr</span>)<span class="sc">}</span><span class="vs">&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb17-689"><a href="#cb17-689" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;3. Von Mises&lt;/b&gt; (7.54), directamente con las componentes:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb17-690"><a href="#cb17-690" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\b</span><span class="vs">egin{aligned}</span><span class="sc">\s</span><span class="vs">igma_{VM} &amp;= </span><span class="sc">\s</span><span class="vs">qrt{</span><span class="sc">\s</span><span class="vs">igma_x^2 + </span><span class="sc">\s</span><span class="vs">igma_y^2 - </span><span class="sc">\s</span><span class="vs">igma_x</span><span class="sc">\s</span><span class="vs">igma_y + 3</span><span class="sc">\t</span><span class="vs">au_{xy}^2}</span><span class="sc">\\</span><span class="vs"> &amp;= </span><span class="sc">\s</span><span class="vs">qrt{</span><span class="sc">${</span><span class="fu">par</span>(e<span class="op">.</span><span class="at">sx</span>)<span class="sc">}</span><span class="vs">^2 + </span><span class="sc">${</span><span class="fu">par</span>(e<span class="op">.</span><span class="at">sy</span>)<span class="sc">}</span><span class="vs">^2 - </span><span class="sc">${</span><span class="fu">par</span>(e<span class="op">.</span><span class="at">sx</span>)<span class="sc">}\c</span><span class="vs">dot</span><span class="sc">${</span><span class="fu">par</span>(e<span class="op">.</span><span class="at">sy</span>)<span class="sc">}</span><span class="vs"> + 3</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">${</span><span class="fu">par</span>(e<span class="op">.</span><span class="at">txy</span>)<span class="sc">}</span><span class="vs">^2} = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">vmXY</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{MPa}</span><span class="sc">\q</span><span class="vs">uad</span><span class="sc">\R</span><span class="vs">ightarrow</span><span class="sc">\q</span><span class="vs">uad n = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">nVm</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}\e</span><span class="vs">nd{aligned}`</span><span class="op">,</span></span>
+<span id="cb17-691"><a href="#cb17-691" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;→ </span><span class="sc">${</span><span class="fu">veredicto</span>(e<span class="op">.</span><span class="at">nVm</span>)<span class="sc">}</span><span class="vs">&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb17-692"><a href="#cb17-692" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;4. Comprobación:&lt;/b&gt; con las principales, (7.47) da </span><span class="sc">${</span><span class="fu">tex</span><span class="vs">`</span><span class="sc">\s</span><span class="vs">igma_{VM} = </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">vm</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs"> MPa </span><span class="sc">${</span>okVM<span class="sc">}</span><span class="vs">. Tresca siempre da un coeficiente igual o menor que Von Mises (aquí </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">nTr</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs"> ≤ </span><span class="sc">${</span><span class="fu">num</span>(e<span class="op">.</span><span class="at">nVm</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">).&lt;/p&gt;`</span></span>
+<span id="cb17-693"><a href="#cb17-693" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">}</span></span>
+<span id="cb17-694"><a href="#cb17-694" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb17-695"><a href="#cb17-695" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-13" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="test-de-autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="test-de-autoevaluación">Test de autoevaluación</h2>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb18" data-startfrom="703" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 702;"><span id="cb18-703"><a href="#cb18-703" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">6</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-14" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb19" data-startfrom="708" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 707;"><span id="cb19-708"><a href="#cb19-708" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"La tensión normal octaédrica vale…"</span><span class="op">,</span></span>
+<span id="cb19-709"><a href="#cb19-709" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"I₁/3"</span><span class="op">,</span> <span class="st">"√(2/3)·σe"</span><span class="op">,</span> <span class="st">"I₂/3"</span><span class="op">,</span> <span class="st">"(σ₁ − σ₃)/2"</span>]<span class="op">,</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb19-710"><a href="#cb19-710" aria-hidden="true" tabindex="-1"></a>  <span class="st">"σoct = (σ₁ + σ₂ + σ₃)/3 = I₁/3: es la parte esférica."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-15" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb20" data-startfrom="715" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 714;"><span id="cb20-715"><a href="#cb20-715" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"¿Qué criterios NO dependen de la presión hidrostática?"</span><span class="op">,</span></span>
+<span id="cb20-716"><a href="#cb20-716" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Rankine y Saint-Venant"</span><span class="op">,</span> <span class="st">"Tresca y Von Mises"</span><span class="op">,</span> <span class="st">"Beltrami y Von Mises"</span><span class="op">,</span> <span class="st">"Todos"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb20-717"><a href="#cb20-717" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Son los únicos que solo dependen del desviador (cilindro o prisma con eje la diagonal principal)."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-16" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb21" data-startfrom="722" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 721;"><span id="cb21-722"><a href="#cb21-722" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"En el plano π, la sección del criterio de Tresca es…"</span><span class="op">,</span></span>
+<span id="cb21-723"><a href="#cb21-723" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"un círculo de radio √(2/3)·σe"</span><span class="op">,</span> <span class="st">"un hexágono regular de radio √(2/3)·σe"</span><span class="op">,</span> <span class="st">"un cuadrado de lado 2σe"</span><span class="op">,</span> <span class="st">"una elipse"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb21-724"><a href="#cb21-724" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(7.37). El círculo de Von Mises, del mismo radio, lo circunscribe."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-17" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb22" data-startfrom="729" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 728;"><span id="cb22-729"><a href="#cb22-729" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"En cortadura pura, Von Mises predice la plastificación para τ = …"</span><span class="op">,</span></span>
+<span id="cb22-730"><a href="#cb22-730" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"0,5·σe"</span><span class="op">,</span> <span class="st">"0,577·σe"</span><span class="op">,</span> <span class="st">"0,62·σe"</span><span class="op">,</span> <span class="st">"σe"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb22-731"><a href="#cb22-731" aria-hidden="true" tabindex="-1"></a>  <span class="st">"3τ² = σe² → τ = σe/√3, muy cerca del 0,56·σe de Lode."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-18" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb23" data-startfrom="736" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 735;"><span id="cb23-736"><a href="#cb23-736" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"Von Mises-Hencky equivale a limitar…"</span><span class="op">,</span></span>
+<span id="cb23-737"><a href="#cb23-737" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"la energía total de deformación"</span><span class="op">,</span> <span class="st">"la tensión principal máxima"</span><span class="op">,</span> <span class="st">"la energía de distorsión (o τoct)"</span><span class="op">,</span> <span class="st">"la deformación principal máxima"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb23-738"><a href="#cb23-738" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Interpretación de Hencky: U₀for &lt; σe²/6G."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-19" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb24" data-startfrom="743" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 742;"><span id="cb24-743"><a href="#cb24-743" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"En una viga a flexión simple, el criterio de Von Mises se escribe…"</span><span class="op">,</span></span>
+<span id="cb24-744"><a href="#cb24-744" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"√(σ² + 3τ²) &lt; σe"</span><span class="op">,</span> <span class="st">"√(σ² + 4τ²) &lt; σe"</span><span class="op">,</span> <span class="st">"σ + τ &lt; σe"</span><span class="op">,</span> <span class="st">"|σ| &lt; σe"</span>]<span class="op">,</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb24-745"><a href="#cb24-745" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(7.55). √(σ² + 4τ²) sería Tresca."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-20" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb25" data-startfrom="750" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 749;"><span id="cb25-750"><a href="#cb25-750" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-21" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cGxlZ2FibGUsIGNyZWFyVGVzdCwgYm90b25Db250YWRvcn0gZnJvbSBcIi4vb2pzL2NvbXVuLmpzXCJcbmltcG9ydCB7Q1JJVEVSSU9TLCBlcXVpdmFsZW50ZSwgY29udG9ybm9QbGFubywgc2VjY2lvblBpLCBhUGksIGNvcnRhZHVyYVB1cmEsIGVqZXJjaWNpb0NyaXRlcmlvc30gZnJvbSBcIi4vb2pzL2NyaXRlcmlvcy5qc1wiXG5pbXBvcnQge2ZtdCwgZm10VCwgbnVtLCBwYXIsIHNpZ25vfSBmcm9tIFwiLi9vanMvZXJtLmpzXCJcblBsb3RseSA9IHJlcXVpcmUoXCJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvbnBtL3Bsb3RseS5qcy1kaXN0LW1pbkAyLjM1LjIvcGxvdGx5Lm1pbi5qc1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGNwID0gSW5wdXRzLmZvcm0oe1xuICBzeDogSW5wdXRzLnJhbmdlKFstNDAwLCA0MDBdLCB7c3RlcDogNSwgdmFsdWU6IDE4MCwgbGFiZWw6IHRleGBcXHNpZ21hX3hcXCBcXHRleHR7KE1QYSl9YH0pLFxuICBzeTogSW5wdXRzLnJhbmdlKFstNDAwLCA0MDBdLCB7c3RlcDogNSwgdmFsdWU6IC02MCwgbGFiZWw6IHRleGBcXHNpZ21hX3lcXCBcXHRleHR7KE1QYSl9YH0pLFxuICB0eHk6IElucHV0cy5yYW5nZShbLTI1MCwgMjUwXSwge3N0ZXA6IDUsIHZhbHVlOiA4MCwgbGFiZWw6IHRleGBcXHRhdV97eHl9XFwgXFx0ZXh0eyhNUGEpfWB9KSxcbiAgc2U6IElucHV0cy5yYW5nZShbMTAwLCA1MDBdLCB7c3RlcDogNSwgdmFsdWU6IDI3NSwgbGFiZWw6IHRleGBcXHNpZ21hX2VcXCBcXHRleHR7KE1QYSl9YH0pLFxuICBudTogSW5wdXRzLnJhbmdlKFswLCAwLjVdLCB7c3RlcDogMC4wMSwgdmFsdWU6IDAuMywgbGFiZWw6IHRleGBcXG51YH0pXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoicGxhbm9EaXYgPSBodG1sYDxkaXYgc3R5bGU9XCJ3aWR0aDoxMDAlO21heC13aWR0aDo2NDBweFwiPjwvZGl2PmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InB1bnRvUGxhbm8gPSB7XG4gIGNvbnN0IHtzeCwgc3ksIHR4eX0gPSBjcDtcbiAgY29uc3QgQyA9IChzeCArIHN5KSAvIDIsIFIgPSBNYXRoLmh5cG90KChzeCAtIHN5KSAvIDIsIHR4eSk7XG4gIHJldHVybiB7czE6IEMgKyBSLCBzMjogQyAtIFJ9O1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCB7c2UsIG51fSA9IGNwLCB7czEsIHMyfSA9IHB1bnRvUGxhbm87XG4gIGNvbnN0IHRyYXphcyA9IENSSVRFUklPUy5tYXAoKGMpID0+IHtcbiAgICBjb25zdCBrID0gY29udG9ybm9QbGFubyhjLmlkLCBzZSwgbnUpO1xuICAgIHJldHVybiB7eDogay54LCB5OiBrLnksIG5hbWU6IGMubm9tYnJlLCBtb2RlOiBcImxpbmVzXCIsIGxpbmU6IHtjb2xvcjogYy5jb2xvciwgd2lkdGg6IDIuMn19O1xuICB9KTtcbiAgY29uc3QgbGltID0gMS42ICogc2U7XG4gIHRyYXphcy5wdXNoKHt4OiBbMCwgczFdLCB5OiBbMCwgczJdLCBtb2RlOiBcImxpbmVzXCIsIGxpbmU6IHtjb2xvcjogXCIjNTU1XCIsIGRhc2g6IFwiZG90XCIsIHdpZHRoOiAxfSwgc2hvd2xlZ2VuZDogZmFsc2UsIGhvdmVyaW5mbzogXCJza2lwXCJ9KTtcbiAgdHJhemFzLnB1c2goe3g6IFtzMV0sIHk6IFtzMl0sIG1vZGU6IFwibWFya2Vyc1wiLCBuYW1lOiBcImVzdGFkbyAoz4PigoEsIM+D4oKCKVwiLCBtYXJrZXI6IHtzaXplOiAxMSwgY29sb3I6IFwiIzExMVwiLCBzeW1ib2w6IFwieFwifX0pO1xuICBQbG90bHkucmVhY3QocGxhbm9EaXYsIHRyYXphcywge1xuICAgIGhlaWdodDogNTIwLCBtYXJnaW46IHtsOiA1NSwgcjogMTAsIHQ6IDEwLCBiOiA0NX0sIHVpcmV2aXNpb246IFwiZmlqb1wiLFxuICAgIHBhcGVyX2JnY29sb3I6IFwicmdiYSgwLDAsMCwwKVwiLCBwbG90X2JnY29sb3I6IFwiI2ZmZlwiLFxuICAgIGxlZ2VuZDoge29yaWVudGF0aW9uOiBcImhcIiwgeTogLTAuMTQsIGZvbnQ6IHtzaXplOiAxMX19LFxuICAgIHhheGlzOiB7dGl0bGU6IFwiz4PigoEgKE1QYSlcIiwgcmFuZ2U6IFstbGltLCBsaW1dLCB6ZXJvbGluZTogdHJ1ZSwgemVyb2xpbmVjb2xvcjogXCIjOTk5XCIsIGdyaWRjb2xvcjogXCIjZWVlXCJ9LFxuICAgIHlheGlzOiB7dGl0bGU6IFwiz4PigoIgKE1QYSlcIiwgcmFuZ2U6IFstbGltLCBsaW1dLCB6ZXJvbGluZTogdHJ1ZSwgemVyb2xpbmVjb2xvcjogXCIjOTk5XCIsIGdyaWRjb2xvcjogXCIjZWVlXCIsIHNjYWxlYW5jaG9yOiBcInhcIn1cbiAgfSwge2Rpc3BsYXlsb2dvOiBmYWxzZSwgcmVzcG9uc2l2ZTogdHJ1ZX0pO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCB7c2UsIG51fSA9IGNwLCB7czEsIHMyfSA9IHB1bnRvUGxhbm87XG4gIGNvbnN0IGZpbGFzID0gQ1JJVEVSSU9TLm1hcCgoYykgPT4ge1xuICAgIGNvbnN0IGVxID0gZXF1aXZhbGVudGUoYy5pZCwgW3MxLCBzMiwgMF0sIG51KSwgbiA9IHNlIC8gZXE7XG4gICAgY29uc3Qgb2sgPSBuID49IDE7XG4gICAgcmV0dXJuIGA8dHI+PHRkPjxzcGFuIHN0eWxlPVwiY29sb3I6JHtjLmNvbG9yfVwiPuKWoDwvc3Bhbj4gJHtjLm5vbWJyZX08L3RkPjx0ZD4ke2ZtdChlcSwgMSl9PC90ZD48dGQgc3R5bGU9XCJjb2xvcjoke29rID8gXCIjMmM3YTRiXCIgOiBcIiNjMDM5MmJcIn1cIj48Yj4ke2ZtdChuLCAyKX08L2I+ICR7b2sgPyBcImVsw6FzdGljb1wiIDogXCJwbGFzdGlmaWNhXCJ9PC90ZD48L3RyPmA7XG4gIH0pLmpvaW4oXCJcIik7XG4gIGNvbnN0IGQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpO1xuICBkLmlubmVySFRNTCA9IGA8cD5UZW5zaW9uZXMgcHJpbmNpcGFsZXM6IM+D4oKBID0gJHtmbXQoczEsIDEpfSBNUGEsIM+D4oKCID0gJHtmbXQoczIsIDEpfSBNUGEsIM+D4oKDID0gMDwvcD5cbiAgICA8dGFibGUgY2xhc3M9XCJ0YWJsZSB0YWJsZS1zbSB0YWJsYS1yZXNcIiBzdHlsZT1cIm1heC13aWR0aDo1NjBweFwiPjx0aGVhZD48dHI+PHRoPkNyaXRlcmlvPC90aD48dGg+z4M8c3ViPmVxPC9zdWI+IChNUGEpPC90aD48dGg+Q29lZi4gZGUgc2VndXJpZGFkIM+DPHN1Yj5lPC9zdWI+L8+DPHN1Yj5lcTwvc3ViPjwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT4ke2ZpbGFzfTwvdGJvZHk+PC90YWJsZT5gO1xuICByZXR1cm4gZDtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwaSA9IElucHV0cy5mb3JtKHtcbiAgcDogSW5wdXRzLnJhbmdlKFstMS41LCAxLjVdLCB7c3RlcDogMC4wNSwgdmFsdWU6IDAsIGxhYmVsOiB0ZXhgXFxzaWdtYV97b2N0fS9cXHNpZ21hX2VgfSksXG4gIG51OiBJbnB1dHMucmFuZ2UoWzAsIDAuNV0sIHtzdGVwOiAwLjAxLCB2YWx1ZTogMC4zLCBsYWJlbDogdGV4YFxcbnVgfSlcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwaURpdiA9IGh0bWxgPGRpdiBzdHlsZT1cIndpZHRoOjEwMCU7bWF4LXdpZHRoOjYwMHB4XCI+PC9kaXY+YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCB7cCwgbnV9ID0gcGk7XG4gIGNvbnN0IHRyYXphcyA9IFtdO1xuICAvLyBlamVzIHByaW5jaXBhbGVzIHByb3llY3RhZG9zICg3LjIzKVxuICBbW1wiz4PigoFcIiwgWzEsIDAsIDBdXSwgW1wiz4PigoJcIiwgWzAsIDEsIDBdXSwgW1wiz4PigoNcIiwgWzAsIDAsIDFdXV0uZm9yRWFjaCgoW24sIGVdKSA9PiB7XG4gICAgY29uc3QgW3gsIHldID0gYVBpKGUubWFwKCh2KSA9PiAxLjU1ICogdiAvIE1hdGguc3FydCgyIC8gMykpKTtcbiAgICB0cmF6YXMucHVzaCh7eDogWzAsIHhdLCB5OiBbMCwgeV0sIG1vZGU6IFwibGluZXMrdGV4dFwiLCB0ZXh0OiBbXCJcIiwgbl0sIHRleHRwb3NpdGlvbjogXCJ0b3AgY2VudGVyXCIsIGxpbmU6IHtjb2xvcjogXCIjOTk5XCIsIHdpZHRoOiAxfSwgc2hvd2xlZ2VuZDogZmFsc2UsIGhvdmVyaW5mbzogXCJza2lwXCIsIHRleHRmb250OiB7c2l6ZTogMTR9fSk7XG4gIH0pO1xuICBDUklURVJJT1MuZm9yRWFjaCgoYykgPT4ge1xuICAgIGNvbnN0IHMgPSBzZWNjaW9uUGkoYy5pZCwgMSwgcCwgbnUpO1xuICAgIHRyYXphcy5wdXNoKHMgPyB7eDogcy54LCB5OiBzLnksIG5hbWU6IGMubm9tYnJlLCBtb2RlOiBcImxpbmVzXCIsIGxpbmU6IHtjb2xvcjogYy5jb2xvciwgd2lkdGg6IDIuMn19XG4gICAgICAgICAgICAgICAgICA6IHt4OiBbbnVsbF0sIHk6IFtudWxsXSwgbmFtZTogYy5ub21icmUgKyBcIiAoYWdvdGFkbylcIiwgbW9kZTogXCJsaW5lc1wiLCBsaW5lOiB7Y29sb3I6IGMuY29sb3IsIGRhc2g6IFwiZG90XCJ9fSk7XG4gIH0pO1xuICBQbG90bHkucmVhY3QocGlEaXYsIHRyYXphcywge1xuICAgIGhlaWdodDogNTIwLCBtYXJnaW46IHtsOiAyMCwgcjogMTAsIHQ6IDEwLCBiOiAyMH0sIHVpcmV2aXNpb246IFwiZmlqb1wiLFxuICAgIHBhcGVyX2JnY29sb3I6IFwicmdiYSgwLDAsMCwwKVwiLCBwbG90X2JnY29sb3I6IFwiI2ZmZlwiLFxuICAgIGxlZ2VuZDoge29yaWVudGF0aW9uOiBcImhcIiwgeTogLTAuMDIsIGZvbnQ6IHtzaXplOiAxMX19LFxuICAgIHhheGlzOiB7cmFuZ2U6IFstMS42NSwgMS42NV0sIHNob3dncmlkOiBmYWxzZSwgemVyb2xpbmU6IGZhbHNlLCBzaG93dGlja2xhYmVsczogZmFsc2V9LFxuICAgIHlheGlzOiB7cmFuZ2U6IFstMS41LCAxLjddLCBzaG93Z3JpZDogZmFsc2UsIHplcm9saW5lOiBmYWxzZSwgc2hvd3RpY2tsYWJlbHM6IGZhbHNlLCBzY2FsZWFuY2hvcjogXCJ4XCJ9XG4gIH0sIHtkaXNwbGF5bG9nbzogZmFsc2UsIHJlc3BvbnNpdmU6IHRydWV9KTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHtwLCBudX0gPSBwaTtcbiAgY29uc3QgYWdvdGFkb3MgPSBDUklURVJJT1MuZmlsdGVyKChjKSA9PiAhc2VjY2lvblBpKGMuaWQsIDEsIHAsIG51LCAzKSkubWFwKChjKSA9PiBjLm5vbWJyZSk7XG4gIHJldHVybiBodG1sYDxwPlNlY2Npw7NuIGRlbCBjcml0ZXJpbyBwb3IgZWwgcGxhbm8gz4AgZGUgbml2ZWwgJHt0ZXhgXFxzaWdtYV97b2N0fSA9ICR7Zm10VChwLCAyKX1cXCxcXHNpZ21hX2VgfSAocmFkaW9zIGVuIHVuaWRhZGVzIGRlICR7dGV4YFxcc2lnbWFfZWB9KS5cbiAgJHthZ290YWRvcy5sZW5ndGggPyBodG1sYDxiIHN0eWxlPVwiY29sb3I6I2MwMzkyYlwiPkNvbiBlc3RhIHByZXNpw7NuIGhpZHJvc3TDoXRpY2EgeWEgZXN0w6FuIGFnb3RhZG9zOiAke2Fnb3RhZG9zLmpvaW4oXCIsIFwiKX0uPC9iPmAgOiBcIlwifTwvcD5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgZmlsYXMgPSBDUklURVJJT1MubWFwKChjKSA9PiBgPHRyPjx0ZD48c3BhbiBzdHlsZT1cImNvbG9yOiR7Yy5jb2xvcn1cIj7ilqA8L3NwYW4+ICR7Yy5ub21icmV9PC90ZD48dGQ+JHtmbXQoY29ydGFkdXJhUHVyYShjLmlkLCAwLjMpLCAzKX08L3RkPjx0ZD4ke2MuaWQgPT09IFwidHJlc2NhXCIgfHwgYy5pZCA9PT0gXCJ2b25taXNlc1wiID8gXCJOb1wiIDogXCJTw61cIn08L3RkPjwvdHI+YCkuam9pbihcIlwiKTtcbiAgY29uc3QgZCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIik7XG4gIGQuaW5uZXJIVE1MID0gYDx0YWJsZSBjbGFzcz1cInRhYmxlIHRhYmxlLXNtIHRhYmxhLXJlc1wiIHN0eWxlPVwibWF4LXdpZHRoOjUyMHB4XCI+PHRoZWFkPjx0cj48dGg+Q3JpdGVyaW88L3RoPjx0aD7PhC/PgzxzdWI+ZTwvc3ViPiBlbiBjb3J0YWR1cmEgcHVyYSAozr0gPSAwLDMpPC90aD48dGg+wr9EZXBlbmRlIGRlIEnigoE/PC90aD48L3RyPjwvdGhlYWQ+XG4gIDx0Ym9keT4ke2ZpbGFzfTx0cj48dGQ+PGk+RW5zYXlvcyBkZSBMb2RlPC9pPjwvdGQ+PHRkPjxpPuKJiCAwLDU2PC9pPjwvdGQ+PHRkPjwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+YDtcbiAgcmV0dXJuIGQ7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEyIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHNlbWlsbGEgPSBib3RvbkNvbnRhZG9yKFwi8J+OsiBHZW5lcmFyIG51ZXZvcyBkYXRvc1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgc2VtaWxsYTtcbiAgY29uc3QgZSA9IGVqZXJjaWNpb0NyaXRlcmlvcygpO1xuICBjb25zdCB2ZXJlZGljdG8gPSAobikgPT4gbiA+PSAxID8gaHRtbGA8YiBzdHlsZT1cImNvbG9yOiMyYzdhNGJcIj5lbMOhc3RpY288L2I+YCA6IGh0bWxgPGIgc3R5bGU9XCJjb2xvcjojYzAzOTJiXCI+cGxhc3RpZmljYTwvYj5gO1xuICBjb25zdCBva1ZNID0gTWF0aC5hYnMoZS52bSAtIGUudm1YWSkgPCAxZS05ICogTWF0aC5tYXgoMSwgZS52bSkgPyBcIuKck1wiIDogXCLinJdcIjtcbiAgcmV0dXJuIGh0bWxgPGRpdiBjbGFzcz1cImVqZXJjaWNpb1wiPlxuICA8cD5FbiB1biBwdW50byBkZSB1bmEgY2hhcGEgZGUgYWNlcm8gKCR7dGV4YFxcc2lnbWFfZSA9ICR7ZS5zZX1gfSBNUGEpIGVuIHRlbnNpw7NuIHBsYW5hLCAke3RleGBcXHNpZ21hX3ggPSAke2Uuc3h9YH0sICR7dGV4YFxcc2lnbWFfeSA9ICR7ZS5zeX1gfSB5ICR7dGV4YFxcdGF1X3t4eX0gPSAke2UudHh5fWB9IE1QYS4gQ29tcHJ1ZWJhIHNpIHBsYXN0aWZpY2Egc2Vnw7puIFRyZXNjYSB5IHNlZ8O6biBWb24gTWlzZXMsIHkgY2FsY3VsYSBsb3MgY29lZmljaWVudGVzIGRlIHNlZ3VyaWRhZC48L3A+XG4gICR7cGxlZ2FibGUoXCJWZXIgcmVzb2x1Y2nDs24gcGFzbyBhIHBhc29cIixcbiAgICBodG1sYDxwPjxiPjEuIFRlbnNpb25lcyBwcmluY2lwYWxlczwvYj4gKFRlbWEgMiksIGNvbiAke3RleGBcXHNpZ21hXzMgPSAwYH06PC9wPmAsXG4gICAgdGV4LmJsb2NrYFxcYmVnaW57YWxpZ25lZH1cbiAgICBDICY9IFxcZnJhY3tcXHNpZ21hX3ggKyBcXHNpZ21hX3l9ezJ9ID0gJHtudW0oZS5DLCAyKX0sXFxxcXVhZCBSID0gXFxzcXJ0e1xcbGVmdChcXGZyYWN7XFxzaWdtYV94IC0gXFxzaWdtYV95fXsyfVxccmlnaHQpXjIgKyBcXHRhdV97eHl9XjJ9ID0gJHtudW0oZS5SLCAyKX1cXCBcXHRleHR7TVBhfVxcXFxcbiAgICBcXHNpZ21hXzEgJj0gQyArIFIgPSAke251bShlLnMxLCAyKX0sXFxxcXVhZCBcXHNpZ21hXzIgPSBDIC0gUiA9ICR7bnVtKGUuczIsIDIpfVxcIFxcdGV4dHtNUGF9XG4gICAgXFxlbmR7YWxpZ25lZH1gLFxuICAgIGh0bWxgPHA+PGI+Mi4gVHJlc2NhPC9iPiAoNy4zNik6IGxhIG1heW9yIGRpZmVyZW5jaWEgZW50cmUgJHt0ZXhgXFxzaWdtYV8xYH0sICR7dGV4YFxcc2lnbWFfMmB9IHkgJHt0ZXhgXFxzaWdtYV8zID0gMGB9LjwvcD5gLFxuICAgIHRleC5ibG9ja2BcXHNpZ21hX3tUcn0gPSBcXG1heFxcbGVmdCh8XFxzaWdtYV8xIC0gXFxzaWdtYV8yfCxcXCB8XFxzaWdtYV8xfCxcXCB8XFxzaWdtYV8yfFxccmlnaHQpID0gJHtudW0oZS50ciwgMil9XFwgXFx0ZXh0e01QYX1cXHF1YWRcXFJpZ2h0YXJyb3dcXHF1YWQgbiA9IFxcZnJhY3ske2Uuc2V9fXske251bShlLnRyLCAyKX19ID0gJHtudW0oZS5uVHIsIDMpfWAsXG4gICAgaHRtbGA8cD7ihpIgJHt2ZXJlZGljdG8oZS5uVHIpfTwvcD5gLFxuICAgIGh0bWxgPHA+PGI+My4gVm9uIE1pc2VzPC9iPiAoNy41NCksIGRpcmVjdGFtZW50ZSBjb24gbGFzIGNvbXBvbmVudGVzOjwvcD5gLFxuICAgIHRleC5ibG9ja2BcXGJlZ2lue2FsaWduZWR9XFxzaWdtYV97Vk19ICY9IFxcc3FydHtcXHNpZ21hX3heMiArIFxcc2lnbWFfeV4yIC0gXFxzaWdtYV94XFxzaWdtYV95ICsgM1xcdGF1X3t4eX1eMn1cXFxcICY9IFxcc3FydHske3BhcihlLnN4KX1eMiArICR7cGFyKGUuc3kpfV4yIC0gJHtwYXIoZS5zeCl9XFxjZG90JHtwYXIoZS5zeSl9ICsgM1xcY2RvdCR7cGFyKGUudHh5KX1eMn0gPSAke251bShlLnZtWFksIDIpfVxcIFxcdGV4dHtNUGF9XFxxdWFkXFxSaWdodGFycm93XFxxdWFkIG4gPSAke251bShlLm5WbSwgMyl9XFxlbmR7YWxpZ25lZH1gLFxuICAgIGh0bWxgPHA+4oaSICR7dmVyZWRpY3RvKGUublZtKX08L3A+YCxcbiAgICBodG1sYDxwPjxiPjQuIENvbXByb2JhY2nDs246PC9iPiBjb24gbGFzIHByaW5jaXBhbGVzLCAoNy40NykgZGEgJHt0ZXhgXFxzaWdtYV97Vk19ID0gJHtudW0oZS52bSwgMil9YH0gTVBhICR7b2tWTX0uIFRyZXNjYSBzaWVtcHJlIGRhIHVuIGNvZWZpY2llbnRlIGlndWFsIG8gbWVub3IgcXVlIFZvbiBNaXNlcyAoYXF1w60gJHtudW0oZS5uVHIsIDMpfSDiiaQgJHtudW0oZS5uVm0sIDMpfSkuPC9wPmBcbiAgKX1cbiAgPC9kaXY+YDtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0ID0gY3JlYXJUZXN0KDYpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSgxLCBcIkxhIHRlbnNpw7NuIG5vcm1hbCBvY3Rhw6lkcmljYSB2YWxl4oCmXCIsXG4gIFtcIknigoEvM1wiLCBcIuKImigyLzMpwrfPg2VcIiwgXCJJ4oKCLzNcIiwgXCIoz4PigoEg4oiSIM+D4oKDKS8yXCJdLCAwLFxuICBcIs+Db2N0ID0gKM+D4oKBICsgz4PigoIgKyDPg+KCgykvMyA9IEnigoEvMzogZXMgbGEgcGFydGUgZXNmw6lyaWNhLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoMiwgXCLCv1F1w6kgY3JpdGVyaW9zIE5PIGRlcGVuZGVuIGRlIGxhIHByZXNpw7NuIGhpZHJvc3TDoXRpY2E/XCIsXG4gIFtcIlJhbmtpbmUgeSBTYWludC1WZW5hbnRcIiwgXCJUcmVzY2EgeSBWb24gTWlzZXNcIiwgXCJCZWx0cmFtaSB5IFZvbiBNaXNlc1wiLCBcIlRvZG9zXCJdLCAxLFxuICBcIlNvbiBsb3Mgw7puaWNvcyBxdWUgc29sbyBkZXBlbmRlbiBkZWwgZGVzdmlhZG9yIChjaWxpbmRybyBvIHByaXNtYSBjb24gZWplIGxhIGRpYWdvbmFsIHByaW5jaXBhbCkuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE3IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSgzLCBcIkVuIGVsIHBsYW5vIM+ALCBsYSBzZWNjacOzbiBkZWwgY3JpdGVyaW8gZGUgVHJlc2NhIGVz4oCmXCIsXG4gIFtcInVuIGPDrXJjdWxvIGRlIHJhZGlvIOKImigyLzMpwrfPg2VcIiwgXCJ1biBoZXjDoWdvbm8gcmVndWxhciBkZSByYWRpbyDiiJooMi8zKcK3z4NlXCIsIFwidW4gY3VhZHJhZG8gZGUgbGFkbyAyz4NlXCIsIFwidW5hIGVsaXBzZVwiXSwgMSxcbiAgXCIoNy4zNykuIEVsIGPDrXJjdWxvIGRlIFZvbiBNaXNlcywgZGVsIG1pc21vIHJhZGlvLCBsbyBjaXJjdW5zY3JpYmUuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE4IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg0LCBcIkVuIGNvcnRhZHVyYSBwdXJhLCBWb24gTWlzZXMgcHJlZGljZSBsYSBwbGFzdGlmaWNhY2nDs24gcGFyYSDPhCA9IOKAplwiLFxuICBbXCIwLDXCt8+DZVwiLCBcIjAsNTc3wrfPg2VcIiwgXCIwLDYywrfPg2VcIiwgXCLPg2VcIl0sIDEsXG4gIFwiM8+EwrIgPSDPg2XCsiDihpIgz4QgPSDPg2Uv4oiaMywgbXV5IGNlcmNhIGRlbCAwLDU2wrfPg2UgZGUgTG9kZS5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTkiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDUsIFwiVm9uIE1pc2VzLUhlbmNreSBlcXVpdmFsZSBhIGxpbWl0YXLigKZcIixcbiAgW1wibGEgZW5lcmfDrWEgdG90YWwgZGUgZGVmb3JtYWNpw7NuXCIsIFwibGEgdGVuc2nDs24gcHJpbmNpcGFsIG3DoXhpbWFcIiwgXCJsYSBlbmVyZ8OtYSBkZSBkaXN0b3JzacOzbiAobyDPhG9jdClcIiwgXCJsYSBkZWZvcm1hY2nDs24gcHJpbmNpcGFsIG3DoXhpbWFcIl0sIDIsXG4gIFwiSW50ZXJwcmV0YWNpw7NuIGRlIEhlbmNreTogVeKCgGZvciA8IM+DZcKyLzZHLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoNiwgXCJFbiB1bmEgdmlnYSBhIGZsZXhpw7NuIHNpbXBsZSwgZWwgY3JpdGVyaW8gZGUgVm9uIE1pc2VzIHNlIGVzY3JpYmXigKZcIixcbiAgW1wi4oiaKM+DwrIgKyAzz4TCsikgPCDPg2VcIiwgXCLiiJooz4PCsiArIDTPhMKyKSA8IM+DZVwiLCBcIs+DICsgz4QgPCDPg2VcIiwgXCJ8z4N8IDwgz4NlXCJdLCAwLFxuICBcIig3LjU1KS4g4oiaKM+DwrIgKyA0z4TCsikgc2Vyw61hIFRyZXNjYS5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMjEiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0Lm1hcmNhZG9yKClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnY3AnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncGknKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2VtaWxsYScpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/me1lopig\.github\.io\/ERM\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./tema6.html" class="pagination-link" aria-label="Tema 6. Teoremas energéticos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tema 6. Teoremas energéticos</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© German · Elasticidad y Resistencia de Materiales</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

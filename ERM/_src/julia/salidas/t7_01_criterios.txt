@@ -1,0 +1,13 @@
+Tensiones principales (MPa): [141.034, 55.917, -66.952]
+
+Criterio              σeq (MPa)   coef. seguridad σe/σeq
+Rankine-Lamé            141.03          1.95
+Saint-Venant            144.34         1.905
+Tresca-Guest            207.99         1.322
+Beltrami-Haigh          175.16          1.57
+Von Mises-Hencky        181.11         1.518
+
+Von Mises con (7.53): 181.107703   con √(−3·I2d): 181.107703
+Con σ + p·I (p = -500.0): Tresca = 207.986202   Von Mises = 181.107703
+
+Cortadura pura τ/σe:  Rankine = 1.000   Saint-Venant = 0.769   Tresca = 0.500   Beltrami = 0.62   Von Mises = 0.577

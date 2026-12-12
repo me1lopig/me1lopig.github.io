@@ -1,0 +1,742 @@
+---
+title: "Tema 3. Análisis de la deformación I"
+subtitle: "Elasticidad y Resistencia de Materiales"
+description: "Vector desplazamiento, deformación en el entorno de un punto, deformaciones longitudinales y angulares, giros, matriz de deformación y matriz de giro, e interpretación física de la deformación."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador, svgDesdeTexto, marcadorFlecha} from "./ojs/comun.js"
+import {descomponer, aplicar, sumaM, I2, CAMPOS, ejercicioCampo} from "./ojs/deformacion.js"
+import {fmt, fmtT, num, par, signo} from "./ojs/erm.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A describir cómo se **deforma** el entorno de un punto: el **vector desplazamiento**, las **deformaciones longitudinales** $\varepsilon$, las **deformaciones angulares** o deslizamientos $\gamma$ y los **giros** $\omega$. Verás que la transformación del entorno se descompone en **traslación + giro de sólido rígido + deformación pura**, mediante la **matriz de giro** $[G]$ y la **matriz de deformación** $[D]$.
+:::
+
+## 3.1 Análisis de la deformación
+
+Igual que para estudiar el estado tensional hay que conocer las tensiones en todos los puntos del sólido, para estudiar el **proceso de deformación** hay que conocer la deformación de cada punto. La deformación la producen las acciones exteriores, que están en equilibrio con el sólido. Como medio continuo, el sólido cambia la posición relativa de sus partículas, y medir ese cambio es el **análisis de la deformación**.
+
+Por efecto de las cargas, el punto 1 pasa a $1'$, el 2 a $2'$, etc. Se define el **vector desplazamiento** $\vec c$ de un punto como el vector que une sus posiciones antes y después de la deformación:
+
+$$
+\vec c = u\,\vec i + v\,\vec j + w\,\vec k \;\rightarrow\; \vec c = (\vec i, \vec j, \vec k)\begin{bmatrix}u\\ v\\ w\end{bmatrix}
+$$
+
+Sus componentes $u$, $v$, $w$ son los **desplazamientos** del punto según $X$, $Y$, $Z$, positivos en el sentido positivo de los ejes. Al ser el sólido un **medio continuo** (sin huecos ni discontinuidades), los puntos que estaban próximos antes de la deformación siguen próximos después. Se admiten dos hipótesis:
+
+a) $u$, $v$ y $w$ son **funciones continuas** de las coordenadas del punto, con **derivadas primeras continuas**.
+
+b) Las deformaciones son **muy pequeñas**: los desplazamientos son infinitésimos de primer orden y se desprecian los términos de orden superior. Es el campo de las **pequeñas deformaciones**.
+
+Si un triángulo ABC del entorno de un punto pasa a $A'B'C'$ y los dos triángulos son iguales, no ha habido deformación (solo un movimiento de sólido rígido). Si son distintos, sí la ha habido, y puede ser de dos tipos:
+
+- si los lados cambian de longitud, hay **deformación longitudinal**, representada por la letra $\varepsilon$;
+- si cambian los ángulos entre los lados, hay **deformación angular** o **deslizamiento**, representada por la letra $\gamma$.
+
+Ambas dependen del punto y de la orientación de cada lado: la deformación tiene **carácter tensorial**. Además, el triángulo puede **girar** como sólido rígido: esos giros se representan con la letra $\omega$.
+
+## 3.2 Deformación en el entorno de un punto
+
+Empezamos con una **deformación plana** en el plano $OXY$. Sea $P(x, y)$ un punto interior y $Q(x + dx, y + dy)$ otro infinitamente próximo, unidos por el vector $\overrightarrow{dr}$. Tras la deformación pasan a $P'$ y $Q'$ con desplazamientos $\vec c = u\,\vec i + v\,\vec j$ y $\vec c\,' = u'\,\vec i + v'\,\vec j$, y $\overrightarrow{dr}$ se transforma en $\overrightarrow{dr}\,'$:
+
+![Figura 3.4. Deformación en el entorno de un punto $P(x, y)$.](figuras/t3/fig-3-4-entorno.png){.figura-original fig-align="center" width="70%"}
+
+$$
+\overrightarrow{dr}\,' = dx\,\vec i + dy\,\vec j + (u' - u)\,\vec i + (v' - v)\,\vec j
+\tag{3.1}
+$$
+
+Los desplazamientos de $Q$ se expresan en función de los de $P$ y sus derivadas. Desarrollando $\Delta u = u' - u$ en serie de Taylor y despreciando los términos de orden superior (hipótesis b):
+
+$$
+u' = u + \frac{\partial u}{\partial x}dx + \frac{\partial u}{\partial y}dy
+\tag{3.2}
+$$
+$$
+v' = v + \frac{\partial v}{\partial x}dx + \frac{\partial v}{\partial y}dy
+\tag{3.3}
+$$
+
+Sustituyendo en (3.1), $\overrightarrow{dr}\,' = \overrightarrow{dr} + \overrightarrow{dc}$, y en forma matricial:
+
+$$
+\overrightarrow{dr}\,' = (\vec i, \vec j)
+\begin{bmatrix}1 + \dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y}\\[8pt] \dfrac{\partial v}{\partial x} & 1 + \dfrac{\partial v}{\partial y}\end{bmatrix}
+\begin{bmatrix}dx\\ dy\end{bmatrix}
+\quad\Longrightarrow\quad
+\boxed{\overrightarrow{dr}\,' = [M]\cdot\overrightarrow{dr}}
+\tag{3.4}
+$$
+
+Es una **aplicación lineal**, como el lema de Cauchy $[\sigma] = [T][n]$: transforma los infinitos vectores $\overrightarrow{dr}_1, \overrightarrow{dr}_2, \dots$ que unen $P$ con su entorno en sus vectores deformados. En el espacio:
+
+::: {.ec-clave}
+$$
+\begin{bmatrix}dr_1'\\ dr_2'\\ dr_3'\end{bmatrix} =
+\begin{bmatrix}
+1 + \dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y} & \dfrac{\partial u}{\partial z}\\[8pt]
+\dfrac{\partial v}{\partial x} & 1 + \dfrac{\partial v}{\partial y} & \dfrac{\partial v}{\partial z}\\[8pt]
+\dfrac{\partial w}{\partial x} & \dfrac{\partial w}{\partial y} & 1 + \dfrac{\partial w}{\partial z}
+\end{bmatrix}
+\begin{bmatrix}dx\\ dy\\ dz\end{bmatrix}
+\tag{3.5}
+$$
+:::
+
+## 3.3 Cálculo de las componentes de la deformación
+
+![Figura 3.8. Deformación de un entorno cúbico elemental.](figuras/t3/fig-3-8-cubo.png){.figura-original fig-align="center" width="60%"}
+
+### 3.3.1 Deformaciones longitudinales o lineales
+
+La **deformación longitudinal** $\varepsilon_x$, $\varepsilon_y$, $\varepsilon_z$ es la variación de longitud **relativa** de un segmento paralelo a cada eje. Un segmento $\overline{OA} = dx\,\vec i$ se transforma, según (3.5) con $dy = dz = 0$, en:
+
+$$
+\overrightarrow{O'A'} = \left[\left(1 + \frac{\partial u}{\partial x}\right)\vec i + \frac{\partial v}{\partial x}\vec j + \frac{\partial w}{\partial x}\vec k\right]dx
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: módulo de $\overrightarrow{O'A'}$
+
+$$
+|\overrightarrow{O'A'}| = \sqrt{\left(1 + \frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial v}{\partial x}\right)^2 + \left(\frac{\partial w}{\partial x}\right)^2}\,dx
+= \sqrt{1 + 2\frac{\partial u}{\partial x} + \left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial v}{\partial x}\right)^2 + \left(\frac{\partial w}{\partial x}\right)^2}\,dx
+$$
+
+Despreciando los cuadrados de las derivadas (infinitésimos de orden superior):
+
+$$
+|\overrightarrow{O'A'}| \approx \left(1 + 2\frac{\partial u}{\partial x}\right)^{1/2}dx
+$$
+
+Con el desarrollo en serie $\sqrt{1 + x} = 1 + \frac{x}{2} - \frac{x^2}{8} + \frac{x^3}{16} - \cdots$, y quedándonos con el primer orden:
+
+$$
+|\overrightarrow{O'A'}| = \left(1 + \frac{\partial u}{\partial x}\right)dx
+\quad\Rightarrow\quad
+\varepsilon_x = \frac{|\overrightarrow{O'A'}| - |\overrightarrow{OA}|}{|\overrightarrow{OA}|} = \frac{\left(1 + \frac{\partial u}{\partial x}\right)dx - dx}{dx} = \frac{\partial u}{\partial x}
+$$
+:::
+
+Haciendo lo mismo con $OB$ y $OC$:
+
+::: {.ec-clave}
+$$
+\varepsilon_x = \frac{\partial u}{\partial x},\qquad \varepsilon_y = \frac{\partial v}{\partial y},\qquad \varepsilon_z = \frac{\partial w}{\partial z}
+\tag{3.6}
+$$
+:::
+
+Son **positivas** si el segmento se **alarga** y negativas si se acorta.
+
+### 3.3.2 Deformaciones angulares o deslizamientos
+
+El **deslizamiento** $\gamma_{xy}$ es la variación del ángulo que forman dos rectas inicialmente perpendiculares, paralelas a los ejes $X$ e $Y$:
+
+![Figura 3.9. Deformación angular de las rectas perpendiculares OA y OB.](figuras/t3/fig-3-9-angular.png){.figura-original fig-align="center" width="45%"}
+
+$$
+\gamma_{xy} = \frac{\pi}{2} - \theta \quad\Rightarrow\quad \gamma_{xy} = \alpha + \beta = \theta_{xy} + \theta_{yx}
+\tag{3.7}
+$$
+
+En el plano $XOY$ ($dz = 0$), la ecuación (3.5) queda:
+
+$$
+\overrightarrow{dr}\,' = (\vec i, \vec j)\begin{bmatrix}1 + \dfrac{\partial u}{\partial x} & \dfrac{\partial u}{\partial y}\\[8pt] \dfrac{\partial v}{\partial x} & 1 + \dfrac{\partial v}{\partial y}\end{bmatrix}\begin{bmatrix}dx\\ dy\end{bmatrix}
+\tag{3.8}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: ángulos $\alpha$ y $\beta$
+
+El segmento $\overline{OA} = dx\,\vec i$ pasa a $\overrightarrow{O'A'} = \left(1 + \frac{\partial u}{\partial x}\right)dx\,\vec i + \frac{\partial v}{\partial x}dx\,\vec j$. Para ángulos pequeños, $\operatorname{tg}\alpha \approx \alpha$:
+
+$$
+\alpha \approx \frac{\overline{A'A''}}{\overline{O'A''}} = \frac{\frac{\partial v}{\partial x}dx}{\left(1 + \frac{\partial u}{\partial x}\right)dx} \approx \frac{\partial v}{\partial x} = \theta_{xy}
+\tag{3.9}
+$$
+
+El segmento $\overline{OB} = dy\,\vec j$ pasa a $\overrightarrow{O'B'} = \frac{\partial u}{\partial y}dy\,\vec i + \left(1 + \frac{\partial v}{\partial y}\right)dy\,\vec j$:
+
+$$
+\beta \approx \frac{\overline{B'B''}}{\overline{O'B''}} = \frac{\frac{\partial u}{\partial y}dy}{\left(1 + \frac{\partial v}{\partial y}\right)dy} \approx \frac{\partial u}{\partial y} = \theta_{yx}
+\tag{3.10}
+$$
+
+En los denominadores se ha despreciado $\partial u/\partial x$ (o $\partial v/\partial y$) frente a 1.
+:::
+
+Sustituyendo en (3.7):
+
+::: {.ec-clave}
+$$
+\gamma_{xy} = \frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}
+\tag{3.11}
+$$
+$$
+\gamma_{xz} = \frac{\partial w}{\partial x} + \frac{\partial u}{\partial z},\qquad
+\gamma_{yz} = \frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}
+\tag{3.12}
+$$
+:::
+
+El deslizamiento es **positivo** si el ángulo recto inicial **disminuye** y negativo si aumenta. Los términos $\tfrac12\gamma_{xy}$, $\tfrac12\gamma_{xz}$ y $\tfrac12\gamma_{yz}$ son la mitad de la variación de los ángulos $XOY$, $XOZ$ e $YOZ$. Las deformaciones angulares miden el **cambio de forma** a volumen constante; las longitudinales, el **cambio de volumen** manteniendo la forma.
+
+### 3.3.3 Giros en un punto
+
+El **giro** $\omega_{xy}$ es el ángulo que gira la **bisectriz** de dos rectas paralelas a los ejes. En la figura 3.12, el cuadrado $O'A''D''B''$ pasa a $O'A'D'B'$:
+
+![Figura 3.12. Giro en un punto $O'$ en el plano XOY.](figuras/t3/fig-3-12-giro.png){.figura-original fig-align="center" width="42%"}
+
+$$
+\frac{\pi}{4} = \beta + \alpha_1 + \omega_{xy} = \alpha + \alpha_1 - \omega_{xy} \quad\rightarrow\quad 2\,\omega_{xy} = \alpha - \beta
+\tag{3.13}
+$$
+
+Con (3.9) y (3.10), y análogamente en los otros planos:
+
+::: {.ec-clave}
+$$
+\omega_{xy} = \frac12\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right),\qquad
+\omega_{xz} = \frac12\left(\frac{\partial w}{\partial x} - \frac{\partial u}{\partial z}\right),\qquad
+\omega_{yz} = \frac12\left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)
+\tag{3.14}
+$$
+:::
+
+Son los giros de las bisectrices de los lados del entorno cúbico en los planos $xy$, $xz$ e $yz$. Se llega a las mismas expresiones partiendo de rectas perpendiculares giradas un ángulo cualquiera. Los ángulos $\alpha$ y $\beta$ se consideran positivos en **sentido antihorario**.
+
+### Ecuaciones cinemáticas
+
+Las relaciones entre desplazamientos y deformaciones son las **ecuaciones cinemáticas**. Con el mismo operador $[L]$ de las ecuaciones de equilibrio (1.15), traspuesto:
+
+$$
+\underbrace{\begin{bmatrix}
+\dfrac{\partial}{\partial x} & 0 & 0\\[4pt]
+\dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial x} & 0\\[4pt]
+\dfrac{\partial}{\partial z} & 0 & \dfrac{\partial}{\partial x}\\[4pt]
+0 & \dfrac{\partial}{\partial y} & 0\\[4pt]
+0 & \dfrac{\partial}{\partial z} & \dfrac{\partial}{\partial y}\\[4pt]
+0 & 0 & \dfrac{\partial}{\partial z}
+\end{bmatrix}}_{[L]^T}
+\begin{bmatrix}u\\ v\\ w\end{bmatrix} =
+\begin{bmatrix}\varepsilon_x\\ \gamma_{xy}\\ \gamma_{xz}\\ \varepsilon_y\\ \gamma_{yz}\\ \varepsilon_z\end{bmatrix}
+\quad\Longrightarrow\quad [L]^T\,\mathbf u = \boldsymbol\varepsilon
+\tag{3.15}
+$$
+
+Uniendo el análisis de tensiones y el de deformaciones se completa el esquema (1) y (2) de la figura 1.1:
+
+$$
+\left.\begin{aligned}
+[L]\,\boldsymbol\sigma &= \mathbf F\\
+[L]^T\,\mathbf u &= \boldsymbol\varepsilon
+\end{aligned}\right\}
+\;\rightarrow\; [K]\,\bar{\mathbf u} = \bar{\mathbf F}
+\tag{3.16}
+$$
+
+En el análisis lineal de estructuras, las parejas $(\mathbf F, \mathbf u)$ y $(\boldsymbol\sigma, \boldsymbol\varepsilon)$ se pueden comparar: su producto escalar es un trabajo, exterior en el primer caso e interior en el segundo. Ambos son iguales e invariantes frente a un cambio de ejes. El sistema (3.16) relaciona los grados de libertad de una estructura (desplazamientos y giros) con las acciones que actúan sobre ella; los métodos de cálculo como el **MEF** buscan precisamente su solución.
+
+::: {.callout-note collapse="true"}
+## Nota sobre el signo en (3.16)
+
+Con las ecuaciones de equilibrio interno escritas como en (1.14), con las fuerzas de volumen sumando ($\dots + X = 0$), la forma matricial es $[L]\,\boldsymbol\sigma = -\mathbf F$, como se indica en (1.15). En (3.16) se mantiene la notación de los apuntes, que agrupa el signo en $\mathbf F$.
+:::
+
+## 3.4 Matriz de deformación y matriz de giro
+
+Partimos de la transformación (3.5):
+
+$$
+\overrightarrow{dr}\,' = [M]\cdot\overrightarrow{dr}
+\tag{3.17–3.18}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: descomposición de la primera fila de $[M]$
+
+Se suma y se resta $\tfrac12\frac{\partial v}{\partial x}dy$ y $\tfrac12\frac{\partial w}{\partial x}dz$, de modo que cada derivada cruzada se reparte en una parte **simétrica** y otra **antisimétrica**:
+
+$$
+\left(1 + \frac{\partial u}{\partial x}\right)dx + \frac{\partial u}{\partial y}dy + \frac{\partial u}{\partial z}dz
+= \left(1 + \frac{\partial u}{\partial x}\right)dx
++ \frac12\left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)dy
++ \frac12\left(\frac{\partial w}{\partial x} + \frac{\partial u}{\partial z}\right)dz
+- \frac12\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)dy
+- \frac12\left(\frac{\partial w}{\partial x} - \frac{\partial u}{\partial z}\right)dz
+$$
+
+Haciendo lo mismo con las otras dos filas se obtiene (3.19). Es la descomposición de cualquier matriz en su parte simétrica $\tfrac12(H + H^T)$ y su parte antisimétrica $\tfrac12(H - H^T)$, donde $H$ es el gradiente de desplazamientos.
+:::
+
+$$
+\begin{bmatrix}dr_1'\\ dr_2'\\ dr_3'\end{bmatrix} =
+\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix}\begin{bmatrix}dx\\ dy\\ dz\end{bmatrix}
++ \begin{bmatrix}
+\varepsilon_x & \tfrac12\gamma_{xy} & \tfrac12\gamma_{xz}\\
+\tfrac12\gamma_{xy} & \varepsilon_y & \tfrac12\gamma_{yz}\\
+\tfrac12\gamma_{xz} & \tfrac12\gamma_{yz} & \varepsilon_z
+\end{bmatrix}\begin{bmatrix}dx\\ dy\\ dz\end{bmatrix}
++ \begin{bmatrix}
+0 & -\omega_{xy} & -\omega_{xz}\\
+\omega_{xy} & 0 & -\omega_{yz}\\
+\omega_{xz} & \omega_{yz} & 0
+\end{bmatrix}\begin{bmatrix}dx\\ dy\\ dz\end{bmatrix}
+\tag{3.19}
+$$
+
+::: {.ec-clave}
+$$
+\overrightarrow{dr}\,' = [I]\cdot\overrightarrow{dr} + [D]\cdot\overrightarrow{dr} + [G]\cdot\overrightarrow{dr}
+\tag{3.20}
+$$
+$$
+\overrightarrow{dr}\,' = [I + G]\cdot\overrightarrow{dr} + [D]\cdot\overrightarrow{dr}
+\tag{3.21}
+$$
+:::
+
+Es la **ecuación general de la deformación**. Cada término tiene un significado:
+
+- $[I]\cdot\overrightarrow{dr}$: **traslación**. El vector se traslada como sólido rígido de $PQ$ a $P'Q_1$.
+- $[G]\cdot\overrightarrow{dr}$: **giro** como sólido rígido alrededor de $P'$. $P'Q_1$ pasa a $P'Q_2$.
+- $[D]\cdot\overrightarrow{dr}$: **deformación** propiamente dicha. $P'Q_2$ pasa a la posición final $P'Q'$.
+
+![Figura 3.14. Fases de la deformación del vector que une $P$ y $Q$.](figuras/t3/fig-3-14-fases.png){.figura-original fig-align="center" width="62%"}
+
+La **matriz de deformación** $[D]$ es **simétrica**. Su diagonal contiene las deformaciones longitudinales, que miden el cambio de volumen, y fuera de la diagonal están las mitades de los deslizamientos ($\tfrac12\gamma$), que miden el cambio de forma. La **matriz de giro** $[G]$ es **antisimétrica**. La matriz $[I + G]$ (traslación más giro) no deforma el entorno y suele no tenerse en cuenta en el estudio de la deformación.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Traslación, giro y deformación de un cuadrado elemental
+:::
+
+```{ojs}
+//| echo: false
+viewof grad = Inputs.form({
+  ux: Inputs.range([-0.3, 0.3], {step: 0.01, value: 0.10, label: tex`\partial u/\partial x`}),
+  uy: Inputs.range([-0.3, 0.3], {step: 0.01, value: 0.05, label: tex`\partial u/\partial y`}),
+  vx: Inputs.range([-0.3, 0.3], {step: 0.01, value: 0.20, label: tex`\partial v/\partial x`}),
+  vy: Inputs.range([-0.3, 0.3], {step: 0.01, value: -0.05, label: tex`\partial v/\partial y`})
+})
+viewof fase = Inputs.range([0, 2], {step: 0.01, value: 2, label: "Fase"})
+```
+
+```{ojs}
+//| echo: false
+dec = descomponer([[grad.ux, grad.uy], [grad.vx, grad.vy]])
+{
+  // fase 0→1: giro [I + f·G];  fase 1→2: giro completo y deformación [I + G + (f−1)·D]
+  const f = fase;
+  const T = f <= 1
+    ? sumaM(I2, dec.G.map((r) => r.map((x) => x * f)))
+    : sumaM(sumaM(I2, dec.G), dec.D.map((r) => r.map((x) => x * (f - 1))));
+  const W = 420, H = 340, o = [110, 250], L = 150;
+  const S = (p) => [o[0] + L * p[0], o[1] - L * p[1]];
+  const cuad = (A) => [[0, 0], [1, 0], [1, 1], [0, 1]].map((p) => S(aplicar(A, p)).join(",")).join(" ");
+  const diag = (A) => { const a = S([0, 0]), b = S(aplicar(A, [1, 1])); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#7b3fa0" stroke-dasharray="4 3"/>`; };
+  const Mfin = sumaM(I2, [[grad.ux, grad.uy], [grad.vx, grad.vy]]);
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;font-family:'Source Sans 3',sans-serif">
+    <defs>${marcadorFlecha("#888888", "mt3")}</defs>
+    <line x1="20" y1="${o[1]}" x2="${W - 10}" y2="${o[1]}" stroke="#888" marker-end="url(#mt3)"/><text x="${W - 20}" y="${o[1] + 16}" fill="#666" font-size="13">X</text>
+    <line x1="${o[0]}" y1="${H - 10}" x2="${o[0]}" y2="12" stroke="#888" marker-end="url(#mt3)"/><text x="${o[0] + 6}" y="20" fill="#666" font-size="13">Y</text>
+    <polygon points="${cuad(I2)}" fill="none" stroke="#999" stroke-dasharray="5 4"/>
+    ${diag(I2)}
+    <polygon points="${cuad(Mfin)}" fill="none" stroke="#16324f" stroke-opacity=".25"/>
+    <polygon points="${cuad(T)}" fill="rgba(31,111,178,.15)" stroke="#16324f" stroke-width="2"/>
+    ${diag(T)}
+    <text x="${S([1.02, -0.08])[0]}" y="${S([1.02, -0.08])[1]}" fill="#666" font-size="12">A</text>
+    <text x="${S([-0.1, 1.02])[0]}" y="${S([-0.1, 1.02])[1]}" fill="#666" font-size="12">B</text>
+  </svg>`;
+  const etiqueta = f <= 1 ? "Fase 1: giro de sólido rígido [I + G]" : f < 2 ? "Fase 2: deformación pura [D]" : "Posición final [M] = [I + G + D]";
+  const caja = document.createElement("div");
+  caja.append(svgDesdeTexto(svg));
+  const p = document.createElement("p");
+  p.style.cssText = "text-align:center;font-weight:600;margin:.3rem 0";
+  p.textContent = etiqueta;
+  caja.append(p);
+  return caja;
+}
+```
+
+```{ojs}
+//| echo: false
+tex.block`\begin{aligned}
+&\varepsilon_x = ${fmtT(dec.ex, 3)},\quad \varepsilon_y = ${fmtT(dec.ey, 3)},\quad
+\alpha = \tfrac{\partial v}{\partial x} = ${fmtT(dec.alfa, 3)},\quad \beta = \tfrac{\partial u}{\partial y} = ${fmtT(dec.beta, 3)}\\
+&\gamma_{xy} = \alpha + \beta = ${fmtT(dec.gxy, 3)},\qquad \omega_{xy} = \tfrac12(\alpha - \beta) = ${fmtT(dec.wxy, 3)}\\[4pt]
+&[D] = \begin{bmatrix}${fmtT(dec.D[0][0], 3)} & ${fmtT(dec.D[0][1], 3)}\\ ${fmtT(dec.D[1][0], 3)} & ${fmtT(dec.D[1][1], 3)}\end{bmatrix},\qquad
+[G] = \begin{bmatrix}0 & ${fmtT(dec.G[0][1], 3)}\\ ${fmtT(dec.G[1][0], 3)} & 0\end{bmatrix}
+\end{aligned}`
+```
+
+<small>Mueve **Fase** de 0 a 2: primero el cuadrado gira como sólido rígido (la diagonal morada es la bisectriz, que gira $\omega_{xy}$) y después se deforma. Los valores están **muy exagerados** para que se vean: la teoría es lineal y vale para deformaciones pequeñas. Prueba $\partial v/\partial x = -\partial u/\partial y$: solo hay giro ($[D] = 0$). Con $\partial v/\partial x = \partial u/\partial y$, solo hay deformación ($[G] = 0$).</small>
+:::
+
+## 3.5 Interpretación física de la deformación
+
+El término de **giro como sólido rígido** se interpreta con el rotacional del campo de desplazamientos:
+
+$$
+\frac12\operatorname{rot}\vec c = \omega_{yz}\,\vec i - \omega_{xz}\,\vec j + \omega_{xy}\,\vec k
+\tag{3.22}
+$$
+
+$$
+[G]\cdot\overrightarrow{dr} = \frac12\operatorname{rot}\vec c \times \overrightarrow{dr} \equiv \vec v = \vec\omega \times \vec r
+\tag{3.23}
+$$
+
+Es la expresión de la **velocidad de un sólido rígido que gira** alrededor de un eje de dirección $\tfrac12\operatorname{rot}\vec c$. En particular, el giro desplaza los puntos perpendicularmente al vector:
+
+$$
+\overrightarrow{dr} \perp \left(\frac12\operatorname{rot}\vec c \times \overrightarrow{dr}\right)
+\tag{3.24}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: comprobación de (3.22), (3.23) y (3.24)
+
+$$
+\frac12\operatorname{rot}\vec c = \frac12\begin{vmatrix}\vec i & \vec j & \vec k\\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z}\\ u & v & w\end{vmatrix}
+= \frac12\left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)\vec i - \frac12\left(\frac{\partial w}{\partial x} - \frac{\partial u}{\partial z}\right)\vec j + \frac12\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)\vec k
+\tag{3.25}
+$$
+
+que, con (3.14), es (3.22). Multiplicando vectorialmente por $\overrightarrow{dr} = (dx, dy, dz)$:
+
+$$
+\frac12\operatorname{rot}\vec c \times \overrightarrow{dr} = \left[-\omega_{xz}\,dz - \omega_{xy}\,dy\right]\vec i + \left[\omega_{xy}\,dx - \omega_{yz}\,dz\right]\vec j + \left[\omega_{yz}\,dy + \omega_{xz}\,dx\right]\vec k
+$$
+
+que coincide término a término con el producto de la matriz de giro:
+
+$$
+[G]\cdot\overrightarrow{dr} = (\vec i, \vec j, \vec k)\begin{bmatrix}0 & -\omega_{xy} & -\omega_{xz}\\ \omega_{xy} & 0 & -\omega_{yz}\\ \omega_{xz} & \omega_{yz} & 0\end{bmatrix}\begin{bmatrix}dx\\ dy\\ dz\end{bmatrix}
+\tag{3.26}
+$$
+
+Por último, el producto escalar con $\overrightarrow{dr}$ se anula, porque los términos se cancelan dos a dos:
+
+$$
+\left(\tfrac12\operatorname{rot}\vec c \times \overrightarrow{dr}\right)\cdot\overrightarrow{dr} = -\omega_{xz}\,dz\,dx - \omega_{xy}\,dy\,dx + \omega_{xy}\,dx\,dy - \omega_{yz}\,dz\,dy + \omega_{yz}\,dy\,dz + \omega_{xz}\,dx\,dz = 0
+$$
+
+Es una propiedad de toda matriz antisimétrica: $\mathbf x^T[G]\,\mathbf x = 0$.
+:::
+
+::: {.ec-clave}
+$$
+\overrightarrow{dr}\,' = \overrightarrow{dr} + \frac12\operatorname{rot}\vec c \times \overrightarrow{dr} + [D]\cdot\overrightarrow{dr}
+\tag{3.27}
+$$
+:::
+
+![Figura 3.16. Las tres fases del proceso de deformación.](figuras/t3/fig-3-16-fases.png){.figura-original fig-align="center" width="58%"}
+
+Las tres fases del proceso general de deformación son:
+
+1. Una **traslación** como sólido rígido, con el vector $\vec c$, que lleva $PQ$ a su equipolente $P'Q_1$.
+2. Un **giro** como sólido rígido alrededor de $P'$, definido por $[G]$, que lleva $P'Q_1$ a $P'Q_2$. Es un giro alrededor de $X$, $Y$ y $Z$ de valores $\omega_{yz}$, $\omega_{xz}$ y $\omega_{xy}$.
+3. La **deformación** $[D]$, que lleva $P'Q_2$ a la posición final $P'Q'$. Es el único término que alarga o acorta $\overrightarrow{dr}$; por eso $[D]$ se llama **matriz de deformación pura**.
+
+Las dos primeras fases no producen deformación: no cambian las distancias entre los puntos del sólido.
+
+Puede extrañar que $[G]\cdot\overrightarrow{dr}$ sea perpendicular a $P'Q_1$ si el giro conserva el módulo. La razón es que $Q_1Q_2$ es un infinitésimo de $\overrightarrow{dr}$: un arco pequeño se confunde con su tangente. En el plano:
+
+$$
+\overrightarrow{Q_1Q_2} = [G]\cdot\overrightarrow{dr} = -\omega_{xy}\,dy\,\vec i + \omega_{xy}\,dx\,\vec j,\qquad
+|\overrightarrow{Q_1Q_2}| = \omega_{xy}\sqrt{dx^2 + dy^2} = \omega_{xy}\,dr
+$$
+
+que es el **arco** de radio $dr$ y ángulo $\theta = \omega_{xy}$, el giro que experimentan todos los puntos del entorno de $P'$ alrededor de un eje perpendicular al plano $XOY$.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Campos de desplazamientos: qué se deforma y qué solo gira
+:::
+
+```{ojs}
+//| echo: false
+viewof campo = Inputs.select(Object.keys(CAMPOS), {value: "Cortante simple", label: "Campo"})
+viewof ctrl = Inputs.form({
+  a: Inputs.range([-0.3, 0.3], {step: 0.01, value: 0.2, label: "Amplitud"}),
+  x0: Inputs.range([-1, 1], {step: 0.1, value: 0.5, label: "x del punto"}),
+  y0: Inputs.range([-1, 1], {step: 0.1, value: 0.5, label: "y del punto"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const c = CAMPOS[campo], a = ctrl.a;
+  const W = 420, H = 360, o = [W / 2, H / 2], L = 120;
+  const S = (p) => [o[0] + L * p[0], o[1] - L * p[1]];
+  const def = (x, y) => { const d = c.u(x, y, a); return [x + d[0], y + d[1]]; };
+  const lineas = [];
+  const n = 10;
+  for (let i = 0; i <= n; i++) {
+    const t = -1 + 2 * i / n;
+    const h = [], v = [];
+    for (let j = 0; j <= 40; j++) {
+      const s = -1 + 2 * j / 40;
+      h.push(S(def(s, t)).join(",")); v.push(S(def(t, s)).join(","));
+    }
+    lineas.push(`<polyline points="${h.join(" ")}" fill="none" stroke="#16324f" stroke-width="1"/>`);
+    lineas.push(`<polyline points="${v.join(" ")}" fill="none" stroke="#16324f" stroke-width="1"/>`);
+  }
+  // malla original
+  const orig = `<rect x="${S([-1, 1])[0]}" y="${S([-1, 1])[1]}" width="${2 * L}" height="${2 * L}" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>`;
+  // elemento local en el punto (0,08 de lado, ampliado)
+  const P = def(ctrl.x0, ctrl.y0);
+  const Hm = c.H(ctrl.x0, ctrl.y0, a);
+  const M = sumaM(I2, Hm);
+  const e = 0.22;
+  const loc = [[0, 0], [1, 0], [1, 1], [0, 1]].map((q) => { const d = aplicar(M, [q[0] * e, q[1] * e]); return S([P[0] + d[0], P[1] + d[1]]).join(","); }).join(" ");
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%">${orig}${lineas.join("")}
+    <polygon points="${loc}" fill="rgba(192,57,43,.25)" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="${S(P)[0]}" cy="${S(P)[1]}" r="4" fill="#c0392b"/></svg>`;
+  return svgDesdeTexto(svg);
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const Hm = CAMPOS[campo].H(ctrl.x0, ctrl.y0, ctrl.a);
+  const d = descomponer(Hm);
+  const nula = (x) => Math.abs(x) < 1e-12;
+  const soloGiro = nula(d.ex) && nula(d.ey) && nula(d.gxy) && !nula(d.wxy);
+  const sinGiro = nula(d.wxy);
+  return html`<p>En el punto (${fmt(ctrl.x0, 1)}, ${fmt(ctrl.y0, 1)}):
+  ${tex`\varepsilon_x = ${fmtT(d.ex, 3)},\ \varepsilon_y = ${fmtT(d.ey, 3)},\ \gamma_{xy} = ${fmtT(d.gxy, 3)},\ \omega_{xy} = ${fmtT(d.wxy, 3)}`}.
+  <b>${soloGiro ? "Solo hay giro de sólido rígido: no hay deformación." : sinGiro ? "No hay giro: la deformación es pura." : "Hay deformación y giro a la vez."}</b></p>`;
+}
+```
+
+<small>Compara **cortante simple** y **cortante puro**: dan el mismo $\gamma_{xy}$, pero el simple tiene además un giro $\omega_{xy} = -\gamma_{xy}/2$. El cortante simple es un cortante puro más un giro de sólido rígido. En la **flexión pura**, $\varepsilon_x = -\kappa\,y$ cambia de signo al cruzar la fibra neutra $y = 0$. El cuadrado rojo es el entorno del punto elegido, ampliado.</small>
+:::
+
+### Cálculo con código
+
+Para el campo de desplazamientos $u = 10^{-4}(3x^2 + 2xy)$, $v = 10^{-4}(x + y^2)$, $w = 10^{-4}(z - xz)$, en el punto $P(1, 2, 1)$:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import sympy as sp
+
+x, y, z = sp.symbols("x y z")
+k = sp.Rational(1, 10**4)
+u = k*(3*x**2 + 2*x*y)
+v = k*(x + y**2)
+w = k*(z - x*z)
+
+c = sp.Matrix([u, v, w])
+H = c.jacobian([x, y, z])          # gradiente de desplazamientos
+D = (H + H.T) / 2                  # matriz de deformación [D]
+G = (H - H.T) / 2                  # matriz de giro [G]
+
+P = {x: 1, y: 2, z: 1}
+print("[D] en P (×1e-4):", (D.subs(P) * 10**4).tolist())
+print("[G] en P (×1e-4):", (G.subs(P) * 10**4).tolist())
+
+# Ecuaciones cinemáticas (3.6), (3.11), (3.12) y giros (3.14), simbólicas
+print("εx =", sp.factor(D[0, 0]), "  γxy =", sp.factor(2*D[0, 1]), "  ωxy =", sp.factor(G[1, 0]))
+
+# (3.22): ½ rot c = (ωyz, −ωxz, ωxy)
+rot = sp.Matrix([sp.diff(w, y) - sp.diff(v, z),
+                 sp.diff(u, z) - sp.diff(w, x),
+                 sp.diff(v, x) - sp.diff(u, y)]) / 2
+print("½ rot c − (ωyz, −ωxz, ωxy) =", sp.simplify(rot - sp.Matrix([G[2, 1], -G[2, 0], G[1, 0]])).T)
+
+# (3.24): dr · ([G] dr) = 0 para cualquier dr
+dx, dy, dz = sp.symbols("dx dy dz")
+dr = sp.Matrix([dx, dy, dz])
+print("dr·([G]dr) =", sp.simplify((dr.T * G * dr)[0]))
+```
+
+## Julia
+
+```julia
+{{< include julia/t3_01_deformacion.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t3_01_deformacion.txt >}}
+```
+:::
+
+La última parte del script de Julia muestra **por qué hace falta la hipótesis de pequeños giros**. Con la teoría lineal, un giro rígido de 0,5 rad (unos 29°) daría una deformación ficticia del 12 %.
+
+## Cuestionario resuelto
+
+**1.** El campo $u = -\omega\,y$, $v = \omega\,x$ (con $\omega$ constante y pequeño), ¿deforma el sólido?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$\varepsilon_x = \partial u/\partial x = 0$, $\varepsilon_y = \partial v/\partial y = 0$ y $\gamma_{xy} = \partial v/\partial x + \partial u/\partial y = \omega - \omega = 0$. **No hay deformación**: $[D] = 0$. El giro vale $\omega_{xy} = \tfrac12(\omega + \omega) = \omega$. Es un giro de sólido rígido alrededor de $Z$ (puedes verlo en el interactivo 2, campo «Giro de sólido rígido»).
+:::
+
+**2.** ¿En qué se diferencian el cortante simple ($u = \gamma\,y$, $v = 0$) y el cortante puro ($u = \tfrac{\gamma}{2}y$, $v = \tfrac{\gamma}{2}x$)?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Los dos tienen $\varepsilon_x = \varepsilon_y = 0$ y $\gamma_{xy} = \gamma$, es decir, **la misma matriz $[D]$**. Pero en el simple $\omega_{xy} = \tfrac12(0 - \gamma) = -\gamma/2$, mientras que en el puro $\omega_{xy} = \tfrac12(\tfrac\gamma2 - \tfrac\gamma2) = 0$. El cortante simple es un cortante puro **más un giro** de sólido rígido de $-\gamma/2$ (horario).
+:::
+
+**3.** ¿Por qué la matriz de deformación $[D]$ es simétrica y la de giro $[G]$ antisimétrica?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque se construyen así: $[D] = \tfrac12(H + H^T)$ y $[G] = \tfrac12(H - H^T)$, donde $H$ es el gradiente de desplazamientos. Toda matriz cuadrada se descompone de forma única en una parte simétrica y otra antisimétrica. Físicamente, $[G]$ es antisimétrica porque representa un giro infinitesimal, $\vec\omega\times\overrightarrow{dr}$, que no cambia longitudes; $[D]$ es simétrica y contiene todo el cambio de longitudes y ángulos.
+:::
+
+**4.** Un cuadrado de lado 1 mm pasa a tener lados de 1,0002 mm y 0,9999 mm, y su ángulo recto pasa a medir $\pi/2 - 0{,}0003$ rad. ¿Cuánto valen $\varepsilon_x$, $\varepsilon_y$ y $\gamma_{xy}$?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$$
+\varepsilon_x = \frac{1{,}0002 - 1}{1} = 2\cdot10^{-4},\qquad
+\varepsilon_y = \frac{0{,}9999 - 1}{1} = -1\cdot10^{-4},\qquad
+\gamma_{xy} = \frac\pi2 - \theta = 3\cdot10^{-4}
+$$
+
+$\gamma_{xy}$ es positivo porque el ángulo recto **disminuye** (3.7).
+:::
+
+**5.** En el punto $P(1, 2, 1)$ del ejemplo de código, ¿cuánto valen $\gamma_{xy}$ y $\omega_{xy}$? Compruébalo a mano.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$\partial u/\partial y = 10^{-4}\cdot 2x = 2\cdot10^{-4}$ y $\partial v/\partial x = 10^{-4}$. Entonces:
+
+$$
+\gamma_{xy} = 10^{-4} + 2\cdot10^{-4} = 3\cdot10^{-4},\qquad
+\omega_{xy} = \tfrac12\left(10^{-4} - 2\cdot10^{-4}\right) = -0{,}5\cdot10^{-4}
+$$
+
+Coincide con la salida de Python y Julia.
+:::
+
+**6.** ¿Por qué $[G]\cdot\overrightarrow{dr}$ es perpendicular a $\overrightarrow{dr}$ si un giro conserva la longitud?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque es un giro **infinitesimal**. El desplazamiento $Q_1Q_2$ es un arco muy pequeño de radio $dr$, que se confunde con su tangente, y la tangente a una circunferencia es perpendicular al radio. El aumento de longitud que produciría «moverse por la tangente» es de segundo orden ($\sim\omega^2\,dr$) y se desprecia.
+:::
+
+## Ejercicios con datos aleatorios
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioCampo();
+  const {a, b, d, e: ee, f, g} = e.coef;
+  // término de un polinomio con su signo; el coeficiente 1 no se escribe salvo en el término independiente
+  const termino = (k, mono, primero) => k === 0 ? "" : `${primero ? (k < 0 ? "-" : "") : (k < 0 ? " - " : " + ")}${Math.abs(k) === 1 && mono ? "" : Math.abs(k)}${mono}`;
+  const poli = (pares) => { let s = "", prim = true; for (const [k, m] of pares) { if (k !== 0) { s += termino(k, m, prim); prim = false; } } return s || "0"; };
+  const uTex = poli([[a, "x^2"], [b, "xy"], [d, "y"]]);
+  const vTex = poli([[ee, "x"], [f, "y^2"], [g, "xy"]]);
+  return html`<div class="ejercicio">
+  <p>El campo de desplazamientos (en mm, con coordenadas en mm) de una placa es
+  ${tex`u = 10^{-4}\left(${uTex}\right)`}, ${tex`v = 10^{-4}\left(${vTex}\right)`}.
+  Calcula en el punto ${tex`P(${e.x0}, ${e.y0})`} las deformaciones ${tex`\varepsilon_x, \varepsilon_y, \gamma_{xy}`}, el giro ${tex`\omega_{xy}`} y las matrices ${tex`[D]`} y ${tex`[G]`}.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Derivadas en P</b> (en unidades de ${tex`10^{-4}`}):</p>`,
+    tex.block`\begin{aligned}
+    \tfrac{\partial u}{\partial x} &= ${poli([[2 * a, "x"], [b, "y"]])} = ${num(e.ux)}, &
+    \tfrac{\partial u}{\partial y} &= ${poli([[b, "x"], [d, ""]])} = ${num(e.uy)}\\
+    \tfrac{\partial v}{\partial x} &= ${poli([[ee, ""], [g, "y"]])} = ${num(e.vx)}, &
+    \tfrac{\partial v}{\partial y} &= ${poli([[2 * f, "y"], [g, "x"]])} = ${num(e.vy)}
+    \end{aligned}`,
+    html`<p><b>2. Deformaciones y giro</b> con (3.6), (3.11) y (3.14):</p>`,
+    tex.block`\begin{aligned}
+    \varepsilon_x &= ${num(e.ex)}\cdot10^{-4}, & \varepsilon_y &= ${num(e.ey)}\cdot10^{-4}\\
+    \gamma_{xy} &= ${num(e.vx)} ${signo(e.uy)} = ${num(e.gxy)}\cdot10^{-4}, & \omega_{xy} &= \tfrac12\left(${num(e.vx)} - ${par(e.uy)}\right) = ${num(e.wxy)}\cdot10^{-4}
+    \end{aligned}`,
+    html`<p><b>3. Matrices</b> (×10⁻⁴):</p>`,
+    tex.block`[D] = \begin{bmatrix}${num(e.D[0][0])} & ${num(e.D[0][1])}\\ ${num(e.D[1][0])} & ${num(e.D[1][1])}\end{bmatrix},\qquad
+    [G] = \begin{bmatrix}0 & ${num(e.G[0][1])}\\ ${num(e.G[1][0])} & 0\end{bmatrix}`,
+    html`<p><b>4. Comprobación:</b> ${tex`[I] + [D] + [G]`} debe dar ${tex`[M]`}: la primera fila de ${tex`[D]+[G]`} es ${tex`(${num(e.D[0][0])},\ ${num(e.D[0][1] + e.G[0][1])}) = (\partial u/\partial x,\ \partial u/\partial y)`} ✓</p>`
+  )}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "La deformación longitudinal εx es…",
+  ["∂u/∂y", "∂u/∂x", "∂v/∂x + ∂u/∂y", "½(∂v/∂x − ∂u/∂y)"], 1,
+  "Variación relativa de longitud de un segmento paralelo a X (3.6).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Un deslizamiento γxy positivo significa que el ángulo recto inicial…",
+  ["aumenta", "disminuye", "no cambia", "gira sin deformarse"], 1,
+  "γxy = π/2 − θ: si el ángulo final θ es menor que π/2, γxy > 0.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "¿Qué término de la ecuación general de la deformación alarga o acorta el vector dr?",
+  ["[I]·dr", "[G]·dr", "[D]·dr", "½ rot c"], 2,
+  "Traslación y giro son movimientos de sólido rígido; solo [D] deforma.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "La matriz de giro [G] es…",
+  ["simétrica", "antisimétrica", "diagonal", "la identidad"], 1,
+  "[G] = ½(H − Hᵀ), con los giros ω fuera de la diagonal y signo contrario.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "El campo u = −ωy, v = ωx (ω pequeño) produce…",
+  ["εx = ω", "γxy = 2ω", "solo un giro rígido ωxy = ω", "una dilatación uniforme"], 2,
+  "Todas las deformaciones son nulas y ωxy = ½(ω + ω) = ω.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "½ rot c representa…",
+  ["el vector de giro de sólido rígido (ωyz, −ωxz, ωxy)", "la deformación volumétrica", "las deformaciones principales", "el vector desplazamiento"], 0,
+  "Ecuación (3.22): [G]·dr = ½ rot c × dr.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

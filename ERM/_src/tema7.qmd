@@ -1,0 +1,752 @@
+---
+title: "Tema 7. Criterios de agotamiento"
+subtitle: "Elasticidad y Resistencia de Materiales"
+description: "Criterios de plastificación: invariantes, tensiones octaédricas, tensor esférico y desviador, espacio de Haig-Westergaard y criterios de Rankine-Lamé, Saint-Venant, Tresca-Guest, Beltrami-Haigh y Von Mises-Hencky."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador} from "./ojs/comun.js"
+import {CRITERIOS, equivalente, contornoPlano, seccionPi, aPi, cortaduraPura, ejercicioCriterios} from "./ojs/criterios.js"
+import {fmt, fmtT, num, par, signo} from "./ojs/erm.js"
+Plotly = require("https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js")
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A decidir si un estado tensional tridimensional es **seguro** comparándolo con un único dato de laboratorio: el límite elástico $\sigma_e$ del ensayo de tracción. Para ello se separa el tensor en su parte **esférica** y su parte **desviadora**, se representa en el espacio de **Haig-Westergaard** y se estudian cinco criterios clásicos. De ellos, **Tresca** y **Von Mises** son los que mejor reproducen el comportamiento de los metales dúctiles.
+:::
+
+## 7.1 Introducción
+
+En el ensayo de tracción, tras el comportamiento elástico aparece el **plástico**. La frontera entre ambos es el **límite elástico** o **tensión de plastificación** $\sigma_e$, cercana al límite de proporcionalidad. Para estados tensionales más complejos hay que generalizar esa idea: comparar el tensor de tensiones de cada punto con algún valor representativo. Esas reglas son los **criterios de plastificación** o **criterios de agotamiento**, y deben estar de acuerdo con la **evidencia experimental**.
+
+En general, un criterio de plastificación es una ley que relaciona tensiones, deformaciones plásticas y límite elástico:
+
+$$
+f(\sigma_{ij}, \varepsilon^p_{ij}, \sigma_e) = 0
+\tag{7.1}
+$$
+
+Si no se estudia la evolución con la deformación plástica, solo depende del estado tensional:
+
+$$
+f(\sigma_{ij}, \sigma_e) = 0
+\tag{7.2}
+$$
+
+Si $f(\sigma_{ij}) < \sigma_e$ el comportamiento es elástico; si se supera, ya hay deformaciones plásticas y vuelve a hacer falta (7.1). En el espacio de tensiones principales, $f$ dependería de seis datos: las tres tensiones principales y las direcciones principales (7.3). Pero si el material es **isótropo**, no importa la orientación:
+
+$$
+f(\sigma_1, \sigma_2, \sigma_3, \sigma_e) = 0
+\tag{7.4}
+$$
+
+y, equivalentemente, en función de los **invariantes** (coeficientes del polinomio característico, Tema 1):
+
+$$
+\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0 \;\Rightarrow\; f(I_1, I_2, I_3) = 0
+\tag{7.5}
+$$
+$$
+I_1 = \sigma_1 + \sigma_2 + \sigma_3,\qquad I_2 = \sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3,\qquad I_3 = \sigma_1\sigma_2\sigma_3
+\tag{7.6}
+$$
+
+### Tensiones octaédricas
+
+El **plano octaédrico** es el que forma ángulos iguales con las tres direcciones principales: $\alpha = \beta = \gamma = 1/\sqrt3$. El vector tensión sobre él vale $\vec\sigma = (\sigma_1\vec u_1 + \sigma_2\vec u_2 + \sigma_3\vec u_3)/\sqrt3$.
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: módulo del vector tensión y componentes octaédricas (7.7)–(7.11)
+
+$$
+|\vec\sigma|^2 = \frac{\sigma_1^2 + \sigma_2^2 + \sigma_3^2}{3} = \frac{(\sigma_1 + \sigma_2 + \sigma_3)^2 - 2(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3)}{3} = \frac{I_1^2 - 2I_2}{3}
+\tag{7.7}
+$$
+
+Componente normal, proyectando sobre $\vec n = (\vec u_1 + \vec u_2 + \vec u_3)/\sqrt3$:
+
+$$
+\sigma_{oct} = \vec\sigma\cdot\vec n = \frac{\sigma_1 + \sigma_2 + \sigma_3}{3} = \frac{I_1}{3}
+\tag{7.8–7.9}
+$$
+
+Componente tangencial:
+
+$$
+\tau_{oct} = \sqrt{|\vec\sigma|^2 - \sigma_{oct}^2} = \sqrt{\frac{\sigma_1^2 + \sigma_2^2 + \sigma_3^2}{3} - \left(\frac{\sigma_1 + \sigma_2 + \sigma_3}{3}\right)^2}
+= \frac13\sqrt{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}
+\tag{7.10}
+$$
+
+y con (7.7) y (7.9):
+
+$$
+\tau_{oct} = \sqrt{\frac{I_1^2 - 2I_2}{3} - \frac{I_1^2}{9}} = \sqrt{\frac29 I_1^2 - \frac23 I_2}
+$$
+:::
+
+::: {.ec-clave}
+$$
+\sigma_{oct} = \frac{I_1}{3},\qquad \tau_{oct} = \sqrt{\frac29 I_1^2 - \frac23 I_2} = \frac13\sqrt{(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2}
+\tag{7.9, 7.11}
+$$
+:::
+
+Las dos dependen solo de los invariantes, así que también son invariantes del estado tensional.
+
+### Tensor esférico y tensor desviador
+
+Como en los temas 4 y 6, el tensor diagonal se descompone en una parte **esférica** y otra **desviadora**:
+
+$$
+\begin{pmatrix}\sigma_1 & 0 & 0\\ 0 & \sigma_2 & 0\\ 0 & 0 & \sigma_3\end{pmatrix}
+= \underbrace{\begin{pmatrix}\sigma_{oct} & 0 & 0\\ 0 & \sigma_{oct} & 0\\ 0 & 0 & \sigma_{oct}\end{pmatrix}}_{[T^*]^e}
++ \underbrace{\begin{pmatrix}\sigma_1 - \sigma_{oct} & 0 & 0\\ 0 & \sigma_2 - \sigma_{oct} & 0\\ 0 & 0 & \sigma_3 - \sigma_{oct}\end{pmatrix}}_{[T^*]^d}
+\tag{7.12}
+$$
+
+Sus invariantes, en función de los del tensor original:
+
+::: {.ec-clave}
+$$
+I_1^e = I_1,\quad I_2^e = \frac{I_1^2}{3},\quad I_3^e = \frac{I_1^3}{27}
+\qquad\qquad
+I_1^d = 0,\quad I_2^d = I_2 - \frac{I_1^2}{3},\quad I_3^d = I_3 - \frac{I_1 I_2}{3} + \frac{2}{27}I_1^3
+\tag{7.13–7.17}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: invariantes del desviador
+
+$I_1^d = \sum(\sigma_i - \sigma_{oct}) = I_1 - 3\sigma_{oct} = 0$. Para el segundo:
+
+$$
+I_2^d = \sum_{i<j}(\sigma_i - \sigma_{oct})(\sigma_j - \sigma_{oct}) = I_2 - 2\sigma_{oct}I_1 + 3\sigma_{oct}^2 = I_2 + \frac{I_1}{3}\left(3\frac{I_1}{3} - 2I_1\right) = I_2 - \frac{I_1^2}{3}
+$$
+
+El tercero se obtiene igual desarrollando $(\sigma_1 - \sigma_{oct})(\sigma_2 - \sigma_{oct})(\sigma_3 - \sigma_{oct})$. En el código de Python se comprueban los tres de forma simbólica.
+:::
+
+Sobre el plano octaédrico, el vector tensión se separa en $\vec\sigma^{\,e} = \sigma_{oct}(\vec u_1 + \vec u_2 + \vec u_3)/\sqrt3$, que va en la dirección de la **diagonal principal**, y $\vec\sigma^{\,d}$ (7.18)–(7.20). Su producto escalar es nulo:
+
+$$
+\vec\sigma^{\,e}\cdot\vec\sigma^{\,d} = \frac13\left[(\sigma_1 + \sigma_2 + \sigma_3)\sigma_{oct} - 3\sigma_{oct}^2\right] = 0
+\tag{7.21}
+$$
+
+Por tanto, $\vec\sigma^{\,d}$ está contenido en el plano octaédrico.
+
+**Resultado experimental clave (Bridgman).** En los metales dúctiles, la plastificación no llega hasta que $\sigma_{oct}$ alcanza valores desmesuradamente altos. Para las tensiones usuales la parte esférica se puede suprimir: **la plastificación es independiente de la presión hidrostática**. Con $I_1^d = 0$, el criterio se reduce a:
+
+::: {.ec-clave}
+$$
+f(I_2^d, I_3^d, \sigma_e) = 0
+\tag{7.22}
+$$
+:::
+
+### El espacio de Haig-Westergaard
+
+Un estado tensional es un punto $(\sigma_1, \sigma_2, \sigma_3)$. Su parte esférica es la proyección sobre la **diagonal principal** y su parte desviadora es la componente perpendicular. Si el criterio depende solo del desviador, la superficie de plastificación $f$ es un **cilindro** con eje la diagonal principal, y basta dibujar su sección con un plano perpendicular a ella: los **planos π**. En esa vista, los tres ejes principales se ven a 120° entre sí.
+
+![Figura 7.1. Criterio de plastificación en el espacio de Haig-Westergaard.](figuras/t7/fig-7-1-haig.png){.figura-original fig-align="center" width="85%"}
+
+Un eje principal forma con la diagonal un ángulo $\cos^{-1}(1/\sqrt3) = 54{,}73^\circ$, así que con el plano π forma $35{,}27^\circ$. Al proyectarlo, un vector de longitud $n$ medido sobre un eje principal se reduce a:
+
+$$
+HW = \sqrt{\frac23}\,n
+\tag{7.23}
+$$
+
+El módulo del desviador está ligado a su segundo invariante:
+
+::: {.ec-clave}
+$$
+|\sigma^d|^2 = (\sigma_1 - \sigma_{oct})^2 + (\sigma_2 - \sigma_{oct})^2 + (\sigma_3 - \sigma_{oct})^2 = -2\,I_2^d
+\tag{7.24–7.25}
+$$
+:::
+
+El signo menos se debe a cómo se ha definido $I_2^d$, coherente con $I_2$; muchos textos lo definen con el signo contrario ($J_2 = -I_2^d$). De la energía específica (6.23) se obtiene:
+
+$$
+U_0 = \frac{1}{2E}\left[I_1^2 - 2(1 + \nu)I_2\right]
+\tag{7.26–7.27}
+$$
+
+y para el desviador ($I_1^d = 0$, $G = E/2(1 + \nu)$) queda la energía de distorsión:
+
+::: {.ec-clave}
+$$
+U_0^{for} = -\frac{1}{2G}\,I_2^d
+\tag{7.29}
+$$
+:::
+
+**Materiales frágiles y suelos.** En ellos la plastificación sí depende de la parte esférica, y el criterio usa también $I_1$:
+
+$$
+f(I_1, I_2, I_3) = 0
+\tag{7.30}
+$$
+
+El más antiguo y usado, sobre todo en suelos, es el de **Mohr-Coulomb**.
+
+### Lo que se alcanza a la vez en el ensayo de tracción
+
+En el agotamiento del ensayo de tracción se alcanzan simultáneamente cinco magnitudes. Cada criterio clásico elige una de ellas como responsable de la plastificación:
+
+| Magnitud en el ensayo de tracción | Valor | Criterio |
+|:--|:--|:--|
+| Tensión principal máxima | $\sigma_1 = \sigma_e$ | Rankine-Lamé |
+| Deformación principal máxima | $\varepsilon_e = \sigma_e/E$ | Saint-Venant |
+| Tensión tangencial máxima | $\tau_{max} = \sigma_e/2$ | Tresca-Guest |
+| Energía de deformación por unidad de volumen | $U_0 = \sigma_e^2/2E$ | Beltrami-Haigh |
+| Energía de distorsión por unidad de volumen | $U_0^{for} = \frac{1 + \nu}{3E}\sigma_e^2 = \frac{\sigma_e^2}{6G}$ | Von Mises-Hencky |
+
+La prueba de fuego de cada uno es la **cortadura pura** ($\sigma_1 = \tau$, $\sigma_2 = 0$, $\sigma_3 = -\tau$): en los ensayos de **Lode**, los metales dúctiles plastifican con $\tau \approx 0{,}56\,\sigma_e$.
+
+![Figura 7.4. Estado plano de cortadura y su equivalente en direcciones principales.](figuras/t7/fig-7-4-cortadura.png){.figura-original fig-align="center" width="80%"}
+
+## 7.2 Criterio de Rankine-Lamé
+
+No hay plastificación mientras ninguna tensión principal supere $\sigma_e$:
+
+::: {.ec-clave}
+$$
+|\sigma_1| < \sigma_e;\quad |\sigma_2| < \sigma_e;\quad |\sigma_3| < \sigma_e
+\tag{7.31}
+$$
+:::
+
+En el espacio de tensiones principales es un **cubo** de lado $2\sigma_e$ centrado en el origen. En tensión plana es un **cuadrado**. En cortadura pura predice $\tau_{max} = \sigma_e$, muy lejos del $0{,}56\,\sigma_e$ experimental, y da el mismo resultado para estados tan distintos como una cortadura pura y una compresión o tracción biaxial. Solo tiene sentido para **metales frágiles**. Su sección por el plano π que pasa por el origen es un hexágono regular. Con $\sigma_1 = \sigma_e$, $\sigma_2 = 0$, $\sigma_3 = -\sigma_e$:
+
+$$
+|\sigma^d|^2 = -2I_2^d = -2(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3) = -2\left[\sigma_e(-\sigma_e)\right] = 2\sigma_e^2
+\;\Rightarrow\; R = \sqrt2\,\sigma_e
+\tag{7.32}
+$$
+
+::: {.callout-warning appearance="simple"}
+## Errata del PDF
+En la página 123 aparece $|\sigma^d|^2 = 2\sigma_e$; debe ser $2\sigma_e^2$ (el resultado $R = \sqrt2\,\sigma_e$ es correcto). La segunda igualdad solo vale aquí porque $I_1 = 0$.
+:::
+
+## 7.3 Criterio de Saint-Venant-Poncelet
+
+No hay plastificación mientras ninguna deformación principal supere la del ensayo de tracción, $\varepsilon_e = \sigma_e/E$:
+
+$$
+|\varepsilon_1| < \varepsilon_e;\quad |\varepsilon_2| < \varepsilon_e;\quad |\varepsilon_3| < \varepsilon_e
+\tag{7.33}
+$$
+
+y con la ley de Hooke (5.1):
+
+::: {.ec-clave}
+$$
+|\sigma_1 - \nu(\sigma_2 + \sigma_3)| < \sigma_e;\quad |\sigma_2 - \nu(\sigma_1 + \sigma_3)| < \sigma_e;\quad |\sigma_3 - \nu(\sigma_1 + \sigma_2)| < \sigma_e
+\tag{7.34}
+$$
+:::
+
+Es un romboedro. En cortadura pura: $|\tau - \nu(0 - \tau)| = (1 + \nu)\tau < \sigma_e$, y con $\nu = 0{,}30$:
+
+$$
+\tau = \frac{\sigma_e}{1{,}30} = 0{,}769\,\sigma_e
+\tag{7.35}
+$$
+
+Tampoco concuerda con Lode, así que solo sirve para materiales frágiles. En el plano π del origen es otro hexágono, de radio $R = \sqrt2\,\sigma_e/(1 + \nu)$.
+
+::: {.callout-warning appearance="simple"}
+## Errata del PDF
+En la página 124, $|\sigma^d|^2 = -2(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_2)$: el último producto es $\sigma_2\sigma_3$.
+:::
+
+## 7.4 Criterio de Tresca-Guest
+
+En el ensayo de tracción, al plastificar aparecen líneas a 45° del eje de la probeta (líneas de **Lüders-Hartmann**). Son los planos de tensión tangencial máxima, lo que sugiere que el material falla por **deslizamiento**. El criterio dice que no hay plastificación mientras la tensión tangencial máxima no supere la del ensayo de tracción, $\sigma_e/2$:
+
+![Figura 7.9. Tensiones tangenciales máximas en el ensayo de tracción y en un estado triaxial.](figuras/t7/fig-7-9-tresca.png){.figura-original fig-align="center" width="70%"}
+
+::: {.ec-clave}
+$$
+|\sigma_1 - \sigma_2| < \sigma_e;\quad |\sigma_2 - \sigma_3| < \sigma_e;\quad |\sigma_1 - \sigma_3| < \sigma_e
+\tag{7.36}
+$$
+:::
+
+Cada desigualdad representa dos planos **paralelos a la diagonal principal**. Juntas forman un **prisma hexagonal indefinido** con eje la diagonal, cuya sección por el plano π es un hexágono regular de radio:
+
+$$
+R = \sqrt{\frac23}\,\sigma_e
+\tag{7.37}
+$$
+
+Es el **primero de los criterios que no depende de** $I_1$: cumple la condición general (7.22). En cortadura pura:
+
+$$
+|\tau - (-\tau)| < \sigma_e \;\Rightarrow\; \tau = 0{,}5\,\sigma_e
+\tag{7.38}
+$$
+
+que está muy cerca del resultado experimental (queda del lado de la seguridad).
+
+::: {.callout-warning appearance="simple"}
+## Errata del PDF
+En (7.36) la tercera desigualdad aparece de nuevo como $|\sigma_1 - \sigma_3|$; debe ser $|\sigma_2 - \sigma_3|$.
+:::
+
+## 7.5 Criterio de Beltrami y Haigh
+
+La plastificación se produce cuando la **energía de deformación por unidad de volumen** alcanza la del ensayo de tracción, $U_0 = \sigma_e^2/2E$ (7.39). Igualando con (6.23):
+
+::: {.ec-clave}
+$$
+\sigma_1^2 + \sigma_2^2 + \sigma_3^2 - 2\nu(\sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3) = \sigma_e^2
+\quad\Longleftrightarrow\quad
+I_1^2 - 2(1 + \nu)I_2 = \sigma_e^2
+\tag{7.40–7.41}
+$$
+:::
+
+Depende de $I_1$, al contrario que Tresca, así que no cumple (7.22). En cortadura pura: $2(1 + \nu)\tau^2 = \sigma_e^2$, y con $\nu = 0{,}3$:
+
+$$
+\tau = \frac{\sigma_e}{\sqrt{2(1 + \nu)}} \approx 0{,}620\,\sigma_e
+\tag{7.42}
+$$
+
+Es un **elipsoide de revolución** con eje la diagonal principal, con radio $R = \sigma_e/\sqrt{1 + \nu}$ en el plano π del origen. En tensión plana es una elipse: $\sigma_1^2 + \sigma_3^2 - 2\nu\sigma_1\sigma_3 = \sigma_e^2$. Aunque como criterio es inaceptable, introduce una idea importante: usar una **magnitud escalar energética** como medida del estado tensional.
+
+## 7.6 Criterio de Von Mises-Hencky
+
+Von Mises propuso suavizar el hexágono de Tresca con un **cilindro circular** circunscrito, con eje la diagonal principal:
+
+![Figura 7.13. Cilindro de Von Mises y hexágono de Tresca.](figuras/t7/fig-7-13-vonmises.png){.figura-original fig-align="center" width="80%"}
+
+$$
+|\sigma^d| < \sqrt{\frac23}\,\sigma_e
+\tag{7.43}
+$$
+
+El radio sale del ensayo de tracción ($\sigma_1 = \sigma_e$, $\sigma_2 = \sigma_3 = 0$): $I_2^d = -\sigma_e^2/3$ y, por (7.25), $k^2 = |\sigma^d|^2 = -2I_2^d = \frac23\sigma_e^2$ (7.44)–(7.46).
+
+**Interpretación de Hencky (1924).** Es lo mismo que exigir que la **energía de distorsión** (6.30) no supere la del ensayo de tracción:
+
+$$
+\frac{1 + \nu}{6E}\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right] < \frac{1 + \nu}{3E}\sigma_e^2
+$$
+
+::: {.ec-clave}
+$$
+\sigma_{VM} = \sqrt{\frac12\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right]} < \sigma_e
+\tag{7.47}
+$$
+$$
+-I_2^d = \frac16\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right] < \frac{\sigma_e^2}{3}
+\tag{7.48, 7.50}
+$$
+:::
+
+Con (7.29), igualar la energía de distorsión a la del ensayo, $-\frac{1}{2G}I_2^d = \frac{1}{6G}\sigma_e^2$, da exactamente lo mismo (7.52). Además, comparando con (7.10), $\sigma_{VM} = \frac{3}{\sqrt2}\tau_{oct}$: Von Mises es también un criterio de **tensión tangencial octaédrica**.
+
+En **tensión plana** ($\sigma_2 = 0$) es una **elipse** circunscrita al hexágono de Tresca:
+
+$$
+\sigma_1^2 + \sigma_3^2 - \sigma_1\sigma_3 = \sigma_e^2
+\tag{7.51}
+$$
+
+En cortadura pura, $3\tau^2 = \sigma_e^2$:
+
+$$
+\tau = \frac{\sigma_e}{\sqrt3} = 0{,}577\,\sigma_e
+$$
+
+Es muy próximo al $0{,}56\,\sigma_e$ de Lode. En ejes cualesquiera:
+
+::: {.ec-clave}
+$$
+\sqrt{\frac12\left[(\sigma_x - \sigma_y)^2 + (\sigma_y - \sigma_z)^2 + (\sigma_z - \sigma_x)^2 + 6(\tau_{xy}^2 + \tau_{xz}^2 + \tau_{yz}^2)\right]} < \sigma_e
+\tag{7.53}
+$$
+:::
+
+En tensión plana ($\sigma_z = \tau_{xz} = \tau_{yz} = 0$):
+
+$$
+(\sigma_x - \sigma_y)^2 + \sigma_y^2 + \sigma_x^2 + 6\tau_{xy}^2 < 2\sigma_e^2
+\quad\Longleftrightarrow\quad
+\sqrt{\sigma_x^2 + \sigma_y^2 - \sigma_x\sigma_y + 3\tau_{xy}^2} < \sigma_e
+\tag{7.54}
+$$
+
+y en una viga a **flexión simple** ($\sigma_y = 0$) queda la fórmula que se usa en el cálculo de estructuras metálicas:
+
+::: {.ec-clave}
+$$
+\sqrt{\sigma_x^2 + 3\tau_{xy}^2} < \sigma_e
+\tag{7.55}
+$$
+:::
+
+::: {.callout-warning appearance="simple"}
+## Erratas del PDF
+- El apartado aparece numerado como «9.6»; es el 7.6.
+- En la página 131, en el caso plano: $-I_2^d = \frac16[\sigma_1^2 + \sigma_3^2 + \sigma_3^2 + \sigma_1^2 - 2\sigma_1\sigma_3] = \frac13[\sigma_1^2 + \sigma_3^2 - \sigma_1\sigma_3]$. El PDF escribe $\sigma_1\sigma_2$ en lugar de $\sigma_1\sigma_3$.
+- En (7.54), la tensión plana corresponde a $\sigma_z = \tau_{xz} = \tau_{yz} = 0$; el PDF escribe $\sigma_y = 0$, que contradice la fórmula que sigue.
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Los cinco criterios en tensión plana
+:::
+
+```{ojs}
+//| echo: false
+viewof cp = Inputs.form({
+  sx: Inputs.range([-400, 400], {step: 5, value: 180, label: tex`\sigma_x\ \text{(MPa)}`}),
+  sy: Inputs.range([-400, 400], {step: 5, value: -60, label: tex`\sigma_y\ \text{(MPa)}`}),
+  txy: Inputs.range([-250, 250], {step: 5, value: 80, label: tex`\tau_{xy}\ \text{(MPa)}`}),
+  se: Inputs.range([100, 500], {step: 5, value: 275, label: tex`\sigma_e\ \text{(MPa)}`}),
+  nu: Inputs.range([0, 0.5], {step: 0.01, value: 0.3, label: tex`\nu`})
+})
+```
+
+```{ojs}
+//| echo: false
+planoDiv = html`<div style="width:100%;max-width:640px"></div>`
+```
+
+```{ojs}
+//| echo: false
+puntoPlano = {
+  const {sx, sy, txy} = cp;
+  const C = (sx + sy) / 2, R = Math.hypot((sx - sy) / 2, txy);
+  return {s1: C + R, s2: C - R};
+}
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const {se, nu} = cp, {s1, s2} = puntoPlano;
+  const trazas = CRITERIOS.map((c) => {
+    const k = contornoPlano(c.id, se, nu);
+    return {x: k.x, y: k.y, name: c.nombre, mode: "lines", line: {color: c.color, width: 2.2}};
+  });
+  const lim = 1.6 * se;
+  trazas.push({x: [0, s1], y: [0, s2], mode: "lines", line: {color: "#555", dash: "dot", width: 1}, showlegend: false, hoverinfo: "skip"});
+  trazas.push({x: [s1], y: [s2], mode: "markers", name: "estado (σ₁, σ₂)", marker: {size: 11, color: "#111", symbol: "x"}});
+  Plotly.react(planoDiv, trazas, {
+    height: 520, margin: {l: 55, r: 10, t: 10, b: 45}, uirevision: "fijo",
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#fff",
+    legend: {orientation: "h", y: -0.14, font: {size: 11}},
+    xaxis: {title: "σ₁ (MPa)", range: [-lim, lim], zeroline: true, zerolinecolor: "#999", gridcolor: "#eee"},
+    yaxis: {title: "σ₂ (MPa)", range: [-lim, lim], zeroline: true, zerolinecolor: "#999", gridcolor: "#eee", scaleanchor: "x"}
+  }, {displaylogo: false, responsive: true});
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const {se, nu} = cp, {s1, s2} = puntoPlano;
+  const filas = CRITERIOS.map((c) => {
+    const eq = equivalente(c.id, [s1, s2, 0], nu), n = se / eq;
+    const ok = n >= 1;
+    return `<tr><td><span style="color:${c.color}">■</span> ${c.nombre}</td><td>${fmt(eq, 1)}</td><td style="color:${ok ? "#2c7a4b" : "#c0392b"}"><b>${fmt(n, 2)}</b> ${ok ? "elástico" : "plastifica"}</td></tr>`;
+  }).join("");
+  const d = document.createElement("div");
+  d.innerHTML = `<p>Tensiones principales: σ₁ = ${fmt(s1, 1)} MPa, σ₂ = ${fmt(s2, 1)} MPa, σ₃ = 0</p>
+    <table class="table table-sm tabla-res" style="max-width:560px"><thead><tr><th>Criterio</th><th>σ<sub>eq</sub> (MPa)</th><th>Coef. de seguridad σ<sub>e</sub>/σ<sub>eq</sub></th></tr></thead><tbody>${filas}</tbody></table>`;
+  return d;
+}
+```
+
+<small>Las tensiones principales del estado $(\sigma_x, \sigma_y, \tau_{xy})$ se dibujan en el plano $(\sigma_1, \sigma_2)$ con $\sigma_3 = 0$. El coeficiente de seguridad es el factor por el que habría que multiplicar todas las tensiones para llegar al contorno siguiendo la línea de puntos. Fíjate en que la elipse de Von Mises pasa por los vértices del hexágono de Tresca, y en que Rankine y Saint-Venant son los más permisivos en el segundo y cuarto cuadrante (cortadura).</small>
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · El plano π: ¿quién nota la presión hidrostática?
+:::
+
+```{ojs}
+//| echo: false
+viewof pi = Inputs.form({
+  p: Inputs.range([-1.5, 1.5], {step: 0.05, value: 0, label: tex`\sigma_{oct}/\sigma_e`}),
+  nu: Inputs.range([0, 0.5], {step: 0.01, value: 0.3, label: tex`\nu`})
+})
+```
+
+```{ojs}
+//| echo: false
+piDiv = html`<div style="width:100%;max-width:600px"></div>`
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const {p, nu} = pi;
+  const trazas = [];
+  // ejes principales proyectados (7.23)
+  [["σ₁", [1, 0, 0]], ["σ₂", [0, 1, 0]], ["σ₃", [0, 0, 1]]].forEach(([n, e]) => {
+    const [x, y] = aPi(e.map((v) => 1.55 * v / Math.sqrt(2 / 3)));
+    trazas.push({x: [0, x], y: [0, y], mode: "lines+text", text: ["", n], textposition: "top center", line: {color: "#999", width: 1}, showlegend: false, hoverinfo: "skip", textfont: {size: 14}});
+  });
+  CRITERIOS.forEach((c) => {
+    const s = seccionPi(c.id, 1, p, nu);
+    trazas.push(s ? {x: s.x, y: s.y, name: c.nombre, mode: "lines", line: {color: c.color, width: 2.2}}
+                  : {x: [null], y: [null], name: c.nombre + " (agotado)", mode: "lines", line: {color: c.color, dash: "dot"}});
+  });
+  Plotly.react(piDiv, trazas, {
+    height: 520, margin: {l: 20, r: 10, t: 10, b: 20}, uirevision: "fijo",
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#fff",
+    legend: {orientation: "h", y: -0.02, font: {size: 11}},
+    xaxis: {range: [-1.65, 1.65], showgrid: false, zeroline: false, showticklabels: false},
+    yaxis: {range: [-1.5, 1.7], showgrid: false, zeroline: false, showticklabels: false, scaleanchor: "x"}
+  }, {displaylogo: false, responsive: true});
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const {p, nu} = pi;
+  const agotados = CRITERIOS.filter((c) => !seccionPi(c.id, 1, p, nu, 3)).map((c) => c.nombre);
+  return html`<p>Sección del criterio por el plano π de nivel ${tex`\sigma_{oct} = ${fmtT(p, 2)}\,\sigma_e`} (radios en unidades de ${tex`\sigma_e`}).
+  ${agotados.length ? html`<b style="color:#c0392b">Con esta presión hidrostática ya están agotados: ${agotados.join(", ")}.</b>` : ""}</p>`;
+}
+```
+
+<small>Mueve $\sigma_{oct}$: el hexágono de **Tresca** y el círculo de **Von Mises** no cambian, porque solo dependen del desviador (7.22). Rankine, Saint-Venant y Beltrami se encogen al aumentar la presión, y llegan a predecir plastificación bajo un estado puramente hidrostático, en contra de los ensayos de Bridgman. Con $\sigma_{oct} = 0$, los radios coinciden con los del texto: $\sqrt2$, $\sqrt2/(1 + \nu)$, $\sqrt{2/3}$, $1/\sqrt{1 + \nu}$ y $\sqrt{2/3}$.</small>
+:::
+
+### Resumen: la cortadura pura como prueba
+
+```{ojs}
+//| echo: false
+{
+  const filas = CRITERIOS.map((c) => `<tr><td><span style="color:${c.color}">■</span> ${c.nombre}</td><td>${fmt(cortaduraPura(c.id, 0.3), 3)}</td><td>${c.id === "tresca" || c.id === "vonmises" ? "No" : "Sí"}</td></tr>`).join("");
+  const d = document.createElement("div");
+  d.innerHTML = `<table class="table table-sm tabla-res" style="max-width:520px"><thead><tr><th>Criterio</th><th>τ/σ<sub>e</sub> en cortadura pura (ν = 0,3)</th><th>¿Depende de I₁?</th></tr></thead>
+  <tbody>${filas}<tr><td><i>Ensayos de Lode</i></td><td><i>≈ 0,56</i></td><td></td></tr></tbody></table>`;
+  return d;
+}
+```
+
+### Plastificación y rotura
+
+Además de la superficie de plastificación existe una **superficie de rotura**. Si la trayectoria de tensiones (OA) corta primero la de plastificación, hay grandes deformaciones plásticas antes de romper: **rotura dúctil**. Si llega a la de rotura sin tocar la de plastificación (OB), rompe sin aviso: **rotura frágil**.
+
+![Figura 7.15. Superficies de plastificación y de rotura.](figuras/t7/fig-7-15-rotura.png){.figura-original fig-align="center" width="58%"}
+
+Un mismo material puede comportarse de forma dúctil o frágil según la solicitación (y la velocidad de deformación o la temperatura). Por eso hay que evitar los estados de **tritracción**, que se acercan a la diagonal principal: por ejemplo, tres cordones de soldadura a 90° según los tres ejes. Históricamente han causado graves accidentes en estructuras de acero.
+
+### Cálculo con código
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import sympy as sp
+
+s1, s2, s3 = sp.symbols("sigma1 sigma2 sigma3", real=True)
+I1 = s1 + s2 + s3
+I2 = s1*s2 + s1*s3 + s2*s3
+I3 = s1*s2*s3
+so = I1/3
+d = [s1 - so, s2 - so, s3 - so]
+
+# Invariantes del desviador (7.15)–(7.17)
+I1d = sum(d)
+I2d = d[0]*d[1] + d[0]*d[2] + d[1]*d[2]
+I3d = d[0]*d[1]*d[2]
+print("I1d                        =", sp.simplify(I1d))
+print("I2d − (I2 − I1²/3)         =", sp.simplify(I2d - (I2 - I1**2/3)))
+print("I3d − (I3 − I1·I2/3 + 2I1³/27) =", sp.simplify(I3d - (I3 - I1*I2/3 + sp.Rational(2, 27)*I1**3)))
+
+# |σd|² = −2·I2d (7.25) y −I2d = (1/6)Σ(σi − σj)² (7.48)
+suma = (s1 - s2)**2 + (s2 - s3)**2 + (s3 - s1)**2
+print("|σd|² + 2·I2d              =", sp.simplify(sum(x**2 for x in d) + 2*I2d))
+print("−I2d − Σ/6                 =", sp.simplify(-I2d - suma/6))
+
+# Von Mises y tensión tangencial octaédrica: σVM = 3/√2 · τoct
+toct = sp.sqrt(suma)/3
+print("σVM² − (3/√2·τoct)²        =", sp.simplify(suma/2 - (3/sp.sqrt(2)*toct)**2))
+
+# Cortadura pura (σ1 = τ, σ2 = 0, σ3 = −τ) con ν = 0,3
+nu = 0.3
+print("\nτ/σe en cortadura pura:")
+print("  Rankine     ", 1.0)
+print("  Saint-Venant", round(1/(1 + nu), 4))
+print("  Tresca      ", 0.5)
+print("  Beltrami    ", round(1/(2*(1 + nu))**0.5, 4))
+print("  Von Mises   ", round(1/3**0.5, 4))
+```
+
+## Julia
+
+```julia
+{{< include julia/t7_01_criterios.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t7_01_criterios.txt >}}
+```
+:::
+
+## Cuestionario resuelto
+
+**1.** ¿Por qué un criterio para metales dúctiles debe poder escribirse como $f(I_2^d, I_3^d) = 0$?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque los ensayos de Bridgman muestran que la presión hidrostática no produce plastificación en los metales, ni siquiera con valores muy altos de $\sigma_{oct}$. Así que el criterio no puede depender de la parte esférica ($I_1$), sino solo del desviador. Como $I_1^d = 0$, solo quedan $I_2^d$ e $I_3^d$.
+:::
+
+**2.** Calcula $\sigma_{oct}$, $\tau_{oct}$ y $|\sigma^d|$ para $\sigma_1 = 200$, $\sigma_2 = 50$ y $\sigma_3 = -100$ MPa.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$$
+\sigma_{oct} = \frac{200 + 50 - 100}{3} = 50\ \text{MPa},\qquad
+\tau_{oct} = \frac13\sqrt{150^2 + 150^2 + 300^2} = \frac13\sqrt{135000} = 122{,}5\ \text{MPa}
+$$
+
+El desviador es $(150, 0, -150)$, así que $|\sigma^d| = \sqrt{2\cdot150^2} = 212{,}1$ MPa. Se cumple $|\sigma^d| = \sqrt3\,\tau_{oct}$, porque $|\sigma^d|^2 = 3\tau_{oct}^2$.
+:::
+
+**3.** Para el estado anterior y $\sigma_e = 275$ MPa, ¿plastifica según Tresca? ¿Y según Von Mises?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Tresca: $\sigma_1 - \sigma_3 = 300 > 275$ → **plastifica** (coeficiente 0,92). Von Mises: $\sigma_{VM} = \sqrt{\tfrac12(150^2 + 150^2 + 300^2)} = 259{,}8 < 275$ → **elástico** (coeficiente 1,06). Tresca es más conservador: la diferencia máxima entre ambos (≈ 15 %) aparece justo en estados de cortadura como este, donde $\sigma_2$ está a mitad de camino entre $\sigma_1$ y $\sigma_3$.
+:::
+
+**4.** ¿Por qué la elipse de Von Mises pasa por los seis vértices del hexágono de Tresca en tensión plana?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque los vértices son la tracción y la compresión simple ($\sigma_1 = \pm\sigma_e$, $\sigma_2 = 0$), la tracción y la compresión equibiaxial ($\sigma_1 = \sigma_2 = \pm\sigma_e$), y sus simétricos. Ahí los dos criterios dan el mismo resultado, porque los dos se ajustan al ensayo de tracción: en la equibiaxial, $\sigma_1^2 + \sigma_2^2 - \sigma_1\sigma_2 = \sigma_e^2$ con $\sigma_1 = \sigma_2 = \sigma_e$ ✓. En el plano π, el círculo de Von Mises es el circunscrito al hexágono, de radio $\sqrt{2/3}\,\sigma_e$.
+:::
+
+**5.** Una viga de acero S275 tiene en un punto $\sigma_x = 180$ MPa y $\tau_{xy} = 70$ MPa. Comprueba con Von Mises.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con (7.55): $\sqrt{180^2 + 3\cdot70^2} = \sqrt{32400 + 14700} = 217{,}0$ MPa $< 275$ MPa → **elástico**, con coeficiente de seguridad $275/217 = 1{,}27$.
+:::
+
+**6.** ¿Qué predice el criterio de Rankine para una pieza sometida a $\sigma_1 = \sigma_2 = \sigma_3 = -2\sigma_e$? ¿Es razonable?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Que plastifica, porque $|\sigma_i| = 2\sigma_e > \sigma_e$. No es razonable para un metal: un estado hidrostático no produce distorsión ($U_0^{for} = 0$) y no hay deslizamientos. Tresca y Von Mises dan $\sigma_{eq} = 0$, de acuerdo con los ensayos de Bridgman. (Se ve en el interactivo 2 moviendo $\sigma_{oct}$.)
+:::
+
+## Ejercicios con datos aleatorios
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioCriterios();
+  const veredicto = (n) => n >= 1 ? html`<b style="color:#2c7a4b">elástico</b>` : html`<b style="color:#c0392b">plastifica</b>`;
+  const okVM = Math.abs(e.vm - e.vmXY) < 1e-9 * Math.max(1, e.vm) ? "✓" : "✗";
+  return html`<div class="ejercicio">
+  <p>En un punto de una chapa de acero (${tex`\sigma_e = ${e.se}`} MPa) en tensión plana, ${tex`\sigma_x = ${e.sx}`}, ${tex`\sigma_y = ${e.sy}`} y ${tex`\tau_{xy} = ${e.txy}`} MPa. Comprueba si plastifica según Tresca y según Von Mises, y calcula los coeficientes de seguridad.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Tensiones principales</b> (Tema 2), con ${tex`\sigma_3 = 0`}:</p>`,
+    tex.block`\begin{aligned}
+    C &= \frac{\sigma_x + \sigma_y}{2} = ${num(e.C, 2)},\qquad R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2} = ${num(e.R, 2)}\ \text{MPa}\\
+    \sigma_1 &= C + R = ${num(e.s1, 2)},\qquad \sigma_2 = C - R = ${num(e.s2, 2)}\ \text{MPa}
+    \end{aligned}`,
+    html`<p><b>2. Tresca</b> (7.36): la mayor diferencia entre ${tex`\sigma_1`}, ${tex`\sigma_2`} y ${tex`\sigma_3 = 0`}.</p>`,
+    tex.block`\sigma_{Tr} = \max\left(|\sigma_1 - \sigma_2|,\ |\sigma_1|,\ |\sigma_2|\right) = ${num(e.tr, 2)}\ \text{MPa}\quad\Rightarrow\quad n = \frac{${e.se}}{${num(e.tr, 2)}} = ${num(e.nTr, 3)}`,
+    html`<p>→ ${veredicto(e.nTr)}</p>`,
+    html`<p><b>3. Von Mises</b> (7.54), directamente con las componentes:</p>`,
+    tex.block`\begin{aligned}\sigma_{VM} &= \sqrt{\sigma_x^2 + \sigma_y^2 - \sigma_x\sigma_y + 3\tau_{xy}^2}\\ &= \sqrt{${par(e.sx)}^2 + ${par(e.sy)}^2 - ${par(e.sx)}\cdot${par(e.sy)} + 3\cdot${par(e.txy)}^2} = ${num(e.vmXY, 2)}\ \text{MPa}\quad\Rightarrow\quad n = ${num(e.nVm, 3)}\end{aligned}`,
+    html`<p>→ ${veredicto(e.nVm)}</p>`,
+    html`<p><b>4. Comprobación:</b> con las principales, (7.47) da ${tex`\sigma_{VM} = ${num(e.vm, 2)}`} MPa ${okVM}. Tresca siempre da un coeficiente igual o menor que Von Mises (aquí ${num(e.nTr, 3)} ≤ ${num(e.nVm, 3)}).</p>`
+  )}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "La tensión normal octaédrica vale…",
+  ["I₁/3", "√(2/3)·σe", "I₂/3", "(σ₁ − σ₃)/2"], 0,
+  "σoct = (σ₁ + σ₂ + σ₃)/3 = I₁/3: es la parte esférica.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "¿Qué criterios NO dependen de la presión hidrostática?",
+  ["Rankine y Saint-Venant", "Tresca y Von Mises", "Beltrami y Von Mises", "Todos"], 1,
+  "Son los únicos que solo dependen del desviador (cilindro o prisma con eje la diagonal principal).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "En el plano π, la sección del criterio de Tresca es…",
+  ["un círculo de radio √(2/3)·σe", "un hexágono regular de radio √(2/3)·σe", "un cuadrado de lado 2σe", "una elipse"], 1,
+  "(7.37). El círculo de Von Mises, del mismo radio, lo circunscribe.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "En cortadura pura, Von Mises predice la plastificación para τ = …",
+  ["0,5·σe", "0,577·σe", "0,62·σe", "σe"], 1,
+  "3τ² = σe² → τ = σe/√3, muy cerca del 0,56·σe de Lode.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Von Mises-Hencky equivale a limitar…",
+  ["la energía total de deformación", "la tensión principal máxima", "la energía de distorsión (o τoct)", "la deformación principal máxima"], 2,
+  "Interpretación de Hencky: U₀for < σe²/6G.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "En una viga a flexión simple, el criterio de Von Mises se escribe…",
+  ["√(σ² + 3τ²) < σe", "√(σ² + 4τ²) < σe", "σ + τ < σe", "|σ| < σe"], 0,
+  "(7.55). √(σ² + 4τ²) sería Tresca.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

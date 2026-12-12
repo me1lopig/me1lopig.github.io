@@ -6,6 +6,12 @@ project:
   render:
     - index.qmd
     - tema1.qmd
+    - tema2.qmd
+    - tema3.qmd
+    - tema4.qmd
+    - tema5.qmd
+    - tema6.qmd
+    - tema7.qmd
   resources:
     - figuras/*
     - ojs/*
@@ -29,8 +35,22 @@ website:
     left:
       - href: index.qmd
         text: Inicio
-      - href: tema1.qmd
-        text: "Tema 1"
+      - text: "Temas"
+        menu:
+          - href: tema1.qmd
+            text: "1 · Estado tensional en el espacio"
+          - href: tema2.qmd
+            text: "2 · Estado plano de tensiones"
+          - href: tema3.qmd
+            text: "3 · Análisis de la deformación I"
+          - href: tema4.qmd
+            text: "4 · Análisis de la deformación II"
+          - href: tema5.qmd
+            text: "5 · Relación tensiones–deformaciones"
+          - href: tema6.qmd
+            text: "6 · Teoremas energéticos"
+          - href: tema7.qmd
+            text: "7 · Criterios de agotamiento"
     right:
       - icon: github
         href: https://github.com/me1lopig/me1lopig.github.io/tree/main/ERM
@@ -42,6 +62,12 @@ website:
       - section: "Temas"
         contents:
           - tema1.qmd
+          - tema2.qmd
+          - tema3.qmd
+          - tema4.qmd
+          - tema5.qmd
+          - tema6.qmd
+          - tema7.qmd
   page-footer:
     left: "© German · Elasticidad y Resistencia de Materiales"
     right: "Hecho con [Quarto](https://quarto.org)"
@@ -50,6 +76,7 @@ format:
   html:
     theme:
       light: [cosmo, estilos.scss]
+      dark: [darkly, estilos.scss, estilos-oscuro.scss]
     toc: true
     toc-depth: 3
     toc-title: "En este tema"
