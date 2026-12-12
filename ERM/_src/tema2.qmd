@@ -1,0 +1,764 @@
+---
+title: "Tema 2. Estado plano de tensiones"
+subtitle: "Elasticidad y Resistencia de Materiales"
+description: "Equilibrio en el contorno en el plano, componentes intrínsecas, tensiones y direcciones principales en el plano y circunferencia de Mohr con el método del polo."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador, svgDesdeTexto, marcadorFlecha} from "./ojs/comun.js"
+import {intrinsecas2D, principales2D, ejercicioPlano} from "./ojs/plano.js"
+import {fmt, fmtT, num, par, signo, ang} from "./ojs/erm.js"
+Plotly = require("https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js")
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A particularizar al **plano** lo visto en el Tema 1: el equilibrio en el contorno, las **componentes intrínsecas** $\sigma_\theta$ y $\tau_\theta$ en función del ángulo $\theta$, las **tensiones y direcciones principales** y, sobre todo, a manejar la **circunferencia de Mohr** y su **polo**, la herramienta gráfica clásica del estado plano.
+:::
+
+## 2.1 Introducción
+
+Se llama **estado plano de tensiones** a aquel en el que todas las tensiones del entorno cúbico infinitesimal del punto $O$ están contenidas en un plano. Dicho de otro modo: no actúa ninguna tensión en una de las caras del entorno ni en su cara paralela (figura 2.1). Con el eje $z$ perpendicular a ese plano, $\sigma_z = \tau_{xz} = \tau_{yz} = 0$.
+
+::: {layout-ncol=2}
+![Figura 2.1. Estado plano de tensiones en el entorno cúbico infinitesimal.](figuras/t2/fig-2-1-cubo-plano.png){.figura-original}
+
+![Figura 2.2. Forma simplificada de representarlo.](figuras/t2/fig-2-2-elemento.png){.figura-original}
+:::
+
+## 2.2 Ecuaciones de equilibrio en el contorno en el plano
+
+Sea un sólido deformable plano, de espesor $e$ muy pequeño, en equilibrio. Lo cortamos por un plano perpendicular a él que pasa por un punto interior $O$, cuyo estado tensional plano conocemos:
+
+$$
+[T] = \begin{bmatrix}\sigma_x & \tau_{xy}\\ \tau_{xy} & \sigma_y\end{bmatrix}
+\tag{2.1}
+$$
+
+La normal $\vec n$ al plano de corte forma un ángulo $\theta$ con el eje $X$. Si eliminamos la parte derecha del elemento, la izquierda debe seguir en equilibrio. Para ello, en $O$ tiene que actuar un vector tensión $\vec\sigma$ que representa la acción de la parte eliminada. En principio su orientación es arbitraria; veremos que no lo es.
+
+![Figura 2.5. Cuña elemental en equilibrio ($\overline{AC} = dL$).](figuras/t2/fig-2-5-cuna.png){.figura-original fig-align="center" width="60%"}
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: equilibrio de la cuña elemental
+
+Con fuerzas de volumen de componentes $P_x$, $P_y$ (kp/cm³):
+
+$$
+\begin{aligned}
+\textstyle\sum F_x = 0:&\quad \sigma_{\theta x}\,dL\,e - \sigma_x\,dy\,e - \tau_{xy}\,dx\,e + \tfrac12 P_x\,dx\,dy\,e = 0\\
+\textstyle\sum F_y = 0:&\quad \sigma_{\theta y}\,dL\,e - \sigma_y\,dx\,e - \tau_{xy}\,dy\,e + \tfrac12 P_y\,dx\,dy\,e = 0
+\end{aligned}
+\tag{2.2}
+$$
+
+Las fuerzas de volumen son infinitésimos de **segundo orden** ($dx\,dy$) frente a los de primer orden de los lados, así que se desprecian. Dividiendo por $dL\,e$ y usando las relaciones de la cuña:
+
+$$
+\operatorname{sen}\theta = \frac{dx}{dL},\qquad \cos\theta = \frac{dy}{dL}
+$$
+:::
+
+$$
+\begin{aligned}
+\sigma_{\theta x} &= \sigma_x\cos\theta + \tau_{xy}\operatorname{sen}\theta\\
+\sigma_{\theta y} &= \tau_{xy}\cos\theta + \sigma_y\operatorname{sen}\theta
+\end{aligned}
+\tag{2.3}
+$$
+
+En forma matricial:
+
+$$
+\begin{pmatrix}\sigma_{\theta x}\\ \sigma_{\theta y}\end{pmatrix} =
+\begin{pmatrix}\sigma_x & \tau_{xy}\\ \tau_{xy} & \sigma_y\end{pmatrix}
+\begin{pmatrix}\cos\theta\\ \operatorname{sen}\theta\end{pmatrix}
+\;\rightarrow\; \{y_i\} = [A]\,\{x_i\}
+\tag{2.4}
+$$
+
+::: {.ec-clave}
+$$
+[\vec\sigma] = [T]\cdot[\vec n]
+\tag{2.5}
+$$
+:::
+
+El vector tensión **no** tiene una orientación arbitraria: depende de la normal al plano. Es el lema de Cauchy (1.24) en el plano.
+
+Si la cuña está en el **contorno** del elemento, sometida a una fuerza de superficie $\vec F$ (kp/cm²) de componentes $F_x$, $F_y$, se obtienen las **ecuaciones de equilibrio en el contorno**:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+F_x &= \sigma_x\cos\theta + \tau_{xy}\operatorname{sen}\theta\\
+F_y &= \tau_{xy}\cos\theta + \sigma_y\operatorname{sen}\theta
+\end{aligned}
+\tag{2.6}
+$$
+:::
+
+## 2.3 Componentes intrínsecas del vector tensión en el plano
+
+El vector tensión $\vec\sigma$ es el transformado de $\vec n$ por la aplicación lineal $[T]$, referida a la base $(\vec i, \vec j)$ del espacio $\mathbb R^2$. Como $[T]$ es simétrica y, en el planteamiento de la elasticidad, regular, interesa trabajar en otras bases:
+
+- la base $(\vec n, \vec t)$, en la que se obtienen las **componentes intrínsecas** $\sigma_\theta$ y $\tau_\theta$;
+- la base de los vectores propios de $[T]$, es decir, las **direcciones principales** $(\vec u_1, \vec u_2)$.
+
+Las componentes intrínsecas se pueden calcular de tres formas, que dan el mismo resultado.
+
+### A) Mediante el producto escalar
+
+$$
+\sigma_\theta = \vec\sigma\cdot\vec n,\qquad \tau_\theta = \vec\sigma\cdot\vec t,\qquad
+\vec n = \cos\theta\,\vec i + \operatorname{sen}\theta\,\vec j,\qquad
+\vec t = -\operatorname{sen}\theta\,\vec i + \cos\theta\,\vec j
+$$
+
+El vector $\vec t$ es $\vec n$ girado $+90°$. Desarrollando los productos con (2.3):
+
+::: {.ec-clave}
+$$
+\sigma_\theta = \sigma_x\cos^2\theta + \tau_{xy}\operatorname{sen}2\theta + \sigma_y\operatorname{sen}^2\theta
+\tag{2.7}
+$$
+$$
+\tau_\theta = \frac{\sigma_y - \sigma_x}{2}\operatorname{sen}2\theta + \tau_{xy}\cos 2\theta
+\tag{2.8}
+$$
+:::
+
+En el plano perpendicular (normal a $\theta + \pi/2$), usando $\cos(\theta + \pi/2) = -\operatorname{sen}\theta$ y $\operatorname{sen}(\theta + \pi/2) = \cos\theta$:
+
+$$
+\sigma_\theta' = \sigma_x\operatorname{sen}^2\theta - \tau_{xy}\operatorname{sen}2\theta + \sigma_y\cos^2\theta
+\tag{2.9}
+$$
+
+$$
+-\tau_\theta = \frac{\sigma_y - \sigma_x}{2}\operatorname{sen}2(\theta + \tfrac{\pi}{2}) + \tau_{xy}\cos 2(\theta + \tfrac{\pi}{2})
+\tag{2.10}
+$$
+
+En el plano perpendicular la tangencial vale lo mismo con signo contrario: es el **teorema de Cauchy** con el criterio de signos adoptado. El sentido positivo corresponde al par de tangenciales que gira en **sentido antihorario**. Observa además que $\sigma_\theta + \sigma_\theta' = \sigma_x + \sigma_y$: la suma de normales en dos planos perpendiculares es invariante.
+
+![Figura 2.9. Componentes intrínsecas en el plano AB y en su perpendicular.](figuras/t2/fig-2-9-perpendicular.png){.figura-original fig-align="center" width="38%"}
+
+### B) Mediante un cambio de base
+
+El mismo vector en la base antigua y en la nueva:
+
+$$
+\vec\sigma = (\sigma_{\theta x}, \sigma_{\theta y})\begin{pmatrix}\vec i\\ \vec j\end{pmatrix}
+\tag{2.11}
+$$
+$$
+\vec\sigma = (\sigma_\theta, \tau_\theta)\begin{pmatrix}\vec n\\ \vec t\end{pmatrix}
+\tag{2.12}
+$$
+
+La matriz de **cambio de base** tiene por filas las componentes de $(\vec n, \vec t)$ en la base $(\vec i, \vec j)$:
+
+$$
+\begin{pmatrix}\vec n\\ \vec t\end{pmatrix} =
+\begin{pmatrix}\cos\theta & \operatorname{sen}\theta\\ -\operatorname{sen}\theta & \cos\theta\end{pmatrix}
+\begin{pmatrix}\vec i\\ \vec j\end{pmatrix}
+\;\leftarrow\; \{\vec e_i'\} = [C]\,\{\vec e_i\}
+\tag{2.13}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: de (2.14) a (2.17)
+
+Sustituyendo (2.13) en (2.12):
+
+$$
+\vec\sigma = (\sigma_\theta, \tau_\theta)\begin{pmatrix}\cos\theta & \operatorname{sen}\theta\\ -\operatorname{sen}\theta & \cos\theta\end{pmatrix}\begin{pmatrix}\vec i\\ \vec j\end{pmatrix}
+\tag{2.14}
+$$
+
+Como la expresión de un vector en una base es única, identificando con (2.11):
+
+$$
+(\sigma_{\theta x}, \sigma_{\theta y}) = (\sigma_\theta, \tau_\theta)\begin{pmatrix}\cos\theta & \operatorname{sen}\theta\\ -\operatorname{sen}\theta & \cos\theta\end{pmatrix}
+\;\leftarrow\; \|y_i\| = \|y_i'\|\,[C]
+\tag{2.15}
+$$
+
+Trasponiendo:
+
+$$
+\begin{pmatrix}\sigma_{\theta x}\\ \sigma_{\theta y}\end{pmatrix} = \begin{pmatrix}\cos\theta & -\operatorname{sen}\theta\\ \operatorname{sen}\theta & \cos\theta\end{pmatrix}\begin{pmatrix}\sigma_\theta\\ \tau_\theta\end{pmatrix}
+\;\leftarrow\; \{y_i\} = [C]^T\{y_i'\}
+\tag{2.16}
+$$
+
+$[C]$ es ortonormal, así que $([C]^T)^{-1} = [C]$ y $[C]\,[C]^T = [I]$. Multiplicando (2.16) por $([C]^T)^{-1}$ se obtiene (2.17).
+:::
+
+$$
+\begin{pmatrix}\sigma_\theta\\ \tau_\theta\end{pmatrix} = \begin{pmatrix}\cos\theta & \operatorname{sen}\theta\\ -\operatorname{sen}\theta & \cos\theta\end{pmatrix}\begin{pmatrix}\sigma_{\theta x}\\ \sigma_{\theta y}\end{pmatrix}
+\;\leftarrow\; \{y_i'\} = [C]\,\{y_i\}
+\tag{2.17}
+$$
+
+Desarrollando con (2.3) se vuelven a obtener (2.7) y (2.8).
+
+### C) Mediante la ecuación de cambio de base del tensor
+
+Con la ecuación (1.51) del Tema 1, $[T^*] = [C][T][C]^T$:
+
+$$
+[T^*] = \begin{pmatrix}\cos\theta & \operatorname{sen}\theta\\ -\operatorname{sen}\theta & \cos\theta\end{pmatrix}
+\begin{pmatrix}\sigma_x & \tau_{xy}\\ \tau_{xy} & \sigma_y\end{pmatrix}
+\begin{pmatrix}\cos\theta & -\operatorname{sen}\theta\\ \operatorname{sen}\theta & \cos\theta\end{pmatrix}
+=
+\begin{pmatrix}
+\sigma_x\cos^2\theta + \tau_{xy}\operatorname{sen}2\theta + \sigma_y\operatorname{sen}^2\theta & \dfrac{\sigma_y - \sigma_x}{2}\operatorname{sen}2\theta + \tau_{xy}\cos2\theta\\[8pt]
+\dfrac{\sigma_y - \sigma_x}{2}\operatorname{sen}2\theta + \tau_{xy}\cos2\theta & \sigma_x\operatorname{sen}^2\theta - \tau_{xy}\operatorname{sen}2\theta + \sigma_y\cos^2\theta
+\end{pmatrix}
+$$
+
+En la nueva base la normal forma un ángulo cero con el primer eje, así que:
+
+$$
+\begin{pmatrix}\sigma_\theta\\ \tau_\theta\end{pmatrix} = [T^*]\begin{pmatrix}1\\ 0\end{pmatrix}
+$$
+
+La primera columna de $[T^*]$ son justo (2.7) y (2.8); el término de la diagonal inferior es (2.9).
+
+## 2.4 Tensiones y direcciones principales en el plano
+
+Imponiendo que el vector tensión sea paralelo a la normal, $[T]\,\vec n = \lambda\,\vec n$ (ecuación 1.33), se obtiene el sistema homogéneo:
+
+$$
+\begin{aligned}
+(\sigma_x - \lambda)\cos\theta + \tau_{xy}\operatorname{sen}\theta &= 0\\
+\tau_{xy}\cos\theta + (\sigma_y - \lambda)\operatorname{sen}\theta &= 0
+\end{aligned}
+\tag{2.17}
+$$
+
+La condición de compatibilidad da el **polinomio característico**:
+
+$$
+\lambda^2 - (\sigma_x + \sigma_y)\,\lambda + (\sigma_x\sigma_y - \tau_{xy}^2) = 0
+\tag{2.18}
+$$
+
+cuyos coeficientes son invariantes: $I_1 = \sigma_x + \sigma_y = \sigma_1 + \sigma_2$ e $I_2 = |T| = \sigma_x\sigma_y - \tau_{xy}^2 = \sigma_1\sigma_2$.
+
+::: {.ec-clave}
+$$
+\sigma_{1,2} = \frac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}
+\tag{2.19}
+$$
+:::
+
+$$
+[T^*] = \begin{bmatrix}\sigma_1 & 0\\ 0 & \sigma_2\end{bmatrix},\qquad \sigma_1 > \sigma_2
+\tag{2.20}
+$$
+
+Igualando a cero la tangencial (2.8) se obtienen las **direcciones principales**:
+
+::: {.ec-clave}
+$$
+\operatorname{tg}2\theta = \frac{2\,\tau_{xy}}{\sigma_x - \sigma_y}
+\tag{2.21}
+$$
+:::
+
+::: {.callout-warning}
+## Cuidado con (2.21)
+
+La ecuación da **dos** ángulos que se diferencian en $\pi/2$, y no dice cuál corresponde a $\sigma_1$. Hay que comprobarlo con el sistema homogéneo (2.17), sustituyendo uno de los ángulos y viendo con qué tensión principal se cumple. En el código se evita el problema con la función `atan2`, que tiene en cuenta los signos de numerador y denominador: $\theta_1 = \tfrac12\operatorname{atan2}(2\tau_{xy},\ \sigma_x - \sigma_y)$ es siempre la dirección de $\sigma_1$.
+:::
+
+El mismo resultado sale buscando los máximos y mínimos de $\sigma_\theta$:
+
+$$
+\frac{d\sigma_\theta}{d\theta} = -2(\sigma_x - \sigma_y)\operatorname{sen}\theta\cos\theta + 2\tau_{xy}\cos 2\theta = 0
+\;\Rightarrow\; \operatorname{tg}2\theta = \frac{2\tau_{xy}}{\sigma_x - \sigma_y}
+$$
+
+Es decir, **las direcciones principales son las de tensión normal máxima y mínima**, y en ellas la tangencial es nula. Observa que $d\sigma_\theta/d\theta = 2\tau_\theta$.
+
+Referidas a las direcciones principales (normal a $\varphi_1$ de la dirección 1):
+
+$$
+\vec n = \cos\varphi_1\,\vec u_1 + \operatorname{sen}\varphi_1\,\vec u_2,\qquad
+\vec\sigma = \sigma_1\cos\varphi_1\,\vec u_1 + \sigma_2\operatorname{sen}\varphi_1\,\vec u_2
+$$
+
+::: {.ec-clave}
+$$
+\sigma_\theta = \sigma_1\cos^2\varphi_1 + \sigma_2\operatorname{sen}^2\varphi_1
+\tag{2.22}
+$$
+$$
+\tau_\theta = -\frac{\sigma_1 - \sigma_2}{2}\operatorname{sen}2\varphi_1
+\tag{2.23}
+$$
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Cómo varían $\sigma_\theta$ y $\tau_\theta$ con la orientación del plano
+:::
+
+```{ojs}
+//| echo: false
+viewof est = Inputs.form({
+  sx: Inputs.range([-100, 100], {step: 5, value: 50, label: tex`\sigma_x`}),
+  sy: Inputs.range([-100, 100], {step: 5, value: 20, label: tex`\sigma_y`}),
+  txy: Inputs.range([-100, 100], {step: 5, value: 20, label: tex`\tau_{xy}`})
+})
+```
+
+```{ojs}
+//| echo: false
+pr = principales2D(est.sx, est.sy, est.txy)
+curvasDiv = html`<div style="width:100%"></div>`
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const th = Array.from({length: 361}, (_, i) => i * 0.5 - 90);
+  const sn = th.map((t) => intrinsecas2D(est.sx, est.sy, est.txy, t).sn);
+  const tn = th.map((t) => intrinsecas2D(est.sx, est.sy, est.txy, t).tn);
+  const marcas = [pr.th1, pr.th1 > 0 ? pr.th1 - 90 : pr.th1 + 90];
+  const trazas = [
+    {x: th, y: sn, name: "σθ (2.7)", line: {color: "#c0392b", width: 2.5}},
+    {x: th, y: tn, name: "τθ (2.8)", line: {color: "#1f6fb2", width: 2.5}},
+    {x: marcas, y: marcas.map((t) => intrinsecas2D(est.sx, est.sy, est.txy, t).sn), mode: "markers+text",
+     text: marcas.map((t) => Math.abs(intrinsecas2D(est.sx, est.sy, est.txy, t).sn - pr.s1) < 1e-6 ? "σ₁" : "σ₂"),
+     textposition: "top center", marker: {size: 9, color: "#c0392b"}, name: "principales", showlegend: false}
+  ];
+  Plotly.react(curvasDiv, trazas, {
+    height: 360, margin: {l: 55, r: 10, t: 10, b: 45}, uirevision: "fijo",
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#fff",
+    xaxis: {title: "θ (°)", dtick: 30, zeroline: false, gridcolor: "#eee"},
+    yaxis: {title: "MPa", zerolinecolor: "#999", gridcolor: "#eee"},
+    legend: {orientation: "h", y: 1.12},
+    shapes: marcas.map((t) => ({type: "line", x0: t, x1: t, yref: "paper", y0: 0, y1: 1, line: {color: "#999", dash: "dot", width: 1}}))
+  }, {displaylogo: false, responsive: true});
+}
+```
+
+```{ojs}
+//| echo: false
+tex.block`\begin{array}{ll}
+\sigma_1 = ${fmtT(pr.s1)}\ \text{MPa}, & \sigma_2 = ${fmtT(pr.s2)}\ \text{MPa}\\
+\theta_1 = ${fmtT(pr.th1)}^\circ,\ \theta_2 = \theta_1 + 90^\circ & \tau_{\max} = ${fmtT(pr.R)}\ \text{MPa}
+\end{array}`
+```
+
+<small>Los máximos y mínimos de $\sigma_\theta$ (rojo) coinciden con los ceros de $\tau_\theta$ (azul), a 90° entre sí: son las direcciones principales. Los extremos de $\tau_\theta$ están a 45° de ellas.</small>
+:::
+
+## 2.5 Representación por la circunferencia de Mohr
+
+Cortamos un entorno sometido a un estado tensional espacial por un plano $F$ **paralelo a la dirección principal 3** e inclinado en el plano 1-2 (figura 2.12). Sobre $F$ actúan $\sigma_\theta$ y una tangencial $\tau_\theta$ paralela a la arista AB: por el teorema de Cauchy no puede tener componente según 3, porque en el plano principal perpendicular a 3 no hay tangencial. La normal exterior forma un ángulo $\varphi_1$ con la dirección principal 1, medido en sentido antihorario.
+
+![Figura 2.12. Componentes intrínsecas referidas a las direcciones principales en el plano.](figuras/t2/fig-2-12-mohr-3d.png){.figura-original fig-align="center" width="70%"}
+
+Usando $\cos^2\varphi_1 = \tfrac12(1 + \cos2\varphi_1)$ y $\operatorname{sen}^2\varphi_1 = \tfrac12(1 - \cos2\varphi_1)$ en (2.22) y (2.23):
+
+$$
+\sigma_\theta = \frac{\sigma_1 + \sigma_2}{2} + \frac{\sigma_1 - \sigma_2}{2}\cos2\varphi_1,\qquad
+\tau_\theta = -\frac{\sigma_1 - \sigma_2}{2}\operatorname{sen}2\varphi_1
+\tag{2.24}
+$$
+
+Elevando al cuadrado y sumando se elimina el ángulo:
+
+::: {.ec-clave}
+$$
+I_m = \frac{\sigma_1 + \sigma_2}{2},\qquad R = \frac{\sigma_1 - \sigma_2}{2}
+\quad\Rightarrow\quad
+(\sigma_\theta - I_m)^2 + \tau_\theta^2 = R^2
+\tag{2.25}
+$$
+:::
+
+Es una **circunferencia de radio $R$ y centro $C = \left(\frac{\sigma_1 + \sigma_2}{2},\ 0\right)$**. Hay una correspondencia biunívoca entre sus puntos y las componentes intrínsecas de cada plano paralelo al eje 3. Los puntos $A(\sigma_1, 0)$ y $B(\sigma_2, 0)$ son los planos principales. Un plano cuya normal forma $\varphi_1$ con la dirección 1 está en el punto que se obtiene girando $2\varphi_1$ desde $A$.
+
+::: {.callout-note}
+## Convenio de signos de la circunferencia
+
+Como en los apuntes, el eje $\tau$ se dibuja **positivo hacia abajo**. Así, los ángulos se llevan sobre la circunferencia en el **mismo sentido** (antihorario) que en el elemento, con el **doble** de valor. Con este convenio, el plano de normal $\theta$ es el punto $(\sigma_\theta, \tau_\theta)$ leído en ese eje, es decir, queda a una altura $-\tau_\theta$ **sobre** el eje $\sigma$. Por ese motivo, en las figuras de los apuntes el punto $M$ aparece rotulado $(\sigma_\theta, -\tau_\theta)$ y el punto $R$, $(\sigma_x, \tau_{xy})$.
+:::
+
+### Trazado a partir de $\sigma_x$, $\sigma_y$, $\tau_{xy}$ y método del polo
+
+1. Se dibuja el punto del **plano vertical AB** (normal $X$): $R(\sigma_x, \tau_{xy})$.
+2. Se dibuja el punto del **plano horizontal AC** (normal $Y$): $R'(\sigma_y, -\tau_{xy})$.
+3. La recta $RR'$ corta al eje $\sigma$ en el **centro** $C$.
+4. Con centro $C$ y radio $CR$ se traza la circunferencia. Sus cortes con el eje son $A(\sigma_1, 0)$ y $B(\sigma_2, 0)$, los únicos puntos sin tangencial: los **planos principales**.
+5. Por $R$ se traza una paralela al plano AB (vertical) y por $R'$ una paralela al plano AC (horizontal). Las dos se cortan sobre la circunferencia en el **polo** $P$.
+
+Con el polo se obtienen estas conclusiones:
+
+a) Las rectas $PA$ y $PB$ son paralelas a los **planos principales**. Las direcciones principales $\theta_1$ y $\theta_2$ son sus perpendiculares.
+
+b) Una recta por $P$ **paralela a cualquier plano** corta a la circunferencia en el punto con las componentes intrínsecas de ese plano.
+
+c) El mismo punto se obtiene **girando $2\theta$ desde $CR$** en sentido antihorario.
+
+d) La **tangencial máxima** es el radio, $\tau_{\max} = R$, en los puntos $\left(\tfrac{\sigma_1 + \sigma_2}{2}, \pm\tau_{\max}\right)$ (extremos del diámetro vertical), a 45° de las direcciones principales.
+
+![Figura 2.15. Circunferencia de Mohr y polo $P$ (original de los apuntes).](figuras/t2/fig-2-15-mohr-polo.png){.figura-original fig-align="center" width="80%"}
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Circunferencia de Mohr y método del polo
+:::
+
+```{ojs}
+//| echo: false
+viewof mohr = Inputs.form({
+  sx: Inputs.range([-100, 100], {step: 5, value: 50, label: tex`\sigma_x`}),
+  sy: Inputs.range([-100, 100], {step: 5, value: 20, label: tex`\sigma_y`}),
+  txy: Inputs.range([-100, 100], {step: 5, value: 20, label: tex`\tau_{xy}`}),
+  th: Inputs.range([-90, 180], {step: 0.5, value: 30, label: "θ (°)"})
+})
+viewof verPolo = Inputs.toggle({label: "Construcción del polo", value: true})
+```
+
+```{ojs}
+//| echo: false
+{
+  const {sx, sy, txy, th} = mohr;
+  const p = principales2D(sx, sy, txy);
+  const it = intrinsecas2D(sx, sy, txy, th);
+  // ---- Elemento girado (izquierda) ----
+  const W = 300, c = W / 2, a = 55;
+  const t = th * Math.PI / 180;
+  const e1 = [Math.cos(t), -Math.sin(t)], e2 = [-Math.sin(t), -Math.cos(t)];
+  const maxv = Math.max(Math.abs(sx), Math.abs(sy), Math.abs(txy), 1);
+  const k = 55 / maxv;
+  const P = (u, v) => [c + a * (u * e1[0] + v * e2[0]), c + a * (u * e1[1] + v * e2[1])];
+  const fl = [];
+  const flecha = (o, d, val, col, et) => {
+    if (Math.abs(val) < 1e-9) return;
+    const L = val * k;
+    fl.push(`<line x1="${o[0]}" y1="${o[1]}" x2="${o[0] + d[0] * L}" y2="${o[1] + d[1] * L}" stroke="${col}" stroke-width="2.5" marker-end="url(#m2${col.slice(1)})"/>`);
+    if (et) fl.push(`<text x="${o[0] + d[0] * (L + 12) - 8}" y="${o[1] + d[1] * (L + 12) + 4}" fill="${col}" font-size="13">${et}</text>`);
+  };
+  const neg = (d) => [-d[0], -d[1]];
+  const snp = it.snPerp, tq = it.tn;
+  flecha(P(1, 0), e1, it.sn, "#c0392b", "σθ"); flecha(P(-1, 0), neg(e1), it.sn, "#c0392b", "");
+  flecha(P(0, 1), e2, snp, "#c0392b", "σ'θ"); flecha(P(0, -1), neg(e2), snp, "#c0392b", "");
+  flecha(P(1, 0.4), e2, tq, "#1f6fb2", "τθ"); flecha(P(-1, -0.4), neg(e2), tq, "#1f6fb2", "");
+  flecha(P(0.4, 1), e1, tq, "#1f6fb2", ""); flecha(P(-0.4, -1), neg(e1), tq, "#1f6fb2", "");
+  const nTip = [c + 95 * e1[0], c + 95 * e1[1]];
+  const esquinas = [P(1, 1), P(-1, 1), P(-1, -1), P(1, -1)].map((q) => q.join(",")).join(" ");
+  const elem = `<svg viewBox="0 0 ${W} ${W}" width="${W}" style="max-width:100%;font-family:'Source Sans 3',sans-serif">
+    <defs>${marcadorFlecha("#c0392b", "m2c0392b")}${marcadorFlecha("#1f6fb2", "m21f6fb2")}${marcadorFlecha("#555555", "m2555555")}</defs>
+    <line x1="${c}" y1="${W - 8}" x2="${c}" y2="10" stroke="#aaa"/><line x1="8" y1="${c}" x2="${W - 10}" y2="${c}" stroke="#aaa"/>
+    <text x="${W - 20}" y="${c - 6}" fill="#777" font-size="12">X</text><text x="${c + 5}" y="20" fill="#777" font-size="12">Y</text>
+    <polygon points="${esquinas}" fill="#e3edf7" stroke="#16324f" stroke-width="1.5"/>
+    <line x1="${c}" y1="${c}" x2="${nTip[0]}" y2="${nTip[1]}" stroke="#555" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#m2555555)"/>
+    <text x="${nTip[0] + 4}" y="${nTip[1] - 4}" fill="#555" font-size="13">n</text>
+    ${fl.join("")}
+  </svg>`;
+  // ---- Circunferencia de Mohr (derecha). Coordenadas visuales: h = −τ ----
+  const Wm = 420, Hm = 320, m = 30;
+  const smin = Math.min(0, p.C - p.R), smax = Math.max(0, p.C + p.R);
+  const esc = Math.min((Wm - 2 * m) / Math.max(smax - smin, 1e-9), (Hm - 2 * m) / Math.max(2 * p.R, 1e-9));
+  const X = (s) => m + (s - smin) * esc + ((Wm - 2 * m) - (smax - smin) * esc) / 2;
+  const Y = (tau) => Hm / 2 + tau * esc;      // τ positivo hacia abajo
+  const pto = (s, tau, col, et, dx = 6, dy = -6) =>
+    `<circle cx="${X(s)}" cy="${Y(tau)}" r="4.5" fill="${col}"/><text x="${X(s) + dx}" y="${Y(tau) + dy}" fill="${col}" font-size="13" font-weight="600">${et}</text>`;
+  // polo y recta paralela al plano (dirección del plano: (−sen θ, cos θ) en el dibujo)
+  const Pp = [sx, -txy];
+  const d = [-Math.sin(t), Math.cos(t)];
+  const L = 3 * p.R + 1;
+  const linea = (q, dir, col, dash = "") => `<line x1="${X(q[0] - dir[0] * L)}" y1="${Y(q[1] + dir[1] * L)}" x2="${X(q[0] + dir[0] * L)}" y2="${Y(q[1] - dir[1] * L)}" stroke="${col}" stroke-width="1.3" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
+  const polo = verPolo ? [
+    linea([sx, txy], [0, 1], "#999", "3 3"),
+    linea([sy, -txy], [1, 0], "#999", "3 3"),
+    linea(Pp, d, "#7b3fa0", "6 3"),
+    pto(Pp[0], Pp[1], "#7b3fa0", "P", 7, -7)
+  ].join("") : "";
+  const ang0 = Math.atan2(-txy, sx - p.C);           // ángulo visual de R
+  const ang1 = ang0 + 2 * t;
+  const arco = (() => {
+    const r = Math.min(26, p.R * esc * 0.6);
+    const pts = Array.from({length: 31}, (_, i) => { const q = ang0 + (ang1 - ang0) * i / 30; return `${X(p.C) + r * Math.cos(q)},${Y(0) - r * Math.sin(q)}`; });
+    return `<polyline points="${pts.join(" ")}" fill="none" stroke="#2c7a4b" stroke-width="1.5"/>`;
+  })();
+  const mohrSvg = `<svg viewBox="0 0 ${Wm} ${Hm}" width="${Wm}" style="max-width:100%;font-family:'Source Sans 3',sans-serif">
+    <line x1="8" y1="${Y(0)}" x2="${Wm - 8}" y2="${Y(0)}" stroke="#888"/>
+    <text x="${Wm - 18}" y="${Y(0) - 6}" fill="#666" font-size="13">σ</text>
+    ${smin <= 0 ? `<line x1="${X(0)}" y1="8" x2="${X(0)}" y2="${Hm - 8}" stroke="#888"/><text x="${X(0) + 5}" y="${Hm - 10}" fill="#666" font-size="13">τ ↓</text>` : ""}
+    <circle cx="${X(p.C)}" cy="${Y(0)}" r="${p.R * esc}" fill="rgba(31,111,178,.06)" stroke="#16324f" stroke-width="1.8"/>
+    <line x1="${X(sx)}" y1="${Y(txy)}" x2="${X(sy)}" y2="${Y(-txy)}" stroke="#16324f" stroke-width="1"/>
+    <line x1="${X(p.C)}" y1="${Y(0)}" x2="${X(it.sn)}" y2="${Y(it.tn)}" stroke="#2c7a4b" stroke-width="1.5"/>
+    ${arco}
+    ${polo}
+    ${pto(p.s1, 0, "#16324f", "A (σ₁)", 4, 16)}${pto(p.s2, 0, "#16324f", "B (σ₂)", -40, 16)}${pto(p.C, 0, "#16324f", "C", 4, 16)}
+    ${pto(sx, txy, "#555", "R", 7, 12)}${pto(sy, -txy, "#555", "R'", 7, -6)}
+    ${pto(it.sn, it.tn, "#c0392b", "M", 7, -7)}
+  </svg>`;
+  const caja = document.createElement("div");
+  caja.style.cssText = "display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center";
+  caja.append(svgDesdeTexto(elem), svgDesdeTexto(mohrSvg));
+  return caja;
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const p = principales2D(mohr.sx, mohr.sy, mohr.txy);
+  const it = intrinsecas2D(mohr.sx, mohr.sy, mohr.txy, mohr.th);
+  return html`<table class="table table-sm tabla-res" style="max-width:620px">
+  <tbody>
+  <tr><td>Centro C y radio R</td><td>C = ${fmt(p.C)} MPa, R = τ<sub>máx</sub> = ${fmt(p.R)} MPa</td></tr>
+  <tr><td>Tensiones principales</td><td>σ₁ = ${fmt(p.s1)}, σ₂ = ${fmt(p.s2)} MPa; θ₁ = ${fmt(p.th1)}°</td></tr>
+  <tr><td style="color:#c0392b">Plano de normal θ = ${fmt(mohr.th, 1)}°</td><td>σ<sub>θ</sub> = <b>${fmt(it.sn)}</b> MPa, τ<sub>θ</sub> = <b>${fmt(it.tn)}</b> MPa</td></tr>
+  <tr><td>Plano perpendicular</td><td>σ'<sub>θ</sub> = ${fmt(it.snPerp)} MPa, τ = ${fmt(-it.tn)} MPa</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>**M** (rojo) es el plano de normal θ: se llega a él girando **2θ** desde **R** (arco verde), o trazando por el **polo P** la paralela al plano (morado), que corta a la circunferencia justo en M. Prueba θ = θ₁: M cae en A y la tangencial se anula.</small>
+:::
+
+### Cálculo con código
+
+Para $\sigma_x = 50$, $\sigma_y = 20$ y $\tau_{xy} = 20$ MPa, el mismo estado del ejemplo del Tema 1 en el plano XY:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+#| fig-cap: "Circunferencia de Mohr dibujada con matplotlib (eje τ positivo hacia abajo, como en los apuntes)."
+import numpy as np
+import matplotlib.pyplot as plt
+
+sx, sy, txy = 50.0, 20.0, 20.0                       # MPa
+
+C = (sx + sy) / 2
+R = np.hypot((sx - sy) / 2, txy)
+s1, s2 = C + R, C - R
+th1 = np.degrees(0.5 * np.arctan2(2 * txy, sx - sy))  # dirección de σ1 (2.21)
+print(f"C = {C:.2f} MPa, R = τmax = {R:.2f} MPa")
+print(f"σ1 = {s1:.2f} MPa, σ2 = {s2:.2f} MPa, θ1 = {th1:.3f}°")
+
+def intrinsecas(th):
+    t = np.radians(th)
+    sn = sx*np.cos(t)**2 + txy*np.sin(2*t) + sy*np.sin(t)**2   # (2.7)
+    tn = (sy - sx)/2*np.sin(2*t) + txy*np.cos(2*t)              # (2.8)
+    return sn, tn
+
+sn, tn = intrinsecas(30)
+print(f"θ = 30°: σθ = {sn:.3f} MPa, τθ = {tn:.3f} MPa")
+
+fig, ax = plt.subplots(figsize=(6, 4.2))
+phi = np.linspace(0, 2*np.pi, 300)
+ax.plot(C + R*np.cos(phi), R*np.sin(phi), color="#16324f")
+ax.axhline(0, color="0.5", lw=0.8); ax.axvline(0, color="0.5", lw=0.8)
+for (x, y, et) in [(sx, txy, "R"), (sy, -txy, "R'"), (s1, 0, "A"), (s2, 0, "B"), (sn, tn, "M (30°)")]:
+    ax.plot(x, y, "o", color="#c0392b" if et.startswith("M") else "#16324f")
+    ax.annotate(et, (x, y), textcoords="offset points", xytext=(6, -10))
+ax.plot([sx, sy], [txy, -txy], color="0.4", lw=0.8)
+ax.set_xlabel("σ (MPa)"); ax.set_ylabel("τ (MPa)  ↓ positivo")
+ax.invert_yaxis()                       # eje τ positivo hacia abajo
+ax.set_aspect("equal"); ax.grid(alpha=0.3)
+plt.show()
+```
+
+## Julia
+
+```julia
+{{< include julia/t2_01_plano.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t2_01_plano.txt >}}
+```
+:::
+
+## Cuestionario resuelto
+
+**1.** Un punto tiene $\sigma_x = 50$, $\sigma_y = 20$ y $\tau_{xy} = 20$ MPa. Calcula $\sigma_\theta$ y $\tau_\theta$ en el plano de normal $\theta = 30°$.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con (2.7) y (2.8), usando $\cos^2 30° = \tfrac34$, $\operatorname{sen}^2 30° = \tfrac14$, $\operatorname{sen}60° = \tfrac{\sqrt3}{2}$ y $\cos 60° = \tfrac12$:
+
+$$
+\sigma_\theta = 50\cdot\tfrac34 + 20\cdot\tfrac{\sqrt3}{2} + 20\cdot\tfrac14 = 37{,}5 + 17{,}32 + 5 = 59{,}82\ \text{MPa}
+$$
+
+$$
+\tau_\theta = \frac{20 - 50}{2}\cdot\frac{\sqrt3}{2} + 20\cdot\frac12 = -12{,}99 + 10 = -2{,}99\ \text{MPa}
+$$
+
+Está muy cerca de la dirección principal 1 ($\theta_1 = 26{,}57°$): la normal es casi máxima y la tangencial casi nula.
+:::
+
+**2.** Para el mismo estado, halla las tensiones y direcciones principales y la tangencial máxima.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$$
+\sigma_{1,2} = \frac{50 + 20}{2} \pm \sqrt{\left(\frac{50 - 20}{2}\right)^2 + 20^2} = 35 \pm \sqrt{225 + 400} = 35 \pm 25
+\;\Rightarrow\; \sigma_1 = 60,\ \sigma_2 = 10\ \text{MPa}
+$$
+
+$$
+\operatorname{tg}2\theta = \frac{2\cdot20}{50 - 20} = \frac43 \;\Rightarrow\; 2\theta = 53{,}13° \text{ o } 233{,}13° \;\Rightarrow\; \theta = 26{,}57° \text{ o } 116{,}57°
+$$
+
+Para saber cuál es cuál se sustituye $\theta = 26{,}57°$ en la primera ecuación de (2.17) con $\lambda = 60$: $(50 - 60)\cdot0{,}894 + 20\cdot0{,}447 = -8{,}94 + 8{,}94 = 0$ ✓. Por tanto, $\theta_1 = 26{,}57°$ es la dirección de $\sigma_1$ y $\theta_2 = 116{,}57°$ la de $\sigma_2$.
+
+$$
+\tau_{\max} = R = 25\ \text{MPa}, \text{ en los planos a } \theta_1 \pm 45°
+$$
+:::
+
+**3.** ¿Cuánto vale $\sigma_\theta + \sigma_\theta'$ en dos planos perpendiculares cualesquiera? ¿Por qué?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Sumando (2.7) y (2.9): $\sigma_\theta + \sigma_\theta' = \sigma_x(\cos^2\theta + \operatorname{sen}^2\theta) + \sigma_y(\operatorname{sen}^2\theta + \cos^2\theta) = \sigma_x + \sigma_y$. Es el **primer invariante** $I_1$, la traza de $[T]$, que no depende de los ejes. En la circunferencia de Mohr se ve de otra forma: dos planos perpendiculares son puntos **diametralmente opuestos**, simétricos respecto al centro $C = I_1/2$.
+:::
+
+**4.** Un estado plano tiene $\sigma_x = \sigma_y = 40$ MPa y $\tau_{xy} = 0$. ¿Cómo es su circunferencia de Mohr? ¿Qué planos son principales?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$R = 0$: la circunferencia se reduce a un **punto** en $(40, 0)$. Todos los planos tienen $\sigma_\theta = 40$ MPa y $\tau_\theta = 0$, así que **todas** las direcciones del plano son principales. Es el estado biaxial hidrostático (en el plano). La ecuación (2.21) da $0/0$, una indeterminación coherente con esto.
+:::
+
+**5.** En el estado puro de cortadura ($\sigma_x = \sigma_y = 0$, $\tau_{xy} = \tau$), ¿cuáles son las tensiones principales y dónde están?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$C = 0$, $R = |\tau|$, así que $\sigma_{1,2} = \pm|\tau|$. Con $\tau > 0$, $\operatorname{tg}2\theta \to \infty$, $2\theta_1 = 90°$ y $\theta_1 = 45°$: tracción $\tau$ a 45° y compresión $-\tau$ a 135°. La circunferencia está centrada en el origen. Es lo que se observa al romper a torsión una tiza: se rompe por tracción en una hélice a 45°.
+:::
+
+**6.** En la circunferencia de Mohr, ¿qué ángulo separa los puntos de dos planos cuyas normales forman 30°? ¿Y los de dos planos perpendiculares?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+En la circunferencia los ángulos se **duplican**: planos a 30° están separados **60°**, y planos perpendiculares (90°) están separados **180°**, es decir, en los extremos de un diámetro. Por eso las direcciones principales (90° entre sí) son A y B, los extremos del diámetro horizontal.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se genera un estado plano nuevo. La resolución se comprueba con el sistema homogéneo (2.17) y con la ecuación de la circunferencia (2.25).
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioPlano();
+  const okCirc = Math.abs((e.sn - e.C) ** 2 + e.tn ** 2 - e.R ** 2) < 1e-6 ? "✓" : "✗";
+  const okHom = e.residuo < 1e-9 ? "✓" : "✗";
+  return html`<div class="ejercicio">
+  <p>En un punto en estado plano de tensiones, ${tex`\sigma_x = ${num(e.sx)}`}, ${tex`\sigma_y = ${num(e.sy)}`} y ${tex`\tau_{xy} = ${num(e.txy)}`} MPa. Calcula:</p>
+  <ol type="a">
+    <li>las componentes intrínsecas en el plano de normal ${tex`\theta = ${num(e.th)}^\circ`};</li>
+    <li>las tensiones principales y la dirección de ${tex`\sigma_1`};</li>
+    <li>el centro y el radio de la circunferencia de Mohr y la tangencial máxima.</li>
+  </ol>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>a) Componentes intrínsecas</b> con (2.7) y (2.8):</p>`,
+    tex.block`\begin{aligned}
+    \sigma_\theta &= ${num(e.sx)}\cos^2 ${ang(e.th)} ${signo(e.txy)}\operatorname{sen} ${ang(2 * e.th)} ${signo(e.sy)}\operatorname{sen}^2 ${ang(e.th)} = ${num(e.sn)}\ \text{MPa}\\
+    \tau_\theta &= \tfrac{${num(e.sy)} - ${par(e.sx)}}{2}\operatorname{sen} ${ang(2 * e.th)} ${signo(e.txy)}\cos ${ang(2 * e.th)} = ${num(e.tn)}\ \text{MPa}
+    \end{aligned}`,
+    html`<p><b>b) Tensiones principales</b> con (2.19):</p>`,
+    tex.block`\begin{aligned}
+    \sigma_{1,2} &= \frac{${num(e.sx)} + ${par(e.sy)}}{2} \pm \sqrt{\left(\frac{${num(e.sx)} - ${par(e.sy)}}{2}\right)^2 + ${par(e.txy)}^2} = ${num(e.C)} \pm ${num(e.R)}\\
+    \sigma_1 &= ${num(e.s1)}\ \text{MPa},\qquad \sigma_2 = ${num(e.s2)}\ \text{MPa}
+    \end{aligned}`,
+    html`<p>Dirección de σ₁ con (2.21), eligiendo la raíz que cumple el sistema homogéneo (2.17):</p>`,
+    tex.block`\operatorname{tg}2\theta = \frac{2\cdot${par(e.txy)}}{${num(e.sx)} - ${par(e.sy)}}
+    \;\Rightarrow\; \theta_1 = ${num(e.th1)}^\circ,\qquad \theta_2 = \theta_1 + 90^\circ = ${num(e.th2)}^\circ`,
+    html`<p>Comprobación en (2.17) con λ = σ₁ y θ = θ₁: residuo ${num(e.residuo, 6)} ${okHom}</p>`,
+    html`<p><b>c) Circunferencia de Mohr</b> (2.25):</p>`,
+    tex.block`C = \left(${num(e.C)},\ 0\right),\qquad R = \tau_{\max} = ${num(e.R)}\ \text{MPa}`,
+    html`<p>Comprobación: el punto del apartado a) está sobre la circunferencia, ${tex`(\sigma_\theta - C)^2 + \tau_\theta^2 = R^2`} ${okCirc}. Puedes verlo en el <b>interactivo 2</b> con estos datos.</p>`
+  )}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En un estado plano de tensiones con el eje z perpendicular al plano…",
+  ["σx = σy = 0", "σz = τxz = τyz = 0", "τxy = 0", "todas las tensiones son iguales"], 1,
+  "No actúa ninguna tensión en las caras perpendiculares a z.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "La ecuación tg 2θ = 2τxy/(σx − σy) da…",
+  ["solo la dirección de σ1", "dos direcciones a 90° que hay que asignar con el sistema homogéneo",
+   "la dirección de la tangencial máxima", "un único ángulo entre 0° y 90°"], 1,
+  "Las dos raíces difieren en π/2; para saber cuál es σ1 se comprueba en (2.17).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "En la circunferencia de Mohr, dos planos perpendiculares entre sí son…",
+  ["el mismo punto", "puntos separados 90°", "puntos diametralmente opuestos", "puntos sobre el eje σ"], 2,
+  "Los ángulos se duplican: 90° en el elemento son 180° en la circunferencia.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "El radio de la circunferencia de Mohr es…",
+  ["(σ1 + σ2)/2", "σ1 − σ2", "la tensión tangencial máxima, (σ1 − σ2)/2", "σx + σy"], 2,
+  "R = (σ1 − σ2)/2 = τmax, en los planos a 45° de las direcciones principales.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Por el polo P se traza una recta paralela a un plano. El punto donde corta a la circunferencia…",
+  ["es el centro C", "da las componentes intrínsecas de ese plano", "da siempre σ1", "no tiene significado"], 1,
+  "Es la propiedad fundamental del polo.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Para σx = 50, σy = 20 y τxy = 20 MPa, las tensiones principales son…",
+  ["70 y 0 MPa", "60 y 10 MPa", "55 y 15 MPa", "50 y 20 MPa"], 1,
+  "C = 35, R = √(15² + 20²) = 25 → 60 y 10 MPa.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

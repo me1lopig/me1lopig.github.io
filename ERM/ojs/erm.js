@@ -192,3 +192,5 @@ export const num = (x, d = 2) => {
 export const par = (x, d = 2) => (x < 0 && Math.abs(x) >= 0.5 * 10 ** -d ? `(${num(x, d)})` : num(x, d));
 // Término con su signo para TeX: «+ 5» o «- 5»
 export const signo = (x, d = 2) => (x < 0 && Math.abs(x) >= 0.5 * 10 ** -d ? `- ${num(-x, d)}` : `+ ${num(x, d)}`);
+// Ángulo en grados para TeX, entre paréntesis si es negativo: «(-60°)»
+export const ang = (x, d = 2) => (x < 0 ? `(${num(x, d)}^\\circ)` : `${num(x, d)}^\\circ`);

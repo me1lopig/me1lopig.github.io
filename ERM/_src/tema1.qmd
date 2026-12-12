@@ -9,7 +9,7 @@ jupyter: python3
 //| echo: false
 //| output: false
 Plotly = require("https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js")
-import {dot, norm, scale, add, sub, cross, matvec, matmul, transpose, tensor, invariantes, eigSym, normalDesdeAngulos, intrinsecas, giroZ, fmt, fmtT, ejercicioCauchy, ejercicioPrincipales, ejercicioGiro, num, par, signo} from "./ojs/erm.js"
+import {dot, norm, scale, add, sub, cross, matvec, matmul, transpose, tensor, invariantes, eigSym, normalDesdeAngulos, intrinsecas, giroZ, fmt, fmtT, ejercicioCauchy, ejercicioPrincipales, ejercicioGiro, num, par, signo, ang as gradosTex} from "./ojs/erm.js"
 ```
 
 ```{ojs}
@@ -1595,10 +1595,10 @@ matT = (T) => String.raw`\begin{bmatrix} ${T.map((f) => f.map((x) => num(x)).joi
     html`<p><b>2. Desarrollando el producto</b> (en función del ángulo doble):</p>`,
     tex.block`\begin{aligned}
     \sigma_{x'} &= \tfrac{\sigma_x+\sigma_y}{2} + \tfrac{\sigma_x-\sigma_y}{2}\cos 2\theta + \tau_{xy}\operatorname{sen}2\theta\\
-      &= ${num(e.cen)} ${signo(e.dif)}\cos ${par(2 * e.th)}^\circ ${signo(e.txy)}\operatorname{sen} ${par(2 * e.th)}^\circ = ${num(e.sxp)}\ \text{MPa}\\[4pt]
+      &= ${num(e.cen)} ${signo(e.dif)}\cos ${gradosTex(2 * e.th)} ${signo(e.txy)}\operatorname{sen} ${gradosTex(2 * e.th)} = ${num(e.sxp)}\ \text{MPa}\\[4pt]
     \sigma_{y'} &= \tfrac{\sigma_x+\sigma_y}{2} - \tfrac{\sigma_x-\sigma_y}{2}\cos 2\theta - \tau_{xy}\operatorname{sen}2\theta = ${num(e.syp)}\ \text{MPa}\\[4pt]
     \tau_{x'y'} &= -\tfrac{\sigma_x-\sigma_y}{2}\operatorname{sen}2\theta + \tau_{xy}\cos 2\theta\\
-      &= ${signo(-e.dif).replace("+ ", "")}\operatorname{sen} ${par(2 * e.th)}^\circ ${signo(e.txy)}\cos ${par(2 * e.th)}^\circ = ${num(e.txyp)}\ \text{MPa}
+      &= ${signo(-e.dif).replace("+ ", "")}\operatorname{sen} ${gradosTex(2 * e.th)} ${signo(e.txy)}\cos ${gradosTex(2 * e.th)} = ${num(e.txyp)}\ \text{MPa}
     \end{aligned}`,
     html`<p><b>3. Comprobación:</b> el primer invariante se conserva, ${tex`\sigma_{x'}+\sigma_{y'} = ${num(e.sxp + e.syp)} = \sigma_x + \sigma_y`} ${ok}. Puedes ver el resultado en el <b>interactivo 4</b> poniendo este tensor en el interactivo 1.</p>`
   )}

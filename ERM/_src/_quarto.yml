@@ -6,6 +6,7 @@ project:
   render:
     - index.qmd
     - tema1.qmd
+    - tema2.qmd
   resources:
     - figuras/*
     - ojs/*
@@ -29,8 +30,12 @@ website:
     left:
       - href: index.qmd
         text: Inicio
-      - href: tema1.qmd
-        text: "Tema 1"
+      - text: "Temas"
+        menu:
+          - href: tema1.qmd
+            text: "1 · Estado tensional en el espacio"
+          - href: tema2.qmd
+            text: "2 · Estado plano de tensiones"
     right:
       - icon: github
         href: https://github.com/me1lopig/me1lopig.github.io/tree/main/ERM
@@ -42,6 +47,7 @@ website:
       - section: "Temas"
         contents:
           - tema1.qmd
+          - tema2.qmd
   page-footer:
     left: "© German · Elasticidad y Resistencia de Materiales"
     right: "Hecho con [Quarto](https://quarto.org)"
