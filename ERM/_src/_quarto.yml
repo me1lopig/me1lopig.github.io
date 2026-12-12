@@ -50,6 +50,7 @@ format:
   html:
     theme:
       light: [cosmo, estilos.scss]
+      dark: [darkly, estilos.scss, estilos-oscuro.scss]
     toc: true
     toc-depth: 3
     toc-title: "En este tema"

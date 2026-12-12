@@ -10,9 +10,10 @@ Esta carpeta contiene las **fuentes** de la web, hechas con [Quarto](https://qua
 |---|---|
 | `_quarto.yml` | Configuración del sitio: menú, barra lateral, tema |
 | `estilos.scss` | Estilos propios (colores, tarjetas, cajas de interactivos) |
+| `estilos-oscuro.scss` | Colores del modo oscuro (se aplica encima de `estilos.scss`) |
 | `index.qmd` | Portada con los siete temas |
 | `tema1.qmd` | Tema 1 completo: teoría, interactivos (OJS), código Python ejecutado y cuestionarios |
-| `ojs/erm.js` | Funciones JavaScript de los interactivos (autovalores por Jacobi, componentes intrínsecas…) |
+| `ojs/erm.js` | Funciones JavaScript de los interactivos y de los ejercicios con datos aleatorios (autovalores por Jacobi, componentes intrínsecas, generadores…) |
 | `julia/*.jl` | Scripts de Julia que se muestran en la pestaña «Julia» |
 | `julia/salidas/*.txt` | Salida real de esos scripts (se muestra bajo el código) |
 | `figuras/` | Figuras recortadas de los apuntes originales |
@@ -46,3 +47,5 @@ Necesitas `quarto`, Python 3 con `jupyter`, `numpy` y `sympy`, y `julia` (solo u
 - Las ecuaciones clave van en `::: {.ec-clave}`; los desarrollos largos, en callouts plegados.
 - El tensor del interactivo 1 (`T`) se comparte con los interactivos 2, 3 y 4 del mismo tema.
 - Gráficos 3D con el eje **Y vertical**, como en las figuras de los apuntes.
+- Los ejercicios aleatorios se generan en `ojs/erm.js` y cada resolución se contrasta con un cálculo numérico independiente (se muestra ✓ o ✗).
+- En modo oscuro, los gráficos y figuras se muestran sobre fondo blanco. Las reglas de color de `estilos-oscuro.scss` usan valores literales porque las variables de `estilos.scss` tienen prioridad.
