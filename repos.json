@@ -84,18 +84,6 @@
     "Computación cuántica",
     "Distribuciones Linux"
    ]
-  },
-  {
-   "ruta": "ACDECI",
-   "titulo": "Ampliación de Cálculo de Estructuras",
-   "desc": "Apuntes interactivos de cálculo plástico: flexión pura, simple y compuesta, rótulas plásticas y mecanismos de colapso de vigas, con código en Python y ejercicios.",
-   "secciones": [
-    "Introducción",
-    "Flexión",
-    "Compuesta",
-    "Vigas",
-    "Prontuario"
-   ]
   }
  ],
  "repositorios": [
