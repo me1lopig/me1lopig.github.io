@@ -1,0 +1,479 @@
+---
+title: "Tema 5. Vigas: rótulas plásticas y mecanismos"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+description: "Rótula plástica, teoremas del cálculo plástico, método estático y método de los trabajos virtuales, cargas de colapso de vigas de un vano y vigas continuas."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador} from "./ojs/comun.js"
+import {nc, nt, ok} from "./ojs/formato.js"
+import {COLOR, dibujoViga} from "./ojs/dibujo.js"
+import {APOYOS, analisisPlastico, analisisElastico, vigaContinua} from "./ojs/vigas.js"
+import {ejercicioViga} from "./ojs/ejercicios.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+Cómo pasar de la sección a la estructura. Cuando una sección alcanza $M_p$ se forma una **rótula plástica**; con suficientes rótulas, la viga se convierte en un **mecanismo** y colapsa. Verás los teoremas que garantizan que el método es correcto y los dos métodos de cálculo, el **estático** y el de los **trabajos virtuales**, aplicados a vigas de uno y de varios vanos.
+:::
+
+## 5.1 La rótula plástica
+
+En el Tema 2 se vio que, cuando el momento se acerca a $M_p$, la curvatura de la sección crece sin límite. En una viga, la zona plastificada es corta y concentra casi todo el giro. Se idealiza como una **rótula plástica**: una sección que gira libremente mientras transmite un momento constante $M_p$ [@rus2008].
+
+Se diferencia de una articulación real en dos cosas:
+
+- Transmite un momento, $M_p$, en lugar de cero.
+- Solo gira en el sentido del momento que la ha formado. Si el momento disminuye, la sección se descarga elásticamente y la rótula «se cierra».
+
+La zona plastificada tiene una longitud finita. En una viga biapoyada de sección rectangular con una carga puntual en el centro, la plastificación ocupa el tercio central de la luz cuando se alcanza $M_p$ en el centro [@caprani2010]. Con un coeficiente de forma menor (doble T), la zona es más corta y la idealización, mejor.
+
+## 5.2 Fundamentos
+
+- Las cargas que producen por primera vez una tensión igual a $\sigma_f$ se denominan $P_e$, $p_e$ o $M_e$ (cargas puntuales, repartidas o momentos). Corresponden a la primera sección que alcanza $M_e$.
+- Las que forman las rótulas plásticas suficientes para agotar la viga se denominan $P_p$, $p_p$ o $M_p$.
+- Una estructura formada por varias piezas enlazadas (por ejemplo, una viga de varios tramos) se considera **agotada** cuando una de sus piezas se agota, aunque las demás no lo estén.
+- Para que una estructura se agote hacen falta, en general, tantas rótulas como **reacciones hiperestáticas más una** ($h + 1$).
+- Se desprecia el efecto del cortante.
+- La solución es **única**.
+- Si aumentan las cargas exteriores, lo hacen todas en la misma proporción (carga proporcional).
+- Se define el **coeficiente de carga** como
+
+::: {.ec-clave}
+$$
+\nu_c = \frac{P_p}{P_e}
+\tag{5.1}
+$$
+:::
+
+- Las deformaciones en el instante del agotamiento son pequeñas.
+- Las rótulas se forman en las secciones **más solicitadas**: empotramientos y puntos bajo cargas puntuales. Con carga repartida, en el punto de momento máximo del vano, que no se conoce de antemano.
+- El **orden** en que se forman las rótulas se puede deducir con la Resistencia de Materiales, pero a los métodos plásticos les es **indiferente**.
+
+En una viga isostática, $\nu_c$ coincide con el coeficiente de forma $\lambda$: basta una rótula y se forma donde aparece la primera plastificación. En una hiperestática, $\nu_c > \lambda$, porque además se aprovecha la **redistribución** de momentos (adaptación plástica) [@ehu_tema6].
+
+## 5.3 Teoremas del cálculo plástico
+
+En el colapso se cumplen tres condiciones (Introducción): **equilibrio**, **mecanismo** y **plastificación** ($|M| \le M_p$ en toda la viga). Los teoremas dicen qué se obtiene si solo se cumplen dos [@caprani2010; @rus2008]:
+
+::: {.ec-clave}
+- **Teorema cinemático** (de la cota superior): toda carga que, en equilibrio, forma un mecanismo es **mayor o igual** que la carga de colapso. La carga de colapso es la **menor** de todas las cargas de mecanismo.
+- **Teorema estático** (de la cota inferior): toda carga para la que existe una distribución de flectores en equilibrio que no supera $M_p$ en ninguna sección es **menor o igual** que la carga de colapso. La carga de colapso es la **mayor** de ellas.
+- **Teorema de unicidad**: si una carga cumple las tres condiciones, es la carga de colapso.
+:::
+
+::: {.callout-note appearance="simple"}
+## Sobre los nombres de los teoremas
+
+Los textos no coinciden en cómo llamarlos. Las diapositivas llaman «teorema del máximo» al cinemático (da cargas **máximas**, cotas superiores) y «teorema del mínimo» al estático. Otros autores los nombran al revés, por la operación que lleva a la solución: la carga de colapso es el **mínimo** de las cinemáticas y el **máximo** de las estáticas [@rus2008]. Por eso aquí se usan los nombres **cinemático** y **estático**, que no tienen ambigüedad.
+:::
+
+## 5.4 Datos para los métodos de equilibrio y de trabajos virtuales
+
+Antes de aplicar cualquier método hay que contar:
+
+- **nrp**: número de **posibles rótulas** (secciones críticas): empotramientos y puntos bajo cargas puntuales.
+- **nrc**: número de rótulas del **mecanismo de colapso**, que es el número de reacciones hiperestáticas más uno.
+- El número de **posibles mecanismos**, combinando las posibles rótulas en grupos de nrc:
+
+::: {.ec-clave}
+$$
+\text{n.º de posibles mecanismos} = \binom{\text{nrp}}{\text{nrc}}
+\tag{5.2}
+$$
+:::
+
+No todas las combinaciones son mecanismos de verdad: algunas no dejan mover la viga o hacen que las cargas trabajen en contra. El interactivo 1 las muestra todas.
+
+## 5.5 Método estático (de equilibrio)
+
+Se basa en dos principios:
+
+- La distribución de flectores en el colapso debe cumplir en cualquier sección $-M_p \le M \le M_p$.
+- Debe existir **equilibrio estático** entre los esfuerzos y las cargas exteriores.
+
+Pasos:
+
+1. Identificar las secciones donde puede formarse una rótula plástica.
+2. Asignar a los flectores de esas secciones el valor $\pm M_p$, con el signo que corresponda.
+3. Escribir los momentos en esas secciones en función de las reacciones y de las cargas exteriores.
+4. Eliminar las reacciones, de modo que queden solo los momentos y las cargas.
+5. Comprobar los posibles mecanismos: que la ley de flectores resultante no supere $M_p$ en ninguna sección.
+
+Una forma cómoda de hacerlo en vigas: la ley de flectores es la de la viga **isostática** (biapoyada) más la recta que une los momentos de los extremos. En el colapso, esa suma debe tocar $\pm M_p$ en las rótulas.
+
+::: {.callout-note collapse="true"}
+## Ejemplo: viga biempotrada con carga repartida por el método estático
+
+La ley isostática tiene un máximo $q L^2/8$ en el centro. Los momentos de empotramiento son iguales por simetría: $M_A = M_B = -M_p$. En el centro, $M_C = qL^2/8 - M_p$. Para que se forme la tercera rótula, $M_C = +M_p$:
+
+$$
+\frac{q_p L^2}{8} - M_p = M_p \;\Rightarrow\; q_p = \frac{16\,M_p}{L^2}
+$$
+
+Comprobación: la ley $M(x) = q_p x(L - x)/2 - M_p$ va de $-M_p$ a $+M_p$ y no sale de ese intervalo ✓. Por unicidad, es la carga de colapso. La primera plastificación se produce en los empotramientos, con $q_e = 12\,M_e/L^2$, así que $\nu_c = \tfrac{16}{12}\lambda = 1{,}33\,\lambda$.
+:::
+
+## 5.6 Método de los trabajos virtuales (cinemático)
+
+Se trata de obtener la carga $P$ que produce la aparición de un mecanismo a partir de la igualdad de trabajos en un desplazamiento virtual del mecanismo:
+
+::: {.ec-clave}
+$$
+\sum M_i\,\theta_i = \sum P_i\,\rho_i
+\tag{5.3}
+$$
+:::
+
+- $M_i\,\theta_i$ es el trabajo de los momentos en las rótulas plásticas, con $M_i = M_p$ y $\theta_i$ el giro de cada rótula. Es siempre positivo, porque el momento se opone al giro.
+- $P_i\,\rho_i$ es el trabajo de las cargas exteriores en sus desplazamientos $\rho_i$.
+
+Con una carga **repartida** uniforme $p$, su trabajo es $p$ por el **área** comprendida entre el mecanismo, la viga sin deformar y los extremos de la carga.
+
+Por el teorema cinemático, calculadas las cargas de todos los mecanismos posibles, la solución es la **menor**. El procedimiento es rápido si hay pocos mecanismos y se puede combinar con el método estático para comprobar la solución. Las cargas de agotamiento más bajas se obtienen cuando el **trabajo de las cargas exteriores es grande** y el **trabajo en las rótulas es pequeño**.
+
+::: {.callout-note collapse="true"}
+## Ejemplo: viga empotrada-apoyada con carga repartida
+
+Empotrada en A y apoyada en B, con una rótula en el empotramiento y otra en el vano a una distancia $x$ de A, desconocida. Si la rótula del vano baja $\delta$, los tramos giran $\theta_1 = \delta/x$ y $\theta_2 = \delta/(L - x)$.
+
+- Trabajo en las rótulas: en A gira $\theta_1$ y en el vano $\theta_1 + \theta_2$, así que $W_i = M_p(2\theta_1 + \theta_2)$.
+- Trabajo de la carga: $p$ por el área del triángulo de altura $\delta$ y base $L$, $W_e = p\,L\,\delta/2$.
+
+$$
+p(x) = \frac{2M_p}{L}\left(\frac{2}{x} + \frac{1}{L - x}\right)
+$$
+
+Es una carga de mecanismo para cada $x$; la de colapso es la mínima. Derivando e igualando a cero, $2(L - x)^2 = x^2$, de donde $x = (2 - \sqrt2)L = 0{,}586\,L$:
+
+$$
+p_p = \frac{2(3 + 2\sqrt2)\,M_p}{L^2} = 11{,}66\,\frac{M_p}{L^2}
+$$
+:::
+
+## 5.7 Vigas de un vano
+
+La tabla resume los casos básicos, con $a$ medida desde el extremo A (el empotrado si lo hay) y $b = L - a$. Las cargas de colapso salen de (5.3). Las de primera plastificación, de la ley elástica con el momento máximo igual a $M_e$.
+
+| Viga | Carga | Colapso $P_p$, $p_p$ | Primera plastificación $P_e$, $p_e$ |
+|---|---|---|---|
+| Biapoyada | $P$ en $a$ | $\dfrac{M_p L}{a\,b}$ | $\dfrac{M_e L}{a\,b}$ |
+| Biapoyada | repartida | $\dfrac{8M_p}{L^2}$ | $\dfrac{8M_e}{L^2}$ |
+| Empotrada-apoyada | $P$ en $a$ | $\dfrac{M_p\,(2L - a)}{a\,b}$ | $\dfrac{2M_e L^2}{a\,(2L^2 - 3aL + a^2)}$ si $a \le (2 - \sqrt2)L$; $\dfrac{2M_e L^3}{a^2 (3L - a)\,b}$ si no |
+| Empotrada-apoyada | repartida | $\dfrac{2(3 + 2\sqrt2)M_p}{L^2} = \dfrac{11{,}66\,M_p}{L^2}$ | $\dfrac{8M_e}{L^2}$ |
+| Biempotrada | $P$ en $a$ ($a \le b$) | $\dfrac{2M_p L}{a\,b}$ | $\dfrac{M_e L^2}{a\,b^2}$ |
+| Biempotrada | repartida | $\dfrac{16M_p}{L^2}$ | $\dfrac{12M_e}{L^2}$ |
+| Ménsula | $P$ en $a$ | $\dfrac{M_p}{a}$ | $\dfrac{M_e}{a}$ |
+| Ménsula | repartida | $\dfrac{2M_p}{L^2}$ | $\dfrac{2M_e}{L^2}$ |
+
+: Cargas de colapso y de primera plastificación de vigas de un vano {.striped}
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Mecanismos de colapso de una viga de un vano
+:::
+
+```{ojs}
+//| echo: false
+viewof vg = Inputs.form({
+  apoyo: Inputs.select(Object.keys(APOYOS), {value: "biempotrada", format: (k) => APOYOS[k].nombre, label: "Apoyos"}),
+  carga: Inputs.select(["Una carga puntual", "Dos cargas puntuales iguales", "Carga repartida", "Puntual + repartida (qL = P)"], {value: "Dos cargas puntuales iguales", label: "Cargas"}),
+  a1: Inputs.range([0.05, 0.95], {step: 0.01, value: 0.3, label: tex`a_1/L`}),
+  a2: Inputs.range([0.05, 0.95], {step: 0.01, value: 0.7, label: tex`a_2/L`}),
+  lambda: Inputs.range([1, 2], {step: 0.01, value: 1.14, label: "λ = Mp/Me"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const L = 6, Mp = 100;
+  const cargas = vg.carga === "Una carga puntual" ? [{x: vg.a1 * L, P: 1}]
+    : vg.carga === "Dos cargas puntuales iguales" ? [{x: vg.a1 * L, P: 1}, {x: vg.a2 * L, P: 1}].filter((c, i, a) => i === 0 || Math.abs(c.x - a[0].x) > 1e-9)
+    : vg.carga === "Puntual + repartida (qL = P)" ? [{x: vg.a1 * L, P: 1}] : [];
+  const q = vg.carga.includes("repartida") ? (vg.carga.startsWith("Puntual") ? 1 / L : 1) : 0;
+  const viga = {L, apoyo: vg.apoyo, cargas, q, Mp, etiquetaQ: vg.carga.startsWith("Puntual") ? "q = P/L" : "q"};
+  const r = analisisPlastico(viga);
+  const el = analisisElastico(viga, Mp / vg.lambda);
+  const c = r.colapso;
+  const unidad = q > 0 && cargas.length === 0 ? "Mp/L²" : "Mp/L";
+  const fac = q > 0 && cargas.length === 0 ? L * L / Mp : L / Mp;
+  const filas = r.mecanismos.map((m) => html`<tr class="${m === c ? "colapso" : ""}"><td>${m.etiquetas.join(" – ")}</td><td class="num">${nc(m.lambda * fac, 3)}</td><td class="num">${nc(m.estatica.maxRel, 3)}</td><td>${m.estatica.cumple ? "cumple (colapso)" : "supera Mp"}</td></tr>`);
+  return html`<div>${html([dibujoViga(viga, c, c.estatica)])}
+  <p>Posibles rótulas (nrp) = ${r.nrp} · rótulas del mecanismo (nrc = h + 1) = ${r.nrc} · combinaciones C(${r.nrp},${r.nrc}) = ${r.posibles}${q > 0 ? " (más las de rótula de posición variable en el vano)" : ""}</p>
+  <table class="tabla-res"><tr><th>Rótulas</th><th>Carga de mecanismo (${unidad})</th><th>máx |M|/Mp</th><th>Comprobación estática</th></tr>${filas}</table>
+  <p>Carga de colapso: <b>${nc(c.lambda * fac, 3)} ${unidad}</b> · primera plastificación (en x = ${nc(el.xMax / L, 3)}L): ${nc(el.lambdaE * fac, 3)} ${unidad} · coeficiente de carga ν<sub>c</sub> = P<sub>p</sub>/P<sub>e</sub> = <b>${nc(c.lambda / el.lambdaE, 3)}</b> (λ = ${nc(vg.lambda, 2)})</p>
+  <p class="nota-fuente">Las rótulas se dibujan con círculos sobre el mecanismo (línea discontinua). La ley de flectores es la del mecanismo de colapso: no supera ±Mp en ningún punto. Los demás mecanismos dan cargas mayores y leyes que superan Mp (teoremas cinemático y de unicidad).</p></div>`;
+}
+```
+:::
+
+## 5.8 Vigas de varios vanos
+
+- Se acepta que la plastificación de **un tramo** basta para considerar agotada la estructura (mecanismo parcial).
+- La viga se estudia **tramo a tramo**, sustituyendo el resto de la viga por un empotramiento en cada apoyo intermedio.
+- El número de rótulas es independiente del número de tramos.
+- Se supone que la plastificación se alcanza solo por flector: se desprecia el cortante.
+- Si la rigidez (el $M_p$) es distinta en varios tramos, la rótula del apoyo común se forma en el lado de **menor** $M_p$.
+- Como cada tramo se estudia por separado, lo dicho para las vigas de un vano vale para cada uno. Las rótulas no imponen compatibilidad entre tramos, así que el resultado no depende de asientos ni de efectos térmicos [@rus2008].
+
+Para un tramo de luz $L$ con carga repartida, momento plástico $M_s$ en el vano y capacidades $M_1$ y $M_2$ en los apoyos (cero en un apoyo extremo articulado), la misma deducción del ejemplo anterior da:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+p_p &= \frac{2\left(\sqrt{M_1 + M_s} + \sqrt{M_s + M_2}\right)^2}{L^2}\\[4pt]
+x &= \frac{L\sqrt{M_1 + M_s}}{\sqrt{M_1 + M_s} + \sqrt{M_s + M_2}}
+\end{aligned}
+\tag{5.4}
+$$
+:::
+
+Con el mismo $M_p$ en todo, un vano **interior** colapsa con $16\,M_p/L^2$ y uno **extremo** con $11{,}66\,M_p/L^2$: los vanos extremos mandan. Para igualarlos, la luz de los vanos extremos debería ser unas 0,85 veces la de los interiores [@caprani2010].
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Viga continua con carga repartida
+:::
+
+```{ojs}
+//| echo: false
+viewof vc = Inputs.form({
+  n: Inputs.range([2, 6], {step: 1, value: 4, label: "Vanos"}),
+  r: Inputs.range([0.6, 1.2], {step: 0.01, value: 1, label: "L ext./L int."}),
+  m: Inputs.range([0.5, 2], {step: 0.05, value: 1, label: "Mp ext./Mp int."})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const Li = 6;
+  const vanos = d3.range(vc.n).map((i) => {
+    const extremo = i === 0 || i === vc.n - 1;
+    return {L: extremo ? vc.r * Li : Li, Mp: extremo ? vc.m : 1, q: 1};
+  });
+  const res = vigaContinua(vanos);
+  const qmin = Math.min(...res.map((v) => v.qColapso));
+  const W = 640, H = 150, m = 30, Ltot = d3.sum(vanos, (v) => v.L);
+  const X = (x) => m + (x / Ltot) * (W - 2 * m);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" font-family="Source Sans 3, sans-serif" font-size="12"><rect width="${W}" height="${H}" fill="#fff"/>`;
+  let x0 = 0;
+  res.forEach((v, i) => {
+    const manda = Math.abs(v.qColapso - qmin) < 1e-9;
+    const yb = 70, amp = manda ? 30 : 0;
+    // mecanismo del vano que manda
+    s += `<polyline points="${X(x0)},${yb} ${X(x0 + v.x)},${yb + amp} ${X(x0 + v.L)},${yb}" fill="none" stroke="${manda ? COLOR.acento : COLOR.linea}" stroke-width="${manda ? 2.2 : 3}" ${manda ? 'stroke-dasharray="6 3"' : ""}/>`;
+    if (manda) {
+      s += `<circle cx="${X(x0 + v.x)}" cy="${yb + amp}" r="5" fill="#fff" stroke="${COLOR.acento}" stroke-width="2"/>`;
+      if (v.M1 > 0) s += `<circle cx="${X(x0)}" cy="${yb}" r="5" fill="#fff" stroke="${COLOR.acento}" stroke-width="2"/>`;
+      if (v.M2 > 0) s += `<circle cx="${X(x0 + v.L)}" cy="${yb}" r="5" fill="#fff" stroke="${COLOR.acento}" stroke-width="2"/>`;
+    }
+    s += `<text x="${X(x0 + v.L / 2)}" y="${yb - 22}" text-anchor="middle" fill="${manda ? COLOR.trac : COLOR.linea}">${nc(v.qColapso * Li * Li, 2)} Mp/L²</text>`;
+    x0 += v.L;
+  });
+  s += `<line x1="${X(0)}" x2="${X(Ltot)}" y1="70" y2="70" stroke="${COLOR.linea}" stroke-width="1"/>`;
+  let xa = 0;
+  for (let i = 0; i <= vanos.length; i++) {
+    s += `<polygon points="${X(xa)},70 ${X(xa) - 8},84 ${X(xa) + 8},84" fill="#fff" stroke="${COLOR.linea}"/>`;
+    if (i < vanos.length) xa += vanos[i].L;
+  }
+  s += `<text x="${W / 2}" y="${H - 10}" text-anchor="middle" fill="${COLOR.suave}">Carga de colapso de cada vano, referida al Mp interior y a la luz interior L</text></svg>`;
+  return html`<div>${html([s])}<p>Colapso de la viga: <b>p<sub>p</sub> = ${nc(qmin * Li * Li, 3)} M<sub>p</sub>/L²</b>, en ${res.filter((v) => Math.abs(v.qColapso - qmin) < 1e-9).length > 1 ? "varios vanos a la vez" : "el vano marcado"}.</p>
+  <p class="nota-fuente">Con todo igual, mandan los vanos extremos (11,66 frente a 16). Prueba L extremo/L interior ≈ 0,85 o un M<sub>p</sub> mayor en los vanos extremos para igualarlos.</p></div>`;
+}
+```
+:::
+
+::: {.errata}
+**Correcciones.** En las diapositivas, la lámina de las vigas hiperestáticas estaba titulada «Vigas isostáticas», y en el procedimiento del método estático faltaba la viñeta de «se realiza la comprobación de los posibles mecanismos». Las tablas de casos de vigas se han rehecho a partir de las fórmulas; todas se comprueban con el motor de cálculo de los interactivos.
+:::
+
+## Cálculo con código
+
+```{python}
+import itertools
+import numpy as np
+import sympy as sp
+
+# --- Empotrada-apoyada con carga repartida: trabajos virtuales con sympy --------
+x, L, Mp = sp.symbols("x L M_p", positive=True)
+p = 2*Mp/L*(2/x + 1/(L - x))
+xs = [r for r in sp.solve(sp.diff(p, x), x) if r.subs(L, 1) > 0 and r.subs(L, 1) < 1][0]
+print("rótula en x =", sp.simplify(xs), "≈", float(xs.subs(L, 1)), "L")
+print("p_p =", sp.simplify(p.subs(x, xs)), "≈", float(sp.simplify(p.subs(x, xs)).subs({L: 1, Mp: 1})), "Mp/L²")
+
+# --- Biempotrada con dos cargas P en L/3 y 2L/3: todos los mecanismos ---------------
+# Rótulas posibles: A (x=0), C1, C2, B (x=L). Hacen falta h + 1 = 3.
+Lv, Mpv = 6.0, 100.0
+criticas = {"A": 0.0, "C1": 2.0, "C2": 4.0, "B": 6.0}
+cargas = [2.0, 4.0]
+
+def mecanismo(rotulas):
+    """Desplazamiento lineal a trozos entre rótulas; devuelve la carga o None."""
+    xs = sorted({0.0, Lv, *[criticas[r] for r in rotulas]})
+    n = len(xs)
+    C = [np.eye(n)[0], np.eye(n)[-1]]                       # v(A) = v(B) = 0
+    if "A" not in rotulas: C.append(np.eye(n)[1] - np.eye(n)[0])     # sin giro en A
+    if "B" not in rotulas: C.append(np.eye(n)[-1] - np.eye(n)[-2])   # sin giro en B
+    _, s, Vt = np.linalg.svd(np.array(C))
+    nulos = Vt[np.sum(s > 1e-9):]
+    if len(nulos) != 1:
+        return None
+    v = nulos[0]
+    pend = np.diff(v)/np.diff(xs)
+    giros = [abs(pend[0])] if "A" in rotulas else []
+    giros += [abs(pend[i] - pend[i - 1]) for i in range(1, n - 1)]
+    giros += [abs(pend[-1])] if "B" in rotulas else []
+    We = sum(np.interp(c, xs, v) for c in cargas)
+    if min(giros) < 1e-9 or abs(We) < 1e-12:
+        return None
+    return Mpv*sum(giros)/abs(We)
+
+for comb in itertools.combinations(criticas, 3):
+    P = mecanismo(comb)
+    print("-".join(comb), "→", "no es mecanismo" if P is None else f"P = {P:.2f} kN")
+```
+
+## Cuestionario resuelto
+
+**1.** ¿En qué se diferencia una rótula plástica de una articulación?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+La articulación transmite momento nulo y gira en los dos sentidos. La rótula plástica transmite el momento $M_p$ y solo gira en el sentido de ese momento; si el momento baja, se descarga elásticamente y deja de girar.
+:::
+
+**2.** Una viga biempotrada de 6 m tiene $M_p = 120$ kN·m. ¿Qué carga puntual en el centro la hace colapsar?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con la tabla, $P_p = 2M_p L/(ab) = 2 \cdot 120 \cdot 6/(3 \cdot 3) = 160$ kN. Por trabajos virtuales: si el centro baja $\delta$, cada mitad gira $\theta = \delta/3$; las rótulas de los empotramientos giran $\theta$ y la central $2\theta$: $M_p \cdot 4\theta = P \cdot 3\theta$, $P = 4M_p/3 = 160$ kN ✓.
+:::
+
+**3.** ¿Cuántos mecanismos posibles hay en una viga empotrada-apoyada con dos cargas puntuales?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Posibles rótulas: el empotramiento y los dos puntos de carga, nrp = 3. La viga es una vez hiperestática, así que nrc = 2. Con (5.2), $\binom{3}{2} = 3$ mecanismos: A–C1, A–C2 y C1–C2. Este último solo es un mecanismo de verdad si las cargas producen trabajo positivo con él.
+:::
+
+**4.** ¿Qué indica el teorema cinemático sobre la carga de un mecanismo elegido al azar?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Que es una **cota superior** de la carga de colapso: si el mecanismo no es el correcto, la carga obtenida es mayor que la real. Por eso hay que estudiar todos los mecanismos y quedarse con el menor, o comprobar con el método estático que la ley de flectores no supera $M_p$.
+:::
+
+**5.** En una viga continua de vanos iguales con carga repartida y $M_p$ constante, ¿qué vano colapsa primero?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Un vano **extremo**: tiene una rótula menos (el apoyo extremo es articulado) y colapsa con $11{,}66\,M_p/L^2$, frente a $16\,M_p/L^2$ de los interiores.
+:::
+
+**6.** Una viga biapoyada de sección rectangular tiene un coeficiente de carga igual a 1,5. ¿Por qué no es mayor?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque es **isostática**: basta una rótula para formar el mecanismo, y aparece en la misma sección donde empieza la plastificación. No hay redistribución posible, así que $\nu_c$ coincide con el coeficiente de forma, $\lambda = 1{,}5$.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se genera una viga nueva. La carga de colapso de la tabla se contrasta con el análisis de todos los mecanismos y con la comprobación estática (✓ o ✗).
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioViga();
+  const c = e.res.colapso;
+  const u = e.repartida ? "kN/m" : "kN";
+  return html`<div class="ejercicio">
+  <p>Una viga <b>${APOYOS[e.apoyo].nombre.toLowerCase()}</b> de ${e.L} m de luz${APOYOS[e.apoyo].empA ? " (empotrada en A)" : ""} tiene un momento plástico M<sub>p</sub> = ${e.Mp} kN·m y un coeficiente de forma λ = ${nc(e.lambda, 2)}. Soporta ${e.repartida ? "una carga repartida uniforme" : `una carga puntual a ${e.a} m del extremo A`}. Calcula la carga de colapso, la de primera plastificación y el coeficiente de carga.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Rótulas.</b> La viga es ${["isostática", "una vez hiperestática", "dos veces hiperestática"][APOYOS[e.apoyo].h]}, así que el mecanismo necesita ${e.res.nrc === 1 ? "una rótula" : e.res.nrc + " rótulas"}: ${c.etiquetas.join(", ")}.</p>`,
+    html`<p><b>2. Trabajos virtuales.</b> Con la expresión de la tabla:</p>`,
+    tex.block`${e.formula} = ${nt(e.Pp, 2)}\ \text{${u}}`,
+    html`<p><b>3. Primera plastificación.</b> El flector elástico máximo está en x = ${nc(e.el.xMax, 2)} m y vale ${nc(e.el.Mmax, 4)} por unidad de carga. Con M<sub>e</sub> = M<sub>p</sub>/λ = ${nc(e.Mp / e.lambda, 2)} kN·m:</p>`,
+    tex.block`P_e = \frac{M_e}{${nt(e.el.Mmax, 4)}} = ${nt(e.el.lambdaE, 2)}\ \text{${u}},\qquad \nu_c = \frac{P_p}{P_e} = ${nt(e.nu, 3)}`,
+    html`<p>${APOYOS[e.apoyo].h === 0 ? "Es isostática: ν<sub>c</sub> coincide con λ." : "Es hiperestática: ν<sub>c</sub> es mayor que λ por la redistribución de momentos."}</p>
+    <p>Comprobación: el mecanismo de menor carga entre los ${e.res.mecanismos.length} estudiados coincide con la fórmula y su ley de flectores no supera M<sub>p</sub> (unicidad) ${ok(e.ok)}</p>`)}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "Para que colapse una viga dos veces hiperestática hacen falta, en general…",
+  ["2 rótulas", "3 rótulas", "4 rótulas", "1 rótula"], 1,
+  "h + 1 = 3.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Según el teorema cinemático, la carga de un mecanismo cualquiera es…",
+  ["menor o igual que la de colapso", "mayor o igual que la de colapso", "igual a la de primera plastificación", "siempre la de colapso"], 1,
+  "Cota superior: la carga de colapso es la menor de las de mecanismo.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "La carga de colapso de una viga biempotrada con carga repartida es…",
+  ["8Mp/L²", "11,66Mp/L²", "12Mp/L²", "16Mp/L²"], 3,
+  "qL²/8 = 2Mp.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "En el método de los trabajos virtuales, el trabajo de una carga repartida p es…",
+  ["p por la flecha máxima", "p por el área entre el mecanismo y la viga sin deformar", "p·L", "nulo"], 1,
+  "Es la integral de p por el desplazamiento a lo largo de la carga.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "En una viga continua con distinto Mp en dos vanos, la rótula del apoyo común se forma…",
+  ["en el lado de mayor Mp", "en el lado de menor Mp", "en los dos lados", "no se forma"], 1,
+  "Es la sección más débil la que alcanza antes su momento plástico.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "El coeficiente de carga νc = Pp/Pe de una viga hiperestática es…",
+  ["igual al coeficiente de forma", "menor que el coeficiente de forma", "mayor que el coeficiente de forma", "siempre 1"], 2,
+  "A la reserva de la sección (λ) se suma la redistribución de momentos.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
+
+## Para saber más
+
+Los teoremas, los tipos de colapso (completo, parcial y sobrecompleto) y las vigas continuas están muy bien desarrollados en Caprani (2010). Rus (2008) trata el método de mecanismos de forma sistemática (número de mecanismos independientes y combinación de mecanismos), que es la base para extender estos métodos a los pórticos.

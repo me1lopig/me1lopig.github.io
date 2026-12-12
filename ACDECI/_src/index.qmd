@@ -1,0 +1,30 @@
+---
+title: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+subtitle: "Apuntes interactivos de cálculo plástico"
+toc: false
+---
+
+Apuntes de **cálculo plástico** de secciones y vigas convertidos en una web de estudio. Parten de las diapositivas de la asignatura y las completan con texto, figuras nuevas y material de fuentes de referencia (ver la [bibliografía](bibliografia.qmd)). Cada tema incluye:
+
+- **Desarrollos paso a paso**, con las deducciones largas plegadas para no perder el hilo.
+- **Interactivos** en los que cambias la sección, los esfuerzos o las cargas y ves cómo plastifica la sección o cómo colapsa la viga.
+- **Código en Python** para comprobar los resultados.
+- **Cuestionarios resueltos**, **ejercicios con datos aleatorios** y un **test de autoevaluación** con puntuación.
+
+```{=html}
+<div class="temas">
+<a class="tema activo" href="introduccion.html"><span class="num">Introducción</span><h3>El cálculo plástico</h3><p>Material elastoplástico, modelos de comportamiento, hipótesis, condiciones de equilibrio, mecanismo y plastificación, y contexto normativo.</p></a>
+<a class="tema activo" href="tema1.html"><span class="num">Tema 1</span><h3>Tracción y compresión simples</h3><p>Sección con esfuerzo axil, carga de plastificación y redistribución de esfuerzos en una celosía hiperestática.</p></a>
+<a class="tema activo" href="tema2.html"><span class="num">Tema 2</span><h3>Flexión pura</h3><p>Momentos elástico, elastoplástico y plástico, coeficiente de forma, secciones simétricas y disimétricas, curva momento-curvatura.</p></a>
+<a class="tema activo" href="tema3.html"><span class="num">Tema 3</span><h3>Flexión simple</h3><p>Tensión de comparación de Von Mises, dónde empieza la plastificación e interacción entre flector y cortante.</p></a>
+<a class="tema activo" href="tema4.html"><span class="num">Tema 4</span><h3>Flexión y compresión compuestas</h3><p>Tensiones elásticas con axil excéntrico, núcleo central, periodos elastoplástico y plástico y diagrama de interacción N–M.</p></a>
+<a class="tema activo" href="tema5.html"><span class="num">Tema 5</span><h3>Vigas: rótulas y mecanismos</h3><p>Rótula plástica, teoremas del cálculo plástico, método estático y de los trabajos virtuales, vigas de uno y varios vanos.</p></a>
+<a class="tema activo" href="prontuario.html"><span class="num">Prontuario</span><h3>Fórmulas y calculadora</h3><p>Resumen de las fórmulas de todos los temas y calculadora de propiedades plásticas de cualquier sección.</p></a>
+</div>
+```
+
+## Cómo usar estos apuntes
+
+Los interactivos funcionan en el navegador y no hace falta instalar nada. El código de Python se puede copiar con el botón de la esquina de cada bloque; solo usa `numpy`, `sympy` y `matplotlib`.
+
+**Notación y unidades.** $\sigma_f$ es la tensión de fluencia o de plastificación (límite elástico) y $E$ el módulo de elasticidad. Las tensiones van en MPa (N/mm²), las dimensiones de las secciones en mm, los esfuerzos axiles en kN y los momentos en kN·m. **Las tracciones son positivas y las compresiones negativas**. Un momento flector positivo comprime la fibra superior. $M_e$, $M_{ep}$ y $M_p$ son los momentos elástico, elastoplástico y plástico de una sección. $P_e$ y $P_p$ (o $q_e$ y $q_p$) son las cargas de una estructura que producen la primera plastificación y el colapso.

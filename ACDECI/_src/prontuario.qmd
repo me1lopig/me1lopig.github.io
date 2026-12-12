@@ -1,0 +1,151 @@
+---
+title: "Prontuario"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+description: "Resumen de las fórmulas del cálculo plástico de secciones y vigas y calculadora de propiedades plásticas de cualquier sección."
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {nc, kNm, kN} from "./ojs/formato.js"
+import {COLOR, dibujoSeccion} from "./ojs/dibujo.js"
+import {rectangular, enT, enTinvertida, dobleT, dobleTdisimetrica, cajon, circular, tubo, triangular, rombo, apilada, propiedades, curvaInteraccionPlastica, momentoElasticoConAxil} from "./ojs/secciones.js"
+```
+
+Los números entre paréntesis remiten a las ecuaciones de cada tema. Convenio: $\sigma_f$ tensión de fluencia, $\Omega$ área, $I$ inercia respecto a la fibra neutra elástica, $c$ canto.
+
+## Calculadora de secciones
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Propiedades elásticas y plásticas de una sección
+:::
+
+```{ojs}
+//| echo: false
+FORMAS = ({
+  "Rectangular": {dims: "b, h", ej: "100, 200", f: (d) => rectangular(...d)},
+  "En T (ala arriba)": {dims: "B, h, tf, tw", ej: "200, 300, 20, 10", f: (d) => enT(...d)},
+  "En T invertida": {dims: "B, h, tf, tw", ej: "200, 300, 20, 10", f: (d) => enTinvertida(...d)},
+  "Doble T": {dims: "B, h, tf, tw", ej: "150, 300, 10.7, 7.1", f: (d) => dobleT(...d)},
+  "Doble T disimétrica": {dims: "B sup, tf sup, B inf, tf inf, h, tw", ej: "200, 20, 100, 12, 300, 8", f: (d) => dobleTdisimetrica(...d)},
+  "Cajón": {dims: "B, H, t", ej: "200, 300, 12", f: (d) => cajon(...d)},
+  "Circular": {dims: "D", ej: "250", f: (d) => circular(...d)},
+  "Tubo circular": {dims: "D, t", ej: "250, 10", f: (d) => tubo(...d)},
+  "Triangular (vértice arriba)": {dims: "b, h", ej: "200, 250", f: (d) => triangular(...d)},
+  "Rombo": {dims: "b, h", ej: "200, 250", f: (d) => rombo(...d)},
+  "Rectángulos apilados (de abajo arriba)": {dims: "b1×h1; b2×h2; …", ej: "300×20; 10×260; 150×20", f: (d) => apilada(d)}
+})
+viewof forma = Inputs.select(Object.keys(FORMAS), {label: "Forma"})
+```
+
+```{ojs}
+//| echo: false
+viewof dimsTexto = Inputs.text({label: `Dimensiones (mm): ${FORMAS[forma].dims}`, value: FORMAS[forma].ej, width: 320, submit: "Calcular"})
+viewof fyCalc = Inputs.select([235, 275, 355, 460], {value: 275, label: "σf (MPa)"})
+```
+
+```{ojs}
+//| echo: false
+{
+  let sec, error = null;
+  try {
+    if (forma.startsWith("Rectángulos")) {
+      const rects = dimsTexto.split(";").map((t) => t.split(/[×x*]/i).map((v) => parseFloat(v.replace(",", "."))));
+      if (!rects.length || rects.some((r) => r.length !== 2 || r.some((v) => !(v > 0)))) throw new Error("Escribe cada rectángulo como b×h y sepáralos con punto y coma.");
+      sec = FORMAS[forma].f(rects);
+    } else {
+      const d = dimsTexto.split(/[,;\s]+/).filter(Boolean).map((v) => parseFloat(v));
+      const n = FORMAS[forma].dims.split(",").length;
+      if (d.length !== n || d.some((v) => !(v > 0))) throw new Error(`Hacen falta ${n} valores positivos: ${FORMAS[forma].dims}.`);
+      sec = FORMAS[forma].f(d);
+      if (sec.capas.some((c) => c.y1 < c.y0 || c.b0 < 0 || c.b1 < 0)) throw new Error("Las dimensiones no son coherentes (por ejemplo, espesores mayores que el canto).");
+    }
+  } catch (e) { error = e.message; }
+  if (error) return html`<p style="color:${COLOR.trac}">${error}</p>`;
+  const p = propiedades(sec), fy = fyCalc;
+  const Np = fy * p.A, Mp = fy * p.Wpl, Me = fy * p.Wel;
+  const plast = curvaInteraccionPlastica(sec, fy, 120, p).map((q) => ({n: q.N / Np, m: q.M / Mp, curva: "agotamiento plástico"}));
+  const elas = d3.range(-1, 1.0001, 0.01).map((n) => ({n, m: momentoElasticoConAxil(fy, n * Np, p) / Mp, curva: "inicio de plastificación"}));
+  const fig = Plot.plot({width: 340, height: 260, marginLeft: 45,
+    x: {label: "N/Np (tracción +)"}, y: {label: "M/Mp", domain: [0, 1.08]}, color: {legend: true, range: [COLOR.comp, COLOR.trac]},
+    marks: [Plot.ruleX([0]), Plot.ruleY([0]), Plot.line(plast, {x: "n", y: "m", stroke: "curva", strokeWidth: 2}), Plot.line(elas, {x: "n", y: "m", stroke: "curva", strokeWidth: 1.5})]});
+  const fila = (t, v) => html`<tr><th>${t}</th><td class="num">${v}</td></tr>`;
+  return html`<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start">${html([dibujoSeccion(sec, p, {ancho: 320, alto: 300})])}
+  <table class="tabla-res">
+  ${fila("Área Ω", nc(p.A, 1) + " mm²")}
+  ${fila("Centro de gravedad (desde abajo)", nc(p.yG, 2) + " mm")}
+  ${fila("Inercia I", nc(p.I / 1e4, 2) + " cm⁴")}
+  ${fila("Módulo elástico W<sub>el</sub> = I/c<sub>máx</sub>", nc(p.Wel / 1e3, 2) + " cm³")}
+  ${fila("Fibra neutra plástica (desde abajo)", nc(p.yP, 2) + " mm")}
+  ${fila("Módulo plástico W<sub>pl</sub>", nc(p.Wpl / 1e3, 2) + " cm³")}
+  ${fila("Coeficiente de forma λ", "<b>" + nc(p.lambda, 3) + "</b>")}
+  ${fila("Núcleo central (hacia arriba / hacia abajo de G)", nc(p.nucleoSup, 1) + " / " + nc(p.nucleoInf, 1) + " mm")}
+  ${fila("M<sub>e</sub> = σ<sub>f</sub>W<sub>el</sub>", nc(kNm(Me), 2) + " kN·m")}
+  ${fila("M<sub>p</sub> = σ<sub>f</sub>W<sub>pl</sub>", "<b>" + nc(kNm(Mp), 2) + " kN·m</b>")}
+  ${fila("N<sub>p</sub> = σ<sub>f</sub>Ω", nc(kN(Np), 1) + " kN")}
+  ${fila("Q<sub>p</sub> (rectangular: σ<sub>f</sub>Ω/√3)", sec.tipo === "rectangular" ? nc(kN(Np / Math.sqrt(3)), 1) + " kN" : "—")}
+  </table>${fig}</div>
+  <p class="nota-fuente">Flexión según el eje horizontal, con el momento positivo comprimiendo la fibra superior. Las secciones circulares se integran con capas trapeciales (error menor que 0,01 %).</p>`;
+}
+```
+:::
+
+## Tracción y compresión simples (Tema 1)
+
+| Concepto | Fórmula |
+|---|---|
+| Tensión | $\sigma = N/\Omega$ (1.1) |
+| Axil plástico | $N_p = \sigma_f\,\Omega$ (1.2); $N_e = N_p$, sin reserva de sección |
+| Celosía de tres barras: primera plastificación | $P_f = \sigma_f A\,(1 + 2\cos^3\alpha)$ (1.6) |
+| Celosía de tres barras: colapso | $P_p = \sigma_f A\,(1 + 2\cos\alpha)$ (1.8) |
+
+## Flexión pura (Tema 2)
+
+| Concepto | Sección simétrica | Sección disimétrica |
+|---|---|---|
+| Fibra neutra elástica | por $G$ | por $G$ ($m_{e,\text{sup}} = m_{e,\text{inf}}$) (2.7) |
+| Momento elástico | $M_e = \dfrac{2\sigma_f}{c}\,I = \sigma_f W_{el}$ (2.3) | $M_e = \dfrac{\sigma_f\,I}{c_{\max}}$ (2.8) |
+| Fibra neutra plástica | por $G$ | divide el área en dos mitades (2.9) |
+| Momento plástico | $M_p = 2\sigma_f\,m_e$ (2.4) | $M_p = \sigma_f\,(m_{e,\text{sup}} + m_{e,\text{inf}})$ (2.10) |
+| Momento elastoplástico | $M_{ep} = 2\sigma_f\left(\dfrac{I}{c_1} + m_e\right)$ (2.5) | $M_{ep} = \sigma_f\left(\dfrac{I^{\text{el}}}{a_0} + m^{\text{pl}}_{e,\text{sup}} + m^{\text{pl}}_{e,\text{inf}}\right)$ (2.12) |
+| Coeficiente de forma | $\lambda = M_p/M_e = W_{pl}/W_{el}$ (2.6) | |
+
+**Rectangular** $b \times c$: $M_e = \sigma_f\,bc^2/6$, $M_p = \sigma_f\,bc^2/4$, $\lambda = 1{,}5$, $M/M_e = 1{,}5 - 0{,}5\,(\chi_e/\chi)^2$ (2.13). **Circular**: $\lambda = 16/3\pi \approx 1{,}70$. **Doble T**: $\lambda \approx 1{,}10$–$1{,}20$. **Triangular**: $\lambda = 2{,}34$. **Rombo**: $\lambda = 2$.
+
+## Flexión simple (Tema 3)
+
+| Concepto | Fórmula |
+|---|---|
+| Tensión de comparación | $\sigma_{co} = \sqrt{\sigma^2 + k\,\tau^2} \le \sigma_f$, Von Mises $k = 3$ (3.2) |
+| Inicio de la plastificación (rectangular) | en la fibra extrema si $\sigma_{\max}^2 > 3\tau_{\max}^2$; en la neutra si $\sigma_{\max}^2 < 3\tau_{\max}^2$ |
+| Cortante plástico (rectangular) | $Q_p = \sigma_f\,bc/\sqrt3$ |
+| Interacción M–Q (rectangular, Von Mises) | $M_{pr}/M_p = 1 - \tfrac34\,(Q/Q_p)^2$, $Q/Q_p \le 2/3$ (3.4) |
+| Eurocódigo 3 (doble T) | sin reducción si $Q \le 0{,}5\,Q_{pl}$; si no, $\rho = (2Q/Q_{pl} - 1)^2$ y $M_V = (W_{pl} - \rho A_w^2/4t_w)\,\sigma_f$ (3.5) |
+
+## Flexión y compresión compuestas (Tema 4)
+
+| Concepto | Fórmula |
+|---|---|
+| Sistema equivalente | $N = R$, $M = N\,h$ (4.1); $M/N = h$ constante (4.3) |
+| Tensiones elásticas extremas | $\sigma_{1,2} = \dfrac{N}{\Omega} \pm \dfrac{N h\,v_{1,2}}{I}$ (4.4) |
+| Fibra neutra elástica | $y_n = i^2/h$, $i^2 = I/\Omega$ (4.5) |
+| Núcleo central | $y_N = -\dfrac{I_x}{\Omega\,y_o}$ (4.6); rectángulo: rombo $c/6$, $b/6$; círculo: $D/8$ |
+| Primera plastificación | $N_e = \sigma_f\Big/\left(\dfrac1\Omega + \dfrac{h\,v_1}{I}\right)$ (4.9) |
+| Periodo plástico | $N_p = \sigma_f\,(A_{\text{sup}} - A_{\text{inf}})$ (4.10); $M_p + N_p(c_1' - a) = \sigma_f(m_{e,\text{sup}} + m_{e,\text{inf}})$ (4.11) |
+| Interacción plástica (rectangular) | $M/M_p + (N/N_p)^2 = 1$ (4.12) |
+| Interacción plástica (doble T, aprox.) | $M_{pr} = M_p$ si $N \le 0{,}15N_p$; $M_{pr} \approx 1{,}18\,M_p(1 - N/N_p)$ si no |
+
+## Vigas (Tema 5)
+
+| Concepto | Fórmula |
+|---|---|
+| Coeficiente de carga | $\nu_c = P_p/P_e$ (5.1); $= \lambda$ en vigas isostáticas |
+| Rótulas del mecanismo | $\text{nrc} = h + 1$ |
+| Posibles mecanismos | $\binom{\text{nrp}}{\text{nrc}}$ (5.2) |
+| Trabajos virtuales | $\sum M_p\,\theta_i = \sum P_i\,\rho_i$ (5.3) |
+| Biapoyada | $P_p = M_p L/(ab)$; $p_p = 8M_p/L^2$ |
+| Empotrada-apoyada | $P_p = M_p(2L - a)/(ab)$; $p_p = 11{,}66\,M_p/L^2$, rótula a $0{,}586L$ del empotramiento |
+| Biempotrada | $P_p = 2M_p L/(ab)$; $p_p = 16M_p/L^2$ |
+| Ménsula | $P_p = M_p/a$; $p_p = 2M_p/L^2$ |
+| Vano de viga continua | $p_p = 2\left(\sqrt{M_1 + M_s} + \sqrt{M_s + M_2}\right)^2/L^2$ (5.4) |

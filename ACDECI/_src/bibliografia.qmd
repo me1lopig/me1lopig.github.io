@@ -1,0 +1,24 @@
+---
+title: "Bibliografía"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+description: "Bibliografía básica de la asignatura y fuentes usadas para completar los apuntes."
+nocite: |
+  @*
+---
+
+## Bibliografía básica de la asignatura
+
+Las diapositivas originales se basan en dos textos clásicos de la Escuela de Caminos de Madrid: *Cálculo plástico* de Carlos Benito Hernández (1975) y *Cálculo de estructuras. Métodos plásticos* de A. Vicente Ortiz (1973).
+
+## Fuentes usadas para completar los apuntes
+
+El texto de las diapositivas se ha completado con material de libre acceso de universidades y de organismos técnicos:
+
+- **Rus (2008)**, Universidad de Granada: contraste entre cálculo elástico y plástico, modelos de material, coeficientes de forma, reducción del momento plástico por axil y cortante, teoremas, método de mecanismos y vigas continuas.
+- **Tema 6 de Teoría de Estructuras de la UPV/EHU**: hipótesis, celosías de tres barras, curva momento-curvatura de la sección rectangular y ejemplos de vigas.
+- **Caprani (2010)**: teoremas del cálculo plástico, tipos de colapso, longitud de la zona plastificada, interacción axil-flector y vigas continuas.
+- **Gavin (2015)**, Duke University: momento plástico como par de las resultantes de las dos mitades y curva momento-curvatura.
+- ***New Steel Construction* (2018)**: interacción plástica entre cortante y flector en secciones rectangulares y en doble T.
+- **Eurocódigo 3 (EN 1993-1-1)** y la presentación del proyecto STROBE: requisitos de ductilidad para el análisis plástico e interacción entre cortante y flector.
+
+Todas las figuras se han dibujado de nuevo para esta web; ninguna es una reproducción de los libros citados. Las fórmulas se han comprobado con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.

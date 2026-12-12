@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Fundamentos del cálculo plástico: diagrama tensión-deformación, modelos de comportamiento, hipótesis, condiciones del colapso y contexto normativo.">
+
+<title>Introducción al cálculo plástico – Ampliación de Cálculo de Estructuras</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./tema1.html" rel="next">
+<link href="./index.html" rel="prev">
+<link href="./assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1e78dca5937e14cc9f204555d43c9bef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8443fa716851f710ee895c45d43ddcc7.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Ampliación de Cálculo de Estructuras</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-temas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Temas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-temas">    
+        <li>
+    <a class="dropdown-item" href="./introduccion.html">
+ <span class="dropdown-text">Introducción al cálculo plástico</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema1.html">
+ <span class="dropdown-text">1 · Tracción y compresión simples</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema2.html">
+ <span class="dropdown-text">2 · Flexión pura</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Flexión simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema4.html">
+ <span class="dropdown-text">4 · Flexión y compresión compuestas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema5.html">
+ <span class="dropdown-text">5 · Vigas: rótulas y mecanismos</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./prontuario.html"> 
+<span class="menu-text">Prontuario</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./bibliografia.html"> 
+<span class="menu-text">Bibliografía</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1lopig/me1lopig.github.io/tree/main/ACDECI"> <i class="bi bi-github" role="img" aria-label="Código fuente">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./introduccion.html">Introducción al cálculo plástico</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ampliación de Cálculo de Estructuras y Construcciones Industriales</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduccion.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Introducción al cálculo plástico</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Temas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 1. Tracción y compresión simples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 2. Flexión pura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 3. Flexión simple</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 4. Flexión y compresión compuestas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 5. Vigas: rótulas plásticas y mecanismos</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./prontuario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prontuario</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografía</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En este tema</h2>
+   
+  <ul>
+  <li><a href="#fundamentos" id="toc-fundamentos" class="nav-link active" data-scroll-target="#fundamentos">0.1 Fundamentos</a>
+  <ul class="collapse">
+  <li><a href="#contraste-entre-el-cálculo-elástico-y-el-plástico" id="toc-contraste-entre-el-cálculo-elástico-y-el-plástico" class="nav-link" data-scroll-target="#contraste-entre-el-cálculo-elástico-y-el-plástico">Contraste entre el cálculo elástico y el plástico</a></li>
+  </ul></li>
+  <li><a href="#diagrama-tensión-deformación-del-acero" id="toc-diagrama-tensión-deformación-del-acero" class="nav-link" data-scroll-target="#diagrama-tensión-deformación-del-acero">0.2 Diagrama tensión-deformación del acero</a></li>
+  <li><a href="#modelos-de-comportamiento" id="toc-modelos-de-comportamiento" class="nav-link" data-scroll-target="#modelos-de-comportamiento">0.3 Modelos de comportamiento</a></li>
+  <li><a href="#aplicación-del-cálculo-plástico" id="toc-aplicación-del-cálculo-plástico" class="nav-link" data-scroll-target="#aplicación-del-cálculo-plástico">0.4 Aplicación del cálculo plástico</a></li>
+  <li><a href="#hipótesis-del-cálculo-plástico" id="toc-hipótesis-del-cálculo-plástico" class="nav-link" data-scroll-target="#hipótesis-del-cálculo-plástico">0.5 Hipótesis del cálculo plástico</a></li>
+  <li><a href="#resultados-del-cálculo-plástico" id="toc-resultados-del-cálculo-plástico" class="nav-link" data-scroll-target="#resultados-del-cálculo-plástico">0.6 Resultados del cálculo plástico</a></li>
+  <li><a href="#planteamiento-general-de-los-problemas-plásticos" id="toc-planteamiento-general-de-los-problemas-plásticos" class="nav-link" data-scroll-target="#planteamiento-general-de-los-problemas-plásticos">0.7 Planteamiento general de los problemas plásticos</a></li>
+  <li><a href="#contexto-normativo" id="toc-contexto-normativo" class="nav-link" data-scroll-target="#contexto-normativo">0.8 Contexto normativo</a></li>
+  <li><a href="#cálculo-con-código" id="toc-cálculo-con-código" class="nav-link" data-scroll-target="#cálculo-con-código">Cálculo con código</a></li>
+  <li><a href="#cuestionario-resuelto" id="toc-cuestionario-resuelto" class="nav-link" data-scroll-target="#cuestionario-resuelto">Cuestionario resuelto</a></li>
+  <li><a href="#test-de-autoevaluación" id="toc-test-de-autoevaluación" class="nav-link" data-scroll-target="#test-de-autoevaluación">Test de autoevaluación</a></li>
+  <li><a href="#para-saber-más" id="toc-para-saber-más" class="nav-link" data-scroll-target="#para-saber-más">Para saber más</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Introducción al cálculo plástico</h1>
+<p class="subtitle lead">Ampliación de Cálculo de Estructuras y Construcciones Industriales</p>
+</div>
+
+<div>
+  <div class="description">
+    Fundamentos del cálculo plástico: diagrama tensión-deformación, modelos de comportamiento, hipótesis, condiciones del colapso y contexto normativo.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell hidden">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="11" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 10;"><span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {plegable<span class="op">,</span> crearTest} <span class="im">from</span> <span class="st">"./ojs/comun.js"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {nc<span class="op">,</span> nt} <span class="im">from</span> <span class="st">"./ojs/formato.js"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {COLOR} <span class="im">from</span> <span class="st">"./ojs/dibujo.js"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Qué vas a aprender en este tema
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Qué estudia el cálculo plástico y en qué se diferencia del cálculo elástico de la Resistencia de Materiales; cómo se idealiza el comportamiento del acero; qué hipótesis se admiten; y por qué una estructura puede resistir bastante más carga de la que produce la primera plastificación.</p>
+</div>
+</div>
+<section id="fundamentos" class="level2">
+<h2 class="anchored" data-anchor-id="fundamentos">0.1 Fundamentos</h2>
+<p>La <strong>teoría plástica</strong> estudia el comportamiento de los materiales, y de las estructuras formadas con ellos, cuando se supera el estado tensional del <strong>límite elástico</strong>. Ese límite coincide con el inicio de la <strong>fluencia</strong>, y de ahí se sigue que:</p>
+<ul>
+<li>Los conceptos de la Resistencia de Materiales son aplicables <strong>hasta</strong> alcanzar ese valor.</li>
+<li>Con ellos se pueden determinar, por tanto, las cargas que originan el inicio de la fluencia.</li>
+<li>También sirven para calcular las tensiones y deformaciones hasta ese instante.</li>
+</ul>
+<p>Todo esto vale solo hasta el <strong>comienzo</strong> de la plastificación. A partir de ahí la relación entre tensiones y deformaciones deja de ser lineal y hacen falta los métodos de este curso.</p>
+<section id="contraste-entre-el-cálculo-elástico-y-el-plástico" class="level3">
+<h3 class="anchored" data-anchor-id="contraste-entre-el-cálculo-elástico-y-el-plástico">Contraste entre el cálculo elástico y el plástico</h3>
+<p>En el cálculo elástico clásico se da por agotada una estructura cuando <strong>una fibra</strong> de <strong>una sección</strong> alcanza el límite elástico. Es un criterio seguro pero conservador, por dos motivos:</p>
+<ol type="1">
+<li><strong>Reserva de la sección.</strong> Cuando la fibra más tensa llega a <span class="math inline">\(\sigma_f\)</span>, el resto de la sección todavía trabaja por debajo. El momento puede seguir creciendo hasta plastificar toda la sección. En una sección rectangular ese aumento es del 50 % (Tema 2).</li>
+<li><strong>Reserva de la estructura.</strong> En una estructura hiperestática, cuando una sección se agota los esfuerzos se <strong>redistribuyen</strong> hacia las secciones menos solicitadas. El colapso solo llega cuando se forman suficientes rótulas plásticas para convertir la estructura en un mecanismo (Tema 5).</li>
+</ol>
+<p>Un ejemplo clásico lo muestra. En una viga <strong>biapoyada</strong> con carga repartida, la carga de colapso plástico es <span class="math inline">\(q_p = 8M_p/L^2\)</span>: no hay redistribución posible, porque basta una rótula. En una viga <strong>biempotrada</strong> la primera plastificación se produce en los empotramientos con <span class="math inline">\(q_e = 12M_e/L^2\)</span>, pero el colapso no llega hasta <span class="math inline">\(q_p = 16M_p/L^2\)</span>, cuando se forma además la rótula de centro de vano. El cálculo plástico aprovecha esa reserva del hiperestatismo <span class="citation" data-cites="rus2008">(<a href="#ref-rus2008" role="doc-biblioref">Rus Carlborg 2008</a>)</span>.</p>
+</section>
+</section>
+<section id="diagrama-tensión-deformación-del-acero" class="level2">
+<h2 class="anchored" data-anchor-id="diagrama-tensión-deformación-del-acero">0.2 Diagrama tensión-deformación del acero</h2>
+<p>Al ensayar a tracción una probeta de acero dulce se obtiene un diagrama como el de la figura 0.1, con estos tramos:</p>
+<ul>
+<li><strong>Elástico</strong> (O–A): lineal, <span class="math inline">\(\sigma = E\,\varepsilon\)</span>. Al descargar se recupera toda la deformación.</li>
+<li><strong>Escalón de fluencia</strong> (A–B): la deformación crece a tensión prácticamente constante, <span class="math inline">\(\sigma_f\)</span>. Es la base del modelo plástico.</li>
+<li><strong>Endurecimiento</strong> (B–C): la tensión vuelve a crecer hasta la resistencia última <span class="math inline">\(\sigma_u\)</span>.</li>
+<li><strong>Estricción</strong> (C–D): la sección de la probeta se reduce localmente hasta la rotura.</li>
+</ul>
+<div class="figura">
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="52" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 51;"><span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> W <span class="op">=</span> <span class="dv">560</span><span class="op">,</span> H <span class="op">=</span> <span class="dv">270</span><span class="op">,</span> m <span class="op">=</span> <span class="dv">44</span><span class="op">;</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> X <span class="op">=</span> (e) <span class="kw">=&gt;</span> m <span class="op">+</span> e <span class="op">*</span> (W <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> m)<span class="op">,</span> Y <span class="op">=</span> (s) <span class="kw">=&gt;</span> H <span class="op">-</span> m <span class="op">-</span> s <span class="op">*</span> (H <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> m)<span class="op">;</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="co">// curva esquemática en coordenadas normalizadas (ε hasta 1, σ hasta 1)</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pts <span class="op">=</span> [[<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>]<span class="op">,</span> [<span class="fl">0.06</span><span class="op">,</span> <span class="fl">0.62</span>]<span class="op">,</span> [<span class="fl">0.065</span><span class="op">,</span> <span class="fl">0.66</span>]<span class="op">,</span> [<span class="fl">0.07</span><span class="op">,</span> <span class="fl">0.6</span>]<span class="op">,</span> [<span class="fl">0.2</span><span class="op">,</span> <span class="fl">0.6</span>]]<span class="op">;</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">30</span><span class="op">;</span> i<span class="op">++</span>) { <span class="kw">const</span> t <span class="op">=</span> i <span class="op">/</span> <span class="dv">30</span><span class="op">;</span> pts<span class="op">.</span><span class="fu">push</span>([<span class="fl">0.2</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> t<span class="op">,</span> <span class="fl">0.6</span> <span class="op">+</span> <span class="fl">0.35</span> <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sin</span>((t <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="cn">PI</span>) <span class="op">/</span> <span class="dv">2</span>)])<span class="op">;</span> }</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">12</span><span class="op">;</span> i<span class="op">++</span>) { <span class="kw">const</span> t <span class="op">=</span> i <span class="op">/</span> <span class="dv">12</span><span class="op">;</span> pts<span class="op">.</span><span class="fu">push</span>([<span class="fl">0.7</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">*</span> t<span class="op">,</span> <span class="fl">0.95</span> <span class="op">-</span> <span class="fl">0.2</span> <span class="op">*</span> t <span class="op">*</span> t])<span class="op">;</span> }</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> pts<span class="op">.</span><span class="fu">map</span>(([e<span class="op">,</span> s]<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>i <span class="op">?</span> <span class="st">"L"</span> <span class="op">:</span> <span class="st">"M"</span><span class="sc">}${</span><span class="fu">X</span>(e)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">,</span><span class="sc">${</span><span class="fu">Y</span>(s)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">" "</span>)<span class="op">;</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> etq <span class="op">=</span> (e<span class="op">,</span> s<span class="op">,</span> t<span class="op">,</span> dx <span class="op">=</span> <span class="dv">6</span><span class="op">,</span> dy <span class="op">=</span> <span class="op">-</span><span class="dv">6</span>) <span class="kw">=&gt;</span> <span class="vs">`&lt;circle cx="</span><span class="sc">${</span><span class="fu">X</span>(e)<span class="sc">}</span><span class="vs">" cy="</span><span class="sc">${</span><span class="fu">Y</span>(s)<span class="sc">}</span><span class="vs">" r="3" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"/&gt;&lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(e) <span class="op">+</span> dx<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(s) <span class="op">+</span> dy<span class="sc">}</span><span class="vs">" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>t<span class="sc">}</span><span class="vs">&lt;/text&gt;`</span><span class="op">;</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;svg viewBox="0 0 </span><span class="sc">${</span>W<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>H<span class="sc">}</span><span class="vs">" width="100%" style="max-width:</span><span class="sc">${</span>W<span class="sc">}</span><span class="vs">px" font-family="Source Sans 3, sans-serif" font-size="13"&gt;</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;rect width="</span><span class="sc">${</span>W<span class="sc">}</span><span class="vs">" height="</span><span class="sc">${</span>H<span class="sc">}</span><span class="vs">" fill="#fff"/&gt;</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;line x1="</span><span class="sc">${</span>m<span class="sc">}</span><span class="vs">" y1="</span><span class="sc">${</span>H <span class="op">-</span> m<span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span>W <span class="op">-</span> m <span class="op">+</span> <span class="dv">10</span><span class="sc">}</span><span class="vs">" y2="</span><span class="sc">${</span>H <span class="op">-</span> m<span class="sc">}</span><span class="vs">" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"/&gt;</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;line x1="</span><span class="sc">${</span>m<span class="sc">}</span><span class="vs">" y1="</span><span class="sc">${</span>H <span class="op">-</span> m<span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span>m<span class="sc">}</span><span class="vs">" y2="</span><span class="sc">${</span>m <span class="op">-</span> <span class="dv">14</span><span class="sc">}</span><span class="vs">" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"/&gt;</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text x="</span><span class="sc">${</span>W <span class="op">-</span> m <span class="op">+</span> <span class="dv">12</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>H <span class="op">-</span> m <span class="op">+</span> <span class="dv">4</span><span class="sc">}</span><span class="vs">" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"&gt;ε&lt;/text&gt;&lt;text x="</span><span class="sc">${</span>m <span class="op">-</span> <span class="dv">4</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>m <span class="op">-</span> <span class="dv">18</span><span class="sc">}</span><span class="vs">" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"&gt;σ&lt;/text&gt;</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;line x1="</span><span class="sc">${</span>m<span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span><span class="fu">X</span>(<span class="fl">0.7</span>)<span class="sc">}</span><span class="vs">" y1="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.6</span>)<span class="sc">}</span><span class="vs">" y2="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.6</span>)<span class="sc">}</span><span class="vs">" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">suave</span><span class="sc">}</span><span class="vs">" stroke-dasharray="3 3"/&gt;</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text x="</span><span class="sc">${</span>m <span class="op">-</span> <span class="dv">6</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.6</span>) <span class="op">+</span> <span class="dv">4</span><span class="sc">}</span><span class="vs">" text-anchor="end" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"&gt;σf&lt;/text&gt;</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;line x1="</span><span class="sc">${</span>m<span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span><span class="fu">X</span>(<span class="fl">0.7</span>)<span class="sc">}</span><span class="vs">" y1="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.95</span>)<span class="sc">}</span><span class="vs">" y2="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.95</span>)<span class="sc">}</span><span class="vs">" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">suave</span><span class="sc">}</span><span class="vs">" stroke-dasharray="3 3"/&gt;</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text x="</span><span class="sc">${</span>m <span class="op">-</span> <span class="dv">6</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.95</span>) <span class="op">+</span> <span class="dv">4</span><span class="sc">}</span><span class="vs">" text-anchor="end" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"&gt;σu&lt;/text&gt;</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;path d="</span><span class="sc">${</span>d<span class="sc">}</span><span class="vs">" fill="none" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">comp</span><span class="sc">}</span><span class="vs">" stroke-width="2.4"/&gt;</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span><span class="fu">etq</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="st">"O"</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">14</span>)<span class="sc">}${</span><span class="fu">etq</span>(<span class="fl">0.06</span><span class="op">,</span> <span class="fl">0.62</span><span class="op">,</span> <span class="st">"A"</span><span class="op">,</span> <span class="op">-</span><span class="dv">14</span><span class="op">,</span> <span class="op">-</span><span class="dv">6</span>)<span class="sc">}${</span><span class="fu">etq</span>(<span class="fl">0.2</span><span class="op">,</span> <span class="fl">0.6</span><span class="op">,</span> <span class="st">"B"</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">18</span>)<span class="sc">}${</span><span class="fu">etq</span>(<span class="fl">0.7</span><span class="op">,</span> <span class="fl">0.95</span><span class="op">,</span> <span class="st">"C"</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">8</span>)<span class="sc">}${</span><span class="fu">etq</span>(<span class="fl">0.9</span><span class="op">,</span> <span class="fl">0.75</span><span class="op">,</span> <span class="st">"D"</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(<span class="fl">0.1</span>)<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.3</span>)<span class="sc">}</span><span class="vs">" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">suave</span><span class="sc">}</span><span class="vs">"&gt;elástico&lt;/text&gt;</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(<span class="fl">0.08</span>)<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.52</span>)<span class="sc">}</span><span class="vs">" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">suave</span><span class="sc">}</span><span class="vs">"&gt;fluencia&lt;/text&gt;</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(<span class="fl">0.36</span>)<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.62</span>)<span class="sc">}</span><span class="vs">" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">suave</span><span class="sc">}</span><span class="vs">"&gt;endurecimiento&lt;/text&gt;</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(<span class="fl">0.76</span>)<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(<span class="fl">0.98</span>)<span class="sc">}</span><span class="vs">" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">suave</span><span class="sc">}</span><span class="vs">"&gt;estricción&lt;/text&gt;</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/svg&gt;`</span><span class="op">;</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Figura 0.1. Diagrama tensión-deformación de un acero dulce (esquemático; el escalón de fluencia está acortado para que se vea el tramo elástico).</p>
+</div>
+<p>En el acero estructural la deformación al final del escalón de fluencia es del orden de 10 a 15 veces la del límite elástico, <span class="math inline">\(\varepsilon_f = \sigma_f/E\)</span>. Para un S275, <span class="math inline">\(\varepsilon_f = 275/210\,000 \approx 0{,}0013\)</span>. Esa capacidad de deformarse sin perder resistencia, la <strong>ductilidad</strong>, es lo que permite el cálculo plástico.</p>
+</section>
+<section id="modelos-de-comportamiento" class="level2">
+<h2 class="anchored" data-anchor-id="modelos-de-comportamiento">0.3 Modelos de comportamiento</h2>
+<p>Para calcular se sustituye la curva real por un modelo idealizado. Los más usados son estos (puedes verlos en el interactivo 1):</p>
+<ul>
+<li><strong>Elástico lineal</strong>: <span class="math inline">\(\sigma = E\varepsilon\)</span> sin límite. Es el modelo de la Resistencia de Materiales.</li>
+<li><strong>Elástico-perfectamente plástico</strong> (elastoplástico perfecto): elástico hasta <span class="math inline">\(\sigma_f\)</span> y, a partir de ahí, deformación a tensión constante. Es el modelo de este curso.</li>
+<li><strong>Rígido-plástico</strong>: se desprecian las deformaciones elásticas. Basta para hallar cargas de colapso, que no dependen de la rigidez.</li>
+<li><strong>Elastoplástico con endurecimiento</strong>: tras la fluencia la tensión crece con pendiente <span class="math inline">\(E_t &lt; E\)</span>. Se acerca más a la curva real.</li>
+</ul>
+<div class="ec-clave">
+<p><span class="math display">\[
+\sigma = \begin{cases}
+E\,\varepsilon &amp; \text{si } |\varepsilon| \le \varepsilon_f = \sigma_f/E\\[2pt]
+\pm\,\sigma_f &amp; \text{si } |\varepsilon| &gt; \varepsilon_f
+\end{cases}
+\tag{0.1}
+\]</span></p>
+</div>
+<p>En el modelo elastoplástico perfecto, si se <strong>descarga</strong> desde un punto del escalón, el material vuelve por una recta paralela a la elástica y queda una <strong>deformación permanente</strong> <span class="math inline">\(\varepsilon_p\)</span>. Se supone el mismo <span class="math inline">\(\sigma_f\)</span> a tracción y a compresión <span class="citation" data-cites="ehu_tema6">(<a href="#ref-ehu_tema6" role="doc-biblioref">Departamento de Ingeniería Mecánica, UPV/EHU, s.&nbsp;f.</a>)</span>.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 1 · Modelos de material: carga y descarga</p>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="114" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 113;"><span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>viewof modelo <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"Elástico-perfectamente plástico"</span><span class="op">,</span> <span class="st">"Rígido-plástico"</span><span class="op">,</span> <span class="st">"Con endurecimiento lineal"</span><span class="op">,</span> <span class="st">"Elástico lineal"</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"Elástico-perfectamente plástico"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Modelo"</span>})</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>viewof epsMax <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">8</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`</span><span class="sc">\v</span><span class="vs">arepsilon_{</span><span class="sc">\m</span><span class="vs">ax}/</span><span class="sc">\v</span><span class="vs">arepsilon_f`</span>})</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="119" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 118;"><span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> Et <span class="op">=</span> <span class="fl">0.08</span><span class="op">;</span>                  <span class="co">// pendiente de endurecimiento relativa (Et/E)</span></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ley <span class="op">=</span> (e) <span class="kw">=&gt;</span> {</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (modelo <span class="op">===</span> <span class="st">"Elástico lineal"</span>) <span class="cf">return</span> e<span class="op">;</span></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (modelo <span class="op">===</span> <span class="st">"Rígido-plástico"</span>) <span class="cf">return</span> e <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (modelo <span class="op">===</span> <span class="st">"Con endurecimiento lineal"</span>) <span class="cf">return</span> e <span class="op">&lt;=</span> <span class="dv">1</span> <span class="op">?</span> e <span class="op">:</span> <span class="dv">1</span> <span class="op">+</span> Et <span class="op">*</span> (e <span class="op">-</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(e<span class="op">,</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> carga <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> epsMax <span class="op">+</span> <span class="fl">1e-9</span><span class="op">,</span> <span class="fl">0.02</span>)<span class="op">.</span><span class="fu">map</span>((e) <span class="kw">=&gt;</span> ({e<span class="op">,</span> <span class="dt">s</span><span class="op">:</span> <span class="fu">ley</span>(e)<span class="op">,</span> <span class="dt">tramo</span><span class="op">:</span> <span class="st">"carga"</span>}))<span class="op">;</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (modelo <span class="op">===</span> <span class="st">"Rígido-plástico"</span> <span class="op">&amp;&amp;</span> epsMax <span class="op">&gt;</span> <span class="dv">0</span>) carga<span class="op">.</span><span class="fu">unshift</span>({<span class="dt">e</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">s</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">tramo</span><span class="op">:</span> <span class="st">"carga"</span>}<span class="op">,</span> {<span class="dt">e</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">s</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">tramo</span><span class="op">:</span> <span class="st">"carga"</span>})<span class="op">;</span></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> sMax <span class="op">=</span> <span class="fu">ley</span>(epsMax)<span class="op">;</span></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> elastico <span class="op">=</span> modelo <span class="op">!==</span> <span class="st">"Rígido-plástico"</span><span class="op">;</span></span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ep <span class="op">=</span> elastico <span class="op">?</span> epsMax <span class="op">-</span> sMax <span class="op">:</span> epsMax<span class="op">;</span>       <span class="co">// deformación permanente al descargar</span></span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> descarga <span class="op">=</span> epsMax <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> [{<span class="dt">e</span><span class="op">:</span> epsMax<span class="op">,</span> <span class="dt">s</span><span class="op">:</span> sMax}<span class="op">,</span> {<span class="dt">e</span><span class="op">:</span> ep<span class="op">,</span> <span class="dt">s</span><span class="op">:</span> <span class="dv">0</span>}] <span class="op">:</span> []<span class="op">;</span></span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fig <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> <span class="dv">560</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"ε/εf"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">8.5</span>]}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"σ/σf"</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.6</span>]}<span class="op">,</span></span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>])<span class="op">,</span> Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>])<span class="op">,</span></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">1</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">suave</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"3 3"</span>})<span class="op">,</span></span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> <span class="fl">8.5</span><span class="op">,</span> <span class="fl">0.02</span>)<span class="op">.</span><span class="fu">map</span>((e) <span class="kw">=&gt;</span> ({e<span class="op">,</span> <span class="dt">s</span><span class="op">:</span> <span class="fu">ley</span>(e)}))<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"e"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c9d4df"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>})<span class="op">,</span></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(carga<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"e"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">comp</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.6</span>})<span class="op">,</span></span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(descarga<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"e"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">trac</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.2</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"6 4"</span>})<span class="op">,</span></span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(descarga<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"e"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">trac</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})<span class="op">,</span></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(descarga<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"e"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">trac</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span>})</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;</span><span class="sc">${</span>fig<span class="sc">}</span><span class="vs">&lt;p&gt;Tensión alcanzada: &lt;b&gt;σ = </span><span class="sc">${</span><span class="fu">nc</span>(sMax<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">·σf&lt;/b&gt;. Al descargar queda una deformación permanente &lt;b&gt;εp = </span><span class="sc">${</span><span class="fu">nc</span>(ep<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">·εf&lt;/b&gt;</span><span class="sc">${</span>elastico <span class="op">?</span> <span class="vs">` y se recuperan </span><span class="sc">${</span><span class="fu">nc</span>(epsMax <span class="op">-</span> ep<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">·εf (la parte elástica)`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="aplicación-del-cálculo-plástico" class="level2">
+<h2 class="anchored" data-anchor-id="aplicación-del-cálculo-plástico">0.4 Aplicación del cálculo plástico</h2>
+<p>El cálculo plástico estudia los procesos de plastificación. Frente a la Resistencia de Materiales es un método <strong>sencillo</strong> para:</p>
+<ul>
+<li><strong>Dimensionar</strong> estructuras.</li>
+<li><strong>Comprobar</strong> estructuras existentes.</li>
+<li>Estudiar la respuesta ante <strong>estados accidentales</strong> de carga, como el sismo, donde se admite que la estructura entre en régimen plástico.</li>
+</ul>
+<p>Además:</p>
+<ul>
+<li>Permite un <strong>mejor aprovechamiento</strong> del material, porque toma como referencia el agotamiento plástico y no el límite elástico.</li>
+<li>Permite estudiar una estructura <strong>hiperestática como si fuera isostática</strong>, usando solo las ecuaciones de la estática: en el colapso se conocen los momentos en las rótulas, que valen <span class="math inline">\(\pm M_p\)</span> (Tema 5).</li>
+<li>La carga de colapso <strong>no depende</strong> de los asientos de los apoyos, de las tensiones residuales ni de las imperfecciones iniciales, porque solo intervienen el equilibrio y la resistencia de las secciones <span class="citation" data-cites="ehu_tema6">(<a href="#ref-ehu_tema6" role="doc-biblioref">Departamento de Ingeniería Mecánica, UPV/EHU, s.&nbsp;f.</a>)</span>.</li>
+</ul>
+</section>
+<section id="hipótesis-del-cálculo-plástico" class="level2">
+<h2 class="anchored" data-anchor-id="hipótesis-del-cálculo-plástico">0.5 Hipótesis del cálculo plástico</h2>
+<ol type="1">
+<li>Las estructuras están en <strong>equilibrio estable</strong>. No se consideran fenómenos de inestabilidad (pandeo, abolladura, vuelco lateral).</li>
+<li>Las deformaciones producidas por las cargas <strong>no alteran</strong> los puntos de aplicación de estas ni las dimensiones de las piezas (pequeños desplazamientos).</li>
+<li>Los materiales son <strong>homogéneos e isótropos</strong>.</li>
+<li>A mayor carga, mayor deformación.</li>
+<li>A tracción o compresión simples, el material es <strong>elástico</strong> hasta la tensión límite <span class="math inline">\(\sigma_f\)</span>, con el <strong>mismo módulo</strong> de elasticidad a tracción y a compresión.</li>
+<li>El material <strong>no admite</strong> tensiones superiores a <span class="math inline">\(\sigma_f\)</span>. Al alcanzarla, las deformaciones aumentan a tensión constante (modelo elastoplástico perfecto, sin endurecimiento).</li>
+<li>Se admite la <strong>hipótesis de Navier</strong> (las secciones planas siguen planas) durante todo el proceso de plastificación. Mientras la sección es elástica, la relación entre el momento flector y el giro relativo de las caras de una rebanada es lineal.</li>
+<li><strong>No es aplicable el principio de superposición.</strong> El estado tensional producido por todas las cargas no es la suma de los producidos por cada una por separado.</li>
+<li>Las cargas crecen de forma <strong>proporcional</strong>: todas se multiplican por el mismo factor <span class="math inline">\(\lambda\)</span>, el <strong>factor de carga</strong> (carga proporcional).</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Por qué no vale la superposición
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La superposición se basa en que la respuesta es <strong>lineal</strong>: si <span class="math inline">\(F_1\)</span> produce <span class="math inline">\(\sigma_1\)</span> y <span class="math inline">\(F_2\)</span> produce <span class="math inline">\(\sigma_2\)</span>, entonces <span class="math inline">\(F_1 + F_2\)</span> produce <span class="math inline">\(\sigma_1 + \sigma_2\)</span>. En cuanto una fibra plastifica, su tensión se queda en <span class="math inline">\(\sigma_f\)</span> aunque la deformación siga creciendo, y la relación deja de ser lineal. Además, el estado final depende del <strong>orden</strong> de aplicación de las cargas: cargar y descargar deja deformaciones permanentes. Por eso se exige la carga proporcional (hipótesis 9): con ella, el camino de carga queda definido por un único parámetro <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="resultados-del-cálculo-plástico" class="level2">
+<h2 class="anchored" data-anchor-id="resultados-del-cálculo-plástico">0.6 Resultados del cálculo plástico</h2>
+<ul>
+<li>Si se cumplen las hipótesis anteriores, la solución de cualquier problema es <strong>única</strong>.</li>
+<li>Al aplicar los métodos plásticos se obtienen <strong>varias soluciones candidatas</strong>, por ejemplo una carga por cada mecanismo de colapso posible. Solo una cumple todas las condiciones del método.</li>
+<li>Hay que <strong>verificar</strong> cuál de ellas es la correcta.</li>
+</ul>
+<p>Las condiciones que debe cumplir la solución correcta en el colapso son tres <span class="citation" data-cites="caprani2010 rus2008">(<a href="#ref-caprani2010" role="doc-biblioref">Caprani 2010</a>; <a href="#ref-rus2008" role="doc-biblioref">Rus Carlborg 2008</a>)</span>:</p>
+<div class="ec-clave">
+<ol type="1">
+<li><strong>Equilibrio</strong>: los esfuerzos están en equilibrio con las cargas exteriores.</li>
+<li><strong>Mecanismo</strong>: se han formado suficientes rótulas para que la estructura (o una parte) se mueva como un mecanismo.</li>
+<li><strong>Plastificación</strong>: en ninguna sección se supera el momento plástico, <span class="math inline">\(|M| \le M_p\)</span>.</li>
+</ol>
+</div>
+<p>Los teoremas del Tema 5 explican qué se obtiene cuando solo se cumplen dos de las tres. Con equilibrio y mecanismo se obtiene una <strong>cota superior</strong> de la carga de colapso. Con equilibrio y plastificación, una <strong>cota inferior</strong>. Si se cumplen las tres, la carga es la de colapso (<strong>unicidad</strong>).</p>
+</section>
+<section id="planteamiento-general-de-los-problemas-plásticos" class="level2">
+<h2 class="anchored" data-anchor-id="planteamiento-general-de-los-problemas-plásticos">0.7 Planteamiento general de los problemas plásticos</h2>
+<p>Como en la Resistencia de Materiales, los problemas plásticos son de dos tipos:</p>
+<ul>
+<li><strong>Dimensionamiento</strong>: conocidas las cargas, se buscan las dimensiones de la sección (el <span class="math inline">\(M_p\)</span> necesario).</li>
+<li><strong>Comprobación</strong>: conocida la estructura, se busca la carga que la agota o su factor de seguridad frente al colapso.</li>
+</ul>
+<p>Los dos se plantean igual que en Resistencia de Materiales; solo cambian las incógnitas. En ambos casos los pasos son:</p>
+<ol type="1">
+<li>Determinar la <strong>clase de esfuerzo</strong> al que está sometida la estructura, ya sea una sección, una viga o un pórtico. Para ello se analizan las cargas exteriores y los apoyos.</li>
+<li>Estudiar el <strong>régimen de tensiones</strong> en las secciones y los esfuerzos que soportan.</li>
+</ol>
+<p>Los Temas 1 a 4 estudian la <strong>sección</strong>: cómo plastifica con axil, con flector, con flector y cortante y con flector y axil. El Tema 5 pasa a la <strong>estructura</strong>: cómo se forman las rótulas en una viga y cuándo colapsa.</p>
+</section>
+<section id="contexto-normativo" class="level2">
+<h2 class="anchored" data-anchor-id="contexto-normativo">0.8 Contexto normativo</h2>
+<p>El Eurocódigo 3 (EN 1993-1-1) permite el <strong>análisis global plástico</strong> si el acero tiene ductilidad suficiente. Para aceros hasta S460 exige <span class="citation" data-cites="strobe">(<a href="#ref-strobe" role="doc-biblioref">Steel Construction Institute, s.&nbsp;f.</a>)</span>:</p>
+<ul>
+<li>Cociente entre resistencia última y límite elástico <span class="math inline">\(f_u/f_y \ge 1{,}10\)</span>.</li>
+<li>Alargamiento de rotura de al menos el 15 %.</li>
+<li>Deformación última <span class="math inline">\(\varepsilon_u \ge 15\,f_y/E\)</span>.</li>
+</ul>
+<p>Además, las secciones donde se formen rótulas deben tener <strong>capacidad de giro</strong> suficiente. Por eso el Eurocódigo clasifica las secciones según su esbeltez frente a la abolladura local. Las de <strong>clase 1</strong> pueden formar rótulas y girar lo necesario; con las de <strong>clase 2</strong> se alcanza el momento plástico, pero con capacidad de giro limitada <span class="citation" data-cites="en1993">(<a href="#ref-en1993" role="doc-biblioref"><em>EN 1993-1-1. Eurocódigo 3: Proyecto de estructuras de acero. Parte 1-1: Reglas generales y reglas para edificios</em> 2005</a>)</span>. Los métodos de este curso suponen secciones de clase 1.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Aviso sobre los apuntes originales
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Este tema reúne la diapositiva de introducción de la asignatura. Se han añadido el contraste elástico-plástico, el diagrama del acero, los modelos de material, las tres condiciones del colapso y el contexto normativo.</p>
+</div>
+</div>
+</section>
+<section id="cálculo-con-código" class="level2">
+<h2 class="anchored" data-anchor-id="cálculo-con-código">Cálculo con código</h2>
+<p>El mismo diagrama de los modelos, dibujado con matplotlib:</p>
+<div id="d14f266e" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">400</span>)                      <span class="co"># ε/εf</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>modelos <span class="op">=</span> {</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Elástico lineal"</span>: e,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Elástico-perfectamente plástico"</span>: np.minimum(e, <span class="dv">1</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rígido-plástico"</span>: np.where(e <span class="op">&gt;</span> <span class="dv">0</span>, <span class="fl">1.0</span>, <span class="fl">0.0</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Con endurecimiento (Et = 0,08E)"</span>: np.where(e <span class="op">&lt;=</span> <span class="dv">1</span>, e, <span class="dv">1</span> <span class="op">+</span> <span class="fl">0.08</span> <span class="op">*</span> (e <span class="op">-</span> <span class="dv">1</span>)),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>fig, ejes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">2.8</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (nombre, s) <span class="kw">in</span> <span class="bu">zip</span>(ejes, modelos.items()):</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> nombre.startswith(<span class="st">"Rígido"</span>):</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        ax.plot([<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">6</span>], [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>], color<span class="op">=</span><span class="st">"#2f6db5"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        ax.plot(e, s, color<span class="op">=</span><span class="st">"#2f6db5"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"0.6"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    ax.set_title(nombre, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="dv">0</span>, <span class="dv">6</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="fl">1.6</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"ε/εf"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>ejes[<span class="dv">0</span>].set_ylabel(<span class="st">"σ/σf"</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>ef <span class="op">=</span> <span class="dv">275</span> <span class="op">/</span> <span class="dv">210000</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"S275: εf = σf/E = </span><span class="sc">{</span>ef<span class="sc">:.5f}</span><span class="ss"> (</span><span class="sc">{</span>ef<span class="op">*</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> ‰)"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="introduccion_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>S275: εf = σf/E = 0.00131 (1.31 ‰)</code></pre>
+</div>
+</div>
+</section>
+<section id="cuestionario-resuelto" class="level2">
+<h2 class="anchored" data-anchor-id="cuestionario-resuelto">Cuestionario resuelto</h2>
+<p><strong>1.</strong> ¿Por qué el criterio elástico de agotamiento («una fibra alcanza <span class="math inline">\(\sigma_f\)</span>») es conservador?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Porque ignora dos reservas. La de la <strong>sección</strong>: cuando la fibra extrema alcanza <span class="math inline">\(\sigma_f\)</span>, el resto aún no ha plastificado y el momento puede seguir creciendo hasta <span class="math inline">\(M_p\)</span>. La de la <strong>estructura</strong>: en una estructura hiperestática, al agotarse una sección los esfuerzos se redistribuyen y el colapso exige varias rótulas.</p>
+</div>
+</div>
+</div>
+<p><strong>2.</strong> Una barra de acero S275 se carga hasta <span class="math inline">\(\varepsilon = 4\varepsilon_f\)</span> y se descarga. ¿Qué deformación permanente queda con el modelo elastoplástico perfecto?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Al descargar se recupera la parte elástica, <span class="math inline">\(\sigma_f/E = \varepsilon_f\)</span>, porque la descarga es paralela a la recta elástica. Queda <span class="math inline">\(\varepsilon_p = 4\varepsilon_f - \varepsilon_f = 3\varepsilon_f = 3 \cdot 275/210\,000 \approx 0{,}0039\)</span>. Compruébalo en el interactivo 1.</p>
+</div>
+</div>
+</div>
+<p><strong>3.</strong> ¿Por qué se exige que las cargas crezcan de forma proporcional?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Porque en régimen plástico el estado final depende del camino de carga: el orden en que se aplican las cargas cambia qué fibras plastifican primero. Con carga proporcional todas las cargas son <span class="math inline">\(\lambda\)</span> veces unas de referencia y el problema queda definido por un único parámetro, el factor de carga.</p>
+</div>
+</div>
+</div>
+<p><strong>4.</strong> ¿Qué tres condiciones cumple la solución exacta del colapso?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Equilibrio con las cargas, formación de un mecanismo y que en ninguna sección se supere <span class="math inline">\(M_p\)</span> (condición de plastificación). Con solo dos de ellas se obtienen cotas: superior (equilibrio y mecanismo) o inferior (equilibrio y plastificación).</p>
+</div>
+</div>
+</div>
+<p><strong>5.</strong> ¿Afecta un asiento de apoyo a la carga de colapso de una viga continua?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;Un asiento introduce esfuerzos de compatibilidad que cambian la carga de primera plastificación, pero en el colapso los momentos de las rótulas valen <span class="math inline">\(\pm M_p\)</span> y la carga sale solo del equilibrio. Lo único que cambia es el orden en que se forman las rótulas.</p>
+</div>
+</div>
+</div>
+<p><strong>6.</strong> ¿Qué exige el Eurocódigo 3 para poder hacer un análisis global plástico?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Un acero dúctil (<span class="math inline">\(f_u/f_y \ge 1{,}10\)</span>, alargamiento de rotura de al menos el 15 % y <span class="math inline">\(\varepsilon_u \ge 15 f_y/E\)</span>) y secciones capaces de formar rótulas con capacidad de giro suficiente: secciones de clase 1.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="test-de-autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="test-de-autoevaluación">Test de autoevaluación</h2>
+<div class="cell hidden">
+<div class="sourceCode cell-code hidden" id="cb7" data-startfrom="316" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 315;"><span id="cb7-316"><a href="#cb7-316" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">6</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb8" data-startfrom="321" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 320;"><span id="cb8-321"><a href="#cb8-321" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"En el modelo elástico-perfectamente plástico, al superar εf…"</span><span class="op">,</span></span>
+<span id="cb8-322"><a href="#cb8-322" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"la tensión sigue creciendo con pendiente E"</span><span class="op">,</span> <span class="st">"la deformación crece a tensión constante σf"</span><span class="op">,</span> <span class="st">"el material rompe"</span><span class="op">,</span> <span class="st">"la tensión baja a cero"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb8-323"><a href="#cb8-323" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Es el escalón de fluencia idealizado: deformación a tensión constante."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="328" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 327;"><span id="cb9-328"><a href="#cb9-328" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"El modelo rígido-plástico desprecia…"</span><span class="op">,</span></span>
+<span id="cb9-329"><a href="#cb9-329" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"la fluencia"</span><span class="op">,</span> <span class="st">"las deformaciones elásticas"</span><span class="op">,</span> <span class="st">"el equilibrio"</span><span class="op">,</span> <span class="st">"el endurecimiento y la fluencia"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb9-330"><a href="#cb9-330" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Basta para calcular cargas de colapso, que no dependen de la rigidez."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb10" data-startfrom="335" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 334;"><span id="cb10-335"><a href="#cb10-335" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"En régimen plástico, el principio de superposición…"</span><span class="op">,</span></span>
+<span id="cb10-336"><a href="#cb10-336" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"es válido siempre"</span><span class="op">,</span> <span class="st">"solo vale para cargas puntuales"</span><span class="op">,</span> <span class="st">"no es aplicable"</span><span class="op">,</span> <span class="st">"solo vale en vigas isostáticas"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb10-337"><a href="#cb10-337" aria-hidden="true" tabindex="-1"></a>  <span class="st">"La relación tensión-deformación deja de ser lineal y el resultado depende del camino de carga."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb11" data-startfrom="342" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 341;"><span id="cb11-342"><a href="#cb11-342" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"Un diagrama de flectores en equilibrio que forma un mecanismo, pero supera Mp en alguna sección, da…"</span><span class="op">,</span></span>
+<span id="cb11-343"><a href="#cb11-343" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"la carga de colapso exacta"</span><span class="op">,</span> <span class="st">"una cota inferior"</span><span class="op">,</span> <span class="st">"una cota superior"</span><span class="op">,</span> <span class="st">"la carga de primera plastificación"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb11-344"><a href="#cb11-344" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cumple equilibrio y mecanismo, pero no plastificación: cota superior (teorema cinemático)."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb12" data-startfrom="349" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 348;"><span id="cb12-349"><a href="#cb12-349" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"En una viga biempotrada con carga repartida, la carga de colapso es…"</span><span class="op">,</span></span>
+<span id="cb12-350"><a href="#cb12-350" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"igual a la de primera plastificación"</span><span class="op">,</span> <span class="st">"16Mp/L², mayor que la de primera plastificación (12Me/L²)"</span><span class="op">,</span> <span class="st">"8Mp/L²"</span><span class="op">,</span> <span class="st">"12Mp/L²"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb12-351"><a href="#cb12-351" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Tras plastificar los empotramientos, la viga aún resiste hasta que se forma la rótula de centro de vano."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb13" data-startfrom="356" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 355;"><span id="cb13-356"><a href="#cb13-356" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"¿Qué clase de sección del Eurocódigo 3 permite formar rótulas plásticas con capacidad de giro suficiente?"</span><span class="op">,</span></span>
+<span id="cb13-357"><a href="#cb13-357" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"Clase 1"</span><span class="op">,</span> <span class="st">"Clase 2"</span><span class="op">,</span> <span class="st">"Clase 3"</span><span class="op">,</span> <span class="st">"Clase 4"</span>]<span class="op">,</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb13-358"><a href="#cb13-358" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Las de clase 2 alcanzan Mp, pero su capacidad de giro es limitada."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb14" data-startfrom="363" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 362;"><span id="cb14-363"><a href="#cb14-363" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-12" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="para-saber-más" class="level2">
+<h2 class="anchored" data-anchor-id="para-saber-más">Para saber más</h2>
+<p>Rus (2008), capítulos 1 y 2, desarrolla el contraste elástico-plástico y los modelos de material. El tema 6 de Teoría de Estructuras de la UPV/EHU tiene un buen ejemplo de redistribución en celosías, que se retoma en el Tema 1. Todas las referencias están en la <a href="./bibliografia.html">bibliografía</a>.</p>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-caprani2010" class="csl-entry" role="listitem">
+Caprani, Colin. 2010. <span>«Structural Analysis III: Plastic Analysis»</span>. Apuntes de 3.º de Ingeniería Estructural. <a href="https://www.researchgate.net/publication/242526289_Plastic_Analysis_3rd_Year_Structural_Engineering">https://www.researchgate.net/publication/242526289_Plastic_Analysis_3rd_Year_Structural_Engineering</a>.
+</div>
+<div id="ref-ehu_tema6" class="csl-entry" role="listitem">
+Departamento de Ingeniería Mecánica, UPV/EHU. s.&nbsp;f. <span>«Teoría de Estructuras. Tema 6: Introducción al cálculo plástico»</span>. OpenCourseWare, Escuela Técnica Superior de Ingeniería de Bilbao. <a href="https://ocw.ehu.eus/mod/resource/view.php?id=31692">https://ocw.ehu.eus/mod/resource/view.php?id=31692</a>.
+</div>
+<div id="ref-en1993" class="csl-entry" role="listitem">
+<em>EN 1993-1-1. Eurocódigo 3: Proyecto de estructuras de acero. Parte 1-1: Reglas generales y reglas para edificios</em>. 2005. Comité Europeo de Normalización (CEN).
+</div>
+<div id="ref-rus2008" class="csl-entry" role="listitem">
+Rus Carlborg, Guillermo. 2008. <em>Cálculo plástico de estructuras de barras: teoría</em>. 3.ª ed. Departamento de Mecánica de Estructuras e Ingeniería Hidráulica, Universidad de Granada. <a href="https://www.ugr.es/~grus/docencia/ae/download/libro_plasticidad.pdf">https://www.ugr.es/~grus/docencia/ae/download/libro_plasticidad.pdf</a>.
+</div>
+<div id="ref-strobe" class="csl-entry" role="listitem">
+Steel Construction Institute. s.&nbsp;f. <span>«STROBE: Stronger Steels in the Built Environment. Webinar 2: Structural design of high strength steels»</span>. Proyecto RFCS 743504. <a href="https://steel-sci.com/assets/downloads/STROBE-Presentation-SS-Webinar-2.pdf">https://steel-sci.com/assets/downloads/STROBE-Presentation-SS-Webinar-2.pdf</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cGxlZ2FibGUsIGNyZWFyVGVzdH0gZnJvbSBcIi4vb2pzL2NvbXVuLmpzXCJcbmltcG9ydCB7bmMsIG50fSBmcm9tIFwiLi9vanMvZm9ybWF0by5qc1wiXG5pbXBvcnQge0NPTE9SfSBmcm9tIFwiLi9vanMvZGlidWpvLmpzXCJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgVyA9IDU2MCwgSCA9IDI3MCwgbSA9IDQ0O1xuICBjb25zdCBYID0gKGUpID0+IG0gKyBlICogKFcgLSAyICogbSksIFkgPSAocykgPT4gSCAtIG0gLSBzICogKEggLSAyICogbSk7XG4gIC8vIGN1cnZhIGVzcXVlbcOhdGljYSBlbiBjb29yZGVuYWRhcyBub3JtYWxpemFkYXMgKM61IGhhc3RhIDEsIM+DIGhhc3RhIDEpXG4gIGNvbnN0IHB0cyA9IFtbMCwgMF0sIFswLjA2LCAwLjYyXSwgWzAuMDY1LCAwLjY2XSwgWzAuMDcsIDAuNl0sIFswLjIsIDAuNl1dO1xuICBmb3IgKGxldCBpID0gMTsgaSA8PSAzMDsgaSsrKSB7IGNvbnN0IHQgPSBpIC8gMzA7IHB0cy5wdXNoKFswLjIgKyAwLjUgKiB0LCAwLjYgKyAwLjM1ICogTWF0aC5zaW4oKHQgKiBNYXRoLlBJKSAvIDIpXSk7IH1cbiAgZm9yIChsZXQgaSA9IDE7IGkgPD0gMTI7IGkrKykgeyBjb25zdCB0ID0gaSAvIDEyOyBwdHMucHVzaChbMC43ICsgMC4yICogdCwgMC45NSAtIDAuMiAqIHQgKiB0XSk7IH1cbiAgY29uc3QgZCA9IHB0cy5tYXAoKFtlLCBzXSwgaSkgPT4gYCR7aSA/IFwiTFwiIDogXCJNXCJ9JHtYKGUpLnRvRml4ZWQoMSl9LCR7WShzKS50b0ZpeGVkKDEpfWApLmpvaW4oXCIgXCIpO1xuICBjb25zdCBldHEgPSAoZSwgcywgdCwgZHggPSA2LCBkeSA9IC02KSA9PiBgPGNpcmNsZSBjeD1cIiR7WChlKX1cIiBjeT1cIiR7WShzKX1cIiByPVwiM1wiIGZpbGw9XCIke0NPTE9SLmxpbmVhfVwiLz48dGV4dCB4PVwiJHtYKGUpICsgZHh9XCIgeT1cIiR7WShzKSArIGR5fVwiIGZpbGw9XCIke0NPTE9SLmxpbmVhfVwiPiR7dH08L3RleHQ+YDtcbiAgcmV0dXJuIGh0bWxgPHN2ZyB2aWV3Qm94PVwiMCAwICR7V30gJHtIfVwiIHdpZHRoPVwiMTAwJVwiIHN0eWxlPVwibWF4LXdpZHRoOiR7V31weFwiIGZvbnQtZmFtaWx5PVwiU291cmNlIFNhbnMgMywgc2Fucy1zZXJpZlwiIGZvbnQtc2l6ZT1cIjEzXCI+XG4gICAgPHJlY3Qgd2lkdGg9XCIke1d9XCIgaGVpZ2h0PVwiJHtIfVwiIGZpbGw9XCIjZmZmXCIvPlxuICAgIDxsaW5lIHgxPVwiJHttfVwiIHkxPVwiJHtIIC0gbX1cIiB4Mj1cIiR7VyAtIG0gKyAxMH1cIiB5Mj1cIiR7SCAtIG19XCIgc3Ryb2tlPVwiJHtDT0xPUi5saW5lYX1cIi8+XG4gICAgPGxpbmUgeDE9XCIke219XCIgeTE9XCIke0ggLSBtfVwiIHgyPVwiJHttfVwiIHkyPVwiJHttIC0gMTR9XCIgc3Ryb2tlPVwiJHtDT0xPUi5saW5lYX1cIi8+XG4gICAgPHRleHQgeD1cIiR7VyAtIG0gKyAxMn1cIiB5PVwiJHtIIC0gbSArIDR9XCIgZmlsbD1cIiR7Q09MT1IubGluZWF9XCI+zrU8L3RleHQ+PHRleHQgeD1cIiR7bSAtIDR9XCIgeT1cIiR7bSAtIDE4fVwiIGZpbGw9XCIke0NPTE9SLmxpbmVhfVwiPs+DPC90ZXh0PlxuICAgIDxsaW5lIHgxPVwiJHttfVwiIHgyPVwiJHtYKDAuNyl9XCIgeTE9XCIke1koMC42KX1cIiB5Mj1cIiR7WSgwLjYpfVwiIHN0cm9rZT1cIiR7Q09MT1Iuc3VhdmV9XCIgc3Ryb2tlLWRhc2hhcnJheT1cIjMgM1wiLz5cbiAgICA8dGV4dCB4PVwiJHttIC0gNn1cIiB5PVwiJHtZKDAuNikgKyA0fVwiIHRleHQtYW5jaG9yPVwiZW5kXCIgZmlsbD1cIiR7Q09MT1IubGluZWF9XCI+z4NmPC90ZXh0PlxuICAgIDxsaW5lIHgxPVwiJHttfVwiIHgyPVwiJHtYKDAuNyl9XCIgeTE9XCIke1koMC45NSl9XCIgeTI9XCIke1koMC45NSl9XCIgc3Ryb2tlPVwiJHtDT0xPUi5zdWF2ZX1cIiBzdHJva2UtZGFzaGFycmF5PVwiMyAzXCIvPlxuICAgIDx0ZXh0IHg9XCIke20gLSA2fVwiIHk9XCIke1koMC45NSkgKyA0fVwiIHRleHQtYW5jaG9yPVwiZW5kXCIgZmlsbD1cIiR7Q09MT1IubGluZWF9XCI+z4N1PC90ZXh0PlxuICAgIDxwYXRoIGQ9XCIke2R9XCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCIke0NPTE9SLmNvbXB9XCIgc3Ryb2tlLXdpZHRoPVwiMi40XCIvPlxuICAgICR7ZXRxKDAsIDAsIFwiT1wiLCA2LCAxNCl9JHtldHEoMC4wNiwgMC42MiwgXCJBXCIsIC0xNCwgLTYpfSR7ZXRxKDAuMiwgMC42LCBcIkJcIiwgNCwgMTgpfSR7ZXRxKDAuNywgMC45NSwgXCJDXCIsIDAsIC04KX0ke2V0cSgwLjksIDAuNzUsIFwiRFwiLCA2LCA0KX1cbiAgICA8dGV4dCB4PVwiJHtYKDAuMSl9XCIgeT1cIiR7WSgwLjMpfVwiIGZpbGw9XCIke0NPTE9SLnN1YXZlfVwiPmVsw6FzdGljbzwvdGV4dD5cbiAgICA8dGV4dCB4PVwiJHtYKDAuMDgpfVwiIHk9XCIke1koMC41Mil9XCIgZmlsbD1cIiR7Q09MT1Iuc3VhdmV9XCI+Zmx1ZW5jaWE8L3RleHQ+XG4gICAgPHRleHQgeD1cIiR7WCgwLjM2KX1cIiB5PVwiJHtZKDAuNjIpfVwiIGZpbGw9XCIke0NPTE9SLnN1YXZlfVwiPmVuZHVyZWNpbWllbnRvPC90ZXh0PlxuICAgIDx0ZXh0IHg9XCIke1goMC43Nil9XCIgeT1cIiR7WSgwLjk4KX1cIiBmaWxsPVwiJHtDT0xPUi5zdWF2ZX1cIj5lc3RyaWNjacOzbjwvdGV4dD5cbiAgPC9zdmc+YDtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBtb2RlbG8gPSBJbnB1dHMucmFkaW8oW1wiRWzDoXN0aWNvLXBlcmZlY3RhbWVudGUgcGzDoXN0aWNvXCIsIFwiUsOtZ2lkby1wbMOhc3RpY29cIiwgXCJDb24gZW5kdXJlY2ltaWVudG8gbGluZWFsXCIsIFwiRWzDoXN0aWNvIGxpbmVhbFwiXSwge3ZhbHVlOiBcIkVsw6FzdGljby1wZXJmZWN0YW1lbnRlIHBsw6FzdGljb1wiLCBsYWJlbDogXCJNb2RlbG9cIn0pXG52aWV3b2YgZXBzTWF4ID0gSW5wdXRzLnJhbmdlKFswLCA4XSwge3N0ZXA6IDAuMSwgdmFsdWU6IDMsIGxhYmVsOiB0ZXhgXFx2YXJlcHNpbG9uX3tcXG1heH0vXFx2YXJlcHNpbG9uX2ZgfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgRXQgPSAwLjA4OyAgICAgICAgICAgICAgICAgIC8vIHBlbmRpZW50ZSBkZSBlbmR1cmVjaW1pZW50byByZWxhdGl2YSAoRXQvRSlcbiAgY29uc3QgbGV5ID0gKGUpID0+IHtcbiAgICBpZiAobW9kZWxvID09PSBcIkVsw6FzdGljbyBsaW5lYWxcIikgcmV0dXJuIGU7XG4gICAgaWYgKG1vZGVsbyA9PT0gXCJSw61naWRvLXBsw6FzdGljb1wiKSByZXR1cm4gZSA+IDAgPyAxIDogMDtcbiAgICBpZiAobW9kZWxvID09PSBcIkNvbiBlbmR1cmVjaW1pZW50byBsaW5lYWxcIikgcmV0dXJuIGUgPD0gMSA/IGUgOiAxICsgRXQgKiAoZSAtIDEpO1xuICAgIHJldHVybiBNYXRoLm1pbihlLCAxKTtcbiAgfTtcbiAgY29uc3QgY2FyZ2EgPSBkMy5yYW5nZSgwLCBlcHNNYXggKyAxZS05LCAwLjAyKS5tYXAoKGUpID0+ICh7ZSwgczogbGV5KGUpLCB0cmFtbzogXCJjYXJnYVwifSkpO1xuICBpZiAobW9kZWxvID09PSBcIlLDrWdpZG8tcGzDoXN0aWNvXCIgJiYgZXBzTWF4ID4gMCkgY2FyZ2EudW5zaGlmdCh7ZTogMCwgczogMCwgdHJhbW86IFwiY2FyZ2FcIn0sIHtlOiAwLCBzOiAxLCB0cmFtbzogXCJjYXJnYVwifSk7XG4gIGNvbnN0IHNNYXggPSBsZXkoZXBzTWF4KTtcbiAgY29uc3QgZWxhc3RpY28gPSBtb2RlbG8gIT09IFwiUsOtZ2lkby1wbMOhc3RpY29cIjtcbiAgY29uc3QgZXAgPSBlbGFzdGljbyA/IGVwc01heCAtIHNNYXggOiBlcHNNYXg7ICAgICAgIC8vIGRlZm9ybWFjacOzbiBwZXJtYW5lbnRlIGFsIGRlc2NhcmdhclxuICBjb25zdCBkZXNjYXJnYSA9IGVwc01heCA+IDAgPyBbe2U6IGVwc01heCwgczogc01heH0sIHtlOiBlcCwgczogMH1dIDogW107XG4gIGNvbnN0IGZpZyA9IFBsb3QucGxvdCh7XG4gICAgd2lkdGg6IDU2MCwgaGVpZ2h0OiAzMDAsIG1hcmdpbkxlZnQ6IDUwLFxuICAgIHg6IHtsYWJlbDogXCLOtS/OtWZcIiwgZG9tYWluOiBbMCwgOC41XX0sIHk6IHtsYWJlbDogXCLPgy/Pg2ZcIiwgZG9tYWluOiBbMCwgMS42XX0sXG4gICAgbWFya3M6IFtcbiAgICAgIFBsb3QucnVsZVkoWzBdKSwgUGxvdC5ydWxlWChbMF0pLFxuICAgICAgUGxvdC5ydWxlWShbMV0sIHtzdHJva2U6IENPTE9SLnN1YXZlLCBzdHJva2VEYXNoYXJyYXk6IFwiMyAzXCJ9KSxcbiAgICAgIFBsb3QubGluZShkMy5yYW5nZSgwLCA4LjUsIDAuMDIpLm1hcCgoZSkgPT4gKHtlLCBzOiBsZXkoZSl9KSksIHt4OiBcImVcIiwgeTogXCJzXCIsIHN0cm9rZTogXCIjYzlkNGRmXCIsIHN0cm9rZVdpZHRoOiAxLjV9KSxcbiAgICAgIFBsb3QubGluZShjYXJnYSwge3g6IFwiZVwiLCB5OiBcInNcIiwgc3Ryb2tlOiBDT0xPUi5jb21wLCBzdHJva2VXaWR0aDogMi42fSksXG4gICAgICBQbG90LmxpbmUoZGVzY2FyZ2EsIHt4OiBcImVcIiwgeTogXCJzXCIsIHN0cm9rZTogQ09MT1IudHJhYywgc3Ryb2tlV2lkdGg6IDIuMiwgc3Ryb2tlRGFzaGFycmF5OiBcIjYgNFwifSksXG4gICAgICBQbG90LmRvdChkZXNjYXJnYS5zbGljZSgwLCAxKSwge3g6IFwiZVwiLCB5OiBcInNcIiwgZmlsbDogQ09MT1IudHJhYywgcjogNX0pLFxuICAgICAgUGxvdC5kb3QoZGVzY2FyZ2Euc2xpY2UoMSksIHt4OiBcImVcIiwgeTogXCJzXCIsIGZpbGw6IENPTE9SLnRyYWMsIHI6IDR9KVxuICAgIF1cbiAgfSk7XG4gIHJldHVybiBodG1sYDxkaXY+JHtmaWd9PHA+VGVuc2nDs24gYWxjYW56YWRhOiA8Yj7PgyA9ICR7bmMoc01heCwgMil9wrfPg2Y8L2I+LiBBbCBkZXNjYXJnYXIgcXVlZGEgdW5hIGRlZm9ybWFjacOzbiBwZXJtYW5lbnRlIDxiPs61cCA9ICR7bmMoZXAsIDIpfcK3zrVmPC9iPiR7ZWxhc3RpY28gPyBgIHkgc2UgcmVjdXBlcmFuICR7bmMoZXBzTWF4IC0gZXAsIDIpfcK3zrVmIChsYSBwYXJ0ZSBlbMOhc3RpY2EpYCA6IFwiXCJ9LjwvcD48L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdCA9IGNyZWFyVGVzdCg2KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSgxLCBcIkVuIGVsIG1vZGVsbyBlbMOhc3RpY28tcGVyZmVjdGFtZW50ZSBwbMOhc3RpY28sIGFsIHN1cGVyYXIgzrVm4oCmXCIsXG4gIFtcImxhIHRlbnNpw7NuIHNpZ3VlIGNyZWNpZW5kbyBjb24gcGVuZGllbnRlIEVcIiwgXCJsYSBkZWZvcm1hY2nDs24gY3JlY2UgYSB0ZW5zacOzbiBjb25zdGFudGUgz4NmXCIsIFwiZWwgbWF0ZXJpYWwgcm9tcGVcIiwgXCJsYSB0ZW5zacOzbiBiYWphIGEgY2Vyb1wiXSwgMSxcbiAgXCJFcyBlbCBlc2NhbMOzbiBkZSBmbHVlbmNpYSBpZGVhbGl6YWRvOiBkZWZvcm1hY2nDs24gYSB0ZW5zacOzbiBjb25zdGFudGUuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDIsIFwiRWwgbW9kZWxvIHLDrWdpZG8tcGzDoXN0aWNvIGRlc3ByZWNpYeKAplwiLFxuICBbXCJsYSBmbHVlbmNpYVwiLCBcImxhcyBkZWZvcm1hY2lvbmVzIGVsw6FzdGljYXNcIiwgXCJlbCBlcXVpbGlicmlvXCIsIFwiZWwgZW5kdXJlY2ltaWVudG8geSBsYSBmbHVlbmNpYVwiXSwgMSxcbiAgXCJCYXN0YSBwYXJhIGNhbGN1bGFyIGNhcmdhcyBkZSBjb2xhcHNvLCBxdWUgbm8gZGVwZW5kZW4gZGUgbGEgcmlnaWRlei5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoMywgXCJFbiByw6lnaW1lbiBwbMOhc3RpY28sIGVsIHByaW5jaXBpbyBkZSBzdXBlcnBvc2ljacOzbuKAplwiLFxuICBbXCJlcyB2w6FsaWRvIHNpZW1wcmVcIiwgXCJzb2xvIHZhbGUgcGFyYSBjYXJnYXMgcHVudHVhbGVzXCIsIFwibm8gZXMgYXBsaWNhYmxlXCIsIFwic29sbyB2YWxlIGVuIHZpZ2FzIGlzb3N0w6F0aWNhc1wiXSwgMixcbiAgXCJMYSByZWxhY2nDs24gdGVuc2nDs24tZGVmb3JtYWNpw7NuIGRlamEgZGUgc2VyIGxpbmVhbCB5IGVsIHJlc3VsdGFkbyBkZXBlbmRlIGRlbCBjYW1pbm8gZGUgY2FyZ2EuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTkiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDQsIFwiVW4gZGlhZ3JhbWEgZGUgZmxlY3RvcmVzIGVuIGVxdWlsaWJyaW8gcXVlIGZvcm1hIHVuIG1lY2FuaXNtbywgcGVybyBzdXBlcmEgTXAgZW4gYWxndW5hIHNlY2Npw7NuLCBkYeKAplwiLFxuICBbXCJsYSBjYXJnYSBkZSBjb2xhcHNvIGV4YWN0YVwiLCBcInVuYSBjb3RhIGluZmVyaW9yXCIsIFwidW5hIGNvdGEgc3VwZXJpb3JcIiwgXCJsYSBjYXJnYSBkZSBwcmltZXJhIHBsYXN0aWZpY2FjacOzblwiXSwgMixcbiAgXCJDdW1wbGUgZXF1aWxpYnJpbyB5IG1lY2FuaXNtbywgcGVybyBubyBwbGFzdGlmaWNhY2nDs246IGNvdGEgc3VwZXJpb3IgKHRlb3JlbWEgY2luZW3DoXRpY28pLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoNSwgXCJFbiB1bmEgdmlnYSBiaWVtcG90cmFkYSBjb24gY2FyZ2EgcmVwYXJ0aWRhLCBsYSBjYXJnYSBkZSBjb2xhcHNvIGVz4oCmXCIsXG4gIFtcImlndWFsIGEgbGEgZGUgcHJpbWVyYSBwbGFzdGlmaWNhY2nDs25cIiwgXCIxNk1wL0zCsiwgbWF5b3IgcXVlIGxhIGRlIHByaW1lcmEgcGxhc3RpZmljYWNpw7NuICgxMk1lL0zCsilcIiwgXCI4TXAvTMKyXCIsIFwiMTJNcC9MwrJcIl0sIDEsXG4gIFwiVHJhcyBwbGFzdGlmaWNhciBsb3MgZW1wb3RyYW1pZW50b3MsIGxhIHZpZ2EgYcO6biByZXNpc3RlIGhhc3RhIHF1ZSBzZSBmb3JtYSBsYSByw7N0dWxhIGRlIGNlbnRybyBkZSB2YW5vLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoNiwgXCLCv1F1w6kgY2xhc2UgZGUgc2VjY2nDs24gZGVsIEV1cm9jw7NkaWdvIDMgcGVybWl0ZSBmb3JtYXIgcsOzdHVsYXMgcGzDoXN0aWNhcyBjb24gY2FwYWNpZGFkIGRlIGdpcm8gc3VmaWNpZW50ZT9cIixcbiAgW1wiQ2xhc2UgMVwiLCBcIkNsYXNlIDJcIiwgXCJDbGFzZSAzXCIsIFwiQ2xhc2UgNFwiXSwgMCxcbiAgXCJMYXMgZGUgY2xhc2UgMiBhbGNhbnphbiBNcCwgcGVybyBzdSBjYXBhY2lkYWQgZGUgZ2lybyBlcyBsaW1pdGFkYS5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0Lm1hcmNhZG9yKClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbW9kZWxvJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2Vwc01heCcpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/me1lopig\.github\.io\/ACDECI\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Ampliación de Cálculo de Estructuras y Construcciones Industriales">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ampliación de Cálculo de Estructuras y Construcciones Industriales</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./tema1.html" class="pagination-link" aria-label="Tema 1. Tracción y compresión simples">
+        <span class="nav-page-text">Tema 1. Tracción y compresión simples</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Germán López Pineda · Ampliación de Cálculo de Estructuras y Construcciones Industriales</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,97 @@
+project:
+  type: website
+  # Se renderiza en una carpeta oculta y publicar.sh copia el resultado a ACDECI/.
+  # (Las carpetas que empiezan por punto no las recoge el sitemap de generar.py.)
+  output-dir: .site
+  render:
+    - index.qmd
+    - introduccion.qmd
+    - tema1.qmd
+    - tema2.qmd
+    - tema3.qmd
+    - tema4.qmd
+    - tema5.qmd
+    - prontuario.qmd
+    - bibliografia.qmd
+  resources:
+    - ojs/*
+    - assets/img/*
+
+lang: es
+bibliography: referencias.bib
+reference-section-title: "Referencias"
+link-citations: true
+
+execute:
+  freeze: auto        # el código Python solo se vuelve a ejecutar si cambia el .qmd
+
+website:
+  title: "Ampliación de Cálculo de Estructuras"
+  site-url: https://me1lopig.github.io/ACDECI/
+  description: "Apuntes interactivos de cálculo plástico de secciones y vigas: flexión pura, simple y compuesta, rótulas plásticas y mecanismos de colapso, con código en Python y cuestionarios resueltos."
+  favicon: assets/img/favicon.svg
+  page-navigation: true
+  reader-mode: true
+  search:
+    location: navbar
+    type: textbox
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - text: "Temas"
+        menu:
+          - href: introduccion.qmd
+            text: "Introducción al cálculo plástico"
+          - href: tema1.qmd
+            text: "1 · Tracción y compresión simples"
+          - href: tema2.qmd
+            text: "2 · Flexión pura"
+          - href: tema3.qmd
+            text: "3 · Flexión simple"
+          - href: tema4.qmd
+            text: "4 · Flexión y compresión compuestas"
+          - href: tema5.qmd
+            text: "5 · Vigas: rótulas y mecanismos"
+      - href: prontuario.qmd
+        text: Prontuario
+      - href: bibliografia.qmd
+        text: Bibliografía
+    right:
+      - icon: github
+        href: https://github.com/me1lopig/me1lopig.github.io/tree/main/ACDECI
+        aria-label: Código fuente
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - introduccion.qmd
+      - section: "Temas"
+        contents:
+          - tema1.qmd
+          - tema2.qmd
+          - tema3.qmd
+          - tema4.qmd
+          - tema5.qmd
+      - prontuario.qmd
+      - bibliografia.qmd
+  page-footer:
+    left: "© Germán López Pineda · Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+    right: "Hecho con [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilos.scss]
+      dark: [darkly, estilos.scss, estilos-oscuro.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "En este tema"
+    number-sections: false
+    code-copy: true
+    code-tools: false
+    code-fold: false
+    html-math-method: mathjax
+    fig-cap-location: bottom
+    smooth-scroll: true
+    link-external-newwindow: true

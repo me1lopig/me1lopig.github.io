@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Rótula plástica, teoremas del cálculo plástico, método estático y método de los trabajos virtuales, cargas de colapso de vigas de un vano y vigas continuas.">
+
+<title>Tema 5. Vigas: rótulas plásticas y mecanismos – Ampliación de Cálculo de Estructuras</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./prontuario.html" rel="next">
+<link href="./tema4.html" rel="prev">
+<link href="./assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1e78dca5937e14cc9f204555d43c9bef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8443fa716851f710ee895c45d43ddcc7.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Ampliación de Cálculo de Estructuras</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-temas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Temas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-temas">    
+        <li>
+    <a class="dropdown-item" href="./introduccion.html">
+ <span class="dropdown-text">Introducción al cálculo plástico</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema1.html">
+ <span class="dropdown-text">1 · Tracción y compresión simples</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema2.html">
+ <span class="dropdown-text">2 · Flexión pura</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Flexión simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema4.html">
+ <span class="dropdown-text">4 · Flexión y compresión compuestas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema5.html">
+ <span class="dropdown-text">5 · Vigas: rótulas y mecanismos</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./prontuario.html"> 
+<span class="menu-text">Prontuario</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./bibliografia.html"> 
+<span class="menu-text">Bibliografía</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1lopig/me1lopig.github.io/tree/main/ACDECI"> <i class="bi bi-github" role="img" aria-label="Código fuente">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema5.html">Tema 5. Vigas: rótulas plásticas y mecanismos</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ampliación de Cálculo de Estructuras y Construcciones Industriales</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción al cálculo plástico</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Temas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 1. Tracción y compresión simples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 2. Flexión pura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 3. Flexión simple</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 4. Flexión y compresión compuestas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Tema 5. Vigas: rótulas plásticas y mecanismos</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./prontuario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prontuario</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografía</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En este tema</h2>
+   
+  <ul>
+  <li><a href="#la-rótula-plástica" id="toc-la-rótula-plástica" class="nav-link active" data-scroll-target="#la-rótula-plástica">5.1 La rótula plástica</a></li>
+  <li><a href="#fundamentos" id="toc-fundamentos" class="nav-link" data-scroll-target="#fundamentos">5.2 Fundamentos</a></li>
+  <li><a href="#teoremas-del-cálculo-plástico" id="toc-teoremas-del-cálculo-plástico" class="nav-link" data-scroll-target="#teoremas-del-cálculo-plástico">5.3 Teoremas del cálculo plástico</a></li>
+  <li><a href="#datos-para-los-métodos-de-equilibrio-y-de-trabajos-virtuales" id="toc-datos-para-los-métodos-de-equilibrio-y-de-trabajos-virtuales" class="nav-link" data-scroll-target="#datos-para-los-métodos-de-equilibrio-y-de-trabajos-virtuales">5.4 Datos para los métodos de equilibrio y de trabajos virtuales</a></li>
+  <li><a href="#método-estático-de-equilibrio" id="toc-método-estático-de-equilibrio" class="nav-link" data-scroll-target="#método-estático-de-equilibrio">5.5 Método estático (de equilibrio)</a></li>
+  <li><a href="#método-de-los-trabajos-virtuales-cinemático" id="toc-método-de-los-trabajos-virtuales-cinemático" class="nav-link" data-scroll-target="#método-de-los-trabajos-virtuales-cinemático">5.6 Método de los trabajos virtuales (cinemático)</a></li>
+  <li><a href="#vigas-de-un-vano" id="toc-vigas-de-un-vano" class="nav-link" data-scroll-target="#vigas-de-un-vano">5.7 Vigas de un vano</a></li>
+  <li><a href="#vigas-de-varios-vanos" id="toc-vigas-de-varios-vanos" class="nav-link" data-scroll-target="#vigas-de-varios-vanos">5.8 Vigas de varios vanos</a></li>
+  <li><a href="#cálculo-con-código" id="toc-cálculo-con-código" class="nav-link" data-scroll-target="#cálculo-con-código">Cálculo con código</a></li>
+  <li><a href="#cuestionario-resuelto" id="toc-cuestionario-resuelto" class="nav-link" data-scroll-target="#cuestionario-resuelto">Cuestionario resuelto</a></li>
+  <li><a href="#ejercicios-con-datos-aleatorios" id="toc-ejercicios-con-datos-aleatorios" class="nav-link" data-scroll-target="#ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</a></li>
+  <li><a href="#test-de-autoevaluación" id="toc-test-de-autoevaluación" class="nav-link" data-scroll-target="#test-de-autoevaluación">Test de autoevaluación</a></li>
+  <li><a href="#para-saber-más" id="toc-para-saber-más" class="nav-link" data-scroll-target="#para-saber-más">Para saber más</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema5.html">Tema 5. Vigas: rótulas plásticas y mecanismos</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Tema 5. Vigas: rótulas plásticas y mecanismos</h1>
+<p class="subtitle lead">Ampliación de Cálculo de Estructuras y Construcciones Industriales</p>
+</div>
+
+<div>
+  <div class="description">
+    Rótula plástica, teoremas del cálculo plástico, método estático y método de los trabajos virtuales, cargas de colapso de vigas de un vano y vigas continuas.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell hidden">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="11" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 10;"><span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {plegable<span class="op">,</span> crearTest<span class="op">,</span> botonContador} <span class="im">from</span> <span class="st">"./ojs/comun.js"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {nc<span class="op">,</span> nt<span class="op">,</span> ok} <span class="im">from</span> <span class="st">"./ojs/formato.js"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {COLOR<span class="op">,</span> dibujoViga} <span class="im">from</span> <span class="st">"./ojs/dibujo.js"</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {APOYOS<span class="op">,</span> analisisPlastico<span class="op">,</span> analisisElastico<span class="op">,</span> vigaContinua} <span class="im">from</span> <span class="st">"./ojs/vigas.js"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {ejercicioViga} <span class="im">from</span> <span class="st">"./ojs/ejercicios.js"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Qué vas a aprender en este tema
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cómo pasar de la sección a la estructura. Cuando una sección alcanza <span class="math inline">\(M_p\)</span> se forma una <strong>rótula plástica</strong>; con suficientes rótulas, la viga se convierte en un <strong>mecanismo</strong> y colapsa. Verás los teoremas que garantizan que el método es correcto y los dos métodos de cálculo, el <strong>estático</strong> y el de los <strong>trabajos virtuales</strong>, aplicados a vigas de uno y de varios vanos.</p>
+</div>
+</div>
+<section id="la-rótula-plástica" class="level2">
+<h2 class="anchored" data-anchor-id="la-rótula-plástica">5.1 La rótula plástica</h2>
+<p>En el Tema 2 se vio que, cuando el momento se acerca a <span class="math inline">\(M_p\)</span>, la curvatura de la sección crece sin límite. En una viga, la zona plastificada es corta y concentra casi todo el giro. Se idealiza como una <strong>rótula plástica</strong>: una sección que gira libremente mientras transmite un momento constante <span class="math inline">\(M_p\)</span> <span class="citation" data-cites="rus2008">(<a href="#ref-rus2008" role="doc-biblioref">Rus Carlborg 2008</a>)</span>.</p>
+<p>Se diferencia de una articulación real en dos cosas:</p>
+<ul>
+<li>Transmite un momento, <span class="math inline">\(M_p\)</span>, en lugar de cero.</li>
+<li>Solo gira en el sentido del momento que la ha formado. Si el momento disminuye, la sección se descarga elásticamente y la rótula «se cierra».</li>
+</ul>
+<p>La zona plastificada tiene una longitud finita. En una viga biapoyada de sección rectangular con una carga puntual en el centro, la plastificación ocupa el tercio central de la luz cuando se alcanza <span class="math inline">\(M_p\)</span> en el centro <span class="citation" data-cites="caprani2010">(<a href="#ref-caprani2010" role="doc-biblioref">Caprani 2010</a>)</span>. Con un coeficiente de forma menor (doble T), la zona es más corta y la idealización, mejor.</p>
+</section>
+<section id="fundamentos" class="level2">
+<h2 class="anchored" data-anchor-id="fundamentos">5.2 Fundamentos</h2>
+<ul>
+<li>Las cargas que producen por primera vez una tensión igual a <span class="math inline">\(\sigma_f\)</span> se denominan <span class="math inline">\(P_e\)</span>, <span class="math inline">\(p_e\)</span> o <span class="math inline">\(M_e\)</span> (cargas puntuales, repartidas o momentos). Corresponden a la primera sección que alcanza <span class="math inline">\(M_e\)</span>.</li>
+<li>Las que forman las rótulas plásticas suficientes para agotar la viga se denominan <span class="math inline">\(P_p\)</span>, <span class="math inline">\(p_p\)</span> o <span class="math inline">\(M_p\)</span>.</li>
+<li>Una estructura formada por varias piezas enlazadas (por ejemplo, una viga de varios tramos) se considera <strong>agotada</strong> cuando una de sus piezas se agota, aunque las demás no lo estén.</li>
+<li>Para que una estructura se agote hacen falta, en general, tantas rótulas como <strong>reacciones hiperestáticas más una</strong> (<span class="math inline">\(h + 1\)</span>).</li>
+<li>Se desprecia el efecto del cortante.</li>
+<li>La solución es <strong>única</strong>.</li>
+<li>Si aumentan las cargas exteriores, lo hacen todas en la misma proporción (carga proporcional).</li>
+<li>Se define el <strong>coeficiente de carga</strong> como</li>
+</ul>
+<div class="ec-clave">
+<p><span class="math display">\[
+\nu_c = \frac{P_p}{P_e}
+\tag{5.1}
+\]</span></p>
+</div>
+<ul>
+<li>Las deformaciones en el instante del agotamiento son pequeñas.</li>
+<li>Las rótulas se forman en las secciones <strong>más solicitadas</strong>: empotramientos y puntos bajo cargas puntuales. Con carga repartida, en el punto de momento máximo del vano, que no se conoce de antemano.</li>
+<li>El <strong>orden</strong> en que se forman las rótulas se puede deducir con la Resistencia de Materiales, pero a los métodos plásticos les es <strong>indiferente</strong>.</li>
+</ul>
+<p>En una viga isostática, <span class="math inline">\(\nu_c\)</span> coincide con el coeficiente de forma <span class="math inline">\(\lambda\)</span>: basta una rótula y se forma donde aparece la primera plastificación. En una hiperestática, <span class="math inline">\(\nu_c &gt; \lambda\)</span>, porque además se aprovecha la <strong>redistribución</strong> de momentos (adaptación plástica) <span class="citation" data-cites="ehu_tema6">(<a href="#ref-ehu_tema6" role="doc-biblioref">Departamento de Ingeniería Mecánica, UPV/EHU, s.&nbsp;f.</a>)</span>.</p>
+</section>
+<section id="teoremas-del-cálculo-plástico" class="level2">
+<h2 class="anchored" data-anchor-id="teoremas-del-cálculo-plástico">5.3 Teoremas del cálculo plástico</h2>
+<p>En el colapso se cumplen tres condiciones (Introducción): <strong>equilibrio</strong>, <strong>mecanismo</strong> y <strong>plastificación</strong> (<span class="math inline">\(|M| \le M_p\)</span> en toda la viga). Los teoremas dicen qué se obtiene si solo se cumplen dos <span class="citation" data-cites="caprani2010 rus2008">(<a href="#ref-caprani2010" role="doc-biblioref">Caprani 2010</a>; <a href="#ref-rus2008" role="doc-biblioref">Rus Carlborg 2008</a>)</span>:</p>
+<div class="ec-clave">
+<ul>
+<li><strong>Teorema cinemático</strong> (de la cota superior): toda carga que, en equilibrio, forma un mecanismo es <strong>mayor o igual</strong> que la carga de colapso. La carga de colapso es la <strong>menor</strong> de todas las cargas de mecanismo.</li>
+<li><strong>Teorema estático</strong> (de la cota inferior): toda carga para la que existe una distribución de flectores en equilibrio que no supera <span class="math inline">\(M_p\)</span> en ninguna sección es <strong>menor o igual</strong> que la carga de colapso. La carga de colapso es la <strong>mayor</strong> de ellas.</li>
+<li><strong>Teorema de unicidad</strong>: si una carga cumple las tres condiciones, es la carga de colapso.</li>
+</ul>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Sobre los nombres de los teoremas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los textos no coinciden en cómo llamarlos. Las diapositivas llaman «teorema del máximo» al cinemático (da cargas <strong>máximas</strong>, cotas superiores) y «teorema del mínimo» al estático. Otros autores los nombran al revés, por la operación que lleva a la solución: la carga de colapso es el <strong>mínimo</strong> de las cinemáticas y el <strong>máximo</strong> de las estáticas <span class="citation" data-cites="rus2008">(<a href="#ref-rus2008" role="doc-biblioref">Rus Carlborg 2008</a>)</span>. Por eso aquí se usan los nombres <strong>cinemático</strong> y <strong>estático</strong>, que no tienen ambigüedad.</p>
+</div>
+</div>
+</section>
+<section id="datos-para-los-métodos-de-equilibrio-y-de-trabajos-virtuales" class="level2">
+<h2 class="anchored" data-anchor-id="datos-para-los-métodos-de-equilibrio-y-de-trabajos-virtuales">5.4 Datos para los métodos de equilibrio y de trabajos virtuales</h2>
+<p>Antes de aplicar cualquier método hay que contar:</p>
+<ul>
+<li><strong>nrp</strong>: número de <strong>posibles rótulas</strong> (secciones críticas): empotramientos y puntos bajo cargas puntuales.</li>
+<li><strong>nrc</strong>: número de rótulas del <strong>mecanismo de colapso</strong>, que es el número de reacciones hiperestáticas más uno.</li>
+<li>El número de <strong>posibles mecanismos</strong>, combinando las posibles rótulas en grupos de nrc:</li>
+</ul>
+<div class="ec-clave">
+<p><span class="math display">\[
+\text{n.º de posibles mecanismos} = \binom{\text{nrp}}{\text{nrc}}
+\tag{5.2}
+\]</span></p>
+</div>
+<p>No todas las combinaciones son mecanismos de verdad: algunas no dejan mover la viga o hacen que las cargas trabajen en contra. El interactivo 1 las muestra todas.</p>
+</section>
+<section id="método-estático-de-equilibrio" class="level2">
+<h2 class="anchored" data-anchor-id="método-estático-de-equilibrio">5.5 Método estático (de equilibrio)</h2>
+<p>Se basa en dos principios:</p>
+<ul>
+<li>La distribución de flectores en el colapso debe cumplir en cualquier sección <span class="math inline">\(-M_p \le M \le M_p\)</span>.</li>
+<li>Debe existir <strong>equilibrio estático</strong> entre los esfuerzos y las cargas exteriores.</li>
+</ul>
+<p>Pasos:</p>
+<ol type="1">
+<li>Identificar las secciones donde puede formarse una rótula plástica.</li>
+<li>Asignar a los flectores de esas secciones el valor <span class="math inline">\(\pm M_p\)</span>, con el signo que corresponda.</li>
+<li>Escribir los momentos en esas secciones en función de las reacciones y de las cargas exteriores.</li>
+<li>Eliminar las reacciones, de modo que queden solo los momentos y las cargas.</li>
+<li>Comprobar los posibles mecanismos: que la ley de flectores resultante no supere <span class="math inline">\(M_p\)</span> en ninguna sección.</li>
+</ol>
+<p>Una forma cómoda de hacerlo en vigas: la ley de flectores es la de la viga <strong>isostática</strong> (biapoyada) más la recta que une los momentos de los extremos. En el colapso, esa suma debe tocar <span class="math inline">\(\pm M_p\)</span> en las rótulas.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ejemplo: viga biempotrada con carga repartida por el método estático
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La ley isostática tiene un máximo <span class="math inline">\(q L^2/8\)</span> en el centro. Los momentos de empotramiento son iguales por simetría: <span class="math inline">\(M_A = M_B = -M_p\)</span>. En el centro, <span class="math inline">\(M_C = qL^2/8 - M_p\)</span>. Para que se forme la tercera rótula, <span class="math inline">\(M_C = +M_p\)</span>:</p>
+<p><span class="math display">\[
+\frac{q_p L^2}{8} - M_p = M_p \;\Rightarrow\; q_p = \frac{16\,M_p}{L^2}
+\]</span></p>
+<p>Comprobación: la ley <span class="math inline">\(M(x) = q_p x(L - x)/2 - M_p\)</span> va de <span class="math inline">\(-M_p\)</span> a <span class="math inline">\(+M_p\)</span> y no sale de ese intervalo ✓. Por unicidad, es la carga de colapso. La primera plastificación se produce en los empotramientos, con <span class="math inline">\(q_e = 12\,M_e/L^2\)</span>, así que <span class="math inline">\(\nu_c = \tfrac{16}{12}\lambda = 1{,}33\,\lambda\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="método-de-los-trabajos-virtuales-cinemático" class="level2">
+<h2 class="anchored" data-anchor-id="método-de-los-trabajos-virtuales-cinemático">5.6 Método de los trabajos virtuales (cinemático)</h2>
+<p>Se trata de obtener la carga <span class="math inline">\(P\)</span> que produce la aparición de un mecanismo a partir de la igualdad de trabajos en un desplazamiento virtual del mecanismo:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\sum M_i\,\theta_i = \sum P_i\,\rho_i
+\tag{5.3}
+\]</span></p>
+</div>
+<ul>
+<li><span class="math inline">\(M_i\,\theta_i\)</span> es el trabajo de los momentos en las rótulas plásticas, con <span class="math inline">\(M_i = M_p\)</span> y <span class="math inline">\(\theta_i\)</span> el giro de cada rótula. Es siempre positivo, porque el momento se opone al giro.</li>
+<li><span class="math inline">\(P_i\,\rho_i\)</span> es el trabajo de las cargas exteriores en sus desplazamientos <span class="math inline">\(\rho_i\)</span>.</li>
+</ul>
+<p>Con una carga <strong>repartida</strong> uniforme <span class="math inline">\(p\)</span>, su trabajo es <span class="math inline">\(p\)</span> por el <strong>área</strong> comprendida entre el mecanismo, la viga sin deformar y los extremos de la carga.</p>
+<p>Por el teorema cinemático, calculadas las cargas de todos los mecanismos posibles, la solución es la <strong>menor</strong>. El procedimiento es rápido si hay pocos mecanismos y se puede combinar con el método estático para comprobar la solución. Las cargas de agotamiento más bajas se obtienen cuando el <strong>trabajo de las cargas exteriores es grande</strong> y el <strong>trabajo en las rótulas es pequeño</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ejemplo: viga empotrada-apoyada con carga repartida
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Empotrada en A y apoyada en B, con una rótula en el empotramiento y otra en el vano a una distancia <span class="math inline">\(x\)</span> de A, desconocida. Si la rótula del vano baja <span class="math inline">\(\delta\)</span>, los tramos giran <span class="math inline">\(\theta_1 = \delta/x\)</span> y <span class="math inline">\(\theta_2 = \delta/(L - x)\)</span>.</p>
+<ul>
+<li>Trabajo en las rótulas: en A gira <span class="math inline">\(\theta_1\)</span> y en el vano <span class="math inline">\(\theta_1 + \theta_2\)</span>, así que <span class="math inline">\(W_i = M_p(2\theta_1 + \theta_2)\)</span>.</li>
+<li>Trabajo de la carga: <span class="math inline">\(p\)</span> por el área del triángulo de altura <span class="math inline">\(\delta\)</span> y base <span class="math inline">\(L\)</span>, <span class="math inline">\(W_e = p\,L\,\delta/2\)</span>.</li>
+</ul>
+<p><span class="math display">\[
+p(x) = \frac{2M_p}{L}\left(\frac{2}{x} + \frac{1}{L - x}\right)
+\]</span></p>
+<p>Es una carga de mecanismo para cada <span class="math inline">\(x\)</span>; la de colapso es la mínima. Derivando e igualando a cero, <span class="math inline">\(2(L - x)^2 = x^2\)</span>, de donde <span class="math inline">\(x = (2 - \sqrt2)L = 0{,}586\,L\)</span>:</p>
+<p><span class="math display">\[
+p_p = \frac{2(3 + 2\sqrt2)\,M_p}{L^2} = 11{,}66\,\frac{M_p}{L^2}
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="vigas-de-un-vano" class="level2">
+<h2 class="anchored" data-anchor-id="vigas-de-un-vano">5.7 Vigas de un vano</h2>
+<p>La tabla resume los casos básicos, con <span class="math inline">\(a\)</span> medida desde el extremo A (el empotrado si lo hay) y <span class="math inline">\(b = L - a\)</span>. Las cargas de colapso salen de (5.3). Las de primera plastificación, de la ley elástica con el momento máximo igual a <span class="math inline">\(M_e\)</span>.</p>
+<table class="table-striped caption-top table">
+<caption>Cargas de colapso y de primera plastificación de vigas de un vano</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Viga</th>
+<th>Carga</th>
+<th>Colapso <span class="math inline">\(P_p\)</span>, <span class="math inline">\(p_p\)</span></th>
+<th>Primera plastificación <span class="math inline">\(P_e\)</span>, <span class="math inline">\(p_e\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Biapoyada</td>
+<td><span class="math inline">\(P\)</span> en <span class="math inline">\(a\)</span></td>
+<td><span class="math inline">\(\dfrac{M_p L}{a\,b}\)</span></td>
+<td><span class="math inline">\(\dfrac{M_e L}{a\,b}\)</span></td>
+</tr>
+<tr class="even">
+<td>Biapoyada</td>
+<td>repartida</td>
+<td><span class="math inline">\(\dfrac{8M_p}{L^2}\)</span></td>
+<td><span class="math inline">\(\dfrac{8M_e}{L^2}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Empotrada-apoyada</td>
+<td><span class="math inline">\(P\)</span> en <span class="math inline">\(a\)</span></td>
+<td><span class="math inline">\(\dfrac{M_p\,(2L - a)}{a\,b}\)</span></td>
+<td><span class="math inline">\(\dfrac{2M_e L^2}{a\,(2L^2 - 3aL + a^2)}\)</span> si <span class="math inline">\(a \le (2 - \sqrt2)L\)</span>; <span class="math inline">\(\dfrac{2M_e L^3}{a^2 (3L - a)\,b}\)</span> si no</td>
+</tr>
+<tr class="even">
+<td>Empotrada-apoyada</td>
+<td>repartida</td>
+<td><span class="math inline">\(\dfrac{2(3 + 2\sqrt2)M_p}{L^2} = \dfrac{11{,}66\,M_p}{L^2}\)</span></td>
+<td><span class="math inline">\(\dfrac{8M_e}{L^2}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Biempotrada</td>
+<td><span class="math inline">\(P\)</span> en <span class="math inline">\(a\)</span> (<span class="math inline">\(a \le b\)</span>)</td>
+<td><span class="math inline">\(\dfrac{2M_p L}{a\,b}\)</span></td>
+<td><span class="math inline">\(\dfrac{M_e L^2}{a\,b^2}\)</span></td>
+</tr>
+<tr class="even">
+<td>Biempotrada</td>
+<td>repartida</td>
+<td><span class="math inline">\(\dfrac{16M_p}{L^2}\)</span></td>
+<td><span class="math inline">\(\dfrac{12M_e}{L^2}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Ménsula</td>
+<td><span class="math inline">\(P\)</span> en <span class="math inline">\(a\)</span></td>
+<td><span class="math inline">\(\dfrac{M_p}{a}\)</span></td>
+<td><span class="math inline">\(\dfrac{M_e}{a}\)</span></td>
+</tr>
+<tr class="even">
+<td>Ménsula</td>
+<td>repartida</td>
+<td><span class="math inline">\(\dfrac{2M_p}{L^2}\)</span></td>
+<td><span class="math inline">\(\dfrac{2M_e}{L^2}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 1 · Mecanismos de colapso de una viga de un vano</p>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="181" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 180;"><span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a>viewof vg <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>  <span class="dt">apoyo</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(APOYOS)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"biempotrada"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> (k) <span class="kw">=&gt;</span> APOYOS[k]<span class="op">.</span><span class="at">nombre</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Apoyos"</span>})<span class="op">,</span></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>  <span class="dt">carga</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="st">"Una carga puntual"</span><span class="op">,</span> <span class="st">"Dos cargas puntuales iguales"</span><span class="op">,</span> <span class="st">"Carga repartida"</span><span class="op">,</span> <span class="st">"Puntual + repartida (qL = P)"</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"Dos cargas puntuales iguales"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Cargas"</span>})<span class="op">,</span></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a>  <span class="dt">a1</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.05</span><span class="op">,</span> <span class="fl">0.95</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">0.3</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`a_1/L`</span>})<span class="op">,</span></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>  <span class="dt">a2</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.05</span><span class="op">,</span> <span class="fl">0.95</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">0.7</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`a_2/L`</span>})<span class="op">,</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>  <span class="dt">lambda</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">2</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">1.14</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"λ = Mp/Me"</span>})</span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="192" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 191;"><span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> L <span class="op">=</span> <span class="dv">6</span><span class="op">,</span> Mp <span class="op">=</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> cargas <span class="op">=</span> vg<span class="op">.</span><span class="at">carga</span> <span class="op">===</span> <span class="st">"Una carga puntual"</span> <span class="op">?</span> [{<span class="dt">x</span><span class="op">:</span> vg<span class="op">.</span><span class="at">a1</span> <span class="op">*</span> L<span class="op">,</span> <span class="dt">P</span><span class="op">:</span> <span class="dv">1</span>}]</span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> vg<span class="op">.</span><span class="at">carga</span> <span class="op">===</span> <span class="st">"Dos cargas puntuales iguales"</span> <span class="op">?</span> [{<span class="dt">x</span><span class="op">:</span> vg<span class="op">.</span><span class="at">a1</span> <span class="op">*</span> L<span class="op">,</span> <span class="dt">P</span><span class="op">:</span> <span class="dv">1</span>}<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> vg<span class="op">.</span><span class="at">a2</span> <span class="op">*</span> L<span class="op">,</span> <span class="dt">P</span><span class="op">:</span> <span class="dv">1</span>}]<span class="op">.</span><span class="fu">filter</span>((c<span class="op">,</span> i<span class="op">,</span> a) <span class="kw">=&gt;</span> i <span class="op">===</span> <span class="dv">0</span> <span class="op">||</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(c<span class="op">.</span><span class="at">x</span> <span class="op">-</span> a[<span class="dv">0</span>]<span class="op">.</span><span class="at">x</span>) <span class="op">&gt;</span> <span class="fl">1e-9</span>)</span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> vg<span class="op">.</span><span class="at">carga</span> <span class="op">===</span> <span class="st">"Puntual + repartida (qL = P)"</span> <span class="op">?</span> [{<span class="dt">x</span><span class="op">:</span> vg<span class="op">.</span><span class="at">a1</span> <span class="op">*</span> L<span class="op">,</span> <span class="dt">P</span><span class="op">:</span> <span class="dv">1</span>}] <span class="op">:</span> []<span class="op">;</span></span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> q <span class="op">=</span> vg<span class="op">.</span><span class="at">carga</span><span class="op">.</span><span class="fu">includes</span>(<span class="st">"repartida"</span>) <span class="op">?</span> (vg<span class="op">.</span><span class="at">carga</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"Puntual"</span>) <span class="op">?</span> <span class="dv">1</span> <span class="op">/</span> L <span class="op">:</span> <span class="dv">1</span>) <span class="op">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> viga <span class="op">=</span> {L<span class="op">,</span> <span class="dt">apoyo</span><span class="op">:</span> vg<span class="op">.</span><span class="at">apoyo</span><span class="op">,</span> cargas<span class="op">,</span> q<span class="op">,</span> Mp<span class="op">,</span> <span class="dt">etiquetaQ</span><span class="op">:</span> vg<span class="op">.</span><span class="at">carga</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"Puntual"</span>) <span class="op">?</span> <span class="st">"q = P/L"</span> <span class="op">:</span> <span class="st">"q"</span>}<span class="op">;</span></span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> <span class="fu">analisisPlastico</span>(viga)<span class="op">;</span></span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> el <span class="op">=</span> <span class="fu">analisisElastico</span>(viga<span class="op">,</span> Mp <span class="op">/</span> vg<span class="op">.</span><span class="at">lambda</span>)<span class="op">;</span></span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> c <span class="op">=</span> r<span class="op">.</span><span class="at">colapso</span><span class="op">;</span></span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> unidad <span class="op">=</span> q <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> cargas<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"Mp/L²"</span> <span class="op">:</span> <span class="st">"Mp/L"</span><span class="op">;</span></span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fac <span class="op">=</span> q <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> cargas<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> L <span class="op">*</span> L <span class="op">/</span> Mp <span class="op">:</span> L <span class="op">/</span> Mp<span class="op">;</span></span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> filas <span class="op">=</span> r<span class="op">.</span><span class="at">mecanismos</span><span class="op">.</span><span class="fu">map</span>((m) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;tr class="</span><span class="sc">${</span>m <span class="op">===</span> c <span class="op">?</span> <span class="st">"colapso"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">"&gt;&lt;td&gt;</span><span class="sc">${</span>m<span class="op">.</span><span class="at">etiquetas</span><span class="op">.</span><span class="fu">join</span>(<span class="st">" – "</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(m<span class="op">.</span><span class="at">lambda</span> <span class="op">*</span> fac<span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(m<span class="op">.</span><span class="at">estatica</span><span class="op">.</span><span class="at">maxRel</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>m<span class="op">.</span><span class="at">estatica</span><span class="op">.</span><span class="at">cumple</span> <span class="op">?</span> <span class="st">"cumple (colapso)"</span> <span class="op">:</span> <span class="st">"supera Mp"</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="op">;</span></span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;</span><span class="sc">${</span><span class="fu">html</span>([<span class="fu">dibujoViga</span>(viga<span class="op">,</span> c<span class="op">,</span> c<span class="op">.</span><span class="at">estatica</span>)])<span class="sc">}</span></span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Posibles rótulas (nrp) = </span><span class="sc">${</span>r<span class="op">.</span><span class="at">nrp</span><span class="sc">}</span><span class="vs"> · rótulas del mecanismo (nrc = h + 1) = </span><span class="sc">${</span>r<span class="op">.</span><span class="at">nrc</span><span class="sc">}</span><span class="vs"> · combinaciones C(</span><span class="sc">${</span>r<span class="op">.</span><span class="at">nrp</span><span class="sc">}</span><span class="vs">,</span><span class="sc">${</span>r<span class="op">.</span><span class="at">nrc</span><span class="sc">}</span><span class="vs">) = </span><span class="sc">${</span>r<span class="op">.</span><span class="at">posibles</span><span class="sc">}${</span>q <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">" (más las de rótula de posición variable en el vano)"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/p&gt;</span></span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;table class="tabla-res"&gt;&lt;tr&gt;&lt;th&gt;Rótulas&lt;/th&gt;&lt;th&gt;Carga de mecanismo (</span><span class="sc">${</span>unidad<span class="sc">}</span><span class="vs">)&lt;/th&gt;&lt;th&gt;máx |M|/Mp&lt;/th&gt;&lt;th&gt;Comprobación estática&lt;/th&gt;&lt;/tr&gt;</span><span class="sc">${</span>filas<span class="sc">}</span><span class="vs">&lt;/table&gt;</span></span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Carga de colapso: &lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(c<span class="op">.</span><span class="at">lambda</span> <span class="op">*</span> fac<span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>unidad<span class="sc">}</span><span class="vs">&lt;/b&gt; · primera plastificación (en x = </span><span class="sc">${</span><span class="fu">nc</span>(el<span class="op">.</span><span class="at">xMax</span> <span class="op">/</span> L<span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">L): </span><span class="sc">${</span><span class="fu">nc</span>(el<span class="op">.</span><span class="at">lambdaE</span> <span class="op">*</span> fac<span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>unidad<span class="sc">}</span><span class="vs"> · coeficiente de carga ν&lt;sub&gt;c&lt;/sub&gt; = P&lt;sub&gt;p&lt;/sub&gt;/P&lt;sub&gt;e&lt;/sub&gt; = &lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(c<span class="op">.</span><span class="at">lambda</span> <span class="op">/</span> el<span class="op">.</span><span class="at">lambdaE</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; (λ = </span><span class="sc">${</span><span class="fu">nc</span>(vg<span class="op">.</span><span class="at">lambda</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">)&lt;/p&gt;</span></span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p class="nota-fuente"&gt;Las rótulas se dibujan con círculos sobre el mecanismo (línea discontinua). La ley de flectores es la del mecanismo de colapso: no supera ±Mp en ningún punto. Los demás mecanismos dan cargas mayores y leyes que superan Mp (teoremas cinemático y de unicidad).&lt;/p&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="vigas-de-varios-vanos" class="level2">
+<h2 class="anchored" data-anchor-id="vigas-de-varios-vanos">5.8 Vigas de varios vanos</h2>
+<ul>
+<li>Se acepta que la plastificación de <strong>un tramo</strong> basta para considerar agotada la estructura (mecanismo parcial).</li>
+<li>La viga se estudia <strong>tramo a tramo</strong>, sustituyendo el resto de la viga por un empotramiento en cada apoyo intermedio.</li>
+<li>El número de rótulas es independiente del número de tramos.</li>
+<li>Se supone que la plastificación se alcanza solo por flector: se desprecia el cortante.</li>
+<li>Si la rigidez (el <span class="math inline">\(M_p\)</span>) es distinta en varios tramos, la rótula del apoyo común se forma en el lado de <strong>menor</strong> <span class="math inline">\(M_p\)</span>.</li>
+<li>Como cada tramo se estudia por separado, lo dicho para las vigas de un vano vale para cada uno. Las rótulas no imponen compatibilidad entre tramos, así que el resultado no depende de asientos ni de efectos térmicos <span class="citation" data-cites="rus2008">(<a href="#ref-rus2008" role="doc-biblioref">Rus Carlborg 2008</a>)</span>.</li>
+</ul>
+<p>Para un tramo de luz <span class="math inline">\(L\)</span> con carga repartida, momento plástico <span class="math inline">\(M_s\)</span> en el vano y capacidades <span class="math inline">\(M_1\)</span> y <span class="math inline">\(M_2\)</span> en los apoyos (cero en un apoyo extremo articulado), la misma deducción del ejemplo anterior da:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\begin{aligned}
+p_p &amp;= \frac{2\left(\sqrt{M_1 + M_s} + \sqrt{M_s + M_2}\right)^2}{L^2}\\[4pt]
+x &amp;= \frac{L\sqrt{M_1 + M_s}}{\sqrt{M_1 + M_s} + \sqrt{M_s + M_2}}
+\end{aligned}
+\tag{5.4}
+\]</span></p>
+</div>
+<p>Con el mismo <span class="math inline">\(M_p\)</span> en todo, un vano <strong>interior</strong> colapsa con <span class="math inline">\(16\,M_p/L^2\)</span> y uno <strong>extremo</strong> con <span class="math inline">\(11{,}66\,M_p/L^2\)</span>: los vanos extremos mandan. Para igualarlos, la luz de los vanos extremos debería ser unas 0,85 veces la de los interiores <span class="citation" data-cites="caprani2010">(<a href="#ref-caprani2010" role="doc-biblioref">Caprani 2010</a>)</span>.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 2 · Viga continua con carga repartida</p>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="244" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 243;"><span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a>viewof vc <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb4-245"><a href="#cb4-245" aria-hidden="true" tabindex="-1"></a>  <span class="dt">n</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">2</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Vanos"</span>})<span class="op">,</span></span>
+<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a>  <span class="dt">r</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.6</span><span class="op">,</span> <span class="fl">1.2</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"L ext./L int."</span>})<span class="op">,</span></span>
+<span id="cb4-247"><a href="#cb4-247" aria-hidden="true" tabindex="-1"></a>  <span class="dt">m</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">2</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Mp ext./Mp int."</span>})</span>
+<span id="cb4-248"><a href="#cb4-248" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb5" data-startfrom="253" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 252;"><span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> Li <span class="op">=</span> <span class="dv">6</span><span class="op">;</span></span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> vanos <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(vc<span class="op">.</span><span class="at">n</span>)<span class="op">.</span><span class="fu">map</span>((i) <span class="kw">=&gt;</span> {</span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> extremo <span class="op">=</span> i <span class="op">===</span> <span class="dv">0</span> <span class="op">||</span> i <span class="op">===</span> vc<span class="op">.</span><span class="at">n</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">L</span><span class="op">:</span> extremo <span class="op">?</span> vc<span class="op">.</span><span class="at">r</span> <span class="op">*</span> Li <span class="op">:</span> Li<span class="op">,</span> <span class="dt">Mp</span><span class="op">:</span> extremo <span class="op">?</span> vc<span class="op">.</span><span class="at">m</span> <span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">q</span><span class="op">:</span> <span class="dv">1</span>}<span class="op">;</span></span>
+<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> res <span class="op">=</span> <span class="fu">vigaContinua</span>(vanos)<span class="op">;</span></span>
+<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> qmin <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="op">...</span>res<span class="op">.</span><span class="fu">map</span>((v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="at">qColapso</span>))<span class="op">;</span></span>
+<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> W <span class="op">=</span> <span class="dv">640</span><span class="op">,</span> H <span class="op">=</span> <span class="dv">150</span><span class="op">,</span> m <span class="op">=</span> <span class="dv">30</span><span class="op">,</span> Ltot <span class="op">=</span> d3<span class="op">.</span><span class="fu">sum</span>(vanos<span class="op">,</span> (v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="at">L</span>)<span class="op">;</span></span>
+<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> X <span class="op">=</span> (x) <span class="kw">=&gt;</span> m <span class="op">+</span> (x <span class="op">/</span> Ltot) <span class="op">*</span> (W <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> m)<span class="op">;</span></span>
+<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> s <span class="op">=</span> <span class="vs">`&lt;svg viewBox="0 0 </span><span class="sc">${</span>W<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>H<span class="sc">}</span><span class="vs">" width="100%" style="max-width:</span><span class="sc">${</span>W<span class="sc">}</span><span class="vs">px" font-family="Source Sans 3, sans-serif" font-size="12"&gt;&lt;rect width="</span><span class="sc">${</span>W<span class="sc">}</span><span class="vs">" height="</span><span class="sc">${</span>H<span class="sc">}</span><span class="vs">" fill="#fff"/&gt;`</span><span class="op">;</span></span>
+<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> x0 <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a>  res<span class="op">.</span><span class="fu">forEach</span>((v<span class="op">,</span> i) <span class="kw">=&gt;</span> {</span>
+<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> manda <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(v<span class="op">.</span><span class="at">qColapso</span> <span class="op">-</span> qmin) <span class="op">&lt;</span> <span class="fl">1e-9</span><span class="op">;</span></span>
+<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> yb <span class="op">=</span> <span class="dv">70</span><span class="op">,</span> amp <span class="op">=</span> manda <span class="op">?</span> <span class="dv">30</span> <span class="op">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a>    <span class="co">// mecanismo del vano que manda</span></span>
+<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a>    s <span class="op">+=</span> <span class="vs">`&lt;polyline points="</span><span class="sc">${</span><span class="fu">X</span>(x0)<span class="sc">}</span><span class="vs">,</span><span class="sc">${</span>yb<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">X</span>(x0 <span class="op">+</span> v<span class="op">.</span><span class="at">x</span>)<span class="sc">}</span><span class="vs">,</span><span class="sc">${</span>yb <span class="op">+</span> amp<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">X</span>(x0 <span class="op">+</span> v<span class="op">.</span><span class="at">L</span>)<span class="sc">}</span><span class="vs">,</span><span class="sc">${</span>yb<span class="sc">}</span><span class="vs">" fill="none" stroke="</span><span class="sc">${</span>manda <span class="op">?</span> COLOR<span class="op">.</span><span class="at">acento</span> <span class="op">:</span> COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">" stroke-width="</span><span class="sc">${</span>manda <span class="op">?</span> <span class="fl">2.2</span> <span class="op">:</span> <span class="dv">3</span><span class="sc">}</span><span class="vs">" </span><span class="sc">${</span>manda <span class="op">?</span> <span class="st">'stroke-dasharray="6 3"'</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">/&gt;`</span><span class="op">;</span></span>
+<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (manda) {</span>
+<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a>      s <span class="op">+=</span> <span class="vs">`&lt;circle cx="</span><span class="sc">${</span><span class="fu">X</span>(x0 <span class="op">+</span> v<span class="op">.</span><span class="at">x</span>)<span class="sc">}</span><span class="vs">" cy="</span><span class="sc">${</span>yb <span class="op">+</span> amp<span class="sc">}</span><span class="vs">" r="5" fill="#fff" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">acento</span><span class="sc">}</span><span class="vs">" stroke-width="2"/&gt;`</span><span class="op">;</span></span>
+<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (v<span class="op">.</span><span class="at">M1</span> <span class="op">&gt;</span> <span class="dv">0</span>) s <span class="op">+=</span> <span class="vs">`&lt;circle cx="</span><span class="sc">${</span><span class="fu">X</span>(x0)<span class="sc">}</span><span class="vs">" cy="</span><span class="sc">${</span>yb<span class="sc">}</span><span class="vs">" r="5" fill="#fff" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">acento</span><span class="sc">}</span><span class="vs">" stroke-width="2"/&gt;`</span><span class="op">;</span></span>
+<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (v<span class="op">.</span><span class="at">M2</span> <span class="op">&gt;</span> <span class="dv">0</span>) s <span class="op">+=</span> <span class="vs">`&lt;circle cx="</span><span class="sc">${</span><span class="fu">X</span>(x0 <span class="op">+</span> v<span class="op">.</span><span class="at">L</span>)<span class="sc">}</span><span class="vs">" cy="</span><span class="sc">${</span>yb<span class="sc">}</span><span class="vs">" r="5" fill="#fff" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">acento</span><span class="sc">}</span><span class="vs">" stroke-width="2"/&gt;`</span><span class="op">;</span></span>
+<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a>    s <span class="op">+=</span> <span class="vs">`&lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(x0 <span class="op">+</span> v<span class="op">.</span><span class="at">L</span> <span class="op">/</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>yb <span class="op">-</span> <span class="dv">22</span><span class="sc">}</span><span class="vs">" text-anchor="middle" fill="</span><span class="sc">${</span>manda <span class="op">?</span> COLOR<span class="op">.</span><span class="at">trac</span> <span class="op">:</span> COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(v<span class="op">.</span><span class="at">qColapso</span> <span class="op">*</span> Li <span class="op">*</span> Li<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs"> Mp/L²&lt;/text&gt;`</span><span class="op">;</span></span>
+<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a>    x0 <span class="op">+=</span> v<span class="op">.</span><span class="at">L</span><span class="op">;</span></span>
+<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a>  s <span class="op">+=</span> <span class="vs">`&lt;line x1="</span><span class="sc">${</span><span class="fu">X</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span><span class="fu">X</span>(Ltot)<span class="sc">}</span><span class="vs">" y1="70" y2="70" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">" stroke-width="1"/&gt;`</span><span class="op">;</span></span>
+<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> xa <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;=</span> vanos<span class="op">.</span><span class="at">length</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a>    s <span class="op">+=</span> <span class="vs">`&lt;polygon points="</span><span class="sc">${</span><span class="fu">X</span>(xa)<span class="sc">}</span><span class="vs">,70 </span><span class="sc">${</span><span class="fu">X</span>(xa) <span class="op">-</span> <span class="dv">8</span><span class="sc">}</span><span class="vs">,84 </span><span class="sc">${</span><span class="fu">X</span>(xa) <span class="op">+</span> <span class="dv">8</span><span class="sc">}</span><span class="vs">,84" fill="#fff" stroke="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">linea</span><span class="sc">}</span><span class="vs">"/&gt;`</span><span class="op">;</span></span>
+<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (i <span class="op">&lt;</span> vanos<span class="op">.</span><span class="at">length</span>) xa <span class="op">+=</span> vanos[i]<span class="op">.</span><span class="at">L</span><span class="op">;</span></span>
+<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a>  s <span class="op">+=</span> <span class="vs">`&lt;text x="</span><span class="sc">${</span>W <span class="op">/</span> <span class="dv">2</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>H <span class="op">-</span> <span class="dv">10</span><span class="sc">}</span><span class="vs">" text-anchor="middle" fill="</span><span class="sc">${</span>COLOR<span class="op">.</span><span class="at">suave</span><span class="sc">}</span><span class="vs">"&gt;Carga de colapso de cada vano, referida al Mp interior y a la luz interior L&lt;/text&gt;&lt;/svg&gt;`</span><span class="op">;</span></span>
+<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;</span><span class="sc">${</span><span class="fu">html</span>([s])<span class="sc">}</span><span class="vs">&lt;p&gt;Colapso de la viga: &lt;b&gt;p&lt;sub&gt;p&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">nc</span>(qmin <span class="op">*</span> Li <span class="op">*</span> Li<span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs"> M&lt;sub&gt;p&lt;/sub&gt;/L²&lt;/b&gt;, en </span><span class="sc">${</span>res<span class="op">.</span><span class="fu">filter</span>((v) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(v<span class="op">.</span><span class="at">qColapso</span> <span class="op">-</span> qmin) <span class="op">&lt;</span> <span class="fl">1e-9</span>)<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"varios vanos a la vez"</span> <span class="op">:</span> <span class="st">"el vano marcado"</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;</span></span>
+<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p class="nota-fuente"&gt;Con todo igual, mandan los vanos extremos (11,66 frente a 16). Prueba L extremo/L interior ≈ 0,85 o un M&lt;sub&gt;p&lt;/sub&gt; mayor en los vanos extremos para igualarlos.&lt;/p&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="errata">
+<p><strong>Correcciones.</strong> En las diapositivas, la lámina de las vigas hiperestáticas estaba titulada «Vigas isostáticas», y en el procedimiento del método estático faltaba la viñeta de «se realiza la comprobación de los posibles mecanismos». Las tablas de casos de vigas se han rehecho a partir de las fórmulas; todas se comprueban con el motor de cálculo de los interactivos.</p>
+</div>
+</section>
+<section id="cálculo-con-código" class="level2">
+<h2 class="anchored" data-anchor-id="cálculo-con-código">Cálculo con código</h2>
+<div id="0bed6fc4" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itertools</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Empotrada-apoyada con carga repartida: trabajos virtuales con sympy --------</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>x, L, Mp <span class="op">=</span> sp.symbols(<span class="st">"x L M_p"</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>Mp<span class="op">/</span>L<span class="op">*</span>(<span class="dv">2</span><span class="op">/</span>x <span class="op">+</span> <span class="dv">1</span><span class="op">/</span>(L <span class="op">-</span> x))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>xs <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> sp.solve(sp.diff(p, x), x) <span class="cf">if</span> r.subs(L, <span class="dv">1</span>) <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">and</span> r.subs(L, <span class="dv">1</span>) <span class="op">&lt;</span> <span class="dv">1</span>][<span class="dv">0</span>]</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rótula en x ="</span>, sp.simplify(xs), <span class="st">"≈"</span>, <span class="bu">float</span>(xs.subs(L, <span class="dv">1</span>)), <span class="st">"L"</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"p_p ="</span>, sp.simplify(p.subs(x, xs)), <span class="st">"≈"</span>, <span class="bu">float</span>(sp.simplify(p.subs(x, xs)).subs({L: <span class="dv">1</span>, Mp: <span class="dv">1</span>})), <span class="st">"Mp/L²"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Biempotrada con dos cargas P en L/3 y 2L/3: todos los mecanismos ---------------</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Rótulas posibles: A (x=0), C1, C2, B (x=L). Hacen falta h + 1 = 3.</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>Lv, Mpv <span class="op">=</span> <span class="fl">6.0</span>, <span class="fl">100.0</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>criticas <span class="op">=</span> {<span class="st">"A"</span>: <span class="fl">0.0</span>, <span class="st">"C1"</span>: <span class="fl">2.0</span>, <span class="st">"C2"</span>: <span class="fl">4.0</span>, <span class="st">"B"</span>: <span class="fl">6.0</span>}</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>cargas <span class="op">=</span> [<span class="fl">2.0</span>, <span class="fl">4.0</span>]</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mecanismo(rotulas):</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Desplazamiento lineal a trozos entre rótulas; devuelve la carga o None."""</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    xs <span class="op">=</span> <span class="bu">sorted</span>({<span class="fl">0.0</span>, Lv, <span class="op">*</span>[criticas[r] <span class="cf">for</span> r <span class="kw">in</span> rotulas]})</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(xs)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    C <span class="op">=</span> [np.eye(n)[<span class="dv">0</span>], np.eye(n)[<span class="op">-</span><span class="dv">1</span>]]                       <span class="co"># v(A) = v(B) = 0</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"A"</span> <span class="kw">not</span> <span class="kw">in</span> rotulas: C.append(np.eye(n)[<span class="dv">1</span>] <span class="op">-</span> np.eye(n)[<span class="dv">0</span>])     <span class="co"># sin giro en A</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"B"</span> <span class="kw">not</span> <span class="kw">in</span> rotulas: C.append(np.eye(n)[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> np.eye(n)[<span class="op">-</span><span class="dv">2</span>])   <span class="co"># sin giro en B</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    _, s, Vt <span class="op">=</span> np.linalg.svd(np.array(C))</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    nulos <span class="op">=</span> Vt[np.<span class="bu">sum</span>(s <span class="op">&gt;</span> <span class="fl">1e-9</span>):]</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(nulos) <span class="op">!=</span> <span class="dv">1</span>:</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> nulos[<span class="dv">0</span>]</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    pend <span class="op">=</span> np.diff(v)<span class="op">/</span>np.diff(xs)</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    giros <span class="op">=</span> [<span class="bu">abs</span>(pend[<span class="dv">0</span>])] <span class="cf">if</span> <span class="st">"A"</span> <span class="kw">in</span> rotulas <span class="cf">else</span> []</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    giros <span class="op">+=</span> [<span class="bu">abs</span>(pend[i] <span class="op">-</span> pend[i <span class="op">-</span> <span class="dv">1</span>]) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n <span class="op">-</span> <span class="dv">1</span>)]</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    giros <span class="op">+=</span> [<span class="bu">abs</span>(pend[<span class="op">-</span><span class="dv">1</span>])] <span class="cf">if</span> <span class="st">"B"</span> <span class="kw">in</span> rotulas <span class="cf">else</span> []</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    We <span class="op">=</span> <span class="bu">sum</span>(np.interp(c, xs, v) <span class="cf">for</span> c <span class="kw">in</span> cargas)</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">min</span>(giros) <span class="op">&lt;</span> <span class="fl">1e-9</span> <span class="kw">or</span> <span class="bu">abs</span>(We) <span class="op">&lt;</span> <span class="fl">1e-12</span>:</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Mpv<span class="op">*</span><span class="bu">sum</span>(giros)<span class="op">/</span><span class="bu">abs</span>(We)</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> comb <span class="kw">in</span> itertools.combinations(criticas, <span class="dv">3</span>):</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> mecanismo(comb)</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"-"</span>.join(comb), <span class="st">"→"</span>, <span class="st">"no es mecanismo"</span> <span class="cf">if</span> P <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="ss">f"P = </span><span class="sc">{</span>P<span class="sc">:.2f}</span><span class="ss"> kN"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>rótula en x = L*(2 - sqrt(2)) ≈ 0.585786437626905 L
+p_p = 2*sqrt(2)*M_p/(L**2*(-4 + 3*sqrt(2))) ≈ 11.65685424949238 Mp/L²
+A-C1-C2 → P = 200.00 kN
+A-C1-B → P = 100.00 kN
+A-C2-B → P = 100.00 kN
+C1-C2-B → P = 200.00 kN</code></pre>
+</div>
+</div>
+</section>
+<section id="cuestionario-resuelto" class="level2">
+<h2 class="anchored" data-anchor-id="cuestionario-resuelto">Cuestionario resuelto</h2>
+<p><strong>1.</strong> ¿En qué se diferencia una rótula plástica de una articulación?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La articulación transmite momento nulo y gira en los dos sentidos. La rótula plástica transmite el momento <span class="math inline">\(M_p\)</span> y solo gira en el sentido de ese momento; si el momento baja, se descarga elásticamente y deja de girar.</p>
+</div>
+</div>
+</div>
+<p><strong>2.</strong> Una viga biempotrada de 6 m tiene <span class="math inline">\(M_p = 120\)</span> kN·m. ¿Qué carga puntual en el centro la hace colapsar?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con la tabla, <span class="math inline">\(P_p = 2M_p L/(ab) = 2 \cdot 120 \cdot 6/(3 \cdot 3) = 160\)</span> kN. Por trabajos virtuales: si el centro baja <span class="math inline">\(\delta\)</span>, cada mitad gira <span class="math inline">\(\theta = \delta/3\)</span>; las rótulas de los empotramientos giran <span class="math inline">\(\theta\)</span> y la central <span class="math inline">\(2\theta\)</span>: <span class="math inline">\(M_p \cdot 4\theta = P \cdot 3\theta\)</span>, <span class="math inline">\(P = 4M_p/3 = 160\)</span> kN ✓.</p>
+</div>
+</div>
+</div>
+<p><strong>3.</strong> ¿Cuántos mecanismos posibles hay en una viga empotrada-apoyada con dos cargas puntuales?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Posibles rótulas: el empotramiento y los dos puntos de carga, nrp = 3. La viga es una vez hiperestática, así que nrc = 2. Con (5.2), <span class="math inline">\(\binom{3}{2} = 3\)</span> mecanismos: A–C1, A–C2 y C1–C2. Este último solo es un mecanismo de verdad si las cargas producen trabajo positivo con él.</p>
+</div>
+</div>
+</div>
+<p><strong>4.</strong> ¿Qué indica el teorema cinemático sobre la carga de un mecanismo elegido al azar?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Que es una <strong>cota superior</strong> de la carga de colapso: si el mecanismo no es el correcto, la carga obtenida es mayor que la real. Por eso hay que estudiar todos los mecanismos y quedarse con el menor, o comprobar con el método estático que la ley de flectores no supera <span class="math inline">\(M_p\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>5.</strong> En una viga continua de vanos iguales con carga repartida y <span class="math inline">\(M_p\)</span> constante, ¿qué vano colapsa primero?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Un vano <strong>extremo</strong>: tiene una rótula menos (el apoyo extremo es articulado) y colapsa con <span class="math inline">\(11{,}66\,M_p/L^2\)</span>, frente a <span class="math inline">\(16\,M_p/L^2\)</span> de los interiores.</p>
+</div>
+</div>
+</div>
+<p><strong>6.</strong> Una viga biapoyada de sección rectangular tiene un coeficiente de carga igual a 1,5. ¿Por qué no es mayor?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Porque es <strong>isostática</strong>: basta una rótula para formar el mecanismo, y aparece en la misma sección donde empieza la plastificación. No hay redistribución posible, así que <span class="math inline">\(\nu_c\)</span> coincide con el coeficiente de forma, <span class="math inline">\(\lambda = 1{,}5\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicios-con-datos-aleatorios" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</h2>
+<p>Cada vez que pulses el botón se genera una viga nueva. La carga de colapso de la tabla se contrasta con el análisis de todos los mecanismos y con la comprobación estática (✓ o ✗).</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb8" data-startfrom="397" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 396;"><span id="cb8-397"><a href="#cb8-397" aria-hidden="true" tabindex="-1"></a>viewof semilla <span class="op">=</span> <span class="fu">botonContador</span>(<span class="st">"🎲 Generar nuevos datos"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="402" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 401;"><span id="cb9-402"><a href="#cb9-402" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-403"><a href="#cb9-403" aria-hidden="true" tabindex="-1"></a>  semilla<span class="op">;</span></span>
+<span id="cb9-404"><a href="#cb9-404" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> e <span class="op">=</span> <span class="fu">ejercicioViga</span>()<span class="op">;</span></span>
+<span id="cb9-405"><a href="#cb9-405" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> c <span class="op">=</span> e<span class="op">.</span><span class="at">res</span><span class="op">.</span><span class="at">colapso</span><span class="op">;</span></span>
+<span id="cb9-406"><a href="#cb9-406" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> u <span class="op">=</span> e<span class="op">.</span><span class="at">repartida</span> <span class="op">?</span> <span class="st">"kN/m"</span> <span class="op">:</span> <span class="st">"kN"</span><span class="op">;</span></span>
+<span id="cb9-407"><a href="#cb9-407" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="ejercicio"&gt;</span></span>
+<span id="cb9-408"><a href="#cb9-408" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Una viga &lt;b&gt;</span><span class="sc">${</span>APOYOS[e<span class="op">.</span><span class="at">apoyo</span>]<span class="op">.</span><span class="at">nombre</span><span class="op">.</span><span class="fu">toLowerCase</span>()<span class="sc">}</span><span class="vs">&lt;/b&gt; de </span><span class="sc">${</span>e<span class="op">.</span><span class="at">L</span><span class="sc">}</span><span class="vs"> m de luz</span><span class="sc">${</span>APOYOS[e<span class="op">.</span><span class="at">apoyo</span>]<span class="op">.</span><span class="at">empA</span> <span class="op">?</span> <span class="st">" (empotrada en A)"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs"> tiene un momento plástico M&lt;sub&gt;p&lt;/sub&gt; = </span><span class="sc">${</span>e<span class="op">.</span><span class="at">Mp</span><span class="sc">}</span><span class="vs"> kN·m y un coeficiente de forma λ = </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">lambda</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">. Soporta </span><span class="sc">${</span>e<span class="op">.</span><span class="at">repartida</span> <span class="op">?</span> <span class="st">"una carga repartida uniforme"</span> <span class="op">:</span> <span class="vs">`una carga puntual a </span><span class="sc">${</span>e<span class="op">.</span><span class="at">a</span><span class="sc">}</span><span class="vs"> m del extremo A`</span><span class="sc">}</span><span class="vs">. Calcula la carga de colapso, la de primera plastificación y el coeficiente de carga.&lt;/p&gt;</span></span>
+<span id="cb9-409"><a href="#cb9-409" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver resolución paso a paso"</span><span class="op">,</span></span>
+<span id="cb9-410"><a href="#cb9-410" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;1. Rótulas.&lt;/b&gt; La viga es </span><span class="sc">${</span>[<span class="st">"isostática"</span><span class="op">,</span> <span class="st">"una vez hiperestática"</span><span class="op">,</span> <span class="st">"dos veces hiperestática"</span>][APOYOS[e<span class="op">.</span><span class="at">apoyo</span>]<span class="op">.</span><span class="at">h</span>]<span class="sc">}</span><span class="vs">, así que el mecanismo necesita </span><span class="sc">${</span>e<span class="op">.</span><span class="at">res</span><span class="op">.</span><span class="at">nrc</span> <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"una rótula"</span> <span class="op">:</span> e<span class="op">.</span><span class="at">res</span><span class="op">.</span><span class="at">nrc</span> <span class="op">+</span> <span class="st">" rótulas"</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>c<span class="op">.</span><span class="at">etiquetas</span><span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>)<span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb9-411"><a href="#cb9-411" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;2. Trabajos virtuales.&lt;/b&gt; Con la expresión de la tabla:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb9-412"><a href="#cb9-412" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">${</span>e<span class="op">.</span><span class="at">formula</span><span class="sc">}</span><span class="vs"> = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">Pp</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{</span><span class="sc">${</span>u<span class="sc">}</span><span class="vs">}`</span><span class="op">,</span></span>
+<span id="cb9-413"><a href="#cb9-413" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;3. Primera plastificación.&lt;/b&gt; El flector elástico máximo está en x = </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">el</span><span class="op">.</span><span class="at">xMax</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs"> m y vale </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">el</span><span class="op">.</span><span class="at">Mmax</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs"> por unidad de carga. Con M&lt;sub&gt;e&lt;/sub&gt; = M&lt;sub&gt;p&lt;/sub&gt;/λ = </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">Mp</span> <span class="op">/</span> e<span class="op">.</span><span class="at">lambda</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs"> kN·m:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb9-414"><a href="#cb9-414" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`P_e = </span><span class="sc">\f</span><span class="vs">rac{M_e}{</span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">el</span><span class="op">.</span><span class="at">Mmax</span><span class="op">,</span> <span class="dv">4</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">el</span><span class="op">.</span><span class="at">lambdaE</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{</span><span class="sc">${</span>u<span class="sc">}</span><span class="vs">},</span><span class="sc">\q</span><span class="vs">quad </span><span class="sc">\n</span><span class="vs">u_c = </span><span class="sc">\f</span><span class="vs">rac{P_p}{P_e} = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">nu</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb9-415"><a href="#cb9-415" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;</span><span class="sc">${</span>APOYOS[e<span class="op">.</span><span class="at">apoyo</span>]<span class="op">.</span><span class="at">h</span> <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"Es isostática: ν&lt;sub&gt;c&lt;/sub&gt; coincide con λ."</span> <span class="op">:</span> <span class="st">"Es hiperestática: ν&lt;sub&gt;c&lt;/sub&gt; es mayor que λ por la redistribución de momentos."</span><span class="sc">}</span><span class="vs">&lt;/p&gt;</span></span>
+<span id="cb9-416"><a href="#cb9-416" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;p&gt;Comprobación: el mecanismo de menor carga entre los </span><span class="sc">${</span>e<span class="op">.</span><span class="at">res</span><span class="op">.</span><span class="at">mecanismos</span><span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> estudiados coincide con la fórmula y su ley de flectores no supera M&lt;sub&gt;p&lt;/sub&gt; (unicidad) </span><span class="sc">${</span><span class="fu">ok</span>(e<span class="op">.</span><span class="at">ok</span>)<span class="sc">}</span><span class="vs">&lt;/p&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb9-417"><a href="#cb9-417" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb9-418"><a href="#cb9-418" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="test-de-autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="test-de-autoevaluación">Test de autoevaluación</h2>
+<div class="cell hidden">
+<div class="sourceCode cell-code hidden" id="cb10" data-startfrom="426" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 425;"><span id="cb10-426"><a href="#cb10-426" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">6</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb11" data-startfrom="431" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 430;"><span id="cb11-431"><a href="#cb11-431" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"Para que colapse una viga dos veces hiperestática hacen falta, en general…"</span><span class="op">,</span></span>
+<span id="cb11-432"><a href="#cb11-432" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"2 rótulas"</span><span class="op">,</span> <span class="st">"3 rótulas"</span><span class="op">,</span> <span class="st">"4 rótulas"</span><span class="op">,</span> <span class="st">"1 rótula"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb11-433"><a href="#cb11-433" aria-hidden="true" tabindex="-1"></a>  <span class="st">"h + 1 = 3."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb12" data-startfrom="438" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 437;"><span id="cb12-438"><a href="#cb12-438" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"Según el teorema cinemático, la carga de un mecanismo cualquiera es…"</span><span class="op">,</span></span>
+<span id="cb12-439"><a href="#cb12-439" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"menor o igual que la de colapso"</span><span class="op">,</span> <span class="st">"mayor o igual que la de colapso"</span><span class="op">,</span> <span class="st">"igual a la de primera plastificación"</span><span class="op">,</span> <span class="st">"siempre la de colapso"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb12-440"><a href="#cb12-440" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cota superior: la carga de colapso es la menor de las de mecanismo."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb13" data-startfrom="445" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 444;"><span id="cb13-445"><a href="#cb13-445" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"La carga de colapso de una viga biempotrada con carga repartida es…"</span><span class="op">,</span></span>
+<span id="cb13-446"><a href="#cb13-446" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"8Mp/L²"</span><span class="op">,</span> <span class="st">"11,66Mp/L²"</span><span class="op">,</span> <span class="st">"12Mp/L²"</span><span class="op">,</span> <span class="st">"16Mp/L²"</span>]<span class="op">,</span> <span class="dv">3</span><span class="op">,</span></span>
+<span id="cb13-447"><a href="#cb13-447" aria-hidden="true" tabindex="-1"></a>  <span class="st">"qL²/8 = 2Mp."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb14" data-startfrom="452" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 451;"><span id="cb14-452"><a href="#cb14-452" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"En el método de los trabajos virtuales, el trabajo de una carga repartida p es…"</span><span class="op">,</span></span>
+<span id="cb14-453"><a href="#cb14-453" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"p por la flecha máxima"</span><span class="op">,</span> <span class="st">"p por el área entre el mecanismo y la viga sin deformar"</span><span class="op">,</span> <span class="st">"p·L"</span><span class="op">,</span> <span class="st">"nulo"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb14-454"><a href="#cb14-454" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Es la integral de p por el desplazamiento a lo largo de la carga."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-12" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb15" data-startfrom="459" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 458;"><span id="cb15-459"><a href="#cb15-459" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"En una viga continua con distinto Mp en dos vanos, la rótula del apoyo común se forma…"</span><span class="op">,</span></span>
+<span id="cb15-460"><a href="#cb15-460" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"en el lado de mayor Mp"</span><span class="op">,</span> <span class="st">"en el lado de menor Mp"</span><span class="op">,</span> <span class="st">"en los dos lados"</span><span class="op">,</span> <span class="st">"no se forma"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb15-461"><a href="#cb15-461" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Es la sección más débil la que alcanza antes su momento plástico."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-13" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb16" data-startfrom="466" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 465;"><span id="cb16-466"><a href="#cb16-466" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"El coeficiente de carga νc = Pp/Pe de una viga hiperestática es…"</span><span class="op">,</span></span>
+<span id="cb16-467"><a href="#cb16-467" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"igual al coeficiente de forma"</span><span class="op">,</span> <span class="st">"menor que el coeficiente de forma"</span><span class="op">,</span> <span class="st">"mayor que el coeficiente de forma"</span><span class="op">,</span> <span class="st">"siempre 1"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb16-468"><a href="#cb16-468" aria-hidden="true" tabindex="-1"></a>  <span class="st">"A la reserva de la sección (λ) se suma la redistribución de momentos."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-14" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb17" data-startfrom="473" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 472;"><span id="cb17-473"><a href="#cb17-473" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-15" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="para-saber-más" class="level2">
+<h2 class="anchored" data-anchor-id="para-saber-más">Para saber más</h2>
+<p>Los teoremas, los tipos de colapso (completo, parcial y sobrecompleto) y las vigas continuas están muy bien desarrollados en Caprani (2010). Rus (2008) trata el método de mecanismos de forma sistemática (número de mecanismos independientes y combinación de mecanismos), que es la base para extender estos métodos a los pórticos.</p>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-caprani2010" class="csl-entry" role="listitem">
+Caprani, Colin. 2010. <span>«Structural Analysis III: Plastic Analysis»</span>. Apuntes de 3.º de Ingeniería Estructural. <a href="https://www.researchgate.net/publication/242526289_Plastic_Analysis_3rd_Year_Structural_Engineering">https://www.researchgate.net/publication/242526289_Plastic_Analysis_3rd_Year_Structural_Engineering</a>.
+</div>
+<div id="ref-ehu_tema6" class="csl-entry" role="listitem">
+Departamento de Ingeniería Mecánica, UPV/EHU. s.&nbsp;f. <span>«Teoría de Estructuras. Tema 6: Introducción al cálculo plástico»</span>. OpenCourseWare, Escuela Técnica Superior de Ingeniería de Bilbao. <a href="https://ocw.ehu.eus/mod/resource/view.php?id=31692">https://ocw.ehu.eus/mod/resource/view.php?id=31692</a>.
+</div>
+<div id="ref-rus2008" class="csl-entry" role="listitem">
+Rus Carlborg, Guillermo. 2008. <em>Cálculo plástico de estructuras de barras: teoría</em>. 3.ª ed. Departamento de Mecánica de Estructuras e Ingeniería Hidráulica, Universidad de Granada. <a href="https://www.ugr.es/~grus/docencia/ae/download/libro_plasticidad.pdf">https://www.ugr.es/~grus/docencia/ae/download/libro_plasticidad.pdf</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cGxlZ2FibGUsIGNyZWFyVGVzdCwgYm90b25Db250YWRvcn0gZnJvbSBcIi4vb2pzL2NvbXVuLmpzXCJcbmltcG9ydCB7bmMsIG50LCBva30gZnJvbSBcIi4vb2pzL2Zvcm1hdG8uanNcIlxuaW1wb3J0IHtDT0xPUiwgZGlidWpvVmlnYX0gZnJvbSBcIi4vb2pzL2RpYnVqby5qc1wiXG5pbXBvcnQge0FQT1lPUywgYW5hbGlzaXNQbGFzdGljbywgYW5hbGlzaXNFbGFzdGljbywgdmlnYUNvbnRpbnVhfSBmcm9tIFwiLi9vanMvdmlnYXMuanNcIlxuaW1wb3J0IHtlamVyY2ljaW9WaWdhfSBmcm9tIFwiLi9vanMvZWplcmNpY2lvcy5qc1wiXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgdmcgPSBJbnB1dHMuZm9ybSh7XG4gIGFwb3lvOiBJbnB1dHMuc2VsZWN0KE9iamVjdC5rZXlzKEFQT1lPUyksIHt2YWx1ZTogXCJiaWVtcG90cmFkYVwiLCBmb3JtYXQ6IChrKSA9PiBBUE9ZT1Nba10ubm9tYnJlLCBsYWJlbDogXCJBcG95b3NcIn0pLFxuICBjYXJnYTogSW5wdXRzLnNlbGVjdChbXCJVbmEgY2FyZ2EgcHVudHVhbFwiLCBcIkRvcyBjYXJnYXMgcHVudHVhbGVzIGlndWFsZXNcIiwgXCJDYXJnYSByZXBhcnRpZGFcIiwgXCJQdW50dWFsICsgcmVwYXJ0aWRhIChxTCA9IFApXCJdLCB7dmFsdWU6IFwiRG9zIGNhcmdhcyBwdW50dWFsZXMgaWd1YWxlc1wiLCBsYWJlbDogXCJDYXJnYXNcIn0pLFxuICBhMTogSW5wdXRzLnJhbmdlKFswLjA1LCAwLjk1XSwge3N0ZXA6IDAuMDEsIHZhbHVlOiAwLjMsIGxhYmVsOiB0ZXhgYV8xL0xgfSksXG4gIGEyOiBJbnB1dHMucmFuZ2UoWzAuMDUsIDAuOTVdLCB7c3RlcDogMC4wMSwgdmFsdWU6IDAuNywgbGFiZWw6IHRleGBhXzIvTGB9KSxcbiAgbGFtYmRhOiBJbnB1dHMucmFuZ2UoWzEsIDJdLCB7c3RlcDogMC4wMSwgdmFsdWU6IDEuMTQsIGxhYmVsOiBcIs67ID0gTXAvTWVcIn0pXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBMID0gNiwgTXAgPSAxMDA7XG4gIGNvbnN0IGNhcmdhcyA9IHZnLmNhcmdhID09PSBcIlVuYSBjYXJnYSBwdW50dWFsXCIgPyBbe3g6IHZnLmExICogTCwgUDogMX1dXG4gICAgOiB2Zy5jYXJnYSA9PT0gXCJEb3MgY2FyZ2FzIHB1bnR1YWxlcyBpZ3VhbGVzXCIgPyBbe3g6IHZnLmExICogTCwgUDogMX0sIHt4OiB2Zy5hMiAqIEwsIFA6IDF9XS5maWx0ZXIoKGMsIGksIGEpID0+IGkgPT09IDAgfHwgTWF0aC5hYnMoYy54IC0gYVswXS54KSA+IDFlLTkpXG4gICAgOiB2Zy5jYXJnYSA9PT0gXCJQdW50dWFsICsgcmVwYXJ0aWRhIChxTCA9IFApXCIgPyBbe3g6IHZnLmExICogTCwgUDogMX1dIDogW107XG4gIGNvbnN0IHEgPSB2Zy5jYXJnYS5pbmNsdWRlcyhcInJlcGFydGlkYVwiKSA/ICh2Zy5jYXJnYS5zdGFydHNXaXRoKFwiUHVudHVhbFwiKSA/IDEgLyBMIDogMSkgOiAwO1xuICBjb25zdCB2aWdhID0ge0wsIGFwb3lvOiB2Zy5hcG95bywgY2FyZ2FzLCBxLCBNcCwgZXRpcXVldGFROiB2Zy5jYXJnYS5zdGFydHNXaXRoKFwiUHVudHVhbFwiKSA/IFwicSA9IFAvTFwiIDogXCJxXCJ9O1xuICBjb25zdCByID0gYW5hbGlzaXNQbGFzdGljbyh2aWdhKTtcbiAgY29uc3QgZWwgPSBhbmFsaXNpc0VsYXN0aWNvKHZpZ2EsIE1wIC8gdmcubGFtYmRhKTtcbiAgY29uc3QgYyA9IHIuY29sYXBzbztcbiAgY29uc3QgdW5pZGFkID0gcSA+IDAgJiYgY2FyZ2FzLmxlbmd0aCA9PT0gMCA/IFwiTXAvTMKyXCIgOiBcIk1wL0xcIjtcbiAgY29uc3QgZmFjID0gcSA+IDAgJiYgY2FyZ2FzLmxlbmd0aCA9PT0gMCA/IEwgKiBMIC8gTXAgOiBMIC8gTXA7XG4gIGNvbnN0IGZpbGFzID0gci5tZWNhbmlzbW9zLm1hcCgobSkgPT4gaHRtbGA8dHIgY2xhc3M9XCIke20gPT09IGMgPyBcImNvbGFwc29cIiA6IFwiXCJ9XCI+PHRkPiR7bS5ldGlxdWV0YXMuam9pbihcIiDigJMgXCIpfTwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+JHtuYyhtLmxhbWJkYSAqIGZhYywgMyl9PC90ZD48dGQgY2xhc3M9XCJudW1cIj4ke25jKG0uZXN0YXRpY2EubWF4UmVsLCAzKX08L3RkPjx0ZD4ke20uZXN0YXRpY2EuY3VtcGxlID8gXCJjdW1wbGUgKGNvbGFwc28pXCIgOiBcInN1cGVyYSBNcFwifTwvdGQ+PC90cj5gKTtcbiAgcmV0dXJuIGh0bWxgPGRpdj4ke2h0bWwoW2RpYnVqb1ZpZ2EodmlnYSwgYywgYy5lc3RhdGljYSldKX1cbiAgPHA+UG9zaWJsZXMgcsOzdHVsYXMgKG5ycCkgPSAke3IubnJwfSDCtyByw7N0dWxhcyBkZWwgbWVjYW5pc21vIChucmMgPSBoICsgMSkgPSAke3IubnJjfSDCtyBjb21iaW5hY2lvbmVzIEMoJHtyLm5ycH0sJHtyLm5yY30pID0gJHtyLnBvc2libGVzfSR7cSA+IDAgPyBcIiAobcOhcyBsYXMgZGUgcsOzdHVsYSBkZSBwb3NpY2nDs24gdmFyaWFibGUgZW4gZWwgdmFubylcIiA6IFwiXCJ9PC9wPlxuICA8dGFibGUgY2xhc3M9XCJ0YWJsYS1yZXNcIj48dHI+PHRoPlLDs3R1bGFzPC90aD48dGg+Q2FyZ2EgZGUgbWVjYW5pc21vICgke3VuaWRhZH0pPC90aD48dGg+bcOheCB8TXwvTXA8L3RoPjx0aD5Db21wcm9iYWNpw7NuIGVzdMOhdGljYTwvdGg+PC90cj4ke2ZpbGFzfTwvdGFibGU+XG4gIDxwPkNhcmdhIGRlIGNvbGFwc286IDxiPiR7bmMoYy5sYW1iZGEgKiBmYWMsIDMpfSAke3VuaWRhZH08L2I+IMK3IHByaW1lcmEgcGxhc3RpZmljYWNpw7NuIChlbiB4ID0gJHtuYyhlbC54TWF4IC8gTCwgMyl9TCk6ICR7bmMoZWwubGFtYmRhRSAqIGZhYywgMyl9ICR7dW5pZGFkfSDCtyBjb2VmaWNpZW50ZSBkZSBjYXJnYSDOvTxzdWI+Yzwvc3ViPiA9IFA8c3ViPnA8L3N1Yj4vUDxzdWI+ZTwvc3ViPiA9IDxiPiR7bmMoYy5sYW1iZGEgLyBlbC5sYW1iZGFFLCAzKX08L2I+ICjOuyA9ICR7bmModmcubGFtYmRhLCAyKX0pPC9wPlxuICA8cCBjbGFzcz1cIm5vdGEtZnVlbnRlXCI+TGFzIHLDs3R1bGFzIHNlIGRpYnVqYW4gY29uIGPDrXJjdWxvcyBzb2JyZSBlbCBtZWNhbmlzbW8gKGzDrW5lYSBkaXNjb250aW51YSkuIExhIGxleSBkZSBmbGVjdG9yZXMgZXMgbGEgZGVsIG1lY2FuaXNtbyBkZSBjb2xhcHNvOiBubyBzdXBlcmEgwrFNcCBlbiBuaW5nw7puIHB1bnRvLiBMb3MgZGVtw6FzIG1lY2FuaXNtb3MgZGFuIGNhcmdhcyBtYXlvcmVzIHkgbGV5ZXMgcXVlIHN1cGVyYW4gTXAgKHRlb3JlbWFzIGNpbmVtw6F0aWNvIHkgZGUgdW5pY2lkYWQpLjwvcD48L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHZjID0gSW5wdXRzLmZvcm0oe1xuICBuOiBJbnB1dHMucmFuZ2UoWzIsIDZdLCB7c3RlcDogMSwgdmFsdWU6IDQsIGxhYmVsOiBcIlZhbm9zXCJ9KSxcbiAgcjogSW5wdXRzLnJhbmdlKFswLjYsIDEuMl0sIHtzdGVwOiAwLjAxLCB2YWx1ZTogMSwgbGFiZWw6IFwiTCBleHQuL0wgaW50LlwifSksXG4gIG06IElucHV0cy5yYW5nZShbMC41LCAyXSwge3N0ZXA6IDAuMDUsIHZhbHVlOiAxLCBsYWJlbDogXCJNcCBleHQuL01wIGludC5cIn0pXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBMaSA9IDY7XG4gIGNvbnN0IHZhbm9zID0gZDMucmFuZ2UodmMubikubWFwKChpKSA9PiB7XG4gICAgY29uc3QgZXh0cmVtbyA9IGkgPT09IDAgfHwgaSA9PT0gdmMubiAtIDE7XG4gICAgcmV0dXJuIHtMOiBleHRyZW1vID8gdmMuciAqIExpIDogTGksIE1wOiBleHRyZW1vID8gdmMubSA6IDEsIHE6IDF9O1xuICB9KTtcbiAgY29uc3QgcmVzID0gdmlnYUNvbnRpbnVhKHZhbm9zKTtcbiAgY29uc3QgcW1pbiA9IE1hdGgubWluKC4uLnJlcy5tYXAoKHYpID0+IHYucUNvbGFwc28pKTtcbiAgY29uc3QgVyA9IDY0MCwgSCA9IDE1MCwgbSA9IDMwLCBMdG90ID0gZDMuc3VtKHZhbm9zLCAodikgPT4gdi5MKTtcbiAgY29uc3QgWCA9ICh4KSA9PiBtICsgKHggLyBMdG90KSAqIChXIC0gMiAqIG0pO1xuICBsZXQgcyA9IGA8c3ZnIHZpZXdCb3g9XCIwIDAgJHtXfSAke0h9XCIgd2lkdGg9XCIxMDAlXCIgc3R5bGU9XCJtYXgtd2lkdGg6JHtXfXB4XCIgZm9udC1mYW1pbHk9XCJTb3VyY2UgU2FucyAzLCBzYW5zLXNlcmlmXCIgZm9udC1zaXplPVwiMTJcIj48cmVjdCB3aWR0aD1cIiR7V31cIiBoZWlnaHQ9XCIke0h9XCIgZmlsbD1cIiNmZmZcIi8+YDtcbiAgbGV0IHgwID0gMDtcbiAgcmVzLmZvckVhY2goKHYsIGkpID0+IHtcbiAgICBjb25zdCBtYW5kYSA9IE1hdGguYWJzKHYucUNvbGFwc28gLSBxbWluKSA8IDFlLTk7XG4gICAgY29uc3QgeWIgPSA3MCwgYW1wID0gbWFuZGEgPyAzMCA6IDA7XG4gICAgLy8gbWVjYW5pc21vIGRlbCB2YW5vIHF1ZSBtYW5kYVxuICAgIHMgKz0gYDxwb2x5bGluZSBwb2ludHM9XCIke1goeDApfSwke3lifSAke1goeDAgKyB2LngpfSwke3liICsgYW1wfSAke1goeDAgKyB2LkwpfSwke3lifVwiIGZpbGw9XCJub25lXCIgc3Ryb2tlPVwiJHttYW5kYSA/IENPTE9SLmFjZW50byA6IENPTE9SLmxpbmVhfVwiIHN0cm9rZS13aWR0aD1cIiR7bWFuZGEgPyAyLjIgOiAzfVwiICR7bWFuZGEgPyAnc3Ryb2tlLWRhc2hhcnJheT1cIjYgM1wiJyA6IFwiXCJ9Lz5gO1xuICAgIGlmIChtYW5kYSkge1xuICAgICAgcyArPSBgPGNpcmNsZSBjeD1cIiR7WCh4MCArIHYueCl9XCIgY3k9XCIke3liICsgYW1wfVwiIHI9XCI1XCIgZmlsbD1cIiNmZmZcIiBzdHJva2U9XCIke0NPTE9SLmFjZW50b31cIiBzdHJva2Utd2lkdGg9XCIyXCIvPmA7XG4gICAgICBpZiAodi5NMSA+IDApIHMgKz0gYDxjaXJjbGUgY3g9XCIke1goeDApfVwiIGN5PVwiJHt5Yn1cIiByPVwiNVwiIGZpbGw9XCIjZmZmXCIgc3Ryb2tlPVwiJHtDT0xPUi5hY2VudG99XCIgc3Ryb2tlLXdpZHRoPVwiMlwiLz5gO1xuICAgICAgaWYgKHYuTTIgPiAwKSBzICs9IGA8Y2lyY2xlIGN4PVwiJHtYKHgwICsgdi5MKX1cIiBjeT1cIiR7eWJ9XCIgcj1cIjVcIiBmaWxsPVwiI2ZmZlwiIHN0cm9rZT1cIiR7Q09MT1IuYWNlbnRvfVwiIHN0cm9rZS13aWR0aD1cIjJcIi8+YDtcbiAgICB9XG4gICAgcyArPSBgPHRleHQgeD1cIiR7WCh4MCArIHYuTCAvIDIpfVwiIHk9XCIke3liIC0gMjJ9XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIiBmaWxsPVwiJHttYW5kYSA/IENPTE9SLnRyYWMgOiBDT0xPUi5saW5lYX1cIj4ke25jKHYucUNvbGFwc28gKiBMaSAqIExpLCAyKX0gTXAvTMKyPC90ZXh0PmA7XG4gICAgeDAgKz0gdi5MO1xuICB9KTtcbiAgcyArPSBgPGxpbmUgeDE9XCIke1goMCl9XCIgeDI9XCIke1goTHRvdCl9XCIgeTE9XCI3MFwiIHkyPVwiNzBcIiBzdHJva2U9XCIke0NPTE9SLmxpbmVhfVwiIHN0cm9rZS13aWR0aD1cIjFcIi8+YDtcbiAgbGV0IHhhID0gMDtcbiAgZm9yIChsZXQgaSA9IDA7IGkgPD0gdmFub3MubGVuZ3RoOyBpKyspIHtcbiAgICBzICs9IGA8cG9seWdvbiBwb2ludHM9XCIke1goeGEpfSw3MCAke1goeGEpIC0gOH0sODQgJHtYKHhhKSArIDh9LDg0XCIgZmlsbD1cIiNmZmZcIiBzdHJva2U9XCIke0NPTE9SLmxpbmVhfVwiLz5gO1xuICAgIGlmIChpIDwgdmFub3MubGVuZ3RoKSB4YSArPSB2YW5vc1tpXS5MO1xuICB9XG4gIHMgKz0gYDx0ZXh0IHg9XCIke1cgLyAyfVwiIHk9XCIke0ggLSAxMH1cIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZpbGw9XCIke0NPTE9SLnN1YXZlfVwiPkNhcmdhIGRlIGNvbGFwc28gZGUgY2FkYSB2YW5vLCByZWZlcmlkYSBhbCBNcCBpbnRlcmlvciB5IGEgbGEgbHV6IGludGVyaW9yIEw8L3RleHQ+PC9zdmc+YDtcbiAgcmV0dXJuIGh0bWxgPGRpdj4ke2h0bWwoW3NdKX08cD5Db2xhcHNvIGRlIGxhIHZpZ2E6IDxiPnA8c3ViPnA8L3N1Yj4gPSAke25jKHFtaW4gKiBMaSAqIExpLCAzKX0gTTxzdWI+cDwvc3ViPi9MwrI8L2I+LCBlbiAke3Jlcy5maWx0ZXIoKHYpID0+IE1hdGguYWJzKHYucUNvbGFwc28gLSBxbWluKSA8IDFlLTkpLmxlbmd0aCA+IDEgPyBcInZhcmlvcyB2YW5vcyBhIGxhIHZlelwiIDogXCJlbCB2YW5vIG1hcmNhZG9cIn0uPC9wPlxuICA8cCBjbGFzcz1cIm5vdGEtZnVlbnRlXCI+Q29uIHRvZG8gaWd1YWwsIG1hbmRhbiBsb3MgdmFub3MgZXh0cmVtb3MgKDExLDY2IGZyZW50ZSBhIDE2KS4gUHJ1ZWJhIEwgZXh0cmVtby9MIGludGVyaW9yIOKJiCAwLDg1IG8gdW4gTTxzdWI+cDwvc3ViPiBtYXlvciBlbiBsb3MgdmFub3MgZXh0cmVtb3MgcGFyYSBpZ3VhbGFybG9zLjwvcD48L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHNlbWlsbGEgPSBib3RvbkNvbnRhZG9yKFwi8J+OsiBHZW5lcmFyIG51ZXZvcyBkYXRvc1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBzZW1pbGxhO1xuICBjb25zdCBlID0gZWplcmNpY2lvVmlnYSgpO1xuICBjb25zdCBjID0gZS5yZXMuY29sYXBzbztcbiAgY29uc3QgdSA9IGUucmVwYXJ0aWRhID8gXCJrTi9tXCIgOiBcImtOXCI7XG4gIHJldHVybiBodG1sYDxkaXYgY2xhc3M9XCJlamVyY2ljaW9cIj5cbiAgPHA+VW5hIHZpZ2EgPGI+JHtBUE9ZT1NbZS5hcG95b10ubm9tYnJlLnRvTG93ZXJDYXNlKCl9PC9iPiBkZSAke2UuTH0gbSBkZSBsdXoke0FQT1lPU1tlLmFwb3lvXS5lbXBBID8gXCIgKGVtcG90cmFkYSBlbiBBKVwiIDogXCJcIn0gdGllbmUgdW4gbW9tZW50byBwbMOhc3RpY28gTTxzdWI+cDwvc3ViPiA9ICR7ZS5NcH0ga07Ct20geSB1biBjb2VmaWNpZW50ZSBkZSBmb3JtYSDOuyA9ICR7bmMoZS5sYW1iZGEsIDIpfS4gU29wb3J0YSAke2UucmVwYXJ0aWRhID8gXCJ1bmEgY2FyZ2EgcmVwYXJ0aWRhIHVuaWZvcm1lXCIgOiBgdW5hIGNhcmdhIHB1bnR1YWwgYSAke2UuYX0gbSBkZWwgZXh0cmVtbyBBYH0uIENhbGN1bGEgbGEgY2FyZ2EgZGUgY29sYXBzbywgbGEgZGUgcHJpbWVyYSBwbGFzdGlmaWNhY2nDs24geSBlbCBjb2VmaWNpZW50ZSBkZSBjYXJnYS48L3A+XG4gICR7cGxlZ2FibGUoXCJWZXIgcmVzb2x1Y2nDs24gcGFzbyBhIHBhc29cIixcbiAgICBodG1sYDxwPjxiPjEuIFLDs3R1bGFzLjwvYj4gTGEgdmlnYSBlcyAke1tcImlzb3N0w6F0aWNhXCIsIFwidW5hIHZleiBoaXBlcmVzdMOhdGljYVwiLCBcImRvcyB2ZWNlcyBoaXBlcmVzdMOhdGljYVwiXVtBUE9ZT1NbZS5hcG95b10uaF19LCBhc8OtIHF1ZSBlbCBtZWNhbmlzbW8gbmVjZXNpdGEgJHtlLnJlcy5ucmMgPT09IDEgPyBcInVuYSByw7N0dWxhXCIgOiBlLnJlcy5ucmMgKyBcIiByw7N0dWxhc1wifTogJHtjLmV0aXF1ZXRhcy5qb2luKFwiLCBcIil9LjwvcD5gLFxuICAgIGh0bWxgPHA+PGI+Mi4gVHJhYmFqb3MgdmlydHVhbGVzLjwvYj4gQ29uIGxhIGV4cHJlc2nDs24gZGUgbGEgdGFibGE6PC9wPmAsXG4gICAgdGV4LmJsb2NrYCR7ZS5mb3JtdWxhfSA9ICR7bnQoZS5QcCwgMil9XFwgXFx0ZXh0eyR7dX19YCxcbiAgICBodG1sYDxwPjxiPjMuIFByaW1lcmEgcGxhc3RpZmljYWNpw7NuLjwvYj4gRWwgZmxlY3RvciBlbMOhc3RpY28gbcOheGltbyBlc3TDoSBlbiB4ID0gJHtuYyhlLmVsLnhNYXgsIDIpfSBtIHkgdmFsZSAke25jKGUuZWwuTW1heCwgNCl9IHBvciB1bmlkYWQgZGUgY2FyZ2EuIENvbiBNPHN1Yj5lPC9zdWI+ID0gTTxzdWI+cDwvc3ViPi/OuyA9ICR7bmMoZS5NcCAvIGUubGFtYmRhLCAyKX0ga07Ct206PC9wPmAsXG4gICAgdGV4LmJsb2NrYFBfZSA9IFxcZnJhY3tNX2V9eyR7bnQoZS5lbC5NbWF4LCA0KX19ID0gJHtudChlLmVsLmxhbWJkYUUsIDIpfVxcIFxcdGV4dHske3V9fSxcXHFxdWFkIFxcbnVfYyA9IFxcZnJhY3tQX3B9e1BfZX0gPSAke250KGUubnUsIDMpfWAsXG4gICAgaHRtbGA8cD4ke0FQT1lPU1tlLmFwb3lvXS5oID09PSAwID8gXCJFcyBpc29zdMOhdGljYTogzr08c3ViPmM8L3N1Yj4gY29pbmNpZGUgY29uIM67LlwiIDogXCJFcyBoaXBlcmVzdMOhdGljYTogzr08c3ViPmM8L3N1Yj4gZXMgbWF5b3IgcXVlIM67IHBvciBsYSByZWRpc3RyaWJ1Y2nDs24gZGUgbW9tZW50b3MuXCJ9PC9wPlxuICAgIDxwPkNvbXByb2JhY2nDs246IGVsIG1lY2FuaXNtbyBkZSBtZW5vciBjYXJnYSBlbnRyZSBsb3MgJHtlLnJlcy5tZWNhbmlzbW9zLmxlbmd0aH0gZXN0dWRpYWRvcyBjb2luY2lkZSBjb24gbGEgZsOzcm11bGEgeSBzdSBsZXkgZGUgZmxlY3RvcmVzIG5vIHN1cGVyYSBNPHN1Yj5wPC9zdWI+ICh1bmljaWRhZCkgJHtvayhlLm9rKX08L3A+YCl9XG4gIDwvZGl2PmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0ID0gY3JlYXJUZXN0KDYpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTkiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDEsIFwiUGFyYSBxdWUgY29sYXBzZSB1bmEgdmlnYSBkb3MgdmVjZXMgaGlwZXJlc3TDoXRpY2EgaGFjZW4gZmFsdGEsIGVuIGdlbmVyYWzigKZcIixcbiAgW1wiMiByw7N0dWxhc1wiLCBcIjMgcsOzdHVsYXNcIiwgXCI0IHLDs3R1bGFzXCIsIFwiMSByw7N0dWxhXCJdLCAxLFxuICBcImggKyAxID0gMy5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDIsIFwiU2Vnw7puIGVsIHRlb3JlbWEgY2luZW3DoXRpY28sIGxhIGNhcmdhIGRlIHVuIG1lY2FuaXNtbyBjdWFscXVpZXJhIGVz4oCmXCIsXG4gIFtcIm1lbm9yIG8gaWd1YWwgcXVlIGxhIGRlIGNvbGFwc29cIiwgXCJtYXlvciBvIGlndWFsIHF1ZSBsYSBkZSBjb2xhcHNvXCIsIFwiaWd1YWwgYSBsYSBkZSBwcmltZXJhIHBsYXN0aWZpY2FjacOzblwiLCBcInNpZW1wcmUgbGEgZGUgY29sYXBzb1wiXSwgMSxcbiAgXCJDb3RhIHN1cGVyaW9yOiBsYSBjYXJnYSBkZSBjb2xhcHNvIGVzIGxhIG1lbm9yIGRlIGxhcyBkZSBtZWNhbmlzbW8uXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSgzLCBcIkxhIGNhcmdhIGRlIGNvbGFwc28gZGUgdW5hIHZpZ2EgYmllbXBvdHJhZGEgY29uIGNhcmdhIHJlcGFydGlkYSBlc+KAplwiLFxuICBbXCI4TXAvTMKyXCIsIFwiMTEsNjZNcC9MwrJcIiwgXCIxMk1wL0zCslwiLCBcIjE2TXAvTMKyXCJdLCAzLFxuICBcInFMwrIvOCA9IDJNcC5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDQsIFwiRW4gZWwgbcOpdG9kbyBkZSBsb3MgdHJhYmFqb3MgdmlydHVhbGVzLCBlbCB0cmFiYWpvIGRlIHVuYSBjYXJnYSByZXBhcnRpZGEgcCBlc+KAplwiLFxuICBbXCJwIHBvciBsYSBmbGVjaGEgbcOheGltYVwiLCBcInAgcG9yIGVsIMOhcmVhIGVudHJlIGVsIG1lY2FuaXNtbyB5IGxhIHZpZ2Egc2luIGRlZm9ybWFyXCIsIFwicMK3TFwiLCBcIm51bG9cIl0sIDEsXG4gIFwiRXMgbGEgaW50ZWdyYWwgZGUgcCBwb3IgZWwgZGVzcGxhemFtaWVudG8gYSBsbyBsYXJnbyBkZSBsYSBjYXJnYS5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDUsIFwiRW4gdW5hIHZpZ2EgY29udGludWEgY29uIGRpc3RpbnRvIE1wIGVuIGRvcyB2YW5vcywgbGEgcsOzdHVsYSBkZWwgYXBveW8gY29tw7puIHNlIGZvcm1h4oCmXCIsXG4gIFtcImVuIGVsIGxhZG8gZGUgbWF5b3IgTXBcIiwgXCJlbiBlbCBsYWRvIGRlIG1lbm9yIE1wXCIsIFwiZW4gbG9zIGRvcyBsYWRvc1wiLCBcIm5vIHNlIGZvcm1hXCJdLCAxLFxuICBcIkVzIGxhIHNlY2Npw7NuIG3DoXMgZMOpYmlsIGxhIHF1ZSBhbGNhbnphIGFudGVzIHN1IG1vbWVudG8gcGzDoXN0aWNvLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoNiwgXCJFbCBjb2VmaWNpZW50ZSBkZSBjYXJnYSDOvWMgPSBQcC9QZSBkZSB1bmEgdmlnYSBoaXBlcmVzdMOhdGljYSBlc+KAplwiLFxuICBbXCJpZ3VhbCBhbCBjb2VmaWNpZW50ZSBkZSBmb3JtYVwiLCBcIm1lbm9yIHF1ZSBlbCBjb2VmaWNpZW50ZSBkZSBmb3JtYVwiLCBcIm1heW9yIHF1ZSBlbCBjb2VmaWNpZW50ZSBkZSBmb3JtYVwiLCBcInNpZW1wcmUgMVwiXSwgMixcbiAgXCJBIGxhIHJlc2VydmEgZGUgbGEgc2VjY2nDs24gKM67KSBzZSBzdW1hIGxhIHJlZGlzdHJpYnVjacOzbiBkZSBtb21lbnRvcy5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0Lm1hcmNhZG9yKClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndmcnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndmMnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2VtaWxsYScpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/me1lopig\.github\.io\/ACDECI\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./tema4.html" class="pagination-link" aria-label="Tema 4. Flexión y compresión compuestas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tema 4. Flexión y compresión compuestas</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./prontuario.html" class="pagination-link" aria-label="Prontuario">
+        <span class="nav-page-text">Prontuario</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Germán López Pineda · Ampliación de Cálculo de Estructuras y Construcciones Industriales</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

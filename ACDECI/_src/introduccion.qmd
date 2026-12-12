@@ -1,0 +1,369 @@
+---
+title: "Introducción al cálculo plástico"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+description: "Fundamentos del cálculo plástico: diagrama tensión-deformación, modelos de comportamiento, hipótesis, condiciones del colapso y contexto normativo."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest} from "./ojs/comun.js"
+import {nc, nt} from "./ojs/formato.js"
+import {COLOR} from "./ojs/dibujo.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+Qué estudia el cálculo plástico y en qué se diferencia del cálculo elástico de la Resistencia de Materiales; cómo se idealiza el comportamiento del acero; qué hipótesis se admiten; y por qué una estructura puede resistir bastante más carga de la que produce la primera plastificación.
+:::
+
+## 0.1 Fundamentos
+
+La **teoría plástica** estudia el comportamiento de los materiales, y de las estructuras formadas con ellos, cuando se supera el estado tensional del **límite elástico**. Ese límite coincide con el inicio de la **fluencia**, y de ahí se sigue que:
+
+- Los conceptos de la Resistencia de Materiales son aplicables **hasta** alcanzar ese valor.
+- Con ellos se pueden determinar, por tanto, las cargas que originan el inicio de la fluencia.
+- También sirven para calcular las tensiones y deformaciones hasta ese instante.
+
+Todo esto vale solo hasta el **comienzo** de la plastificación. A partir de ahí la relación entre tensiones y deformaciones deja de ser lineal y hacen falta los métodos de este curso.
+
+### Contraste entre el cálculo elástico y el plástico
+
+En el cálculo elástico clásico se da por agotada una estructura cuando **una fibra** de **una sección** alcanza el límite elástico. Es un criterio seguro pero conservador, por dos motivos:
+
+1. **Reserva de la sección.** Cuando la fibra más tensa llega a $\sigma_f$, el resto de la sección todavía trabaja por debajo. El momento puede seguir creciendo hasta plastificar toda la sección. En una sección rectangular ese aumento es del 50 % (Tema 2).
+2. **Reserva de la estructura.** En una estructura hiperestática, cuando una sección se agota los esfuerzos se **redistribuyen** hacia las secciones menos solicitadas. El colapso solo llega cuando se forman suficientes rótulas plásticas para convertir la estructura en un mecanismo (Tema 5).
+
+Un ejemplo clásico lo muestra. En una viga **biapoyada** con carga repartida, la carga de colapso plástico es $q_p = 8M_p/L^2$: no hay redistribución posible, porque basta una rótula. En una viga **biempotrada** la primera plastificación se produce en los empotramientos con $q_e = 12M_e/L^2$, pero el colapso no llega hasta $q_p = 16M_p/L^2$, cuando se forma además la rótula de centro de vano. El cálculo plástico aprovecha esa reserva del hiperestatismo [@rus2008].
+
+## 0.2 Diagrama tensión-deformación del acero
+
+Al ensayar a tracción una probeta de acero dulce se obtiene un diagrama como el de la figura 0.1, con estos tramos:
+
+- **Elástico** (O–A): lineal, $\sigma = E\,\varepsilon$. Al descargar se recupera toda la deformación.
+- **Escalón de fluencia** (A–B): la deformación crece a tensión prácticamente constante, $\sigma_f$. Es la base del modelo plástico.
+- **Endurecimiento** (B–C): la tensión vuelve a crecer hasta la resistencia última $\sigma_u$.
+- **Estricción** (C–D): la sección de la probeta se reduce localmente hasta la rotura.
+
+::: {.figura}
+```{ojs}
+//| echo: false
+{
+  const W = 560, H = 270, m = 44;
+  const X = (e) => m + e * (W - 2 * m), Y = (s) => H - m - s * (H - 2 * m);
+  // curva esquemática en coordenadas normalizadas (ε hasta 1, σ hasta 1)
+  const pts = [[0, 0], [0.06, 0.62], [0.065, 0.66], [0.07, 0.6], [0.2, 0.6]];
+  for (let i = 1; i <= 30; i++) { const t = i / 30; pts.push([0.2 + 0.5 * t, 0.6 + 0.35 * Math.sin((t * Math.PI) / 2)]); }
+  for (let i = 1; i <= 12; i++) { const t = i / 12; pts.push([0.7 + 0.2 * t, 0.95 - 0.2 * t * t]); }
+  const d = pts.map(([e, s], i) => `${i ? "L" : "M"}${X(e).toFixed(1)},${Y(s).toFixed(1)}`).join(" ");
+  const etq = (e, s, t, dx = 6, dy = -6) => `<circle cx="${X(e)}" cy="${Y(s)}" r="3" fill="${COLOR.linea}"/><text x="${X(e) + dx}" y="${Y(s) + dy}" fill="${COLOR.linea}">${t}</text>`;
+  return html`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" font-family="Source Sans 3, sans-serif" font-size="13">
+    <rect width="${W}" height="${H}" fill="#fff"/>
+    <line x1="${m}" y1="${H - m}" x2="${W - m + 10}" y2="${H - m}" stroke="${COLOR.linea}"/>
+    <line x1="${m}" y1="${H - m}" x2="${m}" y2="${m - 14}" stroke="${COLOR.linea}"/>
+    <text x="${W - m + 12}" y="${H - m + 4}" fill="${COLOR.linea}">ε</text><text x="${m - 4}" y="${m - 18}" fill="${COLOR.linea}">σ</text>
+    <line x1="${m}" x2="${X(0.7)}" y1="${Y(0.6)}" y2="${Y(0.6)}" stroke="${COLOR.suave}" stroke-dasharray="3 3"/>
+    <text x="${m - 6}" y="${Y(0.6) + 4}" text-anchor="end" fill="${COLOR.linea}">σf</text>
+    <line x1="${m}" x2="${X(0.7)}" y1="${Y(0.95)}" y2="${Y(0.95)}" stroke="${COLOR.suave}" stroke-dasharray="3 3"/>
+    <text x="${m - 6}" y="${Y(0.95) + 4}" text-anchor="end" fill="${COLOR.linea}">σu</text>
+    <path d="${d}" fill="none" stroke="${COLOR.comp}" stroke-width="2.4"/>
+    ${etq(0, 0, "O", 6, 14)}${etq(0.06, 0.62, "A", -14, -6)}${etq(0.2, 0.6, "B", 4, 18)}${etq(0.7, 0.95, "C", 0, -8)}${etq(0.9, 0.75, "D", 6, 4)}
+    <text x="${X(0.1)}" y="${Y(0.3)}" fill="${COLOR.suave}">elástico</text>
+    <text x="${X(0.08)}" y="${Y(0.52)}" fill="${COLOR.suave}">fluencia</text>
+    <text x="${X(0.36)}" y="${Y(0.62)}" fill="${COLOR.suave}">endurecimiento</text>
+    <text x="${X(0.76)}" y="${Y(0.98)}" fill="${COLOR.suave}">estricción</text>
+  </svg>`;
+}
+```
+
+Figura 0.1. Diagrama tensión-deformación de un acero dulce (esquemático; el escalón de fluencia está acortado para que se vea el tramo elástico).
+:::
+
+En el acero estructural la deformación al final del escalón de fluencia es del orden de 10 a 15 veces la del límite elástico, $\varepsilon_f = \sigma_f/E$. Para un S275, $\varepsilon_f = 275/210\,000 \approx 0{,}0013$. Esa capacidad de deformarse sin perder resistencia, la **ductilidad**, es lo que permite el cálculo plástico.
+
+## 0.3 Modelos de comportamiento
+
+Para calcular se sustituye la curva real por un modelo idealizado. Los más usados son estos (puedes verlos en el interactivo 1):
+
+- **Elástico lineal**: $\sigma = E\varepsilon$ sin límite. Es el modelo de la Resistencia de Materiales.
+- **Elástico-perfectamente plástico** (elastoplástico perfecto): elástico hasta $\sigma_f$ y, a partir de ahí, deformación a tensión constante. Es el modelo de este curso.
+- **Rígido-plástico**: se desprecian las deformaciones elásticas. Basta para hallar cargas de colapso, que no dependen de la rigidez.
+- **Elastoplástico con endurecimiento**: tras la fluencia la tensión crece con pendiente $E_t < E$. Se acerca más a la curva real.
+
+::: {.ec-clave}
+$$
+\sigma = \begin{cases}
+E\,\varepsilon & \text{si } |\varepsilon| \le \varepsilon_f = \sigma_f/E\\[2pt]
+\pm\,\sigma_f & \text{si } |\varepsilon| > \varepsilon_f
+\end{cases}
+\tag{0.1}
+$$
+:::
+
+En el modelo elastoplástico perfecto, si se **descarga** desde un punto del escalón, el material vuelve por una recta paralela a la elástica y queda una **deformación permanente** $\varepsilon_p$. Se supone el mismo $\sigma_f$ a tracción y a compresión [@ehu_tema6].
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Modelos de material: carga y descarga
+:::
+
+```{ojs}
+//| echo: false
+viewof modelo = Inputs.radio(["Elástico-perfectamente plástico", "Rígido-plástico", "Con endurecimiento lineal", "Elástico lineal"], {value: "Elástico-perfectamente plástico", label: "Modelo"})
+viewof epsMax = Inputs.range([0, 8], {step: 0.1, value: 3, label: tex`\varepsilon_{\max}/\varepsilon_f`})
+```
+
+```{ojs}
+//| echo: false
+{
+  const Et = 0.08;                  // pendiente de endurecimiento relativa (Et/E)
+  const ley = (e) => {
+    if (modelo === "Elástico lineal") return e;
+    if (modelo === "Rígido-plástico") return e > 0 ? 1 : 0;
+    if (modelo === "Con endurecimiento lineal") return e <= 1 ? e : 1 + Et * (e - 1);
+    return Math.min(e, 1);
+  };
+  const carga = d3.range(0, epsMax + 1e-9, 0.02).map((e) => ({e, s: ley(e), tramo: "carga"}));
+  if (modelo === "Rígido-plástico" && epsMax > 0) carga.unshift({e: 0, s: 0, tramo: "carga"}, {e: 0, s: 1, tramo: "carga"});
+  const sMax = ley(epsMax);
+  const elastico = modelo !== "Rígido-plástico";
+  const ep = elastico ? epsMax - sMax : epsMax;       // deformación permanente al descargar
+  const descarga = epsMax > 0 ? [{e: epsMax, s: sMax}, {e: ep, s: 0}] : [];
+  const fig = Plot.plot({
+    width: 560, height: 300, marginLeft: 50,
+    x: {label: "ε/εf", domain: [0, 8.5]}, y: {label: "σ/σf", domain: [0, 1.6]},
+    marks: [
+      Plot.ruleY([0]), Plot.ruleX([0]),
+      Plot.ruleY([1], {stroke: COLOR.suave, strokeDasharray: "3 3"}),
+      Plot.line(d3.range(0, 8.5, 0.02).map((e) => ({e, s: ley(e)})), {x: "e", y: "s", stroke: "#c9d4df", strokeWidth: 1.5}),
+      Plot.line(carga, {x: "e", y: "s", stroke: COLOR.comp, strokeWidth: 2.6}),
+      Plot.line(descarga, {x: "e", y: "s", stroke: COLOR.trac, strokeWidth: 2.2, strokeDasharray: "6 4"}),
+      Plot.dot(descarga.slice(0, 1), {x: "e", y: "s", fill: COLOR.trac, r: 5}),
+      Plot.dot(descarga.slice(1), {x: "e", y: "s", fill: COLOR.trac, r: 4})
+    ]
+  });
+  return html`<div>${fig}<p>Tensión alcanzada: <b>σ = ${nc(sMax, 2)}·σf</b>. Al descargar queda una deformación permanente <b>εp = ${nc(ep, 2)}·εf</b>${elastico ? ` y se recuperan ${nc(epsMax - ep, 2)}·εf (la parte elástica)` : ""}.</p></div>`;
+}
+```
+:::
+
+## 0.4 Aplicación del cálculo plástico
+
+El cálculo plástico estudia los procesos de plastificación. Frente a la Resistencia de Materiales es un método **sencillo** para:
+
+- **Dimensionar** estructuras.
+- **Comprobar** estructuras existentes.
+- Estudiar la respuesta ante **estados accidentales** de carga, como el sismo, donde se admite que la estructura entre en régimen plástico.
+
+Además:
+
+- Permite un **mejor aprovechamiento** del material, porque toma como referencia el agotamiento plástico y no el límite elástico.
+- Permite estudiar una estructura **hiperestática como si fuera isostática**, usando solo las ecuaciones de la estática: en el colapso se conocen los momentos en las rótulas, que valen $\pm M_p$ (Tema 5).
+- La carga de colapso **no depende** de los asientos de los apoyos, de las tensiones residuales ni de las imperfecciones iniciales, porque solo intervienen el equilibrio y la resistencia de las secciones [@ehu_tema6].
+
+## 0.5 Hipótesis del cálculo plástico
+
+1. Las estructuras están en **equilibrio estable**. No se consideran fenómenos de inestabilidad (pandeo, abolladura, vuelco lateral).
+2. Las deformaciones producidas por las cargas **no alteran** los puntos de aplicación de estas ni las dimensiones de las piezas (pequeños desplazamientos).
+3. Los materiales son **homogéneos e isótropos**.
+4. A mayor carga, mayor deformación.
+5. A tracción o compresión simples, el material es **elástico** hasta la tensión límite $\sigma_f$, con el **mismo módulo** de elasticidad a tracción y a compresión.
+6. El material **no admite** tensiones superiores a $\sigma_f$. Al alcanzarla, las deformaciones aumentan a tensión constante (modelo elastoplástico perfecto, sin endurecimiento).
+7. Se admite la **hipótesis de Navier** (las secciones planas siguen planas) durante todo el proceso de plastificación. Mientras la sección es elástica, la relación entre el momento flector y el giro relativo de las caras de una rebanada es lineal.
+8. **No es aplicable el principio de superposición.** El estado tensional producido por todas las cargas no es la suma de los producidos por cada una por separado.
+9. Las cargas crecen de forma **proporcional**: todas se multiplican por el mismo factor $\lambda$, el **factor de carga** (carga proporcional).
+
+::: {.callout-note collapse="true"}
+## Por qué no vale la superposición
+
+La superposición se basa en que la respuesta es **lineal**: si $F_1$ produce $\sigma_1$ y $F_2$ produce $\sigma_2$, entonces $F_1 + F_2$ produce $\sigma_1 + \sigma_2$. En cuanto una fibra plastifica, su tensión se queda en $\sigma_f$ aunque la deformación siga creciendo, y la relación deja de ser lineal. Además, el estado final depende del **orden** de aplicación de las cargas: cargar y descargar deja deformaciones permanentes. Por eso se exige la carga proporcional (hipótesis 9): con ella, el camino de carga queda definido por un único parámetro $\lambda$.
+:::
+
+## 0.6 Resultados del cálculo plástico
+
+- Si se cumplen las hipótesis anteriores, la solución de cualquier problema es **única**.
+- Al aplicar los métodos plásticos se obtienen **varias soluciones candidatas**, por ejemplo una carga por cada mecanismo de colapso posible. Solo una cumple todas las condiciones del método.
+- Hay que **verificar** cuál de ellas es la correcta.
+
+Las condiciones que debe cumplir la solución correcta en el colapso son tres [@caprani2010; @rus2008]:
+
+::: {.ec-clave}
+1. **Equilibrio**: los esfuerzos están en equilibrio con las cargas exteriores.
+2. **Mecanismo**: se han formado suficientes rótulas para que la estructura (o una parte) se mueva como un mecanismo.
+3. **Plastificación**: en ninguna sección se supera el momento plástico, $|M| \le M_p$.
+:::
+
+Los teoremas del Tema 5 explican qué se obtiene cuando solo se cumplen dos de las tres. Con equilibrio y mecanismo se obtiene una **cota superior** de la carga de colapso. Con equilibrio y plastificación, una **cota inferior**. Si se cumplen las tres, la carga es la de colapso (**unicidad**).
+
+## 0.7 Planteamiento general de los problemas plásticos
+
+Como en la Resistencia de Materiales, los problemas plásticos son de dos tipos:
+
+- **Dimensionamiento**: conocidas las cargas, se buscan las dimensiones de la sección (el $M_p$ necesario).
+- **Comprobación**: conocida la estructura, se busca la carga que la agota o su factor de seguridad frente al colapso.
+
+Los dos se plantean igual que en Resistencia de Materiales; solo cambian las incógnitas. En ambos casos los pasos son:
+
+1. Determinar la **clase de esfuerzo** al que está sometida la estructura, ya sea una sección, una viga o un pórtico. Para ello se analizan las cargas exteriores y los apoyos.
+2. Estudiar el **régimen de tensiones** en las secciones y los esfuerzos que soportan.
+
+Los Temas 1 a 4 estudian la **sección**: cómo plastifica con axil, con flector, con flector y cortante y con flector y axil. El Tema 5 pasa a la **estructura**: cómo se forman las rótulas en una viga y cuándo colapsa.
+
+## 0.8 Contexto normativo
+
+El Eurocódigo 3 (EN 1993-1-1) permite el **análisis global plástico** si el acero tiene ductilidad suficiente. Para aceros hasta S460 exige [@strobe]:
+
+- Cociente entre resistencia última y límite elástico $f_u/f_y \ge 1{,}10$.
+- Alargamiento de rotura de al menos el 15 %.
+- Deformación última $\varepsilon_u \ge 15\,f_y/E$.
+
+Además, las secciones donde se formen rótulas deben tener **capacidad de giro** suficiente. Por eso el Eurocódigo clasifica las secciones según su esbeltez frente a la abolladura local. Las de **clase 1** pueden formar rótulas y girar lo necesario; con las de **clase 2** se alcanza el momento plástico, pero con capacidad de giro limitada [@en1993]. Los métodos de este curso suponen secciones de clase 1.
+
+::: {.callout-note appearance="simple"}
+## Aviso sobre los apuntes originales
+
+Este tema reúne la diapositiva de introducción de la asignatura. Se han añadido el contraste elástico-plástico, el diagrama del acero, los modelos de material, las tres condiciones del colapso y el contexto normativo.
+:::
+
+## Cálculo con código
+
+El mismo diagrama de los modelos, dibujado con matplotlib:
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+e = np.linspace(0, 6, 400)                      # ε/εf
+modelos = {
+    "Elástico lineal": e,
+    "Elástico-perfectamente plástico": np.minimum(e, 1),
+    "Rígido-plástico": np.where(e > 0, 1.0, 0.0),
+    "Con endurecimiento (Et = 0,08E)": np.where(e <= 1, e, 1 + 0.08 * (e - 1)),
+}
+fig, ejes = plt.subplots(1, 4, figsize=(11, 2.8), sharey=True)
+for ax, (nombre, s) in zip(ejes, modelos.items()):
+    if nombre.startswith("Rígido"):
+        ax.plot([0, 0, 6], [0, 1, 1], color="#2f6db5", lw=2.2)
+    else:
+        ax.plot(e, s, color="#2f6db5", lw=2.2)
+    ax.axhline(1, color="0.6", lw=0.8, ls="--")
+    ax.set_title(nombre, fontsize=9)
+    ax.set_xlim(0, 6); ax.set_ylim(0, 1.6)
+    ax.set_xlabel("ε/εf")
+ejes[0].set_ylabel("σ/σf")
+plt.tight_layout(); plt.show()
+
+ef = 275 / 210000
+print(f"S275: εf = σf/E = {ef:.5f} ({ef*1000:.2f} ‰)")
+```
+
+## Cuestionario resuelto
+
+**1.** ¿Por qué el criterio elástico de agotamiento («una fibra alcanza $\sigma_f$») es conservador?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque ignora dos reservas. La de la **sección**: cuando la fibra extrema alcanza $\sigma_f$, el resto aún no ha plastificado y el momento puede seguir creciendo hasta $M_p$. La de la **estructura**: en una estructura hiperestática, al agotarse una sección los esfuerzos se redistribuyen y el colapso exige varias rótulas.
+:::
+
+**2.** Una barra de acero S275 se carga hasta $\varepsilon = 4\varepsilon_f$ y se descarga. ¿Qué deformación permanente queda con el modelo elastoplástico perfecto?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Al descargar se recupera la parte elástica, $\sigma_f/E = \varepsilon_f$, porque la descarga es paralela a la recta elástica. Queda $\varepsilon_p = 4\varepsilon_f - \varepsilon_f = 3\varepsilon_f = 3 \cdot 275/210\,000 \approx 0{,}0039$. Compruébalo en el interactivo 1.
+:::
+
+**3.** ¿Por qué se exige que las cargas crezcan de forma proporcional?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque en régimen plástico el estado final depende del camino de carga: el orden en que se aplican las cargas cambia qué fibras plastifican primero. Con carga proporcional todas las cargas son $\lambda$ veces unas de referencia y el problema queda definido por un único parámetro, el factor de carga.
+:::
+
+**4.** ¿Qué tres condiciones cumple la solución exacta del colapso?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Equilibrio con las cargas, formación de un mecanismo y que en ninguna sección se supere $M_p$ (condición de plastificación). Con solo dos de ellas se obtienen cotas: superior (equilibrio y mecanismo) o inferior (equilibrio y plastificación).
+:::
+
+**5.** ¿Afecta un asiento de apoyo a la carga de colapso de una viga continua?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+No. Un asiento introduce esfuerzos de compatibilidad que cambian la carga de primera plastificación, pero en el colapso los momentos de las rótulas valen $\pm M_p$ y la carga sale solo del equilibrio. Lo único que cambia es el orden en que se forman las rótulas.
+:::
+
+**6.** ¿Qué exige el Eurocódigo 3 para poder hacer un análisis global plástico?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Un acero dúctil ($f_u/f_y \ge 1{,}10$, alargamiento de rotura de al menos el 15 % y $\varepsilon_u \ge 15 f_y/E$) y secciones capaces de formar rótulas con capacidad de giro suficiente: secciones de clase 1.
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En el modelo elástico-perfectamente plástico, al superar εf…",
+  ["la tensión sigue creciendo con pendiente E", "la deformación crece a tensión constante σf", "el material rompe", "la tensión baja a cero"], 1,
+  "Es el escalón de fluencia idealizado: deformación a tensión constante.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El modelo rígido-plástico desprecia…",
+  ["la fluencia", "las deformaciones elásticas", "el equilibrio", "el endurecimiento y la fluencia"], 1,
+  "Basta para calcular cargas de colapso, que no dependen de la rigidez.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "En régimen plástico, el principio de superposición…",
+  ["es válido siempre", "solo vale para cargas puntuales", "no es aplicable", "solo vale en vigas isostáticas"], 2,
+  "La relación tensión-deformación deja de ser lineal y el resultado depende del camino de carga.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Un diagrama de flectores en equilibrio que forma un mecanismo, pero supera Mp en alguna sección, da…",
+  ["la carga de colapso exacta", "una cota inferior", "una cota superior", "la carga de primera plastificación"], 2,
+  "Cumple equilibrio y mecanismo, pero no plastificación: cota superior (teorema cinemático).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "En una viga biempotrada con carga repartida, la carga de colapso es…",
+  ["igual a la de primera plastificación", "16Mp/L², mayor que la de primera plastificación (12Me/L²)", "8Mp/L²", "12Mp/L²"], 1,
+  "Tras plastificar los empotramientos, la viga aún resiste hasta que se forma la rótula de centro de vano.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "¿Qué clase de sección del Eurocódigo 3 permite formar rótulas plásticas con capacidad de giro suficiente?",
+  ["Clase 1", "Clase 2", "Clase 3", "Clase 4"], 0,
+  "Las de clase 2 alcanzan Mp, pero su capacidad de giro es limitada.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
+
+## Para saber más
+
+Rus (2008), capítulos 1 y 2, desarrolla el contraste elástico-plástico y los modelos de material. El tema 6 de Teoría de Estructuras de la UPV/EHU tiene un buen ejemplo de redistribución en celosías, que se retoma en el Tema 1. Todas las referencias están en la [bibliografía](bibliografia.qmd).

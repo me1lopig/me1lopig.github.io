@@ -1,0 +1,949 @@
+[
+  {
+    "objectID": "bibliografia.html",
+    "href": "bibliografia.html",
+    "title": "Bibliografía",
+    "section": "",
+    "text": "Las diapositivas originales se basan en dos textos clásicos de la Escuela de Caminos de Madrid: Cálculo plástico de Carlos Benito Hernández (1975) y Cálculo de estructuras. Métodos plásticos de A. Vicente Ortiz (1973).",
+    "crumbs": [
+      "Inicio",
+      "Bibliografía"
+    ]
+  },
+  {
+    "objectID": "bibliografia.html#bibliografía-básica-de-la-asignatura",
+    "href": "bibliografia.html#bibliografía-básica-de-la-asignatura",
+    "title": "Bibliografía",
+    "section": "",
+    "text": "Las diapositivas originales se basan en dos textos clásicos de la Escuela de Caminos de Madrid: Cálculo plástico de Carlos Benito Hernández (1975) y Cálculo de estructuras. Métodos plásticos de A. Vicente Ortiz (1973).",
+    "crumbs": [
+      "Inicio",
+      "Bibliografía"
+    ]
+  },
+  {
+    "objectID": "bibliografia.html#fuentes-usadas-para-completar-los-apuntes",
+    "href": "bibliografia.html#fuentes-usadas-para-completar-los-apuntes",
+    "title": "Bibliografía",
+    "section": "Fuentes usadas para completar los apuntes",
+    "text": "Fuentes usadas para completar los apuntes\nEl texto de las diapositivas se ha completado con material de libre acceso de universidades y de organismos técnicos:\n\nRus (2008), Universidad de Granada: contraste entre cálculo elástico y plástico, modelos de material, coeficientes de forma, reducción del momento plástico por axil y cortante, teoremas, método de mecanismos y vigas continuas.\nTema 6 de Teoría de Estructuras de la UPV/EHU: hipótesis, celosías de tres barras, curva momento-curvatura de la sección rectangular y ejemplos de vigas.\nCaprani (2010): teoremas del cálculo plástico, tipos de colapso, longitud de la zona plastificada, interacción axil-flector y vigas continuas.\nGavin (2015), Duke University: momento plástico como par de las resultantes de las dos mitades y curva momento-curvatura.\nNew Steel Construction (2018): interacción plástica entre cortante y flector en secciones rectangulares y en doble T.\nEurocódigo 3 (EN 1993-1-1) y la presentación del proyecto STROBE: requisitos de ductilidad para el análisis plástico e interacción entre cortante y flector.\n\nTodas las figuras se han dibujado de nuevo para esta web; ninguna es una reproducción de los libros citados. Las fórmulas se han comprobado con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.",
+    "crumbs": [
+      "Inicio",
+      "Bibliografía"
+    ]
+  },
+  {
+    "objectID": "tema5.html",
+    "href": "tema5.html",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "",
+    "text": "import {plegable, crearTest, botonContador} from \"./ojs/comun.js\"\nimport {nc, nt, ok} from \"./ojs/formato.js\"\nimport {COLOR, dibujoViga} from \"./ojs/dibujo.js\"\nimport {APOYOS, analisisPlastico, analisisElastico, vigaContinua} from \"./ojs/vigas.js\"\nimport {ejercicioViga} from \"./ojs/ejercicios.js\"",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#la-rótula-plástica",
+    "href": "tema5.html#la-rótula-plástica",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.1 La rótula plástica",
+    "text": "5.1 La rótula plástica\nEn el Tema 2 se vio que, cuando el momento se acerca a \\(M_p\\), la curvatura de la sección crece sin límite. En una viga, la zona plastificada es corta y concentra casi todo el giro. Se idealiza como una rótula plástica: una sección que gira libremente mientras transmite un momento constante \\(M_p\\) (Rus Carlborg 2008).\nSe diferencia de una articulación real en dos cosas:\n\nTransmite un momento, \\(M_p\\), en lugar de cero.\nSolo gira en el sentido del momento que la ha formado. Si el momento disminuye, la sección se descarga elásticamente y la rótula «se cierra».\n\nLa zona plastificada tiene una longitud finita. En una viga biapoyada de sección rectangular con una carga puntual en el centro, la plastificación ocupa el tercio central de la luz cuando se alcanza \\(M_p\\) en el centro (Caprani 2010). Con un coeficiente de forma menor (doble T), la zona es más corta y la idealización, mejor.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#fundamentos",
+    "href": "tema5.html#fundamentos",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.2 Fundamentos",
+    "text": "5.2 Fundamentos\n\nLas cargas que producen por primera vez una tensión igual a \\(\\sigma_f\\) se denominan \\(P_e\\), \\(p_e\\) o \\(M_e\\) (cargas puntuales, repartidas o momentos). Corresponden a la primera sección que alcanza \\(M_e\\).\nLas que forman las rótulas plásticas suficientes para agotar la viga se denominan \\(P_p\\), \\(p_p\\) o \\(M_p\\).\nUna estructura formada por varias piezas enlazadas (por ejemplo, una viga de varios tramos) se considera agotada cuando una de sus piezas se agota, aunque las demás no lo estén.\nPara que una estructura se agote hacen falta, en general, tantas rótulas como reacciones hiperestáticas más una (\\(h + 1\\)).\nSe desprecia el efecto del cortante.\nLa solución es única.\nSi aumentan las cargas exteriores, lo hacen todas en la misma proporción (carga proporcional).\nSe define el coeficiente de carga como\n\n\n\\[\n\\nu_c = \\frac{P_p}{P_e}\n\\tag{5.1}\n\\]\n\n\nLas deformaciones en el instante del agotamiento son pequeñas.\nLas rótulas se forman en las secciones más solicitadas: empotramientos y puntos bajo cargas puntuales. Con carga repartida, en el punto de momento máximo del vano, que no se conoce de antemano.\nEl orden en que se forman las rótulas se puede deducir con la Resistencia de Materiales, pero a los métodos plásticos les es indiferente.\n\nEn una viga isostática, \\(\\nu_c\\) coincide con el coeficiente de forma \\(\\lambda\\): basta una rótula y se forma donde aparece la primera plastificación. En una hiperestática, \\(\\nu_c &gt; \\lambda\\), porque además se aprovecha la redistribución de momentos (adaptación plástica) (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#teoremas-del-cálculo-plástico",
+    "href": "tema5.html#teoremas-del-cálculo-plástico",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.3 Teoremas del cálculo plástico",
+    "text": "5.3 Teoremas del cálculo plástico\nEn el colapso se cumplen tres condiciones (Introducción): equilibrio, mecanismo y plastificación (\\(|M| \\le M_p\\) en toda la viga). Los teoremas dicen qué se obtiene si solo se cumplen dos (Caprani 2010; Rus Carlborg 2008):\n\n\nTeorema cinemático (de la cota superior): toda carga que, en equilibrio, forma un mecanismo es mayor o igual que la carga de colapso. La carga de colapso es la menor de todas las cargas de mecanismo.\nTeorema estático (de la cota inferior): toda carga para la que existe una distribución de flectores en equilibrio que no supera \\(M_p\\) en ninguna sección es menor o igual que la carga de colapso. La carga de colapso es la mayor de ellas.\nTeorema de unicidad: si una carga cumple las tres condiciones, es la carga de colapso.\n\n\n\n\n\n\n\n\nSobre los nombres de los teoremas\n\n\n\nLos textos no coinciden en cómo llamarlos. Las diapositivas llaman «teorema del máximo» al cinemático (da cargas máximas, cotas superiores) y «teorema del mínimo» al estático. Otros autores los nombran al revés, por la operación que lleva a la solución: la carga de colapso es el mínimo de las cinemáticas y el máximo de las estáticas (Rus Carlborg 2008). Por eso aquí se usan los nombres cinemático y estático, que no tienen ambigüedad.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#datos-para-los-métodos-de-equilibrio-y-de-trabajos-virtuales",
+    "href": "tema5.html#datos-para-los-métodos-de-equilibrio-y-de-trabajos-virtuales",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.4 Datos para los métodos de equilibrio y de trabajos virtuales",
+    "text": "5.4 Datos para los métodos de equilibrio y de trabajos virtuales\nAntes de aplicar cualquier método hay que contar:\n\nnrp: número de posibles rótulas (secciones críticas): empotramientos y puntos bajo cargas puntuales.\nnrc: número de rótulas del mecanismo de colapso, que es el número de reacciones hiperestáticas más uno.\nEl número de posibles mecanismos, combinando las posibles rótulas en grupos de nrc:\n\n\n\\[\n\\text{n.º de posibles mecanismos} = \\binom{\\text{nrp}}{\\text{nrc}}\n\\tag{5.2}\n\\]\n\nNo todas las combinaciones son mecanismos de verdad: algunas no dejan mover la viga o hacen que las cargas trabajen en contra. El interactivo 1 las muestra todas.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#método-estático-de-equilibrio",
+    "href": "tema5.html#método-estático-de-equilibrio",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.5 Método estático (de equilibrio)",
+    "text": "5.5 Método estático (de equilibrio)\nSe basa en dos principios:\n\nLa distribución de flectores en el colapso debe cumplir en cualquier sección \\(-M_p \\le M \\le M_p\\).\nDebe existir equilibrio estático entre los esfuerzos y las cargas exteriores.\n\nPasos:\n\nIdentificar las secciones donde puede formarse una rótula plástica.\nAsignar a los flectores de esas secciones el valor \\(\\pm M_p\\), con el signo que corresponda.\nEscribir los momentos en esas secciones en función de las reacciones y de las cargas exteriores.\nEliminar las reacciones, de modo que queden solo los momentos y las cargas.\nComprobar los posibles mecanismos: que la ley de flectores resultante no supere \\(M_p\\) en ninguna sección.\n\nUna forma cómoda de hacerlo en vigas: la ley de flectores es la de la viga isostática (biapoyada) más la recta que une los momentos de los extremos. En el colapso, esa suma debe tocar \\(\\pm M_p\\) en las rótulas.\n\n\n\n\n\n\nEjemplo: viga biempotrada con carga repartida por el método estático\n\n\n\n\n\nLa ley isostática tiene un máximo \\(q L^2/8\\) en el centro. Los momentos de empotramiento son iguales por simetría: \\(M_A = M_B = -M_p\\). En el centro, \\(M_C = qL^2/8 - M_p\\). Para que se forme la tercera rótula, \\(M_C = +M_p\\):\n\\[\n\\frac{q_p L^2}{8} - M_p = M_p \\;\\Rightarrow\\; q_p = \\frac{16\\,M_p}{L^2}\n\\]\nComprobación: la ley \\(M(x) = q_p x(L - x)/2 - M_p\\) va de \\(-M_p\\) a \\(+M_p\\) y no sale de ese intervalo ✓. Por unicidad, es la carga de colapso. La primera plastificación se produce en los empotramientos, con \\(q_e = 12\\,M_e/L^2\\), así que \\(\\nu_c = \\tfrac{16}{12}\\lambda = 1{,}33\\,\\lambda\\).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#método-de-los-trabajos-virtuales-cinemático",
+    "href": "tema5.html#método-de-los-trabajos-virtuales-cinemático",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.6 Método de los trabajos virtuales (cinemático)",
+    "text": "5.6 Método de los trabajos virtuales (cinemático)\nSe trata de obtener la carga \\(P\\) que produce la aparición de un mecanismo a partir de la igualdad de trabajos en un desplazamiento virtual del mecanismo:\n\n\\[\n\\sum M_i\\,\\theta_i = \\sum P_i\\,\\rho_i\n\\tag{5.3}\n\\]\n\n\n\\(M_i\\,\\theta_i\\) es el trabajo de los momentos en las rótulas plásticas, con \\(M_i = M_p\\) y \\(\\theta_i\\) el giro de cada rótula. Es siempre positivo, porque el momento se opone al giro.\n\\(P_i\\,\\rho_i\\) es el trabajo de las cargas exteriores en sus desplazamientos \\(\\rho_i\\).\n\nCon una carga repartida uniforme \\(p\\), su trabajo es \\(p\\) por el área comprendida entre el mecanismo, la viga sin deformar y los extremos de la carga.\nPor el teorema cinemático, calculadas las cargas de todos los mecanismos posibles, la solución es la menor. El procedimiento es rápido si hay pocos mecanismos y se puede combinar con el método estático para comprobar la solución. Las cargas de agotamiento más bajas se obtienen cuando el trabajo de las cargas exteriores es grande y el trabajo en las rótulas es pequeño.\n\n\n\n\n\n\nEjemplo: viga empotrada-apoyada con carga repartida\n\n\n\n\n\nEmpotrada en A y apoyada en B, con una rótula en el empotramiento y otra en el vano a una distancia \\(x\\) de A, desconocida. Si la rótula del vano baja \\(\\delta\\), los tramos giran \\(\\theta_1 = \\delta/x\\) y \\(\\theta_2 = \\delta/(L - x)\\).\n\nTrabajo en las rótulas: en A gira \\(\\theta_1\\) y en el vano \\(\\theta_1 + \\theta_2\\), así que \\(W_i = M_p(2\\theta_1 + \\theta_2)\\).\nTrabajo de la carga: \\(p\\) por el área del triángulo de altura \\(\\delta\\) y base \\(L\\), \\(W_e = p\\,L\\,\\delta/2\\).\n\n\\[\np(x) = \\frac{2M_p}{L}\\left(\\frac{2}{x} + \\frac{1}{L - x}\\right)\n\\]\nEs una carga de mecanismo para cada \\(x\\); la de colapso es la mínima. Derivando e igualando a cero, \\(2(L - x)^2 = x^2\\), de donde \\(x = (2 - \\sqrt2)L = 0{,}586\\,L\\):\n\\[\np_p = \\frac{2(3 + 2\\sqrt2)\\,M_p}{L^2} = 11{,}66\\,\\frac{M_p}{L^2}\n\\]",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#vigas-de-un-vano",
+    "href": "tema5.html#vigas-de-un-vano",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.7 Vigas de un vano",
+    "text": "5.7 Vigas de un vano\nLa tabla resume los casos básicos, con \\(a\\) medida desde el extremo A (el empotrado si lo hay) y \\(b = L - a\\). Las cargas de colapso salen de (5.3). Las de primera plastificación, de la ley elástica con el momento máximo igual a \\(M_e\\).\n\nCargas de colapso y de primera plastificación de vigas de un vano\n\n\n\n\n\n\n\n\nViga\nCarga\nColapso \\(P_p\\), \\(p_p\\)\nPrimera plastificación \\(P_e\\), \\(p_e\\)\n\n\n\n\nBiapoyada\n\\(P\\) en \\(a\\)\n\\(\\dfrac{M_p L}{a\\,b}\\)\n\\(\\dfrac{M_e L}{a\\,b}\\)\n\n\nBiapoyada\nrepartida\n\\(\\dfrac{8M_p}{L^2}\\)\n\\(\\dfrac{8M_e}{L^2}\\)\n\n\nEmpotrada-apoyada\n\\(P\\) en \\(a\\)\n\\(\\dfrac{M_p\\,(2L - a)}{a\\,b}\\)\n\\(\\dfrac{2M_e L^2}{a\\,(2L^2 - 3aL + a^2)}\\) si \\(a \\le (2 - \\sqrt2)L\\); \\(\\dfrac{2M_e L^3}{a^2 (3L - a)\\,b}\\) si no\n\n\nEmpotrada-apoyada\nrepartida\n\\(\\dfrac{2(3 + 2\\sqrt2)M_p}{L^2} = \\dfrac{11{,}66\\,M_p}{L^2}\\)\n\\(\\dfrac{8M_e}{L^2}\\)\n\n\nBiempotrada\n\\(P\\) en \\(a\\) (\\(a \\le b\\))\n\\(\\dfrac{2M_p L}{a\\,b}\\)\n\\(\\dfrac{M_e L^2}{a\\,b^2}\\)\n\n\nBiempotrada\nrepartida\n\\(\\dfrac{16M_p}{L^2}\\)\n\\(\\dfrac{12M_e}{L^2}\\)\n\n\nMénsula\n\\(P\\) en \\(a\\)\n\\(\\dfrac{M_p}{a}\\)\n\\(\\dfrac{M_e}{a}\\)\n\n\nMénsula\nrepartida\n\\(\\dfrac{2M_p}{L^2}\\)\n\\(\\dfrac{2M_e}{L^2}\\)\n\n\n\n\n\nInteractivo 1 · Mecanismos de colapso de una viga de un vano\n\n\nviewof vg = Inputs.form({\n  apoyo: Inputs.select(Object.keys(APOYOS), {value: \"biempotrada\", format: (k) =&gt; APOYOS[k].nombre, label: \"Apoyos\"}),\n  carga: Inputs.select([\"Una carga puntual\", \"Dos cargas puntuales iguales\", \"Carga repartida\", \"Puntual + repartida (qL = P)\"], {value: \"Dos cargas puntuales iguales\", label: \"Cargas\"}),\n  a1: Inputs.range([0.05, 0.95], {step: 0.01, value: 0.3, label: tex`a_1/L`}),\n  a2: Inputs.range([0.05, 0.95], {step: 0.01, value: 0.7, label: tex`a_2/L`}),\n  lambda: Inputs.range([1, 2], {step: 0.01, value: 1.14, label: \"λ = Mp/Me\"})\n})\n\n\n\n\n\n\n\n{\n  const L = 6, Mp = 100;\n  const cargas = vg.carga === \"Una carga puntual\" ? [{x: vg.a1 * L, P: 1}]\n    : vg.carga === \"Dos cargas puntuales iguales\" ? [{x: vg.a1 * L, P: 1}, {x: vg.a2 * L, P: 1}].filter((c, i, a) =&gt; i === 0 || Math.abs(c.x - a[0].x) &gt; 1e-9)\n    : vg.carga === \"Puntual + repartida (qL = P)\" ? [{x: vg.a1 * L, P: 1}] : [];\n  const q = vg.carga.includes(\"repartida\") ? (vg.carga.startsWith(\"Puntual\") ? 1 / L : 1) : 0;\n  const viga = {L, apoyo: vg.apoyo, cargas, q, Mp, etiquetaQ: vg.carga.startsWith(\"Puntual\") ? \"q = P/L\" : \"q\"};\n  const r = analisisPlastico(viga);\n  const el = analisisElastico(viga, Mp / vg.lambda);\n  const c = r.colapso;\n  const unidad = q &gt; 0 && cargas.length === 0 ? \"Mp/L²\" : \"Mp/L\";\n  const fac = q &gt; 0 && cargas.length === 0 ? L * L / Mp : L / Mp;\n  const filas = r.mecanismos.map((m) =&gt; html`&lt;tr class=\"${m === c ? \"colapso\" : \"\"}\"&gt;&lt;td&gt;${m.etiquetas.join(\" – \")}&lt;/td&gt;&lt;td class=\"num\"&gt;${nc(m.lambda * fac, 3)}&lt;/td&gt;&lt;td class=\"num\"&gt;${nc(m.estatica.maxRel, 3)}&lt;/td&gt;&lt;td&gt;${m.estatica.cumple ? \"cumple (colapso)\" : \"supera Mp\"}&lt;/td&gt;&lt;/tr&gt;`);\n  return html`&lt;div&gt;${html([dibujoViga(viga, c, c.estatica)])}\n  &lt;p&gt;Posibles rótulas (nrp) = ${r.nrp} · rótulas del mecanismo (nrc = h + 1) = ${r.nrc} · combinaciones C(${r.nrp},${r.nrc}) = ${r.posibles}${q &gt; 0 ? \" (más las de rótula de posición variable en el vano)\" : \"\"}&lt;/p&gt;\n  &lt;table class=\"tabla-res\"&gt;&lt;tr&gt;&lt;th&gt;Rótulas&lt;/th&gt;&lt;th&gt;Carga de mecanismo (${unidad})&lt;/th&gt;&lt;th&gt;máx |M|/Mp&lt;/th&gt;&lt;th&gt;Comprobación estática&lt;/th&gt;&lt;/tr&gt;${filas}&lt;/table&gt;\n  &lt;p&gt;Carga de colapso: &lt;b&gt;${nc(c.lambda * fac, 3)} ${unidad}&lt;/b&gt; · primera plastificación (en x = ${nc(el.xMax / L, 3)}L): ${nc(el.lambdaE * fac, 3)} ${unidad} · coeficiente de carga ν&lt;sub&gt;c&lt;/sub&gt; = P&lt;sub&gt;p&lt;/sub&gt;/P&lt;sub&gt;e&lt;/sub&gt; = &lt;b&gt;${nc(c.lambda / el.lambdaE, 3)}&lt;/b&gt; (λ = ${nc(vg.lambda, 2)})&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;Las rótulas se dibujan con círculos sobre el mecanismo (línea discontinua). La ley de flectores es la del mecanismo de colapso: no supera ±Mp en ningún punto. Los demás mecanismos dan cargas mayores y leyes que superan Mp (teoremas cinemático y de unicidad).&lt;/p&gt;&lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#vigas-de-varios-vanos",
+    "href": "tema5.html#vigas-de-varios-vanos",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "5.8 Vigas de varios vanos",
+    "text": "5.8 Vigas de varios vanos\n\nSe acepta que la plastificación de un tramo basta para considerar agotada la estructura (mecanismo parcial).\nLa viga se estudia tramo a tramo, sustituyendo el resto de la viga por un empotramiento en cada apoyo intermedio.\nEl número de rótulas es independiente del número de tramos.\nSe supone que la plastificación se alcanza solo por flector: se desprecia el cortante.\nSi la rigidez (el \\(M_p\\)) es distinta en varios tramos, la rótula del apoyo común se forma en el lado de menor \\(M_p\\).\nComo cada tramo se estudia por separado, lo dicho para las vigas de un vano vale para cada uno. Las rótulas no imponen compatibilidad entre tramos, así que el resultado no depende de asientos ni de efectos térmicos (Rus Carlborg 2008).\n\nPara un tramo de luz \\(L\\) con carga repartida, momento plástico \\(M_s\\) en el vano y capacidades \\(M_1\\) y \\(M_2\\) en los apoyos (cero en un apoyo extremo articulado), la misma deducción del ejemplo anterior da:\n\n\\[\n\\begin{aligned}\np_p &= \\frac{2\\left(\\sqrt{M_1 + M_s} + \\sqrt{M_s + M_2}\\right)^2}{L^2}\\\\[4pt]\nx &= \\frac{L\\sqrt{M_1 + M_s}}{\\sqrt{M_1 + M_s} + \\sqrt{M_s + M_2}}\n\\end{aligned}\n\\tag{5.4}\n\\]\n\nCon el mismo \\(M_p\\) en todo, un vano interior colapsa con \\(16\\,M_p/L^2\\) y uno extremo con \\(11{,}66\\,M_p/L^2\\): los vanos extremos mandan. Para igualarlos, la luz de los vanos extremos debería ser unas 0,85 veces la de los interiores (Caprani 2010).\n\n\nInteractivo 2 · Viga continua con carga repartida\n\n\nviewof vc = Inputs.form({\n  n: Inputs.range([2, 6], {step: 1, value: 4, label: \"Vanos\"}),\n  r: Inputs.range([0.6, 1.2], {step: 0.01, value: 1, label: \"L ext./L int.\"}),\n  m: Inputs.range([0.5, 2], {step: 0.05, value: 1, label: \"Mp ext./Mp int.\"})\n})\n\n\n\n\n\n\n\n{\n  const Li = 6;\n  const vanos = d3.range(vc.n).map((i) =&gt; {\n    const extremo = i === 0 || i === vc.n - 1;\n    return {L: extremo ? vc.r * Li : Li, Mp: extremo ? vc.m : 1, q: 1};\n  });\n  const res = vigaContinua(vanos);\n  const qmin = Math.min(...res.map((v) =&gt; v.qColapso));\n  const W = 640, H = 150, m = 30, Ltot = d3.sum(vanos, (v) =&gt; v.L);\n  const X = (x) =&gt; m + (x / Ltot) * (W - 2 * m);\n  let s = `&lt;svg viewBox=\"0 0 ${W} ${H}\" width=\"100%\" style=\"max-width:${W}px\" font-family=\"Source Sans 3, sans-serif\" font-size=\"12\"&gt;&lt;rect width=\"${W}\" height=\"${H}\" fill=\"#fff\"/&gt;`;\n  let x0 = 0;\n  res.forEach((v, i) =&gt; {\n    const manda = Math.abs(v.qColapso - qmin) &lt; 1e-9;\n    const yb = 70, amp = manda ? 30 : 0;\n    // mecanismo del vano que manda\n    s += `&lt;polyline points=\"${X(x0)},${yb} ${X(x0 + v.x)},${yb + amp} ${X(x0 + v.L)},${yb}\" fill=\"none\" stroke=\"${manda ? COLOR.acento : COLOR.linea}\" stroke-width=\"${manda ? 2.2 : 3}\" ${manda ? 'stroke-dasharray=\"6 3\"' : \"\"}/&gt;`;\n    if (manda) {\n      s += `&lt;circle cx=\"${X(x0 + v.x)}\" cy=\"${yb + amp}\" r=\"5\" fill=\"#fff\" stroke=\"${COLOR.acento}\" stroke-width=\"2\"/&gt;`;\n      if (v.M1 &gt; 0) s += `&lt;circle cx=\"${X(x0)}\" cy=\"${yb}\" r=\"5\" fill=\"#fff\" stroke=\"${COLOR.acento}\" stroke-width=\"2\"/&gt;`;\n      if (v.M2 &gt; 0) s += `&lt;circle cx=\"${X(x0 + v.L)}\" cy=\"${yb}\" r=\"5\" fill=\"#fff\" stroke=\"${COLOR.acento}\" stroke-width=\"2\"/&gt;`;\n    }\n    s += `&lt;text x=\"${X(x0 + v.L / 2)}\" y=\"${yb - 22}\" text-anchor=\"middle\" fill=\"${manda ? COLOR.trac : COLOR.linea}\"&gt;${nc(v.qColapso * Li * Li, 2)} Mp/L²&lt;/text&gt;`;\n    x0 += v.L;\n  });\n  s += `&lt;line x1=\"${X(0)}\" x2=\"${X(Ltot)}\" y1=\"70\" y2=\"70\" stroke=\"${COLOR.linea}\" stroke-width=\"1\"/&gt;`;\n  let xa = 0;\n  for (let i = 0; i &lt;= vanos.length; i++) {\n    s += `&lt;polygon points=\"${X(xa)},70 ${X(xa) - 8},84 ${X(xa) + 8},84\" fill=\"#fff\" stroke=\"${COLOR.linea}\"/&gt;`;\n    if (i &lt; vanos.length) xa += vanos[i].L;\n  }\n  s += `&lt;text x=\"${W / 2}\" y=\"${H - 10}\" text-anchor=\"middle\" fill=\"${COLOR.suave}\"&gt;Carga de colapso de cada vano, referida al Mp interior y a la luz interior L&lt;/text&gt;&lt;/svg&gt;`;\n  return html`&lt;div&gt;${html([s])}&lt;p&gt;Colapso de la viga: &lt;b&gt;p&lt;sub&gt;p&lt;/sub&gt; = ${nc(qmin * Li * Li, 3)} M&lt;sub&gt;p&lt;/sub&gt;/L²&lt;/b&gt;, en ${res.filter((v) =&gt; Math.abs(v.qColapso - qmin) &lt; 1e-9).length &gt; 1 ? \"varios vanos a la vez\" : \"el vano marcado\"}.&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;Con todo igual, mandan los vanos extremos (11,66 frente a 16). Prueba L extremo/L interior ≈ 0,85 o un M&lt;sub&gt;p&lt;/sub&gt; mayor en los vanos extremos para igualarlos.&lt;/p&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\nCorrecciones. En las diapositivas, la lámina de las vigas hiperestáticas estaba titulada «Vigas isostáticas», y en el procedimiento del método estático faltaba la viñeta de «se realiza la comprobación de los posibles mecanismos». Las tablas de casos de vigas se han rehecho a partir de las fórmulas; todas se comprueban con el motor de cálculo de los interactivos.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#cálculo-con-código",
+    "href": "tema5.html#cálculo-con-código",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "Cálculo con código",
+    "text": "Cálculo con código\n\nimport itertools\nimport numpy as np\nimport sympy as sp\n\n# --- Empotrada-apoyada con carga repartida: trabajos virtuales con sympy --------\nx, L, Mp = sp.symbols(\"x L M_p\", positive=True)\np = 2*Mp/L*(2/x + 1/(L - x))\nxs = [r for r in sp.solve(sp.diff(p, x), x) if r.subs(L, 1) &gt; 0 and r.subs(L, 1) &lt; 1][0]\nprint(\"rótula en x =\", sp.simplify(xs), \"≈\", float(xs.subs(L, 1)), \"L\")\nprint(\"p_p =\", sp.simplify(p.subs(x, xs)), \"≈\", float(sp.simplify(p.subs(x, xs)).subs({L: 1, Mp: 1})), \"Mp/L²\")\n\n# --- Biempotrada con dos cargas P en L/3 y 2L/3: todos los mecanismos ---------------\n# Rótulas posibles: A (x=0), C1, C2, B (x=L). Hacen falta h + 1 = 3.\nLv, Mpv = 6.0, 100.0\ncriticas = {\"A\": 0.0, \"C1\": 2.0, \"C2\": 4.0, \"B\": 6.0}\ncargas = [2.0, 4.0]\n\ndef mecanismo(rotulas):\n    \"\"\"Desplazamiento lineal a trozos entre rótulas; devuelve la carga o None.\"\"\"\n    xs = sorted({0.0, Lv, *[criticas[r] for r in rotulas]})\n    n = len(xs)\n    C = [np.eye(n)[0], np.eye(n)[-1]]                       # v(A) = v(B) = 0\n    if \"A\" not in rotulas: C.append(np.eye(n)[1] - np.eye(n)[0])     # sin giro en A\n    if \"B\" not in rotulas: C.append(np.eye(n)[-1] - np.eye(n)[-2])   # sin giro en B\n    _, s, Vt = np.linalg.svd(np.array(C))\n    nulos = Vt[np.sum(s &gt; 1e-9):]\n    if len(nulos) != 1:\n        return None\n    v = nulos[0]\n    pend = np.diff(v)/np.diff(xs)\n    giros = [abs(pend[0])] if \"A\" in rotulas else []\n    giros += [abs(pend[i] - pend[i - 1]) for i in range(1, n - 1)]\n    giros += [abs(pend[-1])] if \"B\" in rotulas else []\n    We = sum(np.interp(c, xs, v) for c in cargas)\n    if min(giros) &lt; 1e-9 or abs(We) &lt; 1e-12:\n        return None\n    return Mpv*sum(giros)/abs(We)\n\nfor comb in itertools.combinations(criticas, 3):\n    P = mecanismo(comb)\n    print(\"-\".join(comb), \"→\", \"no es mecanismo\" if P is None else f\"P = {P:.2f} kN\")\n\nrótula en x = L*(2 - sqrt(2)) ≈ 0.585786437626905 L\np_p = 2*sqrt(2)*M_p/(L**2*(-4 + 3*sqrt(2))) ≈ 11.65685424949238 Mp/L²\nA-C1-C2 → P = 200.00 kN\nA-C1-B → P = 100.00 kN\nA-C2-B → P = 100.00 kN\nC1-C2-B → P = 200.00 kN",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#cuestionario-resuelto",
+    "href": "tema5.html#cuestionario-resuelto",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "Cuestionario resuelto",
+    "text": "Cuestionario resuelto\n1. ¿En qué se diferencia una rótula plástica de una articulación?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nLa articulación transmite momento nulo y gira en los dos sentidos. La rótula plástica transmite el momento \\(M_p\\) y solo gira en el sentido de ese momento; si el momento baja, se descarga elásticamente y deja de girar.\n\n\n\n2. Una viga biempotrada de 6 m tiene \\(M_p = 120\\) kN·m. ¿Qué carga puntual en el centro la hace colapsar?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nCon la tabla, \\(P_p = 2M_p L/(ab) = 2 \\cdot 120 \\cdot 6/(3 \\cdot 3) = 160\\) kN. Por trabajos virtuales: si el centro baja \\(\\delta\\), cada mitad gira \\(\\theta = \\delta/3\\); las rótulas de los empotramientos giran \\(\\theta\\) y la central \\(2\\theta\\): \\(M_p \\cdot 4\\theta = P \\cdot 3\\theta\\), \\(P = 4M_p/3 = 160\\) kN ✓.\n\n\n\n3. ¿Cuántos mecanismos posibles hay en una viga empotrada-apoyada con dos cargas puntuales?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPosibles rótulas: el empotramiento y los dos puntos de carga, nrp = 3. La viga es una vez hiperestática, así que nrc = 2. Con (5.2), \\(\\binom{3}{2} = 3\\) mecanismos: A–C1, A–C2 y C1–C2. Este último solo es un mecanismo de verdad si las cargas producen trabajo positivo con él.\n\n\n\n4. ¿Qué indica el teorema cinemático sobre la carga de un mecanismo elegido al azar?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nQue es una cota superior de la carga de colapso: si el mecanismo no es el correcto, la carga obtenida es mayor que la real. Por eso hay que estudiar todos los mecanismos y quedarse con el menor, o comprobar con el método estático que la ley de flectores no supera \\(M_p\\).\n\n\n\n5. En una viga continua de vanos iguales con carga repartida y \\(M_p\\) constante, ¿qué vano colapsa primero?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nUn vano extremo: tiene una rótula menos (el apoyo extremo es articulado) y colapsa con \\(11{,}66\\,M_p/L^2\\), frente a \\(16\\,M_p/L^2\\) de los interiores.\n\n\n\n6. Una viga biapoyada de sección rectangular tiene un coeficiente de carga igual a 1,5. ¿Por qué no es mayor?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque es isostática: basta una rótula para formar el mecanismo, y aparece en la misma sección donde empieza la plastificación. No hay redistribución posible, así que \\(\\nu_c\\) coincide con el coeficiente de forma, \\(\\lambda = 1{,}5\\).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#ejercicios-con-datos-aleatorios",
+    "href": "tema5.html#ejercicios-con-datos-aleatorios",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "Ejercicios con datos aleatorios",
+    "text": "Ejercicios con datos aleatorios\nCada vez que pulses el botón se genera una viga nueva. La carga de colapso de la tabla se contrasta con el análisis de todos los mecanismos y con la comprobación estática (✓ o ✗).\n\nviewof semilla = botonContador(\"🎲 Generar nuevos datos\")\n\n\n\n\n\n\n\n{\n  semilla;\n  const e = ejercicioViga();\n  const c = e.res.colapso;\n  const u = e.repartida ? \"kN/m\" : \"kN\";\n  return html`&lt;div class=\"ejercicio\"&gt;\n  &lt;p&gt;Una viga &lt;b&gt;${APOYOS[e.apoyo].nombre.toLowerCase()}&lt;/b&gt; de ${e.L} m de luz${APOYOS[e.apoyo].empA ? \" (empotrada en A)\" : \"\"} tiene un momento plástico M&lt;sub&gt;p&lt;/sub&gt; = ${e.Mp} kN·m y un coeficiente de forma λ = ${nc(e.lambda, 2)}. Soporta ${e.repartida ? \"una carga repartida uniforme\" : `una carga puntual a ${e.a} m del extremo A`}. Calcula la carga de colapso, la de primera plastificación y el coeficiente de carga.&lt;/p&gt;\n  ${plegable(\"Ver resolución paso a paso\",\n    html`&lt;p&gt;&lt;b&gt;1. Rótulas.&lt;/b&gt; La viga es ${[\"isostática\", \"una vez hiperestática\", \"dos veces hiperestática\"][APOYOS[e.apoyo].h]}, así que el mecanismo necesita ${e.res.nrc === 1 ? \"una rótula\" : e.res.nrc + \" rótulas\"}: ${c.etiquetas.join(\", \")}.&lt;/p&gt;`,\n    html`&lt;p&gt;&lt;b&gt;2. Trabajos virtuales.&lt;/b&gt; Con la expresión de la tabla:&lt;/p&gt;`,\n    tex.block`${e.formula} = ${nt(e.Pp, 2)}\\ \\text{${u}}`,\n    html`&lt;p&gt;&lt;b&gt;3. Primera plastificación.&lt;/b&gt; El flector elástico máximo está en x = ${nc(e.el.xMax, 2)} m y vale ${nc(e.el.Mmax, 4)} por unidad de carga. Con M&lt;sub&gt;e&lt;/sub&gt; = M&lt;sub&gt;p&lt;/sub&gt;/λ = ${nc(e.Mp / e.lambda, 2)} kN·m:&lt;/p&gt;`,\n    tex.block`P_e = \\frac{M_e}{${nt(e.el.Mmax, 4)}} = ${nt(e.el.lambdaE, 2)}\\ \\text{${u}},\\qquad \\nu_c = \\frac{P_p}{P_e} = ${nt(e.nu, 3)}`,\n    html`&lt;p&gt;${APOYOS[e.apoyo].h === 0 ? \"Es isostática: ν&lt;sub&gt;c&lt;/sub&gt; coincide con λ.\" : \"Es hiperestática: ν&lt;sub&gt;c&lt;/sub&gt; es mayor que λ por la redistribución de momentos.\"}&lt;/p&gt;\n    &lt;p&gt;Comprobación: el mecanismo de menor carga entre los ${e.res.mecanismos.length} estudiados coincide con la fórmula y su ley de flectores no supera M&lt;sub&gt;p&lt;/sub&gt; (unicidad) ${ok(e.ok)}&lt;/p&gt;`)}\n  &lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#test-de-autoevaluación",
+    "href": "tema5.html#test-de-autoevaluación",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "Test de autoevaluación",
+    "text": "Test de autoevaluación\n\ntest = crearTest(6)\n\n\n\n\n\n\n\ntest.pregunta(1, \"Para que colapse una viga dos veces hiperestática hacen falta, en general…\",\n  [\"2 rótulas\", \"3 rótulas\", \"4 rótulas\", \"1 rótula\"], 1,\n  \"h + 1 = 3.\")\n\n\n\n\n\n\n\ntest.pregunta(2, \"Según el teorema cinemático, la carga de un mecanismo cualquiera es…\",\n  [\"menor o igual que la de colapso\", \"mayor o igual que la de colapso\", \"igual a la de primera plastificación\", \"siempre la de colapso\"], 1,\n  \"Cota superior: la carga de colapso es la menor de las de mecanismo.\")\n\n\n\n\n\n\n\ntest.pregunta(3, \"La carga de colapso de una viga biempotrada con carga repartida es…\",\n  [\"8Mp/L²\", \"11,66Mp/L²\", \"12Mp/L²\", \"16Mp/L²\"], 3,\n  \"qL²/8 = 2Mp.\")\n\n\n\n\n\n\n\ntest.pregunta(4, \"En el método de los trabajos virtuales, el trabajo de una carga repartida p es…\",\n  [\"p por la flecha máxima\", \"p por el área entre el mecanismo y la viga sin deformar\", \"p·L\", \"nulo\"], 1,\n  \"Es la integral de p por el desplazamiento a lo largo de la carga.\")\n\n\n\n\n\n\n\ntest.pregunta(5, \"En una viga continua con distinto Mp en dos vanos, la rótula del apoyo común se forma…\",\n  [\"en el lado de mayor Mp\", \"en el lado de menor Mp\", \"en los dos lados\", \"no se forma\"], 1,\n  \"Es la sección más débil la que alcanza antes su momento plástico.\")\n\n\n\n\n\n\n\ntest.pregunta(6, \"El coeficiente de carga νc = Pp/Pe de una viga hiperestática es…\",\n  [\"igual al coeficiente de forma\", \"menor que el coeficiente de forma\", \"mayor que el coeficiente de forma\", \"siempre 1\"], 2,\n  \"A la reserva de la sección (λ) se suma la redistribución de momentos.\")\n\n\n\n\n\n\n\ntest.marcador()",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema5.html#para-saber-más",
+    "href": "tema5.html#para-saber-más",
+    "title": "Tema 5. Vigas: rótulas plásticas y mecanismos",
+    "section": "Para saber más",
+    "text": "Para saber más\nLos teoremas, los tipos de colapso (completo, parcial y sobrecompleto) y las vigas continuas están muy bien desarrollados en Caprani (2010). Rus (2008) trata el método de mecanismos de forma sistemática (número de mecanismos independientes y combinación de mecanismos), que es la base para extender estos métodos a los pórticos.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 5. Vigas: rótulas plásticas y mecanismos"
+    ]
+  },
+  {
+    "objectID": "tema3.html",
+    "href": "tema3.html",
+    "title": "Tema 3. Flexión simple",
+    "section": "",
+    "text": "import {plegable, crearTest, botonContador} from \"./ojs/comun.js\"\nimport {nc, nt, kNm, kN, ok} from \"./ojs/formato.js\"\nimport {COLOR} from \"./ojs/dibujo.js\"\nimport {rectangular, dobleT, enT, circular, propiedades, flexionSimple, momentoReducidoCortanteRect, rhoCortanteEC3, ACERO} from \"./ojs/secciones.js\"\nimport {ejercicioFlexionSimple} from \"./ojs/ejercicios.js\"",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#fundamentos",
+    "href": "tema3.html#fundamentos",
+    "title": "Tema 3. Flexión simple",
+    "section": "3.1 Fundamentos",
+    "text": "3.1 Fundamentos\nUna rebanada de un elemento estructural está sometida a flexión simple cuando las fuerzas que actúan sobre cada cara equivalen a un momento flector y a una fuerza cortante contenida en el plano del momento y en la propia cara. Hay, por tanto, dos tipos de tensiones:\n\nTensiones normales \\(\\sigma\\), producidas por el momento.\nTensiones tangenciales \\(\\tau\\), producidas por el esfuerzo cortante.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#comprobación-elástica-y-por-qué-no-basta",
+    "href": "tema3.html#comprobación-elástica-y-por-qué-no-basta",
+    "title": "Tema 3. Flexión simple",
+    "section": "3.2 Comprobación elástica y por qué no basta",
+    "text": "3.2 Comprobación elástica y por qué no basta\nEn la Resistencia de Materiales la comprobación se hace suponiendo que la sección resiste por separado las tensiones del momento y las del cortante:\n\\[\n\\sigma(y) = \\frac{M\\,y}{I} \\le \\sigma_{adm}, \\qquad\n\\tau(y) = \\frac{Q\\,m_e(y)}{b(y)\\,I} \\le \\tau_{adm}\n\\tag{3.1}\n\\]\ndonde \\(m_e(y)\\) es el momento estático, respecto a la fibra neutra, de la parte de la sección situada por encima de \\(y\\), y \\(b(y)\\) el ancho en esa fibra (fórmula de Collignon).\nEn el cálculo plástico el principio de superposición no es válido. Las dos tensiones actúan a la vez sobre las mismas fibras, y un estado de plastificación lo produce una combinación determinada de \\(\\sigma\\) y \\(\\tau\\) en cada fibra \\(y\\).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#tensión-de-comparación",
+    "href": "tema3.html#tensión-de-comparación",
+    "title": "Tema 3. Flexión simple",
+    "section": "3.3 Tensión de comparación",
+    "text": "3.3 Tensión de comparación\nLa tensión de comparación combina \\(\\sigma\\) y \\(\\tau\\) en un único valor que se compara con la tensión de fluencia del ensayo de tracción:\n\n\\[\n\\sigma_{co} = \\sqrt{\\sigma^2 + k\\,\\tau^2} \\le \\sigma_f\n\\tag{3.2}\n\\]\n\nCon el criterio de Von Mises, \\(k = 3\\); con el de Tresca, \\(k = 4\\). En este curso se usa el de Von Mises, el más adecuado para los metales dúctiles. Con él, en cortante puro la fluencia llega con \\(\\tau_f = \\sigma_f/\\sqrt3 \\approx 0{,}577\\,\\sigma_f\\).\n\nCorrección. En las diapositivas la expresión aparecía como \\(\\sqrt{\\sigma^2 + \\cdot\\, k\\,\\tau^2}\\), con un signo de producto sobrante.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#dónde-empieza-la-plastificación",
+    "href": "tema3.html#dónde-empieza-la-plastificación",
+    "title": "Tema 3. Flexión simple",
+    "section": "3.4 Dónde empieza la plastificación",
+    "text": "3.4 Dónde empieza la plastificación\nEn una sección rectangular de canto \\(c\\), las tensiones normales son máximas en las fibras extremas y nulas en la fibra neutra, y las tangenciales al revés (ley parabólica):\n\\[\n\\sigma(y) = \\sigma_{\\max}\\,\\frac{2y}{c}, \\qquad\n\\tau(y) = \\tau_{\\max}\\left[1 - \\left(\\frac{2y}{c}\\right)^2\\right], \\qquad\n\\sigma_{\\max} = \\frac{M}{W}, \\quad \\tau_{\\max} = \\frac32\\,\\frac{Q}{\\Omega}\n\\tag{3.3}\n\\]\nCon (3.2), la plastificación puede empezar en tres sitios:\n\nEn la fibra más alejada de la fibra neutra, por las tensiones normales, si \\[\\sigma_{\\max}^2 &gt; k\\,\\tau_{\\max}^2\\]\nEn la fibra neutra del periodo elástico, por las tangenciales, si \\[\\sigma_{\\max}^2 &lt; k\\,\\tau_{\\max}^2\\]\nA la vez en las dos, si \\[\\sigma_{\\max}^2 = k\\,\\tau_{\\max}^2\\]\n\n\n\n\n\n\n\nDesarrollo: en la sección rectangular el máximo nunca está en una fibra intermedia\n\n\n\n\n\nCon \\(s = 2y/c \\in [0, 1]\\), el cuadrado de la tensión de comparación es\n\\[\nf(s) = \\sigma_{\\max}^2\\,s^2 + k\\,\\tau_{\\max}^2\\,(1 - s^2)^2\n\\]\nSu derivada se anula en \\(s = 0\\) y, si existe, en \\(1 - s^2 = \\sigma_{\\max}^2/(2k\\,\\tau_{\\max}^2)\\). En ese punto intermedio \\(f = \\sigma_{\\max}^2 - \\sigma_{\\max}^4/(4k\\,\\tau_{\\max}^2) &lt; \\sigma_{\\max}^2 = f(1)\\): es un mínimo, no un máximo. Así que el máximo de \\(\\sigma_{co}\\) está siempre en la fibra extrema (\\(f = \\sigma_{\\max}^2\\)) o en la fibra neutra (\\(f = k\\tau_{\\max}^2\\)). Por eso bastan los tres casos anteriores.\n\n\n\nEn las secciones en doble T no ocurre lo mismo. En la unión del alma con el ala el ancho pasa bruscamente de \\(b\\) a \\(t_w\\), y la tensión tangencial del alma salta a un valor alto justo donde la normal ya es casi máxima. Esa fibra suele ser la crítica cuando el cortante es importante. Compruébalo en el interactivo 1.\n\n\nInteractivo 1 · Tensiones normales, tangenciales y de comparación en la sección\n\n\nviewof fs = Inputs.form({\n  tipo: Inputs.select([\"Rectangular 100×200\", \"Doble T 150×300 (tipo IPE 300)\", \"En T 200×300\", \"Circular Ø200\"], {label: \"Sección\"}),\n  M: Inputs.range([0, 300], {step: 1, value: 60, label: \"M (kN·m)\"}),\n  V: Inputs.range([0, 800], {step: 5, value: 250, label: \"Q (kN)\"})\n})\n\n\n\n\n\n\n\n{\n  const sec = {\"Rectangular 100×200\": rectangular(100, 200), \"Doble T 150×300 (tipo IPE 300)\": dobleT(150, 300, 10.7, 7.1),\n               \"En T 200×300\": enT(200, 300, 20, 10), \"Circular Ø200\": circular(200)}[fs.tipo];\n  const p = propiedades(sec);\n  const r = flexionSimple(sec, fs.M * 1e6, fs.V * 1e3, 600, 3, p);\n  const datos = r.pts.flatMap((q) =&gt; [\n    {y: q.y, v: Math.abs(q.s), serie: \"|σ| normal\"}, {y: q.y, v: Math.sqrt(3) * q.t, serie: \"√3·τ tangencial\"}, {y: q.y, v: q.sco, serie: \"σco comparación\"}]);\n  const fig = Plot.plot({\n    width: 620, height: 340, marginLeft: 55,\n    x: {label: \"tensión (MPa)\", domain: [0, Math.max(ACERO.fy * 1.15, r.max.sco * 1.05)]}, y: {label: \"y desde la fibra inferior (mm)\"},\n    color: {legend: true, domain: [\"|σ| normal\", \"√3·τ tangencial\", \"σco comparación\"], range: [COLOR.comp, COLOR.trac, COLOR.linea]},\n    marks: [Plot.ruleX([ACERO.fy], {stroke: COLOR.acento, strokeDasharray: \"5 4\"}),\n      Plot.text([{x: ACERO.fy, y: sec.h}], {x: \"x\", y: \"y\", text: () =&gt; \"σf = 275\", dx: 4, textAnchor: \"start\", fill: COLOR.acento}),\n      Plot.ruleY([p.yG], {stroke: COLOR.suave, strokeDasharray: \"2 3\"}),\n      Plot.line(datos, {x: \"v\", y: \"y\", stroke: \"serie\", strokeWidth: (d) =&gt; d.serie.startsWith(\"σco\") ? 2.8 : 1.8}),\n      Plot.dot([r.max], {x: \"sco\", y: \"y\", r: 6, fill: COLOR.linea})]\n  });\n  const sExt = Math.max(Math.abs(r.pts[0].s), Math.abs(r.pts.at(-1).s));\n  const tNeu = Math.max(...r.pts.map((q) =&gt; q.t));\n  const lugar = Math.abs(r.max.y - p.yG) &lt; 0.02 * sec.h ? \"en la fibra neutra\"\n    : (r.max.y &lt; 0.005 * sec.h || r.max.y &gt; 0.995 * sec.h) ? \"en una fibra extrema\" : `en una fibra intermedia (y = ${nc(r.max.y, 1)} mm)`;\n  const lambdaE = ACERO.fy / r.max.sco;\n  return html`&lt;div&gt;${fig}\n  &lt;table class=\"tabla-res\"&gt;\n  &lt;tr&gt;&lt;th&gt;σ máxima (fibra extrema)&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(sExt, 1)} MPa&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;τ máxima&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(tNeu, 1)} MPa&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;σco máxima&lt;/th&gt;&lt;td class=\"num\"&gt;&lt;b&gt;${nc(r.max.sco, 1)} MPa&lt;/b&gt;, ${lugar}&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Factor de carga de inicio de plastificación σf/σco,máx&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(lambdaE, 3)}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;\n  &lt;p&gt;&lt;span class=\"fase fase-${lambdaE &gt;= 1 ? \"elastica\" : \"plastica\"}\"&gt;${lambdaE &gt;= 1 ? \"la sección sigue elástica\" : \"con estos esfuerzos la sección ya habría plastificado\"}&lt;/span&gt;&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;Acero S275. En la doble T, sube Q con M moderado: el máximo de σco salta a la unión del alma con el ala.&lt;/p&gt;&lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#interacción-plástica-entre-flector-y-cortante",
+    "href": "tema3.html#interacción-plástica-entre-flector-y-cortante",
+    "title": "Tema 3. Flexión simple",
+    "section": "3.5 Interacción plástica entre flector y cortante",
+    "text": "3.5 Interacción plástica entre flector y cortante\nSi se sigue aumentando la carga, la plastificación se extiende. En el agotamiento, parte de la sección resiste el flector y parte el cortante, y el momento plástico se reduce.\n\nSección rectangular\nCon el criterio de Von Mises, una solución clásica (Horne) supone que las zonas exteriores plastifican solo por flexión (\\(\\sigma = \\pm\\sigma_f\\)) y que un núcleo central de canto \\(2y_0\\) resiste el cortante. Eliminando \\(y_0\\) se obtiene (Steel Construction Institute 2018):\n\n\\[\n\\frac{M_{pr}}{M_p} = 1 - \\frac34\\left(\\frac{Q}{Q_p}\\right)^2, \\qquad\nQ_p = \\frac{\\sigma_f}{\\sqrt3}\\,b\\,c, \\qquad \\frac{Q}{Q_p} \\le \\frac23\n\\tag{3.4}\n\\]\n\n\\(Q_p\\) es el cortante plástico: el que agota la sección en cortante puro, con \\(\\tau = \\sigma_f/\\sqrt3\\) en toda el área. El límite \\(Q/Q_p \\le 2/3\\) corresponde a que el núcleo ocupe todo el canto. Con el criterio de Tresca la reducción es algo menor: \\(M_{pr}/M_p = 1 - 0{,}444\\,(Q/Q_p)^2\\), válida hasta \\(Q/Q_p \\le 0{,}792\\) (Steel Construction Institute 2018).\nCon \\(Q = Q_p/2\\), el momento plástico baja a \\(1 - \\tfrac34 \\cdot \\tfrac14 = 0{,}81\\,M_p\\).\n\n\nSecciones en doble T: el criterio del Eurocódigo 3\nEn una doble T el cortante lo resiste casi todo el alma y el flector, sobre todo las alas, así que la interacción es débil. El Eurocódigo 3 (EN 1993-1-1, 6.2.8) lo recoge así (EN 1993-1-1. Eurocódigo 3: Proyecto de estructuras de acero. Parte 1-1: Reglas generales y reglas para edificios 2005):\n\nSi \\(Q \\le 0{,}5\\,Q_{pl}\\), el efecto del cortante sobre el momento resistente se desprecia.\nSi \\(Q &gt; 0{,}5\\,Q_{pl}\\), el límite elástico del área de cortante se reduce a \\((1 - \\rho)\\,\\sigma_f\\), con\n\n\n\\[\n\\rho = \\left(\\frac{2Q}{Q_{pl}} - 1\\right)^2, \\qquad\nM_{V} = \\left(W_{pl} - \\frac{\\rho\\,A_w^2}{4\\,t_w}\\right)\\sigma_f\n\\tag{3.5}\n\\]\n\ndonde \\(Q_{pl} = A_v\\,\\sigma_f/\\sqrt3\\) es el cortante plástico, \\(A_v\\) el área de cortante (aproximadamente la del alma) y \\(A_w\\) y \\(t_w\\) el área y el espesor del alma. Normas anteriores fijaban el umbral en el 60 % de la capacidad a cortante (Rus Carlborg 2008).\n\n\nInteractivo 2 · Diagrama de interacción M–Q\n\n\nviewof mq = Inputs.form({\n  q: Inputs.range([0, 1], {step: 0.01, value: 0.55, label: tex`Q/Q_p`}),\n  m: Inputs.range([0, 1.05], {step: 0.01, value: 0.75, label: tex`M/M_p`})\n})\n\n\n\n\n\n\n\n{\n  // Rectangular: Von Mises (3.4) y Tresca. Doble T (IPE 300 aprox.) con el EC3 (3.5).\n  const vm = d3.range(0, 2 / 3 + 1e-9, 0.005).map((v) =&gt; ({v, m: momentoReducidoCortanteRect(v), curva: \"Rectangular (Von Mises)\"}));\n  const tr = d3.range(0, 0.792 + 1e-9, 0.005).map((v) =&gt; ({v, m: 1 - 0.444 * v * v, curva: \"Rectangular (Tresca)\"}));\n  const B = 150, h = 300, tf = 10.7, tw = 7.1, Aw = (h - 2 * tf) * tw;\n  const Wpl = B * tf * (h - tf) + tw * (h - 2 * tf) ** 2 / 4;\n  const ec3 = d3.range(0, 1 + 1e-9, 0.005).map((v) =&gt; ({v, m: (Wpl - rhoCortanteEC3(v, 1) * Aw ** 2 / (4 * tw)) / Wpl, curva: \"Doble T IPE 300 (EC3)\"}));\n  const rect = momentoReducidoCortanteRect(mq.q);\n  const dentro = mq.q &lt;= 2 / 3 && mq.m &lt;= rect + 1e-12;\n  const fig = Plot.plot({\n    width: 560, height: 330, marginLeft: 50,\n    x: {label: \"Q/Qp\", domain: [0, 1.02]}, y: {label: \"M/Mp\", domain: [0, 1.08]},\n    color: {legend: true, range: [COLOR.comp, COLOR.suave, COLOR.trac]},\n    marks: [Plot.ruleY([0]), Plot.ruleX([0]),\n      Plot.line([...vm, ...tr, ...ec3], {x: \"v\", y: \"m\", stroke: \"curva\", strokeWidth: 2.2}),\n      Plot.dot([{v: mq.q, m: mq.m}], {x: \"v\", y: \"m\", r: 7, fill: dentro ? \"#1b7a3a\" : COLOR.trac})]\n  });\n  return html`&lt;div&gt;${fig}&lt;p&gt;Para una sección rectangular con Q/Q&lt;sub&gt;p&lt;/sub&gt; = ${nc(mq.q, 2)}: ${mq.q &lt;= 2 / 3\n    ? html`M&lt;sub&gt;pr&lt;/sub&gt;/M&lt;sub&gt;p&lt;/sub&gt; = 1 − ¾·${nc(mq.q, 2)}² = &lt;b&gt;${nc(rect, 3)}&lt;/b&gt;. El punto está &lt;b&gt;${dentro ? \"dentro\" : \"fuera\"}&lt;/b&gt; del dominio resistente.`\n    : html`la expresión (3.4) solo vale hasta Q/Q&lt;sub&gt;p&lt;/sub&gt; = 2/3.`}&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;En la doble T, la curva del EC3 se queda en 1 hasta Q = 0,5 Q&lt;sub&gt;pl&lt;/sub&gt;, porque el momento lo resisten sobre todo las alas.&lt;/p&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\nRespecto a las diapositivas originales\n\n\n\nLas diapositivas de este tema llegaban hasta los tres casos de inicio de la plastificación. Se han añadido la demostración de que, en la sección rectangular, no hay otros casos; la situación de la doble T; y la interacción plástica M–Q, con la expresión clásica para la sección rectangular y el criterio del Eurocódigo 3.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#cálculo-con-código",
+    "href": "tema3.html#cálculo-con-código",
+    "title": "Tema 3. Flexión simple",
+    "section": "Cálculo con código",
+    "text": "Cálculo con código\n\nimport numpy as np\nimport sympy as sp\n\n# --- Sección rectangular: σco² a lo largo del canto ----------------------\ns, sm, tm, k = sp.symbols(\"s sigma_m tau_m k\", positive=True)\nf = sm**2*s**2 + k*tm**2*(1 - s**2)**2\ncrit = sp.solve(sp.diff(f, s), s)\nprint(\"puntos críticos de σco² en s = 2y/c:\", crit)\ns_int = sp.sqrt(1 - sm**2/(2*k*tm**2))\nprint(\"σco² en el punto intermedio − σco² en la fibra extrema =\",\n      sp.simplify(f.subs(s, s_int) - f.subs(s, 1)))\n\n# --- Ejemplo numérico: rectangular 100×200, S275 --------------------------\nb, c, fy = 100.0, 200.0, 275.0\nM, Q = 120e6, 300e3                      # N·mm, N\nW, A = b*c**2/6, b*c\nsmax, tmax = M/W, 1.5*Q/A\nprint(f\"\\nσmax = {smax:.1f} MPa, τmax = {tmax:.1f} MPa, √3·τmax = {np.sqrt(3)*tmax:.1f} MPa\")\nprint(\"la plastificación empieza en la\",\n      \"fibra extrema\" if smax**2 &gt; 3*tmax**2 else \"fibra neutra\")\nQp = fy/np.sqrt(3)*b*c\nMp = fy*b*c**2/4\nprint(f\"Qp = {Qp/1e3:.1f} kN, Q/Qp = {Q/Qp:.3f}, Mpr = {Mp*(1 - 0.75*(Q/Qp)**2)/1e6:.2f} kN·m \"\n      f\"(Mp = {Mp/1e6:.2f} kN·m)\")\n\n# --- EC3 6.2.8 para una doble T (IPE 300 sin acuerdos) ---------------------\nB, h, tf, tw = 150, 300, 10.7, 7.1\nAw = (h - 2*tf)*tw\nWpl = B*tf*(h - tf) + tw*(h - 2*tf)**2/4\nVpl = Aw*fy/np.sqrt(3)\nfor V in (0.3*Vpl, 0.6*Vpl, 0.9*Vpl):\n    rho = 0 if V &lt;= 0.5*Vpl else (2*V/Vpl - 1)**2\n    MV = (Wpl - rho*Aw**2/(4*tw))*fy\n    print(f\"V = {V/1e3:6.1f} kN ({V/Vpl:.1f}·Vpl): ρ = {rho:.3f}, MV = {MV/1e6:6.1f} kN·m \"\n          f\"({MV/(Wpl*fy):.3f}·Mp)\")\n\npuntos críticos de σco² en s = 2y/c: [sqrt(2)*sqrt(2*k*tau_m**2 - sigma_m**2)/(2*sqrt(k)*tau_m)]\nσco² en el punto intermedio − σco² en la fibra extrema = -sigma_m**4/(4*k*tau_m**2)\n\nσmax = 180.0 MPa, τmax = 22.5 MPa, √3·τmax = 39.0 MPa\nla plastificación empieza en la fibra extrema\nQp = 3175.4 kN, Q/Qp = 0.094, Mpr = 273.16 kN·m (Mp = 275.00 kN·m)\nV =   94.2 kN (0.3·Vpl): ρ = 0.000, MV =  165.6 kN·m (1.000·Mp)\nV =  188.4 kN (0.6·Vpl): ρ = 0.040, MV =  164.1 kN·m (0.991·Mp)\nV =  282.7 kN (0.9·Vpl): ρ = 0.640, MV =  141.3 kN·m (0.854·Mp)",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#cuestionario-resuelto",
+    "href": "tema3.html#cuestionario-resuelto",
+    "title": "Tema 3. Flexión simple",
+    "section": "Cuestionario resuelto",
+    "text": "Cuestionario resuelto\n1. ¿Por qué en el cálculo plástico no se pueden comprobar por separado las tensiones normales y las tangenciales?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque actúan a la vez sobre las mismas fibras y el criterio de plastificación (Von Mises) las combina de forma no lineal, \\(\\sqrt{\\sigma^2 + 3\\tau^2}\\). Comprobarlas por separado supone superponer sus efectos, y la superposición no vale en régimen plástico.\n\n\n\n2. ¿A qué tensión tangencial plastifica un acero S275 en cortante puro según Von Mises?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nCon \\(\\sigma = 0\\), \\(\\sqrt3\\,\\tau = \\sigma_f\\), así que \\(\\tau_f = 275/\\sqrt3 = 158{,}8\\) MPa.\n\n\n\n3. Una sección rectangular de 100 × 200 mm soporta \\(M = 40\\) kN·m y \\(Q = 300\\) kN. ¿Dónde empieza a plastificar?\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(\\sigma_{\\max} = M/W = 40 \\cdot 10^6/666\\,667 = 60\\) MPa y \\(\\tau_{\\max} = 1{,}5 \\cdot 300\\,000/20\\,000 = 22{,}5\\) MPa. Como \\(\\sigma_{\\max}^2 = 3600\\) es mayor que \\(3\\tau_{\\max}^2 = 3 \\cdot 22{,}5^2 = 1519\\), la plastificación empieza en la fibra extrema. Con \\(Q = 600\\) kN, \\(\\tau_{\\max} = 45\\) MPa y \\(3 \\cdot 45^2 = 6075 &gt; 3600\\): empezaría en la fibra neutra.\n\n\n\n4. ¿Cuánto vale el cortante plástico de esa sección rectangular en S275? ¿Y su momento plástico reducido con \\(Q = 1000\\) kN?\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(Q_p = 275/\\sqrt3 \\cdot 100 \\cdot 200 = 3175\\) kN. Con \\(Q/Q_p = 0{,}315\\), (3.4) da \\(M_{pr} = M_p(1 - 0{,}75 \\cdot 0{,}099) = 0{,}926\\,M_p = 0{,}926 \\cdot 275 = 254{,}6\\) kN·m.\n\n\n\n5. En un perfil IPE el cortante es el 40 % de su cortante plástico. ¿Hay que reducir el momento resistente según el Eurocódigo 3?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nNo: con \\(Q \\le 0{,}5\\,Q_{pl}\\) el efecto del cortante sobre el momento se desprecia.\n\n\n\n6. ¿Por qué en la doble T la fibra crítica puede ser la unión del alma con el ala?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque ahí la tensión normal es casi la máxima, y la tangencial salta a un valor alto al pasar del ancho del ala \\(b\\) al espesor del alma \\(t_w\\) (la fórmula de Collignon divide por el ancho). La combinación \\(\\sqrt{\\sigma^2 + 3\\tau^2}\\) puede superar a la de la fibra extrema y a la de la fibra neutra.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#ejercicios-con-datos-aleatorios",
+    "href": "tema3.html#ejercicios-con-datos-aleatorios",
+    "title": "Tema 3. Flexión simple",
+    "section": "Ejercicios con datos aleatorios",
+    "text": "Ejercicios con datos aleatorios\nCada vez que pulses el botón se genera una sección rectangular con un flector y un cortante nuevos. El resultado se contrasta con el perfil de tensiones calculado numéricamente (✓ o ✗).\n\nviewof semilla = botonContador(\"🎲 Generar nuevos datos\")\n\n\n\n\n\n\n\n{\n  semilla;\n  const e = ejercicioFlexionSimple();\n  const lugar = {extrema: \"en las fibras extremas\", neutra: \"en la fibra neutra\", \"simultánea\": \"a la vez en las fibras extremas y en la neutra\"}[e.caso];\n  return html`&lt;div class=\"ejercicio\"&gt;\n  &lt;p&gt;Una sección rectangular de ${e.b} × ${e.h} mm de acero con σ&lt;sub&gt;f&lt;/sub&gt; = ${e.fy} MPa soporta un flector M = ${nc(kNm(e.M), 2)} kN·m y un cortante Q = ${nc(kN(e.V), 1)} kN. Calcula:&lt;/p&gt;\n  &lt;ol type=\"a\"&gt;&lt;li&gt;las tensiones normal y tangencial máximas;&lt;/li&gt;&lt;li&gt;la tensión de comparación en la fibra extrema y en la fibra neutra, y dónde empieza la plastificación;&lt;/li&gt;&lt;li&gt;el factor por el que habría que multiplicar los esfuerzos para que empiece a plastificar.&lt;/li&gt;&lt;/ol&gt;\n  ${plegable(\"Ver resolución paso a paso\",\n    html`&lt;p&gt;&lt;b&gt;a)&lt;/b&gt; Con (3.3), W = bc²/6 = ${nc(e.W / 1e3, 1)} cm³ y Ω = ${nc(e.A, 0)} mm²:&lt;/p&gt;`,\n    tex.block`\\sigma_{\\max} = \\frac{M}{W} = ${nt(e.sMax, 2)}\\ \\text{MPa},\\qquad \\tau_{\\max} = \\frac32\\,\\frac{Q}{\\Omega} = ${nt(e.tMax, 2)}\\ \\text{MPa}`,\n    html`&lt;p&gt;&lt;b&gt;b)&lt;/b&gt; En la fibra extrema τ = 0 y en la neutra σ = 0:&lt;/p&gt;`,\n    tex.block`\\sigma_{co}^{\\text{ext}} = \\sigma_{\\max} = ${nt(e.scoExtrema, 2)},\\qquad \\sigma_{co}^{\\text{neutra}} = \\sqrt3\\,\\tau_{\\max} = ${nt(e.scoNeutra, 2)}\\ \\text{MPa}`,\n    html`&lt;p&gt;Como ${e.caso === \"extrema\" ? \"σ²&lt;sub&gt;max&lt;/sub&gt; &gt; 3τ²&lt;sub&gt;max&lt;/sub&gt;\" : e.caso === \"neutra\" ? \"σ²&lt;sub&gt;max&lt;/sub&gt; &lt; 3τ²&lt;sub&gt;max&lt;/sub&gt;\" : \"σ²&lt;sub&gt;max&lt;/sub&gt; = 3τ²&lt;sub&gt;max&lt;/sub&gt;\"}, la plastificación empieza &lt;b&gt;${lugar}&lt;/b&gt;.&lt;/p&gt;`,\n    html`&lt;p&gt;&lt;b&gt;c)&lt;/b&gt; Como las tensiones son proporcionales a los esfuerzos, el factor es σ&lt;sub&gt;f&lt;/sub&gt;/σ&lt;sub&gt;co,máx&lt;/sub&gt; = ${e.fy}/${nc(e.scoMax, 2)} = &lt;b&gt;${nc(e.lambdaE, 3)}&lt;/b&gt;${e.lambdaE &lt; 1 ? \" (menor que 1: la sección ya habría plastificado con estos esfuerzos)\" : \"\"}.&lt;/p&gt;\n    &lt;p&gt;Comprobación con el perfil numérico de σ y τ en 800 fibras ${ok(e.ok)}&lt;/p&gt;`)}\n  &lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#test-de-autoevaluación",
+    "href": "tema3.html#test-de-autoevaluación",
+    "title": "Tema 3. Flexión simple",
+    "section": "Test de autoevaluación",
+    "text": "Test de autoevaluación\n\ntest = crearTest(6)\n\n\n\n\n\n\n\ntest.pregunta(1, \"La tensión de comparación de Von Mises es…\",\n  [\"σ + τ\", \"√(σ² + 3τ²)\", \"√(σ² + 4τ²)\", \"máx(σ, τ)\"], 1,\n  \"Con k = 3 en (3.2). Con k = 4 sería Tresca.\")\n\n\n\n\n\n\n\ntest.pregunta(2, \"En una sección rectangular, si σ²max &lt; 3τ²max, la plastificación empieza…\",\n  [\"en la fibra extrema\", \"en la fibra neutra\", \"en una fibra intermedia\", \"en las dos a la vez\"], 1,\n  \"Allí la tensión de comparación es √3·τmax, mayor que σmax.\")\n\n\n\n\n\n\n\ntest.pregunta(3, \"El cortante plástico de una sección rectangular b × c es…\",\n  [\"σf·b·c\", \"σf·b·c/√3\", \"1,5·σf·b·c\", \"σf·b·c/2\"], 1,\n  \"Toda el área con τ = σf/√3.\")\n\n\n\n\n\n\n\ntest.pregunta(4, \"Con Q = Qp/2 en una sección rectangular, el momento plástico reducido es…\",\n  [\"Mp\", \"0,81 Mp\", \"0,5 Mp\", \"0,25 Mp\"], 1,\n  \"1 − ¾·(½)² = 0,8125.\")\n\n\n\n\n\n\n\ntest.pregunta(5, \"Según el Eurocódigo 3, el cortante no reduce el momento resistente si…\",\n  [\"Q ≤ 0,5 Qpl\", \"Q ≤ Qpl\", \"Q ≤ 0,25 Qpl\", \"nunca lo reduce\"], 0,\n  \"EN 1993-1-1, 6.2.8(2).\")\n\n\n\n\n\n\n\ntest.pregunta(6, \"En una doble T, el cortante lo resiste sobre todo…\",\n  [\"el ala superior\", \"el ala inferior\", \"el alma\", \"las dos alas por igual\"], 2,\n  \"Por eso la interacción M–Q es débil: el momento lo resisten sobre todo las alas.\")\n\n\n\n\n\n\n\ntest.marcador()",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema3.html#para-saber-más",
+    "href": "tema3.html#para-saber-más",
+    "title": "Tema 3. Flexión simple",
+    "section": "Para saber más",
+    "text": "Para saber más\nLa interacción entre cortante y flector en secciones rectangulares y en doble T, con las expresiones de Horne para Von Mises y Tresca, está resumida en el Technical Digest de New Steel Construction (2018). El criterio de cálculo de la norma está en el apartado 6.2.8 del Eurocódigo 3.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 3. Flexión simple"
+    ]
+  },
+  {
+    "objectID": "tema1.html",
+    "href": "tema1.html",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "",
+    "text": "import {plegable, crearTest, botonContador} from \"./ojs/comun.js\"\nimport {nc, nt, np, kN, ok} from \"./ojs/formato.js\"\nimport {COLOR, dibujoEstado, dibujoTresBarras} from \"./ojs/dibujo.js\"\nimport {rectangular, dobleT, circular, enT, propiedades, estado, ACERO} from \"./ojs/secciones.js\"\nimport {tresBarras, ejercicioTresBarras} from \"./ojs/ejercicios.js\"",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#fundamentos",
+    "href": "tema1.html#fundamentos",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "1.1 Fundamentos",
+    "text": "1.1 Fundamentos\nEn este primer caso se estudia el comportamiento de una sección sometida solo a esfuerzo axil. Una sección está sometida a esfuerzo axil cuando la resultante de las fuerzas que actúan sobre ella coincide en dirección y posición con el eje de la pieza, es decir, pasa por el centro de gravedad de la sección.\n\nEl estudio es igual a tracción y a compresión, salvo el signo.\nTracción positiva (+) y compresión negativa (−).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#hipótesis",
+    "href": "tema1.html#hipótesis",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "1.2 Hipótesis",
+    "text": "1.2 Hipótesis\n\nNo hay diferencia de comportamiento entre tracción y compresión. En los materiales reales no siempre es así; en el acero es una aproximación muy buena.\nEn el tramo elástico se aplica la ley de Hooke.\nPor la hipótesis de Navier, todas las fibras se alargan lo mismo. Con un material homogéneo, todas las fibras trabajan a la misma tensión:\n\n\n\\[\n\\sigma = \\frac{N}{\\Omega}\n\\tag{1.1}\n\\]\n\ndonde \\(\\Omega\\) es el área de la sección. A compresión se supone, además, que la pieza no pandea (hipótesis de equilibrio estable de la Introducción). En la práctica eso solo vale para piezas cortas o arriostradas.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#los-tres-casos-posibles",
+    "href": "tema1.html#los-tres-casos-posibles",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "1.3 Los tres casos posibles",
+    "text": "1.3 Los tres casos posibles\nComo todas las fibras tienen la misma tensión, solo pueden darse tres situaciones:\n\nToda la sección trabaja elásticamente: \\(\\dfrac{|N|}{\\Omega} &lt; \\sigma_f\\).\nToda la sección está plastificada: \\(\\dfrac{|N|}{\\Omega} = \\sigma_f\\). El axil es el axil plástico:\n\n\\[\nN_p = \\sigma_f\\,\\Omega\n\\tag{1.2}\n\\]\n\nColapso de la sección: no se puede alcanzar \\(\\dfrac{|N|}{\\Omega} &gt; \\sigma_f\\). Con el modelo elastoplástico perfecto, la deformación crece sin límite a carga constante. En el material real se produce el endurecimiento y luego la estricción de la sección hasta la rotura.\n\nLo importante es que todas las fibras plastifican a la vez. El axil que produce la primera plastificación y el que agota la sección coinciden: \\(N_e = N_p\\). A diferencia de la flexión (Tema 2), la sección no tiene reserva plástica. Su «coeficiente de forma» frente al axil vale 1, sea cual sea su forma.\n\n\nInteractivo 1 · Sección con esfuerzo axil\n\n\nviewof axil = Inputs.form({\n  tipo: Inputs.select([\"Rectangular 100×200\", \"Doble T 150×300\", \"Circular Ø200\", \"En T 200×300\"], {label: \"Sección\"}),\n  n: Inputs.range([-1, 1], {step: 0.01, value: 0.6, label: tex`N/N_p`}),\n  fy: Inputs.select([235, 275, 355], {value: 275, label: tex`\\sigma_f\\ (\\text{MPa})`})\n})\n\n\n\n\n\n\n\n{\n  const sec = {\"Rectangular 100×200\": rectangular(100, 200), \"Doble T 150×300\": dobleT(150, 300, 10.7, 7.1),\n               \"Circular Ø200\": circular(200), \"En T 200×300\": enT(200, 300, 20, 10)}[axil.tipo];\n  const mat = {E: ACERO.E, fy: axil.fy};\n  const p = propiedades(sec);\n  const Np = mat.fy * p.A;\n  const N = axil.n * Np * (Math.abs(axil.n) &gt;= 1 ? 0.99999 : 1);\n  const est = estado(sec, mat, 0, N, p);\n  const sig = N / p.A;\n  const fase = Math.abs(axil.n) &gt;= 1 ? \"plástica\" : \"elástica\";\n  return html`&lt;div&gt;${html([dibujoEstado(sec, {...est, sigma: () =&gt; sig, yn: null, epsSup: sig / mat.E, epsInf: sig / mat.E, yLim: [null, null], fase: \"elástica\"}, mat)])}\n  &lt;p&gt;Ω = ${nc(p.A, 0)} mm² · N&lt;sub&gt;p&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;Ω = &lt;b&gt;${nc(kN(Np), 1)} kN&lt;/b&gt; · N = ${nc(kN(axil.n * Np), 1)} kN · σ = N/Ω = &lt;b&gt;${nc(axil.n * mat.fy, 1)} MPa&lt;/b&gt;\n  · &lt;span class=\"fase fase-${fase === \"plástica\" ? \"plastica\" : \"elastica\"}\"&gt;${fase === \"plástica\" ? \"sección plastificada\" : \"elástica\"}&lt;/span&gt;&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;Todas las fibras tienen la misma tensión: la sección pasa directamente de elástica a plastificada, sin fase elastoplástica.&lt;/p&gt;&lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#la-reserva-plástica-está-en-la-estructura-celosía-de-tres-barras",
+    "href": "tema1.html#la-reserva-plástica-está-en-la-estructura-celosía-de-tres-barras",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "1.4 La reserva plástica está en la estructura: celosía de tres barras",
+    "text": "1.4 La reserva plástica está en la estructura: celosía de tres barras\nSi una sección con axil no tiene reserva, ¿dónde está la ventaja del cálculo plástico en las estructuras de barras articuladas? En el hiperestatismo. Un ejemplo clásico lo muestra muy bien (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.).\nTres barras iguales, de sección \\(A\\) y del mismo acero, cuelgan de un techo y se unen en un nudo donde actúa una carga vertical \\(P\\). La barra central (1) es vertical y de longitud \\(L\\). Las dos laterales (2) forman un ángulo \\(\\alpha\\) con ella, así que su longitud es \\(L/\\cos\\alpha\\). La estructura es una vez hiperestática: hay tres barras y solo dos ecuaciones de equilibrio en el nudo, de las que una se cumple sola por simetría.\n\n\nhtml([dibujoTresBarras(40, {plast: [false, false]})])\n\n\n\n\n\n\nFigura 1.1. Celosía simétrica de tres barras. La barra central (1) es más corta y más rígida que las laterales (2).\n\n\nFase elástica\nEquilibrio del nudo (vertical):\n\\[\nN_1 + 2N_2\\cos\\alpha = P\n\\tag{1.3}\n\\]\nCompatibilidad: si el nudo baja \\(\\delta\\), la barra central se alarga \\(\\delta\\) y cada lateral se alarga la proyección de \\(\\delta\\) sobre su eje, \\(\\delta\\cos\\alpha\\):\n\\[\nN_1 = \\frac{EA}{L}\\,\\delta, \\qquad N_2 = \\frac{EA}{L/\\cos\\alpha}\\,\\delta\\cos\\alpha = \\frac{EA}{L}\\,\\delta\\cos^2\\alpha\n\\tag{1.4}\n\\]\nSustituyendo en (1.3):\n\n\\[\n\\delta = \\frac{P\\,L}{EA\\,(1 + 2\\cos^3\\alpha)}, \\qquad\nN_1 = \\frac{P}{1 + 2\\cos^3\\alpha}, \\qquad\nN_2 = \\frac{P\\cos^2\\alpha}{1 + 2\\cos^3\\alpha}\n\\tag{1.5}\n\\]\n\nComo \\(\\cos^2\\alpha &lt; 1\\), la barra central es la más cargada y plastifica primero, cuando \\(N_1 = \\sigma_f A\\):\n\n\\[\nP_f = \\sigma_f A\\,(1 + 2\\cos^3\\alpha), \\qquad \\delta_f = \\frac{\\sigma_f L}{E}\n\\tag{1.6}\n\\]\n\n\n\nFase elastoplástica\nA partir de \\(P_f\\) la barra central sigue alargándose con \\(N_1 = \\sigma_f A\\) constante. La estructura no colapsa: las laterales siguen siendo elásticas y absorben todo el incremento de carga. Es una estructura isostática (dos barras elásticas y una fuerza conocida) con menos rigidez:\n\\[\nP = \\sigma_f A + 2\\,\\frac{EA}{L}\\,\\delta\\cos^3\\alpha\n\\tag{1.7}\n\\]\n\n\nColapso\nEl colapso llega cuando también plastifican las laterales, \\(N_2 = \\sigma_f A\\). Del equilibrio (1.3):\n\n\\[\nP_p = \\sigma_f A\\,(1 + 2\\cos\\alpha), \\qquad \\delta_p = \\frac{\\sigma_f L}{E\\cos^2\\alpha}\n\\tag{1.8}\n\\]\n\nPara \\(\\alpha = 45°\\): \\(P_f = 1{,}707\\,\\sigma_f A\\) y \\(P_p = 2{,}414\\,\\sigma_f A\\), un 41 % más que la carga de primera plastificación.\nEste ejemplo resume las ideas del cálculo plástico (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.):\n\nCada plastificación reduce en una unidad el grado de hiperestatismo. El colapso necesita \\(h + 1\\) plastificaciones (aquí, \\(h = 1\\): la central y el par de laterales).\nTras cada plastificación hay una redistribución de esfuerzos hacia las barras menos cargadas y una pérdida brusca de rigidez.\n\\(P_p\\) sale solo del equilibrio (1.3) con todas las barras a \\(\\sigma_f A\\). No depende de \\(E\\), de las longitudes ni de imperfecciones o asientos, que sí cambian \\(P_f\\).\n\n\n\n\n\n\n\nDesarrollo: esfuerzos residuales al descargar desde el colapso\n\n\n\n\n\nSi se carga hasta \\(P_p\\) y se descarga, la descarga es elástica y los esfuerzos que se quitan son los de (1.5) con \\(P = P_p\\). Quedan unos esfuerzos residuales:\n\\[\nN_1^{r} = \\sigma_f A - \\frac{P_p}{1 + 2\\cos^3\\alpha}, \\qquad\nN_2^{r} = \\sigma_f A - \\frac{P_p\\cos^2\\alpha}{1 + 2\\cos^3\\alpha}\n\\]\nEstán en equilibrio sin carga exterior: \\(N_1^r + 2N_2^r\\cos\\alpha = \\sigma_f A(1 + 2\\cos\\alpha) - P_p = 0\\). Con \\(\\alpha = 45°\\), \\(N_1^r = -0{,}414\\,\\sigma_f A\\) (compresión) y \\(N_2^r = +0{,}293\\,\\sigma_f A\\) (tracción). La barra central, que se alargó plásticamente, queda comprimida por las laterales. Si se vuelve a cargar, la estructura se comporta de forma elástica hasta \\(P_p\\): la «carga de primera plastificación» ha subido. Es la idea de la adaptación (shakedown).\n\n\n\n\n\nInteractivo 2 · Redistribución en la celosía de tres barras\n\n\nviewof celosia = Inputs.form({\n  alfa: Inputs.range([20, 70], {step: 1, value: 45, label: \"α (°)\"}),\n  carga: Inputs.range([0, 1], {step: 0.005, value: 0.5, label: tex`P/P_p`})\n})\n\n\n\n\n\n\n\n{\n  const mat = {E: 210000, fy: 275}, A = 1000, L = 2000;\n  const r0 = tresBarras(celosia.alfa, A, L, mat, 0);\n  const P = celosia.carga * r0.Pp;\n  const r = tresBarras(celosia.alfa, A, L, mat, P &gt;= r0.Pp ? r0.Pp * (1 - 1e-9) : P);\n  const curva = [{d: 0, P: 0}, {d: r0.df / r0.df, P: r0.Pf / r0.Nf}, {d: r0.dp / r0.df, P: r0.Pp / r0.Nf}, {d: 1.5 * r0.dp / r0.df, P: r0.Pp / r0.Nf}];\n  const fig = Plot.plot({\n    width: 360, height: 250, marginLeft: 50,\n    x: {label: \"δ/δf\", domain: [0, 1.5 * r0.dp / r0.df]}, y: {label: \"P/(σf A)\", domain: [0, 3.1]},\n    marks: [Plot.ruleY([0]), Plot.ruleX([0]),\n      Plot.ruleY([r0.Pf / r0.Nf, r0.Pp / r0.Nf], {stroke: COLOR.suave, strokeDasharray: \"3 3\"}),\n      Plot.line(curva, {x: \"d\", y: \"P\", stroke: COLOR.comp, strokeWidth: 2.4}),\n      Plot.dot([{d: Math.min(r.d, 1.5 * r0.dp) / r0.df, P: P / r0.Nf}], {x: \"d\", y: \"P\", fill: COLOR.trac, r: 6}),\n      Plot.text([{d: 0.1, P: r0.Pf / r0.Nf}], {x: \"d\", y: \"P\", text: () =&gt; \"Pf\", dy: -8, textAnchor: \"start\"}),\n      Plot.text([{d: 0.1, P: r0.Pp / r0.Nf}], {x: \"d\", y: \"P\", text: () =&gt; \"Pp\", dy: -8, textAnchor: \"start\"})]\n  });\n  const fase = r.fase === \"elástica\" ? \"elastica\" : r.fase === \"colapso\" ? \"colapso\" : \"elastoplastica\";\n  return html`&lt;div style=\"display:flex;flex-wrap:wrap;gap:1rem;align-items:center\"&gt;\n    ${html([dibujoTresBarras(celosia.alfa, {plast: [P &gt;= r0.Pf - 1e-9, P &gt;= r0.Pp * (1 - 1e-6)]})])}${fig}&lt;/div&gt;\n    &lt;table class=\"tabla-res\"&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;Barra 1 (central)&lt;/th&gt;&lt;th&gt;Barras 2 (laterales)&lt;/th&gt;&lt;/tr&gt;\n    &lt;tr&gt;&lt;td&gt;N/(σf A)&lt;/td&gt;&lt;td class=\"num\"&gt;${nc(r.N1 / r0.Nf, 3)}&lt;/td&gt;&lt;td class=\"num\"&gt;${nc(r.N2 / r0.Nf, 3)}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;\n    &lt;p&gt;P&lt;sub&gt;f&lt;/sub&gt; = ${nc(r0.Pf / r0.Nf, 3)}·σ&lt;sub&gt;f&lt;/sub&gt;A · P&lt;sub&gt;p&lt;/sub&gt; = ${nc(r0.Pp / r0.Nf, 3)}·σ&lt;sub&gt;f&lt;/sub&gt;A · reserva P&lt;sub&gt;p&lt;/sub&gt;/P&lt;sub&gt;f&lt;/sub&gt; = &lt;b&gt;${nc(r0.Pp / r0.Pf, 3)}&lt;/b&gt;\n    · &lt;span class=\"fase fase-${fase}\"&gt;${r.fase}&lt;/span&gt;&lt;/p&gt;\n    &lt;p class=\"nota-fuente\"&gt;Las barras plastificadas se dibujan en rojo. Prueba a cerrar el ángulo: con α pequeño las tres barras trabajan casi igual y la reserva desaparece.&lt;/p&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\nRespecto a las diapositivas originales\n\n\n\nLas diapositivas numeraban este tema como «1.2». Aquí se ha numerado como Tema 1 y se le ha añadido el ejemplo de la celosía, que muestra la reserva plástica de origen estructural.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#cálculo-con-código",
+    "href": "tema1.html#cálculo-con-código",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "Cálculo con código",
+    "text": "Cálculo con código\nResolución simbólica de la celosía con sympy:\n\nimport sympy as sp\n\nP, A, E, L, sf, a, d = sp.symbols(\"P A E L sigma_f alpha delta\", positive=True)\nc = sp.cos(a)\n\n# Fase elástica: equilibrio (1.3) y compatibilidad (1.4)\nN1 = E*A/L*d\nN2 = E*A/L*d*c**2\nd_el = sp.solve(sp.Eq(N1 + 2*N2*c, P), d)[0]\nprint(\"δ  =\", sp.simplify(d_el))\nprint(\"N1 =\", sp.simplify(N1.subs(d, d_el)))\n\n# Primera plastificación (barra central) y colapso (las tres barras)\nPf = sp.solve(sp.Eq(N1.subs(d, d_el), sf*A), P)[0]\nPp = sf*A + 2*sf*A*c\nprint(\"Pf =\", sp.factor(Pf))\nprint(\"Pp =\", sp.factor(Pp))\n\nfor grados in (30, 45, 60):\n    v = {a: sp.rad(grados)}\n    print(f\"α = {grados}°: Pf = {float((Pf/(sf*A)).subs(v)):.3f} σfA, \"\n          f\"Pp = {float((Pp/(sf*A)).subs(v)):.3f} σfA, Pp/Pf = {float((Pp/Pf).subs(v)):.3f}\")\n\nδ  = L*P/(A*E*(2*cos(alpha)**3 + 1))\nN1 = P/(2*cos(alpha)**3 + 1)\nPf = A*sigma_f*(2*cos(alpha)**3 + 1)\nPp = A*sigma_f*(2*cos(alpha) + 1)\nα = 30°: Pf = 2.299 σfA, Pp = 2.732 σfA, Pp/Pf = 1.188\nα = 45°: Pf = 1.707 σfA, Pp = 2.414 σfA, Pp/Pf = 1.414\nα = 60°: Pf = 1.250 σfA, Pp = 2.000 σfA, Pp/Pf = 1.600",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#cuestionario-resuelto",
+    "href": "tema1.html#cuestionario-resuelto",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "Cuestionario resuelto",
+    "text": "Cuestionario resuelto\n1. Una barra de 2000 mm² de acero S275 se somete a tracción. ¿Qué axil la plastifica? ¿Tiene reserva plástica?\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(N_p = \\sigma_f\\Omega = 275 \\cdot 2000 = 550\\,000\\) N \\(= 550\\) kN. No tiene reserva: todas las fibras alcanzan \\(\\sigma_f\\) a la vez, así que el axil de primera plastificación y el de agotamiento coinciden.\n\n\n\n2. ¿Por qué en la celosía de tres barras plastifica primero la barra central?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque es la más rígida: es la más corta y, para un mismo descenso del nudo, se alarga más que las laterales (\\(\\delta\\) frente a \\(\\delta\\cos\\alpha\\), repartido en una longitud mayor). Su deformación es \\(\\delta/L\\) y la de las laterales \\(\\delta\\cos^2\\alpha/L\\), menor. Con el mismo material, tiene más tensión.\n\n\n\n3. Calcula \\(P_f\\) y \\(P_p\\) para \\(\\alpha = 30°\\).\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(\\cos 30° = 0{,}866\\) y \\(\\cos^3 30° = 0{,}6495\\). Con (1.6), \\(P_f = \\sigma_f A(1 + 1{,}299) = 2{,}299\\,\\sigma_f A\\). Con (1.8), \\(P_p = \\sigma_f A(1 + 1{,}732) = 2{,}732\\,\\sigma_f A\\). La reserva es \\(2{,}732/2{,}299 = 1{,}19\\), menor que con 45° porque las barras trabajan de forma más parecida.\n\n\n\n4. ¿Cambia \\(P_p\\) si la barra central es un 1 % más corta por un error de montaje?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nNo. Ese error introduce esfuerzos iniciales de montaje que cambian \\(P_f\\) (la central plastifica antes), pero en el colapso las tres barras están a \\(\\sigma_f A\\) y \\(P_p\\) sale solo del equilibrio. Es una de las ventajas del cálculo plástico.\n\n\n\n5. ¿Cuántas plastificaciones hacen falta para el colapso de una celosía dos veces hiperestática?\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(h + 1 = 3\\), salvo que la geometría o la simetría hagan que varias barras plastifiquen a la vez, o que se forme un mecanismo parcial con menos.\n\n\n\n6. ¿Qué esfuerzos quedan en la celosía (α = 45°) después de cargar hasta \\(P_p\\) y descargar del todo?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nCon el desarrollo de los esfuerzos residuales: \\(N_1^r = \\sigma_f A - 2{,}414\\,\\sigma_f A/1{,}707 = -0{,}414\\,\\sigma_f A\\) (compresión) y \\(N_2^r = \\sigma_f A - 2{,}414 \\cdot 0{,}5\\,\\sigma_f A/1{,}707 = 0{,}293\\,\\sigma_f A\\) (tracción). Comprobación: \\(-0{,}414 + 2 \\cdot 0{,}293 \\cdot 0{,}707 = 0\\) ✓.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#ejercicios-con-datos-aleatorios",
+    "href": "tema1.html#ejercicios-con-datos-aleatorios",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "Ejercicios con datos aleatorios",
+    "text": "Ejercicios con datos aleatorios\nCada vez que pulses el botón se genera una celosía nueva. La resolución se contrasta con el equilibrio del nudo en el colapso y con la compatibilidad de alargamientos (✓ o ✗).\n\nviewof semilla = botonContador(\"🎲 Generar nuevos datos\")\n\n\n\n\n\n\n\n{\n  semilla;\n  const e = ejercicioTresBarras();\n  return html`&lt;div class=\"ejercicio\"&gt;\n  &lt;p&gt;Una celosía simétrica de tres barras como la de la figura 1.1 tiene α = ${e.alfa}°, barras de ${e.A} mm² de acero con σ&lt;sub&gt;f&lt;/sub&gt; = ${e.fy} MPa (E = 210 000 MPa) y barra central de ${e.L} mm. Calcula:&lt;/p&gt;\n  &lt;ol type=\"a\"&gt;&lt;li&gt;la carga P&lt;sub&gt;f&lt;/sub&gt; que produce la primera plastificación y el descenso del nudo en ese instante;&lt;/li&gt;\n  &lt;li&gt;la carga de colapso P&lt;sub&gt;p&lt;/sub&gt; y el descenso cuando plastifican las laterales;&lt;/li&gt;\n  &lt;li&gt;la reserva plástica P&lt;sub&gt;p&lt;/sub&gt;/P&lt;sub&gt;f&lt;/sub&gt;.&lt;/li&gt;&lt;/ol&gt;\n  ${plegable(\"Ver resolución paso a paso\",\n    html`&lt;p&gt;&lt;b&gt;a)&lt;/b&gt; Con (1.6), cos α = ${nc(e.c, 4)} y σ&lt;sub&gt;f&lt;/sub&gt;A = ${nc(kN(e.Nf), 2)} kN:&lt;/p&gt;`,\n    tex.block`P_f = \\sigma_f A\\,(1 + 2\\cos^3\\alpha) = ${nt(kN(e.Nf), 2)}\\,(1 + 2\\cdot${nt(e.c ** 3, 4)}) = ${nt(kN(e.Pf), 2)}\\ \\text{kN},\\qquad \\delta_f = \\frac{\\sigma_f L}{E} = ${nt(e.df, 3)}\\ \\text{mm}`,\n    html`&lt;p&gt;&lt;b&gt;b)&lt;/b&gt; Con (1.8):&lt;/p&gt;`,\n    tex.block`P_p = \\sigma_f A\\,(1 + 2\\cos\\alpha) = ${nt(kN(e.Pp), 2)}\\ \\text{kN},\\qquad \\delta_p = \\frac{\\sigma_f L}{E\\cos^2\\alpha} = ${nt(e.dp, 3)}\\ \\text{mm}`,\n    html`&lt;p&gt;&lt;b&gt;c)&lt;/b&gt; P&lt;sub&gt;p&lt;/sub&gt;/P&lt;sub&gt;f&lt;/sub&gt; = &lt;b&gt;${nc(e.Pp / e.Pf, 3)}&lt;/b&gt;.&lt;/p&gt;\n    &lt;p&gt;Comprobación: equilibrio del nudo con las tres barras a σ&lt;sub&gt;f&lt;/sub&gt;A y alargamiento de las laterales (δ&lt;sub&gt;p&lt;/sub&gt; cos α) igual a σ&lt;sub&gt;f&lt;/sub&gt;/E por su longitud ${ok(e.ok)}&lt;/p&gt;`)}\n  &lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#test-de-autoevaluación",
+    "href": "tema1.html#test-de-autoevaluación",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "Test de autoevaluación",
+    "text": "Test de autoevaluación\n\ntest = crearTest(6)\n\n\n\n\n\n\n\ntest.pregunta(1, \"En una sección sometida solo a axil, el axil de primera plastificación y el de agotamiento…\",\n  [\"coinciden\", \"están en la relación 1,5\", \"dependen de la forma de la sección\", \"están en la relación 1,7\"], 0,\n  \"Todas las fibras tienen la misma tensión N/Ω y plastifican a la vez.\")\n\n\n\n\n\n\n\ntest.pregunta(2, \"El axil plástico de una sección es…\",\n  [\"σf·W\", \"σf·Ω\", \"σf·I/c\", \"σf·Ω/2\"], 1,\n  \"Np = σf Ω (1.2).\")\n\n\n\n\n\n\n\ntest.pregunta(3, \"En la celosía de tres barras, tras plastificar la barra central…\",\n  [\"la estructura colapsa\", \"la carga se redistribuye a las laterales y la estructura sigue resistiendo\", \"la central se descarga\", \"la rigidez aumenta\"], 1,\n  \"La estructura pasa a ser isostática, con menos rigidez, hasta que plastifican las laterales.\")\n\n\n\n\n\n\n\ntest.pregunta(4, \"La carga de colapso Pp de la celosía depende de…\",\n  [\"E y las longitudes de las barras\", \"los errores de montaje\", \"solo del equilibrio con las barras a σf A\", \"del orden de aplicación de la carga\"], 2,\n  \"Pp = σf A (1 + 2 cos α) sale del equilibrio del nudo.\")\n\n\n\n\n\n\n\ntest.pregunta(5, \"Para α = 45°, la reserva Pp/Pf de la celosía es aproximadamente…\",\n  [\"1,00\", \"1,15\", \"1,41\", \"2,41\"], 2,\n  \"2,414/1,707 = 1,414.\")\n\n\n\n\n\n\n\ntest.pregunta(6, \"Al descargar la celosía desde el colapso, la barra central queda…\",\n  [\"sin esfuerzo\", \"comprimida\", \"traccionada a σf A\", \"rota\"], 1,\n  \"Se alargó plásticamente y las laterales la empujan: queda con un esfuerzo residual de compresión.\")\n\n\n\n\n\n\n\ntest.marcador()",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "tema1.html#para-saber-más",
+    "href": "tema1.html#para-saber-más",
+    "title": "Tema 1. Tracción y compresión simples",
+    "section": "Para saber más",
+    "text": "Para saber más\nEl ejemplo de la celosía de tres barras con ángulos de 45° y el análisis de sus fases está desarrollado en el tema 6 de Teoría de Estructuras de la UPV/EHU (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 1. Tracción y compresión simples"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ampliación de Cálculo de Estructuras y Construcciones Industriales",
+    "section": "",
+    "text": "Apuntes de cálculo plástico de secciones y vigas convertidos en una web de estudio. Parten de las diapositivas de la asignatura y las completan con texto, figuras nuevas y material de fuentes de referencia (ver la bibliografía). Cada tema incluye:",
+    "crumbs": [
+      "Inicio",
+      "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+    ]
+  },
+  {
+    "objectID": "index.html#cómo-usar-estos-apuntes",
+    "href": "index.html#cómo-usar-estos-apuntes",
+    "title": "Ampliación de Cálculo de Estructuras y Construcciones Industriales",
+    "section": "Cómo usar estos apuntes",
+    "text": "Cómo usar estos apuntes\nLos interactivos funcionan en el navegador y no hace falta instalar nada. El código de Python se puede copiar con el botón de la esquina de cada bloque; solo usa numpy, sympy y matplotlib.\nNotación y unidades. \\(\\sigma_f\\) es la tensión de fluencia o de plastificación (límite elástico) y \\(E\\) el módulo de elasticidad. Las tensiones van en MPa (N/mm²), las dimensiones de las secciones en mm, los esfuerzos axiles en kN y los momentos en kN·m. Las tracciones son positivas y las compresiones negativas. Un momento flector positivo comprime la fibra superior. \\(M_e\\), \\(M_{ep}\\) y \\(M_p\\) son los momentos elástico, elastoplástico y plástico de una sección. \\(P_e\\) y \\(P_p\\) (o \\(q_e\\) y \\(q_p\\)) son las cargas de una estructura que producen la primera plastificación y el colapso.",
+    "crumbs": [
+      "Inicio",
+      "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+    ]
+  },
+  {
+    "objectID": "introduccion.html",
+    "href": "introduccion.html",
+    "title": "Introducción al cálculo plástico",
+    "section": "",
+    "text": "import {plegable, crearTest} from \"./ojs/comun.js\"\nimport {nc, nt} from \"./ojs/formato.js\"\nimport {COLOR} from \"./ojs/dibujo.js\"",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#fundamentos",
+    "href": "introduccion.html#fundamentos",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.1 Fundamentos",
+    "text": "0.1 Fundamentos\nLa teoría plástica estudia el comportamiento de los materiales, y de las estructuras formadas con ellos, cuando se supera el estado tensional del límite elástico. Ese límite coincide con el inicio de la fluencia, y de ahí se sigue que:\n\nLos conceptos de la Resistencia de Materiales son aplicables hasta alcanzar ese valor.\nCon ellos se pueden determinar, por tanto, las cargas que originan el inicio de la fluencia.\nTambién sirven para calcular las tensiones y deformaciones hasta ese instante.\n\nTodo esto vale solo hasta el comienzo de la plastificación. A partir de ahí la relación entre tensiones y deformaciones deja de ser lineal y hacen falta los métodos de este curso.\n\nContraste entre el cálculo elástico y el plástico\nEn el cálculo elástico clásico se da por agotada una estructura cuando una fibra de una sección alcanza el límite elástico. Es un criterio seguro pero conservador, por dos motivos:\n\nReserva de la sección. Cuando la fibra más tensa llega a \\(\\sigma_f\\), el resto de la sección todavía trabaja por debajo. El momento puede seguir creciendo hasta plastificar toda la sección. En una sección rectangular ese aumento es del 50 % (Tema 2).\nReserva de la estructura. En una estructura hiperestática, cuando una sección se agota los esfuerzos se redistribuyen hacia las secciones menos solicitadas. El colapso solo llega cuando se forman suficientes rótulas plásticas para convertir la estructura en un mecanismo (Tema 5).\n\nUn ejemplo clásico lo muestra. En una viga biapoyada con carga repartida, la carga de colapso plástico es \\(q_p = 8M_p/L^2\\): no hay redistribución posible, porque basta una rótula. En una viga biempotrada la primera plastificación se produce en los empotramientos con \\(q_e = 12M_e/L^2\\), pero el colapso no llega hasta \\(q_p = 16M_p/L^2\\), cuando se forma además la rótula de centro de vano. El cálculo plástico aprovecha esa reserva del hiperestatismo (Rus Carlborg 2008).",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#diagrama-tensión-deformación-del-acero",
+    "href": "introduccion.html#diagrama-tensión-deformación-del-acero",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.2 Diagrama tensión-deformación del acero",
+    "text": "0.2 Diagrama tensión-deformación del acero\nAl ensayar a tracción una probeta de acero dulce se obtiene un diagrama como el de la figura 0.1, con estos tramos:\n\nElástico (O–A): lineal, \\(\\sigma = E\\,\\varepsilon\\). Al descargar se recupera toda la deformación.\nEscalón de fluencia (A–B): la deformación crece a tensión prácticamente constante, \\(\\sigma_f\\). Es la base del modelo plástico.\nEndurecimiento (B–C): la tensión vuelve a crecer hasta la resistencia última \\(\\sigma_u\\).\nEstricción (C–D): la sección de la probeta se reduce localmente hasta la rotura.\n\n\n\n{\n  const W = 560, H = 270, m = 44;\n  const X = (e) =&gt; m + e * (W - 2 * m), Y = (s) =&gt; H - m - s * (H - 2 * m);\n  // curva esquemática en coordenadas normalizadas (ε hasta 1, σ hasta 1)\n  const pts = [[0, 0], [0.06, 0.62], [0.065, 0.66], [0.07, 0.6], [0.2, 0.6]];\n  for (let i = 1; i &lt;= 30; i++) { const t = i / 30; pts.push([0.2 + 0.5 * t, 0.6 + 0.35 * Math.sin((t * Math.PI) / 2)]); }\n  for (let i = 1; i &lt;= 12; i++) { const t = i / 12; pts.push([0.7 + 0.2 * t, 0.95 - 0.2 * t * t]); }\n  const d = pts.map(([e, s], i) =&gt; `${i ? \"L\" : \"M\"}${X(e).toFixed(1)},${Y(s).toFixed(1)}`).join(\" \");\n  const etq = (e, s, t, dx = 6, dy = -6) =&gt; `&lt;circle cx=\"${X(e)}\" cy=\"${Y(s)}\" r=\"3\" fill=\"${COLOR.linea}\"/&gt;&lt;text x=\"${X(e) + dx}\" y=\"${Y(s) + dy}\" fill=\"${COLOR.linea}\"&gt;${t}&lt;/text&gt;`;\n  return html`&lt;svg viewBox=\"0 0 ${W} ${H}\" width=\"100%\" style=\"max-width:${W}px\" font-family=\"Source Sans 3, sans-serif\" font-size=\"13\"&gt;\n    &lt;rect width=\"${W}\" height=\"${H}\" fill=\"#fff\"/&gt;\n    &lt;line x1=\"${m}\" y1=\"${H - m}\" x2=\"${W - m + 10}\" y2=\"${H - m}\" stroke=\"${COLOR.linea}\"/&gt;\n    &lt;line x1=\"${m}\" y1=\"${H - m}\" x2=\"${m}\" y2=\"${m - 14}\" stroke=\"${COLOR.linea}\"/&gt;\n    &lt;text x=\"${W - m + 12}\" y=\"${H - m + 4}\" fill=\"${COLOR.linea}\"&gt;ε&lt;/text&gt;&lt;text x=\"${m - 4}\" y=\"${m - 18}\" fill=\"${COLOR.linea}\"&gt;σ&lt;/text&gt;\n    &lt;line x1=\"${m}\" x2=\"${X(0.7)}\" y1=\"${Y(0.6)}\" y2=\"${Y(0.6)}\" stroke=\"${COLOR.suave}\" stroke-dasharray=\"3 3\"/&gt;\n    &lt;text x=\"${m - 6}\" y=\"${Y(0.6) + 4}\" text-anchor=\"end\" fill=\"${COLOR.linea}\"&gt;σf&lt;/text&gt;\n    &lt;line x1=\"${m}\" x2=\"${X(0.7)}\" y1=\"${Y(0.95)}\" y2=\"${Y(0.95)}\" stroke=\"${COLOR.suave}\" stroke-dasharray=\"3 3\"/&gt;\n    &lt;text x=\"${m - 6}\" y=\"${Y(0.95) + 4}\" text-anchor=\"end\" fill=\"${COLOR.linea}\"&gt;σu&lt;/text&gt;\n    &lt;path d=\"${d}\" fill=\"none\" stroke=\"${COLOR.comp}\" stroke-width=\"2.4\"/&gt;\n    ${etq(0, 0, \"O\", 6, 14)}${etq(0.06, 0.62, \"A\", -14, -6)}${etq(0.2, 0.6, \"B\", 4, 18)}${etq(0.7, 0.95, \"C\", 0, -8)}${etq(0.9, 0.75, \"D\", 6, 4)}\n    &lt;text x=\"${X(0.1)}\" y=\"${Y(0.3)}\" fill=\"${COLOR.suave}\"&gt;elástico&lt;/text&gt;\n    &lt;text x=\"${X(0.08)}\" y=\"${Y(0.52)}\" fill=\"${COLOR.suave}\"&gt;fluencia&lt;/text&gt;\n    &lt;text x=\"${X(0.36)}\" y=\"${Y(0.62)}\" fill=\"${COLOR.suave}\"&gt;endurecimiento&lt;/text&gt;\n    &lt;text x=\"${X(0.76)}\" y=\"${Y(0.98)}\" fill=\"${COLOR.suave}\"&gt;estricción&lt;/text&gt;\n  &lt;/svg&gt;`;\n}\n\n\n\n\n\n\nFigura 0.1. Diagrama tensión-deformación de un acero dulce (esquemático; el escalón de fluencia está acortado para que se vea el tramo elástico).\n\nEn el acero estructural la deformación al final del escalón de fluencia es del orden de 10 a 15 veces la del límite elástico, \\(\\varepsilon_f = \\sigma_f/E\\). Para un S275, \\(\\varepsilon_f = 275/210\\,000 \\approx 0{,}0013\\). Esa capacidad de deformarse sin perder resistencia, la ductilidad, es lo que permite el cálculo plástico.",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#modelos-de-comportamiento",
+    "href": "introduccion.html#modelos-de-comportamiento",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.3 Modelos de comportamiento",
+    "text": "0.3 Modelos de comportamiento\nPara calcular se sustituye la curva real por un modelo idealizado. Los más usados son estos (puedes verlos en el interactivo 1):\n\nElástico lineal: \\(\\sigma = E\\varepsilon\\) sin límite. Es el modelo de la Resistencia de Materiales.\nElástico-perfectamente plástico (elastoplástico perfecto): elástico hasta \\(\\sigma_f\\) y, a partir de ahí, deformación a tensión constante. Es el modelo de este curso.\nRígido-plástico: se desprecian las deformaciones elásticas. Basta para hallar cargas de colapso, que no dependen de la rigidez.\nElastoplástico con endurecimiento: tras la fluencia la tensión crece con pendiente \\(E_t &lt; E\\). Se acerca más a la curva real.\n\n\n\\[\n\\sigma = \\begin{cases}\nE\\,\\varepsilon & \\text{si } |\\varepsilon| \\le \\varepsilon_f = \\sigma_f/E\\\\[2pt]\n\\pm\\,\\sigma_f & \\text{si } |\\varepsilon| &gt; \\varepsilon_f\n\\end{cases}\n\\tag{0.1}\n\\]\n\nEn el modelo elastoplástico perfecto, si se descarga desde un punto del escalón, el material vuelve por una recta paralela a la elástica y queda una deformación permanente \\(\\varepsilon_p\\). Se supone el mismo \\(\\sigma_f\\) a tracción y a compresión (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.).\n\n\nInteractivo 1 · Modelos de material: carga y descarga\n\n\nviewof modelo = Inputs.radio([\"Elástico-perfectamente plástico\", \"Rígido-plástico\", \"Con endurecimiento lineal\", \"Elástico lineal\"], {value: \"Elástico-perfectamente plástico\", label: \"Modelo\"})\nviewof epsMax = Inputs.range([0, 8], {step: 0.1, value: 3, label: tex`\\varepsilon_{\\max}/\\varepsilon_f`})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const Et = 0.08;                  // pendiente de endurecimiento relativa (Et/E)\n  const ley = (e) =&gt; {\n    if (modelo === \"Elástico lineal\") return e;\n    if (modelo === \"Rígido-plástico\") return e &gt; 0 ? 1 : 0;\n    if (modelo === \"Con endurecimiento lineal\") return e &lt;= 1 ? e : 1 + Et * (e - 1);\n    return Math.min(e, 1);\n  };\n  const carga = d3.range(0, epsMax + 1e-9, 0.02).map((e) =&gt; ({e, s: ley(e), tramo: \"carga\"}));\n  if (modelo === \"Rígido-plástico\" && epsMax &gt; 0) carga.unshift({e: 0, s: 0, tramo: \"carga\"}, {e: 0, s: 1, tramo: \"carga\"});\n  const sMax = ley(epsMax);\n  const elastico = modelo !== \"Rígido-plástico\";\n  const ep = elastico ? epsMax - sMax : epsMax;       // deformación permanente al descargar\n  const descarga = epsMax &gt; 0 ? [{e: epsMax, s: sMax}, {e: ep, s: 0}] : [];\n  const fig = Plot.plot({\n    width: 560, height: 300, marginLeft: 50,\n    x: {label: \"ε/εf\", domain: [0, 8.5]}, y: {label: \"σ/σf\", domain: [0, 1.6]},\n    marks: [\n      Plot.ruleY([0]), Plot.ruleX([0]),\n      Plot.ruleY([1], {stroke: COLOR.suave, strokeDasharray: \"3 3\"}),\n      Plot.line(d3.range(0, 8.5, 0.02).map((e) =&gt; ({e, s: ley(e)})), {x: \"e\", y: \"s\", stroke: \"#c9d4df\", strokeWidth: 1.5}),\n      Plot.line(carga, {x: \"e\", y: \"s\", stroke: COLOR.comp, strokeWidth: 2.6}),\n      Plot.line(descarga, {x: \"e\", y: \"s\", stroke: COLOR.trac, strokeWidth: 2.2, strokeDasharray: \"6 4\"}),\n      Plot.dot(descarga.slice(0, 1), {x: \"e\", y: \"s\", fill: COLOR.trac, r: 5}),\n      Plot.dot(descarga.slice(1), {x: \"e\", y: \"s\", fill: COLOR.trac, r: 4})\n    ]\n  });\n  return html`&lt;div&gt;${fig}&lt;p&gt;Tensión alcanzada: &lt;b&gt;σ = ${nc(sMax, 2)}·σf&lt;/b&gt;. Al descargar queda una deformación permanente &lt;b&gt;εp = ${nc(ep, 2)}·εf&lt;/b&gt;${elastico ? ` y se recuperan ${nc(epsMax - ep, 2)}·εf (la parte elástica)` : \"\"}.&lt;/p&gt;&lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#aplicación-del-cálculo-plástico",
+    "href": "introduccion.html#aplicación-del-cálculo-plástico",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.4 Aplicación del cálculo plástico",
+    "text": "0.4 Aplicación del cálculo plástico\nEl cálculo plástico estudia los procesos de plastificación. Frente a la Resistencia de Materiales es un método sencillo para:\n\nDimensionar estructuras.\nComprobar estructuras existentes.\nEstudiar la respuesta ante estados accidentales de carga, como el sismo, donde se admite que la estructura entre en régimen plástico.\n\nAdemás:\n\nPermite un mejor aprovechamiento del material, porque toma como referencia el agotamiento plástico y no el límite elástico.\nPermite estudiar una estructura hiperestática como si fuera isostática, usando solo las ecuaciones de la estática: en el colapso se conocen los momentos en las rótulas, que valen \\(\\pm M_p\\) (Tema 5).\nLa carga de colapso no depende de los asientos de los apoyos, de las tensiones residuales ni de las imperfecciones iniciales, porque solo intervienen el equilibrio y la resistencia de las secciones (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.).",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#hipótesis-del-cálculo-plástico",
+    "href": "introduccion.html#hipótesis-del-cálculo-plástico",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.5 Hipótesis del cálculo plástico",
+    "text": "0.5 Hipótesis del cálculo plástico\n\nLas estructuras están en equilibrio estable. No se consideran fenómenos de inestabilidad (pandeo, abolladura, vuelco lateral).\nLas deformaciones producidas por las cargas no alteran los puntos de aplicación de estas ni las dimensiones de las piezas (pequeños desplazamientos).\nLos materiales son homogéneos e isótropos.\nA mayor carga, mayor deformación.\nA tracción o compresión simples, el material es elástico hasta la tensión límite \\(\\sigma_f\\), con el mismo módulo de elasticidad a tracción y a compresión.\nEl material no admite tensiones superiores a \\(\\sigma_f\\). Al alcanzarla, las deformaciones aumentan a tensión constante (modelo elastoplástico perfecto, sin endurecimiento).\nSe admite la hipótesis de Navier (las secciones planas siguen planas) durante todo el proceso de plastificación. Mientras la sección es elástica, la relación entre el momento flector y el giro relativo de las caras de una rebanada es lineal.\nNo es aplicable el principio de superposición. El estado tensional producido por todas las cargas no es la suma de los producidos por cada una por separado.\nLas cargas crecen de forma proporcional: todas se multiplican por el mismo factor \\(\\lambda\\), el factor de carga (carga proporcional).\n\n\n\n\n\n\n\nPor qué no vale la superposición\n\n\n\n\n\nLa superposición se basa en que la respuesta es lineal: si \\(F_1\\) produce \\(\\sigma_1\\) y \\(F_2\\) produce \\(\\sigma_2\\), entonces \\(F_1 + F_2\\) produce \\(\\sigma_1 + \\sigma_2\\). En cuanto una fibra plastifica, su tensión se queda en \\(\\sigma_f\\) aunque la deformación siga creciendo, y la relación deja de ser lineal. Además, el estado final depende del orden de aplicación de las cargas: cargar y descargar deja deformaciones permanentes. Por eso se exige la carga proporcional (hipótesis 9): con ella, el camino de carga queda definido por un único parámetro \\(\\lambda\\).",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#resultados-del-cálculo-plástico",
+    "href": "introduccion.html#resultados-del-cálculo-plástico",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.6 Resultados del cálculo plástico",
+    "text": "0.6 Resultados del cálculo plástico\n\nSi se cumplen las hipótesis anteriores, la solución de cualquier problema es única.\nAl aplicar los métodos plásticos se obtienen varias soluciones candidatas, por ejemplo una carga por cada mecanismo de colapso posible. Solo una cumple todas las condiciones del método.\nHay que verificar cuál de ellas es la correcta.\n\nLas condiciones que debe cumplir la solución correcta en el colapso son tres (Caprani 2010; Rus Carlborg 2008):\n\n\nEquilibrio: los esfuerzos están en equilibrio con las cargas exteriores.\nMecanismo: se han formado suficientes rótulas para que la estructura (o una parte) se mueva como un mecanismo.\nPlastificación: en ninguna sección se supera el momento plástico, \\(|M| \\le M_p\\).\n\n\nLos teoremas del Tema 5 explican qué se obtiene cuando solo se cumplen dos de las tres. Con equilibrio y mecanismo se obtiene una cota superior de la carga de colapso. Con equilibrio y plastificación, una cota inferior. Si se cumplen las tres, la carga es la de colapso (unicidad).",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#planteamiento-general-de-los-problemas-plásticos",
+    "href": "introduccion.html#planteamiento-general-de-los-problemas-plásticos",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.7 Planteamiento general de los problemas plásticos",
+    "text": "0.7 Planteamiento general de los problemas plásticos\nComo en la Resistencia de Materiales, los problemas plásticos son de dos tipos:\n\nDimensionamiento: conocidas las cargas, se buscan las dimensiones de la sección (el \\(M_p\\) necesario).\nComprobación: conocida la estructura, se busca la carga que la agota o su factor de seguridad frente al colapso.\n\nLos dos se plantean igual que en Resistencia de Materiales; solo cambian las incógnitas. En ambos casos los pasos son:\n\nDeterminar la clase de esfuerzo al que está sometida la estructura, ya sea una sección, una viga o un pórtico. Para ello se analizan las cargas exteriores y los apoyos.\nEstudiar el régimen de tensiones en las secciones y los esfuerzos que soportan.\n\nLos Temas 1 a 4 estudian la sección: cómo plastifica con axil, con flector, con flector y cortante y con flector y axil. El Tema 5 pasa a la estructura: cómo se forman las rótulas en una viga y cuándo colapsa.",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#contexto-normativo",
+    "href": "introduccion.html#contexto-normativo",
+    "title": "Introducción al cálculo plástico",
+    "section": "0.8 Contexto normativo",
+    "text": "0.8 Contexto normativo\nEl Eurocódigo 3 (EN 1993-1-1) permite el análisis global plástico si el acero tiene ductilidad suficiente. Para aceros hasta S460 exige (Steel Construction Institute, s. f.):\n\nCociente entre resistencia última y límite elástico \\(f_u/f_y \\ge 1{,}10\\).\nAlargamiento de rotura de al menos el 15 %.\nDeformación última \\(\\varepsilon_u \\ge 15\\,f_y/E\\).\n\nAdemás, las secciones donde se formen rótulas deben tener capacidad de giro suficiente. Por eso el Eurocódigo clasifica las secciones según su esbeltez frente a la abolladura local. Las de clase 1 pueden formar rótulas y girar lo necesario; con las de clase 2 se alcanza el momento plástico, pero con capacidad de giro limitada (EN 1993-1-1. Eurocódigo 3: Proyecto de estructuras de acero. Parte 1-1: Reglas generales y reglas para edificios 2005). Los métodos de este curso suponen secciones de clase 1.\n\n\n\n\n\n\nAviso sobre los apuntes originales\n\n\n\nEste tema reúne la diapositiva de introducción de la asignatura. Se han añadido el contraste elástico-plástico, el diagrama del acero, los modelos de material, las tres condiciones del colapso y el contexto normativo.",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#cálculo-con-código",
+    "href": "introduccion.html#cálculo-con-código",
+    "title": "Introducción al cálculo plástico",
+    "section": "Cálculo con código",
+    "text": "Cálculo con código\nEl mismo diagrama de los modelos, dibujado con matplotlib:\n\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ne = np.linspace(0, 6, 400)                      # ε/εf\nmodelos = {\n    \"Elástico lineal\": e,\n    \"Elástico-perfectamente plástico\": np.minimum(e, 1),\n    \"Rígido-plástico\": np.where(e &gt; 0, 1.0, 0.0),\n    \"Con endurecimiento (Et = 0,08E)\": np.where(e &lt;= 1, e, 1 + 0.08 * (e - 1)),\n}\nfig, ejes = plt.subplots(1, 4, figsize=(11, 2.8), sharey=True)\nfor ax, (nombre, s) in zip(ejes, modelos.items()):\n    if nombre.startswith(\"Rígido\"):\n        ax.plot([0, 0, 6], [0, 1, 1], color=\"#2f6db5\", lw=2.2)\n    else:\n        ax.plot(e, s, color=\"#2f6db5\", lw=2.2)\n    ax.axhline(1, color=\"0.6\", lw=0.8, ls=\"--\")\n    ax.set_title(nombre, fontsize=9)\n    ax.set_xlim(0, 6); ax.set_ylim(0, 1.6)\n    ax.set_xlabel(\"ε/εf\")\nejes[0].set_ylabel(\"σ/σf\")\nplt.tight_layout(); plt.show()\n\nef = 275 / 210000\nprint(f\"S275: εf = σf/E = {ef:.5f} ({ef*1000:.2f} ‰)\")\n\n\n\n\n\n\n\n\nS275: εf = σf/E = 0.00131 (1.31 ‰)",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#cuestionario-resuelto",
+    "href": "introduccion.html#cuestionario-resuelto",
+    "title": "Introducción al cálculo plástico",
+    "section": "Cuestionario resuelto",
+    "text": "Cuestionario resuelto\n1. ¿Por qué el criterio elástico de agotamiento («una fibra alcanza \\(\\sigma_f\\)») es conservador?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque ignora dos reservas. La de la sección: cuando la fibra extrema alcanza \\(\\sigma_f\\), el resto aún no ha plastificado y el momento puede seguir creciendo hasta \\(M_p\\). La de la estructura: en una estructura hiperestática, al agotarse una sección los esfuerzos se redistribuyen y el colapso exige varias rótulas.\n\n\n\n2. Una barra de acero S275 se carga hasta \\(\\varepsilon = 4\\varepsilon_f\\) y se descarga. ¿Qué deformación permanente queda con el modelo elastoplástico perfecto?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nAl descargar se recupera la parte elástica, \\(\\sigma_f/E = \\varepsilon_f\\), porque la descarga es paralela a la recta elástica. Queda \\(\\varepsilon_p = 4\\varepsilon_f - \\varepsilon_f = 3\\varepsilon_f = 3 \\cdot 275/210\\,000 \\approx 0{,}0039\\). Compruébalo en el interactivo 1.\n\n\n\n3. ¿Por qué se exige que las cargas crezcan de forma proporcional?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque en régimen plástico el estado final depende del camino de carga: el orden en que se aplican las cargas cambia qué fibras plastifican primero. Con carga proporcional todas las cargas son \\(\\lambda\\) veces unas de referencia y el problema queda definido por un único parámetro, el factor de carga.\n\n\n\n4. ¿Qué tres condiciones cumple la solución exacta del colapso?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nEquilibrio con las cargas, formación de un mecanismo y que en ninguna sección se supere \\(M_p\\) (condición de plastificación). Con solo dos de ellas se obtienen cotas: superior (equilibrio y mecanismo) o inferior (equilibrio y plastificación).\n\n\n\n5. ¿Afecta un asiento de apoyo a la carga de colapso de una viga continua?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nNo. Un asiento introduce esfuerzos de compatibilidad que cambian la carga de primera plastificación, pero en el colapso los momentos de las rótulas valen \\(\\pm M_p\\) y la carga sale solo del equilibrio. Lo único que cambia es el orden en que se forman las rótulas.\n\n\n\n6. ¿Qué exige el Eurocódigo 3 para poder hacer un análisis global plástico?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nUn acero dúctil (\\(f_u/f_y \\ge 1{,}10\\), alargamiento de rotura de al menos el 15 % y \\(\\varepsilon_u \\ge 15 f_y/E\\)) y secciones capaces de formar rótulas con capacidad de giro suficiente: secciones de clase 1.",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#test-de-autoevaluación",
+    "href": "introduccion.html#test-de-autoevaluación",
+    "title": "Introducción al cálculo plástico",
+    "section": "Test de autoevaluación",
+    "text": "Test de autoevaluación\n\ntest = crearTest(6)\n\n\n\n\n\n\n\ntest.pregunta(1, \"En el modelo elástico-perfectamente plástico, al superar εf…\",\n  [\"la tensión sigue creciendo con pendiente E\", \"la deformación crece a tensión constante σf\", \"el material rompe\", \"la tensión baja a cero\"], 1,\n  \"Es el escalón de fluencia idealizado: deformación a tensión constante.\")\n\n\n\n\n\n\n\ntest.pregunta(2, \"El modelo rígido-plástico desprecia…\",\n  [\"la fluencia\", \"las deformaciones elásticas\", \"el equilibrio\", \"el endurecimiento y la fluencia\"], 1,\n  \"Basta para calcular cargas de colapso, que no dependen de la rigidez.\")\n\n\n\n\n\n\n\ntest.pregunta(3, \"En régimen plástico, el principio de superposición…\",\n  [\"es válido siempre\", \"solo vale para cargas puntuales\", \"no es aplicable\", \"solo vale en vigas isostáticas\"], 2,\n  \"La relación tensión-deformación deja de ser lineal y el resultado depende del camino de carga.\")\n\n\n\n\n\n\n\ntest.pregunta(4, \"Un diagrama de flectores en equilibrio que forma un mecanismo, pero supera Mp en alguna sección, da…\",\n  [\"la carga de colapso exacta\", \"una cota inferior\", \"una cota superior\", \"la carga de primera plastificación\"], 2,\n  \"Cumple equilibrio y mecanismo, pero no plastificación: cota superior (teorema cinemático).\")\n\n\n\n\n\n\n\ntest.pregunta(5, \"En una viga biempotrada con carga repartida, la carga de colapso es…\",\n  [\"igual a la de primera plastificación\", \"16Mp/L², mayor que la de primera plastificación (12Me/L²)\", \"8Mp/L²\", \"12Mp/L²\"], 1,\n  \"Tras plastificar los empotramientos, la viga aún resiste hasta que se forma la rótula de centro de vano.\")\n\n\n\n\n\n\n\ntest.pregunta(6, \"¿Qué clase de sección del Eurocódigo 3 permite formar rótulas plásticas con capacidad de giro suficiente?\",\n  [\"Clase 1\", \"Clase 2\", \"Clase 3\", \"Clase 4\"], 0,\n  \"Las de clase 2 alcanzan Mp, pero su capacidad de giro es limitada.\")\n\n\n\n\n\n\n\ntest.marcador()",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "introduccion.html#para-saber-más",
+    "href": "introduccion.html#para-saber-más",
+    "title": "Introducción al cálculo plástico",
+    "section": "Para saber más",
+    "text": "Para saber más\nRus (2008), capítulos 1 y 2, desarrolla el contraste elástico-plástico y los modelos de material. El tema 6 de Teoría de Estructuras de la UPV/EHU tiene un buen ejemplo de redistribución en celosías, que se retoma en el Tema 1. Todas las referencias están en la bibliografía.",
+    "crumbs": [
+      "Inicio",
+      "Introducción al cálculo plástico"
+    ]
+  },
+  {
+    "objectID": "tema2.html",
+    "href": "tema2.html",
+    "title": "Tema 2. Flexión pura",
+    "section": "",
+    "text": "import {plegable, crearTest, botonContador} from \"./ojs/comun.js\"\nimport {nc, nt, kNm, ok} from \"./ojs/formato.js\"\nimport {COLOR, dibujoEstado, dibujoSeccion} from \"./ojs/dibujo.js\"\nimport {rectangular, enT, enTinvertida, dobleT, dobleTdisimetrica, cajon, circular, tubo, triangular, rombo, propiedades, estado, curvaMomentoCurvatura, ACERO} from \"./ojs/secciones.js\"\nimport {ejercicioT} from \"./ojs/ejercicios.js\"\nSECCIONES = ({\n  \"Rectangular 100×200\": () =&gt; rectangular(100, 200),\n  \"En T 200×300 (ala 20, alma 10)\": () =&gt; enT(200, 300, 20, 10),\n  \"En T invertida 200×300\": () =&gt; enTinvertida(200, 300, 20, 10),\n  \"Doble T 150×300 (tipo IPE 300)\": () =&gt; dobleT(150, 300, 10.7, 7.1),\n  \"Doble T disimétrica\": () =&gt; dobleTdisimetrica(200, 20, 100, 12, 300, 8),\n  \"Cajón 200×300, e = 12\": () =&gt; cajon(200, 300, 12),\n  \"Circular Ø250\": () =&gt; circular(250),\n  \"Tubo Ø250, e = 10\": () =&gt; tubo(250, 10),\n  \"Triangular 200×250\": () =&gt; triangular(200, 250),\n  \"Rombo 200×250\": () =&gt; rombo(200, 250)\n})",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#fundamentos",
+    "href": "tema2.html#fundamentos",
+    "title": "Tema 2. Flexión pura",
+    "section": "2.1 Fundamentos",
+    "text": "2.1 Fundamentos\nUna rebanada de un elemento estructural está sometida a flexión pura cuando las fuerzas que actúan sobre cada cara equivalen a un par, contenido en un plano que contiene a la directriz de la pieza:\n\nSolo actúa un momento flector en la sección como resultante de las acciones exteriores. No hay axil ni cortante.\nLas tensiones son normales y las produce ese momento.\n\nSe distinguen dos casos:\n\nSecciones simétricas respecto a un eje perpendicular al plano del momento: la zona comprimida es igual a la traccionada.\nSecciones disimétricas: la distribución de tensiones no es simétrica y el tratamiento es más complejo.\n\nSe admite la hipótesis de Navier en todo el proceso: las secciones planas siguen planas y la deformación varía linealmente con la distancia \\(y\\) a la fibra neutra, \\(\\varepsilon = \\chi\\,y\\), donde \\(\\chi\\) es la curvatura. Lo que deja de ser lineal es la ley de tensiones, que se recorta en \\(\\pm\\sigma_f\\) según el modelo elastoplástico perfecto (0.1).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#secciones-simétricas",
+    "href": "tema2.html#secciones-simétricas",
+    "title": "Tema 2. Flexión pura",
+    "section": "2.2 Secciones simétricas",
+    "text": "2.2 Secciones simétricas\n\nConsideraciones básicas\n\nLa fibra neutra es el lugar geométrico de los puntos de la sección con tensión normal nula.\nEn una sección simétrica, la fibra neutra pasa por el centro de gravedad (coincide con la línea baricéntrica) y no se mueve durante la plastificación.\nEn la zona elástica la tensión es la de Navier:\n\n\n\\[\n\\sigma_y = \\frac{M}{I}\\,y\n\\tag{2.1}\n\\]\n\n\nCuando una fibra plastifica, su tensión es la de fluencia, \\(\\sigma_y = \\sigma_f\\).\nComo no hay axil, los volúmenes de tracciones y de compresiones son iguales.\n\nEn todos los casos el momento se obtiene integrando las tensiones en la sección de canto \\(c\\) y ancho \\(b_y\\) a la altura \\(y\\):\n\\[\nM = \\int_{-c/2}^{c/2} \\sigma_y\\, b_y\\, y\\, dy\n\\tag{2.2}\n\\]\n\n\nProceso de plastificación\nAl aumentar \\(M\\), las tensiones crecen proporcionalmente hasta que las dos fibras extremas alcanzan \\(\\sigma_f\\), a la vez porque la sección es simétrica (figura 2.1):\n\nPeriodo elástico (\\(M \\le M_e\\)). El momento que plastifica las fibras extremas es el momento elástico \\(M_e\\).\nPeriodo elastoplástico (\\(M_e &lt; M &lt; M_p\\)). Como \\(\\sigma_f\\) no se puede superar, la plastificación avanza desde los bordes hacia la fibra neutra. Queda un núcleo elástico central. Los momentos de esta fase son los momentos elastoplásticos \\(M_{ep}\\).\nPeriodo plástico (\\(M = M_p\\)). En el límite teórico todas las fibras han plastificado. El momento es el momento plástico \\(M_p\\) y la sección se comporta como una rótula plástica: gira sin que el momento aumente.\n\n\n\n{\n  const sec = rectangular(100, 200), mat = ACERO, p = propiedades(sec);\n  const Me = mat.fy * p.Wel, Mp = mat.fy * p.Wpl;\n  const casos = [[0.6 * Me, \"M &lt; Me\"], [Me, \"M = Me\"], [1.35 * Me, \"Me &lt; M &lt; Mp\"], [0.99999 * Mp, \"M → Mp\"]];\n  const W = 640, H = 240, m = 30, alto = 160, ca = 70;\n  let s = `&lt;svg viewBox=\"0 0 ${W} ${H}\" width=\"100%\" style=\"max-width:${W}px\" font-family=\"Source Sans 3, sans-serif\" font-size=\"12\"&gt;&lt;rect width=\"${W}\" height=\"${H}\" fill=\"#fff\"/&gt;`;\n  casos.forEach(([M, t], i) =&gt; {\n    const est = estado(sec, mat, M, 0, p), x0 = 80 + i * 155;\n    const Y = (y) =&gt; m + 20 + alto - (y / sec.h) * alto, X = (sg) =&gt; x0 + (sg / mat.fy) * ca * 0.75;\n    const ys = d3.range(0, 201, 2);\n    const der = ys.map((y) =&gt; `${X(Math.max(est.sigma(y), 0)).toFixed(1)},${Y(y).toFixed(1)}`).join(\" \");\n    const izq = ys.map((y) =&gt; `${X(Math.min(est.sigma(y), 0)).toFixed(1)},${Y(y).toFixed(1)}`).join(\" \");\n    s += `&lt;polygon points=\"${x0},${Y(0)} ${der} ${x0},${Y(200)}\" fill=\"${COLOR.tracClaro}\" stroke=\"${COLOR.trac}\"/&gt;`;\n    s += `&lt;polygon points=\"${x0},${Y(0)} ${izq} ${x0},${Y(200)}\" fill=\"${COLOR.compClaro}\" stroke=\"${COLOR.comp}\"/&gt;`;\n    s += `&lt;line x1=\"${x0}\" x2=\"${x0}\" y1=\"${Y(0)}\" y2=\"${Y(200)}\" stroke=\"${COLOR.linea}\"/&gt;`;\n    s += `&lt;line x1=\"${x0 - 60}\" x2=\"${x0 + 60}\" y1=\"${Y(100)}\" y2=\"${Y(100)}\" stroke=\"${COLOR.acento}\" stroke-dasharray=\"6 4\"/&gt;`;\n    s += `&lt;text x=\"${x0}\" y=\"${m}\" text-anchor=\"middle\" fill=\"${COLOR.linea}\" font-weight=\"600\"&gt;${t}&lt;/text&gt;`;\n    s += `&lt;text x=\"${x0}\" y=\"${H - 8}\" text-anchor=\"middle\" fill=\"${COLOR.suave}\"&gt;${[\"elástico\", \"inicio de plastificación\", \"elastoplástico\", \"plástico\"][i]}&lt;/text&gt;`;\n  });\n  s += `&lt;/svg&gt;`;\n  return html([s]);\n}\n\n\n\n\n\n\nFigura 2.1. Proceso de plastificación de una sección rectangular en flexión pura. Compresiones en azul (arriba) y tracciones en rojo (abajo); la línea discontinua es la fibra neutra.\n\n\n\nPeriodo elástico: momento elástico\nDel diagrama de tensiones lineal (figura 2.1, segundo dibujo), con \\(\\sigma_f\\) en las fibras extremas (\\(y = \\pm c/2\\)):\n\\[\n\\frac{\\sigma_y}{\\sigma_f} = \\frac{y}{c/2} \\quad\\Rightarrow\\quad \\sigma_y = \\frac{2y}{c}\\,\\sigma_f\n\\]\nSustituyendo en (2.2):\n\\[\nM_e = \\int_{-c/2}^{c/2} \\frac{2y}{c}\\,\\sigma_f\\, b_y\\, y\\, dy = \\frac{2\\sigma_f}{c}\\int_{-c/2}^{c/2} b_y\\, y^2\\, dy\n\\]\nLa integral es el momento de inercia \\(I\\) respecto a la fibra neutra, así que:\n\n\\[\nM_e = \\frac{2\\sigma_f}{c}\\,I = \\sigma_f\\,W_{el}, \\qquad W_{el} = \\frac{I}{c/2}\n\\tag{2.3}\n\\]\n\n\\(W_{el}\\) es el módulo resistente elástico.\n\n\nPeriodo plástico: momento plástico\nAhora la ley de tensiones es constante, \\(|\\sigma_y| = \\sigma_f\\): compresión por encima de la fibra neutra y tracción por debajo. Por simetría las dos mitades aportan lo mismo:\n\\[\nM_p = \\int_{-c/2}^{c/2} \\sigma_f\\, b_y\\, |y|\\, dy = 2\\sigma_f \\int_{0}^{c/2} b_y\\, y\\, dy\n\\]\nLa integral es el momento estático de media sección respecto a la fibra neutra, \\(m_e\\):\n\n\\[\nM_p = 2\\sigma_f\\,m_e = \\sigma_f\\,W_{pl}\n\\tag{2.4}\n\\]\n\ncon \\(m_e = \\displaystyle\\int_0^{c/2} b_y\\, y\\, dy\\) y \\(W_{pl} = 2m_e\\).\n\\(W_{pl}\\) es el módulo resistente plástico. Otra forma de verlo: \\(M_p\\) es el par formado por la resultante de compresiones, \\(\\sigma_f\\,\\Omega/2\\), y la de tracciones, separadas por la distancia entre los centros de gravedad de las dos mitades (Gavin 2015).\n\nCorrección. En las diapositivas originales la segunda integral de \\(M_p\\) iba de \\(0\\) a \\(c\\), y la de \\(M_f\\) tenía los límites invertidos (\\(\\int_{c/2}^{-c/2}\\)). Los límites correctos son de \\(0\\) a \\(c/2\\) para media sección y de \\(-c/2\\) a \\(c/2\\) para la sección completa.\n\n\n\nPeriodo elastoplástico\nSea \\(c_1\\) el canto del núcleo elástico (de \\(-c_1/2\\) a \\(c_1/2\\)). La ley de tensiones tiene dos tramos:\n\\[\n\\sigma_y = \\frac{2y}{c_1}\\,\\sigma_f \\quad \\left(|y| \\le \\tfrac{c_1}{2}\\right), \\qquad\n|\\sigma_y| = \\sigma_f \\quad \\left(\\tfrac{c_1}{2} &lt; |y| \\le \\tfrac{c}{2}\\right)\n\\]\nIntegrando cada tramo como en los dos casos anteriores:\n\n\\[\nM_{ep} = 2\\sigma_f\\left(\\frac{I}{c_1} + m_e\\right)\n\\tag{2.5}\n\\]\n\ndonde \\(I\\) es el momento de inercia del núcleo elástico y \\(m_e\\) el momento estático de la parte plastificada de media sección, ambos respecto a la fibra neutra. Para \\(c_1 = c\\) se recupera \\(M_e\\); para \\(c_1 \\to 0\\), \\(M_p\\).\n\n\nCoeficiente de forma\n\n\\[\n\\lambda = \\frac{M_p}{M_e} = \\frac{W_{pl}}{W_{el}}\n\\tag{2.6}\n\\]\n\nSolo depende de la forma de la sección. Mide la reserva de resistencia entre la primera plastificación y el agotamiento. Es mayor cuanto más material hay cerca de la fibra neutra, que en el periodo elástico trabaja poco (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.; Rus Carlborg 2008):\n\nCoeficientes de forma habituales\n\n\n\n\n\n\nSección\n\\(\\lambda\\)\n\n\n\n\nDoble T (perfiles laminados, flexión según el eje fuerte)\n1,10 – 1,20\n\n\nCajón y tubo de pared delgada\n≈ 1,15 – 1,30\n\n\nRectangular\n1,50\n\n\nCircular maciza\n\\(16/3\\pi \\approx 1{,}70\\)\n\n\nRombo (flexión según una diagonal)\n2,00\n\n\nTriangular\n2,34\n\n\n\nUn coeficiente de forma pequeño, como el de la doble T, significa que la sección aprovecha bien el material ya en régimen elástico: casi toda el área está lejos de la fibra neutra.\n\n\n\n\n\n\nDesarrollo: sección rectangular paso a paso\n\n\n\n\n\nPara \\(b \\times c\\): \\(I = bc^3/12\\), así que \\(M_e = \\dfrac{2\\sigma_f}{c}\\cdot\\dfrac{bc^3}{12} = \\sigma_f\\dfrac{bc^2}{6}\\).\nMedia sección tiene área \\(bc/2\\) con centro de gravedad a \\(c/4\\) de la fibra neutra: \\(m_e = \\dfrac{bc}{2}\\cdot\\dfrac{c}{4} = \\dfrac{bc^2}{8}\\). Con (2.4), \\(M_p = 2\\sigma_f\\dfrac{bc^2}{8} = \\sigma_f\\dfrac{bc^2}{4}\\).\nCoeficiente de forma: \\(\\lambda = \\dfrac{bc^2/4}{bc^2/6} = 1{,}5\\).\nPeriodo elastoplástico con núcleo \\(c_1\\): \\(I = bc_1^3/12\\) y la parte plástica de media sección va de \\(c_1/2\\) a \\(c/2\\), con \\(m_e = b\\,\\dfrac{(c/2)^2 - (c_1/2)^2}{2}\\). Con (2.5):\n\\[\nM_{ep} = \\sigma_f\\,\\frac{bc^2}{4}\\left[1 - \\frac13\\left(\\frac{c_1}{c}\\right)^2\\right] = M_p\\left[1 - \\frac13\\left(\\frac{c_1}{c}\\right)^2\\right]\n\\]\nCon \\(c_1 = c\\) sale \\(M_p \\cdot 2/3 = M_e\\) ✓.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#secciones-disimétricas",
+    "href": "tema2.html#secciones-disimétricas",
+    "title": "Tema 2. Flexión pura",
+    "section": "2.3 Secciones disimétricas",
+    "text": "2.3 Secciones disimétricas\n\nConsideraciones básicas\nSi la sección no es simétrica respecto a la fibra neutra (una T, una doble T con alas distintas, un triángulo):\n\n\\(M_e\\) es el momento que plastifica la fibra más alejada de la fibra neutra. Las dos fibras extremas ya no plastifican a la vez.\n\\(M_{ep}\\) es el que produce una plastificación parcial, con una parte de la sección aún elástica.\n\\(M_p\\) es el que plastifica todas las fibras.\nLa fibra neutra no coincide, en general, con la baricéntrica durante la plastificación: se desplaza.\nLos volúmenes de compresiones y tracciones se toman en valor absoluto.\nLa incógnita es la posición de la fibra neutra. Conviene tomar un eje de referencia, por ejemplo la fibra inferior.\n\nPara resolver cualquier fase hay que plantear tres condiciones:\n\nVolumen de compresiones = volumen de tracciones (no hay axil).\nEquilibrio de momentos: el momento actuante es la suma de los momentos de las resultantes de compresiones y de tracciones.\nCondición geométrica: canto de la sección = canto comprimido + canto traccionado.\n\n\n\nPeriodo elástico\nSean \\(c_1\\) y \\(c_2\\) las distancias de la fibra neutra a la fibra superior (comprimida) y a la inferior (traccionada), con \\(c_2 &gt; c_1\\) por ejemplo. La ley de tensiones es lineal con \\(\\sigma_f\\) en la fibra más alejada:\n\\[\n\\sigma_y = \\frac{\\sigma_f}{c_2}\\,y\n\\]\nIgualando los volúmenes de tracciones y compresiones, el factor \\(\\sigma_f/c_2\\) se simplifica:\n\\[\n\\int_0^{c_1} y\\,b_y\\,dy = \\int_0^{c_2} y\\,b_y\\,dy \\quad\\Rightarrow\\quad m_{e,\\text{sup}} = m_{e,\\text{inf}}\n\\tag{2.7}\n\\]\nLos momentos estáticos de las dos partes respecto a la fibra neutra son iguales: la fibra neutra elástica pasa por el centro de gravedad, como en Resistencia de Materiales. El momento elástico es:\n\n\\[\nM_e = \\frac{\\sigma_f}{c_2}\\,I = \\frac{\\sigma_f\\,I}{c_{\\max}}\n\\tag{2.8}\n\\]\n\n\n\nPeriodo plástico\nCon \\(|\\sigma_y| = \\sigma_f\\) en toda la sección, al igualar volúmenes se simplifica \\(\\sigma_f\\):\n\n\\[\n\\int_0^{c_1'} b_y\\,dy = \\int_{-c_2'}^{0} b_y\\,dy \\quad\\Rightarrow\\quad A_{\\text{sup}} = A_{\\text{inf}} = \\frac{\\Omega}{2}\n\\tag{2.9}\n\\]\n\nLa fibra neutra plástica divide la sección en dos partes de igual área. En una sección disimétrica no pasa por el centro de gravedad. Tomando momentos respecto a ella:\n\n\\[\nM_p = \\sigma_f\\,\\big(m_{e,\\text{sup}} + m_{e,\\text{inf}}\\big) = \\sigma_f\\,W_{pl}\n\\tag{2.10}\n\\]\n\ndonde los momentos estáticos de las dos mitades se toman respecto a la fibra neutra plástica. Equivale a \\(M_p = \\sigma_f \\cdot \\frac{\\Omega}{2} \\cdot d\\), con \\(d\\) la distancia entre los centros de gravedad de las dos mitades (Gavin 2015).\n\n\n{\n  const sec = enT(200, 300, 20, 10), p = propiedades(sec);\n  return html`&lt;div style=\"display:flex;gap:1rem;flex-wrap:wrap;justify-content:center\"&gt;${html([dibujoSeccion(sec, p, {ancho: 340, alto: 280})])}${html([dibujoSeccion(triangular(200, 250), propiedades(triangular(200, 250)), {ancho: 340, alto: 280})])}&lt;/div&gt;`;\n}\n\n\n\n\n\n\nFigura 2.2. Fibras neutras elástica (por el centro de gravedad G) y plástica (divide el área en dos mitades) en una sección en T y en una triangular.\n\n\n\nPeriodo elastoplástico\nCon un núcleo elástico de semicanto \\(a_0\\) a cada lado de la fibra neutra, y plastificación desde \\(a_0\\) hasta \\(a_1\\) (arriba) y hasta \\(a_2\\) (abajo):\n\nTramo elástico, \\(|y| &lt; a_0\\): \\(\\sigma_y = \\dfrac{\\sigma_f}{a_0}\\,y\\).\nTramos plásticos, \\(a_0 &lt; y &lt; a_1\\) y \\(-a_2 &lt; y &lt; -a_0\\): \\(|\\sigma_y| = \\sigma_f\\).\n\nIgualdad de volúmenes (se simplifica \\(\\sigma_f\\)):\n\n\\[\n\\frac{1}{a_0}\\,m_{e,\\text{sup}}^{\\text{elást}} + A_{\\text{plást,sup}} = \\frac{1}{a_0}\\,m_{e,\\text{inf}}^{\\text{elást}} + A_{\\text{plást,inf}}\n\\tag{2.11}\n\\]\n\nMomentos respecto a la fibra neutra, sumando los cuatro tramos:\n\\[\nM_{ep} = \\int_{-a_2}^{-a_0}\\!\\sigma_f\\, b_y\\,|y|\\,dy + \\int_{-a_0}^{a_0}\\!\\frac{\\sigma_f}{a_0}\\, b_y\\,y^2\\,dy + \\int_{a_0}^{a_1}\\!\\sigma_f\\, b_y\\,y\\,dy\n\\]\n\n\\[\nM_{ep} = \\sigma_f\\left(\\frac{I^{\\text{elást}}}{a_0} + m_{e,\\text{sup}}^{\\text{plást}} + m_{e,\\text{inf}}^{\\text{plást}}\\right)\n\\tag{2.12}\n\\]\n\nCondición geométrica: \\(a_1 + a_2 = c\\).\nSon tres ecuaciones con tres incógnitas (\\(a_0\\), \\(a_1\\), \\(a_2\\)) para un \\(M_{ep}\\) dado. En general no tienen solución cerrada: se resuelven por tanteo o numéricamente, que es lo que hace el interactivo 1.\n\nCorrección. En las diapositivas, los límites de los momentos estáticos del periodo elástico aparecían como \\(c/1\\) y \\(c/2\\); deben ser \\(c_1\\) y \\(c_2\\). Y la diapositiva de \\(M_p\\) en secciones disimétricas se titulaba «momento elástoplástico».",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#curva-momento-curvatura",
+    "href": "tema2.html#curva-momento-curvatura",
+    "title": "Tema 2. Flexión pura",
+    "section": "2.4 Curva momento-curvatura",
+    "text": "2.4 Curva momento-curvatura\nPor la hipótesis de Navier, el núcleo elástico se acaba donde la deformación vale \\(\\varepsilon_f\\): \\(\\chi\\,a_0 = \\varepsilon_f\\). Cuanto mayor es la curvatura, menor es el núcleo. En la sección rectangular, con \\(\\chi_e = \\varepsilon_f/(c/2)\\) la curvatura de primera plastificación, \\(c_1/c = \\chi_e/\\chi\\), y la expresión del desarrollo anterior queda (Departamento de Ingeniería Mecánica, UPV/EHU, s. f.; Gavin 2015):\n\n\\[\n\\frac{M}{M_e} = \\begin{cases} \\dfrac{\\chi}{\\chi_e} & \\chi \\le \\chi_e\\\\[8pt]\n\\dfrac32 - \\dfrac12\\left(\\dfrac{\\chi_e}{\\chi}\\right)^2 & \\chi &gt; \\chi_e \\end{cases}\n\\tag{2.13}\n\\]\n\nEl momento tiende asintóticamente a \\(M_p = 1{,}5\\,M_e\\): la rótula plástica es el límite de curvatura infinita. Con \\(\\chi = 3\\chi_e\\) ya se alcanza el 96 % de \\(M_p\\). Por eso en el cálculo de estructuras la curva se simplifica a una bilineal (elástica hasta \\(M_p\\) y horizontal) o a una rígido-plástica (Rus Carlborg 2008). En la doble T la aproximación bilineal es muy buena, porque \\(M_e\\) ya está cerca de \\(M_p\\).\n\n\nInteractivo 1 · Plastificación de la sección en flexión pura\n\n\nviewof fp = Inputs.form({\n  tipo: Inputs.select(Object.keys(SECCIONES), {label: \"Sección\"}),\n  m: Inputs.range([0, 1], {step: 0.005, value: 0.85, label: tex`M/M_p`}),\n  fy: Inputs.select([235, 275, 355], {value: 275, label: tex`\\sigma_f\\ (\\text{MPa})`})\n})\n\n\n\n\n\n\n\n{\n  const sec = SECCIONES[fp.tipo]();\n  const mat = {E: ACERO.E, fy: fp.fy};\n  const p = propiedades(sec);\n  const Me = mat.fy * p.Wel, Mp = mat.fy * p.Wpl;\n  const M = Math.min(fp.m, 0.99999) * Mp;\n  const est = estado(sec, mat, M, 0, p);\n  const fase = est.fase.normalize(\"NFD\").replace(/[̀-ͯ]/g, \"\");\n  return html`&lt;div&gt;${html([dibujoEstado(sec, est, mat)])}\n  &lt;table class=\"tabla-res\"&gt;\n  &lt;tr&gt;&lt;th&gt;Momento elástico M&lt;sub&gt;e&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;W&lt;sub&gt;el&lt;/sub&gt;&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(kNm(Me), 2)} kN·m&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Momento plástico M&lt;sub&gt;p&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;W&lt;sub&gt;pl&lt;/sub&gt;&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(kNm(Mp), 2)} kN·m&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Coeficiente de forma λ = M&lt;sub&gt;p&lt;/sub&gt;/M&lt;sub&gt;e&lt;/sub&gt;&lt;/th&gt;&lt;td class=\"num\"&gt;&lt;b&gt;${nc(p.lambda, 3)}&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Momento actual M&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(kNm(M), 2)} kN·m = ${nc(M / Me, 3)}·M&lt;sub&gt;e&lt;/sub&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Curvatura χ/χ&lt;sub&gt;e&lt;/sub&gt;&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(est.chiRel, 2)}&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Fibra neutra elástica (por G), desde abajo&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(p.yG, 1)} mm&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Fibra neutra plástica, desde abajo&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(p.yP, 1)} mm&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Fibra neutra actual, desde abajo&lt;/th&gt;&lt;td class=\"num\"&gt;&lt;b&gt;${nc(est.yn, 1)} mm&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;/table&gt;\n  &lt;p&gt;&lt;span class=\"fase fase-${fase}\"&gt;${est.fase}&lt;/span&gt; ${est.fase === \"elastoplástica\" ? ` Núcleo elástico entre y = ${nc(Math.max(0, est.yLim[0]), 1)} y ${nc(Math.min(sec.h, est.yLim[1]), 1)} mm.` : \"\"}&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;Con las secciones disimétricas (T, T invertida, doble T disimétrica, triangular) observa cómo la fibra neutra se desplaza desde G hasta la fibra neutra plástica al aumentar M.&lt;/p&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\nInteractivo 2 · Curvas momento-curvatura\n\n\nviewof mc = Inputs.checkbox(Object.keys(SECCIONES), {value: [\"Rectangular 100×200\", \"Doble T 150×300 (tipo IPE 300)\", \"Circular Ø250\", \"Triangular 200×250\"], label: \"Secciones\"})\nviewof mcNorm = Inputs.radio([\"M/Me\", \"M/Mp\"], {value: \"M/Me\", label: \"Eje vertical\"})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const datos = [];\n  for (const nombre of mc) {\n    const sec = SECCIONES[nombre](), p = propiedades(sec);\n    const Me = ACERO.fy * p.Wel, Mp = ACERO.fy * p.Wpl;\n    for (const q of curvaMomentoCurvatura(sec, ACERO, 0, 8, 160, p))\n      datos.push({sec: nombre.split(\" (\")[0], x: q.chiRel, y: q.M / (mcNorm === \"M/Me\" ? Me : Mp)});\n  }\n  return Plot.plot({\n    width: 640, height: 340, marginLeft: 50, color: {legend: true},\n    x: {label: \"χ/χe (curvatura relativa a la de primera plastificación)\"}, y: {label: mcNorm, domain: [0, mcNorm === \"M/Me\" ? 2.5 : 1.05]},\n    marks: [Plot.ruleY([0]), Plot.ruleX([0]), Plot.ruleX([1], {stroke: COLOR.suave, strokeDasharray: \"3 3\"}),\n      Plot.line(datos, {x: \"x\", y: \"y\", stroke: \"sec\", strokeWidth: 2})]\n  });\n}\n\n\n\n\n\n\nCon «M/Me», cada curva tiende a su coeficiente de forma λ. Con «M/Mp», todas tienden a 1, y se ve qué secciones llegan antes a la plastificación completa.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#cálculo-con-código",
+    "href": "tema2.html#cálculo-con-código",
+    "title": "Tema 2. Flexión pura",
+    "section": "Cálculo con código",
+    "text": "Cálculo con código\nDeducción simbólica de la sección rectangular y tabla de coeficientes de forma con un integrador numérico propio, independiente del de los interactivos:\n\nimport numpy as np\nimport sympy as sp\n\n# --- Sección rectangular b×c con sympy ---------------------------------\nb, c, c1, y, sf = sp.symbols(\"b c c_1 y sigma_f\", positive=True)\nMe = sp.integrate(2*y/c*sf*b*y, (y, -c/2, c/2))                       # (2.3)\nMp = 2*sf*sp.integrate(b*y, (y, 0, c/2))                               # (2.4)\nMep = 2*sf*(sp.integrate(b*y**2, (y, -c1/2, c1/2))/c1 + sp.integrate(b*y, (y, c1/2, c/2)))  # (2.5)\nprint(\"Me  =\", sp.factor(Me))\nprint(\"Mp  =\", sp.factor(Mp))\nprint(\"λ   =\", sp.simplify(Mp/Me))\nprint(\"Mep/Mp =\", sp.simplify(Mep/Mp))\n\n# --- Coeficientes de forma con integración numérica por franjas ---------\ndef propiedades(ancho, h, n=20000):\n    \"\"\"ancho(y) para y de 0 a h; devuelve (Wel, Wpl, λ, yG, yP).\"\"\"\n    y = (np.arange(n) + 0.5) * h / n\n    dA = ancho(y) * h / n\n    A = dA.sum(); yG = (y*dA).sum()/A\n    I = ((y - yG)**2 * dA).sum()\n    yP = y[np.searchsorted(np.cumsum(dA), A/2)]          # fibra neutra plástica\n    Wel = I / max(yG, h - yG)\n    Wpl = (np.abs(y - yP) * dA).sum()\n    return Wel, Wpl, Wpl/Wel, yG, yP\n\nD = 250.0\nsecciones = {\n    \"rectangular 100×200\": (lambda y: np.full_like(y, 100.0), 200),\n    \"circular Ø250\": (lambda y: 2*np.sqrt(np.maximum(0, (D/2)**2 - (y - D/2)**2)), D),\n    \"triangular 200×250\": (lambda y: 200*(1 - y/250), 250),\n    \"rombo 200×250\": (lambda y: 200*(1 - np.abs(y - 125)/125), 250),\n    \"doble T 150×300\": (lambda y: np.where((y &lt; 10.7) | (y &gt; 300 - 10.7), 150, 7.1), 300),\n    \"T 200×300\": (lambda y: np.where(y &gt; 280, 200, 10), 300),\n}\nprint(f\"\\n{'sección':22s} {'Wel (cm³)':&gt;10s} {'Wpl (cm³)':&gt;10s} {'λ':&gt;7s} {'yG (mm)':&gt;8s} {'yP (mm)':&gt;8s}\")\nfor nombre, (f, h) in secciones.items():\n    Wel, Wpl, lam, yG, yP = propiedades(f, h)\n    print(f\"{nombre:22s} {Wel/1e3:10.1f} {Wpl/1e3:10.1f} {lam:7.3f} {yG:8.1f} {yP:8.1f}\")\nprint(f\"\\ncircular, valor exacto 16/(3π) = {16/(3*np.pi):.4f}\")\n\nMe  = b*c**2*sigma_f/6\nMp  = b*c**2*sigma_f/4\nλ   = 3/2\nMep/Mp = 1 - c_1**2/(3*c**2)\n\nsección                 Wel (cm³)  Wpl (cm³)       λ  yG (mm)  yP (mm)\nrectangular 100×200         666.7     1000.0   1.500    100.0    100.0\ncircular Ø250              1534.0     2604.2   1.698    125.0    125.0\ntriangular 200×250          520.8     1220.4   2.343     83.3     73.2\nrombo 200×250               520.8     1041.7   2.000    125.0    125.0\ndoble T 150×300             533.1      601.9   1.129    150.0    150.0\nT 200×300                   243.1      430.2   1.770    228.2    283.0\n\ncircular, valor exacto 16/(3π) = 1.6977",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#cuestionario-resuelto",
+    "href": "tema2.html#cuestionario-resuelto",
+    "title": "Tema 2. Flexión pura",
+    "section": "Cuestionario resuelto",
+    "text": "Cuestionario resuelto\n1. Calcula \\(M_e\\), \\(M_p\\) y \\(\\lambda\\) de una sección rectangular de 100 × 200 mm de acero S275.\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(W_{el} = bc^2/6 = 100 \\cdot 200^2/6 = 666\\,667\\) mm³ y \\(M_e = 275 \\cdot 666\\,667 = 183{,}3 \\cdot 10^6\\) N·mm \\(= 183{,}3\\) kN·m.\n\\(W_{pl} = bc^2/4 = 1\\,000\\,000\\) mm³ y \\(M_p = 275\\) kN·m. \\(\\lambda = 275/183{,}3 = 1{,}5\\).\n\n\n\n2. ¿Qué momento actúa sobre esa sección cuando el núcleo elástico mide la mitad del canto? ¿Y con qué curvatura?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nCon \\(c_1/c = 1/2\\): \\(M_{ep} = M_p[1 - \\tfrac13 \\cdot \\tfrac14] = \\tfrac{11}{12}M_p = 252{,}1\\) kN·m \\(= 1{,}375\\,M_e\\). La curvatura es \\(\\chi = \\chi_e \\cdot c/c_1 = 2\\chi_e\\), y (2.13) da lo mismo: \\(1{,}5 - 0{,}5/4 = 1{,}375\\) ✓.\n\n\n\n3. ¿Por qué la doble T tiene un coeficiente de forma menor que la rectangular?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque casi toda su área está en las alas, lejos de la fibra neutra, y ya trabaja a una tensión cercana a \\(\\sigma_f\\) cuando se alcanza \\(M_e\\). Al plastificar, solo gana lo que aporta el alma, que es poco. En la rectangular, en cambio, mucho material cerca de la fibra neutra trabaja muy por debajo de \\(\\sigma_f\\) en régimen elástico.\n\n\n\n4. En una sección en T con el ala de 200 × 20 mm y el alma de 10 × 280 mm, ¿dónde está la fibra neutra plástica?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nÁrea del ala: 4000 mm². Área del alma: 2800 mm². Total: 6800 mm²; la mitad, 3400 mm². Como el alma solo tiene 2800 mm², la fibra neutra plástica corta el ala: \\(2800 + 200\\,(y_P - 280) = 3400\\), así que \\(y_P = 283\\) mm desde la fibra inferior: 3 mm por encima del arranque del ala, dentro de ella. El centro de gravedad está en \\(y_G = (2800 \\cdot 140 + 4000 \\cdot 290)/6800 = 228{,}2\\) mm: la fibra neutra sube 55 mm al plastificar.\n\n\n\n5. ¿Por qué en las secciones disimétricas la fibra neutra se desplaza durante la plastificación?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque la fibra neutra la fija la igualdad de volúmenes de tracciones y compresiones. En régimen elástico eso equivale a igualar momentos estáticos (pasa por G, (2.7)); en régimen plástico, a igualar áreas (2.9). En una sección disimétrica las dos líneas son distintas y, durante el periodo elastoplástico, la fibra neutra pasa de una a otra.\n\n\n\n6. ¿Qué curvatura hace falta en una sección rectangular para alcanzar el 99 % de \\(M_p\\)?\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(M/M_e = 0{,}99 \\cdot 1{,}5 = 1{,}485 = 1{,}5 - 0{,}5(\\chi_e/\\chi)^2\\), de donde \\((\\chi_e/\\chi)^2 = 0{,}03\\) y \\(\\chi = 5{,}77\\,\\chi_e\\). La plastificación completa solo se alcanza en el límite de curvatura infinita.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#ejercicios-con-datos-aleatorios",
+    "href": "tema2.html#ejercicios-con-datos-aleatorios",
+    "title": "Tema 2. Flexión pura",
+    "section": "Ejercicios con datos aleatorios",
+    "text": "Ejercicios con datos aleatorios\nCada vez que pulses el botón se genera una sección en T nueva (ala arriba). La resolución a mano se contrasta con el motor numérico de los interactivos (✓ o ✗).\n\nviewof semilla = botonContador(\"🎲 Generar nuevos datos\")\n\n\n\n\n\n\n\n{\n  semilla;\n  const e = ejercicioT();\n  return html`&lt;div class=\"ejercicio\"&gt;\n  &lt;p&gt;Una sección en T tiene un ala de ${e.B} × ${e.tf} mm y un canto total de ${e.h} mm, con alma de ${e.tw} mm de espesor. El acero tiene σ&lt;sub&gt;f&lt;/sub&gt; = ${e.fy} MPa. Calcula el momento elástico, el momento plástico y el coeficiente de forma para un flector que comprime el ala.&lt;/p&gt;\n  ${plegable(\"Ver resolución paso a paso\",\n    html`&lt;p&gt;&lt;b&gt;1. Centro de gravedad&lt;/b&gt; (desde la fibra inferior). Alma: ${nc(e.Aw, 0)} mm² con su centro a ${nc((e.h - e.tf) / 2, 1)} mm; ala: ${nc(e.Af, 0)} mm² a ${nc(e.h - e.tf / 2, 1)} mm.&lt;/p&gt;`,\n    tex.block`y_G = \\frac{${nt(e.Aw, 0)}\\cdot${nt((e.h - e.tf) / 2, 1)} + ${nt(e.Af, 0)}\\cdot${nt(e.h - e.tf / 2, 1)}}{${nt(e.A, 0)}} = ${nt(e.yG, 2)}\\ \\text{mm}`,\n    html`&lt;p&gt;&lt;b&gt;2. Inercia y momento elástico&lt;/b&gt; (Steiner). La fibra más alejada está a ${nc(e.cMax, 2)} mm de G (${e.cMax === e.yG ? \"la inferior\" : \"la superior\"}):&lt;/p&gt;`,\n    tex.block`I = ${nt(e.I / 1e4, 1)}\\ \\text{cm}^4,\\qquad W_{el} = \\frac{I}{c_{\\max}} = ${nt(e.Wel / 1e3, 1)}\\ \\text{cm}^3,\\qquad M_e = \\sigma_f W_{el} = ${nt(kNm(e.Me), 2)}\\ \\text{kN}\\cdot\\text{m}`,\n    html`&lt;p&gt;&lt;b&gt;3. Fibra neutra plástica&lt;/b&gt;: deja ${nc(e.A / 2, 0)} mm² a cada lado. El alma tiene ${nc(e.Aw, 0)} mm², así que la fibra neutra plástica está en ${e.enAlma ? \"el alma\" : \"el ala\"}:&lt;/p&gt;`,\n    e.enAlma ? tex.block`${nt(e.tw, 0)}\\,y_P = ${nt(e.A / 2, 0)} \\;\\Rightarrow\\; y_P = ${nt(e.yP, 2)}\\ \\text{mm}`\n             : tex.block`${nt(e.Aw, 0)} + ${nt(e.B, 0)}\\,(y_P - ${nt(e.h - e.tf, 0)}) = ${nt(e.A / 2, 0)} \\;\\Rightarrow\\; y_P = ${nt(e.yP, 2)}\\ \\text{mm}`,\n    html`&lt;p&gt;&lt;b&gt;4. Momento plástico&lt;/b&gt;: suma de los momentos estáticos de las dos mitades respecto a la fibra neutra plástica (2.10):&lt;/p&gt;`,\n    tex.block`W_{pl} = ${nt(e.Wpl / 1e3, 1)}\\ \\text{cm}^3,\\qquad M_p = \\sigma_f W_{pl} = ${nt(kNm(e.Mp), 2)}\\ \\text{kN}\\cdot\\text{m},\\qquad \\lambda = \\frac{M_p}{M_e} = ${nt(e.lambda, 3)}`,\n    html`&lt;p&gt;Comprobación con la integración numérica del motor (área, G, inercia, fibra neutra plástica y W&lt;sub&gt;pl&lt;/sub&gt;) ${ok(e.ok)}. Puedes ver el proceso en el interactivo 1 eligiendo una sección en T.&lt;/p&gt;`)}\n  &lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#test-de-autoevaluación",
+    "href": "tema2.html#test-de-autoevaluación",
+    "title": "Tema 2. Flexión pura",
+    "section": "Test de autoevaluación",
+    "text": "Test de autoevaluación\n\ntest = crearTest(6)\n\n\n\n\n\n\n\ntest.pregunta(1, \"En flexión pura, el momento elástico Me es el que…\",\n  [\"plastifica toda la sección\", \"plastifica la fibra más alejada de la fibra neutra\", \"anula la tensión en la fibra neutra\", \"produce una curvatura infinita\"], 1,\n  \"Es el inicio de la plastificación (2.3), (2.8).\")\n\n\n\n\n\n\n\ntest.pregunta(2, \"El momento plástico de una sección simétrica vale…\",\n  [\"σf · I/(c/2)\", \"2σf · me, con me el momento estático de media sección\", \"σf · Ω · c\", \"1,5 σf W para cualquier sección\"], 1,\n  \"Mp = 2σf me = σf Wpl (2.4).\")\n\n\n\n\n\n\n\ntest.pregunta(3, \"La fibra neutra plástica de una sección disimétrica…\",\n  [\"pasa por el centro de gravedad\", \"divide la sección en dos partes de igual área\", \"coincide con la fibra más alejada\", \"divide la sección en dos partes de igual inercia\"], 1,\n  \"Igualdad de volúmenes con |σ| = σf → igualdad de áreas (2.9).\")\n\n\n\n\n\n\n\ntest.pregunta(4, \"El coeficiente de forma de la sección rectangular es…\",\n  [\"1,15\", \"1,5\", \"1,7\", \"2,0\"], 1,\n  \"Wpl/Wel = (bc²/4)/(bc²/6) = 1,5.\")\n\n\n\n\n\n\n\ntest.pregunta(5, \"¿Qué sección tiene el menor coeficiente de forma?\",\n  [\"triangular\", \"circular maciza\", \"rectangular\", \"doble T\"], 3,\n  \"En la doble T casi todo el material está en las alas: λ ≈ 1,1–1,2.\")\n\n\n\n\n\n\n\ntest.pregunta(6, \"En la curva momento-curvatura de una sección rectangular, al crecer χ…\",\n  [\"M crece linealmente sin límite\", \"M tiende asintóticamente a Mp = 1,5 Me\", \"M alcanza Mp en χ = 1,5 χe\", \"M disminuye tras Me\"], 1,\n  \"M/Me = 1,5 − 0,5(χe/χ)² (2.13): Mp es el límite de curvatura infinita.\")\n\n\n\n\n\n\n\ntest.marcador()",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema2.html#para-saber-más",
+    "href": "tema2.html#para-saber-más",
+    "title": "Tema 2. Flexión pura",
+    "section": "Para saber más",
+    "text": "Para saber más\nEl cálculo de \\(M_p\\) como par de las resultantes de las dos mitades de igual área está explicado con ejemplos en Gavin (2015). La curva momento-curvatura de la sección rectangular y los coeficientes de forma habituales están en el tema 6 de la UPV/EHU y en Rus (2008).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 2. Flexión pura"
+    ]
+  },
+  {
+    "objectID": "tema4.html",
+    "href": "tema4.html",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "",
+    "text": "import {plegable, crearTest, botonContador} from \"./ojs/comun.js\"\nimport {nc, nt, np, kNm, kN, ok} from \"./ojs/formato.js\"\nimport {COLOR, dibujoEstado} from \"./ojs/dibujo.js\"\nimport {rectangular, enT, dobleT, circular, cajon, propiedades, estado, momentoPlasticoReducido, curvaInteraccionPlastica, momentoElasticoConAxil, ACERO} from \"./ojs/secciones.js\"\nimport {ejercicioCompuesta} from \"./ojs/ejercicios.js\"\nSECCIONES4 = ({\n  \"Rectangular 200×300\": () =&gt; rectangular(200, 300),\n  \"Doble T 150×300 (tipo IPE 300)\": () =&gt; dobleT(150, 300, 10.7, 7.1),\n  \"En T 200×300 (ala arriba)\": () =&gt; enT(200, 300, 20, 10),\n  \"Cajón 200×300, e = 12\": () =&gt; cajon(200, 300, 12),\n  \"Circular Ø300\": () =&gt; circular(300)\n})",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#fundamentos",
+    "href": "tema4.html#fundamentos",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "4.1 Fundamentos",
+    "text": "4.1 Fundamentos\nUna rebanada está sometida a flexión compuesta cuando las fuerzas que actúan sobre cada cara equivalen a un momento en un plano que contiene a la directriz y a una fuerza normal contenida en ese plano. Hay dos casos:\n\nMomento y axil: solo aparecen tensiones normales. Es el caso que se desarrolla en este tema.\nMomento, axil y cortante: aparecen también tensiones tangenciales y se combinan con la tensión de comparación del Tema 3.\n\nSi la resultante de las tensiones normales es una fuerza \\(R\\) que no pasa por el centro de gravedad \\(G\\) sino a una excentricidad \\(h\\), se puede trasladar a \\(G\\) añadiendo un momento. El sistema equivalente es:\n\n\\[\nN = R, \\qquad M = N\\,h\n\\tag{4.1}\n\\]\n\nLas tensiones elásticas son la suma de las del axil y las del flector (aquí sí vale superponer, porque la sección es elástica):\n\\[\n\\sigma = \\frac{N}{\\Omega} \\pm \\frac{M\\,y}{I}\n\\tag{4.2}\n\\]\n\nCondicionantes\n\nLa fibra neutra, tanto en el periodo elástico como en el plástico, se obtiene de las condiciones de equilibrio de la rebanada. En general no pasa por el centro de gravedad.\nSi el axil y el flector crecen a la vez y de forma proporcional, las fibras más alejadas de la fibra neutra son las primeras en plastificar.\nCon carga proporcional, la excentricidad no cambia durante todo el proceso:\n\n\n\\[\n\\frac{M_e}{N_e} = \\frac{M_{ep}}{N_{ep}} = \\frac{M_p}{N_p} = h\n\\tag{4.3}\n\\]",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#estados-tensionales-en-el-periodo-elástico",
+    "href": "tema4.html#estados-tensionales-en-el-periodo-elástico",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "4.2 Estados tensionales en el periodo elástico",
+    "text": "4.2 Estados tensionales en el periodo elástico\nEn este apartado los axiles de compresión y las tensiones de compresión se toman en valor absoluto, como en las diapositivas. Sea un axil de compresión \\(N\\) aplicado a una distancia \\(h\\) de \\(G\\) hacia la fibra superior (fibra 1). Llamamos \\(v_1\\) y \\(v_2\\) a las distancias de \\(G\\) a las fibras superior e inferior. La tensión en cada fibra extrema es la suma de la del axil y la del flector \\(M = N h\\):\n\n\\[\n\\sigma_1 = \\frac{N}{\\Omega} + \\frac{N\\,h\\,v_1}{I} \\;\\;(\\text{compresión}), \\qquad\n\\sigma_2 = \\frac{N}{\\Omega} - \\frac{N\\,h\\,v_2}{I}\n\\tag{4.4}\n\\]\n\nEl signo de \\(\\sigma_2\\) decide el caso:\n\nCompresión simple (\\(h = 0\\)): \\(\\sigma = N/\\Omega\\) en toda la sección (Tema 1).\nCompresión compuesta (\\(\\sigma_2 &gt; 0\\)): toda la sección está comprimida y la fibra neutra cae fuera de la sección. La tracción compuesta es igual, con los signos cambiados.\nFibra neutra en el borde (\\(\\sigma_2 = 0\\)): la fibra 2 tiene tensión nula, \\(\\dfrac{N}{\\Omega} = \\dfrac{N h v_2}{I}\\).\nFlexión compuesta (\\(\\sigma_2 &lt; 0\\)): la fibra neutra corta la sección; hay una zona comprimida y otra traccionada.\n\nLa posición de la fibra neutra se obtiene anulando (4.2). Medida desde \\(G\\), hacia el lado contrario a la carga:\n\n\\[\ny_n = \\frac{i^2}{h}, \\qquad i^2 = \\frac{I}{\\Omega}\n\\tag{4.5}\n\\]\n\ndonde \\(i\\) es el radio de giro de la sección. Cuanto más excéntrica es la carga, más se acerca la fibra neutra a \\(G\\); con carga centrada, se va al infinito.\n\nNúcleo central\nEl núcleo central es la zona de la sección en la que, si se aplica una fuerza normal, toda la sección queda comprimida (o traccionada). Si el punto de aplicación de la resultante está dentro del núcleo, la sección trabaja en compresión (o tracción) compuesta.\nSu contorno se obtiene con la condición 3 anterior. Si la fibra neutra es una recta tangente a la sección a una distancia \\(y_o\\) de \\(G\\), el punto de aplicación correspondiente está, en el lado opuesto, a:\n\n\\[\ny_N = -\\frac{I_x}{\\Omega}\\cdot\\frac{1}{y_o}, \\qquad x_N = -\\frac{I_y}{\\Omega}\\cdot\\frac{1}{x_o}\n\\tag{4.6}\n\\]\n\ndonde los momentos de inercia se toman respecto a los ejes baricéntricos y las distancias, con su signo. Recorriendo todas las tangentes al contorno se obtiene el núcleo:\n\nRectángulo \\(b \\times c\\): un rombo de semidiagonales \\(c/6\\) y \\(b/6\\) (la «regla del tercio central»).\nCírculo de diámetro \\(D\\): un círculo de diámetro \\(D/4\\).\nDoble T: un rombo alargado, más ancho en el sentido del alma que el del rectángulo de las mismas dimensiones exteriores, porque \\(i^2\\) es mayor.\n\n\n\nInteractivo 1 · Núcleo central de la sección rectangular\n\n\nviewof nucleo = Inputs.form({\n  b: Inputs.range([100, 400], {step: 10, value: 200, label: \"b (mm)\"}),\n  c: Inputs.range([100, 500], {step: 10, value: 300, label: \"c (mm)\"}),\n  ex: Inputs.range([-0.5, 0.5], {step: 0.01, value: 0.08, label: tex`e_x/b`}),\n  ey: Inputs.range([-0.5, 0.5], {step: 0.01, value: 0.12, label: tex`e_y/c`})\n})\n\n\n\n\n\n\n\n{\n  const {b, c} = nucleo, ex = nucleo.ex * b, ey = nucleo.ey * c;\n  const A = b * c, Ix = b * c ** 3 / 12, Iy = c * b ** 3 / 12;\n  // tensiones en las cuatro esquinas (compresión positiva) con N = 1\n  const sig = (x, y) =&gt; 1 / A + (ex * x) / Iy + (ey * y) / Ix;\n  const esquinas = [[-b / 2, -c / 2], [b / 2, -c / 2], [b / 2, c / 2], [-b / 2, c / 2]];\n  const sMin = Math.min(...esquinas.map(([x, y]) =&gt; sig(x, y)));\n  const dentro = Math.abs(ex) / (b / 6) + Math.abs(ey) / (c / 6) &lt;= 1 + 1e-9;\n  const W = 420, H = 380, esc = Math.min(300 / b, 320 / c);\n  const X = (x) =&gt; W / 2 + x * esc, Y = (y) =&gt; H / 2 - y * esc;\n  // fibra neutra: 1/A + ex x/Iy + ey y/Ix = 0\n  let fn = \"\";\n  if (Math.abs(ex) + Math.abs(ey) &gt; 1e-9) {\n    const pts = [];\n    for (const x of [-b, b]) if (Math.abs(ey) &gt; 1e-12) pts.push([x, -(1 / A + ex * x / Iy) * Ix / ey]);\n    if (Math.abs(ey) &lt; 1e-12) { const x0 = -Iy / (A * ex); pts.push([x0, -c], [x0, c]); }\n    fn = `&lt;line x1=\"${X(pts[0][0])}\" y1=\"${Y(pts[0][1])}\" x2=\"${X(pts[1][0])}\" y2=\"${Y(pts[1][1])}\" stroke=\"${COLOR.acento}\" stroke-width=\"2\" stroke-dasharray=\"7 4\"/&gt;`;\n  }\n  const s = `&lt;svg viewBox=\"0 0 ${W} ${H}\" width=\"100%\" style=\"max-width:${W}px\" font-family=\"Source Sans 3, sans-serif\" font-size=\"12\"&gt;\n    &lt;defs&gt;&lt;clipPath id=\"marco\"&gt;&lt;rect width=\"${W}\" height=\"${H}\"/&gt;&lt;/clipPath&gt;&lt;/defs&gt;\n    &lt;rect width=\"${W}\" height=\"${H}\" fill=\"#fff\"/&gt;\n    &lt;rect x=\"${X(-b / 2)}\" y=\"${Y(c / 2)}\" width=\"${b * esc}\" height=\"${c * esc}\" fill=\"${COLOR.elast}\" stroke=\"${COLOR.linea}\" stroke-width=\"1.5\"/&gt;\n    &lt;polygon points=\"${X(0)},${Y(c / 6)} ${X(b / 6)},${Y(0)} ${X(0)},${Y(-c / 6)} ${X(-b / 6)},${Y(0)}\" fill=\"${COLOR.compClaro}\" stroke=\"${COLOR.comp}\" stroke-width=\"1.5\"/&gt;\n    &lt;line x1=\"${X(-b / 2) - 15}\" x2=\"${X(b / 2) + 15}\" y1=\"${Y(0)}\" y2=\"${Y(0)}\" stroke=\"${COLOR.suave}\" stroke-dasharray=\"2 3\"/&gt;\n    &lt;line y1=\"${Y(-c / 2) + 15}\" y2=\"${Y(c / 2) - 15}\" x1=\"${X(0)}\" x2=\"${X(0)}\" stroke=\"${COLOR.suave}\" stroke-dasharray=\"2 3\"/&gt;\n    &lt;g clip-path=\"url(#marco)\"&gt;${fn}&lt;/g&gt;\n    &lt;circle cx=\"${X(ex)}\" cy=\"${Y(ey)}\" r=\"6\" fill=\"${dentro ? \"#1b7a3a\" : COLOR.trac}\"/&gt;\n    &lt;text x=\"${X(ex) + 9}\" y=\"${Y(ey) - 7}\" fill=\"${COLOR.linea}\" font-weight=\"600\"&gt;N&lt;/text&gt;\n    &lt;text x=\"${X(b / 6) + 4}\" y=\"${Y(0) - 4}\" fill=\"${COLOR.comp}\"&gt;núcleo&lt;/text&gt;\n    &lt;text x=\"10\" y=\"${H - 10}\" fill=\"${COLOR.acento}\"&gt;— — fibra neutra&lt;/text&gt;&lt;/svg&gt;`;\n  return html`&lt;div style=\"display:flex;flex-wrap:wrap;gap:1rem;align-items:center\"&gt;${html([s])}\n  &lt;div&gt;&lt;p&gt;Semidiagonales del núcleo: c/6 = ${nc(c / 6, 1)} mm y b/6 = ${nc(b / 6, 1)} mm.&lt;/p&gt;\n  &lt;p&gt;Tensión mínima en las esquinas (compresión positiva): &lt;b&gt;${nc(sMin * A, 3)}·N/Ω&lt;/b&gt;${sMin &lt; -1e-12 ? \", es decir, una esquina está traccionada\" : \"\"}.&lt;/p&gt;\n  &lt;p&gt;&lt;span class=\"fase fase-${dentro ? \"elastica\" : \"plastica\"}\"&gt;${dentro ? \"dentro del núcleo: toda la sección comprimida\" : \"fuera del núcleo: aparecen tracciones\"}&lt;/span&gt;&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;Con el axil sobre el contorno del núcleo, la fibra neutra toca una esquina o un lado de la sección.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#periodo-elástico-con-plastificación-incipiente",
+    "href": "tema4.html#periodo-elástico-con-plastificación-incipiente",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "4.3 Periodo elástico con plastificación incipiente",
+    "text": "4.3 Periodo elástico con plastificación incipiente\nEl planteamiento general, válido para cualquier sección, usa las condiciones de equilibrio respecto a la fibra neutra. Sean \\(c_1\\) el canto comprimido y \\(c_2\\) el traccionado, \\(a\\) la distancia de la fibra comprimida a \\(G\\), y la fibra 1 justo en \\(\\sigma_f\\) (inicio de la plastificación):\n\nLey de tensiones: en la zona comprimida \\(\\sigma_y = \\dfrac{y}{c_1}\\,\\sigma_f\\); en la traccionada, la misma recta prolongada.\nEquilibrio de fuerzas: \\(N_e = \\text{Vol. compresiones} - \\text{Vol. tracciones}\\). Integrando:\n\n\n\\[\nN_e = \\frac{\\sigma_f}{c_1}\\left(m_{e,\\text{sup}} - m_{e,\\text{inf}}\\right)\n\\tag{4.7}\n\\]\n\n\nEquilibrio de momentos respecto a la fibra neutra. El axil, trasladado a \\(G\\), está a \\(c_1 - a\\) de ella:\n\n\n\\[\nM_e + N_e\\,(c_1 - a) = \\frac{\\sigma_f}{c_1}\\,I_n\n\\tag{4.8}\n\\]\n\n\nAdemás, \\(M_e = N_e\\,h\\) y la condición geométrica \\(c = c_1 + c_2\\).\n\nAquí \\(m_e\\) son los momentos estáticos de las partes comprimida y traccionada, e \\(I_n\\) el momento de inercia de toda la sección, ambos respecto a la fibra neutra. Estas ecuaciones dan la posición de la fibra neutra y \\(N_e\\). Para una sección cualquiera, el resultado coincide con el que se obtiene de forma directa con (4.4) igualando la mayor tensión a \\(\\sigma_f\\):\n\n\\[\nN_e = \\frac{\\sigma_f}{\\dfrac{1}{\\Omega} + \\dfrac{h\\,v_1}{I}}\n\\tag{4.9}\n\\]\n\nsi manda la fibra comprimida, que es lo habitual con un axil de compresión. En secciones muy disimétricas con mucha excentricidad puede mandar la fibra traccionada; entonces el denominador es \\(\\tfrac{h v_2}{I} - \\tfrac1\\Omega\\).",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#periodo-plástico",
+    "href": "tema4.html#periodo-plástico",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "4.4 Periodo plástico",
+    "text": "4.4 Periodo plástico\nEn el agotamiento toda la sección está a \\(\\pm\\sigma_f\\): compresión por encima de la fibra neutra plástica (a \\(c_1'\\) de la fibra superior) y tracción por debajo.\n\nEquilibrio de fuerzas: \\(\\sigma_y = \\sigma_f\\) constante, así que\n\n\n\\[\nN_p = \\sigma_f\\,\\big(A_{\\text{sup}} - A_{\\text{inf}}\\big)\n\\tag{4.10}\n\\]\n\ncon \\(A_{\\text{sup}}\\) y \\(A_{\\text{inf}}\\) las áreas comprimida y traccionada. A diferencia de la flexión pura (2.9), ahora no son iguales: la diferencia de áreas resiste el axil. - Equilibrio de momentos respecto a la fibra neutra:\n\n\\[\nM_p + N_p\\,(c_1' - a) = \\sigma_f\\,\\big(m_{e,\\text{sup}} + m_{e,\\text{inf}}\\big)\n\\tag{4.11}\n\\]\n\n\nCon \\(M_p = N_p\\,h\\) y \\(c = c_1' + c_2'\\) se obtienen la posición de la fibra neutra y \\(N_p\\).\n\n\nDiagrama de interacción\nSi se recorren todas las posiciones de la fibra neutra plástica, (4.10) y (4.11) dan todos los pares \\((N, M)\\) que agotan la sección: la curva de interacción plástica. En la sección rectangular se obtiene una parábola (Caprani 2010; Rus Carlborg 2008):\n\n\\[\n\\frac{M}{M_p} + \\left(\\frac{N}{N_p}\\right)^2 = 1\n\\tag{4.12}\n\\]\n\ndonde \\(M_p = \\sigma_f bc^2/4\\) es el momento plástico sin axil y \\(N_p = \\sigma_f bc\\) el axil plástico. En una doble T el axil lo toma primero el alma, que aporta poco al momento. Por eso el momento plástico apenas baja con axiles pequeños: se puede tomar \\(M_{pr} = M_p\\) si \\(N \\le 0{,}15\\,N_p\\) y \\(M_{pr} \\approx 1{,}18\\,M_p\\,(1 - N/N_p)\\) en otro caso (Caprani 2010).\nLa curva de inicio de plastificación es la de (4.4) con la fibra pésima a \\(\\sigma_f\\): dos rectas, \\(|N|/N_p + M/M_e = 1\\) en una sección simétrica. Entre las dos curvas está la zona elastoplástica.\n\n\n\n\n\n\nDesarrollo: la parábola de interacción de la sección rectangular\n\n\n\n\n\nSea \\(z\\) la distancia de la fibra neutra plástica a \\(G\\) (hacia abajo). La zona comprimida mide \\(c/2 + z\\) y la traccionada \\(c/2 - z\\). Con (4.10):\n\\[\nN = \\sigma_f\\,b\\,\\big[(c/2 + z) - (c/2 - z)\\big] = 2\\sigma_f\\,b\\,z \\quad\\Rightarrow\\quad \\frac{N}{N_p} = \\frac{2z}{c}\n\\]\nEl momento respecto a \\(G\\) lo da solo la parte simétrica de las dos zonas, de canto \\(c/2 - z\\) a cada lado (la franja central de canto \\(2z\\) está toda comprimida y su resultante pasa por \\(G\\)):\n\\[\nM = \\sigma_f\\,b\\left(\\frac{c}{2} - z\\right)\\left(\\frac{c}{2} + z\\right) = \\sigma_f\\,b\\left(\\frac{c^2}{4} - z^2\\right)\n\\quad\\Rightarrow\\quad \\frac{M}{M_p} = 1 - \\left(\\frac{2z}{c}\\right)^2 = 1 - \\left(\\frac{N}{N_p}\\right)^2\n\\]",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#periodo-elastoplástico",
+    "href": "tema4.html#periodo-elastoplástico",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "4.5 Periodo elastoplástico",
+    "text": "4.5 Periodo elastoplástico\nEntre la primera plastificación y el agotamiento, la sección tiene zonas plásticas y un núcleo elástico. Según dónde esté la fibra neutra, las diapositivas distinguen varios tipos. En todos se plantean las mismas tres condiciones: equilibrio de fuerzas, equilibrio de momentos respecto a la fibra neutra con \\(M_{ep} = N_{ep}\\,h\\), y la condición geométrica.\nTipo 1. Fibra neutra en un borde o fuera de la sección (compresión compuesta). Toda la sección está comprimida: una zona elástica triangular de canto \\(c_0\\) junto a la fibra neutra y una zona plástica hasta la fibra más comprimida.\n\n\\[\nN_{ep} = \\sigma_f\\left(\\frac{m_e^{\\text{elást}}}{c_0} + A^{\\text{plást}}\\right), \\qquad\nM_{ep} + N_{ep}\\,y_G = \\sigma_f\\left(\\frac{I_n}{c_0} + m_e^{\\text{plást}}\\right)\n\\tag{4.13}\n\\]\n\nTipo 2. Fibra neutra dentro, solo plastifica la zona comprimida. La tracción sigue siendo elástica, con la misma recta de pendiente \\(\\sigma_f/c_2\\) que el tramo elástico comprimido:\n\n\\[\nN_{ep} = \\frac{\\sigma_f}{c_2}\\left(m_{e,\\text{sup}}^{\\text{elást}} - m_{e,\\text{inf}}^{\\text{elást}}\\right) + \\sigma_f\\,A^{\\text{plást}}, \\qquad\nM_{ep} + N_{ep}\\,(c_1 + c_2 - a) = \\sigma_f\\,m_e^{\\text{plást}} + \\sigma_f\\,\\frac{I_n}{c_2}\n\\tag{4.14}\n\\]\n\nCaso general. Plastifican las dos zonas (flexión compuesta). Un núcleo elástico de semicanto \\(a_0\\) a cada lado de la fibra neutra, y plastificación hasta \\(a_1\\) (compresión) y \\(a_2\\) (tracción):\n\n\\[\n\\begin{aligned}\nN_{ep} &= \\sigma_f\\left[\\left(\\frac{m_{e,\\text{sup}}^{\\text{elást}}}{a_0} + A_{\\text{sup}}\\right) - \\left(\\frac{m_{e,\\text{inf}}^{\\text{elást}}}{a_0} + A_{\\text{inf}}\\right)\\right]\\\\\nM_{ep} + N_{ep}\\,(a_1 - a) &= \\sigma_f\\,\\big(m_{e,\\text{sup}} + m_{e,\\text{inf}}\\big) + \\sigma_f\\,\\frac{I_n}{a_0}, \\qquad c = a_1 + a_2\n\\end{aligned}\n\\tag{4.15}\n\\]\n\nEn todos, \\(m_e\\) e \\(I_n\\) se refieren a la fibra neutra y a la zona indicada (elástica o plástica). Son sistemas no lineales: en la práctica se resuelven por tanteo sobre la posición de la fibra neutra o numéricamente, como hace el interactivo 2.\n\nCorrecciones. En las diapositivas de flexión compuesta, la condición geométrica del periodo elastoplástico aparecía como \\(a = a_1 + a_2\\). Debe ser \\(c = a_1 + a_2\\), el canto, porque \\(a\\) es la distancia de la fibra comprimida a \\(G\\). Además, el tema de compresión compuesta y el de flexión compuesta llevaban el mismo número (1.5); aquí se han reunido en un solo tema.\n\n\n\nInteractivo 2 · Axil excéntrico: de la primera plastificación al agotamiento\n\n\nviewof fc = Inputs.form({\n  tipo: Inputs.select(Object.keys(SECCIONES4), {label: \"Sección\"}),\n  h: Inputs.range([0, 3], {step: 0.01, value: 0.25, label: \"h/c (excentricidad)\"}),\n  f: Inputs.range([0, 1], {step: 0.005, value: 0.9, label: tex`\\lambda/\\lambda_p`})\n})\n\n\n\n\n\n\n\n{\n  const sec = SECCIONES4[fc.tipo](), mat = ACERO, p = propiedades(sec);\n  const Np = mat.fy * p.A, Mp0 = mat.fy * p.Wpl;\n  const h = fc.h * sec.h;\n  // carga de referencia: N = −1 (compresión) con M = h (comprime la fibra superior)\n  // factor de colapso: bisección sobre la curva de interacción\n  const Mres = (t) =&gt; momentoPlasticoReducido(sec, mat.fy, -t, p).M - t * h;\n  let a = 0, b = Np * (1 - 1e-9);\n  for (let i = 0; i &lt; 90; i++) { const m = (a + b) / 2; if (Mres(m) &gt; 0) a = m; else b = m; }\n  const Npc = (a + b) / 2;                          // |N| de colapso con esa excentricidad\n  // primera plastificación: fibras extremas con (4.4)\n  const s1 = 1 / p.A + h * p.cSup / p.I, s2 = h * p.cInf / p.I - 1 / p.A;\n  const Nec = mat.fy / Math.max(s1, s2);\n  const N = -fc.f * Npc * (fc.f &gt;= 1 ? 0.9999 : 1), M = -N * h;\n  const est = estado(sec, mat, M, N, p);\n  const fase = est.fase.normalize(\"NFD\").replace(/[̀-ͯ]/g, \"\");\n  // diagrama de interacción\n  const plast = curvaInteraccionPlastica(sec, mat.fy, 120, p).map((q) =&gt; ({n: -q.N / Np, m: q.M / Mp0, curva: \"agotamiento plástico\"}));\n  const elas = d3.range(-1, 1.0001, 0.01).map((n) =&gt; ({n, m: momentoElasticoConAxil(mat.fy, -n * Np, p) / Mp0, curva: \"inicio de plastificación\"}));\n  const recta = [{n: 0, m: 0}, {n: Npc / Np, m: Npc * h / Mp0}];\n  const fig = Plot.plot({\n    width: 360, height: 300, marginLeft: 45,\n    x: {label: \"|N|/Np (compresión →)\", domain: [-1.05, 1.05]}, y: {label: \"M/Mp\", domain: [0, 1.1]},\n    color: {legend: true, range: [COLOR.comp, COLOR.trac]},\n    marks: [Plot.ruleX([0]), Plot.ruleY([0]),\n      Plot.line(plast, {x: \"n\", y: \"m\", stroke: \"curva\", strokeWidth: 2.2}),\n      Plot.line(elas, {x: \"n\", y: \"m\", stroke: \"curva\", strokeWidth: 1.6}),\n      Plot.line(recta, {x: \"n\", y: \"m\", stroke: COLOR.suave, strokeDasharray: \"4 3\"}),\n      Plot.dot([{n: -N / Np, m: M / Mp0}], {x: \"n\", y: \"m\", r: 6, fill: COLOR.linea})]\n  });\n  const caso = est.yn === null ? \"\" : (est.yn &lt; 0 || est.yn &gt; sec.h) ? \"fibra neutra fuera de la sección (compresión compuesta)\" : \"fibra neutra dentro de la sección (flexión compuesta)\";\n  return html`&lt;div&gt;${html([dibujoEstado(sec, est, mat)])}\n  &lt;div style=\"display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start\"&gt;${fig}\n  &lt;table class=\"tabla-res\"&gt;\n  &lt;tr&gt;&lt;th&gt;Excentricidad h&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(h, 1)} mm ${h &lt;= p.nucleoSup + 1e-9 ? \"(dentro del núcleo)\" : \"(fuera del núcleo)\"}&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Límite superior del núcleo&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(p.nucleoSup, 1)} mm&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;N&lt;sub&gt;e&lt;/sub&gt; (primera plastificación)&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(kN(Nec), 1)} kN&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;N&lt;sub&gt;p&lt;/sub&gt; (agotamiento con esta h)&lt;/th&gt;&lt;td class=\"num\"&gt;&lt;b&gt;${nc(kN(Npc), 1)} kN&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Reserva N&lt;sub&gt;p&lt;/sub&gt;/N&lt;sub&gt;e&lt;/sub&gt;&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(Npc / Nec, 3)}&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;N actual / M actual&lt;/th&gt;&lt;td class=\"num\"&gt;${nc(kN(-N), 1)} kN / ${nc(kNm(M), 2)} kN·m&lt;/td&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;th&gt;Fibra neutra desde abajo&lt;/th&gt;&lt;td class=\"num\"&gt;${est.yn === null ? \"—\" : nc(est.yn, 1) + \" mm\"}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;\n  &lt;p&gt;&lt;span class=\"fase fase-${fase}\"&gt;${est.fase}&lt;/span&gt; ${caso}&lt;/p&gt;\n  &lt;p class=\"nota-fuente\"&gt;El punto recorre la recta de excentricidad constante (4.3). Con h = 0 se recupera la compresión simple: N&lt;sub&gt;e&lt;/sub&gt; = N&lt;sub&gt;p&lt;/sub&gt;.&lt;/p&gt;&lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#cálculo-con-código",
+    "href": "tema4.html#cálculo-con-código",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "Cálculo con código",
+    "text": "Cálculo con código\n\nimport numpy as np\nimport sympy as sp\nimport matplotlib.pyplot as plt\n\n# --- Parábola de interacción de la sección rectangular -------------------\nb, c, z, sf = sp.symbols(\"b c z sigma_f\", positive=True)\nN = 2*sf*b*z\nM = sf*b*(c**2/4 - z**2)\nNp, Mp = sf*b*c, sf*b*c**2/4\nprint(\"M/Mp + (N/Np)² =\", sp.simplify(M/Mp + (N/Np)**2))\n\n# --- Ejemplo: rectangular 200×300, S275, axil de compresión con h = 75 mm -----\nbb, cc, fy, h = 200.0, 300.0, 275.0, 75.0\nA, I = bb*cc, bb*cc**3/12\nNpl, Mpl = fy*A, fy*bb*cc**2/4\nNe = fy/(1/A + h*(cc/2)/I)                       # (4.9)\n# colapso: λh·N/Mp + (N/Np)² = 1 → ecuación de segundo grado en N\na2, a1 = 1/Npl**2, h/Mpl\nNpc = (-a1 + np.sqrt(a1**2 + 4*a2))/(2*a2)\nprint(f\"núcleo: c/6 = {cc/6:.1f} mm; h = {h:.0f} mm → {'dentro' if h &lt;= cc/6 else 'fuera'}\")\nprint(f\"fibra neutra elástica a i²/h = {I/A/h:.1f} mm de G\")\nprint(f\"Ne = {Ne/1e3:.1f} kN, Np(h) = {Npc/1e3:.1f} kN, reserva = {Npc/Ne:.3f}\")\n\n# --- Diagramas de interacción de una rectangular y una doble T ------------------\ndef interaccion(ancho, hh, n=4000):\n    y = (np.arange(n) + 0.5)*hh/n\n    dA = ancho(y)*hh/n\n    A = dA.sum(); yG = (y*dA).sum()/A\n    out = []\n    for yn in np.linspace(0, hh, 200):\n        s = np.where(y &gt; yn, -1.0, 1.0)              # compresión arriba\n        out.append((-(s*dA).sum()/A, (-(s*(y - yG))*dA).sum()))\n    out = np.array(out)\n    return out[:, 0], out[:, 1]/out[:, 1].max()\n\nfig, ax = plt.subplots(figsize=(6, 3.8))\nfor nombre, f, hh in [(\"rectangular\", lambda y: np.full_like(y, 200.0), 300),\n                      (\"doble T 150×300\", lambda y: np.where((y &lt; 10.7) | (y &gt; 289.3), 150, 7.1), 300)]:\n    n, m = interaccion(f, hh)\n    ax.plot(n, m, lw=2, label=nombre)\nnn = np.linspace(-1, 1, 200)\nax.plot(nn, 1 - nn**2, \"k--\", lw=1, label=\"1 − (N/Np)²\")\nax.set_xlabel(\"N/Np (compresión &gt; 0)\"); ax.set_ylabel(\"M/Mp\"); ax.grid(alpha=.3); ax.legend()\nplt.show()\n\nM/Mp + (N/Np)² = 1\nnúcleo: c/6 = 50.0 mm; h = 75 mm → fuera\nfibra neutra elástica a i²/h = 100.0 mm de G\nNe = 6600.0 kN, Np(h) = 10197.6 kN, reserva = 1.545",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#cuestionario-resuelto",
+    "href": "tema4.html#cuestionario-resuelto",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "Cuestionario resuelto",
+    "text": "Cuestionario resuelto\n1. Un pilar de 200 × 300 mm recibe un axil de compresión de 600 kN con una excentricidad de 40 mm según el canto. ¿Está toda la sección comprimida?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nEl núcleo central llega hasta \\(c/6 = 50\\) mm. Como \\(h = 40 &lt; 50\\) mm, la carga está dentro del núcleo y toda la sección está comprimida. Con (4.4): \\(\\sigma_{1,2} = 600\\,000/60\\,000 \\pm 600\\,000 \\cdot 40 \\cdot 150/(4{,}5 \\cdot 10^8) = 10 \\pm 8\\) MPa, es decir, 18 y 2 MPa, ambas de compresión.\n\n\n\n2. ¿Dónde está la fibra neutra elástica en el caso anterior?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nCon (4.5): \\(i^2 = I/\\Omega = 4{,}5 \\cdot 10^8/60\\,000 = 7500\\) mm² e \\(y_n = 7500/40 = 187{,}5\\) mm desde \\(G\\), en el lado opuesto a la carga. Está 37,5 mm por debajo de la fibra inferior, fuera de la sección ✓.\n\n\n\n3. ¿Cuánto vale el núcleo central de una sección circular de 400 mm de diámetro?\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\\(i^2 = I/\\Omega = (\\pi D^4/64)/(\\pi D^2/4) = D^2/16\\). Para la tangente a \\(y_o = D/2\\): \\(y_N = i^2/y_o = D/8 = 50\\) mm. El núcleo es un círculo de radio 50 mm (diámetro \\(D/4\\)).\n\n\n\n4. En una sección rectangular, ¿cuánto se reduce el momento plástico con un axil del 50 % del axil plástico?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nCon (4.12): \\(M/M_p = 1 - 0{,}5^2 = 0{,}75\\). Un 25 %.\n\n\n\n5. ¿Por qué en una doble T un axil pequeño apenas reduce el momento plástico?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nPorque la fibra neutra plástica se desplaza dentro del alma: la diferencia de áreas que resiste el axil sale del alma, que aporta poco al momento. Las alas, que dan casi todo el \\(M_p\\), siguen igual. Solo cuando la fibra neutra llega al ala el momento cae deprisa.\n\n\n\n6. Con carga proporcional, ¿qué relación hay entre los momentos y los axiles de las fases elástica, elastoplástica y plástica?\n\n\n\n\n\n\nSolución\n\n\n\n\n\nSu cociente es siempre la excentricidad: \\(M_e/N_e = M_{ep}/N_{ep} = M_p/N_p = h\\) (4.3). En el diagrama de interacción, la carga recorre una recta que pasa por el origen.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#ejercicios-con-datos-aleatorios",
+    "href": "tema4.html#ejercicios-con-datos-aleatorios",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "Ejercicios con datos aleatorios",
+    "text": "Ejercicios con datos aleatorios\nCada vez que pulses el botón se genera un pilar rectangular con un axil de compresión excéntrico. El agotamiento calculado con la parábola (4.12) se contrasta con el motor numérico (✓ o ✗).\n\nviewof semilla = botonContador(\"🎲 Generar nuevos datos\")\n\n\n\n\n\n\n\n{\n  semilla;\n  const e = ejercicioCompuesta();\n  const N = -e.N;\n  return html`&lt;div class=\"ejercicio\"&gt;\n  &lt;p&gt;Una sección rectangular de ${e.b} × ${e.h} mm de acero con σ&lt;sub&gt;f&lt;/sub&gt; = ${e.fy} MPa recibe un axil de compresión N = ${nc(kN(N), 0)} kN con una excentricidad de ${e.e} mm según el canto. Calcula:&lt;/p&gt;\n  &lt;ol type=\"a\"&gt;&lt;li&gt;las tensiones elásticas en las fibras extremas y si la carga está dentro del núcleo central;&lt;/li&gt;\n  &lt;li&gt;la posición de la fibra neutra elástica;&lt;/li&gt;\n  &lt;li&gt;el factor de carga de primera plastificación y el de agotamiento.&lt;/li&gt;&lt;/ol&gt;\n  ${plegable(\"Ver resolución paso a paso\",\n    html`&lt;p&gt;&lt;b&gt;a)&lt;/b&gt; Ω = ${nc(e.A, 0)} mm², W = bc²/6 = ${nc(e.W / 1e3, 1)} cm³ y M = N·h = ${nc(kNm(e.M), 2)} kN·m. Con (4.4), en valor absoluto y compresión positiva:&lt;/p&gt;`,\n    tex.block`\\sigma_1 = \\frac{N}{\\Omega} + \\frac{M}{W} = ${nt(-e.sSup, 2)}\\ \\text{MPa},\\qquad \\sigma_2 = \\frac{N}{\\Omega} - \\frac{M}{W} = ${nt(-e.sInf, 2)}\\ \\text{MPa}`,\n    html`&lt;p&gt;El núcleo llega a c/6 = ${nc(e.h / 6, 1)} mm: la carga está &lt;b&gt;${e.dentroNucleo ? \"dentro\" : \"fuera\"}&lt;/b&gt; del núcleo y ${e.dentroNucleo ? \"toda la sección está comprimida\" : \"la fibra inferior está traccionada\"}.&lt;/p&gt;`,\n    html`&lt;p&gt;&lt;b&gt;b)&lt;/b&gt; Con (4.5), i² = I/Ω = c²/12 = ${nc(e.h ** 2 / 12, 1)} mm²:&lt;/p&gt;`,\n    tex.block`y_n = \\frac{i^2}{h} = ${nt(-e.ynG, 1)}\\ \\text{mm por debajo de } G\\ (${e.dentroNucleo ? \"fuera de la sección\" : \"dentro de la sección\"})`,\n    html`&lt;p&gt;&lt;b&gt;c)&lt;/b&gt; Primera plastificación en la fibra 1: λ&lt;sub&gt;e&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;/σ&lt;sub&gt;1&lt;/sub&gt; = &lt;b&gt;${nc(e.lambdaE, 3)}&lt;/b&gt;. Agotamiento con (4.12), con N&lt;sub&gt;p&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;bc = ${nc(kN(e.Np), 0)} kN y M&lt;sub&gt;p&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;bc²/4 = ${nc(kNm(e.Mp), 1)} kN·m:&lt;/p&gt;`,\n    tex.block`\\lambda\\,\\frac{M}{M_p} + \\left(\\lambda\\,\\frac{N}{N_p}\\right)^2 = 1 \\;\\Rightarrow\\; ${nt((N / e.Np) ** 2, 4)}\\,\\lambda^2 + ${nt(e.M / e.Mp, 4)}\\,\\lambda - 1 = 0 \\;\\Rightarrow\\; \\lambda_p = ${nt(e.lambdaP, 3)}`,\n    html`&lt;p&gt;Reserva λ&lt;sub&gt;p&lt;/sub&gt;/λ&lt;sub&gt;e&lt;/sub&gt; = ${nc(e.lambdaP / e.lambdaE, 3)}. Comprobación con el motor numérico (momento plástico reducido para λ&lt;sub&gt;p&lt;/sub&gt;·N) ${ok(e.ok)}&lt;/p&gt;`)}\n  &lt;/div&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#test-de-autoevaluación",
+    "href": "tema4.html#test-de-autoevaluación",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "Test de autoevaluación",
+    "text": "Test de autoevaluación\n\ntest = crearTest(6)\n\n\n\n\n\n\n\ntest.pregunta(1, \"Si el axil está aplicado dentro del núcleo central…\",\n  [\"la fibra neutra corta la sección\", \"toda la sección está comprimida (o traccionada)\", \"la sección está en flexión pura\", \"la sección ya ha plastificado\"], 1,\n  \"Es la definición del núcleo central.\")\n\n\n\n\n\n\n\ntest.pregunta(2, \"El núcleo central de una sección rectangular b × c es…\",\n  [\"un rectángulo b/3 × c/3\", \"un rombo de semidiagonales b/6 y c/6\", \"un círculo de radio c/6\", \"un rombo de semidiagonales b/3 y c/3\"], 1,\n  \"Regla del tercio central: el rombo ocupa el tercio central de cada eje.\")\n\n\n\n\n\n\n\ntest.pregunta(3, \"Con carga proporcional, el cociente M/N durante todo el proceso…\",\n  [\"crece\", \"decrece\", \"es constante e igual a la excentricidad h\", \"es nulo\"], 2,\n  \"Me/Ne = Mep/Nep = Mp/Np = h (4.3).\")\n\n\n\n\n\n\n\ntest.pregunta(4, \"En el periodo plástico con axil, la fibra neutra…\",\n  [\"divide la sección en dos áreas iguales\", \"deja más área en el lado comprimido, en una cantidad N/σf\", \"pasa por G\", \"está siempre fuera de la sección\"], 1,\n  \"Np = σf (Asup − Ainf) (4.10): la diferencia de áreas resiste el axil.\")\n\n\n\n\n\n\n\ntest.pregunta(5, \"La curva de interacción plástica de la sección rectangular es…\",\n  [\"M/Mp + N/Np = 1\", \"M/Mp + (N/Np)² = 1\", \"(M/Mp)² + N/Np = 1\", \"(M/Mp)² + (N/Np)² = 1\"], 1,\n  \"Es la parábola (4.12).\")\n\n\n\n\n\n\n\ntest.pregunta(6, \"La fibra neutra elástica de un axil excéntrico está, medida desde G, a…\",\n  [\"h\", \"i²/h, en el lado opuesto a la carga\", \"h/i²\", \"c/6\"], 1,\n  \"yn = i²/h (4.5).\")\n\n\n\n\n\n\n\ntest.marcador()",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "tema4.html#para-saber-más",
+    "href": "tema4.html#para-saber-más",
+    "title": "Tema 4. Flexión y compresión compuestas",
+    "section": "Para saber más",
+    "text": "Para saber más\nLa interacción entre axil y flector en secciones rectangulares y en doble T, con la aproximación para perfiles laminados, está en los apuntes de análisis plástico de Caprani (2010). Rus (2008) trata la reducción del momento plástico por el axil en el apartado de generalizaciones de la rótula plástica.",
+    "crumbs": [
+      "Inicio",
+      "Temas",
+      "Tema 4. Flexión y compresión compuestas"
+    ]
+  },
+  {
+    "objectID": "prontuario.html",
+    "href": "prontuario.html",
+    "title": "Prontuario",
+    "section": "",
+    "text": "import {nc, kNm, kN} from \"./ojs/formato.js\"\nimport {COLOR, dibujoSeccion} from \"./ojs/dibujo.js\"\nimport {rectangular, enT, enTinvertida, dobleT, dobleTdisimetrica, cajon, circular, tubo, triangular, rombo, apilada, propiedades, curvaInteraccionPlastica, momentoElasticoConAxil} from \"./ojs/secciones.js\"\nLos números entre paréntesis remiten a las ecuaciones de cada tema. Convenio: \\(\\sigma_f\\) tensión de fluencia, \\(\\Omega\\) área, \\(I\\) inercia respecto a la fibra neutra elástica, \\(c\\) canto.",
+    "crumbs": [
+      "Inicio",
+      "Prontuario"
+    ]
+  },
+  {
+    "objectID": "prontuario.html#calculadora-de-secciones",
+    "href": "prontuario.html#calculadora-de-secciones",
+    "title": "Prontuario",
+    "section": "Calculadora de secciones",
+    "text": "Calculadora de secciones\n\n\nPropiedades elásticas y plásticas de una sección\n\n\nFORMAS = ({\n  \"Rectangular\": {dims: \"b, h\", ej: \"100, 200\", f: (d) =&gt; rectangular(...d)},\n  \"En T (ala arriba)\": {dims: \"B, h, tf, tw\", ej: \"200, 300, 20, 10\", f: (d) =&gt; enT(...d)},\n  \"En T invertida\": {dims: \"B, h, tf, tw\", ej: \"200, 300, 20, 10\", f: (d) =&gt; enTinvertida(...d)},\n  \"Doble T\": {dims: \"B, h, tf, tw\", ej: \"150, 300, 10.7, 7.1\", f: (d) =&gt; dobleT(...d)},\n  \"Doble T disimétrica\": {dims: \"B sup, tf sup, B inf, tf inf, h, tw\", ej: \"200, 20, 100, 12, 300, 8\", f: (d) =&gt; dobleTdisimetrica(...d)},\n  \"Cajón\": {dims: \"B, H, t\", ej: \"200, 300, 12\", f: (d) =&gt; cajon(...d)},\n  \"Circular\": {dims: \"D\", ej: \"250\", f: (d) =&gt; circular(...d)},\n  \"Tubo circular\": {dims: \"D, t\", ej: \"250, 10\", f: (d) =&gt; tubo(...d)},\n  \"Triangular (vértice arriba)\": {dims: \"b, h\", ej: \"200, 250\", f: (d) =&gt; triangular(...d)},\n  \"Rombo\": {dims: \"b, h\", ej: \"200, 250\", f: (d) =&gt; rombo(...d)},\n  \"Rectángulos apilados (de abajo arriba)\": {dims: \"b1×h1; b2×h2; …\", ej: \"300×20; 10×260; 150×20\", f: (d) =&gt; apilada(d)}\n})\nviewof forma = Inputs.select(Object.keys(FORMAS), {label: \"Forma\"})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof dimsTexto = Inputs.text({label: `Dimensiones (mm): ${FORMAS[forma].dims}`, value: FORMAS[forma].ej, width: 320, submit: \"Calcular\"})\nviewof fyCalc = Inputs.select([235, 275, 355, 460], {value: 275, label: \"σf (MPa)\"})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  let sec, error = null;\n  try {\n    if (forma.startsWith(\"Rectángulos\")) {\n      const rects = dimsTexto.split(\";\").map((t) =&gt; t.split(/[×x*]/i).map((v) =&gt; parseFloat(v.replace(\",\", \".\"))));\n      if (!rects.length || rects.some((r) =&gt; r.length !== 2 || r.some((v) =&gt; !(v &gt; 0)))) throw new Error(\"Escribe cada rectángulo como b×h y sepáralos con punto y coma.\");\n      sec = FORMAS[forma].f(rects);\n    } else {\n      const d = dimsTexto.split(/[,;\\s]+/).filter(Boolean).map((v) =&gt; parseFloat(v));\n      const n = FORMAS[forma].dims.split(\",\").length;\n      if (d.length !== n || d.some((v) =&gt; !(v &gt; 0))) throw new Error(`Hacen falta ${n} valores positivos: ${FORMAS[forma].dims}.`);\n      sec = FORMAS[forma].f(d);\n      if (sec.capas.some((c) =&gt; c.y1 &lt; c.y0 || c.b0 &lt; 0 || c.b1 &lt; 0)) throw new Error(\"Las dimensiones no son coherentes (por ejemplo, espesores mayores que el canto).\");\n    }\n  } catch (e) { error = e.message; }\n  if (error) return html`&lt;p style=\"color:${COLOR.trac}\"&gt;${error}&lt;/p&gt;`;\n  const p = propiedades(sec), fy = fyCalc;\n  const Np = fy * p.A, Mp = fy * p.Wpl, Me = fy * p.Wel;\n  const plast = curvaInteraccionPlastica(sec, fy, 120, p).map((q) =&gt; ({n: q.N / Np, m: q.M / Mp, curva: \"agotamiento plástico\"}));\n  const elas = d3.range(-1, 1.0001, 0.01).map((n) =&gt; ({n, m: momentoElasticoConAxil(fy, n * Np, p) / Mp, curva: \"inicio de plastificación\"}));\n  const fig = Plot.plot({width: 340, height: 260, marginLeft: 45,\n    x: {label: \"N/Np (tracción +)\"}, y: {label: \"M/Mp\", domain: [0, 1.08]}, color: {legend: true, range: [COLOR.comp, COLOR.trac]},\n    marks: [Plot.ruleX([0]), Plot.ruleY([0]), Plot.line(plast, {x: \"n\", y: \"m\", stroke: \"curva\", strokeWidth: 2}), Plot.line(elas, {x: \"n\", y: \"m\", stroke: \"curva\", strokeWidth: 1.5})]});\n  const fila = (t, v) =&gt; html`&lt;tr&gt;&lt;th&gt;${t}&lt;/th&gt;&lt;td class=\"num\"&gt;${v}&lt;/td&gt;&lt;/tr&gt;`;\n  return html`&lt;div style=\"display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start\"&gt;${html([dibujoSeccion(sec, p, {ancho: 320, alto: 300})])}\n  &lt;table class=\"tabla-res\"&gt;\n  ${fila(\"Área Ω\", nc(p.A, 1) + \" mm²\")}\n  ${fila(\"Centro de gravedad (desde abajo)\", nc(p.yG, 2) + \" mm\")}\n  ${fila(\"Inercia I\", nc(p.I / 1e4, 2) + \" cm⁴\")}\n  ${fila(\"Módulo elástico W&lt;sub&gt;el&lt;/sub&gt; = I/c&lt;sub&gt;máx&lt;/sub&gt;\", nc(p.Wel / 1e3, 2) + \" cm³\")}\n  ${fila(\"Fibra neutra plástica (desde abajo)\", nc(p.yP, 2) + \" mm\")}\n  ${fila(\"Módulo plástico W&lt;sub&gt;pl&lt;/sub&gt;\", nc(p.Wpl / 1e3, 2) + \" cm³\")}\n  ${fila(\"Coeficiente de forma λ\", \"&lt;b&gt;\" + nc(p.lambda, 3) + \"&lt;/b&gt;\")}\n  ${fila(\"Núcleo central (hacia arriba / hacia abajo de G)\", nc(p.nucleoSup, 1) + \" / \" + nc(p.nucleoInf, 1) + \" mm\")}\n  ${fila(\"M&lt;sub&gt;e&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;W&lt;sub&gt;el&lt;/sub&gt;\", nc(kNm(Me), 2) + \" kN·m\")}\n  ${fila(\"M&lt;sub&gt;p&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;W&lt;sub&gt;pl&lt;/sub&gt;\", \"&lt;b&gt;\" + nc(kNm(Mp), 2) + \" kN·m&lt;/b&gt;\")}\n  ${fila(\"N&lt;sub&gt;p&lt;/sub&gt; = σ&lt;sub&gt;f&lt;/sub&gt;Ω\", nc(kN(Np), 1) + \" kN\")}\n  ${fila(\"Q&lt;sub&gt;p&lt;/sub&gt; (rectangular: σ&lt;sub&gt;f&lt;/sub&gt;Ω/√3)\", sec.tipo === \"rectangular\" ? nc(kN(Np / Math.sqrt(3)), 1) + \" kN\" : \"—\")}\n  &lt;/table&gt;${fig}&lt;/div&gt;\n  &lt;p class=\"nota-fuente\"&gt;Flexión según el eje horizontal, con el momento positivo comprimiendo la fibra superior. Las secciones circulares se integran con capas trapeciales (error menor que 0,01 %).&lt;/p&gt;`;\n}",
+    "crumbs": [
+      "Inicio",
+      "Prontuario"
+    ]
+  },
+  {
+    "objectID": "prontuario.html#tracción-y-compresión-simples-tema-1",
+    "href": "prontuario.html#tracción-y-compresión-simples-tema-1",
+    "title": "Prontuario",
+    "section": "Tracción y compresión simples (Tema 1)",
+    "text": "Tracción y compresión simples (Tema 1)\n\n\n\n\n\n\n\nConcepto\nFórmula\n\n\n\n\nTensión\n\\(\\sigma = N/\\Omega\\) (1.1)\n\n\nAxil plástico\n\\(N_p = \\sigma_f\\,\\Omega\\) (1.2); \\(N_e = N_p\\), sin reserva de sección\n\n\nCelosía de tres barras: primera plastificación\n\\(P_f = \\sigma_f A\\,(1 + 2\\cos^3\\alpha)\\) (1.6)\n\n\nCelosía de tres barras: colapso\n\\(P_p = \\sigma_f A\\,(1 + 2\\cos\\alpha)\\) (1.8)",
+    "crumbs": [
+      "Inicio",
+      "Prontuario"
+    ]
+  },
+  {
+    "objectID": "prontuario.html#flexión-pura-tema-2",
+    "href": "prontuario.html#flexión-pura-tema-2",
+    "title": "Prontuario",
+    "section": "Flexión pura (Tema 2)",
+    "text": "Flexión pura (Tema 2)\n\n\n\n\n\n\n\n\nConcepto\nSección simétrica\nSección disimétrica\n\n\n\n\nFibra neutra elástica\npor \\(G\\)\npor \\(G\\) (\\(m_{e,\\text{sup}} = m_{e,\\text{inf}}\\)) (2.7)\n\n\nMomento elástico\n\\(M_e = \\dfrac{2\\sigma_f}{c}\\,I = \\sigma_f W_{el}\\) (2.3)\n\\(M_e = \\dfrac{\\sigma_f\\,I}{c_{\\max}}\\) (2.8)\n\n\nFibra neutra plástica\npor \\(G\\)\ndivide el área en dos mitades (2.9)\n\n\nMomento plástico\n\\(M_p = 2\\sigma_f\\,m_e\\) (2.4)\n\\(M_p = \\sigma_f\\,(m_{e,\\text{sup}} + m_{e,\\text{inf}})\\) (2.10)\n\n\nMomento elastoplástico\n\\(M_{ep} = 2\\sigma_f\\left(\\dfrac{I}{c_1} + m_e\\right)\\) (2.5)\n\\(M_{ep} = \\sigma_f\\left(\\dfrac{I^{\\text{el}}}{a_0} + m^{\\text{pl}}_{e,\\text{sup}} + m^{\\text{pl}}_{e,\\text{inf}}\\right)\\) (2.12)\n\n\nCoeficiente de forma\n\\(\\lambda = M_p/M_e = W_{pl}/W_{el}\\) (2.6)\n\n\n\n\nRectangular \\(b \\times c\\): \\(M_e = \\sigma_f\\,bc^2/6\\), \\(M_p = \\sigma_f\\,bc^2/4\\), \\(\\lambda = 1{,}5\\), \\(M/M_e = 1{,}5 - 0{,}5\\,(\\chi_e/\\chi)^2\\) (2.13). Circular: \\(\\lambda = 16/3\\pi \\approx 1{,}70\\). Doble T: \\(\\lambda \\approx 1{,}10\\)–\\(1{,}20\\). Triangular: \\(\\lambda = 2{,}34\\). Rombo: \\(\\lambda = 2\\).",
+    "crumbs": [
+      "Inicio",
+      "Prontuario"
+    ]
+  },
+  {
+    "objectID": "prontuario.html#flexión-simple-tema-3",
+    "href": "prontuario.html#flexión-simple-tema-3",
+    "title": "Prontuario",
+    "section": "Flexión simple (Tema 3)",
+    "text": "Flexión simple (Tema 3)\n\n\n\n\n\n\n\nConcepto\nFórmula\n\n\n\n\nTensión de comparación\n\\(\\sigma_{co} = \\sqrt{\\sigma^2 + k\\,\\tau^2} \\le \\sigma_f\\), Von Mises \\(k = 3\\) (3.2)\n\n\nInicio de la plastificación (rectangular)\nen la fibra extrema si \\(\\sigma_{\\max}^2 &gt; 3\\tau_{\\max}^2\\); en la neutra si \\(\\sigma_{\\max}^2 &lt; 3\\tau_{\\max}^2\\)\n\n\nCortante plástico (rectangular)\n\\(Q_p = \\sigma_f\\,bc/\\sqrt3\\)\n\n\nInteracción M–Q (rectangular, Von Mises)\n\\(M_{pr}/M_p = 1 - \\tfrac34\\,(Q/Q_p)^2\\), \\(Q/Q_p \\le 2/3\\) (3.4)\n\n\nEurocódigo 3 (doble T)\nsin reducción si \\(Q \\le 0{,}5\\,Q_{pl}\\); si no, \\(\\rho = (2Q/Q_{pl} - 1)^2\\) y \\(M_V = (W_{pl} - \\rho A_w^2/4t_w)\\,\\sigma_f\\) (3.5)",
+    "crumbs": [
+      "Inicio",
+      "Prontuario"
+    ]
+  },
+  {
+    "objectID": "prontuario.html#flexión-y-compresión-compuestas-tema-4",
+    "href": "prontuario.html#flexión-y-compresión-compuestas-tema-4",
+    "title": "Prontuario",
+    "section": "Flexión y compresión compuestas (Tema 4)",
+    "text": "Flexión y compresión compuestas (Tema 4)\n\n\n\n\n\n\n\nConcepto\nFórmula\n\n\n\n\nSistema equivalente\n\\(N = R\\), \\(M = N\\,h\\) (4.1); \\(M/N = h\\) constante (4.3)\n\n\nTensiones elásticas extremas\n\\(\\sigma_{1,2} = \\dfrac{N}{\\Omega} \\pm \\dfrac{N h\\,v_{1,2}}{I}\\) (4.4)\n\n\nFibra neutra elástica\n\\(y_n = i^2/h\\), \\(i^2 = I/\\Omega\\) (4.5)\n\n\nNúcleo central\n\\(y_N = -\\dfrac{I_x}{\\Omega\\,y_o}\\) (4.6); rectángulo: rombo \\(c/6\\), \\(b/6\\); círculo: \\(D/8\\)\n\n\nPrimera plastificación\n\\(N_e = \\sigma_f\\Big/\\left(\\dfrac1\\Omega + \\dfrac{h\\,v_1}{I}\\right)\\) (4.9)\n\n\nPeriodo plástico\n\\(N_p = \\sigma_f\\,(A_{\\text{sup}} - A_{\\text{inf}})\\) (4.10); \\(M_p + N_p(c_1' - a) = \\sigma_f(m_{e,\\text{sup}} + m_{e,\\text{inf}})\\) (4.11)\n\n\nInteracción plástica (rectangular)\n\\(M/M_p + (N/N_p)^2 = 1\\) (4.12)\n\n\nInteracción plástica (doble T, aprox.)\n\\(M_{pr} = M_p\\) si \\(N \\le 0{,}15N_p\\); \\(M_{pr} \\approx 1{,}18\\,M_p(1 - N/N_p)\\) si no",
+    "crumbs": [
+      "Inicio",
+      "Prontuario"
+    ]
+  },
+  {
+    "objectID": "prontuario.html#vigas-tema-5",
+    "href": "prontuario.html#vigas-tema-5",
+    "title": "Prontuario",
+    "section": "Vigas (Tema 5)",
+    "text": "Vigas (Tema 5)\n\n\n\n\n\n\n\nConcepto\nFórmula\n\n\n\n\nCoeficiente de carga\n\\(\\nu_c = P_p/P_e\\) (5.1); \\(= \\lambda\\) en vigas isostáticas\n\n\nRótulas del mecanismo\n\\(\\text{nrc} = h + 1\\)\n\n\nPosibles mecanismos\n\\(\\binom{\\text{nrp}}{\\text{nrc}}\\) (5.2)\n\n\nTrabajos virtuales\n\\(\\sum M_p\\,\\theta_i = \\sum P_i\\,\\rho_i\\) (5.3)\n\n\nBiapoyada\n\\(P_p = M_p L/(ab)\\); \\(p_p = 8M_p/L^2\\)\n\n\nEmpotrada-apoyada\n\\(P_p = M_p(2L - a)/(ab)\\); \\(p_p = 11{,}66\\,M_p/L^2\\), rótula a \\(0{,}586L\\) del empotramiento\n\n\nBiempotrada\n\\(P_p = 2M_p L/(ab)\\); \\(p_p = 16M_p/L^2\\)\n\n\nMénsula\n\\(P_p = M_p/a\\); \\(p_p = 2M_p/L^2\\)\n\n\nVano de viga continua\n\\(p_p = 2\\left(\\sqrt{M_1 + M_s} + \\sqrt{M_s + M_2}\\right)^2/L^2\\) (5.4)",
+    "crumbs": [
+      "Inicio",
+      "Prontuario"
+    ]
+  }
+]

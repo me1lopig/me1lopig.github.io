@@ -1,0 +1,404 @@
+---
+title: "Tema 1. Tracción y compresión simples"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+description: "Sección sometida a esfuerzo axil, carga de plastificación y redistribución de esfuerzos en una celosía hiperestática de tres barras."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador} from "./ojs/comun.js"
+import {nc, nt, np, kN, ok} from "./ojs/formato.js"
+import {COLOR, dibujoEstado, dibujoTresBarras} from "./ojs/dibujo.js"
+import {rectangular, dobleT, circular, enT, propiedades, estado, ACERO} from "./ojs/secciones.js"
+import {tresBarras, ejercicioTresBarras} from "./ojs/ejercicios.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+Cómo se agota una sección sometida solo a esfuerzo axil y por qué, en ese caso, la sección no tiene reserva plástica. Y, sobre todo, cómo una **estructura hiperestática** de barras sí la tiene: al plastificar una barra, la carga se redistribuye hacia las demás y el colapso llega más tarde.
+:::
+
+## 1.1 Fundamentos
+
+En este primer caso se estudia el comportamiento de una sección sometida solo a **esfuerzo axil**. Una sección está sometida a esfuerzo axil cuando la resultante de las fuerzas que actúan sobre ella coincide en **dirección** y **posición** con el eje de la pieza, es decir, pasa por el centro de gravedad de la sección.
+
+- El estudio es igual a tracción y a compresión, salvo el signo.
+- **Tracción** positiva (+) y **compresión** negativa (−).
+
+## 1.2 Hipótesis
+
+- No hay diferencia de comportamiento entre tracción y compresión. En los materiales reales no siempre es así; en el acero es una aproximación muy buena.
+- En el tramo elástico se aplica la **ley de Hooke**.
+- Por la hipótesis de Navier, todas las fibras se alargan lo mismo. Con un material homogéneo, **todas las fibras trabajan a la misma tensión**:
+
+::: {.ec-clave}
+$$
+\sigma = \frac{N}{\Omega}
+\tag{1.1}
+$$
+:::
+
+donde $\Omega$ es el área de la sección. A compresión se supone, además, que la pieza no pandea (hipótesis de equilibrio estable de la Introducción). En la práctica eso solo vale para piezas cortas o arriostradas.
+
+## 1.3 Los tres casos posibles
+
+Como todas las fibras tienen la misma tensión, solo pueden darse tres situaciones:
+
+1. **Toda la sección trabaja elásticamente**: $\dfrac{|N|}{\Omega} < \sigma_f$.
+2. **Toda la sección está plastificada**: $\dfrac{|N|}{\Omega} = \sigma_f$. El axil es el **axil plástico**:
+
+   ::: {.ec-clave}
+   $$
+   N_p = \sigma_f\,\Omega
+   \tag{1.2}
+   $$
+   :::
+
+3. **Colapso de la sección**: no se puede alcanzar $\dfrac{|N|}{\Omega} > \sigma_f$. Con el modelo elastoplástico perfecto, la deformación crece sin límite a carga constante. En el material real se produce el endurecimiento y luego la estricción de la sección hasta la rotura.
+
+Lo importante es que **todas las fibras plastifican a la vez**. El axil que produce la primera plastificación y el que agota la sección coinciden: $N_e = N_p$. A diferencia de la flexión (Tema 2), la sección **no tiene reserva plástica**. Su «coeficiente de forma» frente al axil vale 1, sea cual sea su forma.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Sección con esfuerzo axil
+:::
+
+```{ojs}
+//| echo: false
+viewof axil = Inputs.form({
+  tipo: Inputs.select(["Rectangular 100×200", "Doble T 150×300", "Circular Ø200", "En T 200×300"], {label: "Sección"}),
+  n: Inputs.range([-1, 1], {step: 0.01, value: 0.6, label: tex`N/N_p`}),
+  fy: Inputs.select([235, 275, 355], {value: 275, label: tex`\sigma_f\ (\text{MPa})`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const sec = {"Rectangular 100×200": rectangular(100, 200), "Doble T 150×300": dobleT(150, 300, 10.7, 7.1),
+               "Circular Ø200": circular(200), "En T 200×300": enT(200, 300, 20, 10)}[axil.tipo];
+  const mat = {E: ACERO.E, fy: axil.fy};
+  const p = propiedades(sec);
+  const Np = mat.fy * p.A;
+  const N = axil.n * Np * (Math.abs(axil.n) >= 1 ? 0.99999 : 1);
+  const est = estado(sec, mat, 0, N, p);
+  const sig = N / p.A;
+  const fase = Math.abs(axil.n) >= 1 ? "plástica" : "elástica";
+  return html`<div>${html([dibujoEstado(sec, {...est, sigma: () => sig, yn: null, epsSup: sig / mat.E, epsInf: sig / mat.E, yLim: [null, null], fase: "elástica"}, mat)])}
+  <p>Ω = ${nc(p.A, 0)} mm² · N<sub>p</sub> = σ<sub>f</sub>Ω = <b>${nc(kN(Np), 1)} kN</b> · N = ${nc(kN(axil.n * Np), 1)} kN · σ = N/Ω = <b>${nc(axil.n * mat.fy, 1)} MPa</b>
+  · <span class="fase fase-${fase === "plástica" ? "plastica" : "elastica"}">${fase === "plástica" ? "sección plastificada" : "elástica"}</span></p>
+  <p class="nota-fuente">Todas las fibras tienen la misma tensión: la sección pasa directamente de elástica a plastificada, sin fase elastoplástica.</p></div>`;
+}
+```
+:::
+
+## 1.4 La reserva plástica está en la estructura: celosía de tres barras
+
+Si una sección con axil no tiene reserva, ¿dónde está la ventaja del cálculo plástico en las estructuras de barras articuladas? En el **hiperestatismo**. Un ejemplo clásico lo muestra muy bien [@ehu_tema6].
+
+Tres barras iguales, de sección $A$ y del mismo acero, cuelgan de un techo y se unen en un nudo donde actúa una carga vertical $P$. La barra central (1) es vertical y de longitud $L$. Las dos laterales (2) forman un ángulo $\alpha$ con ella, así que su longitud es $L/\cos\alpha$. La estructura es **una vez hiperestática**: hay tres barras y solo dos ecuaciones de equilibrio en el nudo, de las que una se cumple sola por simetría.
+
+::: {.figura}
+```{ojs}
+//| echo: false
+html([dibujoTresBarras(40, {plast: [false, false]})])
+```
+Figura 1.1. Celosía simétrica de tres barras. La barra central (1) es más corta y más rígida que las laterales (2).
+:::
+
+### Fase elástica
+
+**Equilibrio** del nudo (vertical):
+
+$$
+N_1 + 2N_2\cos\alpha = P
+\tag{1.3}
+$$
+
+**Compatibilidad**: si el nudo baja $\delta$, la barra central se alarga $\delta$ y cada lateral se alarga la proyección de $\delta$ sobre su eje, $\delta\cos\alpha$:
+
+$$
+N_1 = \frac{EA}{L}\,\delta, \qquad N_2 = \frac{EA}{L/\cos\alpha}\,\delta\cos\alpha = \frac{EA}{L}\,\delta\cos^2\alpha
+\tag{1.4}
+$$
+
+Sustituyendo en (1.3):
+
+::: {.ec-clave}
+$$
+\delta = \frac{P\,L}{EA\,(1 + 2\cos^3\alpha)}, \qquad
+N_1 = \frac{P}{1 + 2\cos^3\alpha}, \qquad
+N_2 = \frac{P\cos^2\alpha}{1 + 2\cos^3\alpha}
+\tag{1.5}
+$$
+:::
+
+Como $\cos^2\alpha < 1$, la barra central es la más cargada y **plastifica primero**, cuando $N_1 = \sigma_f A$:
+
+::: {.ec-clave}
+$$
+P_f = \sigma_f A\,(1 + 2\cos^3\alpha), \qquad \delta_f = \frac{\sigma_f L}{E}
+\tag{1.6}
+$$
+:::
+
+### Fase elastoplástica
+
+A partir de $P_f$ la barra central sigue alargándose con $N_1 = \sigma_f A$ constante. La estructura no colapsa: las laterales siguen siendo elásticas y absorben todo el incremento de carga. Es una estructura **isostática** (dos barras elásticas y una fuerza conocida) con menos rigidez:
+
+$$
+P = \sigma_f A + 2\,\frac{EA}{L}\,\delta\cos^3\alpha
+\tag{1.7}
+$$
+
+### Colapso
+
+El colapso llega cuando también plastifican las laterales, $N_2 = \sigma_f A$. Del equilibrio (1.3):
+
+::: {.ec-clave}
+$$
+P_p = \sigma_f A\,(1 + 2\cos\alpha), \qquad \delta_p = \frac{\sigma_f L}{E\cos^2\alpha}
+\tag{1.8}
+$$
+:::
+
+Para $\alpha = 45°$: $P_f = 1{,}707\,\sigma_f A$ y $P_p = 2{,}414\,\sigma_f A$, un **41 % más** que la carga de primera plastificación.
+
+Este ejemplo resume las ideas del cálculo plástico [@ehu_tema6]:
+
+- Cada plastificación reduce en una unidad el grado de hiperestatismo. El colapso necesita $h + 1$ plastificaciones (aquí, $h = 1$: la central y el par de laterales).
+- Tras cada plastificación hay una **redistribución** de esfuerzos hacia las barras menos cargadas y una **pérdida brusca de rigidez**.
+- $P_p$ sale **solo del equilibrio** (1.3) con todas las barras a $\sigma_f A$. No depende de $E$, de las longitudes ni de imperfecciones o asientos, que sí cambian $P_f$.
+
+::: {.callout-note collapse="true"}
+## Desarrollo: esfuerzos residuales al descargar desde el colapso
+
+Si se carga hasta $P_p$ y se descarga, la descarga es elástica y los esfuerzos que se quitan son los de (1.5) con $P = P_p$. Quedan unos esfuerzos **residuales**:
+
+$$
+N_1^{r} = \sigma_f A - \frac{P_p}{1 + 2\cos^3\alpha}, \qquad
+N_2^{r} = \sigma_f A - \frac{P_p\cos^2\alpha}{1 + 2\cos^3\alpha}
+$$
+
+Están en equilibrio sin carga exterior: $N_1^r + 2N_2^r\cos\alpha = \sigma_f A(1 + 2\cos\alpha) - P_p = 0$. Con $\alpha = 45°$, $N_1^r = -0{,}414\,\sigma_f A$ (compresión) y $N_2^r = +0{,}293\,\sigma_f A$ (tracción). La barra central, que se alargó plásticamente, queda comprimida por las laterales. Si se vuelve a cargar, la estructura se comporta de forma elástica hasta $P_p$: la «carga de primera plastificación» ha subido. Es la idea de la **adaptación** (*shakedown*).
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Redistribución en la celosía de tres barras
+:::
+
+```{ojs}
+//| echo: false
+viewof celosia = Inputs.form({
+  alfa: Inputs.range([20, 70], {step: 1, value: 45, label: "α (°)"}),
+  carga: Inputs.range([0, 1], {step: 0.005, value: 0.5, label: tex`P/P_p`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const mat = {E: 210000, fy: 275}, A = 1000, L = 2000;
+  const r0 = tresBarras(celosia.alfa, A, L, mat, 0);
+  const P = celosia.carga * r0.Pp;
+  const r = tresBarras(celosia.alfa, A, L, mat, P >= r0.Pp ? r0.Pp * (1 - 1e-9) : P);
+  const curva = [{d: 0, P: 0}, {d: r0.df / r0.df, P: r0.Pf / r0.Nf}, {d: r0.dp / r0.df, P: r0.Pp / r0.Nf}, {d: 1.5 * r0.dp / r0.df, P: r0.Pp / r0.Nf}];
+  const fig = Plot.plot({
+    width: 360, height: 250, marginLeft: 50,
+    x: {label: "δ/δf", domain: [0, 1.5 * r0.dp / r0.df]}, y: {label: "P/(σf A)", domain: [0, 3.1]},
+    marks: [Plot.ruleY([0]), Plot.ruleX([0]),
+      Plot.ruleY([r0.Pf / r0.Nf, r0.Pp / r0.Nf], {stroke: COLOR.suave, strokeDasharray: "3 3"}),
+      Plot.line(curva, {x: "d", y: "P", stroke: COLOR.comp, strokeWidth: 2.4}),
+      Plot.dot([{d: Math.min(r.d, 1.5 * r0.dp) / r0.df, P: P / r0.Nf}], {x: "d", y: "P", fill: COLOR.trac, r: 6}),
+      Plot.text([{d: 0.1, P: r0.Pf / r0.Nf}], {x: "d", y: "P", text: () => "Pf", dy: -8, textAnchor: "start"}),
+      Plot.text([{d: 0.1, P: r0.Pp / r0.Nf}], {x: "d", y: "P", text: () => "Pp", dy: -8, textAnchor: "start"})]
+  });
+  const fase = r.fase === "elástica" ? "elastica" : r.fase === "colapso" ? "colapso" : "elastoplastica";
+  return html`<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
+    ${html([dibujoTresBarras(celosia.alfa, {plast: [P >= r0.Pf - 1e-9, P >= r0.Pp * (1 - 1e-6)]})])}${fig}</div>
+    <table class="tabla-res"><tr><th></th><th>Barra 1 (central)</th><th>Barras 2 (laterales)</th></tr>
+    <tr><td>N/(σf A)</td><td class="num">${nc(r.N1 / r0.Nf, 3)}</td><td class="num">${nc(r.N2 / r0.Nf, 3)}</td></tr></table>
+    <p>P<sub>f</sub> = ${nc(r0.Pf / r0.Nf, 3)}·σ<sub>f</sub>A · P<sub>p</sub> = ${nc(r0.Pp / r0.Nf, 3)}·σ<sub>f</sub>A · reserva P<sub>p</sub>/P<sub>f</sub> = <b>${nc(r0.Pp / r0.Pf, 3)}</b>
+    · <span class="fase fase-${fase}">${r.fase}</span></p>
+    <p class="nota-fuente">Las barras plastificadas se dibujan en rojo. Prueba a cerrar el ángulo: con α pequeño las tres barras trabajan casi igual y la reserva desaparece.</p>`;
+}
+```
+:::
+
+::: {.callout-note appearance="simple"}
+## Respecto a las diapositivas originales
+
+Las diapositivas numeraban este tema como «1.2». Aquí se ha numerado como Tema 1 y se le ha añadido el ejemplo de la celosía, que muestra la reserva plástica de origen estructural.
+:::
+
+## Cálculo con código
+
+Resolución simbólica de la celosía con `sympy`:
+
+```{python}
+import sympy as sp
+
+P, A, E, L, sf, a, d = sp.symbols("P A E L sigma_f alpha delta", positive=True)
+c = sp.cos(a)
+
+# Fase elástica: equilibrio (1.3) y compatibilidad (1.4)
+N1 = E*A/L*d
+N2 = E*A/L*d*c**2
+d_el = sp.solve(sp.Eq(N1 + 2*N2*c, P), d)[0]
+print("δ  =", sp.simplify(d_el))
+print("N1 =", sp.simplify(N1.subs(d, d_el)))
+
+# Primera plastificación (barra central) y colapso (las tres barras)
+Pf = sp.solve(sp.Eq(N1.subs(d, d_el), sf*A), P)[0]
+Pp = sf*A + 2*sf*A*c
+print("Pf =", sp.factor(Pf))
+print("Pp =", sp.factor(Pp))
+
+for grados in (30, 45, 60):
+    v = {a: sp.rad(grados)}
+    print(f"α = {grados}°: Pf = {float((Pf/(sf*A)).subs(v)):.3f} σfA, "
+          f"Pp = {float((Pp/(sf*A)).subs(v)):.3f} σfA, Pp/Pf = {float((Pp/Pf).subs(v)):.3f}")
+```
+
+## Cuestionario resuelto
+
+**1.** Una barra de 2000 mm² de acero S275 se somete a tracción. ¿Qué axil la plastifica? ¿Tiene reserva plástica?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$N_p = \sigma_f\Omega = 275 \cdot 2000 = 550\,000$ N $= 550$ kN. No tiene reserva: todas las fibras alcanzan $\sigma_f$ a la vez, así que el axil de primera plastificación y el de agotamiento coinciden.
+:::
+
+**2.** ¿Por qué en la celosía de tres barras plastifica primero la barra central?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque es la más **rígida**: es la más corta y, para un mismo descenso del nudo, se alarga más que las laterales ($\delta$ frente a $\delta\cos\alpha$, repartido en una longitud mayor). Su deformación es $\delta/L$ y la de las laterales $\delta\cos^2\alpha/L$, menor. Con el mismo material, tiene más tensión.
+:::
+
+**3.** Calcula $P_f$ y $P_p$ para $\alpha = 30°$.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$\cos 30° = 0{,}866$ y $\cos^3 30° = 0{,}6495$. Con (1.6), $P_f = \sigma_f A(1 + 1{,}299) = 2{,}299\,\sigma_f A$. Con (1.8), $P_p = \sigma_f A(1 + 1{,}732) = 2{,}732\,\sigma_f A$. La reserva es $2{,}732/2{,}299 = 1{,}19$, menor que con 45° porque las barras trabajan de forma más parecida.
+:::
+
+**4.** ¿Cambia $P_p$ si la barra central es un 1 % más corta por un error de montaje?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+No. Ese error introduce esfuerzos iniciales de montaje que cambian $P_f$ (la central plastifica antes), pero en el colapso las tres barras están a $\sigma_f A$ y $P_p$ sale solo del equilibrio. Es una de las ventajas del cálculo plástico.
+:::
+
+**5.** ¿Cuántas plastificaciones hacen falta para el colapso de una celosía dos veces hiperestática?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$h + 1 = 3$, salvo que la geometría o la simetría hagan que varias barras plastifiquen a la vez, o que se forme un mecanismo parcial con menos.
+:::
+
+**6.** ¿Qué esfuerzos quedan en la celosía (α = 45°) después de cargar hasta $P_p$ y descargar del todo?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con el desarrollo de los esfuerzos residuales: $N_1^r = \sigma_f A - 2{,}414\,\sigma_f A/1{,}707 = -0{,}414\,\sigma_f A$ (compresión) y $N_2^r = \sigma_f A - 2{,}414 \cdot 0{,}5\,\sigma_f A/1{,}707 = 0{,}293\,\sigma_f A$ (tracción). Comprobación: $-0{,}414 + 2 \cdot 0{,}293 \cdot 0{,}707 = 0$ ✓.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se genera una celosía nueva. La resolución se contrasta con el equilibrio del nudo en el colapso y con la compatibilidad de alargamientos (✓ o ✗).
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioTresBarras();
+  return html`<div class="ejercicio">
+  <p>Una celosía simétrica de tres barras como la de la figura 1.1 tiene α = ${e.alfa}°, barras de ${e.A} mm² de acero con σ<sub>f</sub> = ${e.fy} MPa (E = 210 000 MPa) y barra central de ${e.L} mm. Calcula:</p>
+  <ol type="a"><li>la carga P<sub>f</sub> que produce la primera plastificación y el descenso del nudo en ese instante;</li>
+  <li>la carga de colapso P<sub>p</sub> y el descenso cuando plastifican las laterales;</li>
+  <li>la reserva plástica P<sub>p</sub>/P<sub>f</sub>.</li></ol>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>a)</b> Con (1.6), cos α = ${nc(e.c, 4)} y σ<sub>f</sub>A = ${nc(kN(e.Nf), 2)} kN:</p>`,
+    tex.block`P_f = \sigma_f A\,(1 + 2\cos^3\alpha) = ${nt(kN(e.Nf), 2)}\,(1 + 2\cdot${nt(e.c ** 3, 4)}) = ${nt(kN(e.Pf), 2)}\ \text{kN},\qquad \delta_f = \frac{\sigma_f L}{E} = ${nt(e.df, 3)}\ \text{mm}`,
+    html`<p><b>b)</b> Con (1.8):</p>`,
+    tex.block`P_p = \sigma_f A\,(1 + 2\cos\alpha) = ${nt(kN(e.Pp), 2)}\ \text{kN},\qquad \delta_p = \frac{\sigma_f L}{E\cos^2\alpha} = ${nt(e.dp, 3)}\ \text{mm}`,
+    html`<p><b>c)</b> P<sub>p</sub>/P<sub>f</sub> = <b>${nc(e.Pp / e.Pf, 3)}</b>.</p>
+    <p>Comprobación: equilibrio del nudo con las tres barras a σ<sub>f</sub>A y alargamiento de las laterales (δ<sub>p</sub> cos α) igual a σ<sub>f</sub>/E por su longitud ${ok(e.ok)}</p>`)}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En una sección sometida solo a axil, el axil de primera plastificación y el de agotamiento…",
+  ["coinciden", "están en la relación 1,5", "dependen de la forma de la sección", "están en la relación 1,7"], 0,
+  "Todas las fibras tienen la misma tensión N/Ω y plastifican a la vez.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El axil plástico de una sección es…",
+  ["σf·W", "σf·Ω", "σf·I/c", "σf·Ω/2"], 1,
+  "Np = σf Ω (1.2).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "En la celosía de tres barras, tras plastificar la barra central…",
+  ["la estructura colapsa", "la carga se redistribuye a las laterales y la estructura sigue resistiendo", "la central se descarga", "la rigidez aumenta"], 1,
+  "La estructura pasa a ser isostática, con menos rigidez, hasta que plastifican las laterales.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "La carga de colapso Pp de la celosía depende de…",
+  ["E y las longitudes de las barras", "los errores de montaje", "solo del equilibrio con las barras a σf A", "del orden de aplicación de la carga"], 2,
+  "Pp = σf A (1 + 2 cos α) sale del equilibrio del nudo.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Para α = 45°, la reserva Pp/Pf de la celosía es aproximadamente…",
+  ["1,00", "1,15", "1,41", "2,41"], 2,
+  "2,414/1,707 = 1,414.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Al descargar la celosía desde el colapso, la barra central queda…",
+  ["sin esfuerzo", "comprimida", "traccionada a σf A", "rota"], 1,
+  "Se alargó plásticamente y las laterales la empujan: queda con un esfuerzo residual de compresión.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
+
+## Para saber más
+
+El ejemplo de la celosía de tres barras con ángulos de 45° y el análisis de sus fases está desarrollado en el tema 6 de Teoría de Estructuras de la UPV/EHU [@ehu_tema6].
