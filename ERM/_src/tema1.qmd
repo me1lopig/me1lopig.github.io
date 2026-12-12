@@ -1,0 +1,1551 @@
+---
+title: "Tema 1. Introducción: el estado tensional en el espacio"
+subtitle: "Elasticidad y Resistencia de Materiales"
+description: "Tensor de tensiones, ecuaciones de equilibrio interno y en el contorno, lema de Cauchy, componentes intrínsecas, tensiones y direcciones principales, cambio de base y elipsoide de Lamé."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+Plotly = require("https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js")
+import {dot, norm, scale, add, sub, cross, matvec, matmul, transpose, tensor, invariantes, eigSym, normalDesdeAngulos, intrinsecas, giroZ, fmt, fmtT} from "./ojs/erm.js"
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+// Ayudas de dibujo comunes a todos los gráficos 3D (eje Y vertical, como en los apuntes)
+function flecha(o, v, color, nombre, etiqueta, ancho = 6) {
+  const p = add(o, v);
+  const L = norm(v);
+  const trazas = [{
+    type: "scatter3d", mode: "lines", x: [o[0], p[0]], y: [o[1], p[1]], z: [o[2], p[2]],
+    line: {color, width: ancho}, name: nombre, hoverinfo: "name", showlegend: false
+  }];
+  if (L > 1e-9) {
+    trazas.push({
+      type: "cone", x: [p[0]], y: [p[1]], z: [p[2]], u: [v[0] / L], v: [v[1] / L], w: [v[2] / L],
+      anchor: "tip", sizemode: "absolute", sizeref: 0.18, showscale: false,
+      colorscale: [[0, color], [1, color]], hoverinfo: "skip"
+    });
+  }
+  if (etiqueta) {
+    const q = add(p, scale(v, 0.12 / Math.max(L, 1e-9)));
+    trazas.push({
+      type: "scatter3d", mode: "text", x: [q[0]], y: [q[1]], z: [q[2]], text: [etiqueta],
+      textfont: {color, size: 14}, hoverinfo: "skip", showlegend: false
+    });
+  }
+  return trazas;
+}
+
+function ejes(L = 1.6) {
+  return [
+    ...flecha([0, 0, 0], [L, 0, 0], "#8a8a8a", "X", "X", 2),
+    ...flecha([0, 0, 0], [0, L, 0], "#8a8a8a", "Y", "Y", 2),
+    ...flecha([0, 0, 0], [0, 0, L], "#8a8a8a", "Z", "Z", 2)
+  ];
+}
+
+function escena3D(R = 1.9) {
+  const eje = {range: [-R, R], showgrid: false, zeroline: false, showticklabels: false, title: "", showbackground: false, showspikes: false, showline: false};
+  return {
+    margin: {l: 0, r: 0, t: 0, b: 0}, height: 460, showlegend: false, uirevision: "fijo",
+    paper_bgcolor: "rgba(0,0,0,0)",
+    scene: {
+      xaxis: eje, yaxis: eje, zaxis: eje, aspectmode: "cube",
+      camera: {up: {x: 0, y: 1, z: 0}, eye: {x: 0.78, y: 0.52, z: 0.9}}
+    }
+  };
+}
+
+configPlotly = ({displaylogo: false, responsive: true, modeBarButtonsToRemove: ["toImage", "resetCameraLastSave3d"]})
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A describir el **estado tensional en un punto** de un sólido deformable mediante el tensor de tensiones $[T]$, a obtener las **ecuaciones de equilibrio** (interno y en el contorno), a calcular el **vector tensión** sobre cualquier plano y sus **componentes intrínsecas**, a hallar las **tensiones y direcciones principales**, a **cambiar de base** el tensor y a interpretar el **elipsoide de Lamé**.
+:::
+
+## 1.1 Introducción
+
+La **Teoría de la Elasticidad** y la **Resistencia de Materiales** estudian los mismos sólidos deformables. Su objetivo común es calcular las tensiones, deformaciones y desplazamientos de una estructura (o de una parte de ella) bajo un sistema de cargas exteriores, para terminar dimensionándola.
+
+La diferencia está en el planteamiento. La Elasticidad usa un aparato matemático más completo que relaciona dos magnitudes físicas reales, **fuerza** y **movimiento**, a través de dos magnitudes auxiliares: **tensión** y **deformación** (figura 1.1).
+
+```{=html}
+<figure style="text-align:center;margin:1.5rem 0">
+<svg viewBox="0 0 360 230" width="360" style="max-width:100%" role="img" aria-label="Esquema F, u, sigma, epsilon">
+  <defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16324f"/></marker></defs>
+  <g font-family="Source Serif 4, Georgia, serif" fill="#16324f">
+    <text x="70" y="45" font-size="26">F</text><text x="270" y="45" font-size="26">u</text>
+    <text x="68" y="205" font-size="26">σ</text><text x="270" y="205" font-size="26">ε</text>
+    <text x="5" y="128" font-size="13">equilibrio (1)</text>
+    <text x="290" y="128" font-size="13">compatibilidad (2)</text>
+    <text x="118" y="228" font-size="13">comportamiento (3)</text>
+  </g>
+  <g stroke="#16324f" stroke-width="2">
+    <line x1="100" y1="37" x2="258" y2="37" marker-start="url(#pt)" marker-end="url(#pt)"/>
+    <line x1="78" y1="55" x2="78" y2="178" marker-end="url(#pt)"/>
+    <line x1="278" y1="55" x2="278" y2="178" marker-end="url(#pt)"/>
+    <line x1="100" y1="198" x2="258" y2="198" marker-start="url(#pt)" marker-end="url(#pt)"/>
+  </g>
+</svg>
+<figcaption>Figura 1.1. Esquema general de la Teoría de la Elasticidad.</figcaption>
+</figure>
+```
+
+- **(1) Equilibrio.** Las acciones exteriores $\mathbf F$ y las tensiones $\sigma_{ij}$ se relacionan punto a punto mediante las **ecuaciones de equilibrio interno** (1.1) y, en la superficie, mediante las **ecuaciones de equilibrio en el contorno** (1.2).
+- **(2) Compatibilidad.** Las deformaciones $\varepsilon_{ij}$ se relacionan con los movimientos $\vec c\,(u,v,w)$ mediante (1.3). Si se eliminan los movimientos se obtienen las **ecuaciones de compatibilidad** (1.4).
+- **(3) Comportamiento.** Tensiones y deformaciones se relacionan mediante las **leyes de Hooke generalizadas** (1.5) o sus inversas, las **ecuaciones de Lamé** (1.6).
+
+La integración de todas estas ecuaciones, junto con las condiciones de contorno, da la solución del problema elástico.
+
+**Ecuaciones de equilibrio interno**
+
+$$
+\begin{aligned}
+X + \frac{\partial \sigma_x}{\partial x} + \frac{\partial \tau_{xy}}{\partial y} + \frac{\partial \tau_{xz}}{\partial z} &= 0\\
+Y + \frac{\partial \tau_{xy}}{\partial x} + \frac{\partial \sigma_y}{\partial y} + \frac{\partial \tau_{yz}}{\partial z} &= 0\\
+Z + \frac{\partial \tau_{xz}}{\partial x} + \frac{\partial \tau_{yz}}{\partial y} + \frac{\partial \sigma_z}{\partial z} &= 0
+\end{aligned}
+\tag{1.1}
+$$
+
+**Ecuaciones de equilibrio en el contorno**
+
+$$
+\begin{aligned}
+\sigma_x\,\alpha + \tau_{xy}\,\beta + \tau_{xz}\,\gamma &= F_x\\
+\tau_{xy}\,\alpha + \sigma_y\,\beta + \tau_{yz}\,\gamma &= F_y\\
+\tau_{xz}\,\alpha + \tau_{yz}\,\beta + \sigma_z\,\gamma &= F_z
+\end{aligned}
+\tag{1.2}
+$$
+
+**Relaciones deformación–movimiento y ecuaciones de compatibilidad**
+
+$$
+\begin{aligned}
+\varepsilon_x &= \frac{\partial u}{\partial x}, &
+\tfrac12\gamma_{xy} &= \tfrac12\left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)\\
+\varepsilon_y &= \frac{\partial v}{\partial y}, &
+\tfrac12\gamma_{xz} &= \tfrac12\left(\frac{\partial w}{\partial x} + \frac{\partial u}{\partial z}\right)\\
+\varepsilon_z &= \frac{\partial w}{\partial z}, &
+\tfrac12\gamma_{yz} &= \tfrac12\left(\frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}\right)
+\end{aligned}
+\tag{1.3}
+$$
+
+$$
+\begin{aligned}
+2\frac{\partial^2 \varepsilon_x}{\partial y\,\partial z} &= \frac{\partial}{\partial x}\left(-\frac{\partial \gamma_{yz}}{\partial x} + \frac{\partial \gamma_{xz}}{\partial y} + \frac{\partial \gamma_{xy}}{\partial z}\right), &
+\frac{\partial^2 \gamma_{yz}}{\partial y\,\partial z} &= \frac{\partial^2 \varepsilon_z}{\partial y^2} + \frac{\partial^2 \varepsilon_y}{\partial z^2}\\
+2\frac{\partial^2 \varepsilon_y}{\partial z\,\partial x} &= \frac{\partial}{\partial y}\left(\frac{\partial \gamma_{yz}}{\partial x} - \frac{\partial \gamma_{xz}}{\partial y} + \frac{\partial \gamma_{xy}}{\partial z}\right), &
+\frac{\partial^2 \gamma_{xz}}{\partial z\,\partial x} &= \frac{\partial^2 \varepsilon_x}{\partial z^2} + \frac{\partial^2 \varepsilon_z}{\partial x^2}\\
+2\frac{\partial^2 \varepsilon_z}{\partial x\,\partial y} &= \frac{\partial}{\partial z}\left(\frac{\partial \gamma_{yz}}{\partial x} + \frac{\partial \gamma_{xz}}{\partial y} - \frac{\partial \gamma_{xy}}{\partial z}\right), &
+\frac{\partial^2 \gamma_{xy}}{\partial x\,\partial y} &= \frac{\partial^2 \varepsilon_y}{\partial x^2} + \frac{\partial^2 \varepsilon_x}{\partial y^2}
+\end{aligned}
+\tag{1.4}
+$$
+
+**Leyes de comportamiento del material** (Hooke generalizada y Lamé)
+
+$$
+\begin{aligned}
+\varepsilon_x &= \frac1E\left[\sigma_x - \nu\,(\sigma_y + \sigma_z)\right], & \gamma_{xy} &= \frac{\tau_{xy}}{G}\\
+\varepsilon_y &= \frac1E\left[\sigma_y - \nu\,(\sigma_x + \sigma_z)\right], & \gamma_{xz} &= \frac{\tau_{xz}}{G}\\
+\varepsilon_z &= \frac1E\left[\sigma_z - \nu\,(\sigma_x + \sigma_y)\right], & \gamma_{yz} &= \frac{\tau_{yz}}{G}
+\end{aligned}
+\tag{1.5}
+$$
+
+$$
+\begin{aligned}
+\sigma_x &= \lambda\,e + 2G\,\varepsilon_x, & \tau_{xy} &= G\,\gamma_{xy}\\
+\sigma_y &= \lambda\,e + 2G\,\varepsilon_y, & \tau_{xz} &= G\,\gamma_{xz}\\
+\sigma_z &= \lambda\,e + 2G\,\varepsilon_z, & \tau_{yz} &= G\,\gamma_{yz}
+\end{aligned}
+\qquad
+\lambda = \frac{\nu E}{(1+\nu)(1-2\nu)},\quad G = \frac{E}{2(1+\nu)},\quad e = \varepsilon_x + \varepsilon_y + \varepsilon_z
+\tag{1.6}
+$$
+
+::: {.callout-note collapse="true"}
+## Nota sobre estas ecuaciones: correcciones respecto a la versión en PDF
+
+Al pasar las ecuaciones a la web se han corregido tres erratas de la versión en PDF:
+
+- En (1.3), $\varepsilon_y = \partial v/\partial y$ y $\varepsilon_z = \partial w/\partial z$ (en el PDF aparecían derivadas respecto a $x$).
+- En (1.5), el término de Poisson resta: $\varepsilon_x = \frac1E[\sigma_x - \nu(\sigma_y+\sigma_z)]$. Una tracción en $y$ o en $z$ **acorta** la dirección $x$.
+- En (1.1), el primer término es $\partial\sigma_x/\partial x$.
+:::
+
+La Resistencia de Materiales aprovecha que la mayoría de los sólidos de ingeniería tienen geometrías particulares, y con hipótesis simplificadoras resuelve muchos problemas de forma más sencilla. Esos sólidos son la **barra** o pieza prismática (longitud mucho mayor que su canto), la **placa** (espesor mucho menor que las otras dos dimensiones) y la **lámina** (como la placa, pero con curvatura). El análisis conjunto de las barras que forman una estructura se estudia en asignaturas posteriores, que necesitan conocer los esfuerzos en la sección que se analizan en este curso.
+
+## 1.2 Estado de tensiones en el entorno de un punto
+
+Partimos de un sólido deformable (s.d.) en equilibrio bajo unas acciones exteriores. Esas acciones lo deforman y, como consecuencia, aparecen **fuerzas internas**. Si cortamos el sólido por un plano perpendicular al eje $x$ que pasa por un punto interior $O$, sobre el área infinitesimal $\Delta A_x = \Delta y\cdot\Delta z$ actúan unas fuerzas internas que materializamos con las tensiones $\sigma_x$, $\tau_{xy}$, $\tau_{xz}$.
+
+Cortando por parejas de planos paralelos perpendiculares a $X$, $Y$ y $Z$, separados $dx$, $dy$ y $dz$, aislamos el **entorno cúbico infinitesimal** de volumen $dV = dx\,dy\,dz$. Sobre él actúan:
+
+- **Fuerzas internas** (acción del resto del sólido), que suponemos uniformes en cada cara y representamos por las tensiones en el c.d.g. de cada cara. Son **infinitésimos de 2.º orden**, por ejemplo $\sigma_x\,dy\,dz$.
+- **Fuerzas de volumen** $\vec F_v\,(X, Y, Z)$, en N/mm³ o kp/cm³. Son **infinitésimos de 3.er orden** ($F_v\,dx\,dy\,dz$), por lo que en general se desprecian frente a las anteriores.
+
+![Figura 1.4. Tensiones en las caras no vistas (izquierda) y vistas (derecha) del entorno del punto.](figuras/fig-1-4-cubo.png){.figura-original fig-align="center" width="85%"}
+
+En las seis caras aparecen **18 componentes de tensión**:
+
+$$
+\begin{array}{lll}
+\sigma_x,\ \tau_{xy},\ \tau_{xz} & \cdots & \sigma_x',\ \tau_{xy}',\ \tau_{xz}'\\
+\sigma_y,\ \tau_{yx},\ \tau_{yz} & \cdots & \sigma_y',\ \tau_{yx}',\ \tau_{yz}'\\
+\sigma_z,\ \tau_{zx},\ \tau_{zy} & \cdots & \sigma_z',\ \tau_{zx}',\ \tau_{zy}'
+\end{array}
+\tag{1.7}
+$$
+
+Veremos enseguida que el equilibrio reduce esas 18 componentes a **solo 6 independientes**. Con el gráfico siguiente puedes explorar ese estado tensional: cada flecha es la tensión en una cara vista. Por convenio, una tensión es **positiva** si en una cara de normal exterior positiva apunta en el sentido positivo del eje.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · El estado tensional en el cubo elemental
+:::
+
+```{ojs}
+//| echo: false
+viewof comp = Inputs.form({
+  sx: Inputs.range([-100, 100], {step: 5, value: 50, label: tex`\sigma_x`}),
+  sy: Inputs.range([-100, 100], {step: 5, value: 20, label: tex`\sigma_y`}),
+  sz: Inputs.range([-100, 100], {step: 5, value: -30, label: tex`\sigma_z`}),
+  txy: Inputs.range([-100, 100], {step: 5, value: 20, label: tex`\tau_{xy}`}),
+  txz: Inputs.range([-100, 100], {step: 5, value: 0, label: tex`\tau_{xz}`}),
+  tyz: Inputs.range([-100, 100], {step: 5, value: 0, label: tex`\tau_{yz}`})
+})
+```
+
+```{ojs}
+//| echo: false
+T = tensor(comp)
+cuboDiv = html`<div style="width:100%"></div>`
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const a = 0.75;               // semilado del cubo
+  const maxv = Math.max(...T.flat().map(Math.abs), 1);
+  const k = 0.95 / maxv;         // escala de las flechas
+  const tr = [];
+  // aristas del cubo
+  const v = [-a, a];
+  const seg = [];
+  for (const y of v) for (const z of v) seg.push([[-a, y, z], [a, y, z]]);
+  for (const x of v) for (const z of v) seg.push([[x, -a, z], [x, a, z]]);
+  for (const x of v) for (const y of v) seg.push([[x, y, -a], [x, y, a]]);
+  for (const [p, q] of seg) tr.push({type: "scatter3d", mode: "lines", x: [p[0], q[0]], y: [p[1], q[1]], z: [p[2], q[2]], line: {color: "#4a5a6a", width: 3}, hoverinfo: "skip", showlegend: false});
+  // caras vistas sombreadas
+  tr.push({type: "mesh3d", x: [a, a, a, a], y: [-a, a, a, -a], z: [-a, -a, a, a], i: [0, 0], j: [1, 2], k: [2, 3], color: "#cfe0f1", opacity: 0.35, hoverinfo: "skip"});
+  tr.push({type: "mesh3d", x: [-a, a, a, -a], y: [a, a, a, a], z: [-a, -a, a, a], i: [0, 0], j: [1, 2], k: [2, 3], color: "#cfe0f1", opacity: 0.35, hoverinfo: "skip"});
+  tr.push({type: "mesh3d", x: [-a, a, a, -a], y: [-a, -a, a, a], z: [a, a, a, a], i: [0, 0], j: [1, 2], k: [2, 3], color: "#cfe0f1", opacity: 0.35, hoverinfo: "skip"});
+  const nombres = [["σx", "τxy", "τxz"], ["τxy", "σy", "τyz"], ["τxz", "τyz", "σz"]];
+  const E = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let cara = 0; cara < 3; cara++) {
+    const c = scale(E[cara], a);
+    for (let j = 0; j < 3; j++) {
+      const val = T[cara][j];
+      if (Math.abs(val) < 1e-9) continue;
+      const normal = j === cara;
+      // las tangenciales salen un poco desplazadas para no taparse con la normal
+      const o = normal ? c : add(c, scale(E[3 - cara - j], 0.18));
+      tr.push(...flecha(o, scale(E[j], val * k), normal ? "#c0392b" : "#1f6fb2", nombres[cara][j], nombres[cara][j]));
+    }
+  }
+  tr.push(...ejes(1.9));
+  Plotly.react(cuboDiv, tr, escena3D(2.1), configPlotly);
+}
+```
+
+```{ojs}
+//| echo: false
+tex.block`[T] = \begin{bmatrix} ${fmtT(T[0][0], 0)} & ${fmtT(T[0][1], 0)} & ${fmtT(T[0][2], 0)}\\ ${fmtT(T[1][0], 0)} & ${fmtT(T[1][1], 0)} & ${fmtT(T[1][2], 0)}\\ ${fmtT(T[2][0], 0)} & ${fmtT(T[2][1], 0)} & ${fmtT(T[2][2], 0)} \end{bmatrix}\ \text{MPa}`
+```
+
+<small>Rojo: tensiones normales. Azul: tangenciales. Arrastra para girar el cubo. **Este tensor se usa también en los interactivos 2, 3 y 4**, así que lo que cambies aquí se refleja más abajo.</small>
+:::
+
+## 1.3 Ecuaciones de equilibrio interno en el espacio
+
+Sobre las tensiones $\sigma_{ij}$ del entorno cúbico se admiten tres hipótesis:
+
+1. Las tensiones $\sigma_{ij}(x,y,z)$ son **funciones continuas** de las coordenadas del punto $O$ (c.d.g. del cubo) con **derivadas primeras continuas**.
+2. En cada cara las tensiones toman un **valor promedio**.
+3. En las **caras vistas** (ABCD, ADFG, CEFD) las tensiones son algo mayores que en las **caras no vistas**:
+
+$$
+\sigma_{ij}' = \sigma_{ij} - \Delta\sigma_{ij}
+\tag{1.8}
+$$
+
+Desarrollando en serie de Taylor y despreciando los infinitésimos de orden superior:
+
+$$
+\sigma_{ij}' = \sigma_{ij} - \left(\frac{\partial \sigma_{ij}}{\partial x}dx + \frac{\partial \sigma_{ij}}{\partial y}dy + \frac{\partial \sigma_{ij}}{\partial z}dz\right)
+\tag{1.9}
+$$
+
+Entre dos caras perpendiculares al eje $x$ solo varía $x$ ($dy = dz = 0$), y así con los otros ejes:
+
+$$
+\sigma_x' = \sigma_x - \frac{\partial\sigma_x}{\partial x}dx,\quad
+\tau_{xy}' = \tau_{xy} - \frac{\partial\tau_{xy}}{\partial x}dx,\quad
+\tau_{xz}' = \tau_{xz} - \frac{\partial\tau_{xz}}{\partial x}dx
+\tag{1.10}
+$$
+
+$$
+\sigma_y' = \sigma_y - \frac{\partial\sigma_y}{\partial y}dy,\quad
+\tau_{yx}' = \tau_{yx} - \frac{\partial\tau_{yx}}{\partial y}dy,\quad
+\tau_{yz}' = \tau_{yz} - \frac{\partial\tau_{yz}}{\partial y}dy
+\tag{1.11}
+$$
+
+$$
+\sigma_z' = \sigma_z - \frac{\partial\sigma_z}{\partial z}dz,\quad
+\tau_{zx}' = \tau_{zx} - \frac{\partial\tau_{zx}}{\partial z}dz,\quad
+\tau_{zy}' = \tau_{zy} - \frac{\partial\tau_{zy}}{\partial z}dz
+\tag{1.12}
+$$
+
+### Equilibrio de fuerzas
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: $\sum F_x = 0$, $\sum F_y = 0$, $\sum F_z = 0$
+
+Planteando el equilibrio en la dirección $x$:
+
+$$
+\sigma_x\,dy\,dz - \sigma_x'\,dy\,dz + \tau_{yx}\,dx\,dz - \tau_{yx}'\,dx\,dz + \tau_{zx}\,dx\,dy - \tau_{zx}'\,dx\,dy + X\,dx\,dy\,dz = 0
+$$
+
+Sustituyendo (1.10)–(1.12):
+
+$$
+\sigma_x\,dy\,dz - \left(\sigma_x - \frac{\partial\sigma_x}{\partial x}dx\right)dy\,dz
++ \tau_{yx}\,dx\,dz - \left(\tau_{yx} - \frac{\partial\tau_{yx}}{\partial y}dy\right)dx\,dz
++ \tau_{zx}\,dx\,dy - \left(\tau_{zx} - \frac{\partial\tau_{zx}}{\partial z}dz\right)dx\,dy
++ X\,dx\,dy\,dz = 0
+$$
+
+Los términos sin derivar se cancelan dos a dos. Lo que queda es proporcional a $dx\,dy\,dz$; dividiendo por el volumen se obtiene la primera de (1.13). Las direcciones $y$ y $z$ son análogas:
+
+$$
+\sigma_y\,dx\,dz - \sigma_y'\,dx\,dz + \tau_{xy}\,dy\,dz - \tau_{xy}'\,dy\,dz + \tau_{zy}\,dx\,dy - \tau_{zy}'\,dx\,dy + Y\,dx\,dy\,dz = 0
+$$
+
+$$
+\sigma_z\,dx\,dy - \sigma_z'\,dx\,dy + \tau_{xz}\,dy\,dz - \tau_{xz}'\,dy\,dz + \tau_{yz}\,dx\,dz - \tau_{yz}'\,dx\,dz + Z\,dx\,dy\,dz = 0
+$$
+:::
+
+$$
+\begin{aligned}
+\frac{\partial\sigma_x}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z} + X &= 0\\
+\frac{\partial\tau_{xy}}{\partial x} + \frac{\partial\sigma_y}{\partial y} + \frac{\partial\tau_{zy}}{\partial z} + Y &= 0\\
+\frac{\partial\tau_{xz}}{\partial x} + \frac{\partial\tau_{yz}}{\partial y} + \frac{\partial\sigma_z}{\partial z} + Z &= 0
+\end{aligned}
+\tag{1.13}
+$$
+
+### Equilibrio de momentos: teorema de Cauchy
+
+![Figura 1.7. Tensiones que intervienen en el equilibrio de momentos respecto a los ejes $x$, $y$, $z$.](figuras/fig-1-7-momentos.png){.figura-original fig-align="center" width="85%"}
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: $\sum M_x = 0$, $\sum M_y = 0$, $\sum M_z = 0$
+
+Tomando momentos respecto a un eje paralelo a $x$ por el centro del cubo, solo intervienen las tangenciales $\tau_{yz}$ y $\tau_{zy}$ (brazo $dy/2$ o $dz/2$):
+
+$$
+\tau_{yz}\,dx\,dz\,\frac{dy}{2} + \tau_{yz}'\,dx\,dz\,\frac{dy}{2} - \tau_{zy}\,dx\,dy\,\frac{dz}{2} - \tau_{zy}'\,dx\,dy\,\frac{dz}{2} = 0
+\;\Rightarrow\;
+\tau_{yz} + \tau_{yz}' - \tau_{zy} - \tau_{zy}' = 0
+$$
+
+Sustituyendo $\tau'$ y despreciando los infinitésimos:
+
+$$
+\tau_{yz} + \left(\tau_{yz} - \frac{\partial\tau_{yz}}{\partial y}dy\right) - \tau_{zy} - \left(\tau_{zy} - \frac{\partial\tau_{zy}}{\partial z}dz\right) = 0
+\;\Rightarrow\; \tau_{yz} = \tau_{zy}
+$$
+
+Del mismo modo, $\sum M_y = 0 \Rightarrow \tau_{zx} = \tau_{xz}$ y $\sum M_z = 0 \Rightarrow \tau_{xy} = \tau_{yx}$.
+:::
+
+::: {.ec-clave}
+**Teorema de Cauchy** (reciprocidad de las tensiones tangenciales):
+$$
+\tau_{xy} = \tau_{yx},\qquad \tau_{xz} = \tau_{zx},\qquad \tau_{yz} = \tau_{zy}
+$$
+Las tensiones tangenciales que actúan en dos planos perpendiculares **convergen hacia** la arista común o **salen de** ella.
+:::
+
+```{=html}
+<figure style="text-align:center;margin:1rem 0">
+<svg viewBox="0 0 420 150" width="420" style="max-width:100%" role="img" aria-label="Reciprocidad de tangenciales">
+  <defs><marker id="pc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker></defs>
+  <g stroke="#333" stroke-width="2.5" fill="none"><path d="M60 40 H150 V140"/><path d="M270 40 H360 V140"/></g>
+  <g stroke="#1f6fb2" stroke-width="2"><line x1="140" y1="28" x2="60" y2="28" marker-end="url(#pc)"/><line x1="165" y1="50" x2="165" y2="130" marker-end="url(#pc)"/>
+  <line x1="280" y1="28" x2="360" y2="28" marker-end="url(#pc)"/><line x1="375" y1="130" x2="375" y2="50" marker-end="url(#pc)"/></g>
+  <g font-family="Source Serif 4, Georgia, serif" font-size="15" fill="#1f6fb2"><text x="85" y="20">τyx</text><text x="172" y="95">τxy</text><text x="305" y="20">τyx</text><text x="382" y="95">τxy</text></g>
+</svg>
+<figcaption>Figura 1.8. Teorema de Cauchy: las tangenciales en planos perpendiculares salen de la arista común o se dirigen a ella.</figcaption>
+</figure>
+```
+
+Aplicando la reciprocidad a (1.13) se obtienen las **ecuaciones de equilibrio interno** del sólido deformable en el espacio:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+\frac{\partial\sigma_x}{\partial x} + \frac{\partial\tau_{xy}}{\partial y} + \frac{\partial\tau_{xz}}{\partial z} + X &= 0\\
+\frac{\partial\tau_{xy}}{\partial x} + \frac{\partial\sigma_y}{\partial y} + \frac{\partial\tau_{yz}}{\partial z} + Y &= 0\\
+\frac{\partial\tau_{xz}}{\partial x} + \frac{\partial\tau_{yz}}{\partial y} + \frac{\partial\sigma_z}{\partial z} + Z &= 0
+\end{aligned}
+\tag{1.14}
+$$
+:::
+
+Al hacer tender a cero las dimensiones del cubo desaparece el carácter de valor promedio: las dimensiones no aparecen en (1.14), y los valores medios se identifican con los valores en el punto. El razonamiento con el cubo es el clásico, pero no es imprescindible: se puede usar un elemento de forma arbitraria e imponer su equilibrio total, una vez admitido el **lema de Cauchy** (apartado 1.4), que define el carácter tensorial del vector tensión.
+
+En forma matricial, con el operador diferencial $\mathbf L$:
+
+$$
+\underbrace{\begin{bmatrix}
+\dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} & 0 & 0 & 0\\[6pt]
+0 & \dfrac{\partial}{\partial x} & 0 & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} & 0\\[6pt]
+0 & 0 & \dfrac{\partial}{\partial x} & 0 & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z}
+\end{bmatrix}}_{\mathbf L\ (3\times6)}
+\cdot
+\underbrace{\begin{bmatrix}\sigma_x\\ \tau_{xy}\\ \tau_{xz}\\ \sigma_y\\ \tau_{yz}\\ \sigma_z\end{bmatrix}}_{\boldsymbol\sigma\ (6\times1)}
++
+\underbrace{\begin{bmatrix}F_1\\ F_2\\ F_3\end{bmatrix}}_{\mathbf F\ (3\times1)}
+= \mathbf 0
+\quad\Longleftrightarrow\quad
+\mathbf L\,\boldsymbol\sigma = -\mathbf F
+\tag{1.15}
+$$
+
+Por tanto, el estado tensional en el entorno del punto queda definido por **seis componentes**:
+
+::: {.ec-clave}
+$$
+\sigma_x,\ \tau_{xy},\ \tau_{xz},\ \sigma_y,\ \tau_{yz},\ \sigma_z
+\tag{1.16}
+$$
+:::
+
+Son las de las tres caras vistas; al ser infinitesimal la distancia entre caras paralelas, se admite que en las caras no vistas actúan las mismas (figura 1.9).
+
+### Comprobación con código: ¿está en equilibrio este campo de tensiones?
+
+Dado un campo de tensiones, las ecuaciones (1.14) dan directamente las fuerzas de volumen necesarias para el equilibrio. Si salen nulas, el campo está en equilibrio sin fuerzas de volumen.
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import sympy as sp
+
+x, y, z = sp.symbols("x y z")
+
+# Campo de tensiones de ejemplo (MPa, coordenadas en m)
+sx  = 3*x**2*y - 2*y**3
+sy  = x**3
+sz  = 0
+txy = -3*x*y**2 + 2*x**3
+txz = 0
+tyz = 0
+
+# Fuerzas de volumen que exige el equilibrio interno (1.14)
+X = -(sp.diff(sx, x) + sp.diff(txy, y) + sp.diff(txz, z))
+Y = -(sp.diff(txy, x) + sp.diff(sy, y) + sp.diff(tyz, z))
+Z = -(sp.diff(txz, x) + sp.diff(tyz, y) + sp.diff(sz, z))
+
+print("X =", sp.simplify(X))
+print("Y =", sp.simplify(Y))
+print("Z =", sp.simplify(Z))
+```
+
+## Julia
+
+```julia
+{{< include julia/00_equilibrio.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/00_equilibrio.txt >}}
+```
+:::
+
+El campo cumple la primera ecuación sin fuerzas de volumen ($X = 0$), pero la segunda exige $Y = 3y^2 - 6x^2 \neq 0$. Para que este campo esté en equilibrio haría falta esa fuerza de volumen en dirección $y$.
+
+## 1.4 Ecuaciones de equilibrio en el contorno en el espacio
+
+Dentro del entorno cúbico cortamos por el plano diagonal ABC y obtenemos un **tetraedro infinitesimal**. Sobre él actúan las fuerzas de volumen y las acciones internas que ejerce el resto del sólido a través de sus cuatro caras. Para que siga en equilibrio, sobre la cara ABC debe actuar un **vector tensión** $\vec\sigma$, que representa la acción de la parte eliminada. La orientación de esa cara viene dada por su normal $\vec n$, definida por los ángulos $\alpha_1, \alpha_2, \alpha_3$ con los ejes o por sus **cosenos directores** $\alpha, \beta, \gamma$.
+
+![Figura 1.10. Estado de tensiones en el tetraedro infinitesimal.](figuras/fig-1-10-tetraedro.png){.figura-original fig-align="center" width="70%"}
+
+$$
+\vec\sigma = \sigma_{\theta x}\,\vec i + \sigma_{\theta y}\,\vec j + \sigma_{\theta z}\,\vec k,\qquad
+\vec n = \cos\alpha_1\,\vec i + \cos\alpha_2\,\vec j + \cos\alpha_3\,\vec k = \alpha\,\vec i + \beta\,\vec j + \gamma\,\vec k
+\tag{1.17}
+$$
+
+Si $d\Omega$ es el área de la cara ABC, las demás caras son sus proyecciones:
+
+$$
+\overline{ABC} \to d\Omega,\qquad
+\overline{OAB} \to \alpha\,d\Omega,\qquad
+\overline{OAC} \to \beta\,d\Omega,\qquad
+\overline{OBC} \to \gamma\,d\Omega
+\tag{1.18}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: equilibrio del tetraedro
+
+**Momentos** respecto a tres ejes por el c.d.g. de ABC paralelos a $OX$, $OY$ y $OZ$: el volumen del tetraedro es $\tfrac13\cdot\text{base}\cdot\text{altura}$, y se obtiene de nuevo la reciprocidad de Cauchy:
+
+$$
+\begin{aligned}
+\text{paralelo a } OX:&\quad \tau_{zy}\left(\tfrac12\,OB\cdot OC\right)\tfrac13\,OA = \tau_{yz}\left(\tfrac12\,OA\cdot OC\right)\tfrac13\,OB &&\Rightarrow\ \tau_{yz} = \tau_{zy}\\
+\text{paralelo a } OY:&\quad \tau_{xz}\left(\tfrac12\,OA\cdot OB\right)\tfrac13\,OC = \tau_{zx}\left(\tfrac12\,OB\cdot OC\right)\tfrac13\,OA &&\Rightarrow\ \tau_{xz} = \tau_{zx}\\
+\text{paralelo a } OZ:&\quad \tau_{xy}\left(\tfrac12\,OA\cdot OB\right)\tfrac13\,OC = \tau_{yx}\left(\tfrac12\,OA\cdot OC\right)\tfrac13\,OB &&\Rightarrow\ \tau_{xy} = \tau_{yx}
+\end{aligned}
+\tag{1.19}
+$$
+
+**Fuerzas** según $OX$, $OY$ y $OZ$:
+
+$$
+\begin{aligned}
+\textstyle\sum F_x = 0:&\quad -\sigma_x\,(\alpha\,d\Omega) - \tau_{xy}\,(\beta\,d\Omega) - \tau_{xz}\,(\gamma\,d\Omega) + \sigma_{\theta x}\,d\Omega + X_v\,dV = 0\\
+\textstyle\sum F_y = 0:&\quad -\tau_{xy}\,(\alpha\,d\Omega) - \sigma_y\,(\beta\,d\Omega) - \tau_{yz}\,(\gamma\,d\Omega) + \sigma_{\theta y}\,d\Omega + Y_v\,dV = 0\\
+\textstyle\sum F_z = 0:&\quad -\tau_{xz}\,(\alpha\,d\Omega) - \tau_{yz}\,(\beta\,d\Omega) - \sigma_z\,(\gamma\,d\Omega) + \sigma_{\theta z}\,d\Omega + Z_v\,dV = 0
+\end{aligned}
+\tag{1.20}
+$$
+
+Las fuerzas de volumen son infinitésimos de orden superior ($dV$ frente a $d\Omega$), así que se desprecian. Al dividir por $d\Omega$ se obtiene (1.21).
+:::
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+\sigma_{\theta x} &= \sigma_x\,\alpha + \tau_{xy}\,\beta + \tau_{xz}\,\gamma\\
+\sigma_{\theta y} &= \tau_{xy}\,\alpha + \sigma_y\,\beta + \tau_{yz}\,\gamma\\
+\sigma_{\theta z} &= \tau_{xz}\,\alpha + \tau_{yz}\,\beta + \sigma_z\,\gamma
+\end{aligned}
+\tag{1.21}
+$$
+:::
+
+Si el punto está en la superficie del sólido, el vector tensión es la fuerza de superficie aplicada, y se obtienen las **ecuaciones de equilibrio en el contorno**:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+F_x &= \sigma_x\,\alpha + \tau_{xy}\,\beta + \tau_{xz}\,\gamma\\
+F_y &= \tau_{xy}\,\alpha + \sigma_y\,\beta + \tau_{yz}\,\gamma\\
+F_z &= \tau_{xz}\,\alpha + \tau_{yz}\,\beta + \sigma_z\,\gamma
+\end{aligned}
+\tag{1.22}
+$$
+:::
+
+Las dimensiones del tetraedro no aparecen en (1.21) y (1.22). Mientras el tetraedro tenga tamaño (infinitesimal o finito), estas ecuaciones valen en sentido de **valores medios**. Al hacer tender sus dimensiones a cero, los valores medios pasan a ser los valores **en el punto**:
+
+::: {.ec-clave}
+**Lema de Cauchy**
+$$
+\begin{bmatrix}\sigma_{\theta x}\\ \sigma_{\theta y}\\ \sigma_{\theta z}\end{bmatrix} =
+\begin{bmatrix}\sigma_x & \tau_{xy} & \tau_{xz}\\ \tau_{xy} & \sigma_y & \tau_{yz}\\ \tau_{xz} & \tau_{yz} & \sigma_z\end{bmatrix}
+\begin{bmatrix}\alpha\\ \beta\\ \gamma\end{bmatrix}
+\tag{1.23}
+$$
+$$
+\vec\sigma = [T]\cdot\vec n
+\tag{1.24}
+$$
+:::
+
+El lema de Cauchy dice que **basta conocer los vectores tensión en tres planos perpendiculares entre sí** para conocer el vector tensión en **cualquier** plano que pase por el punto. El operador $\sigma_{ij} \equiv [T]$ es el **tensor de tensiones**. Sus columnas son los vectores tensión en los tres planos coordenados.
+
+La ecuación (1.24) es una **aplicación lineal** entre dos espacios vectoriales ($E^3$ en el espacio, $E^2$ en el plano):
+
+- el de los infinitos vectores normales $\vec n_1, \vec n_2, \dots, \vec n_i$ de los planos que pasan por el punto, y
+- el de sus transformados, los vectores tensión, mediante la matriz de la transformación
+
+$$
+[T] = \begin{bmatrix}\sigma_x & \tau_{xy} & \tau_{xz}\\ \tau_{xy} & \sigma_y & \tau_{yz}\\ \tau_{xz} & \tau_{yz} & \sigma_z\end{bmatrix}
+\tag{1.25}
+$$
+
+$$
+\vec\sigma = (\vec i, \vec j, \vec k)\cdot[T]\cdot\begin{pmatrix}\alpha\\ \beta\\ \gamma\end{pmatrix}
+= \sigma_{\theta x}\,\vec i + \sigma_{\theta y}\,\vec j + \sigma_{\theta z}\,\vec k
+\tag{1.26}
+$$
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Lema de Cauchy: el vector tensión sobre un plano cualquiera
+:::
+
+```{ojs}
+//| echo: false
+viewof modoN = Inputs.radio(["(1, 2, 2)/3", "Ángulos", "u₁", "u₂", "u₃"], {value: "(1, 2, 2)/3", label: "Normal n"})
+viewof ang = Inputs.form({
+  phi: Inputs.range([0, 360], {step: 1, value: 30, label: "φ (°)"}),
+  psi: Inputs.range([-90, 90], {step: 1, value: 35, label: "ψ (°)"})
+})
+```
+
+```{ojs}
+//| echo: false
+principales = eigSym(T)
+nvec = {
+  switch (modoN) {
+    case "Ángulos": return normalDesdeAngulos(ang.phi, ang.psi);
+    case "u₁": return principales[0].vector;
+    case "u₂": return principales[1].vector;
+    case "u₃": return principales[2].vector;
+    default: return [1 / 3, 2 / 3, 2 / 3];
+  }
+}
+res = intrinsecas(T, nvec)
+cauchyDiv = html`<div style="width:100%"></div>`
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const n = nvec;
+  const S = norm(res.s);
+  const k = 1.45 / Math.max(S, 1e-9);
+  const tr = [];
+  // plano de normal n
+  const aux = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  const e1 = scale(cross(n, aux), 1 / norm(cross(n, aux)));
+  const e2 = cross(n, e1);
+  const h = 1.0;
+  const P = [add(scale(e1, h), scale(e2, h)), add(scale(e1, -h), scale(e2, h)), add(scale(e1, -h), scale(e2, -h)), add(scale(e1, h), scale(e2, -h))];
+  tr.push({type: "mesh3d", x: P.map((p) => p[0]), y: P.map((p) => p[1]), z: P.map((p) => p[2]), i: [0, 0], j: [1, 2], k: [2, 3], color: "#9fbfdf", opacity: 0.35, hoverinfo: "skip"});
+  tr.push(...ejes(1.6));
+  tr.push(...flecha([0, 0, 0], n, "#222", "n", "n", 5));
+  if (S > 1e-9) {
+    tr.push(...flecha([0, 0, 0], scale(res.s, k), "#7b3fa0", "σ", "σ", 7));
+    tr.push(...flecha([0, 0, 0], scale(n, res.sn * k), "#c0392b", "σθ", "σθ", 5));
+    if (res.tn * k > 1e-3) tr.push(...flecha(scale(n, res.sn * k), scale(res.t, res.tn * k), "#1f6fb2", "τθ", "τθ", 5));
+  }
+  Plotly.react(cauchyDiv, tr, escena3D(1.9), configPlotly);
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const theta = norm(res.s) > 1e-9 ? Math.acos(Math.max(-1, Math.min(1, res.sn / norm(res.s)))) * 180 / Math.PI : 0;
+  return html`<table class="table table-sm tabla-res" style="max-width:640px">
+  <tbody>
+  <tr><td>Normal <i>n</i> = (α, β, γ)</td><td>(${fmt(nvec[0], 4)}, ${fmt(nvec[1], 4)}, ${fmt(nvec[2], 4)})</td></tr>
+  <tr><td>Vector tensión <b>σ</b> = [T]·n</td><td>(${fmt(res.s[0])}, ${fmt(res.s[1])}, ${fmt(res.s[2])}) MPa</td></tr>
+  <tr><td>|σ|</td><td>${fmt(norm(res.s))} MPa</td></tr>
+  <tr><td style="color:#c0392b">Tensión normal σ<sub>θ</sub> = σ·n</td><td><b>${fmt(res.sn)}</b> MPa ${res.sn >= 0 ? "(tracción)" : "(compresión)"}</td></tr>
+  <tr><td style="color:#1f6fb2">Tensión tangencial τ<sub>θ</sub></td><td><b>${fmt(res.tn)}</b> MPa</td></tr>
+  <tr><td>Ángulo θ entre σ y n</td><td>${fmt(theta, 1)}°</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Prueba a elegir **u₁, u₂ o u₃** (las direcciones principales del tensor del interactivo 1): el vector tensión se alinea con la normal y la tangencial se anula. Eso es justo lo que define una dirección principal (apartado 1.6).</small>
+:::
+
+## 1.5 Componentes intrínsecas del vector tensión en el espacio
+
+El vector tensión puede descomponerse en dos direcciones de mayor significado físico (figura 1.11):
+
+- según la normal $\vec n$: la **componente normal** o **tensión normal** $\sigma_\theta$;
+- en el plano tangente, según el unitario $\vec t$: la **componente tangencial** o **tensión tangencial** $\tau_\theta$.
+
+![Figura 1.11. Componentes intrínsecas del vector tensión.](figuras/fig-1-11-intrinsecas.png){.figura-original fig-align="center" width="85%"}
+
+$$
+\vec\sigma = \sigma_{\theta x}\,\vec i + \sigma_{\theta y}\,\vec j + \sigma_{\theta z}\,\vec k,\qquad
+\vec n = \alpha\,\vec i + \beta\,\vec j + \gamma\,\vec k
+\tag{1.27}
+$$
+
+$$
+\sigma_\theta = \vec\sigma\cdot\vec n = \left(\sigma_{\theta x}\,\vec i + \sigma_{\theta y}\,\vec j + \sigma_{\theta z}\,\vec k\right)\cdot\left(\alpha\,\vec i + \beta\,\vec j + \gamma\,\vec k\right)
+\tag{1.28}
+$$
+
+::: {.ec-clave}
+$$
+\sigma_\theta = \sigma_x\,\alpha^2 + \sigma_y\,\beta^2 + \sigma_z\,\gamma^2 + 2\,\tau_{xy}\,\alpha\beta + 2\,\tau_{xz}\,\alpha\gamma + 2\,\tau_{yz}\,\beta\gamma
+\tag{1.29}
+$$
+:::
+
+En forma matricial, la componente normal es una **forma cuadrática**:
+
+$$
+\sigma_\theta = [n]^T [T]\,[n] = (\alpha,\ \beta,\ \gamma)
+\begin{bmatrix}\sigma_x & \tau_{xy} & \tau_{xz}\\ \tau_{xy} & \sigma_y & \tau_{yz}\\ \tau_{xz} & \tau_{yz} & \sigma_z\end{bmatrix}
+\begin{pmatrix}\alpha\\ \beta\\ \gamma\end{pmatrix}
+$$
+
+La componente tangencial sale de Pitágoras o del producto vectorial:
+
+::: {.ec-clave}
+$$
+|\vec\sigma|^2 = \sigma_\theta^2 + \tau_\theta^2 \quad\Rightarrow\quad \tau_\theta = \sqrt{|\vec\sigma|^2 - \sigma_\theta^2}
+\tag{1.30}
+$$
+$$
+\tau_\theta = \left|\vec\sigma\times\vec n\right| =
+\left|\begin{matrix}\vec i & \vec j & \vec k\\ \sigma_{\theta x} & \sigma_{\theta y} & \sigma_{\theta z}\\ \alpha & \beta & \gamma\end{matrix}\right|
+\tag{1.31}
+$$
+:::
+
+### Cálculo con código
+
+Para el tensor del ejemplo y el plano de normal $\vec n = (1, 2, 2)/3$:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+
+T = np.array([[50.0, 20.0,   0.0],
+              [20.0, 20.0,   0.0],
+              [ 0.0,  0.0, -30.0]])          # MPa
+
+n = np.array([1.0, 2.0, 2.0]) / 3            # normal unitaria (α, β, γ)
+
+s  = T @ n                                   # vector tensión (1.24)
+sn = n @ s                                   # componente normal (1.29)
+tn = np.sqrt(s @ s - sn**2)                  # componente tangencial (1.30)
+tn_cruz = np.linalg.norm(np.cross(s, n))     # por producto vectorial (1.31)
+
+print("σ  =", np.round(s, 4), "MPa")
+print(f"σθ = {sn:.4f} MPa")
+print(f"τθ = {tn:.4f} MPa   (|σ × n| = {tn_cruz:.4f})")
+```
+
+## Julia
+
+```julia
+{{< include julia/01_lema_cauchy.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/01_lema_cauchy.txt >}}
+```
+:::
+
+## 1.6 Tensiones y direcciones principales en el espacio
+
+Por un punto pasan infinitos planos y a cada uno le corresponde un vector tensión dado por (1.24). En general $\vec\sigma$ y $\vec n$ **no** tienen la misma dirección. ¿Existen direcciones *privilegiadas* en las que el vector tensión sea **paralelo** a la normal? Esas direcciones son las **direcciones principales**, y los valores correspondientes del vector tensión son las **tensiones principales** $\sigma_1, \sigma_2, \sigma_3$. Respecto a ellas:
+
+$$
+\vec n = \alpha\,\vec u_1 + \beta\,\vec u_2 + \gamma\,\vec u_3
+\tag{1.32}
+$$
+
+Si $\vec\sigma$ es paralelo a $\vec n$, existe un escalar (autovalor) $\lambda$ tal que:
+
+::: {.ec-clave}
+$$
+[T]\cdot\vec n = \lambda\,\vec n \quad\Longrightarrow\quad \left([T] - \lambda\,[I]\right)\cdot\vec n = \vec 0
+\tag{1.33}
+$$
+:::
+
+Desarrollado con los cosenos directores, es un **sistema homogéneo**:
+
+$$
+\begin{aligned}
+(\sigma_x - \lambda)\,\alpha + \tau_{xy}\,\beta + \tau_{xz}\,\gamma &= 0\\
+\tau_{xy}\,\alpha + (\sigma_y - \lambda)\,\beta + \tau_{yz}\,\gamma &= 0\\
+\tau_{xz}\,\alpha + \tau_{yz}\,\beta + (\sigma_z - \lambda)\,\gamma &= 0
+\end{aligned}
+\tag{1.34}
+$$
+
+Como $\alpha^2 + \beta^2 + \gamma^2 = 1$, la solución trivial no vale. El sistema solo tiene solución no nula si su determinante es cero, y eso da el **polinomio característico**:
+
+::: {.ec-clave}
+$$
+\lambda^3 - I_1\,\lambda^2 + I_2\,\lambda - I_3 = 0
+\tag{1.35}
+$$
+:::
+
+El polinomio característico no depende del sistema de referencia, así que sus coeficientes son **invariantes**:
+
+$$
+\begin{aligned}
+I_1 &= \sigma_x + \sigma_y + \sigma_z\\
+I_2 &= \begin{vmatrix}\sigma_x & \tau_{xy}\\ \tau_{xy} & \sigma_y\end{vmatrix}
++ \begin{vmatrix}\sigma_x & \tau_{xz}\\ \tau_{xz} & \sigma_z\end{vmatrix}
++ \begin{vmatrix}\sigma_y & \tau_{yz}\\ \tau_{yz} & \sigma_z\end{vmatrix}
+= \sigma_x\sigma_y + \sigma_x\sigma_z + \sigma_y\sigma_z - \tau_{xy}^2 - \tau_{xz}^2 - \tau_{yz}^2\\
+I_3 &= \left|\,[T]\,\right|
+\end{aligned}
+$$
+
+Sus tres raíces (siempre reales, porque $[T]$ es simétrica) son las tensiones principales. En la base de direcciones principales el tensor es diagonal:
+
+$$
+[T^*] = \begin{bmatrix}\sigma_1 & 0 & 0\\ 0 & \sigma_2 & 0\\ 0 & 0 & \sigma_3\end{bmatrix},\qquad \sigma_1 \ge \sigma_2 \ge \sigma_3
+\tag{1.36}
+$$
+
+$$
+I_1 = \sigma_1 + \sigma_2 + \sigma_3,\qquad
+I_2 = \sigma_1\sigma_2 + \sigma_1\sigma_3 + \sigma_2\sigma_3,\qquad
+I_3 = \sigma_1\,\sigma_2\,\sigma_3
+$$
+
+- $I_1$ es la **traza** de $[T]$ y no depende de los ejes elegidos.
+- Si $I_3 = 0$, una de las raíces es nula y solo quedan dos tensiones principales no nulas. Es el caso de **tensión plana**, que se estudia en el tema siguiente.
+
+Sustituyendo cada tensión principal en el sistema (1.34) se obtiene su dirección principal:
+
+$$
+\sigma_1 \Rightarrow \vec u_1\,(\alpha_1, \beta_1, \gamma_1),\qquad
+\sigma_2 \Rightarrow \vec u_2\,(\alpha_2, \beta_2, \gamma_2),\qquad
+\sigma_3 \Rightarrow \vec u_3\,(\alpha_3, \beta_3, \gamma_3)
+\tag{1.37}
+$$
+
+Los planos perpendiculares a las direcciones principales son los **planos principales**. En ellos las tensiones tangenciales son nulas, así que $\vec\sigma_1$, $\vec\sigma_2$ y $\vec\sigma_3$ son perpendiculares a esos planos.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Tensiones y direcciones principales del tensor del interactivo 1
+:::
+
+```{ojs}
+//| echo: false
+inv = invariantes(T)
+tex.block`\begin{array}{lll}
+I_1 = ${fmtT(inv.I1, 2)} & I_2 = ${fmtT(inv.I2, 2)} & I_3 = ${fmtT(inv.I3, 2)}\\[4pt]
+\sigma_1 = ${fmtT(principales[0].valor, 3)} & \sigma_2 = ${fmtT(principales[1].valor, 3)} & \sigma_3 = ${fmtT(principales[2].valor, 3)}\ \text{MPa}
+\end{array}`
+```
+
+```{ojs}
+//| echo: false
+tex.block`\begin{aligned}
+\vec u_1 &= (${principales[0].vector.map((x) => fmtT(x, 4)).join(",\\ ")})\\
+\vec u_2 &= (${principales[1].vector.map((x) => fmtT(x, 4)).join(",\\ ")})\\
+\vec u_3 &= (${principales[2].vector.map((x) => fmtT(x, 4)).join(",\\ ")})
+\end{aligned}`
+```
+
+```{ojs}
+//| echo: false
+{
+  const [a, b, c] = principales.map((p) => p.valor);
+  return html`<p style="font-size:.92rem">Comprobación de invariantes en ejes principales:
+  σ₁+σ₂+σ₃ = <b>${fmt(a + b + c)}</b> ·
+  σ₁σ₂+σ₁σ₃+σ₂σ₃ = <b>${fmt(a * b + a * c + b * c)}</b> ·
+  σ₁σ₂σ₃ = <b>${fmt(a * b * c)}</b></p>`;
+}
+```
+
+```{ojs}
+//| echo: false
+princDiv = html`<div style="width:100%"></div>`
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const maxv = Math.max(...principales.map((p) => Math.abs(p.valor)), 1e-9);
+  const k = 1.4 / maxv;
+  const colores = ["#c0392b", "#27885a", "#1f6fb2"];
+  const tr = [...ejes(1.6)];
+  principales.forEach((p, i) => {
+    const u = p.vector;
+    // eje principal completo (línea discontinua)
+    tr.push({type: "scatter3d", mode: "lines", x: [-1.7 * u[0], 1.7 * u[0]], y: [-1.7 * u[1], 1.7 * u[1]], z: [-1.7 * u[2], 1.7 * u[2]], line: {color: colores[i], width: 2, dash: "dash"}, hoverinfo: "skip", showlegend: false});
+    // tensión principal como flecha a ambos lados (tracción hacia fuera, compresión hacia dentro)
+    for (const sgn of [1, -1]) {
+      const L = p.valor * k;
+      if (Math.abs(L) < 1e-6) continue;
+      const base = L > 0 ? scale(u, sgn * 0.02) : scale(u, sgn * (Math.abs(L) + 0.02));
+      tr.push(...flecha(base, scale(u, sgn * L), colores[i], `σ${i + 1}`, sgn === 1 ? `σ${i + 1}` : "", 6));
+    }
+  });
+  Plotly.react(princDiv, tr, escena3D(1.9), configPlotly);
+}
+```
+
+<small>Flechas hacia fuera: tracción. Hacia dentro: compresión. Las líneas discontinuas son las tres direcciones principales, **siempre perpendiculares entre sí** porque $[T]$ es simétrica.</small>
+:::
+
+### Componentes intrínsecas referidas a los ejes principales
+
+En la base principal, el vector tensión tiene unas componentes muy sencillas:
+
+$$
+\vec\sigma = (\vec u_1, \vec u_2, \vec u_3)
+\begin{bmatrix}\sigma_1 & 0 & 0\\ 0 & \sigma_2 & 0\\ 0 & 0 & \sigma_3\end{bmatrix}
+\begin{pmatrix}\alpha\\ \beta\\ \gamma\end{pmatrix}
+= \sigma_1\alpha\,\vec u_1 + \sigma_2\beta\,\vec u_2 + \sigma_3\gamma\,\vec u_3,
+\qquad
+|\vec\sigma| = \sqrt{(\sigma_1\alpha)^2 + (\sigma_2\beta)^2 + (\sigma_3\gamma)^2}
+\tag{1.38}
+$$
+
+::: {.ec-clave}
+$$
+\sigma_\theta = \vec\sigma\cdot\vec n = \sigma_1\,\alpha^2 + \sigma_2\,\beta^2 + \sigma_3\,\gamma^2
+\tag{1.39}
+$$
+:::
+
+$$
+\tau_\theta = \sqrt{|\vec\sigma|^2 - \sigma_\theta^2}
+\tag{1.40}
+$$
+
+::: {.callout-note collapse="true"}
+## Desarrollo completo: de (1.40) a (1.41)
+
+$$
+\tau_\theta^2 = (\sigma_1\alpha)^2 + (\sigma_2\beta)^2 + (\sigma_3\gamma)^2 - \left(\sigma_1\alpha^2 + \sigma_2\beta^2 + \sigma_3\gamma^2\right)^2
+$$
+
+Se usa $\alpha^2 + \beta^2 + \gamma^2 = 1$ para escribir $\sigma_1^2\alpha^2 = \sigma_1^2\alpha^2(\alpha^2+\beta^2+\gamma^2)$, y lo mismo con los otros dos términos. Al restar el cuadrado de $\sigma_\theta$, los términos en $\alpha^4$, $\beta^4$ y $\gamma^4$ se cancelan. Los cruzados se agrupan como cuadrados de diferencias, por ejemplo:
+
+$$
+\sigma_1^2\alpha^2\beta^2 + \sigma_2^2\alpha^2\beta^2 - 2\sigma_1\sigma_2\alpha^2\beta^2 = \alpha^2\beta^2(\sigma_1 - \sigma_2)^2
+$$
+
+La comprobación simbólica con `sympy` está más abajo.
+:::
+
+::: {.ec-clave}
+$$
+\tau_\theta = \sqrt{\alpha^2\beta^2(\sigma_1 - \sigma_2)^2 + \alpha^2\gamma^2(\sigma_3 - \sigma_1)^2 + \beta^2\gamma^2(\sigma_2 - \sigma_3)^2}
+\tag{1.41}
+$$
+:::
+
+Con el producto vectorial se llega a lo mismo:
+
+$$
+\tau_\theta = |\vec\sigma\times\vec n| =
+\left|\begin{matrix}\vec u_1 & \vec u_2 & \vec u_3\\ \sigma_1\alpha & \sigma_2\beta & \sigma_3\gamma\\ \alpha & \beta & \gamma\end{matrix}\right|
+= \left|(\sigma_2 - \sigma_3)\beta\gamma\,\vec u_1 + (\sigma_3 - \sigma_1)\alpha\gamma\,\vec u_2 + (\sigma_1 - \sigma_2)\alpha\beta\,\vec u_3\right|
+\tag{1.42}
+$$
+
+$$
+\tau_\theta = \sqrt{(\sigma_2 - \sigma_3)^2\beta^2\gamma^2 + (\sigma_3 - \sigma_1)^2\alpha^2\gamma^2 + (\sigma_1 - \sigma_2)^2\alpha^2\beta^2}
+\tag{1.43}
+$$
+
+### Cálculo con código
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+
+T = np.array([[50.0, 20.0,   0.0],
+              [20.0, 20.0,   0.0],
+              [ 0.0,  0.0, -30.0]])          # MPa
+
+# Invariantes (1.35)
+I1 = np.trace(T)
+I2 = (T[0,0]*T[1,1] + T[0,0]*T[2,2] + T[1,1]*T[2,2]
+      - T[0,1]**2 - T[0,2]**2 - T[1,2]**2)
+I3 = np.linalg.det(T)
+print(f"I1 = {I1:.1f}   I2 = {I2:.1f}   I3 = {I3:.1f}")
+
+# eigh: autovalores y autovectores de una matriz simétrica
+valores, vectores = np.linalg.eigh(T)
+orden = np.argsort(valores)[::-1]          # σ1 ≥ σ2 ≥ σ3
+sp_ = valores[orden]
+U = vectores[:, orden]                     # columnas u1, u2, u3
+
+# El signo de un autovector es arbitrario: primera componente no nula positiva
+for i in range(3):
+    k = np.flatnonzero(np.abs(U[:, i]) > 1e-9)[0]
+    if U[k, i] < 0:
+        U[:, i] *= -1
+
+print("σ1, σ2, σ3 =", np.round(sp_, 4), "MPa")
+for i in range(3):
+    print(f"u{i+1} =", np.round(U[:, i], 4) + 0.0)
+
+# Cambio de base (1.51) con los autovectores por filas en [C]
+C = U.T
+T_estrella = C @ T @ C.T
+print("[T*] =\n", np.round(T_estrella, 10) + 0.0)
+```
+
+## Julia
+
+```julia
+{{< include julia/02_principales.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/02_principales.txt >}}
+```
+:::
+
+Comprobación simbólica de que (1.40) y (1.41) son la misma expresión, y de que los coeficientes del polinomio característico son $I_1$, $I_2$ e $I_3$:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import sympy as sp
+
+s1, s2, s3, a, b, g = sp.symbols("sigma1 sigma2 sigma3 alpha beta gamma", real=True)
+
+tau2_140 = (s1*a)**2 + (s2*b)**2 + (s3*g)**2 - (s1*a**2 + s2*b**2 + s3*g**2)**2
+tau2_141 = a**2*b**2*(s1 - s2)**2 + a**2*g**2*(s3 - s1)**2 + b**2*g**2*(s2 - s3)**2
+
+# Se impone α² + β² + γ² = 1 sustituyendo γ² = 1 − α² − β²
+dif = sp.expand(tau2_140 - tau2_141).subs(g**2, 1 - a**2 - b**2)
+print("(1.40) − (1.41) =", sp.simplify(sp.expand(dif)))
+
+# Polinomio característico de un tensor simétrico genérico
+sx, sy, sz, txy, txz, tyz, lam = sp.symbols("sigma_x sigma_y sigma_z tau_xy tau_xz tau_yz lambda")
+T = sp.Matrix([[sx, txy, txz], [txy, sy, tyz], [txz, tyz, sz]])
+p = sp.Poly(sp.expand((lam*sp.eye(3) - T).det()), lam)
+c = p.all_coeffs()        # [1, −I1, I2, −I3]
+print("I1 =", -c[1])
+print("I2 =", sp.expand(c[2]))
+print("¿I3 = det[T]?", sp.expand(-c[3]) == sp.expand(T.det()))
+```
+
+## Julia
+
+```julia
+{{< include julia/03_tau_principales.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/03_tau_principales.txt >}}
+```
+:::
+
+## 1.7 Ecuación de cambio de base del sistema de referencia
+
+Tanto en la teoría como en los problemas hace falta a menudo expresar el vector tensión y el tensor de tensiones en un sistema de ejes **girado** respecto al original. Buscamos sus expresiones $[\sigma^*]$ y $[T^*]$ en $OX'Y'Z'$ a partir de $[\sigma]$ y $[T]$ en $OXYZ$ (figura 1.14).
+
+![Figura 1.14. Cambio de base del sistema de referencia del vector tensión.](figuras/fig-1-14-cambio-base.png){.figura-original fig-align="center" width="85%"}
+
+La expresión de un vector como combinación lineal de los vectores de una base **es única**, aunque cambie la base. En el caso plano de la figura 1.14:
+
+$$
+\{\vec y_i\} = \|y_i\|\cdot\{\vec e_i\} \;\rightarrow\; \vec\sigma = (\sigma_{\theta x}, \sigma_{\theta y})\begin{pmatrix}\vec i\\ \vec j\end{pmatrix}
+\tag{1.44}
+$$
+
+$$
+\{\vec y_i\} = \|y_i'\|\cdot\{\vec e_i'\} \;\rightarrow\; \vec\sigma = (\sigma_\theta, \tau_\theta)\begin{pmatrix}\vec n\\ \vec t\end{pmatrix}
+\tag{1.45}
+$$
+
+Sea $[C]$ la **matriz de cambio de base**, con los vectores de la nueva base dispuestos **por filas**:
+
+$$
+\{\vec e_i'\} = [C]\cdot\{\vec e_i\} \;\rightarrow\;
+\begin{pmatrix}\vec n\\ \vec t\end{pmatrix} = \begin{pmatrix}\cos\theta & \operatorname{sen}\theta\\ -\operatorname{sen}\theta & \cos\theta\end{pmatrix}\begin{pmatrix}\vec i\\ \vec j\end{pmatrix}
+\;\rightarrow\; [n^*] = [C]\cdot[n],
+\qquad
+\{\vec y_i\} = \|y_i'\|\cdot[C]\cdot\{\vec e_i\}
+\tag{1.46}
+$$
+
+Identificando (1.44) y (1.46), y trasponiendo:
+
+$$
+\|y_i\| = \|y_i'\|\cdot[C] \;\rightarrow\; (\sigma_{\theta x}, \sigma_{\theta y}) = (\sigma_\theta, \tau_\theta)\cdot[C]
+\tag{1.47}
+$$
+
+$$
+\{y_i\} = [C]^T\cdot\{y_i'\}
+\tag{1.48}
+$$
+
+$$
+\{\sigma\} = [C]^T\cdot\{\sigma^*\} \;\rightarrow\;
+\begin{pmatrix}\sigma_{\theta x}\\ \sigma_{\theta y}\end{pmatrix} = \begin{bmatrix}\cos\theta & -\operatorname{sen}\theta\\ \operatorname{sen}\theta & \cos\theta\end{bmatrix}\begin{pmatrix}\sigma_\theta\\ \tau_\theta\end{pmatrix}
+\tag{1.49}
+$$
+
+Sustituyendo $\vec\sigma = [T]\,\vec n$ en (1.49), con $[n^*] = [C]\,[n]$:
+
+$$
+[T]\,[n] = [C]^T[T^*]\,[n^*] = [C]^T[T^*]\,[C]\,[n]
+\quad\Rightarrow\quad
+[T] = [C]^T\,[T^*]\,[C]
+\tag{1.50}
+$$
+
+Como los vectores fila de $[C]$ son unitarios y ortogonales entre sí, $[C]$ es **ortogonal**: $[C]^T = [C]^{-1}$, $\left([C]^T\right)^{-1} = [C]$ y $[C]^T[C] = [I]$. Multiplicando (1.50) por la izquierda por $[C]$ y por la derecha por $[C]^T$:
+
+::: {.ec-clave}
+$$
+[T^*] = [C]\,[T]\,[C]^T
+\tag{1.51}
+$$
+:::
+
+Si la nueva base es la de las direcciones principales, $[T^*]$ es diagonal:
+
+$$
+\begin{bmatrix}\sigma_1 & 0 & 0\\ 0 & \sigma_2 & 0\\ 0 & 0 & \sigma_3\end{bmatrix} =
+\begin{bmatrix}\alpha_1 & \beta_1 & \gamma_1\\ \alpha_2 & \beta_2 & \gamma_2\\ \alpha_3 & \beta_3 & \gamma_3\end{bmatrix}
+\begin{bmatrix}\sigma_x & \tau_{xy} & \tau_{xz}\\ \tau_{xy} & \sigma_y & \tau_{yz}\\ \tau_{xz} & \tau_{yz} & \sigma_z\end{bmatrix}
+\begin{bmatrix}\alpha_1 & \alpha_2 & \alpha_3\\ \beta_1 & \beta_2 & \beta_3\\ \gamma_1 & \gamma_2 & \gamma_3\end{bmatrix}
+\tag{1.52}
+$$
+
+En $[C]$ los vectores propios van **por filas**; en $[C]^T$, por columnas. Al ser ortogonal, todas sus filas y columnas son vectores unitarios y el producto escalar de dos filas distintas es cero.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · Giro de ejes alrededor de Z: $[T^*] = [C][T][C]^T$
+:::
+
+```{ojs}
+//| echo: false
+thetaP = 0.5 * Math.atan2(2 * T[0][1], T[0][0] - T[1][1]) * 180 / Math.PI
+viewof theta = Inputs.range([-90, 90], {step: 0.01, value: 0, label: "θ (°)"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const b = html`<button class="btn btn-sm btn-outline-primary" type="button">Ir al ángulo principal del plano XY (θp = ${fmt(thetaP, 2)}°)</button>`;
+  b.onclick = () => {
+    viewof theta.value = thetaP;
+    viewof theta.dispatchEvent(new Event("input", {bubbles: true}));
+  };
+  return b;
+}
+```
+
+```{ojs}
+//| echo: false
+Cg = giroZ(theta)
+Ts = matmul(matmul(Cg, T), transpose(Cg))
+tex.block`[C] = \begin{bmatrix} ${fmtT(Cg[0][0], 3)} & ${fmtT(Cg[0][1], 3)} & 0\\ ${fmtT(Cg[1][0], 3)} & ${fmtT(Cg[1][1], 3)} & 0\\ 0 & 0 & 1 \end{bmatrix}
+\qquad
+[T^*] = \begin{bmatrix} ${fmtT(Ts[0][0])} & ${fmtT(Ts[0][1])} & ${fmtT(Ts[0][2])}\\ ${fmtT(Ts[1][0])} & ${fmtT(Ts[1][1])} & ${fmtT(Ts[1][2])}\\ ${fmtT(Ts[2][0])} & ${fmtT(Ts[2][1])} & ${fmtT(Ts[2][2])} \end{bmatrix}`
+```
+
+```{ojs}
+//| echo: false
+{
+  const W = 340, c = W / 2, a = 62;
+  const t = theta * Math.PI / 180;
+  const e1 = [Math.cos(t), -Math.sin(t)];   // en pantalla el eje y apunta hacia abajo
+  const e2 = [-Math.sin(t), -Math.cos(t)];
+  const maxv = Math.max(...T.flat().map(Math.abs), 1);
+  const k = 60 / maxv;
+  const P = (u, v) => [c + a * (u * e1[0] + v * e2[0]), c + a * (u * e1[1] + v * e2[1])];
+  const esquinas = [P(1, 1), P(-1, 1), P(-1, -1), P(1, -1)].map((p) => p.join(",")).join(" ");
+  const flechas = [];
+  const fl = (o, d, val, color, etiqueta) => {
+    if (Math.abs(val) < 1e-9) return;
+    const L = val * k;
+    const x1 = o[0], y1 = o[1], x2 = o[0] + d[0] * L, y2 = o[1] + d[1] * L;
+    flechas.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.5" marker-end="url(#m${color.slice(1)})"/>`);
+    if (etiqueta) flechas.push(`<text x="${x2 + d[0] * 10 - 8}" y="${y2 + d[1] * 10 + 4}" fill="${color}" font-size="13">${etiqueta}</text>`);
+  };
+  const sx = Ts[0][0], sy = Ts[1][1], txy = Ts[0][1];
+  const neg = (d) => [-d[0], -d[1]];
+  // caras x' (normal ±e1) y caras y' (normal ±e2)
+  fl(P(1, 0), e1, sx, "#c0392b", "σx'"); fl(P(-1, 0), neg(e1), sx, "#c0392b", "");
+  fl(P(0, 1), e2, sy, "#c0392b", "σy'"); fl(P(0, -1), neg(e2), sy, "#c0392b", "");
+  fl(P(1, 0.35), e2, txy, "#1f6fb2", "τx'y'"); fl(P(-1, -0.35), neg(e2), txy, "#1f6fb2", "");
+  fl(P(0.35, 1), e1, txy, "#1f6fb2", ""); fl(P(-0.35, -1), neg(e1), txy, "#1f6fb2", "");
+  const marcador = (col) => `<marker id="m${col.slice(1)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${col}"/></marker>`;
+  const div = document.createElement("div");
+  div.style.cssText = "display:flex;justify-content:center";
+  div.innerHTML = `<svg viewBox="0 0 ${W} ${W}" width="${W}" style="max-width:100%;font-family:'Source Sans 3',sans-serif">
+    <defs>${marcador("#c0392b")}${marcador("#1f6fb2")}${marcador("#888888")}</defs>
+    <line x1="${c}" y1="${W - 10}" x2="${c}" y2="12" stroke="#888888" stroke-width="1" marker-end="url(#m888888)"/>
+    <line x1="10" y1="${c}" x2="${W - 12}" y2="${c}" stroke="#888888" stroke-width="1" marker-end="url(#m888888)"/>
+    <text x="${W - 22}" y="${c - 6}" fill="#666" font-size="13">X</text><text x="${c + 6}" y="20" fill="#666" font-size="13">Y</text>
+    <rect x="${c - a}" y="${c - a}" width="${2 * a}" height="${2 * a}" fill="none" stroke="#bbb" stroke-dasharray="4 3"/>
+    <polygon points="${esquinas}" fill="#e3edf7" stroke="#16324f" stroke-width="1.5"/>
+    ${flechas.join("")}
+  </svg>`;
+  return div;
+}
+```
+
+<small>El cuadrado discontinuo es el elemento en los ejes originales; el relleno, el elemento girado θ alrededor de Z. En el ángulo principal del plano XY, $\tau_{x'y'}$ se anula.</small>
+:::
+
+## 1.8 Elipsoide de tensiones de Lamé
+
+De las representaciones geométricas del estado tensional, el **elipsoide de Lamé** es la más sencilla. No sirve para obtener relaciones cuantitativas, pero da una idea intuitiva del estado tensional y permite corroborar otras conclusiones.
+
+Las componentes del vector tensión referidas a los ejes principales son, según (1.38):
+
+$$
+\sigma_{\pi1} = \sigma_1\,\alpha,\quad \sigma_{\pi2} = \sigma_2\,\beta,\quad \sigma_{\pi3} = \sigma_3\,\gamma
+\;\Rightarrow\;
+\alpha = \frac{\sigma_{\pi1}}{\sigma_1},\ \beta = \frac{\sigma_{\pi2}}{\sigma_2},\ \gamma = \frac{\sigma_{\pi3}}{\sigma_3}
+$$
+
+y como $\alpha^2 + \beta^2 + \gamma^2 = 1$:
+
+::: {.ec-clave}
+$$
+\frac{\sigma_{\pi1}^2}{\sigma_1^2} + \frac{\sigma_{\pi2}^2}{\sigma_2^2} + \frac{\sigma_{\pi3}^2}{\sigma_3^2} = 1
+\tag{1.53}
+$$
+:::
+
+Es la ecuación de un **elipsoide** cuyos ejes coinciden con las direcciones principales y cuyos semiejes miden $|\sigma_1|$, $|\sigma_2|$ y $|\sigma_3|$. Es el **lugar geométrico de los extremos** de los infinitos vectores tensión asociados a los planos que pasan por el punto.
+
+![Figura 1.15. Elipsoide de tensiones de Lamé.](figuras/fig-1-15-lame.png){.figura-original fig-align="center" width="50%"}
+
+Con la ordenación $\sigma_1 \ge \sigma_2 \ge \sigma_3$, los vectores tensión más largos están sobre los ejes 1 y 3. Eso corrobora que en esos planos se dan las **máximas tensiones normales de tracción y de compresión**. Casos particulares:
+
+- $\sigma_1 \neq \sigma_2 \neq \sigma_3$: **elipsoide general**.
+- $\sigma_1 = \sigma_2 = \sigma_3$: el elipsoide es una **esfera**. El vector tensión vale lo mismo en todos los planos, todos son planos principales y cualquier terna de ejes perpendiculares es principal (estado **hidrostático**).
+- $\sigma_2 = \sigma_3 \neq \sigma_1$: elipsoide **de revolución**. Los ejes 2 y 3 quedan indeterminados: sirve cualquier pareja de ejes perpendiculares contenidos en el plano normal al eje 1, que corta al elipsoide según una circunferencia.
+- $\sigma_3 = 0$: el estado tensional se representa por una **elipse de tensiones** en el plano 1-2. En este caso (1.53) no puede escribirse dividiendo por $\sigma_3$: basta con quedarse con los dos primeros términos y $\sigma_{\pi3} = 0$.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 5 · Elipsoide de Lamé
+:::
+
+```{ojs}
+//| echo: false
+viewof lame = Inputs.form({
+  s1: Inputs.range([-100, 100], {step: 5, value: 60, label: "σ₁"}),
+  s2: Inputs.range([-100, 100], {step: 5, value: 10, label: "σ₂"}),
+  s3: Inputs.range([-100, 100], {step: 5, value: -30, label: "σ₃"}),
+  phi: Inputs.range([0, 360], {step: 1, value: 40, label: "φ (°)"}),
+  psi: Inputs.range([-90, 90], {step: 1, value: 30, label: "ψ (°)"})
+})
+```
+
+```{ojs}
+//| echo: false
+lameDiv = html`<div style="width:100%"></div>`
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+{
+  const s = [lame.s1, lame.s2, lame.s3];
+  const maxv = Math.max(...s.map(Math.abs), 1e-9);
+  const k = 1.35 / maxv;
+  const ax = s.map((v) => Math.max(Math.abs(v) * k, 0.004));
+  const N = 40, M = 24;
+  const X = [], Y = [], Z = [];
+  for (let i = 0; i <= M; i++) {
+    const v = Math.PI * i / M;
+    const fx = [], fy = [], fz = [];
+    for (let j = 0; j <= N; j++) {
+      const u = 2 * Math.PI * j / N;
+      fx.push(ax[0] * Math.cos(u) * Math.sin(v));
+      fy.push(ax[1] * Math.cos(v));
+      fz.push(ax[2] * Math.sin(u) * Math.sin(v));
+    }
+    X.push(fx); Y.push(fy); Z.push(fz);
+  }
+  const n = normalDesdeAngulos(lame.phi, lame.psi);
+  const sig = [s[0] * n[0], s[1] * n[1], s[2] * n[2]];
+  const tr = [
+    {type: "surface", x: X, y: Y, z: Z, opacity: 0.35, showscale: false, colorscale: [[0, "#9fbfdf"], [1, "#9fbfdf"]], hoverinfo: "skip"},
+    ...flecha([0, 0, 0], [1.7, 0, 0], "#888", "1", "1", 2),
+    ...flecha([0, 0, 0], [0, 1.7, 0], "#888", "2", "2", 2),
+    ...flecha([0, 0, 0], [0, 0, 1.7], "#888", "3", "3", 2),
+    ...flecha([0, 0, 0], scale(n, 0.7), "#222", "n", "n", 4)
+  ];
+  if (norm(sig) > 1e-9) tr.push(...flecha([0, 0, 0], scale(sig, k), "#7b3fa0", "σ", "σ", 7));
+  Plotly.react(lameDiv, tr, escena3D(1.9), configPlotly);
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const [a, b, c] = [lame.s1, lame.s2, lame.s3];
+  const eq = (x, y) => Math.abs(x - y) < 1e-9;
+  const ceros = [a, b, c].filter((x) => Math.abs(x) < 1e-9).length;
+  let caso;
+  if (ceros === 3) caso = "Estado sin tensiones: el «elipsoide» se reduce a un punto.";
+  else if (ceros === 2) caso = "Solo una tensión principal no nula: tensión uniaxial. Los extremos de σ recorren un segmento.";
+  else if (ceros === 1) caso = "Una tensión principal nula: el elipsoide degenera en una elipse de tensiones (tensión plana).";
+  else if (eq(a, b) && eq(b, c)) caso = "σ₁ = σ₂ = σ₃: esfera (estado hidrostático). Todos los planos son principales.";
+  else if (eq(a, b) || eq(b, c) || eq(a, c)) caso = "Dos tensiones principales iguales: elipsoide de revolución.";
+  else caso = "Tres tensiones principales distintas: elipsoide general.";
+  const n = normalDesdeAngulos(lame.phi, lame.psi);
+  const sig = [a * n[0], b * n[1], c * n[2]];
+  const sn = a * n[0] ** 2 + b * n[1] ** 2 + c * n[2] ** 2;
+  return html`<p><b>${caso}</b><br>
+  Para la normal elegida: |σ| = ${fmt(norm(sig))} MPa, σθ = ${fmt(sn)} MPa, τθ = ${fmt(Math.sqrt(Math.max(dot(sig, sig) - sn * sn, 0)))} MPa.</p>`;
+}
+```
+
+<small>Aquí los ejes del dibujo son las direcciones principales 1, 2 y 3. La flecha morada es el vector tensión del plano de normal $\vec n$; su extremo siempre cae sobre el elipsoide.</small>
+:::
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución. Los ejercicios numéricos usan el mismo tensor de los ejemplos:
+
+$$
+[T] = \begin{bmatrix}50 & 20 & 0\\ 20 & 20 & 0\\ 0 & 0 & -30\end{bmatrix}\ \text{MPa}
+$$
+
+**1.** ¿Por qué el estado tensional en un punto queda definido por 6 componentes y no por las 18 que aparecen en las caras del cubo elemental?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Por dos motivos:
+
+1. Al hacer tender a cero las dimensiones del cubo, las tensiones de cada cara no vista tienden a las de la cara vista paralela (las diferencias son de orden $\partial\sigma_{ij}/\partial x_k\,dx_k$). Quedan 9 componentes.
+2. El **equilibrio de momentos** obliga a que $\tau_{xy} = \tau_{yx}$, $\tau_{xz} = \tau_{zx}$ y $\tau_{yz} = \tau_{zy}$ (teorema de Cauchy). De las 9 quedan **6 independientes**: $\sigma_x, \sigma_y, \sigma_z, \tau_{xy}, \tau_{xz}, \tau_{yz}$. Por eso $[T]$ es simétrico.
+:::
+
+**2.** En el equilibrio del tetraedro de Cauchy, ¿por qué pueden despreciarse las fuerzas de volumen?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Las fuerzas sobre las caras son proporcionales al área ($d\Omega$, infinitésimo de 2.º orden). Las de volumen son proporcionales a $dV$ (3.er orden). Al dividir el equilibrio por $d\Omega$ y hacer tender el tetraedro a cero, el término $F_v\,dV/d\Omega \to 0$ y desaparece.
+:::
+
+**3.** Calcula el vector tensión y sus componentes intrínsecas en el plano de normal $\vec n = \tfrac13(1, 2, 2)$.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Lema de Cauchy (1.24):
+
+$$
+\vec\sigma = [T]\,\vec n = \frac13\begin{bmatrix}50 & 20 & 0\\ 20 & 20 & 0\\ 0 & 0 & -30\end{bmatrix}\begin{pmatrix}1\\ 2\\ 2\end{pmatrix}
+= \frac13\begin{pmatrix}90\\ 60\\ -60\end{pmatrix} = \begin{pmatrix}30\\ 20\\ -20\end{pmatrix}\ \text{MPa}
+$$
+
+Componente normal (1.28):
+
+$$
+\sigma_\theta = \vec\sigma\cdot\vec n = \frac{30\cdot1 + 20\cdot2 - 20\cdot2}{3} = 10\ \text{MPa}\quad\text{(tracción)}
+$$
+
+Componente tangencial (1.30):
+
+$$
+|\vec\sigma|^2 = 30^2 + 20^2 + 20^2 = 1700\ \text{MPa}^2,
+\qquad
+\tau_\theta = \sqrt{1700 - 10^2} = \sqrt{1600} = 40\ \text{MPa}
+$$
+
+Comprobación con (1.31): $\vec\sigma\times\vec n = \tfrac13(80,\,-80,\,40)$, cuyo módulo es $\tfrac13\sqrt{14400} = 40$ MPa. ✓
+
+Puedes verlo en el **interactivo 2** con la opción «(1, 2, 2)/3».
+:::
+
+**4.** Calcula los invariantes, las tensiones principales y las direcciones principales.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+**Invariantes:**
+
+$$
+I_1 = 50 + 20 - 30 = 40,\qquad
+I_2 = 50\cdot20 + 50\cdot(-30) + 20\cdot(-30) - 20^2 = -1500,\qquad
+I_3 = |T| = -30\,(50\cdot20 - 20^2) = -18000
+$$
+
+**Tensiones principales.** Como $\tau_{xz} = \tau_{yz} = 0$, el eje $z$ ya es principal, con $\sigma = -30$ MPa. Las otras dos salen del bloque $2\times2$:
+
+$$
+\begin{vmatrix}50 - \lambda & 20\\ 20 & 20 - \lambda\end{vmatrix} = \lambda^2 - 70\lambda + 600 = 0
+\;\Rightarrow\; \lambda = \frac{70 \pm \sqrt{4900 - 2400}}{2} = \frac{70 \pm 50}{2}
+$$
+
+$$
+\sigma_1 = 60,\quad \sigma_2 = 10,\quad \sigma_3 = -30\ \text{MPa}
+$$
+
+Comprobación: $60 + 10 - 30 = 40 = I_1$; $600 - 1800 - 300 = -1500 = I_2$; $60\cdot10\cdot(-30) = -18000 = I_3$. ✓
+
+**Direcciones principales.** Para $\sigma_1 = 60$: $(50 - 60)\alpha + 20\beta = 0 \Rightarrow \beta = \alpha/2$, así que $\vec u_1 = \tfrac{1}{\sqrt5}(2, 1, 0)$. Para $\sigma_2 = 10$: $40\alpha + 20\beta = 0 \Rightarrow \beta = -2\alpha$, así que $\vec u_2 = \tfrac{1}{\sqrt5}(1, -2, 0)$. Y $\vec u_3 = (0, 0, 1)$. Las tres son perpendiculares entre sí.
+
+El ángulo que forma $\vec u_1$ con el eje $x$ es $\arctan(1/2) = 26{,}57°$, el ángulo principal del **interactivo 4**.
+:::
+
+**5.** Repite el cálculo de $\tau_\theta$ del ejercicio 3 usando la expresión (1.41) en ejes principales.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Cosenos directores de $\vec n = \tfrac13(1,2,2)$ respecto a $\vec u_1, \vec u_2, \vec u_3$:
+
+$$
+\alpha = \vec n\cdot\vec u_1 = \frac{2 + 2}{3\sqrt5} = \frac{4}{3\sqrt5},\qquad
+\beta = \vec n\cdot\vec u_2 = \frac{1 - 4}{3\sqrt5} = -\frac{1}{\sqrt5},\qquad
+\gamma = \vec n\cdot\vec u_3 = \frac23
+$$
+
+$$
+\alpha^2 = \tfrac{16}{45},\quad \beta^2 = \tfrac{9}{45},\quad \gamma^2 = \tfrac{20}{45}\qquad(\text{suman } 1\ ✓)
+$$
+
+$$
+\sigma_\theta = 60\cdot\tfrac{16}{45} + 10\cdot\tfrac{9}{45} - 30\cdot\tfrac{20}{45} = \frac{960 + 90 - 600}{45} = 10\ \text{MPa}\ ✓
+$$
+
+$$
+\tau_\theta^2 = \tfrac{16}{45}\tfrac{9}{45}(50)^2 + \tfrac{16}{45}\tfrac{20}{45}(90)^2 + \tfrac{9}{45}\tfrac{20}{45}(40)^2
+= \frac{360\,000 + 2\,592\,000 + 288\,000}{2025} = 1600
+\;\Rightarrow\; \tau_\theta = 40\ \text{MPa}\ ✓
+$$
+:::
+
+**6.** ¿En qué planos se da la tensión tangencial máxima y cuánto vale?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+En (1.41), el término de mayor peso es el de $(\sigma_1 - \sigma_3)^2$, la mayor de las tres diferencias. Tomando $\beta = 0$ (planos que contienen al eje 2):
+
+$$
+\tau_\theta = |\alpha\gamma|\,(\sigma_1 - \sigma_3),\qquad \alpha^2 + \gamma^2 = 1
+$$
+
+El producto $|\alpha\gamma|$ es máximo para $\alpha^2 = \gamma^2 = \tfrac12$, es decir, en los planos a **45° de los ejes 1 y 3**:
+
+$$
+\tau_{\max} = \frac{\sigma_1 - \sigma_3}{2} = \frac{60 - (-30)}{2} = 45\ \text{MPa}
+$$
+
+El barrido numérico del script de Julia del apartado 1.6 confirma que no hay ningún plano con más tangencial. El tema siguiente lo verá de forma gráfica con los círculos de Mohr.
+:::
+
+**7.** ¿Qué forma tiene el elipsoide de Lamé en un estado hidrostático $\sigma_1 = \sigma_2 = \sigma_3 = -p$? ¿Cuánto vale la tensión tangencial en cualquier plano?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Es una **esfera** de radio $p$. Para cualquier $\vec n$, $\vec\sigma = -p\,\vec n$: el vector tensión siempre es paralelo a la normal. Todos los planos son principales y $\tau_\theta = 0$ en todos ellos. Con (1.41) se ve directamente: todas las diferencias $\sigma_i - \sigma_j$ son nulas.
+:::
+
+**8.** Si el tercer invariante de un estado tensional es nulo, ¿qué puede afirmarse?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$I_3 = \sigma_1\sigma_2\sigma_3 = 0$, así que **al menos una tensión principal es nula**. El polinomio característico queda $\lambda(\lambda^2 - I_1\lambda + I_2) = 0$: hay una raíz $\lambda = 0$ y las otras dos salen de la ecuación de segundo grado. Si solo una es nula, todos los vectores tensión están en el plano de las otras dos direcciones principales y el elipsoide de Lamé se reduce a una **elipse**: es el **estado de tensión plana**.
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+function pregunta(num, enunciado, opciones, correcta, explicacion) {
+  const id = `p${num}`;
+  const caja = document.createElement("div");
+  caja.className = "pregunta-test";
+  const op = opciones.map((o, i) =>
+    `<div class="form-check"><input class="form-check-input" type="radio" name="${id}" id="${id}-${i}" value="${i}">
+     <label class="form-check-label" for="${id}-${i}">${o}</label></div>`).join("");
+  caja.innerHTML = `<p><b>${num}.</b> ${enunciado}</p>${op}<p class="fb" style="margin:.5rem 0 0"></p>`;
+  const fb = caja.querySelector(".fb");
+  caja.addEventListener("change", (e) => {
+    const i = +e.target.value;
+    fb.innerHTML = i === correcta
+      ? `<span class="ok">✔ Correcto.</span> ${explicacion}`
+      : `<span class="ko">✘ No es correcto.</span> Vuelve a intentarlo.`;
+  });
+  return caja;
+}
+```
+
+```{ojs}
+//| echo: false
+pregunta(1, "El tensor de tensiones [T] es simétrico porque…",
+  ["las tensiones normales son siempre positivas",
+   "así lo exige el equilibrio de momentos del elemento (teorema de Cauchy)",
+   "se desprecian las fuerzas de volumen",
+   "el material es isótropo"], 1,
+  "La simetría viene de ΣM = 0, no del material: vale para cualquier sólido en equilibrio.")
+```
+
+```{ojs}
+//| echo: false
+pregunta(2, "En una dirección principal, el vector tensión…",
+  ["es perpendicular a la normal del plano",
+   "tiene componente normal nula",
+   "es paralelo a la normal y la tensión tangencial es nula",
+   "vale siempre lo mismo que la tensión tangencial máxima"], 2,
+  "[T]·n = λ·n: σ y n son paralelos, así que τθ = 0.")
+```
+
+```{ojs}
+//| echo: false
+pregunta(3, "Para σ = (30, 20, −20) MPa y n = (1, 2, 2)/3, la componente normal σθ vale…",
+  ["10 MPa", "40 MPa", "30 MPa", "−10 MPa"], 0,
+  "σθ = σ·n = (30 + 40 − 40)/3 = 10 MPa.")
+```
+
+```{ojs}
+//| echo: false
+pregunta(4, "¿Cuál de estas magnitudes NO depende del sistema de ejes elegido?",
+  ["σx", "τxy", "σx + σy + σz", "La componente σθx del vector tensión"], 2,
+  "Es el primer invariante I₁, la traza del tensor.")
+```
+
+```{ojs}
+//| echo: false
+pregunta(5, "Si σ₂ = σ₃ ≠ σ₁, el elipsoide de Lamé es…",
+  ["una esfera", "un elipsoide de revolución alrededor del eje 1", "una elipse plana", "un elipsoide general"], 1,
+  "Las direcciones 2 y 3 quedan indeterminadas: cualquier par perpendicular en el plano normal al eje 1.")
+```
+
+```{ojs}
+//| echo: false
+pregunta(6, "La matriz de cambio de base [C], con los vectores de la nueva base por filas, cumple…",
+  ["[C]ᵀ = [C]", "[C]ᵀ = [C]⁻¹", "det[C] = 0", "[T*] = [C]ᵀ[T][C]"], 1,
+  "Es ortogonal: sus filas son unitarias y perpendiculares entre sí. Por eso [T*] = [C][T][C]ᵀ.")
+```

@@ -1,0 +1,4 @@
+n en ejes principales = [0.5963, -0.4472, 0.6667]   |n| = 1.0
+σθ = 10.0 MPa
+τθ (1.40) = 40.0 MPa   τθ (1.41) = 40.0 MPa
+τθ máxima en el barrido = 45.0 MPa;  (σ1 − σ3)/2 = 45.0 MPa

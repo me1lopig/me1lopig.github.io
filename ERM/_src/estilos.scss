@@ -1,0 +1,84 @@
+/*-- scss:defaults --*/
+$primary: #1f4e79;
+$link-color: #1f5fa0;
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-size-root: 17px;
+$headings-color: #16324f;
+$navbar-bg: #16324f;
+$code-color: #8a2b2b;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap");
+
+h2 {
+  border-bottom: 2px solid #d6e2ee;
+  padding-bottom: .3rem;
+  margin-top: 2.6rem;
+}
+
+/* Ecuaciones destacadas (las que el original enmarca) */
+.ec-clave {
+  border-left: 4px solid $primary;
+  background: #f4f8fc;
+  padding: .2rem 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+/* Tarjetas de la portada */
+.temas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.tema {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #d6e2ee;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  .num { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #5b738c; }
+  h3 { margin: .2rem 0 .4rem; font-size: 1.15rem; border: 0; }
+  p { margin: 0; font-size: .92rem; color: #45576a; }
+  &.activo { border-color: $primary; box-shadow: 0 2px 10px rgba(31, 78, 121, .12); }
+  &.activo:hover { transform: translateY(-2px); transition: transform .15s; color: inherit; }
+  &.pendiente { opacity: .55; }
+}
+
+/* Interactivos */
+.interactivo {
+  border: 1px solid #d6e2ee;
+  border-radius: 10px;
+  padding: 1rem 1.2rem .6rem;
+  margin: 1.4rem 0;
+  background: #fbfdff;
+  form { --label-width: 70px; }
+  .tabla-res { font-variant-numeric: tabular-nums; }
+}
+.interactivo-titulo {
+  font-weight: 600;
+  color: $primary;
+  margin-bottom: .4rem;
+}
+
+/* Cuestionario de autoevaluación */
+.pregunta-test {
+  border: 1px solid #e3e9ef;
+  border-radius: 8px;
+  padding: .7rem 1rem;
+  margin: .9rem 0;
+  .form-check-label { margin-left: .35rem; cursor: pointer; }
+  .ok { color: #1b7a3a; font-weight: 600; }
+  .ko { color: #b23a2b; font-weight: 600; }
+}
+
+.figura-original img { max-width: 100%; border: 1px solid #eee; }
+
+.cell-output pre { background: #f6f8fa; }
+
+/* Las celdas OJS ocultas no necesitan botón de copiar */
+.cell .code-copy-button, div[id^="ojs-cell"] .code-copy-button { display: none !important; }

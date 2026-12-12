@@ -2,3 +2,7 @@ __pycache__/
 .pytest_cache/
 resumen.md
 nuevos.md
+
+# Quarto (ERM/_src): salida temporal y caché
+ERM/_src/.site/
+ERM/_src/.quarto/

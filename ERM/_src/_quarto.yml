@@ -1,0 +1,63 @@
+project:
+  type: website
+  # Se renderiza en una carpeta oculta y publicar.sh copia el resultado a ERM/.
+  # (Las carpetas que empiezan por punto no las recoge el sitemap de generar.py.)
+  output-dir: .site
+  render:
+    - index.qmd
+    - tema1.qmd
+  resources:
+    - figuras/*
+    - ojs/*
+    - julia/*.jl
+
+lang: es
+
+execute:
+  freeze: auto        # el código Python solo se vuelve a ejecutar si cambia el .qmd
+
+website:
+  title: "Elasticidad y Resistencia de Materiales"
+  site-url: https://me1lopig.github.io/ERM/
+  description: "Apuntes interactivos de Elasticidad y Resistencia de Materiales: desarrollos, animaciones, código en Python y Julia y cuestionarios resueltos."
+  page-navigation: true
+  reader-mode: true
+  search:
+    location: navbar
+    type: textbox
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: tema1.qmd
+        text: "Tema 1"
+    right:
+      - icon: github
+        href: https://github.com/me1lopig/me1lopig.github.io/tree/main/ERM
+        aria-label: Código fuente
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - section: "Temas"
+        contents:
+          - tema1.qmd
+  page-footer:
+    left: "© German · Elasticidad y Resistencia de Materiales"
+    right: "Hecho con [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilos.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "En este tema"
+    number-sections: false
+    code-copy: true
+    code-tools: false
+    code-fold: false
+    html-math-method: mathjax
+    fig-cap-location: bottom
+    smooth-scroll: true
+    link-external-newwindow: true
