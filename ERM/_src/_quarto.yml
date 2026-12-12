@@ -9,6 +9,7 @@ project:
     - tema2.qmd
     - tema3.qmd
     - tema4.qmd
+    - tema5.qmd
   resources:
     - figuras/*
     - ojs/*
@@ -42,6 +43,8 @@ website:
             text: "3 · Análisis de la deformación I"
           - href: tema4.qmd
             text: "4 · Análisis de la deformación II"
+          - href: tema5.qmd
+            text: "5 · Relación tensiones–deformaciones"
     right:
       - icon: github
         href: https://github.com/me1lopig/me1lopig.github.io/tree/main/ERM
@@ -56,6 +59,7 @@ website:
           - tema2.qmd
           - tema3.qmd
           - tema4.qmd
+          - tema5.qmd
   page-footer:
     left: "© German · Elasticidad y Resistencia de Materiales"
     right: "Hecho con [Quarto](https://quarto.org)"
