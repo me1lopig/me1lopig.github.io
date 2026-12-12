@@ -11,6 +11,7 @@ project:
     - tema4.qmd
     - tema5.qmd
     - tema6.qmd
+    - tema7.qmd
   resources:
     - figuras/*
     - ojs/*
@@ -48,6 +49,8 @@ website:
             text: "5 · Relación tensiones–deformaciones"
           - href: tema6.qmd
             text: "6 · Teoremas energéticos"
+          - href: tema7.qmd
+            text: "7 · Criterios de agotamiento"
     right:
       - icon: github
         href: https://github.com/me1lopig/me1lopig.github.io/tree/main/ERM
@@ -64,6 +67,7 @@ website:
           - tema4.qmd
           - tema5.qmd
           - tema6.qmd
+          - tema7.qmd
   page-footer:
     left: "© German · Elasticidad y Resistencia de Materiales"
     right: "Hecho con [Quarto](https://quarto.org)"
