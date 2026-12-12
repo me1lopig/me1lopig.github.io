@@ -126,6 +126,9 @@ p + p { margin-top: .8rem; }
 .insignia-libre { background: var(--verde-100); color: var(--verde-700); border-color: var(--verde-200); }
 .insignia-pago { background: var(--coral-100); color: var(--coral-600); border-color: #ffd0c4; }
 .insignia-inactiva { background: var(--ambar-100); color: var(--ambar-700); border-color: #f3dca6; }
+.lista-temas { margin: 0; padding-left: 1.4rem; display: grid; gap: .2rem; font-size: .95rem; color: var(--tinta-2); }
+.lista-temas a { color: var(--verde-800); text-decoration: none; }
+.lista-temas a:hover { text-decoration: underline; }
 .enlaces { display: flex; gap: .4rem; flex-wrap: wrap; }
 .enlace { display: inline-flex; align-items: center; gap: .35rem; padding: .38rem .75rem; border-radius: 999px; font-size: .88rem; font-weight: 600; text-decoration: none; color: var(--verde-800); border: 1px solid var(--verde-200); background: var(--blanco); }
 .enlace:hover { border-color: var(--verde-600); color: var(--verde-900); }
