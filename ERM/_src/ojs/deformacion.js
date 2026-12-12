@@ -51,3 +51,20 @@ export function ejercicioCampo(rng = Math.random) {
   const r = descomponer([[ux, uy], [vx, vy]]);   // en unidades de 1e-4
   return { coef: { a, b, d, e, f, g }, x0, y0, ux, uy, vx, vy, ...r };
 }
+
+// ---------------------------------------------------------------------------
+// Tema 4: roseta de 0°-45°-90° y deformaciones principales en el plano
+// (mismas fórmulas que las tensiones con τ → γ/2)
+// ---------------------------------------------------------------------------
+export function ejercicioRoseta(rng = Math.random) {
+  const e0 = entero(rng, -6, 12) * 50, e45 = entero(rng, -6, 12) * 50, e90 = entero(rng, -6, 12) * 50;  // µε
+  const ex = e0, ey = e90, gxy = 2 * e45 - e0 - e90;           // de (4.23) con θ = 0°, 45°, 90°
+  const C = (ex + ey) / 2, R = Math.sqrt(((ex - ey) / 2) ** 2 + (gxy / 2) ** 2);
+  const th1 = (0.5 * Math.atan2(gxy, ex - ey) * 180) / Math.PI;
+  const e1 = C + R, e2 = C - R;
+  const ev = e1 + e2;                                           // en el plano (ε3 = 0 si deformación plana)
+  // comprobación: εn(45°) con (4.23) debe devolver la lectura
+  const t = Math.PI / 4;
+  const e45calc = ex * Math.cos(t) ** 2 + (gxy / 2) * Math.sin(2 * t) + ey * Math.sin(t) ** 2;
+  return { e0, e45, e90, ex, ey, gxy, C, R, e1, e2, th1, gmax: 2 * R, ev, e45calc };
+}
