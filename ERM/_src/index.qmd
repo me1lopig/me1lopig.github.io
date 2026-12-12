@@ -18,7 +18,7 @@ Apuntes de la asignatura convertidos en una web de estudio. Cada tema sigue el d
 <a class="tema activo" href="tema3.html"><span class="num">Tema 3</span><h3>Análisis de la deformación I</h3><p>Vector desplazamiento, deformaciones longitudinales y angulares, giros, matriz de deformación y matriz de giro.</p></a>
 <a class="tema activo" href="tema4.html"><span class="num">Tema 4</span><h3>Análisis de la deformación II</h3><p>Deformaciones principales, vector deformación unitaria, variación de volumen, compatibilidad y elipsoide de deformaciones.</p></a>
 <a class="tema activo" href="tema5.html"><span class="num">Tema 5</span><h3>Relación entre tensiones y deformaciones</h3><p>Leyes de Hooke generalizadas, G = E/2(1+ν), ecuaciones de Lamé, deformación plana frente a tensión plana y el problema elástico.</p></a>
-<div class="tema pendiente"><span class="num">Tema 6</span><h3>Próximamente</h3><p>En preparación.</p></div>
+<a class="tema activo" href="tema6.html"><span class="num">Tema 6</span><h3>Teoremas energéticos</h3><p>Clapeyron, energía de deformación y de distorsión, Betti y Maxwell, Castigliano, trabajo mínimo y trabajos virtuales.</p></a>
 <div class="tema pendiente"><span class="num">Tema 7</span><h3>Próximamente</h3><p>En preparación.</p></div>
 </div>
 ```
