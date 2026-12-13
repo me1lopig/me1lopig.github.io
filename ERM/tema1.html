@@ -364,7 +364,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="./tema5.html">
- <span class="dropdown-text">5 · Relación tensiones–deformaciones</span></a>
+ <span class="dropdown-text">5 · Relación entre tensiones y deformaciones</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tema6.html">
@@ -1033,7 +1033,7 @@ Z + \frac{\partial \tau_{xz}}{\partial x} + \frac{\partial \tau_{yz}}{\partial y
 \tag{1.16}
 \]</span></p>
 </div>
-<p>Son las de las tres caras vistas; al ser infinitesimal la distancia entre caras paralelas, se admite que en las caras no vistas actúan las mismas (figura 1.9).</p>
+<p>Son las de las tres caras vistas; al ser infinitesimal la distancia entre caras paralelas, se admite que en las caras no vistas actúan las mismas (figura 1.4).</p>
 </section>
 <section id="comprobación-con-código-está-en-equilibrio-este-campo-de-tensiones" class="level3">
 <h3 class="anchored" data-anchor-id="comprobación-con-código-está-en-equilibrio-este-campo-de-tensiones">Comprobación con código: ¿está en equilibrio este campo de tensiones?</h3>
@@ -1042,7 +1042,7 @@ Z + \frac{\partial \tau_{xz}}{\partial x} + \frac{\partial \tau_{yz}}{\partial y
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="3ef86313" class="cell" data-execution_count="1">
+<div id="856a0df5" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x, y, z <span class="op">=</span> sp.symbols(<span class="st">"x y z"</span>)</span>
@@ -1368,7 +1368,7 @@ F_z &amp;= \tau_{xz}\,\alpha + \tau_{yz}\,\beta + \sigma_z\,\gamma
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<div id="50fc5ea3" class="cell" data-execution_count="2">
+<div id="555798db" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> np.array([[<span class="fl">50.0</span>, <span class="fl">20.0</span>,   <span class="fl">0.0</span>],</span>
@@ -1639,7 +1639,7 @@ I_3 = \sigma_1\,\sigma_2\,\sigma_3
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<div id="d5e7388a" class="cell" data-execution_count="3">
+<div id="4aa54375" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> np.array([[<span class="fl">50.0</span>, <span class="fl">20.0</span>,   <span class="fl">0.0</span>],</span>
@@ -1749,7 +1749,7 @@ u3 = [0.0, 0.0, 1.0]
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<div id="e4fdc6a3" class="cell" data-execution_count="4">
+<div id="f920ba08" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>s1, s2, s3, a, b, g <span class="op">=</span> sp.symbols(<span class="st">"sigma1 sigma2 sigma3 alpha beta gamma"</span>, real<span class="op">=</span><span class="va">True</span>)</span>
