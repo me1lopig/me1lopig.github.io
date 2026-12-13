@@ -46,7 +46,7 @@ website:
           - href: tema4.qmd
             text: "4 · Análisis de la deformación II"
           - href: tema5.qmd
-            text: "5 · Relación tensiones–deformaciones"
+            text: "5 · Relación entre tensiones y deformaciones"
           - href: tema6.qmd
             text: "6 · Teoremas energéticos"
           - href: tema7.qmd

@@ -219,7 +219,7 @@ viewof sig = Inputs.form({
 
 ## 5.4 El problema elástico en elasticidad bidimensional
 
-Se particulariza el esquema general (figura 1.1) a los dos casos planos que más aparecen en la práctica.
+Se particulariza el esquema general ([figura 1.1 del Tema 1](tema1.qmd)) a los dos casos planos que más aparecen en la práctica.
 
 ### 5.4.1 Estado de deformación plana
 
@@ -432,7 +432,7 @@ viewof pl = Inputs.form({
 
 ## 5.5 Planteamiento general del problema elástico
 
-Hay que tener presente el esquema general (figura 1.1), con todas las ecuaciones de este tema y los anteriores.
+Hay que tener presente el esquema general ([figura 1.1 del Tema 1](tema1.qmd)), con todas las ecuaciones de este tema y los anteriores.
 
 ### 5.5.1 Planteamiento en movimientos
 

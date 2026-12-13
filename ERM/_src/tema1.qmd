@@ -448,7 +448,7 @@ $$
 $$
 :::
 
-Son las de las tres caras vistas; al ser infinitesimal la distancia entre caras paralelas, se admite que en las caras no vistas actúan las mismas (figura 1.9).
+Son las de las tres caras vistas; al ser infinitesimal la distancia entre caras paralelas, se admite que en las caras no vistas actúan las mismas (figura 1.4).
 
 ### Comprobación con código: ¿está en equilibrio este campo de tensiones?
 
