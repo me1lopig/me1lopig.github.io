@@ -226,6 +226,8 @@ $$
 \frac{u}{u_0} = \sum_{m=0}^{\infty}\frac{2}{M}\,\operatorname{sen}\frac{M z}{H_d}\;e^{-M^2T_v} \qquad M = \frac{\pi}{2}(2m+1) \tag{5.12}
 $$
 
+donde $z$ se mide desde una cara que drena. Cumple las condiciones de contorno: $u = 0$ en la cara drenante y, si la otra es impermeable, $\partial u/\partial z = 0$ en ella, porque el agua no la atraviesa.
+
 El **grado de consolidación medio** $U$ es la parte del asiento que ya se ha producido:
 
 ::: {.ec-clave}

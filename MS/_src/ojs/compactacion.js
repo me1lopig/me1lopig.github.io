@@ -20,7 +20,7 @@ export const SUELOS_PROCTOR = {
   "Arcilla de baja plasticidad": { G: 2.70, PN: [[12, 16.4], [14.5, 17.2], [17, 17.5], [19, 17.2], [21.5, 16.4]], PM: [[8, 18.0], [10, 18.9], [12.5, 19.3], [15, 18.3], [17, 17.5]] },
   "Arcilla de alta plasticidad": { G: 2.74, PN: [[20, 14.2], [23, 14.8], [26, 15.0], [29, 14.7], [32, 14.0]], PM: [[13, 16.2], [16, 17.1], [18.5, 17.4], [21, 16.6], [24, 15.6]] }
 };
-export const PATRON = { f25: 13.35, f5: 20.0 };                                                   // fuerzas patrón, kN
+export const PATRON = { f25: 13.2, f5: 20.0 };                                                   // fuerzas patrón, kN
 export const cbr = (F25, F5) => { const a = 100 * F25 / PATRON.f25, b = 100 * F5 / PATRON.f5; return { a, b, CBR: Math.max(a, b) }; };   // (3.5)
 export const interpola = (pts, x) => { const i = Math.max(1, pts.findIndex((p) => p[0] >= x) < 0 ? pts.length - 1 : pts.findIndex((p) => p[0] >= x)), [a, b] = [pts[i - 1], pts[i]]; return a[1] + (x - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); };
 export const moduloPlaca = (D, dp, ds) => 0.75 * D * dp / ds;                                     // (3.8) MPa, mm

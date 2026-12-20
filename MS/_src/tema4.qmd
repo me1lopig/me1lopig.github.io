@@ -144,12 +144,14 @@ $$
 
 Con $OCR = 1$ queda la fórmula de Jaky, $K_0 = 1 - \operatorname{sen}\varphi'$. El exponente $\operatorname{sen}\varphi'$ es de Mayne y Kulhawy (1982). El CTE DB SE-C usa $\sqrt{OCR}$ y no permite aplicarla con valores de $OCR$ superiores a 25 – 30.
 
-| Suelo | $K_0$ orientativo |
-|---|---|
-| Arena densa | 0,35 – 0,45 |
-| Arena suelta | 0,45 – 0,55 |
-| Arcilla normalmente consolidada | 0,5 – 0,7 |
-| Arcilla muy sobreconsolidada | más de 1 |
+Algunos valores calculados con (4.6):
+
+| Suelo | $\varphi'$ | $OCR$ | $K_0$ |
+|---|---|---|---|
+| Arena densa | 36° – 40° | 1 | 0,36 – 0,41 |
+| Arena suelta | 28° – 32° | 1 | 0,47 – 0,53 |
+| Arcilla normalmente consolidada | 20° – 28° | 1 | 0,53 – 0,66 |
+| Arcilla muy sobreconsolidada | 24° | 10 | 1,5 |
 
 ::: {.callout-note collapse="true"}
 ## Desarrollo: $K_0$ en un suelo elástico

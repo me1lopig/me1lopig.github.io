@@ -45,7 +45,7 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - Carrillo, N. (1942). *Simple two and three dimensional cases in the theory of consolidation of soils*. *Journal of Mathematics and Physics*, 21, 1–5.
 - Geoengineer. [*Prefabricated vertical drains*](https://www.geoengineer.org/education/web-based-class-projects/select-topics-in-ground-improvement/prefabricated-vertical-drains?start=5). Diámetro equivalente de los drenes mecha.
 - Código Técnico de la Edificación, DB SE-C, tabla 2.2: distorsiones angulares límite.
-- Ministerio de Fomento. *Guía de cimentaciones en obras de carretera*, y Puertos del Estado, *ROM 0.5-05*. Asientos elásticos y movimientos admisibles.
+- Ministerio de Fomento (2009). [*Guía de cimentaciones en obras de carretera*](http://www.carreteros.org/normativa/estructuras/otras/pdfs/guia_cimentaciones.pdf), y Puertos del Estado, *ROM 0.5-05*. Asientos elásticos y movimientos admisibles.
 
 ## Fuentes usadas para completar el Tema 7
 

@@ -209,11 +209,11 @@ El **CBR** (*California Bearing Ratio*) mide la capacidad de soporte de un suelo
 
 ![Figura 3.2. Ensayo CBR. Si la curva empieza con curvatura hacia arriba, se prolonga el tramo recto y se toma como origen su corte con el eje.](figuras/t3/fig-3-2-cbr.svg){.figura-original fig-align="center" width="96%"}
 
-La fuerza se compara con la de una grava machacada patrón, 13,35 kN para 2,5 mm de penetración y 20 kN para 5 mm. El índice es el **mayor** de los dos porcentajes:
+La fuerza se compara con la de una grava machacada patrón, 13,2 kN para 2,5 mm de penetración y 20 kN para 5 mm. El índice es el **mayor** de los dos porcentajes:
 
 ::: {.ec-clave}
 $$
-CBR = \max\left(\frac{F_{2{,}5}}{13{,}35},\; \frac{F_{5}}{20}\right)\cdot 100 \tag{3.5}
+CBR = \max\left(\frac{F_{2{,}5}}{13{,}2},\; \frac{F_{5}}{20}\right)\cdot 100 \tag{3.5}
 $$
 :::
 
@@ -252,14 +252,6 @@ viewof cb = Inputs.form({
 
 <small>Las tres probetas están al 91, 96 y 101 % de la densidad máxima. Los umbrales 3 y 5 son los del PG-3 para terraplenes.</small>
 :::
-
-| CBR | Valoración orientativa como explanada |
-|---|---|
-| menos de 3 | Mala: hay que sustituir o estabilizar |
-| 3 – 5 | Pobre |
-| 5 – 10 | Aceptable |
-| 10 – 20 | Buena |
-| más de 20 | Muy buena |
 
 ## 3.5 Control en obra
 
@@ -349,7 +341,7 @@ La relación es $2{,}63/0{,}583 = 4{,}5$.
 
 ::: {.callout-note collapse="true"}
 ## Solución
-$1{,}10/13{,}35 = 8{,}2\,\%$ y $1{,}74/20 = 8{,}7\,\%$. El índice es **8,7**, mayor que 5, así que por CBR sirve en todas, incluida la coronación. Faltan por comprobar los demás requisitos: finos, plasticidad, sales e hinchamiento.
+$1{,}10/13{,}2 = 8{,}3\,\%$ y $1{,}74/20 = 8{,}7\,\%$. El índice es **8,7**, mayor que 5, así que por CBR sirve en todas, incluida la coronación. Faltan por comprobar los demás requisitos: finos, plasticidad, sales e hinchamiento.
 :::
 
 **5. Una placa de 300 mm asienta 0,90 mm en el primer ciclo y 0,36 mm en el segundo, entre las mismas presiones, separadas 0,10 MPa. Calcula $E_{v1}$, $E_{v2}$ y $K$.**
@@ -431,7 +423,7 @@ viewof semilla = botonContador("🎲 Generar nuevos datos")
   <p>Una probeta de ${d.h0} mm de altura, sumergida 96 horas, aumenta <b>${fmt(d.dh)} mm</b>. En la penetración se miden <b>${fmt(d.F25)} kN</b> a 2,5 mm y <b>${fmt(d.F5)} kN</b> a 5 mm. Calcula el hinchamiento y el CBR, e indica en qué zonas de un terraplén cumple el mínimo del PG-3.</p>
   ${plegable("Ver resolución paso a paso",
     html`<p><b>1. Hinchamiento con (3.6).</b></p>`, tex.block`h = 100\cdot\frac{${tx(d.dh)}}{${d.h0}} = ${tx(d.hin)}\ \%`,
-    html`<p><b>2. Índice CBR con (3.5).</b></p>`, tex.block`\frac{${tx(d.F25)}}{13{,}35} = ${tx(d.a, 1)}\ \% \qquad \frac{${tx(d.F5)}}{20} = ${tx(d.b, 1)}\ \%`,
+    html`<p><b>2. Índice CBR con (3.5).</b></p>`, tex.block`\frac{${tx(d.F25)}}{13{,}2} = ${tx(d.a, 1)}\ \% \qquad \frac{${tx(d.F5)}}{20} = ${tx(d.b, 1)}\ \%`,
     html`<p>Se toma el mayor: <b>CBR = ${fmt(d.CBR, 1)}</b>.</p>`,
     html`<p><b>3. Uso.</b> Cumple el mínimo de CBR en <b>${d.zona}</b>.</p>`
   )}</div>`;

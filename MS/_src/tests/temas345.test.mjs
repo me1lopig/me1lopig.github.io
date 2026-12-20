@@ -16,7 +16,7 @@ test("T3: los suelos de ejemplo quedan bajo la curva de saturación", () => {
     for (const [w, gd] of [...s.PN, ...s.PM]) assert.ok(C.saturacion(w / 100, gd, s.G) < 0.97, `${w} ${gd}`);
     for (const p of [n, m]) { const S = C.saturacion(p.x / 100, p.y, s.G); assert.ok(S > 0.7 && S < 0.95, "Sr " + S); } } });
 test("T3: CBR y ejercicios", () => {
-  cerca(C.cbr(1.335, 2.4).CBR, 12); cerca(C.moduloPlaca(300, 0.1, 0.5), 45); const r = azar(3);
+  cerca(C.cbr(1.32, 2.4).a, 10); cerca(C.cbr(1.32, 2.4).CBR, 12); cerca(C.moduloPlaca(300, 0.1, 0.5), 45); const r = azar(3);
   for (let i = 0; i < 2000; i++) { const p = C.ejercicioProctor(r), a = C.ejercicioArena(r), c = C.ejercicioCBR(r); assert.ok(p.Sr > 0.7 && p.Sr < 0.95 && p.filas.every((f) => C.saturacion(f.w / 100, f.gd, p.G) < 1), "Sr " + p.Sr); assert.ok(a.gc > 92 && a.gc < 104 && C.saturacion(a.w, a.gd, 2.7) < 1.0, `${a.gc} ${C.saturacion(a.w, a.gd, 2.7)}`); assert.ok(c.CBR > 3 && c.hin < 3.1); }
 });
 test("T4: perfiles", () => {
