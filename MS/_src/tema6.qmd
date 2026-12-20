@@ -1,0 +1,790 @@
+---
+title: "Tema 6. El agua en el suelo"
+subtitle: "Mecánica de Suelos"
+description: "Carga hidráulica, capilaridad, ley de Darcy, ensayos de permeabilidad, terreno estratificado, redes de flujo, fuerzas de filtración, sifonamiento y subpresión. Ampliación: filtración en presas de tierra."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {fmt, tx} from "./ojs/suelos.js"
+import {equivalente, gradienteCritico, red, bloque, columna, ejercicioPermeametro, ejercicioEstratos, ejercicioFondo, ejercicioRed} from "./ojs/filtracion.js"
+import {svgRed, svgColumna, svgFondo} from "./ojs/dibujos6.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+// número en notación científica, para texto y para fórmulas
+cien = (x, d = 1) => { const e = Math.floor(Math.log10(x) + 1e-9), s = [..."⁰¹²³⁴⁵⁶⁷⁸⁹"]; return `${fmt(x / 10 ** e, d)}·10${e < 0 ? "⁻" : ""}${[...String(Math.abs(e))].map((c) => s[c]).join("")}`; }
+ct = (x, d = 1) => { const e = Math.floor(Math.log10(x) + 1e-9); return `${tx(x / 10 ** e, d)}\\cdot 10^{${e}}`; }
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A calcular **cuánta agua** circula por un terreno con la ley de Darcy y las redes de flujo, y a medir su **permeabilidad** en el laboratorio y en el campo. Sobre todo, a entender que el agua en movimiento **empuja** al suelo, y a comprobar si una excavación puede romper por **sifonamiento** o por **subpresión**. La tensión efectiva, que se usa en todo el tema, está en el [Tema 4](tema4.qmd#presión-del-agua-y-tensión-efectiva).
+:::
+
+## 6.1 El agua en el terreno
+
+### Formaciones según su comportamiento
+
+| | Almacena agua | La transmite | Ejemplos |
+|---|---|---|---|
+| **Acuífero** | Sí | Bien | Gravas, arenas, calizas karstificadas |
+| **Acuitardo** | Sí | Despacio | Limos, arenas limosas o arcillosas |
+| **Acuicludo** | Sí | Casi nada | Arcillas |
+| **Acuífugo** | No | No | Granitos y gneises sin fracturas |
+
+Un acuífero es **libre** si su límite superior es el nivel freático, a la presión atmosférica. Es **confinado** si está entre dos capas impermeables y el agua tiene presión: al perforarlo, el nivel sube por encima de su techo. Esta diferencia es decisiva en las excavaciones (apartado 6.6).
+
+### Carga hidráulica
+
+El agua no va de donde hay más presión a donde hay menos, sino de donde hay más **energía** a donde hay menos. La energía por unidad de peso es la **carga hidráulica** o altura piezométrica $h$, suma de la cota y de la altura de presión:
+
+::: {.ec-clave}
+$$
+h = z + \frac{u}{\gamma_w} \tag{6.1}
+$$
+:::
+
+El término de velocidad de Bernoulli, $v^2/2g$, se desprecia porque el agua se mueve muy despacio. $h$ es la cota a la que sube el agua en un **piezómetro** (figura 6.1). Si $h$ es igual en todos los puntos, no hay movimiento.
+
+![Figura 6.1. Pérdida de carga entre dos piezómetros. La diferencia de niveles Δh es la carga que el agua gasta en ir de A a B.](figuras/t6/fig-6-1-darcy.svg){.figura-original fig-align="center" width="80%"}
+
+### Ascenso capilar
+
+Por encima del nivel freático, la tensión superficial hace subir el agua por los huecos finos. La altura depende del tamaño de los poros, que se relaciona con $D_{10}$ y el índice de huecos $e$:
+
+$$
+h_c = \frac{C}{e\,D_{10}} \qquad C = 10 - 50\ \text{mm}^2 \tag{6.2}
+$$
+
+Con $D_{10}$ en mm, $h_c$ sale en mm. Son unos centímetros en una arena gruesa y varios metros en un limo. En esa franja la presión del agua es negativa.
+
+## 6.2 La ley de Darcy
+
+Darcy comprobó en 1856, con filtros de arena, que el caudal es proporcional a la pérdida de carga e inversamente proporcional a la longitud recorrida:
+
+::: {.ec-clave}
+$$
+v = k\,i \qquad i = \frac{\Delta h}{L} \qquad Q = k\,i\,A \tag{6.3}
+$$
+:::
+
+$i$ es el **gradiente hidráulico**, adimensional, y $k$ el **coeficiente de permeabilidad**, con unidades de velocidad. La ley es válida en régimen laminar, que es lo normal en los suelos. Deja de cumplirse en gravas gruesas y escolleras, donde el flujo es turbulento.
+
+### Velocidad de descarga y velocidad real
+
+$v$ es un caudal dividido por la sección **total**. Pero el agua solo pasa por los huecos, así que entre los granos va más deprisa:
+
+::: {.ec-clave}
+$$
+v_s = \frac{v}{n} = v\,\frac{1+e}{e} \tag{6.4}
+$$
+:::
+
+Para calcular caudales se usa $v$. Para saber cuánto tarda en llegar un contaminante, $v_s$.
+
+### Valores de la permeabilidad
+
+Ningún otro parámetro del suelo varía tanto: entre una grava y una arcilla hay más de siete órdenes de magnitud. Valores orientativos de la tabla D.28 del CTE DB SE-C:
+
+| Suelo | $k$ (m/s) |
+|---|---|
+| Grava limpia | más de 10⁻² |
+| Arena limpia y mezclas de grava y arena limpia | 10⁻² – 10⁻⁵ |
+| Arena fina, limo y mezclas de arena, limo y arcilla | 10⁻⁵ – 10⁻⁹ |
+| Arcilla | menos de 10⁻⁹ |
+
+Depende del tamaño de los huecos más que de su cantidad: una arcilla puede tener el doble de porosidad que una arena y ser un millón de veces menos permeable. En **arenas limpias** se estima con la fórmula de Hazen:
+
+$$
+k\ (\text{m/s}) \approx 0{,}01\;D_{10}^2 \qquad (D_{10}\ \text{en mm}) \tag{6.5}
+$$
+
+Los granos finos son los que mandan, porque rellenan los huecos. Un pequeño aumento de finos puede reducir mucho la permeabilidad.
+
+## 6.3 Cómo se mide la permeabilidad
+
+### En el laboratorio
+
+Se hace pasar agua por una muestra saturada (UNE-EN ISO 17892-11; antes, UNE 103403). Hay dos montajes (figura 6.2).
+
+![Figura 6.2. Permeámetros de carga constante y de carga variable.](figuras/t6/fig-6-2-permeametros.svg){.figura-original fig-align="center" width="96%"}
+
+**Carga constante.** Se mantiene la diferencia de niveles $\Delta h$ y se recoge un volumen $V$ en un tiempo $t$. Es adecuado para suelos permeables, en los que el volumen se mide bien:
+
+::: {.ec-clave}
+$$
+k = \frac{V\,L}{\Delta h\,A\,t} \tag{6.6}
+$$
+:::
+
+**Carga variable.** En un suelo poco permeable pasaría demasiada poca agua. Se mide cómo baja el nivel en un tubo fino de área $a$, desde $h_1$ hasta $h_2$:
+
+::: {.ec-clave}
+$$
+k = \frac{a\,L}{A\,t}\,\ln\frac{h_1}{h_2} \tag{6.7}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo de (6.7)
+
+Lo que baja el nivel en el tubo es igual a lo que atraviesa la muestra:
+
+$$
+-a\,\frac{dh}{dt} = k\,\frac{h}{L}\,A
+\;\Rightarrow\;
+-\int_{h_1}^{h_2}\frac{dh}{h} = \frac{k\,A}{a\,L}\int_0^t dt
+\;\Rightarrow\;
+\ln\frac{h_1}{h_2} = \frac{k\,A}{a\,L}\,t
+$$
+:::
+
+Una muestra pequeña no recoge las grietas, las capas finas ni los cambios del terreno. Por eso la permeabilidad del laboratorio puede diferir mucho de la real. También se obtiene de forma indirecta del ensayo edométrico, con $k = c_v\,m_v\,\gamma_w$ ([Tema 5](tema5.qmd)).
+
+### En el campo
+
+| Ensayo | Dónde | Terreno |
+|---|---|---|
+| **Lefranc** | Sondeo, bajo el nivel freático | Suelos granulares y rocas muy fracturadas |
+| **Gilg-Gavard** | Sondeo | Suelos de permeabilidad media a baja |
+| **Matsuo** | Zanja larga en superficie | Suelos secos o semisaturados |
+| **Haefeli** | Artesa de 1,5 × 1,5 m en superficie | Suelos secos o semisaturados |
+| **Lugeon** | Sondeo, con obturadores | Macizos rocosos |
+
+**Lefranc.** Se llena el sondeo de agua y se mide el caudal $Q$ que mantiene un nivel constante $h$ sobre el freático, o la velocidad a la que baja. Con $C$ el coeficiente de forma del tramo filtrante y $S$ la sección del sondeo:
+
+$$
+k = \frac{Q}{C\,h} \qquad\qquad k = \frac{S}{C\,t}\,\ln\frac{h_1}{h_2} \tag{6.8}
+$$
+
+Para un tramo cilíndrico largo, de longitud $L$ y diámetro $d$, lejos de los límites de la capa, se suele tomar:
+
+$$
+C = \frac{2\pi L}{\ln(2L/d)} \tag{6.9}
+$$
+
+**Matsuo.** $Q$ es el caudal por metro de zanja, $B$ su ancho y $H$ el calado. Si la capa impermeable está muy profunda, $k = Q/(B+2H)$. Si está a poca profundidad, $k = Q/(B-2H)$.
+
+**Lugeon.** Se inyecta agua a presión en tramos de unos 5 m, en escalones de subida y bajada de 10 minutos. Una **unidad Lugeon** es la admisión de 1 litro por minuto y metro de sondeo con una presión de 10 bar (1 MPa), y equivale de forma aproximada a $10^{-7}$ m/s. La forma de la curva presión – caudal indica si las fisuras se abren, se lavan o se colmatan.
+
+**Ensayo de bombeo.** Es el más representativo. Se bombea de un pozo y se mide el descenso en piezómetros cercanos, por lo que afecta a un volumen de terreno mucho mayor.
+
+## 6.4 Terreno estratificado
+
+Los suelos se depositan en capas. Para varias capas de espesor $d_i$ y permeabilidad $k_i$ hay dos casos extremos (figura 6.3):
+
+![Figura 6.3. Flujo paralelo y perpendicular a las capas.](figuras/t6/fig-6-3-estratos.svg){.figura-original fig-align="center" width="95%"}
+
+::: {.ec-clave}
+**Paralelo.** El gradiente es el mismo en todas las capas y se suman los caudales:
+$$
+k_h = \frac{\sum k_i\,d_i}{\sum d_i} \tag{6.10}
+$$
+
+**Perpendicular.** El caudal es el mismo y se suman las pérdidas de carga:
+$$
+k_v = \frac{\sum d_i}{\sum \dfrac{d_i}{k_i}} \tag{6.11}
+$$
+:::
+
+Siempre se cumple $k_h \ge k_v$. Una capa fina de arcilla casi no influye en el flujo horizontal, pero puede **bloquear** el vertical.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Permeabilidad equivalente
+:::
+
+```{ojs}
+//| echo: false
+viewof es = Inputs.form({
+  d1: Inputs.range([0.5, 10], {step: 0.5, value: 3, label: "d₁ (m)"}),
+  e1: Inputs.range([-9, -2], {step: 0.5, value: -4, label: "log k₁"}),
+  d2: Inputs.range([0.1, 10], {step: 0.1, value: 0.2, label: "d₂ (m)"}),
+  e2: Inputs.range([-10, -2], {step: 0.5, value: -9, label: "log k₂"}),
+  d3: Inputs.range([0.5, 10], {step: 0.5, value: 4, label: "d₃ (m)"}),
+  e3: Inputs.range([-9, -2], {step: 0.5, value: -4.5, label: "log k₃"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const c = [1, 2, 3].map((i) => ({d: es["d" + i], k: 10 ** es["e" + i]})), r = equivalente(c), Q = c.map((x) => x.k * x.d), R = c.map((x) => x.d / x.k), sq = d3.sum(Q), sr = d3.sum(R);
+  const barra = (p, col) => html`<div style="background:#e8edf2;height:12px;width:140px;border-radius:4px"><div style="height:12px;border-radius:4px;width:${100 * p}%;background:${col}"></div></div>`;
+  return html`<table class="tabla-res"><tbody><tr><th>Capa</th><th>k (m/s)</th><th>Caudal horizontal</th><th>Pérdida de carga vertical</th></tr>${c.map((x, i) => html`<tr><td>${i + 1} · ${fmt(x.d, 1)} m</td><td class="num">${cien(x.k)}</td><td>${barra(Q[i] / sq, "#1f4e79")} ${fmt(100 * Q[i] / sq, 1)} %</td><td>${barra(R[i] / sr, "#c0392b")} ${fmt(100 * R[i] / sr, 1)} %</td></tr>`)}</tbody></table>
+  <p>k<sub>h</sub> = <b>${cien(r.kh)} m/s</b> y k<sub>v</sub> = <b>${cien(r.kv)} m/s</b>. El conjunto es <b>${r.kh / r.kv < 1000 ? fmt(r.kh / r.kv, 1) : cien(r.kh / r.kv)}</b> veces más permeable en horizontal.</p>`;
+}
+```
+
+<small>Los deslizadores de permeabilidad dan el exponente: −4 es 10⁻⁴ m/s. La capa 2 empieza siendo una arcilla de solo 20 cm.</small>
+:::
+
+## 6.5 Redes de flujo
+
+### La ecuación de Laplace
+
+En un suelo saturado, homogéneo e isótropo, en régimen permanente, entra en cada elemento tanta agua como sale. Al combinar esa condición con la ley de Darcy queda:
+
+::: {.ec-clave}
+$$
+\frac{\partial^2 h}{\partial x^2} + \frac{\partial^2 h}{\partial z^2} = 0 \tag{6.12}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo de (6.12)
+
+La conservación de la masa en dos dimensiones es $\frac{\partial v_x}{\partial x} + \frac{\partial v_z}{\partial z} = 0$. Según Darcy, $v_x = -k_x\frac{\partial h}{\partial x}$ y $v_z = -k_z\frac{\partial h}{\partial z}$. El signo menos indica que el agua va hacia donde disminuye $h$. Al sustituir:
+
+$$
+\frac{\partial}{\partial x}\left(k_x\frac{\partial h}{\partial x}\right) + \frac{\partial}{\partial z}\left(k_z\frac{\partial h}{\partial z}\right) = 0
+$$
+
+Con $k_x = k_z$ constante se simplifica y queda la ecuación de Laplace.
+:::
+
+Su solución son dos familias de curvas que se cortan en **ángulo recto** (figura 6.4): las **líneas de corriente**, que sigue el agua, y las **equipotenciales**, en las que $h$ es constante.
+
+![Figura 6.4. Red de flujo bajo una tablestaca hincada hasta la mitad del estrato permeable.](figuras/t6/fig-6-4-red.svg){.figura-original fig-align="center" width="95%"}
+
+### Cómo se dibuja a mano
+
+1. Se dibuja a escala la sección y se identifica el **contorno**. Las superficies de entrada y salida del agua son equipotenciales. Las superficies impermeables, como la base y la pantalla, son líneas de corriente.
+2. Se trazan tres o cuatro líneas de corriente suaves, perpendiculares a la entrada y a la salida.
+3. Se trazan las equipotenciales, perpendiculares a las anteriores, de modo que formen **cuadrados curvilíneos**, en los que cabe un círculo tangente a los cuatro lados.
+4. Se retoca hasta que se cumpla en toda la red. Los errores pequeños apenas afectan al caudal.
+
+### Qué se obtiene de la red
+
+Si hay $N_f$ canales de flujo y $N_d$ saltos de potencial, con una pérdida de carga total $H$, el **caudal** por metro de ancho es:
+
+::: {.ec-clave}
+$$
+q = k\,H\,\frac{N_f}{N_d} \tag{6.13}
+$$
+:::
+
+Entre dos equipotenciales consecutivas se pierde $\Delta h = H/N_d$. Al contar saltos se conoce $h$ en cualquier punto, y con (6.1) la **presión** $u = \gamma_w(h-z)$. El **gradiente** en un cuadrado de lado $l$ es $i = \Delta h/l$, mayor donde los cuadrados son más pequeños.
+
+**Terreno anisótropo.** Si $k_h \ne k_v$, se dibuja la sección con las distancias horizontales multiplicadas por $\sqrt{k_v/k_h}$. En ella la red vuelve a ser de cuadrados, y el caudal se calcula con:
+
+$$
+q = \sqrt{k_h\,k_v}\;H\,\frac{N_f}{N_d} \tag{6.14}
+$$
+
+### Tablestaca en un estrato de espesor finito
+
+Este caso tiene solución exacta por transformación conforme. Con $s$ la hinca y $T$ el espesor del estrato:
+
+$$
+\frac{q}{k\,H} = \frac{K(m')}{2\,K(m)} \qquad m = \operatorname{sen}\frac{\pi s}{2T} \qquad m' = \cos\frac{\pi s}{2T} \tag{6.15}
+$$
+
+$K$ es la integral elíptica completa de primera especie, con módulo $m$. Si la pantalla llega a la mitad del estrato, $m = m'$ y sale justo $q = 0{,}5\,k\,H$. La figura 6.4 y el interactivo se han dibujado con esta solución.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Red de flujo bajo una tablestaca
+:::
+
+```{ojs}
+//| echo: false
+viewof re = Inputs.form({
+  H: Inputs.range([0.5, 12], {step: 0.5, value: 5, label: "H (m)"}),
+  T: Inputs.range([5, 30], {step: 1, value: 12, label: "T (m)"}),
+  r: Inputs.range([0.1, 0.95], {step: 0.05, value: 0.35, label: "s/T"}),
+  e: Inputs.range([-8, -3], {step: 0.5, value: -5, label: "log k"}),
+  gs: Inputs.range([18, 22], {step: 0.5, value: 20, label: "γsat (kN/m³)"}),
+  nd: Inputs.range([6, 20], {step: 2, value: 10, label: "Saltos"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const s = re.r * re.T, p0 = red(s, re.T, re.nd, 2), nf = Math.max(2, Math.round(p0.f * re.nd)), r = red(s, re.T, re.nd, nf), k = 10 ** re.e, q = k * re.H * r.f, i = re.H * r.salida, ic = gradienteCritico(re.gs), F = ic / i, hm = re.H * bloque(s, re.T), Fb = (re.gs - 9.81) * s / (9.81 * hm);
+  const est = F < 1 ? ["Sifonamiento", "colapso"] : F < 2 ? ["No cumple el CTE: F < 2", "elastoplastica"] : ["Cumple el CTE: F ≥ 2", "elastica"];
+  return html`${svgDesdeTexto(svgRed(r, s, re.T, re.H))}
+  <p>Hinca s = ${fmt(s, 1)} m. Caudal: <b>${cien(q)} m³/s por metro</b>, es decir, ${q * 86400 < 0.01 ? cien(q * 86400) : fmt(q * 86400)} m³/día.</p>
+  <p><span class="fase fase-${est[1]}">${est[0]}</span> Gradiente de salida: <b>${fmt(i)}</b>, con uno crítico de ${fmt(ic)}: F = <b>${fmt(F, 1)}</b>. Con el bloque de Terzaghi, F = ${fmt(Fb, 1)} (apartado 6.6).</p>`;
+}
+```
+
+<small>Azul: líneas de corriente. Rojo: equipotenciales. Al aumentar la hinca, el gradiente de salida baja mucho y el caudal, poco: solo se corta de verdad cuando la pantalla llega a la base impermeable.</small>
+:::
+
+### Solución numérica
+
+Los programas comerciales resuelven (6.12) con elementos finitos. Con diferencias finitas, en una malla cuadrada, la carga en cada nudo es la **media** de sus cuatro vecinos. Aquí se aplica a la tablestaca. Por simetría basta con la mitad de aguas abajo, con $h = H/2$ en el eje bajo la pantalla:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+from math import sin, pi, sqrt
+
+def caudal(s, T, n=20, ancho=4):                     # q/(k·H); n divisiones en el espesor
+    dz, nx = T/n, ancho*n
+    num = lambda i, j: j*(nx + 1) + i
+    N = (nx + 1)*(n + 1); A = np.eye(N); b = np.zeros(N)
+    for j in range(1, n + 1):                        # j = 0: superficie aguas abajo, h = 0
+        for i in range(nx + 1):                      # i: distancia a la pantalla
+            f = num(i, j)
+            if i == 0 and j*dz > s + 1e-9:           # eje bajo la pantalla, h = H/2
+                b[f] = 0.5
+                continue
+            for p, q in ((i-1, j), (i+1, j), (i, j-1), (i, j+1)):
+                p = abs(p); p = 2*nx - p if p > nx else p    # bordes impermeables: simetría
+                q = 2*n - q if q > n else q
+                A[f, num(p, q)] -= 0.25
+    h = np.linalg.solve(A, b).reshape(n + 1, nx + 1)
+    return h[1].sum() - (h[1, 0] + h[1, -1])/2       # caudal que sale por la superficie
+
+def K(k):                                            # integral elíptica, con medias
+    a, b = 1, sqrt(1 - k*k)
+    for _ in range(20): a, b = (a + b)/2, sqrt(a*b)
+    return pi/2/a
+
+for s in (3, 5, 7):
+    m = sin(pi*s/20)
+    print(f"s/T = {s/10}   q/(kH): dif. finitas = {caudal(s, 10):.3f}   exacto = {K(sqrt(1 - m*m))/2/K(m):.3f}")
+```
+
+## Julia
+
+```julia
+{{< include julia/t6_01_red.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t6_01_red.txt >}}
+```
+:::
+
+La diferencia, de un 5 %, viene del extremo de la pantalla. Allí el gradiente es teóricamente infinito, y una malla uniforme no lo reproduce bien. Al refinar la malla, los dos valores se acercan.
+
+## 6.6 Fuerzas de filtración y sifonamiento
+
+### El agua que se mueve empuja
+
+Al circular, el agua roza con las partículas y las arrastra en el sentido del flujo. La **fuerza de filtración** por unidad de volumen de suelo es:
+
+::: {.ec-clave}
+$$
+j = i\,\gamma_w \tag{6.16}
+$$
+:::
+
+En una columna de suelo con flujo vertical (figura 6.5), esta fuerza se suma al peso sumergido si el agua baja y se resta si sube. A una profundidad $z$ dentro del suelo:
+
+::: {.ec-clave}
+$$
+\sigma_v' = z\,(\gamma' \pm i\,\gamma_w) \tag{6.17}
+$$
+:::
+
+![Figura 6.5. El mismo suelo, con la misma tensión total en la base, en tres situaciones.](figuras/t6/fig-6-5-columnas.svg){.figura-original fig-align="center" width="95%"}
+
+La tensión **total** es la misma en los tres casos. Lo que cambia es la presión del agua, y con ella la efectiva.
+
+### Gradiente crítico
+
+Si el flujo asciende y el gradiente aumenta, llega un momento en que la presión del agua iguala a la tensión **total** y la tensión efectiva se anula. El suelo pierde toda su resistencia y parece hervir. Es el **sifonamiento**, y en la arena se habla de arenas movedizas:
+
+::: {.ec-clave}
+$$
+i_c = \frac{\gamma'}{\gamma_w} = \frac{\gamma_{sat}-\gamma_w}{\gamma_w} = \frac{G-1}{1+e} \tag{6.18}
+$$
+:::
+
+Como $\gamma_{sat}$ ronda los 20 kN/m³, $i_c$ está cerca de **1**. Afecta sobre todo a arenas finas y limos sin cohesión.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Flujo vertical y tensión efectiva
+:::
+
+```{ojs}
+//| echo: false
+viewof cu = Inputs.form({
+  i: Inputs.range([-1.5, 1.2], {step: 0.05, value: 0.5, label: "i"}),
+  L: Inputs.range([1, 8], {step: 0.5, value: 4, label: "L (m)"}),
+  hw: Inputs.range([0, 4], {step: 0.5, value: 1, label: "Agua (m)"}),
+  gs: Inputs.range([17, 22], {step: 0.5, value: 20, label: "γsat (kN/m³)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const c = columna(cu.L, cu.gs, cu.hw, cu.i), roto = cu.i >= c.ic;
+  return html`${svgDesdeTexto(svgColumna(cu.L, cu.hw, cu.i, c))}
+  <p><span class="fase fase-${roto ? "colapso" : cu.i > c.ic / 2 ? "elastoplastica" : "elastica"}">${roto ? "Sifonamiento: σ′ se anula" : cu.i > 0 ? "F = " + fmt(c.ic / cu.i, 1) : "Sin riesgo de sifonamiento"}</span> Gradiente crítico: <b>${fmt(c.ic)}</b>.</p>
+  <p>En la base: σ = ${fmt(c.s, 1)} kPa, u = ${fmt(c.u, 1)} kPa y ${roto ? "σ′ = 0: el suelo ya no puede estar en equilibrio" : html`σ′ = <b>${fmt(c.se, 1)} kPa</b>`}.</p>`;
+}
+```
+
+<small>i positivo: el agua sube. Negativo: baja. El tubo azul es un piezómetro conectado a la base.</small>
+:::
+
+### Sifonamiento junto a una pantalla
+
+Al excavar bajo el nivel freático entre pantallas, el agua rodea el pie y sube por el fondo. Hay dos comprobaciones (figura 6.6, izquierda).
+
+**Gradiente de salida.** Es máximo junto a la pantalla. Se compara con el crítico:
+
+::: {.ec-clave}
+$$
+F = \frac{i_c}{i_{salida}} \tag{6.19}
+$$
+:::
+
+Con una red se toma $\Delta h/l$ en el último cuadrado. Para la tablestaca de (6.15), el valor exacto es:
+
+$$
+i_{salida} = \frac{\pi\,H}{4\,T\,m\,K(m)} \;\xrightarrow{\;T\to\infty\;}\; \frac{H}{\pi\,s} \tag{6.20}
+$$
+
+**Bloque de Terzaghi.** Comprobó en ensayos que se levanta un prisma de altura $s$ y ancho $s/2$ junto a la pantalla. Con $h_m$ la carga media en su base, medida sobre el nivel de aguas abajo, se comparan su peso sumergido y la fuerza de filtración:
+
+::: {.ec-clave}
+$$
+F = \frac{\gamma'\,s}{\gamma_w\,h_m} \tag{6.21}
+$$
+:::
+
+Como la rotura es **brusca** y depende de detalles difíciles de conocer, como una capa algo más permeable, se exigen márgenes amplios. El CTE DB SE-C (apartado 6.3.2.2.2) pide, en pantallas, que el gradiente real no supere el crítico dividido por **2**, es decir, $F \ge 2$. La ROM 0.5-05 admite un mínimo de 1,5 en la combinación casi permanente.
+
+![Figura 6.6. Dos formas de rotura del fondo de una excavación por efecto del agua.](figuras/t6/fig-6-6-roturas.svg){.figura-original fig-align="center" width="98%"}
+
+### Levantamiento del fondo por subpresión
+
+Si se excava en arcilla por encima de un acuífero confinado, el agua no llega a circular, pero **empuja** desde abajo (figura 6.6, derecha). El fondo se levanta si la presión supera el peso del terreno que queda. Con $t$ el espesor de arcilla bajo la excavación y $h_w$ la altura de presión en el acuífero:
+
+::: {.ec-clave}
+$$
+F = \frac{\gamma_{sat}\,t}{\gamma_w\,h_w} \tag{6.22}
+$$
+:::
+
+Aquí se usa el peso **saturado**, no el sumergido, porque se comparan tensiones totales. El CTE DB SE-C pide que la subpresión, sin mayorar, no supere el peso multiplicado por **0,9**:
+
+$$
+\gamma_w\,h_w \le 0{,}9\;\gamma_{sat}\,t
+$$
+
+Una acción desestabilizadora variable se mayora con 1,5.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · ¿Hasta dónde se puede excavar?
+:::
+
+```{ojs}
+//| echo: false
+viewof fo = Inputs.form({
+  D: Inputs.range([5, 20], {step: 0.5, value: 10, label: "Arcilla (m)"}),
+  e: Inputs.range([0.5, 18], {step: 0.1, value: 4, label: "Fondo a (m)"}),
+  zw: Inputs.range([0, 8], {step: 0.5, value: 1, label: "Nivel a (m)"}),
+  gs: Inputs.range([17, 22], {step: 0.5, value: 19, label: "γsat (kN/m³)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const zw = Math.min(fo.zw, fo.D), e = Math.min(fo.e, fo.D - 0.2), u = 9.81 * (fo.D - zw), p = fo.gs * (fo.D - e), F = u > 0 ? p / u : Infinity, est = p < u ? 2 : 0.9 * p < u ? 1 : 0;
+  const em = Math.max(0, fo.D - u / (0.9 * fo.gs));
+  return html`${svgDesdeTexto(svgFondo(fo.D, e, zw, est))}
+  <p><span class="fase fase-${["elastica", "elastoplastica", "colapso"][est]}">${["Cumple el criterio del CTE", "En equilibrio, pero no cumple el CTE", "El fondo se levanta"][est]}</span> Subpresión: ${fmt(u, 0)} kPa. Peso de la arcilla: ${fmt(p, 0)} kPa. ${Number.isFinite(F) ? html`F = <b>${fmt(F)}</b>.` : ""}</p>
+  <p>Profundidad máxima con el criterio del CTE: <b>${fmt(em, 1)} m</b>. Para bajar más hay que aliviar la presión del acuífero.</p>`;
+}
+```
+
+<small>«Nivel a» es la profundidad del nivel piezométrico del acuífero confinado. No se cuenta la resistencia de la arcilla en los bordes.</small>
+:::
+
+### Cómo se evita
+
+- **Alargar el camino** del agua: más hinca, o un tapiz impermeable aguas arriba.
+- **Cortar** el flujo: llevar la pantalla hasta una capa impermeable.
+- **Rebajar** el nivel o la presión con pozos de bombeo o de alivio.
+- **Cargar** la salida con un **filtro**: añade peso, deja pasar el agua y retiene las partículas. Sus criterios están en el [Tema 2](tema2.qmd#otros-usos-de-la-granulometría).
+
+Un problema relacionado es la **tubificación** (*piping*): el agua arrastra granos en la salida y la erosión avanza hacia atrás, hasta formar un conducto. Es una de las causas clásicas de rotura de presas y diques.
+
+## 6.7 Ampliación: filtración en presas de tierra
+
+En una presa homogénea el flujo es **no confinado**: su límite superior, la **línea de saturación**, no se conoce de antemano (figura 6.7). En ella la presión es nula, y si sale por el talud de aguas abajo puede erosionarlo.
+
+![Figura 6.7. Línea de saturación en una presa homogénea sobre una base impermeable.](figuras/t6/fig-6-7-presa.svg){.figura-original fig-align="center" width="95%"}
+
+Schaffernak y Van Iterson (1917) supusieron que el gradiente en cada vertical es la pendiente de la línea de saturación. Con un talud de aguas abajo $\alpha < 30^\circ$, el agua sale a lo largo de una longitud $a$:
+
+::: {.ec-clave}
+$$
+a = \frac{d}{\cos\alpha} - \sqrt{\frac{d^2}{\cos^2\alpha} - \frac{h^2}{\operatorname{sen}^2\alpha}} \tag{6.23}
+$$
+
+$$
+q = k\,a\,\operatorname{sen}\alpha\,\tan\alpha \tag{6.24}
+$$
+:::
+
+$h$ es la altura del agua y $d$ la distancia horizontal desde el pie de aguas abajo hasta el punto de arranque. Según A. Casagrande, ese punto está en la superficie del embalse, a una distancia $0{,}3\,\Delta$ de la orilla, con $\Delta$ la proyección horizontal del talud mojado. Por eso el primer tramo de la curva se corrige a mano, para que arranque en la orilla y perpendicular al talud.
+
+Para taludes más inclinados hay otras expresiones. Lo importante es la solución de proyecto: un **dren** de pie o de chimenea que recoja el agua **antes** de que llegue al talud.
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. Por una muestra de 10 cm de diámetro y 15 cm de altura pasan 500 cm³ en 2 minutos, con una diferencia de carga de 30 cm. Calcula $k$ e identifica el suelo.**
+
+::: {.callout-note collapse="true"}
+## Solución
+$A = 78{,}5$ cm². Con (6.6):
+
+$$
+k = \frac{500\cdot 15}{30\cdot 78{,}5\cdot 120} = 0{,}0265\ \text{cm/s} = \mathbf{2{,}7\cdot10^{-4}\ m/s}
+$$
+
+Es el orden de una **arena limpia**.
+:::
+
+**2. Otra muestra de 10 cm de diámetro y 10 cm de altura se ensaya con un tubo de 5 mm. El nivel baja de 100 a 80 cm en una hora. Calcula $k$.**
+
+::: {.callout-note collapse="true"}
+## Solución
+$a = 0{,}196$ cm². Con (6.7):
+
+$$
+k = \frac{0{,}196\cdot 10}{78{,}5\cdot 3600}\,\ln\frac{100}{80} = 1{,}5\cdot10^{-6}\ \text{cm/s} = \mathbf{1{,}5\cdot10^{-8}\ m/s}
+$$
+:::
+
+**3. Una arena de 4 m con $k = 10^{-4}$ m/s tiene intercalada una capa de arcilla de 10 cm con $k = 10^{-9}$ m/s. Calcula $k_h$ y $k_v$.**
+
+::: {.callout-note collapse="true"}
+## Solución
+$$
+k_h = \frac{4\cdot10^{-4} + 0{,}1\cdot10^{-9}}{4{,}1} = 9{,}8\cdot10^{-5}
+\qquad
+k_v = \frac{4{,}1}{\dfrac{4}{10^{-4}} + \dfrac{0{,}1}{10^{-9}}} = 4{,}1\cdot10^{-8}\ \text{m/s}
+$$
+
+En horizontal, la arcilla no se nota. En vertical, 10 cm de arcilla dividen la permeabilidad por **más de 2000**.
+:::
+
+**4. Un vertido llega al nivel freático de una arena con $k = 2\cdot10^{-4}$ m/s, $n = 0{,}35$ e $i = 0{,}02$. ¿Cuánto tarda en recorrer 100 m?**
+
+::: {.callout-note collapse="true"}
+## Solución
+$v = 2\cdot10^{-4}\cdot 0{,}02 = 4\cdot10^{-6}$ m/s y $v_s = v/0{,}35 = 1{,}14\cdot10^{-5}$ m/s, casi 1 m al día. Tarda unos **100 días**.
+
+Con la velocidad de descarga saldrían 290 días, un error peligroso.
+:::
+
+**5. Una red tiene 4 canales y 10 saltos, con $H = 6$ m y $k = 2\cdot10^{-5}$ m/s. Calcula el caudal, y la presión del agua en un punto situado tras el sexto salto y 5 m por debajo del nivel de aguas abajo.**
+
+::: {.callout-note collapse="true"}
+## Solución
+$$
+q = 2\cdot10^{-5}\cdot 6\cdot\frac{4}{10} = 4{,}8\cdot10^{-5}\ \text{m}^3/\text{s por metro} = \mathbf{4{,}1\ m^3/\text{día por metro}}
+$$
+
+Tras seis saltos se han perdido $6\cdot 0{,}6 = 3{,}6$ m y quedan 2,4 m sobre el nivel de aguas abajo. La altura de presión es $2{,}4 + 5 = 7{,}4$ m y $u = 9{,}81\cdot 7{,}4 = \mathbf{73\ kPa}$.
+:::
+
+**6. Una tablestaca se hinca 4 m en un estrato de 12 m de arena con $\gamma_{sat} = 20$ kN/m³. La diferencia de niveles es de 5 m y el gradiente de salida, 0,39. ¿Es segura?**
+
+::: {.callout-note collapse="true"}
+## Solución
+$i_c = (20-9{,}81)/9{,}81 = 1{,}04$ y $F = 1{,}04/0{,}39 = \mathbf{2{,}7}$. Supera el valor de 2 que pide el CTE: **cumple**.
+
+Como comprobación, con la fórmula para un estrato muy profundo, $i = 5/(4\pi) = 0{,}40$.
+:::
+
+**7. Bajo 10 m de arcilla con $\gamma_{sat} = 19$ kN/m³ hay un acuífero cuyo nivel piezométrico está a 1 m de la superficie. ¿Hasta qué profundidad se puede excavar según el CTE?**
+
+::: {.callout-note collapse="true"}
+## Solución
+La presión en la base de la arcilla es $u = 9{,}81\cdot 9 = 88{,}3$ kPa. El espesor mínimo que debe quedar es:
+
+$$
+t = \frac{88{,}3}{0{,}9\cdot 19} = 5{,}16\ \text{m}
+$$
+
+Se pueden excavar **4,8 m**. Sin coeficientes serían 5,35 m: el fondo se levantaría con solo medio metro más.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se generan datos nuevos para los cuatro ejercicios. Resuélvelos en papel y despliega la resolución.
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+### Ejercicio A · Permeámetro
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioPermeametro(), c = d.tipo === "constante";
+  const suelo = d.k > 1e-5 ? "arena limpia" : d.k > 1e-9 ? "arena fina, limo o mezclas con arcilla" : "arcilla";
+  return html`<div class="ejercicio">
+  ${c ? html`<p>En un permeámetro de <b>carga constante</b>, una muestra de ${fmt(d.D, 1)} cm de diámetro y <b>${d.L} cm</b> de altura deja pasar <b>${d.V} cm³</b> en <b>${d.t} s</b>, con una diferencia de carga de <b>${d.dh} cm</b>. Calcula k e identifica el suelo con la tabla del CTE.</p>` : html`<p>En un permeámetro de <b>carga variable</b>, con una muestra de ${d.D} cm de diámetro y <b>${d.L} cm</b> de altura, el nivel en un tubo de ${fmt(10 * d.d, 0)} mm de diámetro baja de <b>${d.h1}</b> a <b>${d.h2} cm</b> en <b>${d.t} minutos</b>. Calcula k e identifica el suelo con la tabla del CTE.</p>`}
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Áreas.</b> A = ${fmt(d.A, 1)} cm²${c ? "" : html` y a = ${fmt(d.a, 3)} cm²`}.</p>`,
+    html`<p><b>2. Permeabilidad con ${c ? "(6.6)" : "(6.7)"}.</b></p>`,
+    c ? tex.block`k = \frac{${d.V}\cdot ${d.L}}{${d.dh}\cdot ${tx(d.A, 1)}\cdot ${d.t}} = ${ct(100 * d.k)}\ \text{cm/s} = ${ct(d.k)}\ \text{m/s}` : tex.block`k = \frac{${tx(d.a, 3)}\cdot ${d.L}}{${tx(d.A, 1)}\cdot ${60 * d.t}}\,\ln\frac{${d.h1}}{${d.h2}} = ${ct(100 * d.k)}\ \text{cm/s} = ${ct(d.k)}\ \text{m/s}`,
+    html`<p><b>3. Suelo.</b> Por su permeabilidad corresponde a <b>${suelo}</b>.</p>`
+  )}</div>`;
+}
+```
+
+### Ejercicio B · Terreno estratificado
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioEstratos(), [a, b, c] = d.capas;
+  return html`<div class="ejercicio">
+  <p>Un terreno tiene tres capas horizontales. Calcula k<sub>h</sub> y k<sub>v</sub>, y la velocidad de descarga de un flujo vertical con una pérdida de carga total de <b>${fmt(d.H, 1)} m</b>.</p>
+  <table class="tabla-res"><tbody><tr><th>Capa</th><th>Espesor (m)</th><th>k (m/s)</th></tr>${d.capas.map((x, i) => html`<tr><td>${i + 1}</td><td class="num">${x.d}</td><td class="num">${cien(x.k, 0)}</td></tr>`)}</tbody></table>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Flujo horizontal con (6.10).</b> Espesor total: ${d.d} m.</p>`,
+    tex.block`k_h = \frac{${d.capas.map((x) => `${x.d}\\cdot ${ct(x.k, 0)}`).join(" + ")}}{${d.d}} = ${ct(d.kh)}\ \text{m/s}`,
+    html`<p><b>2. Flujo vertical con (6.11).</b></p>`,
+    tex.block`\sum\frac{d_i}{k_i} = ${d.capas.map((x) => ct(x.d / x.k)).join(" + ")} = ${ct(d.d / d.kv)}\ \text{s} \qquad k_v = ${ct(d.kv)}\ \text{m/s}`,
+    html`<p><b>3. Velocidad.</b></p>`, tex.block`i = \frac{${tx(d.H, 1)}}{${d.d}} = ${tx(d.i, 3)} \qquad v = k_v\,i = ${ct(d.v)}\ \text{m/s}`,
+    html`<p><b>Comprobación:</b> k<sub>h</sub> ≥ k<sub>v</sub> ${d.kh >= d.kv * (1 - 1e-9) ? "✓" : "✗"}</p>`
+  )}</div>`;
+}
+```
+
+### Ejercicio C · Uso de una red de flujo
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioRed();
+  return html`<div class="ejercicio">
+  <p>La red de flujo bajo una tablestaca tiene <b>${d.Nf} canales</b> y <b>${d.Nd} saltos</b>, con una pérdida de carga de <b>${fmt(d.H, 1)} m</b> y k = <b>${cien(d.k, 0)} m/s</b>. El último cuadrado junto a la pantalla mide <b>${fmt(d.l, 1)} m</b> y γ<sub>sat</sub> = ${fmt(d.gs, 1)} kN/m³. Calcula el caudal, la presión del agua tras el salto <b>${d.n}</b>, en un punto situado <b>${fmt(d.z, 1)} m</b> por debajo del nivel de aguas abajo, y la seguridad frente al sifonamiento.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Caudal con (6.13).</b></p>`, tex.block`q = ${ct(d.k, 0)}\cdot ${tx(d.H, 1)}\cdot\frac{${d.Nf}}{${d.Nd}} = ${ct(d.q)}\ \text{m}^3/\text{s} = ${tx(d.q * 86400)}\ \text{m}^3/\text{día, por metro}`,
+    html`<p><b>2. Presión.</b> En cada salto se pierden ${fmt(d.H, 1)}/${d.Nd} = ${fmt(d.dh, 3)} m.</p>`, tex.block`h = ${tx(d.H, 1)} - ${d.n}\cdot ${tx(d.dh, 3)} = ${tx(d.h)}\ \text{m} \qquad u = 9{,}81\,(${tx(d.h)} + ${tx(d.z, 1)}) = ${tx(d.u, 1)}\ \text{kPa}`,
+    html`<p><b>3. Sifonamiento.</b></p>`, tex.block`i = \frac{${tx(d.dh, 3)}}{${tx(d.l, 1)}} = ${tx(d.i)} \qquad i_c = \frac{${tx(d.gs, 1)} - 9{,}81}{9{,}81} = ${tx(d.ic)} \qquad F = ${tx(d.FS, 1)}`,
+    html`<p>${d.FS < 1 ? html`<b>Sifona.</b>` : d.FS < 2 ? html`<b>No cumple</b> el mínimo de 2 del CTE: hay que aumentar la hinca o rebajar el nivel del agua.` : html`Alcanza el mínimo de 2 del CTE: <b>cumple</b>.`}</p>`
+  )}</div>`;
+}
+```
+
+### Ejercicio D · Levantamiento del fondo
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioFondo();
+  return html`<div class="ejercicio">
+  <p>Se quiere excavar <b>${fmt(d.e, 1)} m</b> en una capa de arcilla de <b>${d.D} m</b> con γ<sub>sat</sub> = ${fmt(d.gs, 1)} kN/m³. Debajo hay un acuífero confinado con el nivel piezométrico a <b>${fmt(d.zw, 1)} m</b> de la superficie. Comprueba el fondo con el criterio del CTE y calcula la profundidad máxima.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Subpresión</b> en la base de la arcilla.</p>`, tex.block`u = 9{,}81\,(${d.D} - ${tx(d.zw, 1)}) = ${tx(d.u, 1)}\ \text{kPa}`,
+    html`<p><b>2. Peso del terreno</b> que queda, con t = ${fmt(d.t, 1)} m.</p>`, tex.block`\gamma_{sat}\,t = ${tx(d.gs, 1)}\cdot ${tx(d.t, 1)} = ${tx(d.gs * d.t, 1)}\ \text{kPa} \qquad 0{,}9\cdot ${tx(d.gs * d.t, 1)} = ${tx(0.9 * d.gs * d.t, 1)}\ \text{kPa}`,
+    html`<p>${d.cte ? html`La subpresión no supera ese valor: <b>cumple</b>.` : d.estable ? html`<b>No cumple</b>: hay equilibrio (F = ${fmt(d.FS)}), pero sin el margen exigido.` : html`<b>El fondo se levanta</b>: F = ${fmt(d.FS)}.`}</p>`,
+    html`<p><b>3. Profundidad máxima.</b></p>`, tex.block`t_{\text{mín}} = \frac{${tx(d.u, 1)}}{0{,}9\cdot ${tx(d.gs, 1)}} = ${tx(d.D - d.ecte)}\ \text{m} \;\Rightarrow\; ${d.D} - ${tx(d.D - d.ecte)} = ${tx(d.ecte)}\ \text{m}`
+  )}</div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(10)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "El agua circula siempre hacia donde disminuye…",
+  ["la presión", "la cota", "la carga hidráulica", "la permeabilidad"], 2,
+  "La carga suma la cota y la altura de presión.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Si el gradiente se duplica, el caudal según Darcy…",
+  ["no cambia", "se duplica", "se multiplica por cuatro", "se reduce a la mitad"], 1,
+  "Es una relación lineal.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "La velocidad real del agua entre los granos, respecto a la de descarga, es…",
+  ["menor", "igual", "mayor", "nula"], 2,
+  "Solo pasa por los huecos: vs = v/n.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Para medir la permeabilidad de una arcilla en el laboratorio conviene el permeámetro de…",
+  ["carga constante", "carga variable", "Lugeon", "Matsuo"], 1,
+  "Pasa tan poca agua que se mide mejor el descenso en un tubo fino.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "En un terreno con capas horizontales, la permeabilidad vertical la controla la capa…",
+  ["más gruesa", "más permeable", "menos permeable", "superior"], 2,
+  "Es la que produce casi toda la pérdida de carga.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "En una red de flujo, una superficie impermeable es…",
+  ["una equipotencial", "una línea de corriente", "una línea de presión nula", "un eje de simetría"], 1,
+  "El agua no la atraviesa, solo puede ir paralela a ella.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "Con flujo ascendente, la tensión efectiva…",
+  ["aumenta", "disminuye", "no cambia", "es igual a la total"], 1,
+  "La fuerza de filtración se opone al peso sumergido.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "El sifonamiento se produce cuando la presión del agua iguala a…",
+  ["la tensión efectiva", "la tensión total", "la cohesión", "la presión atmosférica"], 1,
+  "Entonces la tensión efectiva se anula.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(9, "El gradiente crítico de una arena suele estar próximo a…",
+  ["0,1", "0,5", "1", "2"], 2,
+  "Vale γ′/γw, y γ′ ronda los 10 kN/m³.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(10, "Al aumentar la hinca de una tablestaca sin llegar a la capa impermeable, lo que más mejora es…",
+  ["el caudal que se filtra", "la seguridad frente al sifonamiento", "la permeabilidad", "el gradiente crítico"], 1,
+  "El gradiente de salida baja mucho, pero el agua sigue pasando por debajo.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
