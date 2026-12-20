@@ -1,0 +1,73 @@
+project:
+  type: website
+  # Se renderiza en una carpeta oculta y publicar.sh copia el resultado a MS/.
+  # (Las carpetas que empiezan por punto no las recoge el sitemap de generar.py.)
+  output-dir: .site
+  render:
+    - index.qmd
+    - tema1.qmd
+    - tema2.qmd
+    - bibliografia.qmd
+  resources:
+    - ojs/*
+    - julia/*.jl
+
+lang: es
+
+execute:
+  freeze: auto        # el código Python solo se vuelve a ejecutar si cambia el .qmd
+
+website:
+  title: "Mecánica de Suelos"
+  site-url: https://me1lopig.github.io/MS/
+  description: "Apuntes interactivos de Mecánica de Suelos: desarrollos, gráficos interactivos, código en Python y Julia y cuestionarios resueltos."
+  page-navigation: true
+  reader-mode: true
+  search:
+    location: navbar
+    type: textbox
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - text: "Temas"
+        menu:
+          - href: tema1.qmd
+            text: "1 · Constitución y propiedades físicas"
+          - href: tema2.qmd
+            text: "2 · Identificación, clasificación y resistencia"
+      - href: bibliografia.qmd
+        text: Bibliografía
+    right:
+      - icon: github
+        href: https://github.com/me1lopig/me1lopig.github.io/tree/main/MS
+        aria-label: Código fuente
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - section: "Temas"
+        contents:
+          - tema1.qmd
+          - tema2.qmd
+      - bibliografia.qmd
+  page-footer:
+    left: "© German · Mecánica de Suelos"
+    right: "Hecho con [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilos.scss]
+      dark: [darkly, estilos.scss, estilos-oscuro.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "En este tema"
+    number-sections: false
+    code-copy: true
+    code-tools: false
+    code-fold: false
+    html-math-method: mathjax
+    fig-cap-location: bottom
+    smooth-scroll: true
+    link-external-newwindow: true

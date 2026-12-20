@@ -29,3 +29,5 @@ jobs:
           node-version: "22"
       - name: Pruebas del motor de cálculo de ACDECI
         run: node --test ACDECI/_src/tests/*.test.mjs
+      - name: Pruebas del motor de cálculo de Mecánica de Suelos
+        run: node --test MS/_src/tests/*.test.mjs

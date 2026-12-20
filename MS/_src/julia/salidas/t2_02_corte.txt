@@ -1,0 +1,2 @@
+Corte directo:  c' = 13.0 kPa   φ' = 28.6°
+Triaxial CD:    c' = 21.0 kPa   φ' = 25.0°
