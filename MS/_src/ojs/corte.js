@@ -1,7 +1,7 @@
-// Resistencia al corte (Tema 5). Tensiones en kPa, ángulos en grados; compresión positiva.
+// Resistencia al corte (Tema 7). Tensiones en kPa, ángulos en grados; compresión positiva.
 const rad = Math.PI / 180;
-export const coulomb = (s, c, fi) => c + s * Math.tan(fi * rad);                                // (5.2)
-export const sigma1Rotura = (s3, c, fi) => {                                                     // (5.8)
+export const coulomb = (s, c, fi) => c + s * Math.tan(fi * rad);                                // (7.2)
+export const sigma1Rotura = (s3, c, fi) => {                                                     // (7.8)
   const K = (1 + Math.sin(fi * rad)) / (1 - Math.sin(fi * rad));
   return s3 * K + 2 * c * Math.sqrt(K);
 };

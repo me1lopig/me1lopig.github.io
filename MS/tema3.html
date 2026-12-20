@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Objetivo de la compactación, ensayos Proctor normal y modificado, curva de compactación y saturación, índice CBR y control en obra con densidades y placa de carga.">
+
+<title>Tema 3. Compactación – Mecánica de Suelos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./tema4.html" rel="next">
+<link href="./tema2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1e5880210b0baaa5a4f72c110ef2d593.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-eddeaa1ab129dbe47d426ee1b5295f5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-1e5880210b0baaa5a4f72c110ef2d593.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mecánica de Suelos</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-temas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Temas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-temas">    
+        <li>
+    <a class="dropdown-item" href="./tema1.html">
+ <span class="dropdown-text">1 · Constitución y propiedades físicas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema2.html">
+ <span class="dropdown-text">2 · Identificación y clasificación</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Compactación</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema4.html">
+ <span class="dropdown-text">4 · Tensiones en el terreno</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema5.html">
+ <span class="dropdown-text">5 · Consolidación y asientos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema7.html">
+ <span class="dropdown-text">7 · Resistencia al corte</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./bibliografia.html"> 
+<span class="menu-text">Bibliografía</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1lopig/me1lopig.github.io/tree/main/MS"> <i class="bi bi-github" role="img" aria-label="Código fuente">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema3.html">Tema 3. Compactación</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sección">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mecánica de Suelos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Temas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 1. Constitución y propiedades físicas de los suelos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 2. Identificación y clasificación de suelos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Tema 3. Compactación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 4. Tensiones en el terreno</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 5. Consolidación y asientos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 7. Resistencia al corte</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografía</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En este tema</h2>
+   
+  <ul>
+  <li><a href="#para-qué-se-compacta-un-suelo" id="toc-para-qué-se-compacta-un-suelo" class="nav-link active" data-scroll-target="#para-qué-se-compacta-un-suelo">3.1 Para qué se compacta un suelo</a>
+  <ul class="collapse">
+  <li><a href="#equipos" id="toc-equipos" class="nav-link" data-scroll-target="#equipos">Equipos</a></li>
+  </ul></li>
+  <li><a href="#el-ensayo-proctor" id="toc-el-ensayo-proctor" class="nav-link" data-scroll-target="#el-ensayo-proctor">3.2 El ensayo Proctor</a></li>
+  <li><a href="#la-curva-de-compactación" id="toc-la-curva-de-compactación" class="nav-link" data-scroll-target="#la-curva-de-compactación">3.3 La curva de compactación</a>
+  <ul class="collapse">
+  <li><a href="#por-qué-hay-un-máximo" id="toc-por-qué-hay-un-máximo" class="nav-link" data-scroll-target="#por-qué-hay-un-máximo">Por qué hay un máximo</a></li>
+  <li><a href="#las-curvas-de-saturación" id="toc-las-curvas-de-saturación" class="nav-link" data-scroll-target="#las-curvas-de-saturación">Las curvas de saturación</a></li>
+  <li><a href="#el-efecto-de-la-energía" id="toc-el-efecto-de-la-energía" class="nav-link" data-scroll-target="#el-efecto-de-la-energía">El efecto de la energía</a></li>
+  <li><a href="#ejemplo" id="toc-ejemplo" class="nav-link" data-scroll-target="#ejemplo">Ejemplo</a></li>
+  <li><a href="#rama-seca-o-rama-húmeda" id="toc-rama-seca-o-rama-húmeda" class="nav-link" data-scroll-target="#rama-seca-o-rama-húmeda">Rama seca o rama húmeda</a></li>
+  </ul></li>
+  <li><a href="#el-índice-cbr" id="toc-el-índice-cbr" class="nav-link" data-scroll-target="#el-índice-cbr">3.4 El índice CBR</a></li>
+  <li><a href="#control-en-obra" id="toc-control-en-obra" class="nav-link" data-scroll-target="#control-en-obra">3.5 Control en obra</a>
+  <ul class="collapse">
+  <li><a href="#grado-de-compactación" id="toc-grado-de-compactación" class="nav-link" data-scroll-target="#grado-de-compactación">Grado de compactación</a></li>
+  <li><a href="#placa-de-carga" id="toc-placa-de-carga" class="nav-link" data-scroll-target="#placa-de-carga">Placa de carga</a></li>
+  <li><a href="#valores-exigidos-en-terraplenes" id="toc-valores-exigidos-en-terraplenes" class="nav-link" data-scroll-target="#valores-exigidos-en-terraplenes">Valores exigidos en terraplenes</a></li>
+  </ul></li>
+  <li><a href="#cuestionario-resuelto" id="toc-cuestionario-resuelto" class="nav-link" data-scroll-target="#cuestionario-resuelto">Cuestionario resuelto</a></li>
+  <li><a href="#ejercicios-con-datos-aleatorios" id="toc-ejercicios-con-datos-aleatorios" class="nav-link" data-scroll-target="#ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</a>
+  <ul class="collapse">
+  <li><a href="#ejercicio-a-ensayo-proctor" id="toc-ejercicio-a-ensayo-proctor" class="nav-link" data-scroll-target="#ejercicio-a-ensayo-proctor">Ejercicio A · Ensayo Proctor</a></li>
+  <li><a href="#ejercicio-b-control-por-el-método-de-la-arena" id="toc-ejercicio-b-control-por-el-método-de-la-arena" class="nav-link" data-scroll-target="#ejercicio-b-control-por-el-método-de-la-arena">Ejercicio B · Control por el método de la arena</a></li>
+  <li><a href="#ejercicio-c-índice-cbr" id="toc-ejercicio-c-índice-cbr" class="nav-link" data-scroll-target="#ejercicio-c-índice-cbr">Ejercicio C · Índice CBR</a></li>
+  </ul></li>
+  <li><a href="#test-de-autoevaluación" id="toc-test-de-autoevaluación" class="nav-link" data-scroll-target="#test-de-autoevaluación">Test de autoevaluación</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema3.html">Tema 3. Compactación</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Tema 3. Compactación</h1>
+<p class="subtitle lead">Mecánica de Suelos</p>
+</div>
+
+<div>
+  <div class="description">
+    Objetivo de la compactación, ensayos Proctor normal y modificado, curva de compactación y saturación, índice CBR y control en obra con densidades y placa de carga.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="11" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 10;"><span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {fmt<span class="op">,</span> tx} <span class="im">from</span> <span class="st">"./ojs/suelos.js"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {gdSaturacion<span class="op">,</span> saturacion<span class="op">,</span> parabola<span class="op">,</span> SUELOS_PROCTOR<span class="op">,</span> cbr<span class="op">,</span> interpola<span class="op">,</span> ejercicioProctor<span class="op">,</span> ejercicioArena<span class="op">,</span> ejercicioCBR} <span class="im">from</span> <span class="st">"./ojs/compactacion.js"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {grafico} <span class="im">from</span> <span class="st">"./ojs/grafico.js"</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {crearTest<span class="op">,</span> plegable<span class="op">,</span> botonContador<span class="op">,</span> svgDesdeTexto} <span class="im">from</span> <span class="st">"./ojs/comun.js"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Qué vas a aprender en este tema
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A explicar <strong>para qué</strong> se compacta un suelo y por qué importa tanto su <strong>humedad</strong>. A obtener la densidad máxima y la humedad óptima con el ensayo <strong>Proctor</strong>, a valorar la capacidad de soporte con el <strong>índice CBR</strong> y a comprobar en obra si un relleno está bien compactado.</p>
+</div>
+</div>
+<section id="para-qué-se-compacta-un-suelo" class="level2">
+<h2 class="anchored" data-anchor-id="para-qué-se-compacta-un-suelo">3.1 Para qué se compacta un suelo</h2>
+<p><strong>Compactar</strong> es densificar un suelo con medios mecánicos, expulsando <strong>aire</strong> de sus huecos. No hay que confundirlo con la <strong>consolidación</strong>, que se ve en el <a href="./tema5.html">Tema 5</a>: allí lo que sale es <strong>agua</strong>, despacio y bajo una carga mantenida.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Compactación</th>
+<th>Consolidación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qué se expulsa</td>
+<td>Aire</td>
+<td>Agua</td>
+</tr>
+<tr class="even">
+<td>Suelo</td>
+<td>Parcialmente saturado</td>
+<td>Saturado</td>
+</tr>
+<tr class="odd">
+<td>Duración</td>
+<td>Inmediata</td>
+<td>Meses o años en las arcillas</td>
+</tr>
+<tr class="even">
+<td>Causa</td>
+<td>Rodillos, pisones o vibración</td>
+<td>Una carga permanente</td>
+</tr>
+</tbody>
+</table>
+<p>Con un suelo más denso se consigue:</p>
+<ul>
+<li><strong>Más resistencia</strong>, porque las partículas encajan mejor.</li>
+<li><strong>Menos deformación</strong>, y con ella menos asientos posteriores.</li>
+<li><strong>Menos permeabilidad</strong>, porque los huecos son menores.</li>
+<li><strong>Menos sensibilidad al agua y a la helada</strong>, es decir, menos cambios de volumen.</li>
+</ul>
+<p>Se aplica en terraplenes de carretera y ferrocarril, presas de tierra, rellenos de trasdós y explanadas.</p>
+<section id="equipos" class="level3">
+<h3 class="anchored" data-anchor-id="equipos">Equipos</h3>
+<p>La máquina depende del suelo. Los granulares se compactan bien por <strong>vibración</strong>. Los arcillosos necesitan <strong>presión</strong> y amasado.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Equipo</th>
+<th>Acción</th>
+<th>Suelos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rodillo liso vibratorio</td>
+<td>Vibración y peso</td>
+<td>Gravas y arenas</td>
+</tr>
+<tr class="even">
+<td>Rodillo pata de cabra</td>
+<td>Presión y amasado</td>
+<td>Arcillas y limos arcillosos</td>
+</tr>
+<tr class="odd">
+<td>Compactador de neumáticos</td>
+<td>Presión y amasado</td>
+<td>Limos, arenas con finos y acabados</td>
+</tr>
+<tr class="even">
+<td>Pisón vibrante y bandeja</td>
+<td>Impacto o vibración</td>
+<td>Zanjas, trasdoses y zonas estrechas</td>
+</tr>
+</tbody>
+</table>
+<p>El suelo se extiende en <strong>tongadas</strong> y cada una se compacta con varias pasadas. Si la tongada es muy gruesa, la energía no llega al fondo.</p>
+</section>
+</section>
+<section id="el-ensayo-proctor" class="level2">
+<h2 class="anchored" data-anchor-id="el-ensayo-proctor">3.2 El ensayo Proctor</h2>
+<p>R. R. Proctor demostró en 1933 que, con una energía dada, existe una humedad con la que se alcanza la máxima densidad. El ensayo que lleva su nombre reproduce la compactación en un molde, con una maza que cae desde una altura fija (figura 3.1).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t3/fig-3-1-proctor.svg" class="figura-original img-fluid figure-img" style="width:98.0%"></p>
+<figcaption>Figura 3.1. El ensayo Proctor y sus resultados. Con más energía, la curva sube y se desplaza a la izquierda.</figcaption>
+</figure>
+</div>
+<p>Hay dos versiones, que se diferencian en la energía:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Proctor normal</th>
+<th>Proctor modificado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Norma</td>
+<td>UNE 103500</td>
+<td>UNE 103501</td>
+</tr>
+<tr class="even">
+<td>Volumen del molde</td>
+<td>1000 cm³</td>
+<td>2320 cm³</td>
+</tr>
+<tr class="odd">
+<td>Maza</td>
+<td>2,5 kg</td>
+<td>4,535 kg</td>
+</tr>
+<tr class="even">
+<td>Altura de caída</td>
+<td>305 mm</td>
+<td>457 mm</td>
+</tr>
+<tr class="odd">
+<td>Capas y golpes por capa</td>
+<td>3 de 26</td>
+<td>5 de 60</td>
+</tr>
+<tr class="even">
+<td>Energía</td>
+<td>0,58 J/cm³</td>
+<td>2,63 J/cm³</td>
+</tr>
+</tbody>
+</table>
+<p>La energía por unidad de volumen es el trabajo de todos los golpes. Con <span class="math inline">\(m\)</span> la masa de la maza, <span class="math inline">\(h\)</span> la caída, <span class="math inline">\(N\)</span> los golpes por capa, <span class="math inline">\(n\)</span> las capas y <span class="math inline">\(V\)</span> el volumen del molde:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+E = \frac{m\,g\,h\,N\,n}{V} \tag{3.1}
+\]</span></p>
+</div>
+<p>El modificado aporta unas <strong>4,5 veces</strong> más energía. Se diseñó para pistas de aeropuerto y se usa cuando la obra emplea maquinaria pesada.</p>
+<p>El ensayo se repite con unas cinco humedades. En cada una se pesa el suelo del molde, se mide su humedad y se calcula el peso específico seco:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\gamma_d = \frac{\gamma}{1+w} \tag{3.2}
+\]</span></p>
+</div>
+<p>Se dibuja <span class="math inline">\(\gamma_d\)</span> frente a <span class="math inline">\(w\)</span>. El máximo de la curva da el <strong>peso específico seco máximo</strong> <span class="math inline">\(\gamma_{d,máx}\)</span> y la <strong>humedad óptima</strong> <span class="math inline">\(w_{ópt}\)</span>.</p>
+</section>
+<section id="la-curva-de-compactación" class="level2">
+<h2 class="anchored" data-anchor-id="la-curva-de-compactación">3.3 La curva de compactación</h2>
+<section id="por-qué-hay-un-máximo" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-hay-un-máximo">Por qué hay un máximo</h3>
+<p>En la <strong>rama seca</strong>, el agua lubrica los contactos y deshace los grumos, así que al añadirla el suelo se compacta mejor. Al pasar del óptimo, en la <strong>rama húmeda</strong>, el poco aire que queda está atrapado en burbujas. El agua ocupa el sitio que deberían ocupar las partículas y la densidad baja.</p>
+</section>
+<section id="las-curvas-de-saturación" class="level3">
+<h3 class="anchored" data-anchor-id="las-curvas-de-saturación">Las curvas de saturación</h3>
+<p>Con una humedad <span class="math inline">\(w\)</span> y un grado de saturación <span class="math inline">\(S_r\)</span>, el peso específico seco está fijado (ver el <a href="./tema1.html">Tema 1</a>):</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\gamma_d = \frac{G\,\gamma_w}{1 + \dfrac{w\,G}{S_r}} \tag{3.3}
+\]</span></p>
+<p><span class="math display">\[
+\gamma_{d,sat} = \frac{G\,\gamma_w}{1 + w\,G} \tag{3.4}
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Desarrollo de (3.3)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>De <span class="math inline">\(S_r\,e = w\,G\)</span> sale <span class="math inline">\(e = w\,G/S_r\)</span>. Se sustituye en <span class="math inline">\(\gamma_d = G\gamma_w/(1+e)\)</span>. Con <span class="math inline">\(S_r = 1\)</span> se obtiene (3.4), la <strong>curva de saturación</strong> o de cero aire.</p>
+</div>
+</div>
+</div>
+<p>Ningún punto de un ensayo puede quedar a la derecha de (3.4), porque tendría más agua que huecos. Si ocurre, hay un error en la humedad, en el peso o en <span class="math inline">\(G\)</span>. El óptimo suele corresponder a una saturación del 70 al 90 %.</p>
+</section>
+<section id="el-efecto-de-la-energía" class="level3">
+<h3 class="anchored" data-anchor-id="el-efecto-de-la-energía">El efecto de la energía</h3>
+<p>Con más energía, <span class="math inline">\(\gamma_{d,máx}\)</span> <strong>aumenta</strong> y <span class="math inline">\(w_{ópt}\)</span> <strong>disminuye</strong>. La mejora es grande en la rama seca y muy pequeña en la húmeda: si el terreno está muy húmedo, dar más pasadas no sirve, y hay que secarlo.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 1 · Curva Proctor y punto de obra</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="131" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 130;"><span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>viewof pr <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>  <span class="dt">s</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(SUELOS_PROCTOR)<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Suelo"</span>})<span class="op">,</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>  <span class="dt">e</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"Normal"</span><span class="op">,</span> <span class="st">"Modificado"</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Proctor"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"Normal"</span>})<span class="op">,</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>  <span class="dt">dw</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"w − w óptima"</span>})<span class="op">,</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>  <span class="dt">gc</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">85</span><span class="op">,</span> <span class="dv">105</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">97</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Densidad (%)"</span>})</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="141" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 140;"><span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> S <span class="op">=</span> SUELOS_PROCTOR[pr<span class="op">.</span><span class="at">s</span>]<span class="op">,</span> N <span class="op">=</span> <span class="fu">parabola</span>(S<span class="op">.</span><span class="at">PN</span>)<span class="op">,</span> M <span class="op">=</span> <span class="fu">parabola</span>(S<span class="op">.</span><span class="at">PM</span>)<span class="op">,</span> R <span class="op">=</span> pr<span class="op">.</span><span class="at">e</span> <span class="op">===</span> <span class="st">"Normal"</span> <span class="op">?</span> N <span class="op">:</span> M<span class="op">;</span></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w <span class="op">=</span> R<span class="op">.</span><span class="at">x</span> <span class="op">+</span> pr<span class="op">.</span><span class="at">dw</span><span class="op">,</span> gd <span class="op">=</span> R<span class="op">.</span><span class="at">y</span> <span class="op">*</span> pr<span class="op">.</span><span class="at">gc</span> <span class="op">/</span> <span class="dv">100</span><span class="op">,</span> sr <span class="op">=</span> <span class="fu">saturacion</span>(w <span class="op">/</span> <span class="dv">100</span><span class="op">,</span> gd<span class="op">,</span> S<span class="op">.</span><span class="at">G</span>)<span class="op">,</span> xm <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(S<span class="op">.</span><span class="at">PM</span>[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">-</span> <span class="dv">3</span>))<span class="op">,</span> xM <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">ceil</span>(S<span class="op">.</span><span class="at">PN</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>] <span class="op">+</span> <span class="dv">3</span>)<span class="op">,</span> yM <span class="op">=</span> M<span class="op">.</span><span class="at">y</span> <span class="op">+</span> <span class="fl">0.9</span><span class="op">,</span> ym <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(S<span class="op">.</span><span class="at">PN</span>[<span class="dv">0</span>][<span class="dv">1</span>]<span class="op">,</span> S<span class="op">.</span><span class="at">PN</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">1</span>]) <span class="op">-</span> <span class="fl">0.6</span><span class="op">;</span></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> li <span class="op">=</span> (f<span class="op">,</span> a<span class="op">,</span> b) <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">range</span>(a<span class="op">,</span> b <span class="op">+</span> <span class="op">.</span><span class="bn">01</span><span class="op">,</span> <span class="op">.</span><span class="dv">1</span>)<span class="op">.</span><span class="fu">map</span>((x) <span class="kw">=&gt;</span> [x<span class="op">,</span> <span class="fu">f</span>(x)])<span class="op">,</span> sat <span class="op">=</span> (k) <span class="kw">=&gt;</span> <span class="fu">li</span>((x) <span class="kw">=&gt;</span> <span class="fu">gdSaturacion</span>(x <span class="op">/</span> <span class="dv">100</span><span class="op">,</span> S<span class="op">.</span><span class="at">G</span><span class="op">,</span> k)<span class="op">,</span> xm <span class="op">+</span> <span class="op">.</span><span class="dv">1</span><span class="op">,</span> xM)<span class="op">;</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ok <span class="op">=</span> sr <span class="op">&gt;</span> <span class="dv">1</span> <span class="op">?</span> [<span class="st">"Punto imposible: Sr &gt; 100 %"</span><span class="op">,</span> <span class="st">"colapso"</span>] <span class="op">:</span> pr<span class="op">.</span><span class="at">gc</span> <span class="op">&gt;=</span> <span class="dv">100</span> <span class="op">?</span> [<span class="st">"Cumple en coronación (100 %)"</span><span class="op">,</span> <span class="st">"elastica"</span>] <span class="op">:</span> pr<span class="op">.</span><span class="at">gc</span> <span class="op">&gt;=</span> <span class="dv">95</span> <span class="op">?</span> [<span class="st">"Cumple en núcleo y cimiento (95 %)"</span><span class="op">,</span> <span class="st">"elastoplastica"</span>] <span class="op">:</span> [<span class="st">"No cumple: menos del 95 %"</span><span class="op">,</span> <span class="st">"colapso"</span>]<span class="op">;</span></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span><span class="sc">${</span><span class="fu">svgDesdeTexto</span>(<span class="fu">grafico</span>({<span class="dt">x</span><span class="op">:</span> [xm<span class="op">,</span> xM]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [ym<span class="op">,</span> yM]<span class="op">,</span> <span class="dt">xt</span><span class="op">:</span> <span class="st">"humedad w (%)"</span><span class="op">,</span> <span class="dt">yt</span><span class="op">:</span> <span class="st">"γd (kN/m³)"</span><span class="op">,</span> <span class="dt">titulo</span><span class="op">:</span> <span class="st">"Curvas Proctor"</span><span class="op">,</span> <span class="dt">series</span><span class="op">:</span> [</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">p</span><span class="op">:</span> <span class="fu">sat</span>(<span class="dv">1</span>)<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#1f4e79"</span><span class="op">,</span> <span class="dt">g</span><span class="op">:</span> <span class="fl">1.8</span>}<span class="op">,</span> {<span class="dt">p</span><span class="op">:</span> <span class="fu">sat</span>(<span class="op">.</span><span class="dv">9</span>)<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#1f4e79"</span><span class="op">,</span> <span class="dt">g</span><span class="op">:</span> <span class="fl">1.2</span><span class="op">,</span> <span class="dt">d</span><span class="op">:</span> <span class="st">"7 4"</span>}<span class="op">,</span> {<span class="dt">p</span><span class="op">:</span> <span class="fu">sat</span>(<span class="op">.</span><span class="dv">8</span>)<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#1f4e79"</span><span class="op">,</span> <span class="dt">g</span><span class="op">:</span> <span class="fl">1.2</span><span class="op">,</span> <span class="dt">d</span><span class="op">:</span> <span class="st">"2 4"</span>}<span class="op">,</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">p</span><span class="op">:</span> <span class="fu">li</span>(N<span class="op">.</span><span class="at">f</span><span class="op">,</span> S<span class="op">.</span><span class="at">PN</span>[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">-</span> <span class="op">.</span><span class="dv">5</span><span class="op">,</span> S<span class="op">.</span><span class="at">PN</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>] <span class="op">+</span> <span class="op">.</span><span class="dv">5</span>)<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#2c7a4b"</span>}<span class="op">,</span> {<span class="dt">p</span><span class="op">:</span> <span class="fu">li</span>(M<span class="op">.</span><span class="at">f</span><span class="op">,</span> S<span class="op">.</span><span class="at">PM</span>[<span class="dv">0</span>][<span class="dv">0</span>] <span class="op">-</span> <span class="op">.</span><span class="dv">5</span><span class="op">,</span> S<span class="op">.</span><span class="at">PM</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)[<span class="dv">0</span>] <span class="op">+</span> <span class="op">.</span><span class="dv">5</span>)<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#c0392b"</span>}]<span class="op">,</span></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>    <span class="dt">rectas</span><span class="op">:</span> [{<span class="dt">y</span><span class="op">:</span> <span class="op">.</span><span class="dv">95</span> <span class="op">*</span> R<span class="op">.</span><span class="at">y</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#8a5a00"</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"95 %"</span>}]<span class="op">,</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a>    <span class="dt">puntos</span><span class="op">:</span> [<span class="op">...</span>S<span class="op">.</span><span class="at">PN</span><span class="op">.</span><span class="fu">map</span>(([x<span class="op">,</span> y]) <span class="kw">=&gt;</span> ({x<span class="op">,</span> y<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#2c7a4b"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="fl">3.5</span>}))<span class="op">,</span> <span class="op">...</span>S<span class="op">.</span><span class="at">PM</span><span class="op">.</span><span class="fu">map</span>(([x<span class="op">,</span> y]) <span class="kw">=&gt;</span> ({x<span class="op">,</span> y<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="fl">3.5</span>}))<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> w<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> gd<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#22303c"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">7</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"obra"</span>}]}))<span class="sc">}</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;&lt;span class="fase fase-</span><span class="sc">${</span>ok[<span class="dv">1</span>]<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>ok[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">&lt;/span&gt; Referencia: γ&lt;sub&gt;d,máx&lt;/sub&gt; = &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(R<span class="op">.</span><span class="at">y</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> kN/m³&lt;/b&gt; y w&lt;sub&gt;ópt&lt;/sub&gt; = &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(R<span class="op">.</span><span class="at">x</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> %&lt;/b&gt;. En obra: w = </span><span class="sc">${</span><span class="fu">fmt</span>(w<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> %, γ&lt;sub&gt;d&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">fmt</span>(gd<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> kN/m³ y S&lt;sub&gt;r&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">fmt</span>(<span class="dv">100</span> <span class="op">*</span> sr<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> %.&lt;/p&gt;`</span><span class="op">;</span></span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Verde: Proctor normal. Rojo: modificado. Azul: curvas con Sr = 100, 90 y 80 %. Prueba a subir la densidad con una humedad mayor que la óptima: pronto se cruza la curva de saturación.</small></p>
+</div>
+</section>
+<section id="ejemplo" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo">Ejemplo</h3>
+<p>Cinco puntos de un Proctor normal en una arcilla con <span class="math inline">\(G = 2{,}70\)</span>, ajustados con una parábola:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Julia</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="45e4eea2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>w  <span class="op">=</span> np.array([<span class="dv">12</span>, <span class="fl">14.5</span>, <span class="dv">17</span>, <span class="dv">19</span>, <span class="fl">21.5</span>])                 <span class="co"># %</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>gd <span class="op">=</span> np.array([<span class="fl">16.4</span>, <span class="fl">17.2</span>, <span class="fl">17.5</span>, <span class="fl">17.2</span>, <span class="fl">16.4</span>])           <span class="co"># kN/m³</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> np.polyfit(w, gd, <span class="dv">2</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>wopt <span class="op">=</span> <span class="op">-</span>b<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>a)<span class="op">;</span> gmax <span class="op">=</span> np.polyval([a, b, c], wopt)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>G, gw <span class="op">=</span> <span class="fl">2.70</span>, <span class="fl">9.81</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>Sr <span class="op">=</span> wopt<span class="op">/</span><span class="dv">100</span><span class="op">*</span>G<span class="op">/</span>(G<span class="op">*</span>gw<span class="op">/</span>gmax <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"w óptima = </span><span class="sc">{</span>wopt<span class="sc">:.1f}</span><span class="ss"> %   γd máx = </span><span class="sc">{</span>gmax<span class="sc">:.2f}</span><span class="ss"> kN/m³   Sr = </span><span class="sc">{</span><span class="dv">100</span><span class="op">*</span>Sr<span class="sc">:.0f}</span><span class="ss"> %"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>w óptima = 16.8 %   γd máx = 17.46 kN/m³   Sr = 88 %</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tema 3 · Densidad máxima y humedad óptima por mínimos cuadrados (operador \)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> [<span class="fl">12.0</span>, <span class="fl">14.5</span>, <span class="fl">17.0</span>, <span class="fl">19.0</span>, <span class="fl">21.5</span>]; γd <span class="op">=</span> [<span class="fl">16.4</span>, <span class="fl">17.2</span>, <span class="fl">17.5</span>, <span class="fl">17.2</span>, <span class="fl">16.4</span>]      <span class="co"># %, kN/m³</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> [<span class="fu">ones</span>(<span class="fl">5</span>) w w<span class="op">.^</span><span class="fl">2</span>] <span class="op">\</span> γd</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>wopt <span class="op">=</span> <span class="op">-</span>c[<span class="fl">2</span>] <span class="op">/</span> <span class="fl">2</span>c[<span class="fl">3</span>]; γmax <span class="op">=</span> c[<span class="fl">1</span>] <span class="op">+</span> c[<span class="fl">2</span>] <span class="op">*</span> wopt <span class="op">+</span> c[<span class="fl">3</span>] <span class="op">*</span> wopt<span class="op">^</span><span class="fl">2</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>G, γw <span class="op">=</span> <span class="fl">2.70</span>, <span class="fl">9.81</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>Sr <span class="op">=</span> wopt <span class="op">/</span> <span class="fl">100</span> <span class="op">*</span> G <span class="op">/</span> (G <span class="op">*</span> γw <span class="op">/</span> γmax <span class="op">-</span> <span class="fl">1</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"w óptima = </span><span class="sc">$</span>(<span class="fu">round</span>(wopt, digits <span class="op">=</span> <span class="fl">1</span>))<span class="st"> %   γd máx = </span><span class="sc">$</span>(<span class="fu">round</span>(γmax, digits <span class="op">=</span> <span class="fl">2</span>))<span class="st"> kN/m³   Sr = </span><span class="sc">$</span>(<span class="fu">round</span>(<span class="fl">100</span>Sr, digits <span class="op">=</span> <span class="fl">0</span>))<span class="st"> %"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text salida-julia"><code>w óptima = 16.8 %   γd máx = 17.46 kN/m³   Sr = 88.0 %
+</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="rama-seca-o-rama-húmeda" class="level3">
+<h3 class="anchored" data-anchor-id="rama-seca-o-rama-húmeda">Rama seca o rama húmeda</h3>
+<p>En las arcillas, dos muestras con la <strong>misma densidad</strong> pueden comportarse de forma distinta según la humedad con la que se compactaron:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Compactada en la rama…</th>
+<th>Seca</th>
+<th>Húmeda</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estructura</td>
+<td>Floculada</td>
+<td>Más dispersa</td>
+</tr>
+<tr class="even">
+<td>Permeabilidad</td>
+<td>Mayor</td>
+<td>Menor</td>
+</tr>
+<tr class="odd">
+<td>Rigidez y resistencia iniciales</td>
+<td>Mayores</td>
+<td>Menores</td>
+</tr>
+<tr class="even">
+<td>Al inundarse</td>
+<td>Puede hinchar o colapsar</td>
+<td>Cambia poco</td>
+</tr>
+</tbody>
+</table>
+<p>Por eso el núcleo impermeable de una presa se compacta algo por encima del óptimo, para que sea poco permeable y flexible. En todos los casos se fija en obra un <strong>intervalo de humedades</strong>, no solo una densidad.</p>
+</section>
+</section>
+<section id="el-índice-cbr" class="level2">
+<h2 class="anchored" data-anchor-id="el-índice-cbr">3.4 El índice CBR</h2>
+<p>El <strong>CBR</strong> (<em>California Bearing Ratio</em>) mide la capacidad de soporte de un suelo compactado. Se usa para clasificar explanadas y dimensionar firmes. En España está normalizado en la UNE 103502.</p>
+<ol type="1">
+<li>Se compactan tres probetas con la humedad óptima y <strong>energías distintas</strong>, para obtener tres densidades.</li>
+<li>Se <strong>sumergen</strong> durante 96 horas, con una sobrecarga encima, y se mide el <strong>hinchamiento</strong>. Así se ensayan en la situación más desfavorable.</li>
+<li>Un pistón de 19,35 cm² penetra a 1,27 mm/min y se mide la fuerza (figura 3.2).</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t3/fig-3-2-cbr.svg" class="figura-original img-fluid figure-img" style="width:96.0%"></p>
+<figcaption>Figura 3.2. Ensayo CBR. Si la curva empieza con curvatura hacia arriba, se prolonga el tramo recto y se toma como origen su corte con el eje.</figcaption>
+</figure>
+</div>
+<p>La fuerza se compara con la de una grava machacada patrón, 13,35 kN para 2,5 mm de penetración y 20 kN para 5 mm. El índice es el <strong>mayor</strong> de los dos porcentajes:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+CBR = \max\left(\frac{F_{2{,}5}}{13{,}35},\; \frac{F_{5}}{20}\right)\cdot 100 \tag{3.5}
+\]</span></p>
+</div>
+<p>El <strong>hinchamiento</strong> se da en porcentaje de la altura inicial de la probeta:</p>
+<p><span class="math display">\[
+h\,(\%) = 100\,\frac{\Delta h}{h_0} \tag{3.6}
+\]</span></p>
+<p>Con las tres probetas se dibuja el CBR frente a la densidad seca. Se entra con la <strong>densidad exigida en obra</strong> y se lee el CBR de proyecto.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 2 · CBR según la densidad exigida</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="234" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 233;"><span id="cb8-234"><a href="#cb8-234" aria-hidden="true" tabindex="-1"></a>viewof cb <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb8-235"><a href="#cb8-235" aria-hidden="true" tabindex="-1"></a>  <span class="dt">a</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">30</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">3.5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"CBR baja"</span>})<span class="op">,</span></span>
+<span id="cb8-236"><a href="#cb8-236" aria-hidden="true" tabindex="-1"></a>  <span class="dt">b</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">40</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"CBR media"</span>})<span class="op">,</span></span>
+<span id="cb8-237"><a href="#cb8-237" aria-hidden="true" tabindex="-1"></a>  <span class="dt">c</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">60</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">14</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"CBR alta"</span>})<span class="op">,</span></span>
+<span id="cb8-238"><a href="#cb8-238" aria-hidden="true" tabindex="-1"></a>  <span class="dt">g</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">91</span><span class="op">,</span> <span class="dv">101</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">95</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Densidad (%)"</span>})</span>
+<span id="cb8-239"><a href="#cb8-239" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="244" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 243;"><span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-245"><a href="#cb9-245" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pts <span class="op">=</span> [[<span class="dv">91</span><span class="op">,</span> cb<span class="op">.</span><span class="at">a</span>]<span class="op">,</span> [<span class="dv">96</span><span class="op">,</span> cb<span class="op">.</span><span class="at">b</span>]<span class="op">,</span> [<span class="dv">101</span><span class="op">,</span> cb<span class="op">.</span><span class="at">c</span>]]<span class="op">,</span> v <span class="op">=</span> <span class="fu">interpola</span>(pts<span class="op">,</span> cb<span class="op">.</span><span class="at">g</span>)<span class="op">,</span> mal <span class="op">=</span> <span class="op">!</span>(cb<span class="op">.</span><span class="at">a</span> <span class="op">&lt;=</span> cb<span class="op">.</span><span class="at">b</span> <span class="op">&amp;&amp;</span> cb<span class="op">.</span><span class="at">b</span> <span class="op">&lt;=</span> cb<span class="op">.</span><span class="at">c</span>)<span class="op">;</span></span>
+<span id="cb9-246"><a href="#cb9-246" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> e <span class="op">=</span> v <span class="op">&gt;=</span> <span class="dv">5</span> <span class="op">?</span> [<span class="st">"Válido en todo el terraplén"</span><span class="op">,</span> <span class="st">"elastica"</span>] <span class="op">:</span> v <span class="op">&gt;=</span> <span class="dv">3</span> <span class="op">?</span> [<span class="st">"Válido en cimiento y núcleo, no en coronación"</span><span class="op">,</span> <span class="st">"elastoplastica"</span>] <span class="op">:</span> [<span class="st">"Insuficiente: CBR &lt; 3"</span><span class="op">,</span> <span class="st">"colapso"</span>]<span class="op">;</span></span>
+<span id="cb9-247"><a href="#cb9-247" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span><span class="sc">${</span><span class="fu">svgDesdeTexto</span>(<span class="fu">grafico</span>({<span class="dt">h</span><span class="op">:</span> <span class="dv">290</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> [<span class="dv">90</span><span class="op">,</span> <span class="dv">102</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="op">...</span>pts<span class="op">.</span><span class="fu">map</span>((p) <span class="kw">=&gt;</span> p[<span class="dv">1</span>])) <span class="op">*</span> <span class="fl">1.15</span>]<span class="op">,</span> <span class="dt">xt</span><span class="op">:</span> <span class="st">"densidad seca, % del máximo Proctor"</span><span class="op">,</span> <span class="dt">yt</span><span class="op">:</span> <span class="st">"CBR"</span><span class="op">,</span> <span class="dt">titulo</span><span class="op">:</span> <span class="st">"CBR frente a densidad"</span><span class="op">,</span> <span class="dt">series</span><span class="op">:</span> [{<span class="dt">p</span><span class="op">:</span> pts<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#1f4e79"</span>}]<span class="op">,</span> <span class="dt">rectas</span><span class="op">:</span> [{<span class="dt">y</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#2c7a4b"</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"5"</span>}<span class="op">,</span> {<span class="dt">y</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#8a5a00"</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"3"</span>}<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> cb<span class="op">.</span><span class="at">g</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#c0392b"</span>}]<span class="op">,</span> <span class="dt">puntos</span><span class="op">:</span> [<span class="op">...</span>pts<span class="op">.</span><span class="fu">map</span>(([x<span class="op">,</span> y]) <span class="kw">=&gt;</span> ({x<span class="op">,</span> y<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#1f4e79"</span>}))<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> cb<span class="op">.</span><span class="at">g</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> v<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"CBR = "</span> <span class="op">+</span> <span class="fu">fmt</span>(v<span class="op">,</span> <span class="dv">1</span>)<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="dv">20</span>}]}))<span class="sc">}</span></span>
+<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;</span><span class="sc">${</span>mal <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;b&gt;Revisa los datos:&lt;/b&gt; lo normal es que el CBR aumente con la densidad. `</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;span class="fase fase-</span><span class="sc">${</span>e[<span class="dv">1</span>]<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>e[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">&lt;/span&gt; Con una densidad del </span><span class="sc">${</span><span class="fu">fmt</span>(cb<span class="op">.</span><span class="at">g</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> %, CBR = &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(v<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;.&lt;/p&gt;`</span><span class="op">;</span></span>
+<span id="cb9-249"><a href="#cb9-249" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Las tres probetas están al 91, 96 y 101 % de la densidad máxima. Los umbrales 3 y 5 son los del PG-3 para terraplenes.</small></p>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>CBR</th>
+<th>Valoración orientativa como explanada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>menos de 3</td>
+<td>Mala: hay que sustituir o estabilizar</td>
+</tr>
+<tr class="even">
+<td>3 – 5</td>
+<td>Pobre</td>
+</tr>
+<tr class="odd">
+<td>5 – 10</td>
+<td>Aceptable</td>
+</tr>
+<tr class="even">
+<td>10 – 20</td>
+<td>Buena</td>
+</tr>
+<tr class="odd">
+<td>más de 20</td>
+<td>Muy buena</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="control-en-obra" class="level2">
+<h2 class="anchored" data-anchor-id="control-en-obra">3.5 Control en obra</h2>
+<section id="grado-de-compactación" class="level3">
+<h3 class="anchored" data-anchor-id="grado-de-compactación">Grado de compactación</h3>
+<p>Es la relación entre la densidad seca conseguida y la máxima del ensayo de referencia:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+GC\,(\%) = 100\,\frac{\gamma_{d,obra}}{\gamma_{d,máx}} \tag{3.7}
+\]</span></p>
+</div>
+<p>Siempre hay que decir <strong>qué Proctor</strong> es la referencia: un 98 % del normal puede ser un 90 % del modificado. No es lo mismo que la densidad relativa <span class="math inline">\(D_r\)</span> del Tema 1, que compara con los estados más suelto y más denso.</p>
+<p>La densidad in situ se mide con el <strong>método de la arena</strong> (UNE 103503) o con <strong>equipos nucleares</strong> (UNE 103900), descritos en el <a href="./tema1.html#ensayos-de-humedad-y-densidad">Tema 1</a>. El nuclear es casi inmediato, pero necesita calibración y autorización.</p>
+</section>
+<section id="placa-de-carga" class="level3">
+<h3 class="anchored" data-anchor-id="placa-de-carga">Placa de carga</h3>
+<p>Las densidades no dicen nada de la rigidez. Para medirla se carga una placa circular en dos ciclos y se mide su asiento (NLT 357). En cada ciclo se obtiene un módulo de deformación. Con <span class="math inline">\(D\)</span> el diámetro de la placa, <span class="math inline">\(\Delta p\)</span> el escalón de presión y <span class="math inline">\(\Delta s\)</span> el asiento que produce:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+E_v = 0{,}75\,D\,\frac{\Delta p}{\Delta s} \tag{3.8}
+\]</span></p>
+</div>
+<p>El segundo ciclo, <span class="math inline">\(E_{v2}\)</span>, es siempre más rígido, porque el suelo ya se ha densificado en el primero. Si la relación <span class="math inline">\(K = E_{v2}/E_{v1}\)</span> es alta, la placa ha terminado de compactar lo que el rodillo dejó a medias.</p>
+</section>
+<section id="valores-exigidos-en-terraplenes" class="level3">
+<h3 class="anchored" data-anchor-id="valores-exigidos-en-terraplenes">Valores exigidos en terraplenes</h3>
+<p>El artículo 330 del PG-3 fija estos mínimos para los rellenos tipo terraplén:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Zona</th>
+<th>Densidad seca</th>
+<th>CBR</th>
+<th><span class="math inline">\(E_{v2}\)</span>, suelo seleccionado</th>
+<th><span class="math inline">\(E_{v2}\)</span>, resto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coronación</td>
+<td>100 %</td>
+<td>5</td>
+<td>100 MPa</td>
+<td>60 MPa</td>
+</tr>
+<tr class="even">
+<td>Núcleo y cimiento</td>
+<td>95 %</td>
+<td>3</td>
+<td>50 MPa</td>
+<td>30 MPa</td>
+</tr>
+</tbody>
+</table>
+<p>La densidad se refiere al Proctor que indique el proyecto. En la placa de carga, además, <span class="math inline">\(K \le 2{,}2\)</span>. Los suelos se clasifican en seleccionados, adecuados, tolerables y marginales, según su contenido en finos y en sales, su plasticidad y su hinchamiento. En coronación se usan suelos adecuados o seleccionados.</p>
+</section>
+</section>
+<section id="cuestionario-resuelto" class="level2">
+<h2 class="anchored" data-anchor-id="cuestionario-resuelto">Cuestionario resuelto</h2>
+<p>Intenta responder cada pregunta antes de desplegar la solución.</p>
+<p><strong>1. El suelo de un molde de 1000 cm³ pesa 2020 g y tiene una humedad del 15 %. Calcula <span class="math inline">\(\gamma_d\)</span> y el grado de saturación, con <span class="math inline">\(G = 2{,}70\)</span>.</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\gamma = 2{,}020\cdot 9{,}81 = 19{,}82\)</span> kN/m³ y <span class="math inline">\(\gamma_d = 19{,}82/1{,}15 = 17{,}23\)</span> kN/m³.</p>
+<p><span class="math display">\[
+e = \frac{2{,}70\cdot 9{,}81}{17{,}23} - 1 = 0{,}537 \qquad S_r = \frac{0{,}15\cdot 2{,}70}{0{,}537} = 0{,}754
+\]</span></p>
+<p>Está saturado al <strong>75 %</strong>: aún tiene aire y cabe compactarlo más.</p>
+</div>
+</div>
+</div>
+<p><strong>2. Un laboratorio da <span class="math inline">\(\gamma_d = 18{,}6\)</span> kN/m³ con <span class="math inline">\(w = 17\,\%\)</span> y <span class="math inline">\(G = 2{,}68\)</span>. ¿Es posible?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con esa humedad, el máximo teórico es el de saturación:</p>
+<p><span class="math display">\[
+\gamma_{d,sat} = \frac{2{,}68\cdot 9{,}81}{1 + 0{,}17\cdot 2{,}68} = 18{,}06\ \text{kN/m}^3
+\]</span></p>
+<p><span class="math inline">\(18{,}6 &gt; 18{,}06\)</span>: <strong>imposible</strong>. Hay un error en la humedad, en el peso, en el volumen o en <span class="math inline">\(G\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>3. Comprueba la energía de los dos ensayos Proctor.</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con (3.1), y el volumen en cm³:</p>
+<p><span class="math display">\[
+E_{PN} = \frac{2{,}5\cdot 9{,}81\cdot 0{,}305\cdot 26\cdot 3}{1000} = 0{,}583
+\qquad
+E_{PM} = \frac{4{,}535\cdot 9{,}81\cdot 0{,}457\cdot 60\cdot 5}{2320} = 2{,}63\ \text{J/cm}^3
+\]</span></p>
+<p>La relación es <span class="math inline">\(2{,}63/0{,}583 = 4{,}5\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>4. En un CBR se miden 1,10 kN a 2,5 mm y 1,74 kN a 5 mm. ¿En qué zonas de un terraplén sirve el suelo?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(1{,}10/13{,}35 = 8{,}2\,\%\)</span> y <span class="math inline">\(1{,}74/20 = 8{,}7\,\%\)</span>. El índice es <strong>8,7</strong>, mayor que 5, así que por CBR sirve en todas, incluida la coronación. Faltan por comprobar los demás requisitos: finos, plasticidad, sales e hinchamiento.</p>
+</div>
+</div>
+</div>
+<p><strong>5. Una placa de 300 mm asienta 0,90 mm en el primer ciclo y 0,36 mm en el segundo, entre las mismas presiones, separadas 0,10 MPa. Calcula <span class="math inline">\(E_{v1}\)</span>, <span class="math inline">\(E_{v2}\)</span> y <span class="math inline">\(K\)</span>.</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(0{,}75\cdot 300\cdot 0{,}10 = 22{,}5\)</span>, así que <span class="math inline">\(E_{v1} = 22{,}5/0{,}90 = 25\)</span> MPa y <span class="math inline">\(E_{v2} = 22{,}5/0{,}36 = 62{,}5\)</span> MPa.</p>
+<p><span class="math inline">\(K = 2{,}5 &gt; 2{,}2\)</span>. El módulo es alto, pero la relación indica que <strong>faltaba compactación</strong>.</p>
+</div>
+</div>
+</div>
+<p><strong>6. Hay que llevar un suelo con <span class="math inline">\(w = 8\,\%\)</span> a la óptima del 12 %. ¿Cuánta agua se añade por m³ compactado a <span class="math inline">\(\gamma_d = 18{,}5\)</span> kN/m³?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La masa seca por m³ es <span class="math inline">\(18{,}5/9{,}81 = 1{,}886\)</span> t. El agua que falta es <span class="math inline">\(1886\cdot(0{,}12-0{,}08) = 75\)</span> kg: unos <strong>75 litros por m³</strong>, más lo que se evapore.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicios-con-datos-aleatorios" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</h2>
+<p>Cada vez que pulses el botón se generan datos nuevos para los tres ejercicios. Resuélvelos en papel y despliega la resolución.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="376" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 375;"><span id="cb10-376"><a href="#cb10-376" aria-hidden="true" tabindex="-1"></a>viewof semilla <span class="op">=</span> <span class="fu">botonContador</span>(<span class="st">"🎲 Generar nuevos datos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<section id="ejercicio-a-ensayo-proctor" class="level3">
+<h3 class="anchored" data-anchor-id="ejercicio-a-ensayo-proctor">Ejercicio A · Ensayo Proctor</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="383" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 382;"><span id="cb11-383"><a href="#cb11-383" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb11-384"><a href="#cb11-384" aria-hidden="true" tabindex="-1"></a>  semilla<span class="op">;</span></span>
+<span id="cb11-385"><a href="#cb11-385" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> <span class="fu">ejercicioProctor</span>()<span class="op">,</span> xs <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(d<span class="op">.</span><span class="at">filas</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">w</span> <span class="op">-</span> <span class="op">.</span><span class="dv">5</span><span class="op">,</span> d<span class="op">.</span><span class="at">filas</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">w</span> <span class="op">+</span> <span class="op">.</span><span class="dv">6</span><span class="op">,</span> <span class="op">.</span><span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb11-386"><a href="#cb11-386" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="ejercicio"&gt;</span></span>
+<span id="cb11-387"><a href="#cb11-387" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;En un Proctor normal, con molde de 1000 cm³, se obtienen estos datos. Calcula la densidad seca máxima, la humedad óptima y el grado de saturación en ese punto, con G = 2,70.&lt;/p&gt;</span></span>
+<span id="cb11-388"><a href="#cb11-388" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;table class="tabla-res"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;w (%)&lt;/th&gt;&lt;th&gt;Suelo húmedo (g)&lt;/th&gt;&lt;/tr&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">filas</span><span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;tr&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(f<span class="op">.</span><span class="at">w</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span>f<span class="op">.</span><span class="at">M</span><span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;</span></span>
+<span id="cb11-389"><a href="#cb11-389" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver resolución paso a paso"</span><span class="op">,</span></span>
+<span id="cb11-390"><a href="#cb11-390" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;1. Pesos específicos&lt;/b&gt; con γ = M·g/V y (3.2):&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb11-391"><a href="#cb11-391" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;table class="tabla-res"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;w (%)&lt;/th&gt;&lt;th&gt;γ (kN/m³)&lt;/th&gt;&lt;th&gt;γ&lt;sub&gt;d&lt;/sub&gt; (kN/m³)&lt;/th&gt;&lt;/tr&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">filas</span><span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;tr&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(f<span class="op">.</span><span class="at">w</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(f<span class="op">.</span><span class="at">g</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(f<span class="op">.</span><span class="at">gd</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;`</span><span class="op">,</span></span>
+<span id="cb11-392"><a href="#cb11-392" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;2. Máximo de la curva&lt;/b&gt;, ajustada con una parábola:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb11-393"><a href="#cb11-393" aria-hidden="true" tabindex="-1"></a>    <span class="fu">svgDesdeTexto</span>(<span class="fu">grafico</span>({<span class="dt">h</span><span class="op">:</span> <span class="dv">280</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> [d<span class="op">.</span><span class="at">filas</span>[<span class="dv">0</span>]<span class="op">.</span><span class="at">w</span> <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> d<span class="op">.</span><span class="at">filas</span><span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">w</span> <span class="op">+</span> <span class="dv">1</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [d<span class="op">.</span><span class="at">gdmax</span> <span class="op">-</span> <span class="fl">1.4</span><span class="op">,</span> d<span class="op">.</span><span class="at">gdmax</span> <span class="op">+</span> <span class="op">.</span><span class="dv">9</span>]<span class="op">,</span> <span class="dt">xt</span><span class="op">:</span> <span class="st">"humedad w (%)"</span><span class="op">,</span> <span class="dt">yt</span><span class="op">:</span> <span class="st">"γd (kN/m³)"</span><span class="op">,</span> <span class="dt">series</span><span class="op">:</span> [{<span class="dt">p</span><span class="op">:</span> xs<span class="op">.</span><span class="fu">map</span>((x) <span class="kw">=&gt;</span> [x<span class="op">,</span> d<span class="op">.</span><span class="fu">f</span>(x)])<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#2c7a4b"</span>}<span class="op">,</span> {<span class="dt">p</span><span class="op">:</span> xs<span class="op">.</span><span class="fu">map</span>((x) <span class="kw">=&gt;</span> [x<span class="op">,</span> <span class="fu">gdSaturacion</span>(x <span class="op">/</span> <span class="dv">100</span><span class="op">,</span> d<span class="op">.</span><span class="at">G</span>)])<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#1f4e79"</span><span class="op">,</span> <span class="dt">g</span><span class="op">:</span> <span class="fl">1.6</span>}]<span class="op">,</span> <span class="dt">puntos</span><span class="op">:</span> [<span class="op">...</span>d<span class="op">.</span><span class="at">filas</span><span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> ({<span class="dt">x</span><span class="op">:</span> f<span class="op">.</span><span class="at">w</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> f<span class="op">.</span><span class="at">gd</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#2c7a4b"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span>}))<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d<span class="op">.</span><span class="at">wopt</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> d<span class="op">.</span><span class="at">gdmax</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#c0392b"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"óptimo"</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">11</span>}]}))<span class="op">,</span></span>
+<span id="cb11-394"><a href="#cb11-394" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`w_{</span><span class="sc">\t</span><span class="vs">ext{ópt}} = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">wopt</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \%</span><span class="vs"> </span><span class="sc">\q</span><span class="vs">quad </span><span class="sc">\g</span><span class="vs">amma_{d,</span><span class="sc">\t</span><span class="vs">ext{máx}} = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">gdmax</span>)<span class="sc">}\ \t</span><span class="vs">ext{kN/m}^3`</span><span class="op">,</span></span>
+<span id="cb11-395"><a href="#cb11-395" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;3. Saturación en el óptimo.&lt;/b&gt;&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb11-396"><a href="#cb11-396" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`e = </span><span class="sc">\f</span><span class="vs">rac{2{,}70</span><span class="sc">\c</span><span class="vs">dot 9{,}81}{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">gdmax</span>)<span class="sc">}</span><span class="vs">} - 1 = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">G</span> <span class="op">*</span> <span class="fl">9.81</span> <span class="op">/</span> d<span class="op">.</span><span class="at">gdmax</span> <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs"> </span><span class="sc">\q</span><span class="vs">quad S_r = </span><span class="sc">\f</span><span class="vs">rac{w</span><span class="sc">\,</span><span class="vs">G}{e} = </span><span class="sc">${</span><span class="fu">tx</span>(<span class="dv">100</span> <span class="op">*</span> d<span class="op">.</span><span class="at">Sr</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}\ \%</span><span class="vs">`</span></span>
+<span id="cb11-397"><a href="#cb11-397" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb11-398"><a href="#cb11-398" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-b-control-por-el-método-de-la-arena" class="level3">
+<h3 class="anchored" data-anchor-id="ejercicio-b-control-por-el-método-de-la-arena">Ejercicio B · Control por el método de la arena</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb12" data-startfrom="405" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 404;"><span id="cb12-405"><a href="#cb12-405" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb12-406"><a href="#cb12-406" aria-hidden="true" tabindex="-1"></a>  semilla<span class="op">;</span></span>
+<span id="cb12-407"><a href="#cb12-407" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> <span class="fu">ejercicioArena</span>()<span class="op">;</span></span>
+<span id="cb12-408"><a href="#cb12-408" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="ejercicio"&gt;</span></span>
+<span id="cb12-409"><a href="#cb12-409" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;En una tongada se excava un hoyo del que salen &lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">M</span><span class="sc">}</span><span class="vs"> g&lt;/b&gt; de suelo, &lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">Md</span><span class="sc">}</span><span class="vs"> g&lt;/b&gt; una vez seco. Para rellenarlo hacen falta &lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">Ma</span><span class="sc">}</span><span class="vs"> g&lt;/b&gt; de una arena con densidad </span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">da</span>)<span class="sc">}</span><span class="vs"> g/cm³. El Proctor de referencia da γ&lt;sub&gt;d,máx&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">gdmax</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> kN/m³ y w&lt;sub&gt;ópt&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">wopt</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> %. Se exige el &lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">exige</span><span class="sc">}</span><span class="vs"> %&lt;/b&gt;. ¿Se acepta?&lt;/p&gt;</span></span>
+<span id="cb12-410"><a href="#cb12-410" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver resolución paso a paso"</span><span class="op">,</span></span>
+<span id="cb12-411"><a href="#cb12-411" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;1. Volumen del hoyo y humedad.&lt;/b&gt;&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb12-412"><a href="#cb12-412" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`V = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>d<span class="op">.</span><span class="at">Ma</span><span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">da</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">vol</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}\ \t</span><span class="vs">ext{cm}^3 </span><span class="sc">\q</span><span class="vs">quad w = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>d<span class="op">.</span><span class="at">M</span><span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>d<span class="op">.</span><span class="at">Md</span><span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span>d<span class="op">.</span><span class="at">Md</span><span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">tx</span>(<span class="dv">100</span> <span class="op">*</span> d<span class="op">.</span><span class="at">w</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \%</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb12-413"><a href="#cb12-413" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;2. Peso específico seco.&lt;/b&gt;&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb12-414"><a href="#cb12-414" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\g</span><span class="vs">amma_d = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>d<span class="op">.</span><span class="at">Md</span><span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">vol</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">}</span><span class="sc">\c</span><span class="vs">dot 9{,}81 = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">gd</span>)<span class="sc">}\ \t</span><span class="vs">ext{kN/m}^3`</span><span class="op">,</span></span>
+<span id="cb12-415"><a href="#cb12-415" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;3. Grado de compactación con (3.7).&lt;/b&gt;&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb12-416"><a href="#cb12-416" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`GC = 100</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">gd</span>)<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">gdmax</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">gc</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \%</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb12-417"><a href="#cb12-417" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`Alcanza el </span><span class="sc">${</span>d<span class="op">.</span><span class="at">exige</span><span class="sc">}</span><span class="vs"> %: &lt;b&gt;se acepta&lt;/b&gt; por densidad.`</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`No llega al </span><span class="sc">${</span>d<span class="op">.</span><span class="at">exige</span><span class="sc">}</span><span class="vs"> %: &lt;b&gt;se rechaza&lt;/b&gt;.`</span><span class="sc">}</span><span class="vs"> La humedad está </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(<span class="dv">100</span> <span class="op">*</span> d<span class="op">.</span><span class="at">w</span> <span class="op">-</span> d<span class="op">.</span><span class="at">wopt</span>) <span class="op">&lt;</span> <span class="fl">0.05</span> <span class="op">?</span> <span class="st">"en el óptimo"</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`</span><span class="sc">${</span><span class="fu">fmt</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(<span class="dv">100</span> <span class="op">*</span> d<span class="op">.</span><span class="at">w</span> <span class="op">-</span> d<span class="op">.</span><span class="at">wopt</span>)<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> puntos </span><span class="sc">${</span><span class="dv">100</span> <span class="op">*</span> d<span class="op">.</span><span class="at">w</span> <span class="op">&gt;</span> d<span class="op">.</span><span class="at">wopt</span> <span class="op">?</span> <span class="st">"por encima"</span> <span class="op">:</span> <span class="st">"por debajo"</span><span class="sc">}</span><span class="vs"> del óptimo`</span><span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span></span>
+<span id="cb12-418"><a href="#cb12-418" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb12-419"><a href="#cb12-419" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-c-índice-cbr" class="level3">
+<h3 class="anchored" data-anchor-id="ejercicio-c-índice-cbr">Ejercicio C · Índice CBR</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb13" data-startfrom="426" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 425;"><span id="cb13-426"><a href="#cb13-426" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb13-427"><a href="#cb13-427" aria-hidden="true" tabindex="-1"></a>  semilla<span class="op">;</span></span>
+<span id="cb13-428"><a href="#cb13-428" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> <span class="fu">ejercicioCBR</span>()<span class="op">;</span></span>
+<span id="cb13-429"><a href="#cb13-429" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="ejercicio"&gt;</span></span>
+<span id="cb13-430"><a href="#cb13-430" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Una probeta de </span><span class="sc">${</span>d<span class="op">.</span><span class="at">h0</span><span class="sc">}</span><span class="vs"> mm de altura, sumergida 96 horas, aumenta &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">dh</span>)<span class="sc">}</span><span class="vs"> mm&lt;/b&gt;. En la penetración se miden &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">F25</span>)<span class="sc">}</span><span class="vs"> kN&lt;/b&gt; a 2,5 mm y &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">F5</span>)<span class="sc">}</span><span class="vs"> kN&lt;/b&gt; a 5 mm. Calcula el hinchamiento y el CBR, e indica en qué zonas de un terraplén cumple el mínimo del PG-3.&lt;/p&gt;</span></span>
+<span id="cb13-431"><a href="#cb13-431" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver resolución paso a paso"</span><span class="op">,</span></span>
+<span id="cb13-432"><a href="#cb13-432" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;1. Hinchamiento con (3.6).&lt;/b&gt;&lt;/p&gt;`</span><span class="op">,</span> tex<span class="op">.</span><span class="fu">block</span><span class="vs">`h = 100</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">dh</span>)<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span>d<span class="op">.</span><span class="at">h0</span><span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">hin</span>)<span class="sc">}\ \%</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb13-433"><a href="#cb13-433" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;2. Índice CBR con (3.5).&lt;/b&gt;&lt;/p&gt;`</span><span class="op">,</span> tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">F25</span>)<span class="sc">}</span><span class="vs">}{13{,}35} = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">a</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \%</span><span class="vs"> </span><span class="sc">\q</span><span class="vs">quad </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">F5</span>)<span class="sc">}</span><span class="vs">}{20} = </span><span class="sc">${</span><span class="fu">tx</span>(d<span class="op">.</span><span class="at">b</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \%</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb13-434"><a href="#cb13-434" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;Se toma el mayor: &lt;b&gt;CBR = </span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">CBR</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;.&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb13-435"><a href="#cb13-435" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;3. Uso.&lt;/b&gt; Cumple el mínimo de CBR en &lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">zona</span><span class="sc">}</span><span class="vs">&lt;/b&gt;.&lt;/p&gt;`</span></span>
+<span id="cb13-436"><a href="#cb13-436" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb13-437"><a href="#cb13-437" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="test-de-autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="test-de-autoevaluación">Test de autoevaluación</h2>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb14" data-startfrom="445" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 444;"><span id="cb14-445"><a href="#cb14-445" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb15" data-startfrom="450" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 449;"><span id="cb15-450"><a href="#cb15-450" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"Al compactar un suelo se expulsa sobre todo…"</span><span class="op">,</span></span>
+<span id="cb15-451"><a href="#cb15-451" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"agua"</span><span class="op">,</span> <span class="st">"aire"</span><span class="op">,</span> <span class="st">"partículas finas"</span><span class="op">,</span> <span class="st">"agua adsorbida"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb15-452"><a href="#cb15-452" aria-hidden="true" tabindex="-1"></a>  <span class="st">"La expulsión lenta de agua bajo carga es la consolidación."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb16" data-startfrom="457" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 456;"><span id="cb16-457"><a href="#cb16-457" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"Al aumentar la energía de compactación…"</span><span class="op">,</span></span>
+<span id="cb16-458"><a href="#cb16-458" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"suben la densidad máxima y la humedad óptima"</span><span class="op">,</span> <span class="st">"sube la densidad máxima y baja la humedad óptima"</span><span class="op">,</span> <span class="st">"bajan las dos"</span><span class="op">,</span> <span class="st">"no cambia nada"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb16-459"><a href="#cb16-459" aria-hidden="true" tabindex="-1"></a>  <span class="st">"La curva se desplaza hacia arriba y hacia la izquierda."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-12" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb17" data-startfrom="464" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 463;"><span id="cb17-464"><a href="#cb17-464" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"Un punto Proctor a la derecha de la curva de saturación indica…"</span><span class="op">,</span></span>
+<span id="cb17-465"><a href="#cb17-465" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"un suelo muy compacto"</span><span class="op">,</span> <span class="st">"un suelo saturado"</span><span class="op">,</span> <span class="st">"un error de medida"</span><span class="op">,</span> <span class="st">"que falta energía"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb17-466"><a href="#cb17-466" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Tendría Sr mayor del 100 %, algo imposible."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-13" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb18" data-startfrom="471" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 470;"><span id="cb18-471"><a href="#cb18-471" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"El Proctor modificado aplica una energía respecto al normal unas…"</span><span class="op">,</span></span>
+<span id="cb18-472"><a href="#cb18-472" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"1,5 veces mayor"</span><span class="op">,</span> <span class="st">"2 veces mayor"</span><span class="op">,</span> <span class="st">"4,5 veces mayor"</span><span class="op">,</span> <span class="st">"10 veces mayor"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb18-473"><a href="#cb18-473" aria-hidden="true" tabindex="-1"></a>  <span class="st">"2,63 frente a 0,58 J/cm³."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-14" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb19" data-startfrom="478" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 477;"><span id="cb19-478"><a href="#cb19-478" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"Un relleno arcilloso está muy húmedo y no llega a la densidad. Lo adecuado es…"</span><span class="op">,</span></span>
+<span id="cb19-479"><a href="#cb19-479" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"dar más pasadas"</span><span class="op">,</span> <span class="st">"dejarlo secar y volver a compactar"</span><span class="op">,</span> <span class="st">"regarlo"</span><span class="op">,</span> <span class="st">"usar un rodillo más pesado"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb19-480"><a href="#cb19-480" aria-hidden="true" tabindex="-1"></a>  <span class="st">"En la rama húmeda, más energía apenas mejora la densidad."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-15" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb20" data-startfrom="485" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 484;"><span id="cb20-485"><a href="#cb20-485" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"Las probetas del CBR se sumergen cuatro días para…"</span><span class="op">,</span></span>
+<span id="cb20-486"><a href="#cb20-486" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"que pesen más"</span><span class="op">,</span> <span class="st">"ensayarlas en la situación más desfavorable y medir el hinchamiento"</span><span class="op">,</span> <span class="st">"compactarlas mejor"</span><span class="op">,</span> <span class="st">"eliminar las sales"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb20-487"><a href="#cb20-487" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Un suelo inundado pierde capacidad de soporte."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-16" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb21" data-startfrom="492" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 491;"><span id="cb21-492"><a href="#cb21-492" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">7</span><span class="op">,</span> <span class="st">"Si el CBR es 7 a 2,5 mm y 9 a 5 mm, el índice es…"</span><span class="op">,</span></span>
+<span id="cb21-493"><a href="#cb21-493" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"7"</span><span class="op">,</span> <span class="st">"8"</span><span class="op">,</span> <span class="st">"9"</span><span class="op">,</span> <span class="st">"16"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb21-494"><a href="#cb21-494" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Se toma el mayor de los dos."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-17" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb22" data-startfrom="499" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 498;"><span id="cb22-499"><a href="#cb22-499" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">8</span><span class="op">,</span> <span class="st">"En la placa de carga, una relación Ev2/Ev1 alta indica que el relleno…"</span><span class="op">,</span></span>
+<span id="cb22-500"><a href="#cb22-500" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"está bien compactado"</span><span class="op">,</span> <span class="st">"no estaba bien compactado"</span><span class="op">,</span> <span class="st">"es rocoso"</span><span class="op">,</span> <span class="st">"está saturado"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb22-501"><a href="#cb22-501" aria-hidden="true" tabindex="-1"></a>  <span class="st">"El primer ciclo ha densificado un suelo que aún podía compactarse. El PG-3 limita la relación a 2,2."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-18" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb23" data-startfrom="506" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 505;"><span id="cb23-506"><a href="#cb23-506" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-19" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Zm10LCB0eH0gZnJvbSBcIi4vb2pzL3N1ZWxvcy5qc1wiXG5pbXBvcnQge2dkU2F0dXJhY2lvbiwgc2F0dXJhY2lvbiwgcGFyYWJvbGEsIFNVRUxPU19QUk9DVE9SLCBjYnIsIGludGVycG9sYSwgZWplcmNpY2lvUHJvY3RvciwgZWplcmNpY2lvQXJlbmEsIGVqZXJjaWNpb0NCUn0gZnJvbSBcIi4vb2pzL2NvbXBhY3RhY2lvbi5qc1wiXG5pbXBvcnQge2dyYWZpY299IGZyb20gXCIuL29qcy9ncmFmaWNvLmpzXCJcbmltcG9ydCB7Y3JlYXJUZXN0LCBwbGVnYWJsZSwgYm90b25Db250YWRvciwgc3ZnRGVzZGVUZXh0b30gZnJvbSBcIi4vb2pzL2NvbXVuLmpzXCJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwciA9IElucHV0cy5mb3JtKHtcbiAgczogSW5wdXRzLnNlbGVjdChPYmplY3Qua2V5cyhTVUVMT1NfUFJPQ1RPUiksIHtsYWJlbDogXCJTdWVsb1wifSksXG4gIGU6IElucHV0cy5yYWRpbyhbXCJOb3JtYWxcIiwgXCJNb2RpZmljYWRvXCJdLCB7bGFiZWw6IFwiUHJvY3RvclwiLCB2YWx1ZTogXCJOb3JtYWxcIn0pLFxuICBkdzogSW5wdXRzLnJhbmdlKFstNiwgNl0sIHtzdGVwOiAwLjUsIHZhbHVlOiAtMSwgbGFiZWw6IFwidyDiiJIgdyDDs3B0aW1hXCJ9KSxcbiAgZ2M6IElucHV0cy5yYW5nZShbODUsIDEwNV0sIHtzdGVwOiAwLjUsIHZhbHVlOiA5NywgbGFiZWw6IFwiRGVuc2lkYWQgKCUpXCJ9KVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgUyA9IFNVRUxPU19QUk9DVE9SW3ByLnNdLCBOID0gcGFyYWJvbGEoUy5QTiksIE0gPSBwYXJhYm9sYShTLlBNKSwgUiA9IHByLmUgPT09IFwiTm9ybWFsXCIgPyBOIDogTTtcbiAgY29uc3QgdyA9IFIueCArIHByLmR3LCBnZCA9IFIueSAqIHByLmdjIC8gMTAwLCBzciA9IHNhdHVyYWNpb24odyAvIDEwMCwgZ2QsIFMuRyksIHhtID0gTWF0aC5tYXgoMCwgTWF0aC5mbG9vcihTLlBNWzBdWzBdIC0gMykpLCB4TSA9IE1hdGguY2VpbChTLlBOLmF0KC0xKVswXSArIDMpLCB5TSA9IE0ueSArIDAuOSwgeW0gPSBNYXRoLm1pbihTLlBOWzBdWzFdLCBTLlBOLmF0KC0xKVsxXSkgLSAwLjY7XG4gIGNvbnN0IGxpID0gKGYsIGEsIGIpID0+IGQzLnJhbmdlKGEsIGIgKyAuMDEsIC4xKS5tYXAoKHgpID0+IFt4LCBmKHgpXSksIHNhdCA9IChrKSA9PiBsaSgoeCkgPT4gZ2RTYXR1cmFjaW9uKHggLyAxMDAsIFMuRywgayksIHhtICsgLjEsIHhNKTtcbiAgY29uc3Qgb2sgPSBzciA+IDEgPyBbXCJQdW50byBpbXBvc2libGU6IFNyID4gMTAwICVcIiwgXCJjb2xhcHNvXCJdIDogcHIuZ2MgPj0gMTAwID8gW1wiQ3VtcGxlIGVuIGNvcm9uYWNpw7NuICgxMDAgJSlcIiwgXCJlbGFzdGljYVwiXSA6IHByLmdjID49IDk1ID8gW1wiQ3VtcGxlIGVuIG7DumNsZW8geSBjaW1pZW50byAoOTUgJSlcIiwgXCJlbGFzdG9wbGFzdGljYVwiXSA6IFtcIk5vIGN1bXBsZTogbWVub3MgZGVsIDk1ICVcIiwgXCJjb2xhcHNvXCJdO1xuICByZXR1cm4gaHRtbGAke3N2Z0Rlc2RlVGV4dG8oZ3JhZmljbyh7eDogW3htLCB4TV0sIHk6IFt5bSwgeU1dLCB4dDogXCJodW1lZGFkIHcgKCUpXCIsIHl0OiBcIs6zZCAoa04vbcKzKVwiLCB0aXR1bG86IFwiQ3VydmFzIFByb2N0b3JcIiwgc2VyaWVzOiBbXG4gICAge3A6IHNhdCgxKSwgYzogXCIjMWY0ZTc5XCIsIGc6IDEuOH0sIHtwOiBzYXQoLjkpLCBjOiBcIiMxZjRlNzlcIiwgZzogMS4yLCBkOiBcIjcgNFwifSwge3A6IHNhdCguOCksIGM6IFwiIzFmNGU3OVwiLCBnOiAxLjIsIGQ6IFwiMiA0XCJ9LFxuICAgIHtwOiBsaShOLmYsIFMuUE5bMF1bMF0gLSAuNSwgUy5QTi5hdCgtMSlbMF0gKyAuNSksIGM6IFwiIzJjN2E0YlwifSwge3A6IGxpKE0uZiwgUy5QTVswXVswXSAtIC41LCBTLlBNLmF0KC0xKVswXSArIC41KSwgYzogXCIjYzAzOTJiXCJ9XSxcbiAgICByZWN0YXM6IFt7eTogLjk1ICogUi55LCBjOiBcIiM4YTVhMDBcIiwgbjogXCI5NSAlXCJ9XSxcbiAgICBwdW50b3M6IFsuLi5TLlBOLm1hcCgoW3gsIHldKSA9PiAoe3gsIHksIGM6IFwiIzJjN2E0YlwiLCByOiAzLjV9KSksIC4uLlMuUE0ubWFwKChbeCwgeV0pID0+ICh7eCwgeSwgYzogXCIjYzAzOTJiXCIsIHI6IDMuNX0pKSwge3g6IHcsIHk6IGdkLCBjOiBcIiMyMjMwM2NcIiwgcjogNywgbjogXCJvYnJhXCJ9XX0pKX1cbiAgPHA+PHNwYW4gY2xhc3M9XCJmYXNlIGZhc2UtJHtva1sxXX1cIj4ke29rWzBdfTwvc3Bhbj4gUmVmZXJlbmNpYTogzrM8c3ViPmQsbcOheDwvc3ViPiA9IDxiPiR7Zm10KFIueSwgMSl9IGtOL23CszwvYj4geSB3PHN1Yj7Ds3B0PC9zdWI+ID0gPGI+JHtmbXQoUi54LCAxKX0gJTwvYj4uIEVuIG9icmE6IHcgPSAke2ZtdCh3LCAxKX0gJSwgzrM8c3ViPmQ8L3N1Yj4gPSAke2ZtdChnZCwgMSl9IGtOL23CsyB5IFM8c3ViPnI8L3N1Yj4gPSAke2ZtdCgxMDAgKiBzciwgMCl9ICUuPC9wPmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgY2IgPSBJbnB1dHMuZm9ybSh7XG4gIGE6IElucHV0cy5yYW5nZShbMSwgMzBdLCB7c3RlcDogMC41LCB2YWx1ZTogMy41LCBsYWJlbDogXCJDQlIgYmFqYVwifSksXG4gIGI6IElucHV0cy5yYW5nZShbMSwgNDBdLCB7c3RlcDogMC41LCB2YWx1ZTogOCwgbGFiZWw6IFwiQ0JSIG1lZGlhXCJ9KSxcbiAgYzogSW5wdXRzLnJhbmdlKFsxLCA2MF0sIHtzdGVwOiAwLjUsIHZhbHVlOiAxNCwgbGFiZWw6IFwiQ0JSIGFsdGFcIn0pLFxuICBnOiBJbnB1dHMucmFuZ2UoWzkxLCAxMDFdLCB7c3RlcDogMC41LCB2YWx1ZTogOTUsIGxhYmVsOiBcIkRlbnNpZGFkICglKVwifSlcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHB0cyA9IFtbOTEsIGNiLmFdLCBbOTYsIGNiLmJdLCBbMTAxLCBjYi5jXV0sIHYgPSBpbnRlcnBvbGEocHRzLCBjYi5nKSwgbWFsID0gIShjYi5hIDw9IGNiLmIgJiYgY2IuYiA8PSBjYi5jKTtcbiAgY29uc3QgZSA9IHYgPj0gNSA/IFtcIlbDoWxpZG8gZW4gdG9kbyBlbCB0ZXJyYXBsw6luXCIsIFwiZWxhc3RpY2FcIl0gOiB2ID49IDMgPyBbXCJWw6FsaWRvIGVuIGNpbWllbnRvIHkgbsO6Y2xlbywgbm8gZW4gY29yb25hY2nDs25cIiwgXCJlbGFzdG9wbGFzdGljYVwiXSA6IFtcIkluc3VmaWNpZW50ZTogQ0JSIDwgM1wiLCBcImNvbGFwc29cIl07XG4gIHJldHVybiBodG1sYCR7c3ZnRGVzZGVUZXh0byhncmFmaWNvKHtoOiAyOTAsIHg6IFs5MCwgMTAyXSwgeTogWzAsIE1hdGgubWF4KC4uLnB0cy5tYXAoKHApID0+IHBbMV0pKSAqIDEuMTVdLCB4dDogXCJkZW5zaWRhZCBzZWNhLCAlIGRlbCBtw6F4aW1vIFByb2N0b3JcIiwgeXQ6IFwiQ0JSXCIsIHRpdHVsbzogXCJDQlIgZnJlbnRlIGEgZGVuc2lkYWRcIiwgc2VyaWVzOiBbe3A6IHB0cywgYzogXCIjMWY0ZTc5XCJ9XSwgcmVjdGFzOiBbe3k6IDUsIGM6IFwiIzJjN2E0YlwiLCBuOiBcIjVcIn0sIHt5OiAzLCBjOiBcIiM4YTVhMDBcIiwgbjogXCIzXCJ9LCB7eDogY2IuZywgYzogXCIjYzAzOTJiXCJ9XSwgcHVudG9zOiBbLi4ucHRzLm1hcCgoW3gsIHldKSA9PiAoe3gsIHksIGM6IFwiIzFmNGU3OVwifSkpLCB7eDogY2IuZywgeTogdiwgYzogXCIjYzAzOTJiXCIsIHI6IDYsIG46IFwiQ0JSID0gXCIgKyBmbXQodiwgMSksIGR5OiAyMH1dfSkpfVxuICA8cD4ke21hbCA/IGh0bWxgPGI+UmV2aXNhIGxvcyBkYXRvczo8L2I+IGxvIG5vcm1hbCBlcyBxdWUgZWwgQ0JSIGF1bWVudGUgY29uIGxhIGRlbnNpZGFkLiBgIDogXCJcIn08c3BhbiBjbGFzcz1cImZhc2UgZmFzZS0ke2VbMV19XCI+JHtlWzBdfTwvc3Bhbj4gQ29uIHVuYSBkZW5zaWRhZCBkZWwgJHtmbXQoY2IuZywgMSl9ICUsIENCUiA9IDxiPiR7Zm10KHYsIDEpfTwvYj4uPC9wPmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygc2VtaWxsYSA9IGJvdG9uQ29udGFkb3IoXCLwn46yIEdlbmVyYXIgbnVldm9zIGRhdG9zXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIHNlbWlsbGE7XG4gIGNvbnN0IGQgPSBlamVyY2ljaW9Qcm9jdG9yKCksIHhzID0gZDMucmFuZ2UoZC5maWxhc1swXS53IC0gLjUsIGQuZmlsYXMuYXQoLTEpLncgKyAuNiwgLjEpO1xuICByZXR1cm4gaHRtbGA8ZGl2IGNsYXNzPVwiZWplcmNpY2lvXCI+XG4gIDxwPkVuIHVuIFByb2N0b3Igbm9ybWFsLCBjb24gbW9sZGUgZGUgMTAwMCBjbcKzLCBzZSBvYnRpZW5lbiBlc3RvcyBkYXRvcy4gQ2FsY3VsYSBsYSBkZW5zaWRhZCBzZWNhIG3DoXhpbWEsIGxhIGh1bWVkYWQgw7NwdGltYSB5IGVsIGdyYWRvIGRlIHNhdHVyYWNpw7NuIGVuIGVzZSBwdW50bywgY29uIEcgPSAyLDcwLjwvcD5cbiAgPHRhYmxlIGNsYXNzPVwidGFibGEtcmVzXCI+PHRib2R5Pjx0cj48dGg+dyAoJSk8L3RoPjx0aD5TdWVsbyBow7ptZWRvIChnKTwvdGg+PC90cj4ke2QuZmlsYXMubWFwKChmKSA9PiBodG1sYDx0cj48dGQgY2xhc3M9XCJudW1cIj4ke2ZtdChmLncsIDEpfTwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+JHtmLk19PC90ZD48L3RyPmApfTwvdGJvZHk+PC90YWJsZT5cbiAgJHtwbGVnYWJsZShcIlZlciByZXNvbHVjacOzbiBwYXNvIGEgcGFzb1wiLFxuICAgIGh0bWxgPHA+PGI+MS4gUGVzb3MgZXNwZWPDrWZpY29zPC9iPiBjb24gzrMgPSBNwrdnL1YgeSAoMy4yKTo8L3A+YCxcbiAgICBodG1sYDx0YWJsZSBjbGFzcz1cInRhYmxhLXJlc1wiPjx0Ym9keT48dHI+PHRoPncgKCUpPC90aD48dGg+zrMgKGtOL23Csyk8L3RoPjx0aD7OszxzdWI+ZDwvc3ViPiAoa04vbcKzKTwvdGg+PC90cj4ke2QuZmlsYXMubWFwKChmKSA9PiBodG1sYDx0cj48dGQgY2xhc3M9XCJudW1cIj4ke2ZtdChmLncsIDEpfTwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+JHtmbXQoZi5nKX08L3RkPjx0ZCBjbGFzcz1cIm51bVwiPiR7Zm10KGYuZ2QpfTwvdGQ+PC90cj5gKX08L3Rib2R5PjwvdGFibGU+YCxcbiAgICBodG1sYDxwPjxiPjIuIE3DoXhpbW8gZGUgbGEgY3VydmE8L2I+LCBhanVzdGFkYSBjb24gdW5hIHBhcsOhYm9sYTo8L3A+YCxcbiAgICBzdmdEZXNkZVRleHRvKGdyYWZpY28oe2g6IDI4MCwgeDogW2QuZmlsYXNbMF0udyAtIDEsIGQuZmlsYXMuYXQoLTEpLncgKyAxXSwgeTogW2QuZ2RtYXggLSAxLjQsIGQuZ2RtYXggKyAuOV0sIHh0OiBcImh1bWVkYWQgdyAoJSlcIiwgeXQ6IFwizrNkIChrTi9twrMpXCIsIHNlcmllczogW3twOiB4cy5tYXAoKHgpID0+IFt4LCBkLmYoeCldKSwgYzogXCIjMmM3YTRiXCJ9LCB7cDogeHMubWFwKCh4KSA9PiBbeCwgZ2RTYXR1cmFjaW9uKHggLyAxMDAsIGQuRyldKSwgYzogXCIjMWY0ZTc5XCIsIGc6IDEuNn1dLCBwdW50b3M6IFsuLi5kLmZpbGFzLm1hcCgoZikgPT4gKHt4OiBmLncsIHk6IGYuZ2QsIGM6IFwiIzJjN2E0YlwiLCByOiA0fSkpLCB7eDogZC53b3B0LCB5OiBkLmdkbWF4LCBjOiBcIiNjMDM5MmJcIiwgcjogNiwgbjogXCLDs3B0aW1vXCIsIGR5OiAtMTF9XX0pKSxcbiAgICB0ZXguYmxvY2tgd197XFx0ZXh0e8OzcHR9fSA9ICR7dHgoZC53b3B0LCAxKX1cXCBcXCUgXFxxcXVhZCBcXGdhbW1hX3tkLFxcdGV4dHttw6F4fX0gPSAke3R4KGQuZ2RtYXgpfVxcIFxcdGV4dHtrTi9tfV4zYCxcbiAgICBodG1sYDxwPjxiPjMuIFNhdHVyYWNpw7NuIGVuIGVsIMOzcHRpbW8uPC9iPjwvcD5gLFxuICAgIHRleC5ibG9ja2BlID0gXFxmcmFjezJ7LH03MFxcY2RvdCA5eyx9ODF9eyR7dHgoZC5nZG1heCl9fSAtIDEgPSAke3R4KGQuRyAqIDkuODEgLyBkLmdkbWF4IC0gMSwgMyl9IFxccXF1YWQgU19yID0gXFxmcmFje3dcXCxHfXtlfSA9ICR7dHgoMTAwICogZC5TciwgMCl9XFwgXFwlYFxuICApfTwvZGl2PmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIHNlbWlsbGE7XG4gIGNvbnN0IGQgPSBlamVyY2ljaW9BcmVuYSgpO1xuICByZXR1cm4gaHRtbGA8ZGl2IGNsYXNzPVwiZWplcmNpY2lvXCI+XG4gIDxwPkVuIHVuYSB0b25nYWRhIHNlIGV4Y2F2YSB1biBob3lvIGRlbCBxdWUgc2FsZW4gPGI+JHtkLk19IGc8L2I+IGRlIHN1ZWxvLCA8Yj4ke2QuTWR9IGc8L2I+IHVuYSB2ZXogc2Vjby4gUGFyYSByZWxsZW5hcmxvIGhhY2VuIGZhbHRhIDxiPiR7ZC5NYX0gZzwvYj4gZGUgdW5hIGFyZW5hIGNvbiBkZW5zaWRhZCAke2ZtdChkLmRhKX0gZy9jbcKzLiBFbCBQcm9jdG9yIGRlIHJlZmVyZW5jaWEgZGEgzrM8c3ViPmQsbcOheDwvc3ViPiA9ICR7Zm10KGQuZ2RtYXgsIDEpfSBrTi9twrMgeSB3PHN1Yj7Ds3B0PC9zdWI+ID0gJHtmbXQoZC53b3B0LCAxKX0gJS4gU2UgZXhpZ2UgZWwgPGI+JHtkLmV4aWdlfSAlPC9iPi4gwr9TZSBhY2VwdGE/PC9wPlxuICAke3BsZWdhYmxlKFwiVmVyIHJlc29sdWNpw7NuIHBhc28gYSBwYXNvXCIsXG4gICAgaHRtbGA8cD48Yj4xLiBWb2x1bWVuIGRlbCBob3lvIHkgaHVtZWRhZC48L2I+PC9wPmAsXG4gICAgdGV4LmJsb2NrYFYgPSBcXGZyYWN7JHtkLk1hfX17JHt0eChkLmRhKX19ID0gJHt0eChkLnZvbCwgMCl9XFwgXFx0ZXh0e2NtfV4zIFxccXF1YWQgdyA9IFxcZnJhY3ske2QuTX0gLSAke2QuTWR9fXske2QuTWR9fSA9ICR7dHgoMTAwICogZC53LCAxKX1cXCBcXCVgLFxuICAgIGh0bWxgPHA+PGI+Mi4gUGVzbyBlc3BlY8OtZmljbyBzZWNvLjwvYj48L3A+YCxcbiAgICB0ZXguYmxvY2tgXFxnYW1tYV9kID0gXFxmcmFjeyR7ZC5NZH19eyR7dHgoZC52b2wsIDApfX1cXGNkb3QgOXssfTgxID0gJHt0eChkLmdkKX1cXCBcXHRleHR7a04vbX1eM2AsXG4gICAgaHRtbGA8cD48Yj4zLiBHcmFkbyBkZSBjb21wYWN0YWNpw7NuIGNvbiAoMy43KS48L2I+PC9wPmAsXG4gICAgdGV4LmJsb2NrYEdDID0gMTAwXFxjZG90XFxmcmFjeyR7dHgoZC5nZCl9fXske3R4KGQuZ2RtYXgsIDEpfX0gPSAke3R4KGQuZ2MsIDEpfVxcIFxcJWAsXG4gICAgaHRtbGA8cD4ke2Qub2sgPyBodG1sYEFsY2FuemEgZWwgJHtkLmV4aWdlfSAlOiA8Yj5zZSBhY2VwdGE8L2I+IHBvciBkZW5zaWRhZC5gIDogaHRtbGBObyBsbGVnYSBhbCAke2QuZXhpZ2V9ICU6IDxiPnNlIHJlY2hhemE8L2I+LmB9IExhIGh1bWVkYWQgZXN0w6EgJHtNYXRoLmFicygxMDAgKiBkLncgLSBkLndvcHQpIDwgMC4wNSA/IFwiZW4gZWwgw7NwdGltb1wiIDogaHRtbGAke2ZtdChNYXRoLmFicygxMDAgKiBkLncgLSBkLndvcHQpLCAxKX0gcHVudG9zICR7MTAwICogZC53ID4gZC53b3B0ID8gXCJwb3IgZW5jaW1hXCIgOiBcInBvciBkZWJham9cIn0gZGVsIMOzcHRpbW9gfS48L3A+YFxuICApfTwvZGl2PmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTkiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIHNlbWlsbGE7XG4gIGNvbnN0IGQgPSBlamVyY2ljaW9DQlIoKTtcbiAgcmV0dXJuIGh0bWxgPGRpdiBjbGFzcz1cImVqZXJjaWNpb1wiPlxuICA8cD5VbmEgcHJvYmV0YSBkZSAke2QuaDB9IG1tIGRlIGFsdHVyYSwgc3VtZXJnaWRhIDk2IGhvcmFzLCBhdW1lbnRhIDxiPiR7Zm10KGQuZGgpfSBtbTwvYj4uIEVuIGxhIHBlbmV0cmFjacOzbiBzZSBtaWRlbiA8Yj4ke2ZtdChkLkYyNSl9IGtOPC9iPiBhIDIsNSBtbSB5IDxiPiR7Zm10KGQuRjUpfSBrTjwvYj4gYSA1IG1tLiBDYWxjdWxhIGVsIGhpbmNoYW1pZW50byB5IGVsIENCUiwgZSBpbmRpY2EgZW4gcXXDqSB6b25hcyBkZSB1biB0ZXJyYXBsw6luIGN1bXBsZSBlbCBtw61uaW1vIGRlbCBQRy0zLjwvcD5cbiAgJHtwbGVnYWJsZShcIlZlciByZXNvbHVjacOzbiBwYXNvIGEgcGFzb1wiLFxuICAgIGh0bWxgPHA+PGI+MS4gSGluY2hhbWllbnRvIGNvbiAoMy42KS48L2I+PC9wPmAsIHRleC5ibG9ja2BoID0gMTAwXFxjZG90XFxmcmFjeyR7dHgoZC5kaCl9fXske2QuaDB9fSA9ICR7dHgoZC5oaW4pfVxcIFxcJWAsXG4gICAgaHRtbGA8cD48Yj4yLiDDjW5kaWNlIENCUiBjb24gKDMuNSkuPC9iPjwvcD5gLCB0ZXguYmxvY2tgXFxmcmFjeyR7dHgoZC5GMjUpfX17MTN7LH0zNX0gPSAke3R4KGQuYSwgMSl9XFwgXFwlIFxccXF1YWQgXFxmcmFjeyR7dHgoZC5GNSl9fXsyMH0gPSAke3R4KGQuYiwgMSl9XFwgXFwlYCxcbiAgICBodG1sYDxwPlNlIHRvbWEgZWwgbWF5b3I6IDxiPkNCUiA9ICR7Zm10KGQuQ0JSLCAxKX08L2I+LjwvcD5gLFxuICAgIGh0bWxgPHA+PGI+My4gVXNvLjwvYj4gQ3VtcGxlIGVsIG3DrW5pbW8gZGUgQ0JSIGVuIDxiPiR7ZC56b25hfTwvYj4uPC9wPmBcbiAgKX08L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QgPSBjcmVhclRlc3QoOClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTEiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDEsIFwiQWwgY29tcGFjdGFyIHVuIHN1ZWxvIHNlIGV4cHVsc2Egc29icmUgdG9kb+KAplwiLFxuICBbXCJhZ3VhXCIsIFwiYWlyZVwiLCBcInBhcnTDrWN1bGFzIGZpbmFzXCIsIFwiYWd1YSBhZHNvcmJpZGFcIl0sIDEsXG4gIFwiTGEgZXhwdWxzacOzbiBsZW50YSBkZSBhZ3VhIGJham8gY2FyZ2EgZXMgbGEgY29uc29saWRhY2nDs24uXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEyIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSgyLCBcIkFsIGF1bWVudGFyIGxhIGVuZXJnw61hIGRlIGNvbXBhY3RhY2nDs27igKZcIixcbiAgW1wic3ViZW4gbGEgZGVuc2lkYWQgbcOheGltYSB5IGxhIGh1bWVkYWQgw7NwdGltYVwiLCBcInN1YmUgbGEgZGVuc2lkYWQgbcOheGltYSB5IGJhamEgbGEgaHVtZWRhZCDDs3B0aW1hXCIsIFwiYmFqYW4gbGFzIGRvc1wiLCBcIm5vIGNhbWJpYSBuYWRhXCJdLCAxLFxuICBcIkxhIGN1cnZhIHNlIGRlc3BsYXphIGhhY2lhIGFycmliYSB5IGhhY2lhIGxhIGl6cXVpZXJkYS5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDMsIFwiVW4gcHVudG8gUHJvY3RvciBhIGxhIGRlcmVjaGEgZGUgbGEgY3VydmEgZGUgc2F0dXJhY2nDs24gaW5kaWNh4oCmXCIsXG4gIFtcInVuIHN1ZWxvIG11eSBjb21wYWN0b1wiLCBcInVuIHN1ZWxvIHNhdHVyYWRvXCIsIFwidW4gZXJyb3IgZGUgbWVkaWRhXCIsIFwicXVlIGZhbHRhIGVuZXJnw61hXCJdLCAyLFxuICBcIlRlbmRyw61hIFNyIG1heW9yIGRlbCAxMDAgJSwgYWxnbyBpbXBvc2libGUuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE0IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg0LCBcIkVsIFByb2N0b3IgbW9kaWZpY2FkbyBhcGxpY2EgdW5hIGVuZXJnw61hIHJlc3BlY3RvIGFsIG5vcm1hbCB1bmFz4oCmXCIsXG4gIFtcIjEsNSB2ZWNlcyBtYXlvclwiLCBcIjIgdmVjZXMgbWF5b3JcIiwgXCI0LDUgdmVjZXMgbWF5b3JcIiwgXCIxMCB2ZWNlcyBtYXlvclwiXSwgMixcbiAgXCIyLDYzIGZyZW50ZSBhIDAsNTggSi9jbcKzLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoNSwgXCJVbiByZWxsZW5vIGFyY2lsbG9zbyBlc3TDoSBtdXkgaMO6bWVkbyB5IG5vIGxsZWdhIGEgbGEgZGVuc2lkYWQuIExvIGFkZWN1YWRvIGVz4oCmXCIsXG4gIFtcImRhciBtw6FzIHBhc2FkYXNcIiwgXCJkZWphcmxvIHNlY2FyIHkgdm9sdmVyIGEgY29tcGFjdGFyXCIsIFwicmVnYXJsb1wiLCBcInVzYXIgdW4gcm9kaWxsbyBtw6FzIHBlc2Fkb1wiXSwgMSxcbiAgXCJFbiBsYSByYW1hIGjDum1lZGEsIG3DoXMgZW5lcmfDrWEgYXBlbmFzIG1lam9yYSBsYSBkZW5zaWRhZC5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDYsIFwiTGFzIHByb2JldGFzIGRlbCBDQlIgc2Ugc3VtZXJnZW4gY3VhdHJvIGTDrWFzIHBhcmHigKZcIixcbiAgW1wicXVlIHBlc2VuIG3DoXNcIiwgXCJlbnNheWFybGFzIGVuIGxhIHNpdHVhY2nDs24gbcOhcyBkZXNmYXZvcmFibGUgeSBtZWRpciBlbCBoaW5jaGFtaWVudG9cIiwgXCJjb21wYWN0YXJsYXMgbWVqb3JcIiwgXCJlbGltaW5hciBsYXMgc2FsZXNcIl0sIDEsXG4gIFwiVW4gc3VlbG8gaW51bmRhZG8gcGllcmRlIGNhcGFjaWRhZCBkZSBzb3BvcnRlLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoNywgXCJTaSBlbCBDQlIgZXMgNyBhIDIsNSBtbSB5IDkgYSA1IG1tLCBlbCDDrW5kaWNlIGVz4oCmXCIsXG4gIFtcIjdcIiwgXCI4XCIsIFwiOVwiLCBcIjE2XCJdLCAyLFxuICBcIlNlIHRvbWEgZWwgbWF5b3IgZGUgbG9zIGRvcy5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDgsIFwiRW4gbGEgcGxhY2EgZGUgY2FyZ2EsIHVuYSByZWxhY2nDs24gRXYyL0V2MSBhbHRhIGluZGljYSBxdWUgZWwgcmVsbGVub+KAplwiLFxuICBbXCJlc3TDoSBiaWVuIGNvbXBhY3RhZG9cIiwgXCJubyBlc3RhYmEgYmllbiBjb21wYWN0YWRvXCIsIFwiZXMgcm9jb3NvXCIsIFwiZXN0w6Egc2F0dXJhZG9cIl0sIDEsXG4gIFwiRWwgcHJpbWVyIGNpY2xvIGhhIGRlbnNpZmljYWRvIHVuIHN1ZWxvIHF1ZSBhw7puIHBvZMOtYSBjb21wYWN0YXJzZS4gRWwgUEctMyBsaW1pdGEgbGEgcmVsYWNpw7NuIGEgMiwyLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QubWFyY2Fkb3IoKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwcicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdjYicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzZW1pbGxhJykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/me1lopig\.github\.io\/MS\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./tema2.html" class="pagination-link" aria-label="Tema 2. Identificación y clasificación de suelos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tema 2. Identificación y clasificación de suelos</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./tema4.html" class="pagination-link" aria-label="Tema 4. Tensiones en el terreno">
+        <span class="nav-page-text">Tema 4. Tensiones en el terreno</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© German · Mecánica de Suelos</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,4 @@
+Tv = 0.05    U (dif. finitas) = 25.4 %   U (serie) = 25.2 %
+Tv = 0.197   U (dif. finitas) = 50.1 %   U (serie) = 50.0 %
+Tv = 0.5     U (dif. finitas) = 76.4 %   U (serie) = 76.4 %
+Tv = 0.848   U (dif. finitas) = 90.0 %   U (serie) = 90.0 %

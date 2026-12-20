@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./tema5.html" rel="next">
+<link href="./tema3.html" rel="next">
 <link href="./tema1.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -355,8 +355,20 @@ window.Quarto = {
  <span class="dropdown-text">2 · Identificación y clasificación</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Compactación</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema4.html">
+ <span class="dropdown-text">4 · Tensiones en el terreno</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./tema5.html">
- <span class="dropdown-text">5 · Resistencia al corte</span></a>
+ <span class="dropdown-text">5 · Consolidación y asientos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema7.html">
+ <span class="dropdown-text">7 · Resistencia al corte</span></a>
   </li>  
     </ul>
   </li>
@@ -427,8 +439,26 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 3. Compactación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 4. Tensiones en el terreno</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./tema5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tema 5. Resistencia al corte</span></a>
+ <span class="menu-text">Tema 5. Consolidación y asientos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 7. Resistencia al corte</span></a>
   </div>
 </li>
       </ul>
@@ -551,7 +581,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A <strong>identificar</strong> un suelo con dos tipos de ensayo, la granulometría y los límites de Atterberg, y a <strong>clasificarlo</strong> con los sistemas SUCS y AASHTO. También a reconocer las propiedades que distinguen a las arcillas: actividad, susceptibilidad y tixotropía. La resistencia al corte se estudia en el <a href="./tema5.html">Tema 5</a>.</p>
+<p>A <strong>identificar</strong> un suelo con dos tipos de ensayo, la granulometría y los límites de Atterberg, y a <strong>clasificarlo</strong> con los sistemas SUCS y AASHTO. También a reconocer las propiedades que distinguen a las arcillas: actividad, susceptibilidad y tixotropía. La resistencia al corte se estudia en el <a href="./tema7.html">Tema 7</a>.</p>
 </div>
 </div>
 <section id="granulometría" class="level2">
@@ -682,7 +712,7 @@ C_c = \frac{D_{30}^2}{D_{60}\,D_{10}} \tag{2.3}
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Julia</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="a3c67ce6" class="cell" data-execution_count="1">
+<div id="2ac5eca4" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> log10</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> [<span class="fl">0.08</span>, <span class="fl">0.16</span>, <span class="fl">0.4</span>, <span class="fl">1.25</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">63</span>]       <span class="co"># tamiz, mm</span></span>
@@ -844,7 +874,7 @@ A = \frac{IP}{\%\,(&lt; 2\ \mu\text{m})} \tag{2.7}
 </tbody>
 </table>
 <p>Cuanto mayor es <span class="math inline">\(A\)</span>, mayores son los cambios de volumen que pueden producir los cambios de humedad.</p>
-<p><strong>Susceptibilidad</strong> (o sensitividad). Es la relación entre la resistencia sin drenaje en estado natural y la que queda tras amasar el suelo con la misma humedad. Se mide con la resistencia a compresión simple <span class="math inline">\(q_u\)</span>, que se explica en el <a href="./tema5.html#ampliación-compresión-simple">Tema 5</a>:</p>
+<p><strong>Susceptibilidad</strong> (o sensitividad). Es la relación entre la resistencia sin drenaje en estado natural y la que queda tras amasar el suelo con la misma humedad. Se mide con la resistencia a compresión simple <span class="math inline">\(q_u\)</span>, que se explica en el <a href="./tema7.html#ampliación-compresión-simple">Tema 7</a>:</p>
 <div class="ec-clave">
 <p><span class="math display">\[
 S_t = \frac{q_{u\,(\text{inalterado})}}{q_{u\,(\text{amasado})}} \tag{2.8}
@@ -2073,8 +2103,8 @@ window._ojs.runtime.interpretFromScriptTags();
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./tema5.html" class="pagination-link" aria-label="Tema 5. Resistencia al corte">
-        <span class="nav-page-text">Tema 5. Resistencia al corte</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./tema3.html" class="pagination-link" aria-label="Tema 3. Compactación">
+        <span class="nav-page-text">Tema 3. Compactación</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -1,4 +1,4 @@
-// Dibujos SVG de los interactivos de los Temas 2 (curva y carta) y 5 (Mohr)
+// Dibujos SVG de los interactivos de los Temas 2 (curva y carta) y 7 (Mohr)
 import { fmt } from "./suelos.js";
 import { coulomb, enPlano } from "./corte.js";
 import { lineaA } from "./clasificacion.js";
@@ -51,7 +51,7 @@ export function svgMohr(circulos, c, fi, plano) {
 }
 
 // Muro con su ley de empujes: r = empuje(...), H altura, zw nivel freático
-export function svgMuro(r, H, zw) {
+export function svgMuro(r, H, zw, minimo = false) {
   const e = 220 / H, Y = (z) => 40 + z * e, m = Math.max(...r.pts.map((p) => p.s + p.u), 1), k = 210 / m, x0 = 160;
   const pol = (f, g) => r.pts.map((p) => `${x0 + f(p) * k},${Y(p.z)}`).concat([...r.pts].reverse().map((p) => `${x0 + g(p) * k},${Y(p.z)}`)).join(" ");
   const b = r.pts.at(-1);
@@ -59,7 +59,7 @@ export function svgMuro(r, H, zw) {
   if (zw < H) g += `<rect x="${x0}" y="${Y(zw)}" width="400" height="${(H - zw) * e}" fill="#8fc3ea" opacity=".3"/><path d="M400,${Y(zw)} H560" stroke="${AZ}" stroke-dasharray="6 3"/><text x="556" y="${Y(zw) + 16}" text-anchor="end" fill="${AZ}">nivel freático</text>`;
   g += `<polygon points="${pol((p) => p.s, () => 0)}" fill="rgba(192,57,43,.35)" stroke="${RO}" stroke-width="1.6"/>`;
   if (r.W > 0) g += `<polygon points="${pol((p) => p.s + p.u, (p) => p.s)}" fill="rgba(31,78,121,.35)" stroke="${AZ}" stroke-width="1.6"/>`;
-  if (r.z0 > 0) g += `<path d="M${x0 + 8},${Y(0)} V${Y(r.z0)}" stroke="${TI}" stroke-width="3" stroke-dasharray="3 3"/><text x="${x0 + 16}" y="${Math.max(56, Y(r.z0 / 2) + 4)}">tracción: ${fmt(r.z0)} m</text>`;
+  if (r.z0 > 0) g += `<path d="M${x0 + 8},${Y(0)} V${Y(r.z0)}" stroke="${TI}" stroke-width="3" stroke-dasharray="3 3"/><text x="${x0 + 16}" y="${Math.max(56, Y(r.z0 / 2) + 4)}">${minimo ? "mínimo del CTE" : "tracción"}: ${fmt(r.z0)} m</text>`;
   if (r.T > 0) g += `<path d="M${x0 + 300},${Y(H - r.y)} H${x0 + 6}" stroke="${TI}" stroke-width="2.4"/><path d="M${x0 + 2},${Y(H - r.y)} l12,-5 v10 z" fill="${TI}"/><text x="${x0 + 306}" y="${Y(H - r.y) + 4}" font-weight="700">${fmt(r.T, 0)} kN/m</text>`;
   g += `<text x="${x0}" y="278">en la base: ${fmt(b.s, 1)} kPa del terreno${r.W > 0 ? ` + ${fmt(b.u, 1)} kPa del agua` : ""}</text><text x="100" y="150" text-anchor="end">H = ${fmt(H, 1)} m</text>`;
   return cab(600, 290, "Muro con la ley de empujes del terreno y del agua") + g + "</svg>";

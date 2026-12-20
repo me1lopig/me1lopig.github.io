@@ -11,9 +11,11 @@ Fuentes de la web, hechas con [Quarto](https://quarto.org). La web renderizada v
 | `temaN.qmd` | Un tema completo: teoría, interactivos (OJS), código, cuestionario, ejercicios y test |
 | `ojs/suelos.js` | Motor de cálculo y generadores de ejercicios, con pruebas en `tests/` |
 | `ojs/dibujos.js` | Dibujos SVG de los interactivos |
-| `ojs/clasificacion.js`, `ojs/corte.js` | Cálculo de los temas 2 y 5 |
-| `ojs/empujes.js` | Empujes de Rankine (tema 5) |
-| `ojs/dibujos2.js` | Dibujos de los temas 2 y 5 |
+| `ojs/clasificacion.js`, `ojs/corte.js` | Cálculo de los temas 2 y 7 |
+| `ojs/empujes.js` | Empujes de Rankine (tema 7) |
+| `ojs/dibujos2.js` | Dibujos de los temas 2 y 7 |
+| `ojs/compactacion.js`, `ojs/tensiones.js`, `ojs/consolidacion.js` | Cálculo de los temas 3, 4 y 5 |
+| `ojs/grafico.js` | Gráfico de líneas de los temas 3 a 5 |
 | `ojs/comun.js` | Test, plegables y botones (igual que en ERM) |
 | `CORRECCIONES.md` | Cambios respecto a las diapositivas originales (ninguna página lo enlaza) |
 | `julia/*.jl`, `julia/salidas/` | Scripts de Julia y su salida real |
@@ -34,8 +36,10 @@ Hacen falta `quarto`, `node`, `julia` y Python 3 con `jupyter`, `numpy`, `sympy`
 
 1. Constitución y propiedades físicas (publicado).
 2. Identificación y clasificación (publicado).
-3. Compactación, CBR, tensiones naturales, consolidación y edómetro, con un repaso previo de tensión efectiva. Ampliación: tensiones por cargas, asientos elásticos y límites, drenes y consolidación radial.
-4. Permeabilidad e influencia del agua y principio de Terzaghi, sin estabilidad de taludes.
-5. Resistencia al corte: criterio de Coulomb, círculo de Mohr y corte directo. Ampliación: compresión simple, triaxial y empujes activo y pasivo (publicado).
+3. Compactación: Proctor, CBR y control en obra (publicado).
+4. Tensiones en el terreno: tensiones naturales, tensión efectiva y empuje en reposo. Ampliación: tensiones por cargas (publicado).
+5. Consolidación y asientos: edómetro y teoría de Terzaghi. Ampliación: drenes verticales, asientos elásticos y movimientos admisibles (publicado).
+6. El agua en el suelo: permeabilidad e influencia del agua, sin estabilidad de taludes (pendiente).
+7. Resistencia al corte: criterio de Coulomb, círculo de Mohr y corte directo. Ampliación: compresión simple, triaxial y empujes activo y pasivo (publicado).
 
-En la guía docente la resistencia al corte forma parte del tema 2. Aquí tiene un tema propio, al final, para que llegue después de la tensión efectiva y la consolidación.
+Correspondencia con la guía docente: los temas 3, 4 y 5 son su tema 3; el 6, su tema 4 (el principio de Terzaghi se explica en el 4); y el 7 forma parte de su tema 2. La resistencia va al final para que llegue después de la tensión efectiva y la consolidación.

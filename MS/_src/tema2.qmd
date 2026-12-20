@@ -17,7 +17,7 @@ import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ::: {.callout-tip appearance="simple"}
 ## Qué vas a aprender en este tema
 
-A **identificar** un suelo con dos tipos de ensayo, la granulometría y los límites de Atterberg, y a **clasificarlo** con los sistemas SUCS y AASHTO. También a reconocer las propiedades que distinguen a las arcillas: actividad, susceptibilidad y tixotropía. La resistencia al corte se estudia en el [Tema 5](tema5.qmd).
+A **identificar** un suelo con dos tipos de ensayo, la granulometría y los límites de Atterberg, y a **clasificarlo** con los sistemas SUCS y AASHTO. También a reconocer las propiedades que distinguen a las arcillas: actividad, susceptibilidad y tixotropía. La resistencia al corte se estudia en el [Tema 7](tema7.qmd).
 :::
 
 ## 2.1 Granulometría
@@ -212,7 +212,7 @@ $$
 
 Cuanto mayor es $A$, mayores son los cambios de volumen que pueden producir los cambios de humedad.
 
-**Susceptibilidad** (o sensitividad). Es la relación entre la resistencia sin drenaje en estado natural y la que queda tras amasar el suelo con la misma humedad. Se mide con la resistencia a compresión simple $q_u$, que se explica en el [Tema 5](tema5.qmd#ampliación-compresión-simple):
+**Susceptibilidad** (o sensitividad). Es la relación entre la resistencia sin drenaje en estado natural y la que queda tras amasar el suelo con la misma humedad. Se mide con la resistencia a compresión simple $q_u$, que se explica en el [Tema 7](tema7.qmd#ampliación-compresión-simple):
 
 ::: {.ec-clave}
 $$
