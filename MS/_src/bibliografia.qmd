@@ -49,7 +49,8 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 
 ## Fuentes usadas para completar el Tema 6
 
-- Código Técnico de la Edificación, DB SE-C: permeabilidad orientativa (tabla D.28) y comprobación de la subpresión (apartado 7.4.3).
+- Código Técnico de la Edificación, DB SE-C: permeabilidad orientativa (tabla D.28), seguridad frente al sifonamiento (6.3.2.2.2) y comprobación de la subpresión (7.4.3).
+- Puertos del Estado. *ROM 0.5-05*, seguridad frente al sifonamiento. Valor consultado en [Geotecnia Fácil](https://geotecniafacil.com/sifonamiento-suelos-pantallas/).
 - ISO. [*17892-11. Permeability tests*](https://www.iso.org/es/contents/data/standard/07/20/72016.html).
 - Comisión Federal de Electricidad (2021). [*Guía CFE 10000-73. Realización de pruebas Lefranc*](https://lapem.cfe.gob.mx/normas/pdfs/t/10000-73.pdf).
 - Harr, M. E. (1962). *Groundwater and Seepage*. McGraw-Hill. Filtración bajo pantallas y transformación conforme.

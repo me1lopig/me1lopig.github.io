@@ -305,7 +305,7 @@ viewof re = Inputs.form({
 //| echo: false
 {
   const s = re.r * re.T, p0 = red(s, re.T, re.nd, 2), nf = Math.max(2, Math.round(p0.f * re.nd)), r = red(s, re.T, re.nd, nf), k = 10 ** re.e, q = k * re.H * r.f, i = re.H * r.salida, ic = gradienteCritico(re.gs), F = ic / i, hm = re.H * bloque(s, re.T), Fb = (re.gs - 9.81) * s / (9.81 * hm);
-  const est = F < 1 ? ["Sifonamiento", "colapso"] : F < 2 ? ["Seguridad escasa", "elastoplastica"] : ["Seguridad holgada", "elastica"];
+  const est = F < 1 ? ["Sifonamiento", "colapso"] : F < 2 ? ["No cumple el CTE: F < 2", "elastoplastica"] : ["Cumple el CTE: F ≥ 2", "elastica"];
   return html`${svgDesdeTexto(svgRed(r, s, re.T, re.H))}
   <p>Hinca s = ${fmt(s, 1)} m. Caudal: <b>${cien(q)} m³/s por metro</b>, es decir, ${q * 86400 < 0.01 ? cien(q * 86400) : fmt(q * 86400)} m³/día.</p>
   <p><span class="fase fase-${est[1]}">${est[0]}</span> Gradiente de salida: <b>${fmt(i)}</b>, con uno crítico de ${fmt(ic)}: F = <b>${fmt(F, 1)}</b>. Con el bloque de Terzaghi, F = ${fmt(Fb, 1)} (apartado 6.6).</p>`;
@@ -456,7 +456,7 @@ F = \frac{\gamma'\,s}{\gamma_w\,h_m} \tag{6.21}
 $$
 :::
 
-Como la rotura es **brusca** y depende de detalles difíciles de conocer, como una capa algo más permeable, se exigen coeficientes altos. Con el gradiente de salida es habitual pedir valores de 2 a 4.
+Como la rotura es **brusca** y depende de detalles difíciles de conocer, como una capa algo más permeable, se exigen márgenes amplios. El CTE DB SE-C (apartado 6.3.2.2.2) pide, en pantallas, que el gradiente real no supere el crítico dividido por **2**, es decir, $F \ge 2$. La ROM 0.5-05 admite un mínimo de 1,5 en la combinación casi permanente.
 
 ![Figura 6.6. Dos formas de rotura del fondo de una excavación por efecto del agua.](figuras/t6/fig-6-6-roturas.svg){.figura-original fig-align="center" width="98%"}
 
@@ -603,7 +603,7 @@ Tras seis saltos se han perdido $6\cdot 0{,}6 = 3{,}6$ m y quedan 2,4 m sobre el
 
 ::: {.callout-note collapse="true"}
 ## Solución
-$i_c = (20-9{,}81)/9{,}81 = 1{,}04$ y $F = 1{,}04/0{,}39 = \mathbf{2{,}7}$. Está en el intervalo habitual, de 2 a 4.
+$i_c = (20-9{,}81)/9{,}81 = 1{,}04$ y $F = 1{,}04/0{,}39 = \mathbf{2{,}7}$. Supera el valor de 2 que pide el CTE: **cumple**.
 
 Como comprobación, con la fórmula para un estrato muy profundo, $i = 5/(4\pi) = 0{,}40$.
 :::
@@ -683,7 +683,7 @@ viewof semilla = botonContador("🎲 Generar nuevos datos")
     html`<p><b>1. Caudal con (6.13).</b></p>`, tex.block`q = ${ct(d.k, 0)}\cdot ${tx(d.H, 1)}\cdot\frac{${d.Nf}}{${d.Nd}} = ${ct(d.q)}\ \text{m}^3/\text{s} = ${tx(d.q * 86400)}\ \text{m}^3/\text{día, por metro}`,
     html`<p><b>2. Presión.</b> En cada salto se pierden ${fmt(d.H, 1)}/${d.Nd} = ${fmt(d.dh, 3)} m.</p>`, tex.block`h = ${tx(d.H, 1)} - ${d.n}\cdot ${tx(d.dh, 3)} = ${tx(d.h)}\ \text{m} \qquad u = 9{,}81\,(${tx(d.h)} + ${tx(d.z, 1)}) = ${tx(d.u, 1)}\ \text{kPa}`,
     html`<p><b>3. Sifonamiento.</b></p>`, tex.block`i = \frac{${tx(d.dh, 3)}}{${tx(d.l, 1)}} = ${tx(d.i)} \qquad i_c = \frac{${tx(d.gs, 1)} - 9{,}81}{9{,}81} = ${tx(d.ic)} \qquad F = ${tx(d.FS, 1)}`,
-    html`<p>${d.FS < 1 ? html`<b>Sifona.</b>` : d.FS < 2 ? html`Es <b>escaso</b>: conviene aumentar la hinca o poner un filtro.` : html`Está en el intervalo habitual, o por encima: <b>aceptable</b>.`}</p>`
+    html`<p>${d.FS < 1 ? html`<b>Sifona.</b>` : d.FS < 2 ? html`<b>No cumple</b> el mínimo de 2 del CTE: hay que aumentar la hinca o rebajar el nivel del agua.` : html`Alcanza el mínimo de 2 del CTE: <b>cumple</b>.`}</p>`
   )}</div>`;
 }
 ```
