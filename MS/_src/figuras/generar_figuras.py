@@ -320,4 +320,21 @@ def fig53():
     s += linea(o, 170, o+200, 170-200*math.tan(fi), "#c0392b", 1.8) + t(o+60, 70, "envolvente efectiva", fill="#a02c20", font_size=12.5)
     svg("t5/fig-5-3-envolventes.svg", 760, 216, s, "Círculos de Mohr en rotura en los ensayos UU, CU y CD")
 
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig51, fig52, fig53): f()
+def fig54():
+    s = ""; R = "#c0392b"; cota = lambda x, y, a: t(x, y, a, "middle", font_size=12.5)
+    # activo: el muro se aleja (izquierda); cuña a 45+φ/2
+    s += f'<rect x="80" y="50" width="160" height="130" fill="#f1e6d4"/><polygon points="80,50 155,50 80,180" fill="{TIE}" opacity=".75"/>' + linea(80, 180, 155, 50, R, 2, 'stroke-dasharray="6 4"')
+    s += f'<polygon points="54,50 72,50 80,180 62,180" fill="{RO}" stroke="{TI}"/>' + linea(80, 50, 80, 180, TI, 1, 'stroke-dasharray="3 3"') + linea(52, 36, 18, 36, TI, 2, F) + linea(20, 180, 240, 180) + linea(80, 50, 240, 50)
+    s += f'<path d="M108,180 A28,28 0 0 0 94,155.8" fill="none" stroke="{TI}"/>' + t(112, 170, "45° + φ′/2", font_size=12.5) + cota(130, 206, "el muro se separa") + t(130, 228, "Activo", "middle", font_weight=600, fill=AZ)
+    # pasivo: el muro empuja; cuña a 45−φ/2
+    s += f'<rect x="310" y="50" width="250" height="130" fill="#f1e6d4"/><polygon points="310,50 535,50 310,180" fill="{TIE}" opacity=".75"/>' + linea(310, 180, 535, 50, R, 2, 'stroke-dasharray="6 4"')
+    s += f'<polygon points="300,50 318,50 310,180 292,180" fill="{RO}" stroke="{TI}"/>' + linea(282, 36, 318, 36, TI, 2, F) + linea(270, 180, 560, 180) + linea(318, 50, 560, 50)
+    s += f'<path d="M360,180 A50,50 0 0 0 353.3,155" fill="none" stroke="{TI}"/>' + t(366, 172, "45° − φ′/2", font_size=12.5) + cota(425, 206, "el muro empuja al terreno") + t(425, 228, "Pasivo", "middle", font_weight=600, fill=R)
+    # empuje frente a movimiento
+    o = 660; K = lambda x: 160 - (10 + 26 * math.exp(x / 6)) if x < 0 else 160 - (36 + 84 * (1 - math.exp(-x / 34)))
+    s += linea(590, 180, 800, 180, TI, 1.4, F) + linea(o, 180, o, 20, TI, 1.4, F) + pol([(o + x, K(x) + 4) for x in range(-60, 126)], AZ, 2.8)
+    s += f'<circle cx="{o}" cy="128" r="4.5" fill="{TI}"/>' + t(o + 10, 136, "reposo", font_size=12.5) + t(594, 144, "activo", font_size=12.5, fill=AZ, font_weight=600) + t(792, 40, "pasivo", "end", font_size=12.5, fill=R, font_weight=600) + t(o + 8, 28, "empuje", font_size=12.5)
+    s += cota(622, 196, "se separa") + cota(735, 196, "empuja") + t(695, 228, "Movimiento del muro", "middle", font_weight=600)
+    svg("t5/fig-5-4-empujes.svg", 810, 240, s, "Cuñas activa y pasiva detrás de un muro y curva del empuje según el movimiento")
+
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig51, fig52, fig53, fig54): f()

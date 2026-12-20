@@ -31,6 +31,7 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - University of Texas at Arlington. [*Soil Mechanics: Triaxial Test*](https://uta.pressbooks.pub/soilmechanics/chapter/triaxial-test/). Tipos de ensayo triaxial.
 - NPTEL. [*Pore water pressure parameters*](https://archive.nptel.ac.in/content/storage2/courses/105103097/web/chap9final/s7.htm). Círculos totales y efectivos, y ensayo UU en suelos saturados.
 - Código Técnico de la Edificación, DB SE-C, anejo D: consistencia de las arcillas (tabla D.3) y ángulos de rozamiento (tabla D.27).
+- Código Técnico de la Edificación, DB SE-C, [capítulo 6, Elementos de contención](https://normatia.com/es/normativa/cte-db-se/c-2019/6-elementos-de-contencion/). Empujes, giros necesarios para movilizarlos (tabla 6.2) y presión mínima.
 
 ## Normas de ensayo citadas
 

@@ -1,7 +1,7 @@
 ---
 title: "Tema 5. Resistencia al corte"
 subtitle: "Mecánica de Suelos"
-description: "Criterio de Coulomb, tensión efectiva, condiciones con y sin drenaje, círculo de Mohr, corte directo, compresión simple y ensayo triaxial."
+description: "Criterio de Coulomb, tensión efectiva, condiciones con y sin drenaje, círculo de Mohr, corte directo, compresión simple, ensayo triaxial y empujes activo y pasivo."
 jupyter: python3
 ---
 
@@ -10,14 +10,15 @@ jupyter: python3
 //| output: false
 import {fmt, tx} from "./ojs/suelos.js"
 import {coulomb, sigma1Rotura, enPlano, aprovechamiento, triaxialCU, ejercicioCorte, ejercicioTriaxial, ejercicioCU} from "./ojs/corte.js"
-import {svgMohr} from "./ojs/dibujos2.js"
+import {rankine, activa, pasiva, empuje, ejercicioMuro} from "./ojs/empujes.js"
+import {svgMohr, svgMuro} from "./ojs/dibujos2.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ```
 
 ::: {.callout-tip appearance="simple"}
 ## Qué vas a aprender en este tema
 
-A describir la **resistencia al corte** de un suelo con el criterio de Coulomb y el círculo de Mohr, a distinguir las situaciones **con drenaje** y **sin drenaje**, y a obtener la cohesión y el ángulo de rozamiento con el **corte directo**. Como ampliación se tratan la **compresión simple** y el **triaxial**.
+A describir la **resistencia al corte** de un suelo con el criterio de Coulomb y el círculo de Mohr, a distinguir las situaciones **con drenaje** y **sin drenaje**, y a obtener la cohesión y el ángulo de rozamiento con el **corte directo**. Como ampliación se tratan la **compresión simple**, el **triaxial** y los **empujes activo y pasivo** sobre muros.
 :::
 
 ## 5.1 Resistencia al corte: el criterio de Coulomb
@@ -305,6 +306,170 @@ En la práctica se ensayan tres o más probetas y se ajusta la recta de $R$ fren
 | Corte directo | $c'$, $\varphi'$, $\varphi'_r$ | Arenas y resistencia residual |
 | Compresión simple | $c_u = q_u/2$ | Estimación rápida en arcillas. Valores bajos |
 
+## 5.6 Ampliación: empujes activo y pasivo
+
+El criterio de rotura permite calcular cuánto empuja un terreno contra un muro. En un suelo con la superficie horizontal, la tensión vertical efectiva $\sigma_v'$ a cierta profundidad está fijada por el peso. La horizontal $\sigma_h'$ depende de **cómo se mueva el muro** (figura 5.4):
+
+- **Empuje en reposo.** El muro no se mueve y no hay deformación horizontal: $\sigma_h' = K_0\,\sigma_v'$. Se trata con las tensiones naturales, en el Tema 3.
+- **Empuje activo.** El muro cede y se separa del terreno. $\sigma_h'$ **disminuye** hasta que el suelo rompe. Es el empuje **mínimo**.
+- **Empuje pasivo.** El muro se mueve contra el terreno. $\sigma_h'$ **aumenta** hasta la rotura. Es la resistencia **máxima** que puede oponer el suelo.
+
+![Figura 5.4. Estados activo y pasivo, y variación del empuje con el movimiento del muro (sin escala).](figuras/t5/fig-5-4-empujes.svg){.figura-original fig-align="center" width="98%"}
+
+### Teoría de Rankine
+
+Rankine (1857) supuso que toda la masa de suelo está en rotura, con el trasdós del muro vertical y liso y el terreno horizontal. Sin rozamiento en el muro, $\sigma_v'$ y $\sigma_h'$ son tensiones principales y se puede aplicar directamente (5.8). Se definen los coeficientes:
+
+::: {.ec-clave}
+$$
+K_a = \frac{1-\operatorname{sen}\varphi'}{1+\operatorname{sen}\varphi'} = \tan^2\!\left(45^\circ-\tfrac{\varphi'}{2}\right)
+\qquad
+K_p = \frac{1+\operatorname{sen}\varphi'}{1-\operatorname{sen}\varphi'} = \frac{1}{K_a} \tag{5.11}
+$$
+
+$$
+\sigma_{ha}' = K_a\,\sigma_v' - 2c'\sqrt{K_a} \tag{5.12}
+$$
+
+$$
+\sigma_{hp}' = K_p\,\sigma_v' + 2c'\sqrt{K_p} \tag{5.13}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo de (5.12) y (5.13)
+
+**Pasivo.** La tensión mayor es la horizontal: $\sigma_1' = \sigma_{hp}'$ y $\sigma_3' = \sigma_v'$. Al sustituir en (5.8) sale (5.13) sin más.
+
+**Activo.** La mayor es la vertical: $\sigma_1' = \sigma_v'$ y $\sigma_3' = \sigma_{ha}'$. Entonces $\sigma_v' = K_p\,\sigma_{ha}' + 2c'\sqrt{K_p}$, y al despejar:
+
+$$
+\sigma_{ha}' = \frac{\sigma_v'}{K_p} - \frac{2c'}{\sqrt{K_p}} = K_a\,\sigma_v' - 2c'\sqrt{K_a}
+$$
+
+**Planos de rotura.** Forman $45^\circ+\varphi'/2$ con el plano principal mayor, según (5.7). En el activo ese plano es el horizontal, así que la cuña queda a $45^\circ+\varphi'/2$ de la horizontal. En el pasivo es el vertical, y la cuña es mucho más tendida: $45^\circ-\varphi'/2$.
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Los dos círculos de rotura para una misma tensión vertical
+:::
+
+```{ojs}
+//| echo: false
+viewof ra = Inputs.form({
+  sv: Inputs.range([20, 200], {step: 5, value: 100, label: "σᵥ′ (kPa)"}),
+  c: Inputs.range([0, 30], {step: 1, value: 0, label: "c′ (kPa)"}),
+  fi: Inputs.range([15, 42], {step: 1, value: 30, label: "φ′ (°)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const k = rankine(ra.fi), a = activa(ra.sv, ra.c, ra.fi), p = pasiva(ra.sv, ra.c, ra.fi);
+  return html`${svgDesdeTexto(svgMohr([{s1: ra.sv, s3: a, color: "#1f4e79", relleno: "rgba(31,78,121,.12)"}, {s1: p, s3: ra.sv, color: "#c0392b", relleno: "rgba(192,57,43,.07)"}], ra.c, ra.fi))}
+  <p><span style="color:#1f4e79"><b>Activo:</b></span> K<sub>a</sub> = ${fmt(k.Ka, 3)} y σ<sub>ha</sub>′ = <b>${fmt(a, 1)} kPa</b>. <span style="color:#c0392b"><b>Pasivo:</b></span> K<sub>p</sub> = ${fmt(k.Kp)} y σ<sub>hp</sub>′ = <b>${fmt(p, 0)} kPa</b>.</p>
+  <p>${a < 0 ? "La tensión activa sale negativa: el suelo tendría que resistir tracción. En la práctica se agrieta y no empuja." : `El terreno puede soportar sin romper cualquier tensión horizontal entre esos dos valores. El pasivo es ${fmt(p / a, 0)} veces el activo.`}</p>`;
+}
+```
+:::
+
+### Empuje sobre un muro
+
+En un suelo homogéneo, seco y sin cohesión, las tensiones crecen linealmente con la profundidad. La resultante por metro de muro de altura $H$ actúa a $H/3$ del pie:
+
+::: {.ec-clave}
+$$
+E_a = \tfrac12\,K_a\,\gamma\,H^2 \qquad\qquad E_p = \tfrac12\,K_p\,\gamma\,H^2 \tag{5.14}
+$$
+:::
+
+Otros tres factores cambian el resultado:
+
+- **Sobrecarga.** Una carga uniforme $q$ en la superficie se suma a $\sigma_v'$. Añade un empuje constante $K_a\,q$, con resultante a $H/2$.
+- **Agua.** Los coeficientes se aplican a las tensiones **efectivas**. La presión del agua se suma aparte, **sin** multiplicarla por $K_a$. Por eso un muro sin drenaje puede recibir más del doble de empuje.
+- **Cohesión.** Reduce el empuje activo. Cerca de la superficie (5.12) da tracciones, que no se tienen en cuenta porque el suelo se agrieta. Sin sobrecarga, esa zona llega hasta la profundidad:
+
+$$
+z_0 = \frac{2c'}{\gamma\sqrt{K_a}} \tag{5.15}
+$$
+
+Si la grieta se llena de agua, hay que sumar su presión. Conviene ser prudente con la cohesión: el CTE DB SE-C exige que, en los estados límite últimos, la presión de tierras no sea menor que $0{,}25\,\sigma_v'$.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · Empuje activo sobre un muro
+:::
+
+```{ojs}
+//| echo: false
+viewof mu = Inputs.form({
+  H: Inputs.range([2, 10], {step: 0.5, value: 5, label: "H (m)"}),
+  fi: Inputs.range([18, 42], {step: 1, value: 30, label: "φ′ (°)"}),
+  c: Inputs.range([0, 20], {step: 1, value: 0, label: "c′ (kPa)"}),
+  q: Inputs.range([0, 30], {step: 1, value: 0, label: "q (kPa)"}),
+  hw: Inputs.range([0, 10], {step: 0.5, value: 0, label: "Agua (m)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const hw = Math.min(mu.hw, mu.H), zw = mu.H - hw, d = {H: mu.H, g: 18, gs: 20, c: mu.c, fi: mu.fi, q: mu.q};
+  const r = empuje({...d, zw}), seco = empuje(d);
+  return html`${svgDesdeTexto(svgMuro(r, mu.H, zw))}
+  <p>Terreno: <b>${fmt(r.E, 0)} kN/m</b>. Agua: <b>${fmt(r.W, 0)} kN/m</b>. ${r.T > 0 ? html`La resultante actúa a ${fmt(r.y)} m del pie.` : "El suelo se sostiene solo, en teoría."}</p>
+  <p>${hw > 0 && seco.T > 0 ? `Sin agua, el empuje sería de ${fmt(seco.T, 0)} kN/m: el agua lo multiplica por ${fmt(r.T / seco.T, 1)}.` : "Sube el nivel del agua para ver su efecto."}</p>`;
+}
+```
+
+<small>«Agua» es la altura del nivel freático sobre el pie, en el trasdós. γ = 18 kN/m³ por encima y 20 kN/m³ por debajo. En rojo, el empuje del terreno; en azul, el del agua. No se aplica el mínimo del CTE.</small>
+:::
+
+El mismo cálculo para un muro de 6 m con $\gamma = 19$ kN/m³, $c' = 5$ kPa, $\varphi' = 28^\circ$ y una sobrecarga de 10 kPa:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+from math import radians, tan, sqrt
+
+H, g, c, fi, q = 6, 19, 5, 28, 10                       # m, kN/m³, kPa, °, kPa
+Ka = tan(radians(45 - fi/2))**2
+sa = lambda z: Ka*(q + g*z) - 2*c*sqrt(Ka)              # kPa
+z0 = max(0, (2*c/sqrt(Ka) - q)/g)                       # fin de la zona de tracción
+Ea = sa(H)*(H - z0)/2                                   # triángulo entre z0 y H
+print(f"Ka = {Ka:.3f}   z0 = {z0:.2f} m   σa(H) = {sa(H):.1f} kPa")
+print(f"Ea = {Ea:.1f} kN/m, a {(H - z0)/3:.2f} m del pie")
+```
+
+## Julia
+
+```julia
+{{< include julia/t5_02_empujes.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t5_02_empujes.txt >}}
+```
+:::
+
+### ¿Cuánto tiene que moverse el muro?
+
+El estado activo se alcanza con movimientos pequeños y el pasivo necesita bastante más. La tabla 6.2 del CTE DB SE-C da estos giros orientativos, como desplazamiento en coronación $x$ entre altura $H$:
+
+| Suelo | Activo, $x/H$ | Pasivo, $x/H$ |
+|---|---|---|
+| Granular denso | 0,001 | 0,02 |
+| Granular suelto | 0,004 | 0,06 |
+| Cohesivo duro | 0,01 | 0,02 |
+| Cohesivo blando | 0,02 | 0,04 |
+
+Un muro en ménsula de 5 m con relleno granular denso llega al activo con unos 5 mm en coronación. Un muro de sótano, sujeto por los forjados, apenas se mueve y debe calcularse con el empuje en reposo. Y contar con todo el empuje pasivo delante de un muro supone aceptar movimientos de varios centímetros.
+
+**Limitaciones.** Rankine no considera el rozamiento entre el muro y el terreno, ni trasdoses inclinados, ni terrenos en pendiente. La teoría de **Coulomb** (1776), que estudia el equilibrio de una cuña, sí los incluye. Para el pasivo con mucho rozamiento en el muro, las superficies planas de Coulomb sobrestiman la resistencia.
+
 ## Cuestionario resuelto
 
 Intenta responder cada pregunta antes de desplegar la solución.
@@ -377,9 +542,28 @@ $$
 Con tensiones totales saldría $15{,}5^\circ$, que no es una propiedad del esqueleto del suelo.
 :::
 
+**7. Un muro liso de 5 m contiene una arena con $\varphi' = 30^\circ$. Calcula el empuje activo con el terreno seco ($\gamma = 18$ kN/m³) y con el agua hasta la superficie ($\gamma_{sat} = 20$ kN/m³).**
+
+::: {.callout-note collapse="true"}
+## Solución
+$K_a = \tan^2 30^\circ = 1/3$. En seco:
+
+$$
+E_a = \tfrac12\cdot\tfrac13\cdot 18\cdot 5^2 = 75\ \text{kN/m}
+$$
+
+Con agua, el terreno empuja con su peso sumergido, $20 - 9{,}81 = 10{,}19$ kN/m³, y el agua se suma entera:
+
+$$
+E = \tfrac12\cdot\tfrac13\cdot 10{,}19\cdot 5^2 + \tfrac12\cdot 9{,}81\cdot 5^2 = 42{,}5 + 122{,}6 = 165\ \text{kN/m}
+$$
+
+El empuje es **2,2 veces** mayor. De ahí la importancia de drenar el trasdós.
+:::
+
 ## Ejercicios con datos aleatorios
 
-Cada vez que pulses el botón se generan datos nuevos para los tres ejercicios. Resuélvelos en papel y despliega la resolución.
+Cada vez que pulses el botón se generan datos nuevos para los cuatro ejercicios. Resuélvelos en papel y despliega la resolución.
 
 ```{ojs}
 //| echo: false
@@ -454,12 +638,35 @@ viewof semilla = botonContador("🎲 Generar nuevos datos")
 }
 ```
 
+### Ejercicio D · Empuje activo sobre un muro
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioMuro();
+  return html`<div class="ejercicio">
+  <p>Un muro de trasdós vertical y liso contiene <b>${fmt(d.H, 1)} m</b> de arena seca con γ = <b>${fmt(d.g, 1)} kN/m³</b> y φ′ = <b>${d.fi}°</b>. Sobre el terreno, horizontal, hay una sobrecarga de <b>${d.q} kPa</b>. Calcula el empuje activo y la altura a la que actúa.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Coeficiente con (5.11).</b></p>`,
+    tex.block`K_a = \tan^2\!\left(45^\circ - \tfrac{${d.fi}^\circ}{2}\right) = ${tx(d.Ka, 3)}`,
+    html`<p><b>2. Tensiones horizontales</b> en coronación y en la base:</p>`,
+    tex.block`\begin{aligned} \sigma_{ha}'(0) &= ${tx(d.Ka, 3)}\cdot ${d.q} = ${tx(d.s0, 1)}\ \text{kPa}\\ \sigma_{ha}'(H) &= ${tx(d.Ka, 3)}\,(${d.q} + ${tx(d.g, 1)}\cdot ${tx(d.H, 1)}) = ${tx(d.sH, 1)}\ \text{kPa} \end{aligned}`,
+    html`<p><b>3. Empujes</b> de la sobrecarga (rectángulo) y del terreno (triángulo):</p>`,
+    tex.block`\begin{aligned} E_q &= K_a\,q\,H = ${tx(d.Eq, 1)}\ \text{kN/m}\\ E_\gamma &= \tfrac12 K_a\,\gamma\,H^2 = ${tx(d.Eg, 1)}\ \text{kN/m}\\ E_a &= ${tx(d.E, 1)}\ \text{kN/m} \end{aligned}`,
+    html`<p><b>4. Punto de aplicación</b>, con momentos respecto al pie:</p>`,
+    tex.block`y = \frac{E_q\,H/2 + E_\gamma\,H/3}{E_a} = ${tx(d.y)}\ \text{m}`,
+    svgDesdeTexto(svgMuro(empuje(d), d.H, Infinity))
+  )}</div>`;
+}
+```
+
 ## Test de autoevaluación
 
 ```{ojs}
 //| echo: false
 //| output: false
-test = crearTest(8)
+test = crearTest(10)
 ```
 
 ```{ojs}
@@ -516,6 +723,20 @@ test.pregunta(7, "En ensayos UU sobre una arcilla saturada, al aumentar la presi
 test.pregunta(8, "Para estudiar un talud con una superficie de rotura antigua en arcilla sobreconsolidada conviene usar la resistencia…",
   ["de pico", "residual", "sin drenaje", "a compresión simple"], 1,
   "En la superficie ya se han producido grandes desplazamientos, y la resistencia ha bajado hasta la residual.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(9, "Ordenados de menor a mayor, los empujes de un terreno normalmente consolidado son…",
+  ["activo, reposo, pasivo", "reposo, activo, pasivo", "pasivo, reposo, activo", "activo, pasivo, reposo"], 0,
+  "El activo es el mínimo posible, el pasivo el máximo, y el reposo queda entre los dos.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(10, "Para calcular un muro de sótano rígido, sujeto por los forjados, se usa el empuje…",
+  ["activo", "pasivo", "en reposo", "del agua solamente"], 2,
+  "No puede moverse lo suficiente para que el terreno llegue al estado activo.")
 ```
 
 ```{ojs}

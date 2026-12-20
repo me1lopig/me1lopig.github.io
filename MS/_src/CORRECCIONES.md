@@ -44,5 +44,5 @@ Diferencias entre las diapositivas originales (`Apuntes_de_Mecanica_de_Suelos.pd
 
 ### Contenido no incluido en el tema 5
 
-- Páginas 152 a 161, empujes en reposo, activo y pasivo. No están en los temas 1 a 4 de la guía docente. El coeficiente de empuje en reposo se tratará con las tensiones naturales, en el tema 3.
+- Páginas 153 a 155, empuje en reposo. Se tratará con las tensiones naturales, en el tema 3. Los empujes activo y pasivo (páginas 156 a 161) sí están, como ampliación: no figuran en los temas 1 a 4 de la guía docente.
 - Páginas 140, 142 y 143, tablas de parámetros de otros autores. Se usa la tabla D.27 del CTE.
