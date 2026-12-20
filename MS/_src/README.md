@@ -13,6 +13,7 @@ Fuentes de la web, hechas con [Quarto](https://quarto.org). La web renderizada v
 | `ojs/dibujos.js` | Dibujos SVG de los interactivos |
 | `ojs/clasificacion.js`, `ojs/corte.js`, `ojs/dibujos2.js` | Cálculo y dibujos del tema 2 |
 | `ojs/comun.js` | Test, plegables y botones (igual que en ERM) |
+| `CORRECCIONES.md` | Cambios respecto a las diapositivas originales (no se publica en la web) |
 | `julia/*.jl`, `julia/salidas/` | Scripts de Julia y su salida real |
 | `figuras/generar_figuras.py` | Dibuja las figuras SVG de `figuras/` |
 
