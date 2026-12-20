@@ -1,0 +1,47 @@
+---
+title: "Bibliografía"
+subtitle: "Mecánica de Suelos"
+description: "Textos de referencia y fuentes usadas para completar los apuntes."
+---
+
+## Textos de referencia
+
+- Jiménez Salas, J. A. y otros. *Geotecnia y Cimientos*, tomo I: *Propiedades de los suelos y de las rocas*. Ed. Rueda, Madrid, 1975.
+- Lambe, T. W. y Whitman, R. V. *Mecánica de Suelos*. Ed. Limusa, México, 1990.
+- Sutton, B. H. C. *Problemas resueltos de mecánica del suelo*. Ed. Bellisco, Madrid, 1989.
+
+## Fuentes usadas para completar el Tema 1
+
+- Grupo de Geotecnia, Universidad de Cantabria. [*Introducción a la Geotecnia: tipos y propiedades generales de los suelos*](https://ocw.unican.es/pluginfile.php/2126/course/section/1931/capitulo1.pdf). OpenCourseWare. Origen de los suelos y valores habituales de los parámetros.
+- Código Técnico de la Edificación, [DB SE-C Cimientos](https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-C.pdf), anejo D. Tamaños de partícula (tabla D.1) y densidades orientativas (tabla D.26).
+- Meinzer, O. E. (1923). [*The occurrence of ground water in the United States, with a discussion of principles*](https://doi.org/10.3133/wsp489). U.S. Geological Survey, Water-Supply Paper 489. Tipos de huecos y su relación con la estructura.
+- Cho, G.-C., Dodds, J. y Santamarina, J. C. (2006). [*Particle shape effects on packing density, stiffness, and strength: natural and crushed sands*](https://egel.kaust.edu.sa/docs/default-source/publications-files/cho_2006d.pdf). *Journal of Geotechnical and Geoenvironmental Engineering*, 132(5), 591–602. Esfericidad, redondez y su influencia.
+- NPTEL. [*Soil mineralogy and its significance*](https://archive.nptel.ac.in/content/storage2/courses/105103025/module2/lec4/3.html). Superficie específica de los minerales, a partir de Mitchell y Soga (2005).
+- U.S. Nuclear Regulatory Commission. [*Gauging devices*](https://scp.nrc.gov/asletters/training/g-109_02_Self-Study_Gauges.pdf). Fuentes radiactivas de los equipos de densidad y humedad.
+
+## Fuentes usadas para completar el Tema 2
+
+- ASTM. [*D2487. Standard practice for classification of soils for engineering purposes (Unified Soil Classification System)*](https://store.astm.org/d2487-17r25.html). Criterios del SUCS.
+- U.S. Bureau of Reclamation. [*Engineering Geology Field Manual*, capítulo 3](https://usbr.gov/tsc/techreferences/mands//geologyfieldmanual-vol1/chap03.pdf). Uso de los símbolos dobles del SUCS.
+- AASHTO. *M 145. Classification of soils and soil-aggregate mixtures for highway construction purposes*. Se ha consultado la versión del [Departamento de Transportes de Montana, MT 214](https://ftp.mdt.mt.gov/other/webdata/external/materials/materials_manual/archives/214_09.pdf).
+- ISO. [*17892-12. Determination of liquid and plastic limits*](https://committee.iso.org/es/sites/isoorg/contents/data/standard/07/20/72017.html). Penetrómetro de cono y cuchara de Casagrande.
+- University of Texas at Arlington. [*Soil Mechanics: Triaxial Test*](https://uta.pressbooks.pub/soilmechanics/chapter/triaxial-test/). Tipos de ensayo triaxial.
+- NPTEL. [*Pore water pressure parameters*](https://archive.nptel.ac.in/content/storage2/courses/105103097/web/chap9final/s7.htm). Círculos totales y efectivos, y ensayo UU en suelos saturados.
+- Código Técnico de la Edificación, DB SE-C, anejo D: consistencia de las arcillas (tabla D.3) y ángulos de rozamiento (tabla D.27).
+
+## Normas de ensayo citadas
+
+| Norma | Ensayo |
+|---|---|
+| UNE-EN ISO 17892-1 | Humedad (sustituye a UNE 103300:1993) |
+| UNE-EN ISO 17892-3 | Densidad de las partículas sólidas (sustituye a UNE 103302:1994) |
+| UNE-EN ISO 17892-4 | Granulometría (sustituye a UNE 103101 y cubre la sedimentación, antes en UNE 103102) |
+| UNE-EN ISO 17892-7 | Compresión simple (antes, UNE 103400) |
+| UNE-EN ISO 17892-8 y 17892-9 | Triaxial sin consolidar y consolidado (antes, UNE 103402) |
+| UNE-EN ISO 17892-10 | Corte directo (antes, UNE 103401) |
+| UNE-EN ISO 17892-12 | Límites líquido y plástico (sustituye a UNE 103104; antes, también UNE 103103) |
+| UNE 103503:1995 | Densidad in situ por el método de la arena |
+| UNE 103900:2013 | Densidad y humedad in situ por métodos nucleares |
+| ASTM D6938 | Densidad y humedad in situ por métodos nucleares (sustituye a D2922 y D3017) |
+
+Todas las figuras se han dibujado de nuevo para esta web. Las fórmulas se comprueban con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.
