@@ -1,4 +1,4 @@
-# Tema 5 · Parámetros resistentes a partir de ensayos
+# Tema 7 · Parámetros resistentes a partir de ensayos
 # Corte directo: recta τ = c + σ·tanφ por mínimos cuadrados (operador \)
 σ = [100.0, 200.0, 300.0]; τ = [68.0, 121.0, 177.0]     # kPa
 c, m = [ones(3) σ] \ τ

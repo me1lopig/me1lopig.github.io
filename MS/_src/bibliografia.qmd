@@ -26,12 +26,33 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - AASHTO. *M 145. Classification of soils and soil-aggregate mixtures for highway construction purposes*. Se ha consultado la versión del [Departamento de Transportes de Montana, MT 214](https://ftp.mdt.mt.gov/other/webdata/external/materials/materials_manual/archives/214_09.pdf).
 - ISO. [*17892-12. Determination of liquid and plastic limits*](https://committee.iso.org/es/sites/isoorg/contents/data/standard/07/20/72017.html). Penetrómetro de cono y cuchara de Casagrande.
 
+## Fuentes usadas para completar el Tema 3
+
+- Grupo de Geotecnia, Universidad de Cantabria. [*Compactación de rellenos*](https://ocw.unican.es/pluginfile.php/2131/course/section/1942/tema_2.pdf). OpenCourseWare. Ensayo CBR y CBR mínimo por zonas.
+- Ministerio de Transportes. [*PG-3, parte 3.ª: Explanaciones*](https://www.transportes.gob.es/recursos_mfom/pg3_parte_3_0.pdf), artículo 330. Densidades, módulos de placa de carga y relación K.
+- [Orden FOM/1382/2002](https://www.boe.es/buscar/doc.php?id=BOE-A-2002-11394), que actualiza los artículos del PG-3 sobre explanaciones.
+
+## Fuentes usadas para completar el Tema 4
+
+- Mayne, P. W. y Kulhawy, F. H. (1982). [*K₀ – OCR relationships in soil*](https://ascelibrary.com/doi/10.1061/AJGEB6.0001306). *Journal of the Geotechnical Engineering Division*, 108(6), 851–872.
+- Código Técnico de la Edificación, [DB SE-C Cimientos](https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-C.pdf). Coeficiente de empuje en reposo (apartado 6.2.4) y profundidad de los reconocimientos (3.2.1).
+
 ## Fuentes usadas para completar el Tema 5
+
+- ISO. [*17892-5. Incremental loading oedometer test*](https://www.iso.org/es/contents/data/standard/05/52/55247.html).
+- Civil Engineering and Development Department, Hong Kong. [*Assessment of degree of consolidation*](https://www.cedd.gov.hk/filemanager/eng/content_100/p3a_b.pdf). Drenaje horizontal y combinado, y diámetro de influencia según la malla.
+- Barron, R. A. (1948). *Consolidation of fine-grained soils by drain wells*. *Transactions of the ASCE*, 113, 718–754.
+- Carrillo, N. (1942). *Simple two and three dimensional cases in the theory of consolidation of soils*. *Journal of Mathematics and Physics*, 21, 1–5.
+- Geoengineer. [*Prefabricated vertical drains*](https://www.geoengineer.org/education/web-based-class-projects/select-topics-in-ground-improvement/prefabricated-vertical-drains?start=5). Diámetro equivalente de los drenes mecha.
+- Código Técnico de la Edificación, DB SE-C, tabla 2.2: distorsiones angulares límite.
+- Ministerio de Fomento (2009). [*Guía de cimentaciones en obras de carretera*](http://www.carreteros.org/normativa/estructuras/otras/pdfs/guia_cimentaciones.pdf), y Puertos del Estado, *ROM 0.5-05*. Asientos elásticos y movimientos admisibles.
+
+## Fuentes usadas para completar el Tema 7
 
 - University of Texas at Arlington. [*Soil Mechanics: Triaxial Test*](https://uta.pressbooks.pub/soilmechanics/chapter/triaxial-test/). Tipos de ensayo triaxial.
 - NPTEL. [*Pore water pressure parameters*](https://archive.nptel.ac.in/content/storage2/courses/105103097/web/chap9final/s7.htm). Círculos totales y efectivos, y ensayo UU en suelos saturados.
 - Código Técnico de la Edificación, DB SE-C, anejo D: consistencia de las arcillas (tabla D.3) y ángulos de rozamiento (tabla D.27).
-- Código Técnico de la Edificación, DB SE-C, [capítulo 6, Elementos de contención](https://normatia.com/es/normativa/cte-db-se/c-2019/6-elementos-de-contencion/). Empujes, giros necesarios para movilizarlos (tabla 6.2) y presión mínima.
+- Código Técnico de la Edificación, DB SE-C, [capítulo 6, Elementos de contención](https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-C.pdf). Empujes, giros necesarios para movilizarlos (tabla 6.2) y presión mínima.
 
 ## Normas de ensayo citadas
 
@@ -40,10 +61,14 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 | UNE-EN ISO 17892-1 | Humedad (sustituye a UNE 103300:1993) |
 | UNE-EN ISO 17892-3 | Densidad de las partículas sólidas (sustituye a UNE 103302:1994) |
 | UNE-EN ISO 17892-4 | Granulometría (sustituye a UNE 103101 y cubre la sedimentación, antes en UNE 103102) |
+| UNE-EN ISO 17892-5 | Edométrico (antes, UNE 103405) |
 | UNE-EN ISO 17892-7 | Compresión simple (antes, UNE 103400) |
 | UNE-EN ISO 17892-8 y 17892-9 | Triaxial sin consolidar y consolidado (antes, UNE 103402) |
 | UNE-EN ISO 17892-10 | Corte directo (antes, UNE 103401) |
 | UNE-EN ISO 17892-12 | Límites líquido y plástico (sustituye a UNE 103104; antes, también UNE 103103) |
+| UNE 103500 y UNE 103501 | Proctor normal y modificado |
+| UNE 103502:1995 | Índice CBR |
+| NLT 357 | Carga con placa |
 | UNE 103503:1995 | Densidad in situ por el método de la arena |
 | UNE 103900:2013 | Densidad y humedad in situ por métodos nucleares |
 | ASTM D6938 | Densidad y humedad in situ por métodos nucleares (sustituye a D2922 y D3017) |

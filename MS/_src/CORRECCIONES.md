@@ -33,7 +33,42 @@ Diferencias entre las diapositivas originales (`Apuntes_de_Mecanica_de_Suelos.pd
 
 - Páginas 44 a 46, clasificaciones francesa y alemana. Solo se mencionan.
 
-## Tema 5 · Resistencia al corte
+## Tema 3 · Compactación
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 66 | E_i = (Δp/Δs)·D, y con una placa de 300 mm, E_i = 30/Δs | Falta el factor **0,75**: E_v = 0,75·D·Δp/Δs, es decir, 22,5/Δs. Sin él se obtiene un módulo un 33 % mayor | Error |
+| 66 | Relación E2/E1 entre 2,2 y 2,5 en suelos | El artículo 330 del PG-3 exige K ≤ **2,2** en terraplenes | Norma |
+
+El índice CBR no aparece en las diapositivas y sí en la guía docente. Se ha redactado con otras fuentes.
+
+## Tema 4 · Tensiones en el terreno
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 154 | K₀ es la «relación de tensiones vertical/horizontal» | Es la relación **horizontal/vertical**, como indica la fórmula que la acompaña | Error |
+| 155 | Mayne y Kulhawy, 1987 | El artículo es de **1982** | Referencia |
+| 236 | «Cuando m y n son pequeños, el argumento de tan⁻¹ es negativo» | Ocurre cuando son **grandes** (m²n² > m² + n² + 1), es decir, cerca de la superficie | Error |
+| 236 | En ese caso, tan⁻¹(π − …) | El π se suma **fuera** del arcotangente: π + arctan(…) | Error |
+| 238 | Expresión del terraplén | Da el efecto de **medio** terraplén. Bajo el eje de uno completo se multiplica por 2 | Aclaración |
+
+## Tema 5 · Consolidación y asientos
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 171 – 174 | UNE 103405 | UNE-EN ISO 17892-5 | Norma |
+| 184 | C_c = 0,009·(LL − 7) | 0,009·(LL − **10**), de Terzaghi y Peck. El 7 corresponde a la expresión de 0,007, para arcillas remoldeadas | Error |
+| 196 | (k/m_v·γ_w)·∂²u/∂z² **+** ∂u/∂t = 0 | El signo es **negativo**: ∂u/∂t = c_v·∂²u/∂z², como en la página 197 | Error |
+| 198 | sen(M·z/H_c), con H_c el espesor de la capa, y m = 1, 2… | Se divide por **H**, el recorrido de drenaje (H_c = 2H), y m empieza en **0** | Error |
+| 216 | Techo drenado y base impermeable con u(D) = 0 y ∂u/∂z(0) = 0 | Están **intercambiadas**: u(0) = 0 y ∂u/∂z(D) = 0, que es lo que cumple la serie de senos de la misma página | Error |
+
+### Contenido no incluido en el tema 5
+
+- Páginas 179, 183, 185 y 205, ábacos y correlaciones de preconsolidación, C_c y c_v de otros autores.
+- Páginas 211 a 213, sobrepresiones iniciales no uniformes. Se indica que se resuelven por diferencias finitas.
+- Página 225, ábaco de drenes. Se usan las fórmulas de las que procede.
+
+## Tema 7 · Resistencia al corte
 
 | Página | En las diapositivas | En la web | Tipo |
 |---|---|---|---|
@@ -42,7 +77,7 @@ Diferencias entre las diapositivas originales (`Apuntes_de_Mecanica_de_Suelos.pd
 | 129 | El ensayo UU «no es utilizable en suelos cohesivos con S_r = 100 %» | Es justo el caso en que se usa, y da φ_u = 0 | Error |
 | 129 | El UU con medida de u da c′ y φ′ | En suelo saturado no: todos los círculos efectivos coinciden y no se puede trazar la envolvente | Error |
 
-### Contenido no incluido en el tema 5
+### Contenido no incluido en el tema 7
 
-- Páginas 153 a 155, empuje en reposo. Se tratará con las tensiones naturales, en el tema 3. Los empujes activo y pasivo (páginas 156 a 161) sí están, como ampliación: no figuran en los temas 1 a 4 de la guía docente.
+- Páginas 153 a 155, empuje en reposo. Se trata con las tensiones naturales, en el tema 4. Los empujes activo y pasivo (páginas 156 a 161) sí están, como ampliación: no figuran en los temas 1 a 4 de la guía docente.
 - Páginas 140, 142 y 143, tablas de parámetros de otros autores. Se usa la tabla D.27 del CTE.
