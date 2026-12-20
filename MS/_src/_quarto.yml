@@ -7,6 +7,7 @@ project:
     - index.qmd
     - tema1.qmd
     - tema2.qmd
+    - tema5.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
@@ -35,7 +36,9 @@ website:
           - href: tema1.qmd
             text: "1 · Constitución y propiedades físicas"
           - href: tema2.qmd
-            text: "2 · Identificación, clasificación y resistencia"
+            text: "2 · Identificación y clasificación"
+          - href: tema5.qmd
+            text: "5 · Resistencia al corte"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
@@ -50,6 +53,7 @@ website:
         contents:
           - tema1.qmd
           - tema2.qmd
+          - tema5.qmd
       - bibliografia.qmd
   page-footer:
     left: "© German · Mecánica de Suelos"

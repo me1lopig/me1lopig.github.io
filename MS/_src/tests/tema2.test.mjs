@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as C from "../ojs/clasificacion.js";
-import * as R from "../ojs/corte.js";
 const cerca = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
 const azar = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 
@@ -30,26 +29,15 @@ test("AASHTO: un caso de cada grupo e índice de grupo", () => {
   assert.equal(C.indiceGrupo(20, 30, 5), 0);
 });
 test("índices: IC + IF = 1", () => { const i = C.indices(30, 50, 20); cerca(i.IC + i.IF, 1); cerca(i.IF, 1 / 3); });
-test("Mohr-Coulomb: el plano de rotura a 45 + φ/2 cumple Coulomb", () => {
-  for (const c of [0, 15]) for (const fi of [0, 20, 35]) for (const s3 of [50, 200]) {
-    if (c === 0 && fi === 0) continue;   // sin resistencia no hay círculo
-    const s1 = R.sigma1Rotura(s3, c, fi), p = R.enPlano(s1, s3, 45 + fi / 2);
-    cerca(p.t, R.coulomb(p.s, c, fi)); cerca(R.aprovechamiento(s1, s3, c, fi), 1);
-  }
-});
-test("ajustes: recuperan c y φ exactos", () => {
-  const a = R.ajusteCorte([100, 200, 300].map((s) => [s, R.coulomb(s, 12, 28)])); cerca(a.c, 12); cerca(a.fi, 28); cerca(a.r2, 1);
-  const d = R.dosCirculos([50, R.sigma1Rotura(50, 10, 25)], [200, R.sigma1Rotura(200, 10, 25)]); cerca(d.c, 10); cerca(d.fi, 25);
-});
-test("triaxial CU: círculo efectivo en rotura y mismo radio", () => {
-  for (const A of [-0.2, 0, 0.5, 1]) { const t = R.triaxialCU(200, 5, 25, A); cerca(t.s1e, R.sigma1Rotura(t.s3e, 5, 25)); cerca(t.s1 - 200, t.s1e - t.s3e); }
-});
 test("ejercicios: 3000 casos coherentes", () => {
-  const r = azar(11);
+  const r = azar(11), vistos = new Set();
   for (let i = 0; i < 3000; i++) {
-    const a = C.ejercicioSucs(r), b = R.ejercicioCorte(r), c = R.ejercicioTriaxial(r);
+    const a = C.ejercicioSucs(r), b = C.ejercicioTamizado(r), c = C.ejercicioConsistencia(r);
     assert.ok(a.simbolo && a.D10 < a.D30 && a.D30 < a.D60 && a.p200 <= a.p40 && a.p40 <= a.p10 && a.p10 <= a.p4);
     if (a.tipo === 0) assert.ok(/^[CM]/.test(a.simbolo)); if (a.tipo === 1) assert.ok(/^[GS][WP]$/.test(a.simbolo));
-    assert.ok(b.c >= 0 && b.fi > 18 && b.fi < 42 && b.r2 > 0.98); assert.ok(c.ok && c.c > 0);
+    assert.equal(b.filas.reduce((s, f) => s + f.ret, b.fondo), b.M); assert.ok(b.filas.slice(1).every((f) => f.ret > 0));
+    assert.ok(b.D10 && b.D10 < b.D30 && b.D30 < b.D60 && b.p200 < 5 && /^[GS][WP]$/.test(b.simbolo)); vistos.add(b.simbolo);
+    cerca(c.IC + c.IF, 1); assert.ok(/^C[LH]$/.test(c.simbolo) && c.w < c.LL && c.arcilla > 0 && c.arcilla <= 70); vistos.add(C.actividad(c.act));
   }
+  for (const x of ["GW", "GP", "SW", "SP", "inactiva", "normal", "activa"]) assert.ok(vistos.has(x), x);
 });

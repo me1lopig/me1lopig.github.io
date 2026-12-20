@@ -276,7 +276,8 @@ def fig25():
     s += t(340, 370, "Límite líquido, LL", "middle") + t(0, 0, "Índice de plasticidad, IP", "middle", transform=f"translate(18,{Y(32)}) rotate(-90)")
     svg("t2/fig-2-5-casagrande.svg", 640, 380, s, "Carta de plasticidad de Casagrande con las líneas A y U y los grupos CL, CH, ML, MH y CL-ML")
 
-def fig26():
+# ---------------- Tema 5 ----------------
+def fig51():
     s = f'<rect x="112" y="66" width="180" height="50" fill="#c79a5b"/><rect x="90" y="118" width="180" height="50" fill="#b5874a"/>'
     s += f'<path d="M84,54 H112 V116 H84 z M292,54 H320 V116 H292 z" fill="{RO}" stroke="{TI}"/><path d="M62,118 H90 V182 H62 z M270,118 H298 V182 H270 z" fill="#6f7982" stroke="{TI}"/><rect x="62" y="168" width="236" height="14" fill="#6f7982" stroke="{TI}"/><rect x="112" y="52" width="180" height="14" fill="{RO}" stroke="{TI}"/>'
     s += linea(202, 12, 202, 50, TI, 2, F) + t(212, 28, "N") + linea(323, 88, 372, 88, TI, 2, F) + t(380, 93, "T")
@@ -289,9 +290,9 @@ def fig26():
     s += pol(f1, "#c0392b", 2.6) + pol(f2, AZ, 2.6) + t(ox+72, 60, "denso o sobreconsolidado", fill="#a02c20", font_size=12.5) + t(ox+92, 140, "suelto o normalmente", fill=AZ, font_size=12.5) + t(ox+92, 155, "consolidado", fill=AZ, font_size=12.5)
     s += t(ox+26, 52, "pico", font_size=12.5, font_weight=600)
     s += t(ox+125, 226, "Curvas tensión-desplazamiento", "middle", font_weight=600)
-    svg("t2/fig-2-6-corte-directo.svg", 715, 238, s, "Caja de corte directo y curvas con y sin pico")
+    svg("t5/fig-5-1-corte-directo.svg", 715, 238, s, "Caja de corte directo y curvas con y sin pico")
 
-def fig28():
+def fig52():
     s = f'<rect x="60" y="50" width="180" height="190" rx="8" fill="#dcecf6" stroke="{TI}" stroke-width="1.6"/><rect x="40" y="240" width="220" height="20" fill="{RO}" stroke="{TI}"/><rect x="50" y="36" width="200" height="14" fill="{RO}" stroke="{TI}"/>'
     s += f'<rect x="122" y="104" width="56" height="112" fill="#c79a5b" stroke="#c0392b" stroke-width="2.4"/><rect x="118" y="94" width="64" height="10" fill="#6f7982"/><rect x="118" y="216" width="64" height="10" fill="#b9c4cd" stroke="{TI}"/><rect x="112" y="226" width="76" height="14" fill="#6f7982"/><rect x="146" y="14" width="8" height="80" fill="#6f7982"/>'
     for y in (124, 160, 196): s += linea(82, y, 118, y, AZ, 1.4, F) + linea(218, y, 182, y, AZ, 1.4, F)
@@ -301,9 +302,9 @@ def fig28():
         y = 92 + 48*i
         s += f'<rect x="400" y="{y-24}" width="300" height="40" fill="{"#f3f7fa" if i % 2 == 0 else "#fff"}"/>' + t(412, y, n, font_weight=700, fill=AZ) + t(450, y, a, font_size=12.5) + t(520, y, b, font_size=12.5) + t(588, y, c, font_size=12)
     s += t(450, 50, "válvula al", font_size=12, fill="#51606e") + t(450, 63, "consolidar", font_size=12, fill="#51606e") + t(520, 50, "válvula al", font_size=12, fill="#51606e") + t(520, 63, "romper", font_size=12, fill="#51606e") + t(588, 63, "se obtiene", font_size=12, fill="#51606e")
-    svg("t2/fig-2-7-triaxial.svg", 750, 316, s, "Célula triaxial y tabla de los ensayos UU, CU y CD")
+    svg("t5/fig-5-2-triaxial.svg", 750, 316, s, "Célula triaxial y tabla de los ensayos UU, CU y CD")
 
-def fig29():
+def fig53():
     s = ""
     def ejes(o, n): return linea(o, 170, o+215, 170, TI, 1.4, F) + linea(o, 170, o, 20, TI, 1.4, F) + t(o+212, 187, "σ", "end") + t(o-12, 28, "τ") + t(o+105, 206, n, "middle", font_weight=600)
     def semi(a, b, c, d=""): r = (b-a)/2; return f'<path d="M{a:.1f},170 A{r:.1f},{r:.1f} 0 0 1 {b:.1f},170" fill="none" stroke="{c}" stroke-width="2" {d}/>'
@@ -317,6 +318,23 @@ def fig29():
     o = 528; s += ejes(o, "CD")
     for s3 in (16, 38, 66): s += semi(o+s3, o+s3*K, "#c0392b")
     s += linea(o, 170, o+200, 170-200*math.tan(fi), "#c0392b", 1.8) + t(o+60, 70, "envolvente efectiva", fill="#a02c20", font_size=12.5)
-    svg("t2/fig-2-8-envolventes.svg", 760, 216, s, "Círculos de Mohr en rotura en los ensayos UU, CU y CD")
+    svg("t5/fig-5-3-envolventes.svg", 760, 216, s, "Círculos de Mohr en rotura en los ensayos UU, CU y CD")
 
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig28, fig29): f()
+def fig54():
+    s = ""; R = "#c0392b"; cota = lambda x, y, a: t(x, y, a, "middle", font_size=12.5)
+    # activo: el muro se aleja (izquierda); cuña a 45+φ/2
+    s += f'<rect x="80" y="50" width="160" height="130" fill="#f1e6d4"/><polygon points="80,50 155,50 80,180" fill="{TIE}" opacity=".75"/>' + linea(80, 180, 155, 50, R, 2, 'stroke-dasharray="6 4"')
+    s += f'<polygon points="54,50 72,50 80,180 62,180" fill="{RO}" stroke="{TI}"/>' + linea(80, 50, 80, 180, TI, 1, 'stroke-dasharray="3 3"') + linea(52, 36, 18, 36, TI, 2, F) + linea(20, 180, 240, 180) + linea(80, 50, 240, 50)
+    s += f'<path d="M108,180 A28,28 0 0 0 94,155.8" fill="none" stroke="{TI}"/>' + t(112, 170, "45° + φ′/2", font_size=12.5) + cota(130, 206, "el muro se separa") + t(130, 228, "Activo", "middle", font_weight=600, fill=AZ)
+    # pasivo: el muro empuja; cuña a 45−φ/2
+    s += f'<rect x="310" y="50" width="250" height="130" fill="#f1e6d4"/><polygon points="310,50 535,50 310,180" fill="{TIE}" opacity=".75"/>' + linea(310, 180, 535, 50, R, 2, 'stroke-dasharray="6 4"')
+    s += f'<polygon points="300,50 318,50 310,180 292,180" fill="{RO}" stroke="{TI}"/>' + linea(282, 36, 318, 36, TI, 2, F) + linea(270, 180, 560, 180) + linea(318, 50, 560, 50)
+    s += f'<path d="M360,180 A50,50 0 0 0 353.3,155" fill="none" stroke="{TI}"/>' + t(366, 172, "45° − φ′/2", font_size=12.5) + cota(425, 206, "el muro empuja al terreno") + t(425, 228, "Pasivo", "middle", font_weight=600, fill=R)
+    # empuje frente a movimiento
+    o = 660; K = lambda x: 160 - (10 + 26 * math.exp(x / 6)) if x < 0 else 160 - (36 + 84 * (1 - math.exp(-x / 34)))
+    s += linea(590, 180, 800, 180, TI, 1.4, F) + linea(o, 180, o, 20, TI, 1.4, F) + pol([(o + x, K(x) + 4) for x in range(-60, 126)], AZ, 2.8)
+    s += f'<circle cx="{o}" cy="128" r="4.5" fill="{TI}"/>' + t(o + 10, 136, "reposo", font_size=12.5) + t(594, 144, "activo", font_size=12.5, fill=AZ, font_weight=600) + t(792, 40, "pasivo", "end", font_size=12.5, fill=R, font_weight=600) + t(o + 8, 28, "empuje", font_size=12.5)
+    s += cota(622, 196, "se separa") + cota(735, 196, "empuja") + t(695, 228, "Movimiento del muro", "middle", font_weight=600)
+    svg("t5/fig-5-4-empujes.svg", 810, 240, s, "Cuñas activa y pasiva detrás de un muro y curva del empuje según el movimiento")
+
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig51, fig52, fig53, fig54): f()

@@ -98,3 +98,23 @@ export function ejercicioSucs(rng = Math.random, tipo = Math.floor(rng() * 3)) {
   const d = { tipo, LP, IP, LL, p4, p10, p40, p200, D10, D30, D60, Cu, Cc, np: tipo === 1 };
   return { ...d, simbolo: sucs(d), aashto: aashto(d), A: lineaA(LL), grava: 100 - p4, arena: p4 - p200 };
 }
+// Ejercicio B: tamizado de un suelo grueso y limpio (menos del 5 % de finos)
+export function ejercicioTamizado(rng = Math.random) {
+  const D = [40, 20, 10, 5, 2, 1.25, 0.4, 0.16, 0.08], M = entre(rng, 1000, 2000, 100);
+  const peso = D.map((d, i) => i === 0 ? 0 : 0.15 + rng() ** 2), suma = peso.reduce((a, b) => a + b);
+  const fondo = Math.round(M * entre(rng, 1, 4, 1) / 100), ret = peso.map((p) => Math.round((M - fondo) * p / suma));
+  ret[8] += M - fondo - ret.reduce((a, b) => a + b);          // el redondeo se ajusta en el último tamiz
+  let acum = 0;
+  const filas = D.map((d, i) => { acum += ret[i]; return { d, ret: ret[i], acum, pasa: 100 * (M - acum) / M }; });
+  const curva = filas.map((f) => [f.d, f.pasa]).reverse();
+  const [D10, D30, D60] = [10, 30, 60].map((p) => tamano(curva, p)), k = coeficientes(D10, D30, D60);
+  const p4 = filas[3].pasa, p200 = filas[8].pasa;
+  return { M, fondo, filas, curva, D10, D30, D60, ...k, p4, p200, simbolo: sucs({ p4, p200, ...k, LL: 0, IP: 0 }) };
+}
+export const actividad = (A) => A < 0.75 ? "inactiva" : A <= 1.25 ? "normal" : "activa";
+// Ejercicio C: arcilla sobre la línea A, con su humedad natural y su fracción menor de 2 µm
+export function ejercicioConsistencia(rng = Math.random) {
+  const LP = entre(rng, 15, 26, 1), IP = entre(rng, 18, 50, 1), LL = LP + IP, w = entre(rng, LP - 3, LL - 1, 1);
+  const arcilla = Math.min(70, Math.round(IP / (0.5 + 1.2 * rng())));
+  return { LL, LP, w, arcilla, ...indices(w, LL, LP), act: IP / arcilla, simbolo: carta(LL, IP) };
+}
