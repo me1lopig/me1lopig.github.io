@@ -1,7 +1,7 @@
-// Resistencia al corte (Tema 2). Tensiones en kPa, ángulos en grados; compresión positiva.
+// Resistencia al corte (Tema 5). Tensiones en kPa, ángulos en grados; compresión positiva.
 const rad = Math.PI / 180;
-export const coulomb = (s, c, fi) => c + s * Math.tan(fi * rad);                                // (2.12)
-export const sigma1Rotura = (s3, c, fi) => {                                                     // (2.18)
+export const coulomb = (s, c, fi) => c + s * Math.tan(fi * rad);                                // (5.2)
+export const sigma1Rotura = (s3, c, fi) => {                                                     // (5.8)
   const K = (1 + Math.sin(fi * rad)) / (1 - Math.sin(fi * rad));
   return s3 * K + 2 * c * Math.sqrt(K);
 };
@@ -49,4 +49,10 @@ export function ejercicioTriaxial(rng = Math.random) {
   const r = dosCirculos([s3a, s3a + qa], [s3b, s3b + qb]);
   const s3 = s3b + entre(rng, 50, 150, 10), s1 = sigma1Rotura(s3, r.c, r.fi);
   return { s3a, qa, s1a: s3a + qa, s3b, qb, s1b: s3b + qb, ...r, s3, s1, ok: Math.abs(aprovechamiento(s1, s3, r.c, r.fi) - 1) < 1e-9 };
+}
+// Triaxial CU de una arcilla normalmente consolidada (c = 0), con datos enteros medidos en rotura
+export function ejercicioCU(rng = Math.random) {
+  const s3 = entre(rng, 100, 400, 20), t = triaxialCU(s3, 0, entre(rng, 20, 32, 1), entre(rng, 0.6, 1, 0.05));
+  const q = Math.round(t.q), u = Math.round(t.u), s1 = s3 + q, s3e = s3 - u, s1e = s1 - u, sen = q / (s1e + s3e);
+  return { s3, q, u, s1, s3e, s1e, sen, fi: Math.asin(sen) / rad, cu: q / 2, A: u / q };
 }

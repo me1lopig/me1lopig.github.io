@@ -25,6 +25,9 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - U.S. Bureau of Reclamation. [*Engineering Geology Field Manual*, capítulo 3](https://usbr.gov/tsc/techreferences/mands//geologyfieldmanual-vol1/chap03.pdf). Uso de los símbolos dobles del SUCS.
 - AASHTO. *M 145. Classification of soils and soil-aggregate mixtures for highway construction purposes*. Se ha consultado la versión del [Departamento de Transportes de Montana, MT 214](https://ftp.mdt.mt.gov/other/webdata/external/materials/materials_manual/archives/214_09.pdf).
 - ISO. [*17892-12. Determination of liquid and plastic limits*](https://committee.iso.org/es/sites/isoorg/contents/data/standard/07/20/72017.html). Penetrómetro de cono y cuchara de Casagrande.
+
+## Fuentes usadas para completar el Tema 5
+
 - University of Texas at Arlington. [*Soil Mechanics: Triaxial Test*](https://uta.pressbooks.pub/soilmechanics/chapter/triaxial-test/). Tipos de ensayo triaxial.
 - NPTEL. [*Pore water pressure parameters*](https://archive.nptel.ac.in/content/storage2/courses/105103097/web/chap9final/s7.htm). Círculos totales y efectivos, y ensayo UU en suelos saturados.
 - Código Técnico de la Edificación, DB SE-C, anejo D: consistencia de las arcillas (tabla D.3) y ángulos de rozamiento (tabla D.27).

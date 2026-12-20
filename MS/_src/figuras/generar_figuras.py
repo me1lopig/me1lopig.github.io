@@ -276,7 +276,8 @@ def fig25():
     s += t(340, 370, "Límite líquido, LL", "middle") + t(0, 0, "Índice de plasticidad, IP", "middle", transform=f"translate(18,{Y(32)}) rotate(-90)")
     svg("t2/fig-2-5-casagrande.svg", 640, 380, s, "Carta de plasticidad de Casagrande con las líneas A y U y los grupos CL, CH, ML, MH y CL-ML")
 
-def fig26():
+# ---------------- Tema 5 ----------------
+def fig51():
     s = f'<rect x="112" y="66" width="180" height="50" fill="#c79a5b"/><rect x="90" y="118" width="180" height="50" fill="#b5874a"/>'
     s += f'<path d="M84,54 H112 V116 H84 z M292,54 H320 V116 H292 z" fill="{RO}" stroke="{TI}"/><path d="M62,118 H90 V182 H62 z M270,118 H298 V182 H270 z" fill="#6f7982" stroke="{TI}"/><rect x="62" y="168" width="236" height="14" fill="#6f7982" stroke="{TI}"/><rect x="112" y="52" width="180" height="14" fill="{RO}" stroke="{TI}"/>'
     s += linea(202, 12, 202, 50, TI, 2, F) + t(212, 28, "N") + linea(323, 88, 372, 88, TI, 2, F) + t(380, 93, "T")
@@ -289,9 +290,9 @@ def fig26():
     s += pol(f1, "#c0392b", 2.6) + pol(f2, AZ, 2.6) + t(ox+72, 60, "denso o sobreconsolidado", fill="#a02c20", font_size=12.5) + t(ox+92, 140, "suelto o normalmente", fill=AZ, font_size=12.5) + t(ox+92, 155, "consolidado", fill=AZ, font_size=12.5)
     s += t(ox+26, 52, "pico", font_size=12.5, font_weight=600)
     s += t(ox+125, 226, "Curvas tensión-desplazamiento", "middle", font_weight=600)
-    svg("t2/fig-2-6-corte-directo.svg", 715, 238, s, "Caja de corte directo y curvas con y sin pico")
+    svg("t5/fig-5-1-corte-directo.svg", 715, 238, s, "Caja de corte directo y curvas con y sin pico")
 
-def fig28():
+def fig52():
     s = f'<rect x="60" y="50" width="180" height="190" rx="8" fill="#dcecf6" stroke="{TI}" stroke-width="1.6"/><rect x="40" y="240" width="220" height="20" fill="{RO}" stroke="{TI}"/><rect x="50" y="36" width="200" height="14" fill="{RO}" stroke="{TI}"/>'
     s += f'<rect x="122" y="104" width="56" height="112" fill="#c79a5b" stroke="#c0392b" stroke-width="2.4"/><rect x="118" y="94" width="64" height="10" fill="#6f7982"/><rect x="118" y="216" width="64" height="10" fill="#b9c4cd" stroke="{TI}"/><rect x="112" y="226" width="76" height="14" fill="#6f7982"/><rect x="146" y="14" width="8" height="80" fill="#6f7982"/>'
     for y in (124, 160, 196): s += linea(82, y, 118, y, AZ, 1.4, F) + linea(218, y, 182, y, AZ, 1.4, F)
@@ -301,9 +302,9 @@ def fig28():
         y = 92 + 48*i
         s += f'<rect x="400" y="{y-24}" width="300" height="40" fill="{"#f3f7fa" if i % 2 == 0 else "#fff"}"/>' + t(412, y, n, font_weight=700, fill=AZ) + t(450, y, a, font_size=12.5) + t(520, y, b, font_size=12.5) + t(588, y, c, font_size=12)
     s += t(450, 50, "válvula al", font_size=12, fill="#51606e") + t(450, 63, "consolidar", font_size=12, fill="#51606e") + t(520, 50, "válvula al", font_size=12, fill="#51606e") + t(520, 63, "romper", font_size=12, fill="#51606e") + t(588, 63, "se obtiene", font_size=12, fill="#51606e")
-    svg("t2/fig-2-7-triaxial.svg", 750, 316, s, "Célula triaxial y tabla de los ensayos UU, CU y CD")
+    svg("t5/fig-5-2-triaxial.svg", 750, 316, s, "Célula triaxial y tabla de los ensayos UU, CU y CD")
 
-def fig29():
+def fig53():
     s = ""
     def ejes(o, n): return linea(o, 170, o+215, 170, TI, 1.4, F) + linea(o, 170, o, 20, TI, 1.4, F) + t(o+212, 187, "σ", "end") + t(o-12, 28, "τ") + t(o+105, 206, n, "middle", font_weight=600)
     def semi(a, b, c, d=""): r = (b-a)/2; return f'<path d="M{a:.1f},170 A{r:.1f},{r:.1f} 0 0 1 {b:.1f},170" fill="none" stroke="{c}" stroke-width="2" {d}/>'
@@ -317,6 +318,6 @@ def fig29():
     o = 528; s += ejes(o, "CD")
     for s3 in (16, 38, 66): s += semi(o+s3, o+s3*K, "#c0392b")
     s += linea(o, 170, o+200, 170-200*math.tan(fi), "#c0392b", 1.8) + t(o+60, 70, "envolvente efectiva", fill="#a02c20", font_size=12.5)
-    svg("t2/fig-2-8-envolventes.svg", 760, 216, s, "Círculos de Mohr en rotura en los ensayos UU, CU y CD")
+    svg("t5/fig-5-3-envolventes.svg", 760, 216, s, "Círculos de Mohr en rotura en los ensayos UU, CU y CD")
 
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig28, fig29): f()
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig51, fig52, fig53): f()

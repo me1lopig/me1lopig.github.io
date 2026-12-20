@@ -11,9 +11,10 @@ Fuentes de la web, hechas con [Quarto](https://quarto.org). La web renderizada v
 | `temaN.qmd` | Un tema completo: teoría, interactivos (OJS), código, cuestionario, ejercicios y test |
 | `ojs/suelos.js` | Motor de cálculo y generadores de ejercicios, con pruebas en `tests/` |
 | `ojs/dibujos.js` | Dibujos SVG de los interactivos |
-| `ojs/clasificacion.js`, `ojs/corte.js`, `ojs/dibujos2.js` | Cálculo y dibujos del tema 2 |
+| `ojs/clasificacion.js`, `ojs/corte.js` | Cálculo de los temas 2 y 5 |
+| `ojs/dibujos2.js` | Dibujos de los temas 2 y 5 |
 | `ojs/comun.js` | Test, plegables y botones (igual que en ERM) |
-| `CORRECCIONES.md` | Cambios respecto a las diapositivas originales (no se publica en la web) |
+| `CORRECCIONES.md` | Cambios respecto a las diapositivas originales (ninguna página lo enlaza) |
 | `julia/*.jl`, `julia/salidas/` | Scripts de Julia y su salida real |
 | `figuras/generar_figuras.py` | Dibuja las figuras SVG de `figuras/` |
 
@@ -31,6 +32,9 @@ Hacen falta `quarto`, `node`, `julia` y Python 3 con `jupyter`, `numpy`, `sympy`
 ## Plan de temas
 
 1. Constitución y propiedades físicas (publicado).
-2. Identificación, clasificación, criterio de Coulomb y corte directo. Ampliación: compresión simple y triaxial (publicado).
+2. Identificación y clasificación (publicado).
 3. Compactación, CBR, tensiones naturales, consolidación y edómetro, con un repaso previo de tensión efectiva. Ampliación: tensiones por cargas, asientos elásticos y límites, drenes y consolidación radial.
 4. Permeabilidad e influencia del agua y principio de Terzaghi, sin estabilidad de taludes.
+5. Resistencia al corte: criterio de Coulomb, círculo de Mohr y corte directo. Ampliación: compresión simple y triaxial (publicado).
+
+En la guía docente la resistencia al corte forma parte del tema 2. Aquí tiene un tema propio, al final, para que llegue después de la tensión efectiva y la consolidación.

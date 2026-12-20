@@ -1,4 +1,4 @@
-// Dibujos SVG de los interactivos del Tema 2
+// Dibujos SVG de los interactivos de los Temas 2 (curva y carta) y 5 (Mohr)
 import { fmt } from "./suelos.js";
 import { coulomb, enPlano } from "./corte.js";
 import { lineaA } from "./clasificacion.js";

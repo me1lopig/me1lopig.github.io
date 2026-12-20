@@ -1,0 +1,524 @@
+---
+title: "Tema 5. Resistencia al corte"
+subtitle: "Mecánica de Suelos"
+description: "Criterio de Coulomb, tensión efectiva, condiciones con y sin drenaje, círculo de Mohr, corte directo, compresión simple y ensayo triaxial."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {fmt, tx} from "./ojs/suelos.js"
+import {coulomb, sigma1Rotura, enPlano, aprovechamiento, triaxialCU, ejercicioCorte, ejercicioTriaxial, ejercicioCU} from "./ojs/corte.js"
+import {svgMohr} from "./ojs/dibujos2.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A describir la **resistencia al corte** de un suelo con el criterio de Coulomb y el círculo de Mohr, a distinguir las situaciones **con drenaje** y **sin drenaje**, y a obtener la cohesión y el ángulo de rozamiento con el **corte directo**. Como ampliación se tratan la **compresión simple** y el **triaxial**.
+:::
+
+## 5.1 Resistencia al corte: el criterio de Coulomb
+
+Un suelo casi nunca rompe por aplastamiento de sus partículas. Rompe porque unas **deslizan** sobre otras. Por eso su resistencia es, sobre todo, una **resistencia al corte**.
+
+::: {.callout-note appearance="simple"}
+## Tensión total, presión de agua y tensión efectiva
+
+En un suelo saturado, la tensión total $\sigma$ se reparte entre el esqueleto sólido, que soporta la **tensión efectiva** $\sigma'$, y el agua, que soporta la **presión intersticial** $u$:
+
+$$
+\sigma = \sigma' + u \tag{5.1}
+$$
+
+El agua no resiste esfuerzos de corte, así que la resistencia depende de $\sigma'$. El principio se desarrolla en el Tema 4.
+:::
+
+El criterio de **Coulomb** expresa la resistencia máxima $\tau_f$ en un plano como suma de una parte fija y otra proporcional a la tensión normal:
+
+::: {.ec-clave}
+$$
+\tau_f = c' + \sigma'\tan\varphi' = c' + (\sigma - u)\tan\varphi' \tag{5.2}
+$$
+:::
+
+- El **ángulo de rozamiento interno** $\varphi'$ representa la fricción y el encaje entre partículas. Aumenta con la densidad, con la angulosidad de los granos y con una granulometría extendida. También influyen el mineral, la estructura y el nivel de tensiones.
+- La **cohesión** $c'$ es la resistencia con tensión normal efectiva nula. En los suelos granulares limpios se toma $c' = 0$ y se llaman **no cohesivos** o friccionantes. La mayoría de los suelos tienen ambos parámetros.
+
+En un suelo **parcialmente saturado** hay además aire a presión $u_a$, y la succión $u_a - u_w$ aporta resistencia. La expresión más usada, de Fredlund y otros, es:
+
+$$
+\tau_f = c' + (\sigma - u_a)\tan\varphi' + (u_a - u_w)\tan\varphi^b \tag{5.3}
+$$
+
+donde $\varphi^b$ mide el efecto de la succión. Si el suelo se satura, $u_a = u_w$, ese término desaparece y se vuelve a (5.2). Esa pérdida de resistencia explica muchos deslizamientos después de lluvias intensas.
+
+### Con drenaje y sin drenaje
+
+Al cargar un suelo saturado, el agua tiende a salir. Lo que importa es si **le da tiempo**:
+
+- **Condición drenada.** La carga es lenta o el suelo es permeable. El agua se mueve y no hay sobrepresiones. Se calcula con $c'$ y $\varphi'$.
+- **Condición no drenada.** La carga es rápida y el suelo poco permeable. El agua no puede salir y aparece una presión intersticial $\Delta u$. En una arcilla saturada suele calcularse en tensiones totales, con la **resistencia al corte sin drenaje** $c_u$.
+
+Las arenas trabajan casi siempre drenadas, salvo en cargas muy rápidas como un sismo. En las arcillas, el corto plazo es no drenado y el largo plazo, drenado. Un terraplén construido deprisa sobre arcilla blanda es el ejemplo clásico de corto plazo.
+
+## 5.2 El círculo de Mohr
+
+El criterio (5.2) se aplica a un plano concreto, pero en un punto hay infinitos. El **círculo de Mohr** los representa todos a la vez. En Mecánica de Suelos, las **compresiones son positivas**.
+
+Si $\sigma_1$ y $\sigma_3$ son las tensiones principales mayor y menor, en un plano que forma un ángulo $\alpha$ con el plano principal mayor actúan:
+
+$$
+\sigma = \frac{\sigma_1+\sigma_3}{2} + \frac{\sigma_1-\sigma_3}{2}\cos 2\alpha
+\qquad
+\tau = \frac{\sigma_1-\sigma_3}{2}\operatorname{sen}2\alpha \tag{5.4}
+$$
+
+Es una circunferencia de centro $(\sigma_1+\sigma_3)/2$ y radio $(\sigma_1-\sigma_3)/2$. Para un estado cualquiera $(\sigma_x, \sigma_y, \tau_{xy})$:
+
+$$
+C = \frac{\sigma_x+\sigma_y}{2} \qquad R = \sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2 + \tau_{xy}^2} \tag{5.5}
+$$
+
+Al dibujar en el mismo gráfico la recta de Coulomb hay tres posibilidades. Si el círculo queda **por debajo**, el suelo resiste. Si es **tangente**, está en rotura. Si la **corta**, ese estado no es posible.
+
+::: {.callout-note collapse="true"}
+## Desarrollo: relación entre $\sigma_1$ y $\sigma_3$ en rotura
+
+La recta corta al eje de abscisas a una distancia $c'\cot\varphi'$ a la izquierda del origen. El triángulo que forman ese punto, el centro y el punto de tangencia es rectángulo, así que:
+
+$$
+\operatorname{sen}\varphi' = \frac{\dfrac{\sigma_1'-\sigma_3'}{2}}{c'\cot\varphi' + \dfrac{\sigma_1'+\sigma_3'}{2}}
+$$
+
+Al despejar $\sigma_1'$:
+
+$$
+\sigma_1' = \sigma_3'\,\frac{1+\operatorname{sen}\varphi'}{1-\operatorname{sen}\varphi'} + 2c'\,\frac{\cos\varphi'}{1-\operatorname{sen}\varphi'}
+$$
+
+El primer cociente es $\tan^2(45^\circ+\varphi'/2)$ y el segundo, su raíz cuadrada.
+
+**Plano de rotura.** El radio al punto de tangencia es perpendicular a la recta, por lo que forma un ángulo $90^\circ+\varphi'$ con el eje. En el círculo los ángulos son dobles: $2\alpha = 90^\circ + \varphi'$.
+:::
+
+::: {.ec-clave}
+$$
+\operatorname{sen}\varphi' = \frac{\sigma_1'-\sigma_3'}{\sigma_1'+\sigma_3'+2c'\cot\varphi'} \tag{5.6}
+$$
+
+$$
+\alpha_f = 45^\circ + \frac{\varphi'}{2} \tag{5.7}
+$$
+
+$$
+\sigma_1' = \sigma_3'\,\tan^2\!\left(45^\circ+\tfrac{\varphi'}{2}\right) + 2c'\tan\!\left(45^\circ+\tfrac{\varphi'}{2}\right) \tag{5.8}
+$$
+:::
+
+El plano de rotura **no** es el de máxima tensión tangencial, que está a 45°. En uno algo más inclinado la tensión tangencial es un poco menor, pero la normal, y con ella la resistencia, baja más.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Círculo de Mohr y criterio de rotura
+:::
+
+```{ojs}
+//| echo: false
+viewof mo = Inputs.form({
+  c: Inputs.range([0, 50], {step: 1, value: 10, label: "c′ (kPa)"}),
+  fi: Inputs.range([10, 42], {step: 1, value: 30, label: "φ′ (°)"}),
+  s3: Inputs.range([0, 300], {step: 5, value: 100, label: "σ₃′ (kPa)"}),
+  q: Inputs.range([0, 800], {step: 5, value: 150, label: "σ₁′ − σ₃′"}),
+  a: Inputs.range([0, 90], {step: 1, value: 60, label: "α (°)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const s1 = mo.s3 + mo.q, lim = sigma1Rotura(mo.s3, mo.c, mo.fi), k = s1 / lim, p = enPlano(s1, mo.s3, mo.a), f = coulomb(p.s, mo.c, mo.fi);
+  const ap = aprovechamiento(s1, mo.s3, mo.c, mo.fi), estado = ap > 1.005 ? ["Imposible: el círculo corta la envolvente", "colapso"] : ap > 0.98 ? ["En rotura", "colapso"] : ["Estable", "elastica"];
+  return html`${svgDesdeTexto(svgMohr([{s1, s3: mo.s3, color: ap > 0.98 ? "#c0392b" : "#1f4e79", relleno: "rgba(31,78,121,.07)"}], mo.c, mo.fi, mo.a))}
+  <p><span class="fase fase-${estado[1]}">${estado[0]}</span> Con este σ₃′, la rotura se alcanza con σ₁′ = <b>${fmt(lim, 0)} kPa</b>, en un plano a ${fmt(45 + mo.fi / 2, 1)}°.</p>
+  <p>En el plano elegido (α = ${mo.a}°): σ′ = ${fmt(p.s, 0)} kPa, τ = ${fmt(p.t, 0)} kPa y resistencia disponible τ<sub>f</sub> = ${fmt(f, 0)} kPa.</p>`;
+}
+```
+
+<small>Sube la diferencia σ₁′ − σ₃′ hasta la rotura y mueve α: solo hay un plano en el que τ llega a igualar a τ<sub>f</sub>.</small>
+:::
+
+## 5.3 Ensayo de corte directo
+
+La muestra se coloca en una caja dividida en dos mitades. Se aplica una fuerza normal $N$ y se desplaza una mitad respecto a la otra, midiendo la fuerza $T$ necesaria (figura 5.1). La norma actual es la UNE-EN ISO 17892-10.
+
+![Figura 5.1. Caja de corte directo y resultados típicos.](figuras/t5/fig-5-1-corte-directo.svg){.figura-original fig-align="center" width="95%"}
+
+Se repite con al menos **tres tensiones normales**. Cada ensayo da un punto $(\sigma', \tau_f)$, y la recta que mejor se ajusta proporciona $c'$ y $\varphi'$. Para obtener parámetros efectivos, el corte debe ser lento, de modo que no se generen presiones de agua.
+
+**Ventajas e inconvenientes.** Es sencillo y rápido, y permite medir la resistencia residual. A cambio, el plano de rotura está **impuesto**, la distribución de tensiones no es uniforme y el drenaje se controla mal.
+
+### Resistencia de pico y residual
+
+Los suelos densos y las arcillas sobreconsolidadas alcanzan un máximo, la **resistencia de pico**, y después pierden resistencia hasta estabilizarse en la **residual**. Los suelos sueltos y las arcillas normalmente consolidadas suelen aumentar su resistencia de forma gradual, sin pico marcado.
+
+La resistencia residual se representa con $c'_r \approx 0$ y $\varphi'_r < \varphi'$. Skempton (1964) observó que en deslizamientos ya ocurridos en arcillas sobreconsolidadas la resistencia movilizada se acercaba a la residual. Es la que debe usarse si hay una superficie de rotura previa.
+
+### Ejemplo
+
+Tres ensayos con tensiones normales de 100, 200 y 300 kPa dan resistencias de 68, 121 y 177 kPa. El ajuste por mínimos cuadrados y el cálculo de un triaxial con drenaje (sección 5.5) son:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+
+# Corte directo: recta τ = c + σ·tanφ
+s = np.array([100, 200, 300]); tau = np.array([68, 121, 177])          # kPa
+m, c = np.polyfit(s, tau, 1)
+print(f"Corte directo:  c' = {c:.1f} kPa   φ' = {np.degrees(np.arctan(m)):.1f}°")
+
+# Triaxial CD: dos círculos en rotura (σ3, σ1)
+(a3, a1), (b3, b1) = (50, 189), (150, 435)
+sen = ((b1 - b3) - (a1 - a3)) / ((b1 + b3) - (a1 + a3))
+c = ((a1 - a3)/2 - (a1 + a3)/2*sen) / np.sqrt(1 - sen**2)
+print(f"Triaxial CD:    c' = {c:.1f} kPa   φ' = {np.degrees(np.arcsin(sen)):.1f}°")
+```
+
+## Julia
+
+```julia
+{{< include julia/t5_01_corte.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t5_01_corte.txt >}}
+```
+:::
+
+### Valores orientativos
+
+La tabla D.27 del CTE DB SE-C da estos ángulos de rozamiento para terreno natural:
+
+| Suelo | $\varphi$ (°) |
+|---|---|
+| Grava | 34 – 45 |
+| Arena | 30 – 36 |
+| Limo | 25 – 32 |
+| Arcilla | 16 – 28 |
+
+Los valores tabulados sirven para **predimensionar**. No deben usarse en cálculos definitivos ni sustituyen a los ensayos.
+
+## 5.4 Ampliación: compresión simple
+
+Se comprime axialmente una probeta cilíndrica sin presión lateral, $\sigma_3 = 0$, hasta la rotura (UNE-EN ISO 17892-7). La tensión máxima es la **resistencia a compresión simple** $q_u$. Solo sirve para suelos que se sostienen sin confinar, es decir, cohesivos.
+
+El ensayo es rápido, así que en una arcilla saturada la rotura es **sin drenaje** y la envolvente en tensiones totales es horizontal ($\varphi_u = 0$). El radio del círculo es la resistencia al corte sin drenaje:
+
+::: {.ec-clave}
+$$
+c_u = \frac{q_u}{2} \tag{5.9}
+$$
+:::
+
+| Consistencia | $q_u$ (kPa) | Identificación a mano |
+|---|---|---|
+| Muy blanda | 0 – 25 | El puño penetra varios centímetros |
+| Blanda | 25 – 50 | El pulgar penetra varios centímetros |
+| Media | 50 – 100 | El pulgar penetra con esfuerzo |
+| Firme | 100 – 200 | El pulgar deja marca, con gran esfuerzo |
+| Muy firme | 200 – 400 | Se raya con la uña |
+| Dura | más de 400 | Se raya con dificultad |
+
+La alteración de la muestra y la falta de confinamiento hacen que $q_u$ suela dar valores **por debajo** de la resistencia real. Con la misma probeta, ensayada antes y después de amasarla, se obtiene la **susceptibilidad**, fórmula (2.8) del [Tema 2](tema2.qmd#propiedades-de-las-arcillas).
+
+## 5.5 Ampliación: ensayo triaxial
+
+Es el ensayo que mejor controla las tensiones y el drenaje. La probeta, envuelta en una membrana, se somete a la presión de una célula, $\sigma_3$. Después se aumenta la tensión axial hasta la rotura. La diferencia $\sigma_1-\sigma_3$ es la **tensión desviadora** (figura 5.2).
+
+![Figura 5.2. Célula triaxial y tipos de ensayo.](figuras/t5/fig-5-2-triaxial.svg){.figura-original fig-align="center" width="98%"}
+
+- **UU, sin consolidar y sin drenaje** (UNE-EN ISO 17892-8). Es el más rápido. En un suelo saturado, aumentar $\sigma_3$ solo aumenta $u$ en la misma cantidad. La tensión efectiva no cambia, y por tanto la resistencia tampoco: todos los círculos totales tienen el **mismo radio**, $c_u$, y $\varphi_u = 0$.
+- **CU, consolidado sin drenaje** (UNE-EN ISO 17892-9). Se deja consolidar con $\sigma_3$, se cierra el drenaje y se rompe **midiendo** $u$. Da $c'$ y $\varphi'$ en menos tiempo que el CD, además de la resistencia sin drenaje.
+- **CD, consolidado con drenaje** (UNE-EN ISO 17892-9). Se rompe con la válvula abierta y tan despacio que $u$ no varía. Da directamente $c'$ y $\varphi'$, pero en arcillas es muy lento.
+
+![Figura 5.3. Círculos en rotura en los tres ensayos.](figuras/t5/fig-5-3-envolventes.svg){.figura-original fig-align="center" width="98%"}
+
+En el CU, los círculos total y efectivo tienen el **mismo radio**, porque $\sigma_1' - \sigma_3' = (\sigma_1 - u) - (\sigma_3 - u)$. Solo están desplazados una distancia $u$.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Triaxial CU: tensiones totales y efectivas
+:::
+
+```{ojs}
+//| echo: false
+viewof tr = Inputs.form({
+  s3: Inputs.range([50, 400], {step: 10, value: 200, label: "σ₃ (kPa)"}),
+  c: Inputs.range([0, 30], {step: 1, value: 0, label: "c′ (kPa)"}),
+  fi: Inputs.range([18, 38], {step: 1, value: 28, label: "φ′ (°)"}),
+  A: Inputs.range([-0.3, 1], {step: 0.05, value: 0.8, label: "Δu/(σ₁−σ₃)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const r = triaxialCU(tr.s3, tr.c, tr.fi, tr.A);
+  return html`${svgDesdeTexto(svgMohr([{s1: r.s1e, s3: r.s3e, color: "#c0392b", relleno: "rgba(192,57,43,.07)"}, {s1: r.s1, s3: tr.s3, color: "#1f4e79", trazo: true}], tr.c, tr.fi))}
+  <table class="tabla-res"><tbody>
+    <tr><th></th><th>σ₃</th><th>σ₁</th></tr>
+    <tr><td><span style="color:#1f4e79">- - -</span> Totales (kPa)</td><td class="num">${fmt(tr.s3, 0)}</td><td class="num">${fmt(r.s1, 0)}</td></tr>
+    <tr><td><span style="color:#c0392b">——</span> Efectivas (kPa)</td><td class="num">${fmt(r.s3e, 0)}</td><td class="num">${fmt(r.s1e, 0)}</td></tr>
+  </tbody></table>
+  <p>En rotura, u = <b>${fmt(r.u, 0)} kPa</b> y σ₁ − σ₃ = <b>${fmt(r.q, 0)} kPa</b>. La resistencia sin drenaje es c<sub>u</sub> = ${fmt(r.cu, 0)} kPa.</p>`;
+}
+```
+
+<small>El cociente Δu/(σ₁−σ₃) en rotura es el parámetro A de Skempton. Es alto y positivo en arcillas normalmente consolidadas, que tienden a comprimirse, y puede ser negativo en las muy sobreconsolidadas, que tienden a dilatar.</small>
+:::
+
+### Obtención de $c'$ y $\varphi'$ con dos probetas
+
+Con dos círculos de centros $C_1$, $C_2$ y radios $R_1$, $R_2$, la recta tangente a ambos cumple $R = c'\cos\varphi' + C\operatorname{sen}\varphi'$, y por tanto:
+
+::: {.ec-clave}
+$$
+\operatorname{sen}\varphi' = \frac{R_2 - R_1}{C_2 - C_1}
+\qquad\qquad
+c' = \frac{R_1 - C_1\operatorname{sen}\varphi'}{\cos\varphi'} \tag{5.10}
+$$
+:::
+
+En la práctica se ensayan tres o más probetas y se ajusta la recta de $R$ frente a $C$.
+
+### ¿Qué ensayo elegir?
+
+| Ensayo | Parámetros | Uso habitual |
+|---|---|---|
+| Triaxial CD | $c'$, $\varphi'$ | Largo plazo. Suelos granulares y arcillas, si hay tiempo |
+| Triaxial CU con medida de $u$ | $c'$, $\varphi'$, $c_u$ | El más versátil en arcillas |
+| Triaxial UU | $c_u$ | Corto plazo en arcillas saturadas |
+| Corte directo | $c'$, $\varphi'$, $\varphi'_r$ | Arenas y resistencia residual |
+| Compresión simple | $c_u = q_u/2$ | Estimación rápida en arcillas. Valores bajos |
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. En una caja de corte cuadrada de 60 mm de lado se hacen dos ensayos con drenaje. Con $N = 360$ N rompe con $T = 252$ N, y con $N = 720$ N, con $T = 454$ N. Calcula $c'$ y $\varphi'$.**
+
+::: {.callout-note collapse="true"}
+## Solución
+El área es 0,0036 m². Las tensiones son $\sigma' = 100$ y 200 kPa, y $\tau = 70$ y 126 kPa. La recta que pasa por los dos puntos es:
+
+$$
+\tan\varphi' = \frac{126-70}{200-100} = 0{,}56 \;\Rightarrow\; \varphi' = 29{,}2^\circ \qquad c' = 70 - 100\cdot 0{,}56 = 14\ \text{kPa}
+$$
+
+Con solo dos puntos no hay forma de detectar un ensayo defectuoso. Por eso se hacen tres como mínimo.
+:::
+
+**2. Una arena con $c' = 0$ y $\varphi' = 34^\circ$ se ensaya en un triaxial con drenaje y $\sigma_3' = 100$ kPa. ¿Con qué $\sigma_1'$ rompe y en qué plano?**
+
+::: {.callout-note collapse="true"}
+## Solución
+$$
+\sigma_1' = 100\,\tan^2\!\left(45^\circ+17^\circ\right) = 100\cdot 3{,}54 = 354\ \text{kPa}
+$$
+
+La tensión desviadora en rotura es de 254 kPa y el plano forma $45^\circ + 34^\circ/2 = 62^\circ$ con el plano principal mayor, que aquí es horizontal.
+:::
+
+**3. Un suelo con $c' = 10$ kPa y $\varphi' = 28^\circ$ está sometido a $\sigma_1' = 300$ y $\sigma_3' = 100$ kPa. ¿Resiste?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Con (5.8) se calcula la $\sigma_1'$ de rotura para esa $\sigma_3'$:
+
+$$
+\sigma_1' = 100\,\tan^2 59^\circ + 2\cdot 10\,\tan 59^\circ = 277 + 33 = 310\ \text{kPa}
+$$
+
+Como $300 < 310$, **resiste**, pero está muy cerca de la rotura: el círculo casi toca la envolvente.
+:::
+
+**4. En un plano actúa $\sigma = 150$ kPa, con $u = 40$ kPa. El suelo tiene $c' = 5$ kPa y $\varphi' = 30^\circ$. ¿Qué resistencia tiene y cuánto baja si $u$ sube a 80 kPa?**
+
+::: {.callout-note collapse="true"}
+## Solución
+$$
+\tau_f = 5 + (150-40)\tan 30^\circ = 68{,}5\ \text{kPa} \qquad\qquad \tau_f = 5 + (150-80)\tan 30^\circ = 45{,}4\ \text{kPa}
+$$
+
+Pierde un **34 %** de su resistencia sin que haya cambiado la carga. Es lo que ocurre en una ladera cuando sube el nivel freático.
+:::
+
+**5. Una arcilla da $q_u = 120$ kPa inalterada y 20 kPa amasada. Calcula $c_u$ y la susceptibilidad.**
+
+::: {.callout-note collapse="true"}
+## Solución
+$c_u = 120/2 = 60$ kPa y $S_t = 120/20 = 6$: es una arcilla **susceptible**. Si se amasa en obra, pierde cinco sextos de su resistencia.
+:::
+
+**6. En un triaxial CU de una arcilla normalmente consolidada ($c' = 0$) se mide en rotura $\sigma_3 = 200$, $\sigma_1 = 346$ y $u = 117$ kPa. Calcula $\varphi'$.**
+
+::: {.callout-note collapse="true"}
+## Solución
+Se pasa a efectivas: $\sigma_3' = 83$ y $\sigma_1' = 229$ kPa. Con (5.6) y $c' = 0$:
+
+$$
+\operatorname{sen}\varphi' = \frac{229-83}{229+83} = 0{,}468 \;\Rightarrow\; \varphi' = 27{,}9^\circ
+$$
+
+Con tensiones totales saldría $15{,}5^\circ$, que no es una propiedad del esqueleto del suelo.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se generan datos nuevos para los tres ejercicios. Resuélvelos en papel y despliega la resolución.
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+### Ejercicio A · Corte directo
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioCorte();
+  return html`<div class="ejercicio">
+  <p>En una caja de corte cuadrada de ${d.L} mm de lado se hacen tres ensayos con drenaje. Calcula c′ y φ′, y la resistencia al corte del suelo en un plano con σ′ = <b>${d.sz} kPa</b>.</p>
+  <table class="tabla-res"><tbody><tr><th>Ensayo</th><th>N (N)</th><th>T máx. (N)</th></tr>
+  ${d.pts.map((p, i) => html`<tr><td>${i + 1}</td><td class="num">${p.N}</td><td class="num">${p.T}</td></tr>`)}</tbody></table>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Tensiones.</b> El área es ${d.L} × ${d.L} = ${fmt(d.A, 0)} mm² = 0,0036 m².</p>`,
+    html`<table class="tabla-res"><tbody><tr><th>Ensayo</th><th>σ′ (kPa)</th><th>τ (kPa)</th></tr>${d.pts.map((p, i) => html`<tr><td>${i + 1}</td><td class="num">${fmt(p.sig, 1)}</td><td class="num">${fmt(p.tau, 1)}</td></tr>`)}</tbody></table>`,
+    html`<p><b>2. Recta de ajuste.</b> La pendiente es tan φ′ y la ordenada en el origen, c′:</p>`,
+    tex.block`\tan\varphi' = ${tx(d.m, 3)} \Rightarrow \varphi' = ${tx(d.fi, 1)}^\circ \qquad c' = ${tx(d.c, 1)}\ \text{kPa} \qquad (r^2 = ${tx(d.r2, 4)})`,
+    d.ajustada ? html`<p>El ajuste da una cohesión ligeramente negativa, sin sentido físico, y se toma c′ = 0.</p>` : html`<span></span>`,
+    html`<p><b>3. Resistencia con (5.2).</b></p>`,
+    tex.block`\tau_f = ${tx(d.c, 1)} + ${d.sz}\cdot ${tx(d.m, 3)} = ${tx(d.tz, 1)}\ \text{kPa}`
+  )}</div>`;
+}
+```
+
+### Ejercicio B · Triaxial con drenaje
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioTriaxial();
+  return html`<div class="ejercicio">
+  <p>Dos probetas del mismo suelo rompen en un triaxial CD. La primera, con σ₃ = <b>${d.s3a} kPa</b> y una tensión desviadora de <b>${d.qa} kPa</b>. La segunda, con σ₃ = <b>${d.s3b} kPa</b> y <b>${d.qb} kPa</b>. Calcula c′ y φ′, y la tensión desviadora con la que rompería una tercera probeta con σ₃ = <b>${d.s3} kPa</b>.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Centros y radios.</b></p>`,
+    tex.block`\begin{aligned} C_1 &= \tfrac{${d.s1a} + ${d.s3a}}{2} = ${tx(d.Ca, 1)} & R_1 &= \tfrac{${d.qa}}{2} = ${tx(d.Ra, 1)}\\ C_2 &= \tfrac{${d.s1b} + ${d.s3b}}{2} = ${tx(d.Cb, 1)} & R_2 &= \tfrac{${d.qb}}{2} = ${tx(d.Rb, 1)} \end{aligned}`,
+    html`<p><b>2. Parámetros con (5.10).</b></p>`,
+    tex.block`\operatorname{sen}\varphi' = \frac{${tx(d.Rb, 1)} - ${tx(d.Ra, 1)}}{${tx(d.Cb, 1)} - ${tx(d.Ca, 1)}} = ${tx(d.sen, 4)} \Rightarrow \varphi' = ${tx(d.fi, 1)}^\circ`,
+    tex.block`c' = \frac{${tx(d.Ra, 1)} - ${tx(d.Ca, 1)}\cdot ${tx(d.sen, 4)}}{\cos ${tx(d.fi, 1)}^\circ} = ${tx(d.c, 1)}\ \text{kPa}`,
+    html`<p><b>3. Tercera probeta con (5.8).</b></p>`,
+    tex.block`\sigma_1 = ${tx(d.s1, 0)}\ \text{kPa} \;\Rightarrow\; \sigma_1 - \sigma_3 = ${tx(d.s1 - d.s3, 0)}\ \text{kPa}`,
+    svgDesdeTexto(svgMohr([{s1: d.s1a, s3: d.s3a, color: "#1f4e79"}, {s1: d.s1b, s3: d.s3b, color: "#1f4e79"}, {s1: d.s1, s3: d.s3, color: "#c0392b", trazo: true}], d.c, d.fi)),
+    html`<p><b>Comprobación:</b> el tercer círculo es tangente a la envolvente ${d.ok ? "✓" : "✗"}</p>`
+  )}</div>`;
+}
+```
+
+### Ejercicio C · Triaxial consolidado sin drenaje
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const d = ejercicioCU();
+  return html`<div class="ejercicio">
+  <p>Una probeta saturada de arcilla normalmente consolidada (c′ = 0) se consolida con σ₃ = <b>${d.s3} kPa</b> y se rompe sin drenaje. En rotura, la tensión desviadora es <b>${d.q} kPa</b> y la presión intersticial ha aumentado <b>${d.u} kPa</b>. Calcula φ′, la resistencia sin drenaje y el parámetro A de Skempton en rotura.</p>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>1. Tensiones efectivas en rotura.</b></p>`,
+    tex.block`\sigma_3' = ${d.s3} - ${d.u} = ${d.s3e}\ \text{kPa} \qquad \sigma_1' = ${d.s1} - ${d.u} = ${d.s1e}\ \text{kPa}`,
+    html`<p><b>2. Ángulo de rozamiento con (5.6)</b> y c′ = 0.</p>`,
+    tex.block`\operatorname{sen}\varphi' = \frac{${d.s1e} - ${d.s3e}}{${d.s1e} + ${d.s3e}} = ${tx(d.sen, 3)} \Rightarrow \varphi' = ${tx(d.fi, 1)}^\circ`,
+    html`<p><b>3. Resistencia sin drenaje y parámetro A.</b></p>`,
+    tex.block`c_u = \frac{${d.q}}{2} = ${tx(d.cu, 1)}\ \text{kPa} \qquad A = \frac{\Delta u}{\sigma_1-\sigma_3} = \frac{${d.u}}{${d.q}} = ${tx(d.A)}`,
+    svgDesdeTexto(svgMohr([{s1: d.s1e, s3: d.s3e, color: "#c0392b", relleno: "rgba(192,57,43,.07)"}, {s1: d.s1, s3: d.s3, color: "#1f4e79", trazo: true}], 0, d.fi)),
+    html`<p><b>Comprobación:</b> los círculos efectivo (rojo) y total (azul) tienen el mismo radio, y solo el efectivo toca la envolvente.</p>`
+  )}</div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En una arena limpia, la cohesión efectiva c′ se toma igual a…",
+  ["0", "5 kPa", "la mitad de qu", "tan φ′"], 0,
+  "Sin tensión normal, los granos no tienen resistencia: es un suelo no cohesivo.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Si sube la presión intersticial y la tensión total no cambia, la resistencia al corte con φ′ > 0…",
+  ["aumenta", "disminuye", "no cambia", "se hace infinita"], 1,
+  "Baja la tensión efectiva, y con ella el término de rozamiento.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "El plano de rotura de un suelo con φ′ = 30° forma con el plano principal mayor…",
+  ["30°", "45°", "60°", "75°"], 2,
+  "45 + φ′/2 = 60°.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Un inconveniente del ensayo de corte directo es que…",
+  ["no permite medir φ′", "no sirve para arenas", "el plano de rotura está impuesto", "necesita una membrana"], 2,
+  "La rotura se produce por la unión de las dos mitades de la caja, que no tiene por qué ser el plano más débil.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Una arcilla saturada tiene qu = 80 kPa. Su resistencia al corte sin drenaje es…",
+  ["20 kPa", "40 kPa", "80 kPa", "160 kPa"], 1,
+  "cu = qu/2, el radio del círculo de Mohr con σ₃ = 0.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "En un triaxial CU, los círculos de Mohr total y efectivo en rotura…",
+  ["tienen el mismo radio", "tienen el mismo centro", "son siempre iguales", "tienen radios distintos"], 0,
+  "La presión intersticial se resta por igual a σ₁ y a σ₃: el círculo se desplaza sin cambiar de tamaño.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "En ensayos UU sobre una arcilla saturada, al aumentar la presión de célula el radio del círculo de Mohr…",
+  ["aumenta", "disminuye", "se mantiene", "se anula"], 2,
+  "El aumento de presión lo toma el agua, la tensión efectiva no cambia y la resistencia tampoco: φu = 0.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "Para estudiar un talud con una superficie de rotura antigua en arcilla sobreconsolidada conviene usar la resistencia…",
+  ["de pico", "residual", "sin drenaje", "a compresión simple"], 1,
+  "En la superficie ya se han producido grandes desplazamientos, y la resistencia ha bajado hasta la residual.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
