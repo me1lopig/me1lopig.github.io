@@ -10,6 +10,7 @@ project:
     - tema3.qmd
     - tema4.qmd
     - tema5.qmd
+    - tema6.qmd
     - tema7.qmd
     - bibliografia.qmd
   resources:
@@ -46,6 +47,8 @@ website:
             text: "4 · Tensiones en el terreno"
           - href: tema5.qmd
             text: "5 · Consolidación y asientos"
+          - href: tema6.qmd
+            text: "6 · El agua en el suelo"
           - href: tema7.qmd
             text: "7 · Resistencia al corte"
       - href: bibliografia.qmd
@@ -65,6 +68,7 @@ website:
           - tema3.qmd
           - tema4.qmd
           - tema5.qmd
+          - tema6.qmd
           - tema7.qmd
       - bibliografia.qmd
   page-footer:

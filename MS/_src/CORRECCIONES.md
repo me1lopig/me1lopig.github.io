@@ -68,6 +68,23 @@ El índice CBR no aparece en las diapositivas y sí en la guía docente. Se ha r
 - Páginas 211 a 213, sobrepresiones iniciales no uniformes. Se indica que se resuelven por diferencias finitas.
 - Página 225, ábaco de drenes. Se usan las fórmulas de las que procede.
 
+## Tema 6 · El agua en el suelo
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 84 | UNE 103403:1999 | UNE-EN ISO 17892-11 | Norma |
+| 100 | Tercer término de la ecuación de continuidad: ∂/∂**x**(k_z·∂h/∂z) | Es ∂/∂**z**(k_z·∂h/∂z) | Error |
+| 100 | v_n = k_n·∂h/∂n | Lleva signo **menos**: v = −k·∂h/∂n. El agua va hacia donde disminuye h. No afecta a la ecuación final | Error |
+| 108 | El gradiente crítico es aquel en que las tensiones intersticiales igualan a las tensiones **efectivas** | Igualan a las **totales**, y por eso la tensión efectiva se anula | Error |
+
+### Contenido no incluido en el tema 6
+
+- Páginas 75 y 76, principio de Terzaghi. Está en el tema 4.
+- Página 95, expresión del ensayo de Haefeli. Solo se describe el ensayo.
+- Página 98, clasificación de macizos según unidades Lugeon.
+- Página 107, otras expresiones para la filtración en presas (L. Casagrande, Kozeny).
+- Páginas 110 a 114, ábacos de Harr para excavaciones entre dos pantallas. En su lugar se da la solución exacta para una sola pantalla.
+
 ## Tema 7 · Resistencia al corte
 
 | Página | En las diapositivas | En la web | Tipo |

@@ -495,4 +495,89 @@ def fig55():
     s += linea(250, 106, 420, 106, "#9aa8b5", 1) + linea(410, 106, 410, 149, TI, 1.2, FF) + t(402, 136, "δs", "end") + linea(250, 178, 420, 178, TI, 1.2, FF) + t(335, 172, "L", "middle") + t(335, 200, "distorsión angular  β = δs / L", "middle", font_weight=600) + t(578, 106, "inclinación media", "end", font_size=12.5, fill="#51606e")
     svg("t5/fig-5-5-movimientos.svg", 650, 212, s, "Asientos de una fila de apoyos, asiento diferencial y distorsión angular")
 
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig71, fig72, fig73, fig74, fig31, fig32, fig41, fig42, fig43, fig51, fig52, fig53, fig54, fig55): f()
+# ---------------- Tema 6 ----------------
+def fig61():
+    s = f'<polygon points="120,190 440,240 440,290 120,240" fill="{TIE}" stroke="{TI}" stroke-width="1.5"/><polygon points="120,190 440,240 440,232 120,182" fill="{RO}"/><polygon points="120,240 440,290 440,298 120,248" fill="{RO}"/>'
+    for x, y, h, n in [(190, 226, 70, "A"), (370, 254, 118, "B")]:
+        s += f'<rect x="{x-5}" y="36" width="10" height="{y-36}" fill="#fff" stroke="{TI}"/><rect x="{x-4}" y="{h}" width="8" height="{y-h}" fill="{AG}"/><circle cx="{x}" cy="{y}" r="4.5" fill="#c0392b"/>' + t(x+9, y+16, n, font_weight=700)
+    s += linea(60, 70, 520, 70, "#9aa8b5", 1, 'stroke-dasharray="5 4"') + linea(370, 118, 520, 118, "#9aa8b5", 1, 'stroke-dasharray="5 4"') + linea(500, 71, 500, 117, "#c0392b", 1.6, FF) + t(508, 99, "Δh", fill="#c0392b", font_weight=700)
+    s += linea(190, 70, 370, 118, AZ, 1.8, 'stroke-dasharray="7 4"') + t(250, 62, "línea piezométrica", font_size=12.5, fill=AZ)
+    s += linea(30, 330, 560, 330, TI, 1.2) + t(554, 347, "plano de referencia", "end", font_size=12.5) + linea(160, 227, 160, 329, TI, 1.2, FF) + t(152, 302, "z<tspan dy='3' font-size='10'>A</tspan>", "end") + linea(160, 71, 160, 225, TI, 1.2, FF) + t(152, 152, "u<tspan dy='3' font-size='10'>A</tspan><tspan dy='-3'>/γ</tspan><tspan dy='3' font-size='10'>w</tspan>", "end")
+    s += linea(196, 250, 364, 276, TI, 1.2, FF) + t(276, 258, "L", "middle", font_weight=700) + linea(60, 200, 112, 208, AZ, 3, F) + linea(448, 262, 500, 270, AZ, 3, F) + t(56, 192, "flujo", fill=AZ)
+    svg("t6/fig-6-1-darcy.svg", 580, 356, s, "Flujo en un tubo con suelo y dos piezómetros que marcan la pérdida de carga")
+
+def fig62():
+    s = f'<rect x="70" y="96" width="90" height="100" fill="{TIE}" stroke="{TI}"/><rect x="70" y="60" width="90" height="36" fill="{AG}"/><path d="M70,40 V210 H108 V226 H216 V150 M160,40 V210 H122 V212" fill="none" stroke="{TI}" stroke-width="1.8"/><rect x="71" y="196" width="88" height="13" fill="{AG}"/><path d="M115,210 V219 H209 V150" fill="none" stroke="{AG}" stroke-width="9"/>'
+    s += linea(50, 60, 250, 60, "#9aa8b5", 1, 'stroke-dasharray="4 3"') + linea(216, 144, 250, 144, "#9aa8b5", 1, 'stroke-dasharray="4 3"') + linea(240, 61, 240, 143, "#c0392b", 1.5, FF) + t(247, 106, "Δh", fill="#c0392b", font_weight=700) + linea(52, 97, 52, 195, TI, 1.2, FF) + t(44, 150, "L", "end", font_weight=700) + t(115, 150, "área A", "middle") + linea(94, 22, 94, 56, AZ, 2, F) + t(102, 30, "nivel constante", font_size=12.5)
+    s += linea(204, 144, 232, 160, AZ, 2) + f'<rect x="224" y="176" width="34" height="36" fill="none" stroke="{TI}"/><rect x="225" y="192" width="32" height="19" fill="{AG}"/>' + linea(234, 160, 240, 174, AZ, 2, F) + t(264, 204, "V en un tiempo t", font_size=12.5) + t(150, 252, "Carga constante: gravas y arenas", "middle", font_weight=600)
+    s += f'<rect x="470" y="140" width="90" height="62" fill="#a9745b" stroke="{TI}"/><path d="M470,140 L508,118 V10 M560,140 L522,118 V10" fill="none" stroke="{TI}" stroke-width="1.8"/><polygon points="471,139 509,117 521,117 559,139" fill="{AG}"/><rect x="509" y="36" width="12" height="82" fill="{AG}" opacity=".45"/><rect x="509" y="78" width="12" height="40" fill="{AG}"/><path d="M440,178 V222 H590 V178" fill="none" stroke="{TI}" stroke-width="1.8"/><path d="M441,186 H469 V221 M561,186 H589 V221 H441 V186" fill="{AG}" opacity=".6"/>'
+    s += linea(590, 186, 650, 186, "#9aa8b5", 1, 'stroke-dasharray="4 3"') + linea(522, 36, 650, 36, "#9aa8b5", 1, 'stroke-dasharray="4 3"') + linea(522, 78, 618, 78, "#9aa8b5", 1, 'stroke-dasharray="4 3"') + linea(640, 37, 640, 185, "#c0392b", 1.5, FF) + t(647, 110, "h<tspan dy='3' font-size='10'>1</tspan>", fill="#c0392b", font_weight=700) + linea(608, 79, 608, 185, "#c0392b", 1.5, FF) + t(602, 136, "h<tspan dy='3' font-size='10'>2</tspan>", "end", fill="#c0392b", font_weight=700) + t(500, 26, "tubo de área a", "end", font_size=12.5) + t(515, 176, "área A", "middle", fill="#fff") + linea(454, 141, 454, 201, TI, 1.2, FF) + t(446, 170, "L", "end", font_weight=700)
+    s += t(530, 252, "Carga variable: limos y arcillas", "middle", font_weight=600)
+    svg("t6/fig-6-2-permeametros.svg", 680, 264, s, "Permeámetros de carga constante y de carga variable")
+
+def fig63():
+    s = ""
+    for o, n in [(40, "Flujo paralelo: manda la capa más permeable"), (390, "Flujo perpendicular: manda la menos permeable")]:
+        y = 40
+        for h, c, k in [(45, "#ecd08a", "1"), (30, "#a9745b", "2"), (55, "#dcc19a", "3")]:
+            s += f'<rect x="{o}" y="{y}" width="260" height="{h}" fill="{c}" stroke="{TI}" stroke-width=".8"/>' + t(o+10, y+h/2+5, f"k<tspan dy='3' font-size='10'>{k}</tspan><tspan dy='-3'>, d</tspan><tspan dy='3' font-size='10'>{k}</tspan>"); y += h
+        s += t(o+130, 204, n, "middle", font_weight=600, font_size=13)
+    for y, w in [(62, 90), (100, 22), (142, 55)]: s += linea(170-w/2+20, y, 170+w/2+50, y, AZ, 3, F)
+    for x in (480, 540, 600): s += linea(x, 22, x, 184, AZ, 2.4, F)
+    svg("t6/fig-6-3-estratos.svg", 690, 216, s, "Flujo paralelo y perpendicular a un terreno estratificado")
+
+def _red(s, T, nd, nf):
+    import cmath
+    m, m1 = math.sin(math.pi*s/2/T), math.cos(math.pi*s/2/T); tau = m/m1
+    def K(k):
+        a, b = 1, math.sqrt(1-k*k)
+        for _ in range(30): a, b = (a+b)/2, math.sqrt(a*b)
+        return math.pi/2/a
+    def jac(u, k):
+        a, c, b = [1], [k], math.sqrt(1-k*k)
+        while abs(c[-1]) > 1e-15 and len(a) < 30: x = a[-1]; a.append((x+b)/2); c.append((x-b)/2); b = math.sqrt(x*b)
+        f = 2**(len(a)-1)*a[-1]*u
+        for i in range(len(a)-1, 0, -1): f = (f+math.asin(c[i]/a[i]*math.sin(f)))/2
+        return math.sin(f), math.cos(f), math.sqrt(1-(k*math.sin(f))**2)
+    Ka, Kb = K(m), K(m1)
+    def P(a, b):
+        p, c, d = jac(a, m); p1, c1, d1 = jac(b, m1); q = c1*c1+(m*p*p1)**2; W = tau*complex(p*d1, c*d*p1*c1)/q; Z = cmath.sqrt(W*W-tau*tau)
+        if Z.imag < 0 or (abs(Z.imag) < 1e-13 and Z.real*a < 0): Z = -Z
+        z = 2*T/math.pi*cmath.atanh(Z); return z.real, abs(z.imag)
+    N = 80; e = [[P(Ka*(2*i/nd-1), Kb*min(1-1e-7, max(1e-7, j/N))) for j in range(N+1)] for i in range(1, nd)]
+    return e, [[P(Ka*(2*j/N-1)*(1-1e-7), Kb*i/nf) for j in range(N+1)] for i in range(1, nf)]
+def fig64():
+    T, sp = 10, 5; k = 21; X = lambda x: 340+x*k; Y = lambda y: 96+y*k; eq, co = _red(sp, T, 10, 5)
+    s = f'<rect x="20" y="28" width="317" height="68" fill="{AG}" opacity=".6"/><rect x="343" y="86" width="317" height="10" fill="{AG}" opacity=".6"/><rect x="20" y="96" width="640" height="210" fill="#f1e6d4"/><clipPath id="c64"><rect x="20" y="96" width="640" height="210"/></clipPath><g clip-path="url(#c64)">'
+    L = lambda l: [(X(max(-60, min(60, a))), Y(b)) for a, b in l]
+    s += "".join(pol(L(l), "#c0392b", 1.5, 'stroke-dasharray="6 4"') for l in eq) + "".join(pol(L(l), AZ, 2) for l in co) + "</g>"
+    s += f'<rect x="20" y="306" width="640" height="12" fill="#6f7982"/><rect x="336" y="14" width="8" height="{82+sp*k}" fill="{TI}"/>' + linea(20, 96, 660, 96, TI, 1.6) + linea(360, 29, 360, 85, "#c0392b", 1.5, FF) + linea(344, 28, 372, 28, "#9aa8b5", 1) + t(368, 62, "H", fill="#c0392b", font_weight=700)
+    s += t(28, 82, "aguas arriba", font_size=12.5) + t(652, 80, "aguas abajo", "end", font_size=12.5) + linea(26, 340, 62, 340, AZ, 2) + t(70, 344, "líneas de corriente", font_size=12.5) + linea(230, 340, 266, 340, "#c0392b", 1.6, 'stroke-dasharray="6 4"') + t(274, 344, "equipotenciales", font_size=12.5) + t(652, 344, "base impermeable", "end", font_size=12.5)
+    svg("t6/fig-6-4-red.svg", 680, 356, s, "Red de flujo bajo una tablestaca, con líneas de corriente y equipotenciales")
+
+def fig65():
+    s = ""
+    for o, n, f, h in [(40, "Sin flujo", 0, 60), (270, "Descendente", -1, 120), (500, "Ascendente", 1, 22)]:
+        s += f'<rect x="{o}" y="60" width="90" height="40" fill="{AG}" opacity=".7"/><rect x="{o}" y="100" width="90" height="110" fill="{TIE}"/><path d="M{o},40 V210 H{o+90} V40" fill="none" stroke="{TI}" stroke-width="2"/><path d="M{o+90},202 H{o+125} V{h}" fill="none" stroke="{AZ}" stroke-width="4"/>' + linea(o+90, 60, o+150, 60, "#9aa8b5", 1, 'stroke-dasharray="4 3"')
+        if f: s += linea(o+45, 112 if f < 0 else 200, o+45, 200 if f < 0 else 112, "#fff", 4) + f'<polygon points="{o+45},{204 if f<0 else 106} {o+36},{190 if f<0 else 120} {o+54},{190 if f<0 else 120}" fill="#fff"/>' + linea(o+140, 61 if f < 0 else 23, o+140, 119 if f < 0 else 59, "#c0392b", 1.4, FF) + t(o+147, 94 if f < 0 else 44, "i·L", fill="#c0392b", font_weight=700)
+        s += t(o+60, 234, n, "middle", font_weight=600) + t(o+60, 254, ["σ′ = γ′·L", "σ′ = (γ′ − i·γ<tspan dy='3' font-size='10'>w</tspan><tspan dy='-3'>)·L</tspan>", "σ′ = (γ′ + i·γ<tspan dy='3' font-size='10'>w</tspan><tspan dy='-3'>)·L</tspan>"][f], "middle", font_size=13)
+    s += linea(22, 101, 22, 209, TI, 1.2, FF) + t(14, 160, "L", "end", font_weight=700)
+    svg("t6/fig-6-5-columnas.svg", 700, 266, s, "Columna de suelo sin flujo, con flujo descendente y con flujo ascendente")
+
+def fig66():
+    s = f'<rect x="20" y="30" width="147" height="50" fill="{AG}" opacity=".6"/><rect x="20" y="80" width="150" height="160" fill="#ecd08a"/><rect x="170" y="120" width="160" height="120" fill="#ecd08a"/><rect x="178" y="120" width="40" height="80" fill="#c0392b" fill-opacity=".3" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="5 3"/><rect x="20" y="240" width="310" height="10" fill="#6f7982"/><rect x="168" y="16" width="9" height="184" fill="{TI}"/><path d="M110,90 C110,228 200,250 205,206" fill="none" stroke="{AZ}" stroke-width="2.4" marker-end="url(#f)"/><path d="M60,90 C60,270 270,262 262,130" fill="none" stroke="{AZ}" stroke-width="2" marker-end="url(#f)"/>'
+    s += linea(176, 112, 219, 112, TI, 1.1, FF) + t(198, 104, "s/2", "middle", font_size=12.5) + linea(232, 121, 232, 199, TI, 1.1, FF) + t(238, 166, "s") + t(175, 274, "Sifonamiento junto a una pantalla", "middle", font_weight=600)
+    s += f'<rect x="380" y="60" width="300" height="130" fill="#b5874a"/><rect x="460" y="58" width="140" height="72" fill="#fff"/><path d="M460,130 Q530,108 600,130 V190 Q530,168 460,190 z" fill="#c98f4a" stroke="#c0392b" stroke-width="1.6"/><rect x="380" y="190" width="300" height="50" fill="#ecd08a"/><rect x="380" y="190" width="300" height="50" fill="{AG}" opacity=".45"/><path d="M460,190 Q530,168 600,190 z" fill="{AG}"/>' + "".join(linea(x, 226, x, 194, AZ, 2, F) for x in (480, 513, 547, 580))
+    s += linea(380, 60, 460, 60, TI, 1.5) + linea(600, 60, 680, 60, TI, 1.5) + linea(460, 60, 460, 130, TI, 1.5) + linea(600, 60, 600, 130, TI, 1.5) + f'<rect x="640" y="36" width="8" height="170" fill="#fff" stroke="{TI}"/><rect x="641" y="78" width="6" height="127" fill="{AZ}"/>' + t(420, 120, "arcilla", "middle", fill="#fff") + t(420, 222, "arena", "middle") + t(530, 274, "Levantamiento del fondo por subpresión", "middle", font_weight=600)
+    svg("t6/fig-6-6-roturas.svg", 700, 286, s, "Sifonamiento junto a una pantalla y levantamiento del fondo de una excavación")
+
+def fig67():
+    h, d, al = 110, 478, math.radians(27); a = d/math.cos(al)-math.sqrt((d/math.cos(al))**2-(h/math.sin(al))**2); xp, yb = 640, 210
+    crx, cry = xp-150/math.tan(al), yb-150; lx = crx-40; m = 1/math.tan(al); xA = lx-150*m+ (110)*m
+    s = f'<polygon points="{lx-150*m:.1f},{yb} {lx:.1f},{cry} {crx:.1f},{cry} {xp},{yb}" fill="#dcc19a" stroke="{TI}" stroke-width="1.5"/><polygon points="10,{yb} 10,{yb-h} {xA:.1f},{yb-h} {lx-150*m:.1f},{yb}" fill="{AG}" opacity=".7"/><rect x="10" y="{yb}" width="680" height="12" fill="#6f7982"/>'
+    ya, xa = a*math.sin(al), a*math.cos(al); x0 = d; c = (h*h-ya*ya)/(d-xa); y = lambda x: math.sqrt(ya*ya+c*(x-xa)); q = [(xp-x, yb-y(x)) for x in [xa+(xp-xA-45-xa)*i/60 for i in range(61)]]; w = [(xp-x, yb-y(x)) for x in [xp-xA-45+(d-xp+xA+45)*i/30 for i in range(31)]]; e0 = q[-1]; q += [((1-u)**2*e0[0]+2*u*(1-u)*(xA+9)+u*u*xA, (1-u)**2*e0[1]+2*u*(1-u)*(yb-h+8)+u*u*(yb-h)) for u in [i/10 for i in range(1, 10)]]
+    zona = [(xA, yb-h)]+q[::-1]+[(xp, yb), (lx-150*m, yb)]; s += f'<polygon points="{" ".join(f"{u:.1f},{v:.1f}" for u, v in zona)}" fill="{AG}" opacity=".35"/>' + pol([(xA, yb-h)]+q[::-1], AZ, 2.6) + pol(w, AZ, 1.5, 'stroke-dasharray="5 4"') + linea(xp-d, yb-h-14, xA, yb-h-14, TI, 1.1, FF) + t(xp-d-6, yb-h-24, "0,3 Δ", font_size=12.5)
+    s += linea(xp-d, yb-h, xp-d, yb, TI, 1.1, FF) + t(xp-d-8, yb-h/2+14, "h", "end", font_weight=700) + linea(xp-d, yb+28, xp, yb+28, TI, 1.1, FF) + t(xp-d/2, yb+46, "d", "middle", font_weight=700) + linea(xp+8, yb-8, xp-xa+9, yb-ya-14, "#c0392b", 1.5, FF) + t(xp-xa/2+20, yb-ya/2-18, "a", fill="#c0392b", font_weight=700) + t(xp-58, yb-9, "α") + linea(470, 70, 440, yb-y(xp-440)-2, AZ, 1) + t(476, 68, "línea de saturación", fill=AZ, font_size=12.5)
+    svg("t6/fig-6-7-presa.svg", 700, 262, s, "Línea de saturación en una presa homogénea de tierra")
+
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig8, fig21, fig22, fig23, fig24, fig25, fig71, fig72, fig73, fig74, fig31, fig32, fig41, fig42, fig43, fig51, fig52, fig53, fig54, fig55, fig61, fig62, fig63, fig64, fig65, fig66, fig67): f()

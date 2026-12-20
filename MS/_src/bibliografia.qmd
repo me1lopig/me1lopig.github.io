@@ -47,6 +47,13 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - Código Técnico de la Edificación, DB SE-C, tabla 2.2: distorsiones angulares límite.
 - Ministerio de Fomento (2009). [*Guía de cimentaciones en obras de carretera*](http://www.carreteros.org/normativa/estructuras/otras/pdfs/guia_cimentaciones.pdf), y Puertos del Estado, *ROM 0.5-05*. Asientos elásticos y movimientos admisibles.
 
+## Fuentes usadas para completar el Tema 6
+
+- Código Técnico de la Edificación, DB SE-C: permeabilidad orientativa (tabla D.28) y comprobación de la subpresión (apartado 7.4.3).
+- ISO. [*17892-11. Permeability tests*](https://www.iso.org/es/contents/data/standard/07/20/72016.html).
+- Comisión Federal de Electricidad (2021). [*Guía CFE 10000-73. Realización de pruebas Lefranc*](https://lapem.cfe.gob.mx/normas/pdfs/t/10000-73.pdf).
+- Harr, M. E. (1962). *Groundwater and Seepage*. McGraw-Hill. Filtración bajo pantallas y transformación conforme.
+
 ## Fuentes usadas para completar el Tema 7
 
 - University of Texas at Arlington. [*Soil Mechanics: Triaxial Test*](https://uta.pressbooks.pub/soilmechanics/chapter/triaxial-test/). Tipos de ensayo triaxial.
@@ -65,7 +72,9 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 | UNE-EN ISO 17892-7 | Compresión simple (antes, UNE 103400) |
 | UNE-EN ISO 17892-8 y 17892-9 | Triaxial sin consolidar y consolidado (antes, UNE 103402) |
 | UNE-EN ISO 17892-10 | Corte directo (antes, UNE 103401) |
+| UNE-EN ISO 17892-11 | Permeabilidad (antes, UNE 103403) |
 | UNE-EN ISO 17892-12 | Límites líquido y plástico (sustituye a UNE 103104; antes, también UNE 103103) |
+| UNE-EN ISO 22282-2 | Permeabilidad en sondeo abierto (Lefranc) |
 | UNE 103500 y UNE 103501 | Proctor normal y modificado |
 | UNE 103502:1995 | Índice CBR |
 | NLT 357 | Carga con placa |

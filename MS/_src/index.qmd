@@ -18,7 +18,7 @@ Apuntes de Mecánica de Suelos convertidos en una web de estudio. Parten de las 
 <a class="tema activo" href="tema3.html"><span class="num">Tema 3</span><h3>Compactación</h3><p>Ensayos Proctor, humedad óptima y saturación, índice CBR y control en obra con densidades y placa de carga.</p></a>
 <a class="tema activo" href="tema4.html"><span class="num">Tema 4</span><h3>Tensiones en el terreno</h3><p>Tensiones naturales, presión del agua, tensión efectiva y empuje en reposo. Ampliación: tensiones por cargas en superficie.</p></a>
 <a class="tema activo" href="tema5.html"><span class="num">Tema 5</span><h3>Consolidación y asientos</h3><p>Edómetro, preconsolidación, asientos y teoría de Terzaghi. Ampliación: drenes verticales, asientos elásticos y movimientos admisibles.</p></a>
-<div class="tema pendiente"><span class="num">Tema 6 · En preparación</span><h3>El agua en el suelo</h3><p>Permeabilidad, ley de Darcy, redes de flujo, fuerzas de filtración y sifonamiento.</p></div>
+<a class="tema activo" href="tema6.html"><span class="num">Tema 6</span><h3>El agua en el suelo</h3><p>Ley de Darcy, ensayos de permeabilidad, redes de flujo, fuerzas de filtración, sifonamiento y subpresión. Ampliación: presas de tierra.</p></a>
 <a class="tema activo" href="tema7.html"><span class="num">Tema 7</span><h3>Resistencia al corte</h3><p>Criterio de Coulomb, círculo de Mohr, condiciones con y sin drenaje y corte directo. Ampliación: compresión simple, triaxial y empujes activo y pasivo.</p></a>
 </div>
 ```
