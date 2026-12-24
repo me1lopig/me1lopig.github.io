@@ -10,6 +10,7 @@ jupyter: python3
 //| output: false
 import {estado, desdeMuestra, densidadRelativa, compacidad, gradoHumedad, forma, ejercicioMuestra, ejercicioArena, ejercicioTerraplen, fmt, tx, pct} from "./ojs/suelos.js"
 import {svgFases, svgForma, svgCompacidad} from "./ojs/dibujos.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ```
 
@@ -34,7 +35,7 @@ La **Mecánica de Suelos** estudia las propiedades, el comportamiento y el uso d
 
 Los suelos proceden de la **meteorización** de las rocas, física (rotura en fragmentos) o química (transformación de los minerales). Según lo que ocurra después con el material se distinguen dos grandes grupos (figura 1.1).
 
-![Figura 1.1. Suelos residuales, coluviales y aluviales en una ladera.](figuras/t1/fig-1-1-origen.svg){.figura-original fig-align="center" width="92%"}
+![Figura 1.1. Suelos residuales, coluviales y aluviales en una ladera.](figuras/t1/fig-1-1-origen.svg){.figura-original fig-alt="Corte de una ladera: suelo residual sobre la roca madre en la cima, coluvial con bloques en la pendiente y aluvial en capas junto al río del valle." fig-align="center" width="92%"}
 
 **Suelos no transportados: residuales o eluviales.** La meteorización avanza más deprisa que el transporte, y el suelo se queda donde se formó. Conserva muchas características de la roca original. Un ejemplo es el **jabre**, la arena que resulta de la alteración del granito.
 
@@ -54,7 +55,7 @@ Los suelos proceden de la **meteorización** de las rocas, física (rotura en fr
 
 El tamaño es la primera propiedad que se usa para describir un suelo. Los límites entre fracciones son convenios. La figura 1.2 recoge los de los apuntes, que coinciden hasta las gravas con los de la tabla D.1 del CTE DB SE-C.
 
-![Figura 1.2. Fracciones de un suelo según el tamaño de sus partículas.](figuras/t1/fig-1-2-tamanos.svg){.figura-original fig-align="center" width="95%"}
+![Figura 1.2. Fracciones de un suelo según el tamaño de sus partículas.](figuras/t1/fig-1-2-tamanos.svg){.figura-original fig-alt="Escala logarítmica de tamaños: arcilla hasta 0,002 mm, limo hasta 0,06, arena hasta 2, grava hasta 60, y bolos y bloques por encima. Hasta 0,06 mm son suelos finos." fig-align="center" width="95%"}
 
 | Fracción | Fina (mm) | Media (mm) | Gruesa (mm) |
 |---|---|---|---|
@@ -92,9 +93,9 @@ Interactivo 1 · Esfericidad y redondez de una partícula
 
 ```{ojs}
 //| echo: false
-viewof fo = Inputs.form({
-  a: Inputs.range([1, 4], {step: 0.05, value: 1.6, label: "Largo / ancho"}),
-  r: Inputs.range([0, 1], {step: 0.05, value: 0.4, label: "Redondeo"})
+viewof fo = panel("t1-forma", {
+  a: rango([1, 4], {step: 0.05, value: 1.6, label: "Largo / ancho"}),
+  r: rango([0, 1], {step: 0.05, value: 0.4, label: "Redondeo"})
 })
 ```
 
@@ -110,6 +111,10 @@ viewof fo = Inputs.form({
 ```
 
 <small>Es una partícula idealizada en dos dimensiones: un rectángulo con las esquinas redondeadas.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Partícula de dos dimensiones. En la realidad se mide sobre muchas partículas y se promedia.</li></ul></details>
+```
 :::
 
 ### Composición: los minerales de arcilla
@@ -134,7 +139,7 @@ Un gramo de montmorillonita tiene más superficie que una pista de tenis individ
 
 La **estructura** es la disposición de las partículas y de los huecos. De ella depende la **porosidad**, es decir, la proporción de huecos (figura 1.3). Dos suelos con las mismas partículas pueden comportarse de forma muy distinta si su estructura es diferente.
 
-![Figura 1.3. Tipos de huecos y porosidad, según la clasificación de Meinzer (1923). Los casos (a) a (d) son propios de suelos y sedimentos; (e) y (f), de rocas.](figuras/t1/fig-1-3-estructura.svg){.figura-original fig-align="center" width="95%"}
+![Figura 1.3. Tipos de huecos y porosidad, según la clasificación de Meinzer (1923). Los casos (a) a (d) son propios de suelos y sedimentos; (e) y (f), de rocas.](figuras/t1/fig-1-3-estructura.svg){.figura-original fig-alt="Seis esquemas: granos iguales, porosidad alta; mezcla de tamaños, baja; granos porosos, muy alta; huecos con cemento, reducida; roca con huecos por disolución, muy variable; y roca fracturada, baja." fig-align="center" width="95%"}
 
 ::: {.callout-note collapse="true"}
 ## Desarrollo: ¿qué porosidad tienen unas esferas iguales?
@@ -162,13 +167,13 @@ El resultado **no depende del diámetro**: una grava y una arena de granos igual
 
 En las **arcillas**, la estructura depende de las fuerzas entre láminas (figura 1.4). Si predomina la atracción se forma una estructura **floculada**, abierta y con muchos huecos. Si predomina la repulsión, las láminas quedan casi paralelas, en una estructura **dispersa**.
 
-![Figura 1.4. Estructuras de una arcilla.](figuras/t1/fig-1-4-arcillas.svg){.figura-original fig-align="center" width="85%"}
+![Figura 1.4. Estructuras de una arcilla.](figuras/t1/fig-1-4-arcillas.svg){.figura-original fig-alt="A la izquierda, estructura floculada, con láminas en contacto borde con cara y muchos huecos. A la derecha, dispersa, con láminas casi paralelas." fig-align="center" width="85%"}
 
 ### El agua en los huecos
 
 No toda el agua de un suelo es igual (figura 1.5):
 
-![Figura 1.5. El agua en el suelo según la profundidad.](figuras/t1/fig-1-5-agua.svg){.figura-original fig-align="center" width="95%"}
+![Figura 1.5. El agua en el suelo según la profundidad.](figuras/t1/fig-1-5-agua.svg){.figura-original fig-alt="Perfil con zona no saturada, franja capilar y zona saturada bajo el nivel freático, y detalle del agua en cada una: película adsorbida, meniscos en los contactos y huecos llenos." fig-align="center" width="95%"}
 
 - **Agua adsorbida e higroscópica.** Película unida a la superficie de las partículas por fuerzas eléctricas. Es muy importante en las arcillas.
 - **Agua capilar.** Sube por encima del nivel freático y queda retenida en los huecos pequeños.
@@ -178,7 +183,7 @@ No toda el agua de un suelo es igual (figura 1.5):
 
 Un suelo tiene tres fases: **sólida** (partículas), **líquida** (agua) y **gaseosa** (aire). Para hacer cálculos se separan y se apilan en un esquema que conserva los volúmenes y los pesos (figura 1.6). En suelos helados se añade una cuarta fase, el hielo.
 
-![Figura 1.6. Del suelo real al modelo de fases. El peso del aire se desprecia.](figuras/t1/fig-1-6-fases.svg){.figura-original fig-align="center" width="92%"}
+![Figura 1.6. Del suelo real al modelo de fases. El peso del aire se desprecia.](figuras/t1/fig-1-6-fases.svg){.figura-original fig-alt="Suelo real con granos, agua y burbujas de aire, y su modelo de fases: aire, agua y sólidos apilados, con sus volúmenes a la izquierda y sus pesos a la derecha." fig-align="center" width="92%"}
 
 $$
 V = V_s + V_v, \qquad V_v = V_w + V_a, \qquad W = W_s + W_w
@@ -354,10 +359,10 @@ Interactivo 2 · Diagrama de fases
 
 ```{ojs}
 //| echo: false
-viewof fa = Inputs.form({
-  e: Inputs.range([0.2, 1.5], {step: 0.01, value: 0.7, label: "e"}),
-  Sr: Inputs.range([0, 100], {step: 1, value: 60, label: "Sr (%)"}),
-  G: Inputs.range([2.6, 2.8], {step: 0.01, value: 2.7, label: "G"})
+viewof fa = panel("t1-fases", {
+  e: rango([0.2, 1.5], {step: 0.01, value: 0.7, label: "e"}),
+  Sr: rango([0, 100], {step: 1, value: 60, label: "Sr (%)"}),
+  G: rango([2.6, 2.8], {step: 0.01, value: 2.7, label: "G"})
 })
 ```
 
@@ -383,6 +388,10 @@ viewof fa = Inputs.form({
 ```
 
 <small>El diagrama está a escala para 1 m³ de sólidos. Prueba a cambiar solo Sr: el volumen total y γ<sub>d</sub> no varían. Si cambias solo e, los pesos específicos y la humedad varían.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>G entre 2,6 y 2,8: no representa suelos orgánicos ni con minerales metálicos.</li><li>Se desprecia el peso del aire y se toma γ<sub>w</sub> = 9,81 kN/m³.</li></ul></details>
+```
 :::
 
 ### Ejemplo: una muestra inalterada
@@ -438,12 +447,12 @@ Interactivo 3 · Calculadora a partir de una muestra
 
 ```{ojs}
 //| echo: false
-viewof mu = Inputs.form({
-  M: Inputs.number([1, 100000], {step: 1, value: 480, label: "Húmeda (g)"}),
-  Md: Inputs.number([1, 100000], {step: 1, value: 400, label: "Seca (g)"}),
-  V: Inputs.number([1, 100000], {step: 1, value: 250, label: "V (cm³)"}),
-  G: Inputs.number([2, 5], {step: 0.01, value: 2.7, label: "G"})
-})
+viewof mu = panel("t1-muestra", {
+  M: numero([1, 100000], {step: 1, value: 480, label: "Húmeda (g)"}),
+  Md: numero([1, 100000], {step: 1, value: 400, label: "Seca (g)"}),
+  V: numero([1, 100000], {step: 1, value: 250, label: "V (cm³)"}),
+  G: numero([2, 5], {step: 0.01, value: 2.7, label: "G"})
+}, {sinGrafico: true})
 ```
 
 ```{ojs}
@@ -473,6 +482,10 @@ viewof mu = Inputs.form({
 ```
 
 <small>Si los datos no son físicamente posibles, la calculadora lo avisa. Comprobar que S<sub>r</sub> no pasa del 100 % es la forma más rápida de detectar un error de ensayo.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Supone 1 g de agua = 1 cm³ y un G conocido. El resultado es tan fiable como la medida del volumen.</li></ul></details>
+```
 :::
 
 ### Cómo influye el índice de huecos
@@ -604,10 +617,10 @@ Interactivo 4 · Compacidad de una arena
 
 ```{ojs}
 //| echo: false
-viewof de = Inputs.form({
-  emax: Inputs.range([0.7, 1.1], {step: 0.01, value: 0.85, label: "e máx"}),
-  emin: Inputs.range([0.2, 0.6], {step: 0.01, value: 0.4, label: "e mín"}),
-  p: Inputs.range([0.2, 1.1], {step: 0.01, value: 0.6, label: "e"})
+viewof de = panel("t1-compacidad", {
+  emax: rango([0.7, 1.1], {step: 0.01, value: 0.85, label: "e máx"}),
+  emin: rango([0.2, 0.6], {step: 0.01, value: 0.4, label: "e mín"}),
+  p: rango([0.2, 1.1], {step: 0.01, value: 0.6, label: "e"})
 })
 ```
 
@@ -623,6 +636,10 @@ viewof de = Inputs.form({
 ```
 
 <small>Deja fijo e y mueve e<sub>máx</sub> y e<sub>mín</sub>: el mismo índice de huecos puede corresponder a compacidades distintas.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Solo tiene sentido en suelos granulares limpios. e<sub>máx</sub> y e<sub>mín</sub> dependen del ensayo con el que se midan.</li></ul></details>
+```
 :::
 
 ## 1.8 Ensayos de humedad y densidad
@@ -650,7 +667,7 @@ $G$ se determina con un **picnómetro**, un frasco de volumen calibrado. Se mide
 
 ### Densidad in situ
 
-![Figura 1.8. Métodos para medir la densidad in situ.](figuras/t1/fig-1-8-densidad-in-situ.svg){.figura-original fig-align="center" width="95%"}
+![Figura 1.8. Métodos para medir la densidad in situ.](figuras/t1/fig-1-8-densidad-in-situ.svg){.figura-original fig-alt="A la izquierda, método de la arena: frasco, válvula y cono sobre un hueco lleno de arena. A la derecha, método nuclear: varilla con la fuente gamma en el terreno y detectores en superficie." fig-align="center" width="95%"}
 
 **Método de la arena (UNE 103503).** Se excava un hueco pequeño y se pesa todo el suelo extraído, $M$. El hueco se rellena con una arena seca de densidad conocida $\rho_a$ y se mide la masa de arena que entra, $M_a$, descontando la que llena el cono. El volumen del hueco es $V = M_a/\rho_a$, y con la humedad de una muestra:
 

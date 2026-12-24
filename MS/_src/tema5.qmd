@@ -11,6 +11,7 @@ jupyter: python3
 import {fmt, tx} from "./ojs/suelos.js"
 import {asientoCapa, exceso, gradoU, factorT, gradoRadial, combinado, diametroDren, influencia, Fn, formaEsquina, asientoZ, asientoCentro, asientoRigido, ejercicioAsiento, ejercicioTiempo, ejercicioElastico, ejercicioDrenes} from "./ojs/consolidacion.js"
 import {grafico} from "./ojs/grafico.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ```
 
@@ -34,7 +35,7 @@ $$
 
 Este proceso es la **consolidación primaria**. La analogía clásica es un pistón con un muelle dentro de un cilindro con agua (figura 5.1). El muelle es el esqueleto, y la permeabilidad del suelo, el tamaño del orificio de salida.
 
-![Figura 5.1. Analogía del muelle y el pistón. El asiento lo marca el acortamiento del muelle.](figuras/t5/fig-5-1-muelle.svg){.figura-original fig-align="center" width="88%"}
+![Figura 5.1. Analogía del muelle y el pistón. El asiento lo marca el acortamiento del muelle.](figuras/t5/fig-5-1-muelle.svg){.figura-original fig-alt="Tres momentos de un pistón con muelle y agua: al cargar, la presión la toma el agua; durante el proceso el agua escapa y se reparte; al final la soporta el muelle, ya acortado." fig-align="center" width="88%"}
 
 El asiento total de un cimiento tiene tres partes: el **inmediato**, sin salida de agua; el de **consolidación primaria**, que domina en las arcillas blandas; y el **secundario**, por reajuste de la estructura. En las arenas el agua sale tan deprisa que los dos primeros no se distinguen.
 
@@ -47,7 +48,7 @@ Se carga por **escalones**, y en cada uno se suele duplicar la presión anterior
 - **Edométrica**, $e$ – $\log\sigma'$, con el punto final de cada escalón. Dice **cuánto** asienta.
 - **De consolidación**, asiento – tiempo, una por escalón. Dice **a qué velocidad**.
 
-![Figura 5.2. Célula edométrica y curva edométrica, con la construcción de Casagrande para hallar σ′p.](figuras/t5/fig-5-2-edometro.svg){.figura-original fig-align="center" width="98%"}
+![Figura 5.2. Célula edométrica y curva edométrica, con la construcción de Casagrande para hallar σ′p.](figuras/t5/fig-5-2-edometro.svg){.figura-original fig-alt="Célula edométrica, con la muestra entre piedras porosas dentro de un anillo rígido. Al lado, curva de e frente al logaritmo de la tensión, con la rama virgen, la descarga y la construcción que da σ′p." fig-align="center" width="98%"}
 
 Como los sólidos no cambian de volumen y no hay deformación lateral, la deformación vertical es:
 
@@ -144,14 +145,14 @@ Interactivo 1 · Asiento de una capa de arcilla
 
 ```{ojs}
 //| echo: false
-viewof as = Inputs.form({
-  H: Inputs.range([1, 15], {step: 0.5, value: 4, label: "H (m)"}),
-  e0: Inputs.range([0.5, 2.5], {step: 0.05, value: 1, label: "e₀"}),
-  Cc: Inputs.range([0.05, 1.2], {step: 0.01, value: 0.3, label: "Cc"}),
-  r: Inputs.range([5, 10], {step: 1, value: 6, label: "Cc/Cs"}),
-  s0: Inputs.range([20, 200], {step: 5, value: 100, label: "σ₀′ (kPa)"}),
-  ocr: Inputs.range([1, 4], {step: 0.1, value: 1.3, label: "OCR"}),
-  ds: Inputs.range([5, 300], {step: 5, value: 50, label: "Δσ (kPa)"})
+viewof as = panel("t5-asiento", {
+  H: rango([1, 15], {step: 0.5, value: 4, label: "H (m)"}),
+  e0: rango([0.5, 2.5], {step: 0.05, value: 1, label: "e₀"}),
+  Cc: rango([0.05, 1.2], {step: 0.01, value: 0.3, label: "Cc"}),
+  r: rango([5, 10], {step: 1, value: 6, label: "Cc/Cs"}),
+  s0: rango([20, 200], {step: 5, value: 100, label: "σ₀′ (kPa)"}),
+  ocr: rango([1, 4], {step: 0.1, value: 1.3, label: "OCR"}),
+  ds: rango([5, 300], {step: 5, value: 50, label: "Δσ (kPa)"})
 })
 ```
 
@@ -160,13 +161,18 @@ viewof as = Inputs.form({
 {
   const sp = as.s0 * as.ocr, Cs = as.Cc / as.r, d = {H: as.H, e0: as.e0, Cc: as.Cc, Cs, s0: as.s0, sp, ds: as.ds}, a = asientoCapa(d), xm = Math.max(a.sf, sp) * 2, em = asientoCapa({...d, ds: xm - as.s0}).ef;
   const nom = ["", "Normalmente consolidada, (5.6)", "Sobreconsolidada sin superar σp′, (5.7)", "Sobreconsolidada superando σp′, (5.8)"][a.caso], cl = ["", "colapso", "elastica", "elastoplastica"][a.caso], ep = as.e0 - Cs * Math.log10(sp / as.s0);
-  return html`${svgDesdeTexto(grafico({logx: true, x: [Math.max(5, as.s0 / 4), xm], y: [em - .03, as.e0 + Cs * Math.log10(4) + .04], xt: "tensión efectiva σ′ (kPa)", yt: "índice de huecos e", titulo: "Curva edométrica de campo", series: [{p: [[as.s0 / 4, as.e0 + Cs * Math.log10(4)], [sp, ep], [xm, em]], c: "#1f4e79"}], rectas: [{x: sp, c: "#8a5a00", n: "σp′"}], puntos: [{x: as.s0, y: as.e0, c: "#2c7a4b", r: 6, n: "inicial"}, {x: a.sf, y: a.ef, c: "#c0392b", r: 6, n: "final"}]}))}
+  if (a.ef <= 0) return html`<p class="aviso-panel mal"><b>Combinación imposible:</b> el índice de huecos final sería ${fmt(a.ef, 2)}, y no puede ser negativo. Un suelo con e₀ = ${fmt(as.e0)} no tiene tantos huecos que perder: baja C<sub>c</sub> o Δσ, o sube e₀.</p>`;
+  return html`${svgDesdeTexto(grafico({logx: true, x: [Math.max(5, as.s0 / 4), xm], y: [Math.max(0, em - .03), as.e0 + Cs * Math.log10(4) + .04], xt: "tensión efectiva σ′ (kPa)", yt: "índice de huecos e", titulo: "Curva edométrica de campo", series: [{p: [[as.s0 / 4, as.e0 + Cs * Math.log10(4)], [sp, ep], [xm, em]], c: "#1f4e79"}], rectas: [{x: sp, c: "#8a5a00", n: "σp′"}], puntos: [{x: as.s0, y: as.e0, c: "#2c7a4b", r: 6, n: "inicial"}, {x: a.sf, y: a.ef, c: "#c0392b", r: 6, n: "final"}]}))}
   <p><span class="fase fase-${cl}">${nom}</span> El índice de huecos pasa de ${fmt(as.e0, 3)} a ${fmt(a.ef, 3)}. Asiento: <b>${fmt(100 * a.s, 1)} cm</b>${a.caso === 3 ? `, de los que ${fmt(100 * a.s1, 1)} cm son de recarga y ${fmt(100 * a.s2, 1)} cm de rama virgen` : ""}.</p>
   <p>Si la arcilla fuera normalmente consolidada asentaría ${fmt(100 * asientoCapa({...d, sp: as.s0}).s, 1)} cm.</p>`;
 }
 ```
 
 <small>Sube el OCR sin tocar nada más: conocer bien σp′ cambia el resultado mucho más que afinar Cc.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Una sola capa, con las tensiones de su centro. Si es gruesa hay que dividirla en subcapas.</li><li>Compresión sin deformación lateral. No incluye el asiento inmediato ni el secundario.</li></ul></details>
+```
 :::
 
 ## 5.4 Cuándo asienta: la teoría de Terzaghi
@@ -253,12 +259,12 @@ Interactivo 2 · Sobrepresión y asiento con el tiempo
 
 ```{ojs}
 //| echo: false
-viewof co = Inputs.form({
-  H: Inputs.range([1, 20], {step: 0.5, value: 8, label: "H (m)"}),
-  cv: Inputs.range([0.2, 20], {step: 0.1, value: 2, label: "cᵥ (m²/año)"}),
-  dr: Inputs.radio(["Dos caras", "Solo arriba"], {label: "Drenaje", value: "Dos caras"}),
-  s: Inputs.range([5, 100], {step: 1, value: 30, label: "s final (cm)"}),
-  t: Inputs.range([0, 20], {step: 0.1, value: 1, label: "t (años)"})
+viewof co = panel("t5-tiempo", {
+  H: rango([1, 20], {step: 0.5, value: 8, label: "H (m)"}),
+  cv: rango([0.2, 20], {step: 0.1, value: 2, label: "cᵥ (m²/año)"}),
+  dr: opcion(["Dos caras", "Solo arriba"], {label: "Drenaje", value: "Dos caras"}),
+  s: rango([5, 100], {step: 1, value: 30, label: "s final (cm)"}),
+  t: rango([0, 20], {step: 0.1, value: 1, label: "t (años)"})
 })
 ```
 
@@ -274,6 +280,10 @@ viewof co = Inputs.form({
 ```
 
 <small>Arriba, las isócronas: en gris, para Tv = 0,05; 0,1; 0,2; 0,4 y 0,8. Cambia el drenaje y observa dónde queda atrapada la presión.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Teoría de Terzaghi: carga instantánea, sobrepresión inicial uniforme y c<sub>v</sub> constante.</li><li>Una sola capa homogénea. Las capas finas de arena acortan mucho el plazo real.</li></ul></details>
+```
 :::
 
 ### Solución por diferencias finitas
@@ -323,7 +333,7 @@ for T in (0.05, 0.197, 0.5, 0.848):
 
 Se obtiene de la curva asiento – tiempo de cada escalón del edómetro, por dos métodos gráficos (figura 5.3).
 
-![Figura 5.3. Obtención de t₉₀ con la raíz del tiempo y de t₅₀ con su logaritmo.](figuras/t5/fig-5-3-cv.svg){.figura-original fig-align="center" width="96%"}
+![Figura 5.3. Obtención de t₉₀ con la raíz del tiempo y de t₅₀ con su logaritmo.](figuras/t5/fig-5-3-cv.svg){.figura-original fig-alt="Método de Taylor: asiento frente a la raíz del tiempo, con la recta inicial y otra 1,15 veces más tendida que corta a la curva en t90. Método de Casagrande: asiento frente al logaritmo del tiempo, con t50 a media altura." fig-align="center" width="96%"}
 
 **Taylor, raíz del tiempo.** El primer tramo es recto. Se traza esa recta y otra con las abscisas multiplicadas por 1,15. Donde la segunda corta a la curva está $\sqrt{t_{90}}$.
 
@@ -357,7 +367,7 @@ Si la capa es gruesa, la consolidación puede tardar décadas. Los **drenes vert
 
 Hoy se usan sobre todo **drenes mecha**: bandas de plástico de unos 100 × 4 mm con un filtro, que se hincan en poco tiempo. Suelen combinarse con una **precarga**. Los drenes no reducen el asiento final, solo lo **adelantan**.
 
-![Figura 5.4. Drenes verticales bajo un terraplén y cilindro de influencia según la malla.](figuras/t5/fig-5-4-drenes.svg){.figura-original fig-align="center" width="98%"}
+![Figura 5.4. Drenes verticales bajo un terraplén y cilindro de influencia según la malla.](figuras/t5/fig-5-4-drenes.svg){.figura-original fig-alt="Terraplén sobre arcilla con drenes verticales hacia los que va el agua en horizontal. En planta, malla triangular con D = 1,05 S y cuadrada con D = 1,13 S." fig-align="center" width="98%"}
 
 Cada dren atiende a un cilindro de diámetro $D$, que vale $1{,}05\,S$ en malla triangular y $1{,}13\,S$ en malla cuadrada, con $S$ la separación. Una banda de $a\times b$ equivale a un dren circular de diámetro $d = 2(a+b)/\pi$.
 
@@ -388,13 +398,13 @@ Interactivo 3 · Separación de los drenes
 
 ```{ojs}
 //| echo: false
-viewof dn = Inputs.form({
-  H: Inputs.range([4, 30], {step: 1, value: 12, label: "H (m)"}),
-  cv: Inputs.range([0.2, 10], {step: 0.1, value: 1, label: "cᵥ (m²/año)"}),
-  k: Inputs.range([1, 10], {step: 0.5, value: 3, label: "cᵣ/cᵥ"}),
-  S: Inputs.range([0.8, 4], {step: 0.1, value: 1.5, label: "S (m)"}),
-  m: Inputs.radio(["triangular", "cuadrada"], {label: "Malla", value: "triangular"}),
-  t: Inputs.range([1, 36], {step: 1, value: 6, label: "Meses"})
+viewof dn = panel("t5-drenes", {
+  H: rango([4, 30], {step: 1, value: 12, label: "H (m)"}),
+  cv: rango([0.2, 10], {step: 0.1, value: 1, label: "cᵥ (m²/año)"}),
+  k: rango([1, 10], {step: 0.5, value: 3, label: "cᵣ/cᵥ"}),
+  S: rango([0.8, 4], {step: 0.1, value: 1.5, label: "S (m)"}),
+  m: opcion(["triangular", "cuadrada"], {label: "Malla", value: "triangular"}),
+  t: rango([1, 36], {step: 1, value: 6, label: "Plazo (meses)"})
 })
 ```
 
@@ -410,6 +420,10 @@ viewof dn = Inputs.form({
 ```
 
 <small>S es la separación entre drenes. La capa drena por las dos caras. Azul: con drenes mecha de 100 × 4 mm. Gris: sin drenes. No se tiene en cuenta la zona alterada por la hinca ni la resistencia del propio dren, que alargan el plazo real.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Drenes mecha de 100 × 4 mm, ideales: sin zona alterada ni resistencia al paso del agua. El plazo real es mayor.</li><li>Carga instantánea y drenaje vertical por las dos caras.</li></ul></details>
+```
 :::
 
 ## 5.8 Ampliación: asientos elásticos
@@ -470,13 +484,13 @@ Interactivo 4 · Asiento elástico de una zapata
 
 ```{ojs}
 //| echo: false
-viewof el = Inputs.form({
-  B: Inputs.range([1, 10], {step: 0.25, value: 2, label: "B (m)"}),
-  n: Inputs.range([1, 5], {step: 0.1, value: 1, label: "L/B"}),
-  q: Inputs.range([50, 400], {step: 10, value: 150, label: "q (kPa)"}),
-  E: Inputs.range([5, 100], {step: 1, value: 20, label: "E (MPa)"}),
-  nu: Inputs.range([0.1, 0.5], {step: 0.05, value: 0.3, label: "ν"}),
-  H: Inputs.range([1, 40], {step: 0.5, value: 8, label: "Roca a (m)"})
+viewof el = panel("t5-elastico", {
+  B: rango([1, 10], {step: 0.25, value: 2, label: "B (m)"}),
+  n: rango([1, 5], {step: 0.1, value: 1, label: "L/B"}),
+  q: rango([50, 400], {step: 10, value: 150, label: "q (kPa)"}),
+  E: rango([5, 100], {step: 1, value: 20, label: "E (MPa)"}),
+  nu: rango([0.1, 0.5], {step: 0.05, value: 0.3, label: "ν"}),
+  H: rango([1, 40], {step: 0.5, value: 8, label: "Roca a (m)"})
 })
 ```
 
@@ -488,6 +502,10 @@ viewof el = Inputs.form({
   <table class="tabla-res"><tbody><tr><th>Semiespacio</th><th>Asiento</th></tr><tr><td>Flexible, centro</td><td class="num">${fmt(inf, 1)} mm</td></tr><tr><td>Flexible, esquina</td><td class="num">${fmt(esq, 1)} mm</td></tr><tr><td>Rígida</td><td class="num">${fmt(r, 1)} mm</td></tr></tbody></table>
   <p>Con la roca a ${fmt(el.H, 1)} m, el centro de la zapata flexible asienta <b>${fmt(c, 1)} mm</b>, el ${fmt(100 * c / inf, 0)} % del valor del semiespacio. ${r > 25 ? "El asiento rígido en semiespacio supera los 25 mm habituales para zapatas aisladas." : ""}</p>`;
 }
+```
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Terreno elástico y homogéneo, con un único E. La roca se supone indeformable.</li><li>Zapata en superficie. No comprueba el hundimiento.</li></ul></details>
 ```
 :::
 
@@ -509,7 +527,7 @@ $$
 $$
 :::
 
-![Figura 5.5. Asiento, asiento diferencial y distorsión angular.](figuras/t5/fig-5-5-movimientos.svg){.figura-original fig-align="center" width="85%"}
+![Figura 5.5. Asiento, asiento diferencial y distorsión angular.](figuras/t5/fig-5-5-movimientos.svg){.figura-original fig-alt="Cuatro pilares con asientos distintos. El asiento diferencial entre dos de ellos, dividido por su separación L, es la distorsión angular." fig-align="center" width="85%"}
 
 **CTE DB SE-C, tabla 2.2.** Limita la distorsión angular, no el asiento total:
 

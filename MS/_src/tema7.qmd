@@ -9,9 +9,11 @@ jupyter: python3
 //| echo: false
 //| output: false
 import {fmt, tx} from "./ojs/suelos.js"
-import {coulomb, sigma1Rotura, enPlano, aprovechamiento, triaxialCU, ejercicioCorte, ejercicioTriaxial, ejercicioCU} from "./ojs/corte.js"
+import {corteDirecto, ensayoUU, coulomb, sigma1Rotura, enPlano, aprovechamiento, triaxialCU, ejercicioCorte, ejercicioTriaxial, ejercicioCU} from "./ojs/corte.js"
 import {rankine, activa, pasiva, empuje, ejercicioMuro} from "./ojs/empujes.js"
 import {svgMohr, svgMuro} from "./ojs/dibujos2.js"
+import {grafico} from "./ojs/grafico.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ```
 
@@ -128,34 +130,42 @@ Interactivo 1 · Círculo de Mohr y criterio de rotura
 
 ```{ojs}
 //| echo: false
-viewof mo = Inputs.form({
-  c: Inputs.range([0, 50], {step: 1, value: 10, label: "c′ (kPa)"}),
-  fi: Inputs.range([10, 42], {step: 1, value: 30, label: "φ′ (°)"}),
-  s3: Inputs.range([0, 300], {step: 5, value: 100, label: "σ₃′ (kPa)"}),
-  q: Inputs.range([0, 800], {step: 5, value: 150, label: "σ₁′ − σ₃′"}),
-  a: Inputs.range([0, 90], {step: 1, value: 60, label: "α (°)"})
-})
+viewof mo = panel("t7-mohr", {
+  d: opcion(["Con drenaje", "Sin drenaje"], {label: "Situación"}),
+  c: rango([0, 100], {step: 1, value: 10, label: "c′ (kPa)", si: (v) => v.d === "Con drenaje"}),
+  fi: rango([10, 45], {step: 1, value: 30, label: "φ′ (°)", si: (v) => v.d === "Con drenaje"}),
+  cu: rango([0, 300], {step: 5, value: 100, label: "cᵤ (kPa), con φᵤ = 0", si: (v) => v.d !== "Con drenaje"}),
+  s3: rango([0, 500], {step: 5, value: 100, label: (v) => v.d === "Con drenaje" ? "σ₃′ (kPa)" : "σ₃ total (kPa)"}),
+  q: rango([0, 1500], {step: 5, value: 150, label: (v) => v.d === "Con drenaje" ? "σ₁′ − σ₃′ (kPa)" : "σ₁ − σ₃ (kPa)"}),
+  a: rango([0, 90], {step: 1, value: 60, label: "Ángulo del plano α (°)"})
+}, {validar: (v) => v.d !== "Con drenaje" && v.cu === 0 ? "Sin cohesión ni rozamiento el suelo no resiste ningún esfuerzo de corte: se comportaría como un líquido." : null})
 ```
 
 ```{ojs}
 //| echo: false
 {
-  const s1 = mo.s3 + mo.q, lim = sigma1Rotura(mo.s3, mo.c, mo.fi), k = s1 / lim, p = enPlano(s1, mo.s3, mo.a), f = coulomb(p.s, mo.c, mo.fi);
-  const ap = aprovechamiento(s1, mo.s3, mo.c, mo.fi), estado = ap > 1.005 ? ["Imposible: el círculo corta la envolvente", "colapso"] : ap > 0.98 ? ["En rotura", "colapso"] : ["Estable", "elastica"];
-  return html`${svgDesdeTexto(svgMohr([{s1, s3: mo.s3, color: ap > 0.98 ? "#c0392b" : "#1f4e79", relleno: "rgba(31,78,121,.07)"}], mo.c, mo.fi, mo.a))}
-  <p><span class="fase fase-${estado[1]}">${estado[0]}</span> Con este σ₃′, la rotura se alcanza con σ₁′ = <b>${fmt(lim, 0)} kPa</b>, en un plano a ${fmt(45 + mo.fi / 2, 1)}°.</p>
-  <p>En el plano elegido (α = ${mo.a}°): σ′ = ${fmt(p.s, 0)} kPa, τ = ${fmt(p.t, 0)} kPa y resistencia disponible τ<sub>f</sub> = ${fmt(f, 0)} kPa.</p>`;
+  const dren = mo.d === "Con drenaje", c = dren ? mo.c : mo.cu, fi = dren ? mo.fi : 0, t = dren ? "′" : "";
+  const s1 = mo.s3 + mo.q, lim = sigma1Rotura(mo.s3, c, fi), p = enPlano(s1, mo.s3, mo.a), f = coulomb(p.s, c, fi);
+  const ap = mo.q === 0 ? 0 : aprovechamiento(s1, mo.s3, c, fi), estado = ap > 1.005 ? ["Imposible: el círculo corta la envolvente", "colapso"] : ap > 0.98 ? ["En rotura", "colapso"] : ["Estable", "elastica"];
+  return html`${svgDesdeTexto(svgMohr([{s1, s3: mo.s3, color: ap > 0.98 ? "#c0392b" : "#1f4e79", relleno: "rgba(31,78,121,.07)"}], c, fi, mo.a))}
+  <p><span class="fase fase-${estado[1]}">${estado[0]}</span> Con este σ₃${t}, la rotura se alcanza con σ₁${t} = <b>${fmt(lim, 0)} kPa</b>, en un plano a ${fmt(45 + fi / 2, 1)}°.</p>
+  <p>En el plano elegido (α = ${num(mo.a)}°): σ${t} = ${fmt(p.s, 0)} kPa, τ = ${fmt(p.t, 0)} kPa y resistencia disponible τ<sub>f</sub> = ${fmt(f, 0)} kPa.</p>
+  ${dren ? "" : html`<p>Sin drenaje, la resistencia es c<sub>u</sub> sea cual sea σ₃: la envolvente es horizontal y las tensiones son <b>totales</b>.</p>`}`;
 }
 ```
 
-<small>Sube la diferencia σ₁′ − σ₃′ hasta la rotura y mueve α: solo hay un plano en el que τ llega a igualar a τ<sub>f</sub>.</small>
+<small>Sube la diferencia de tensiones hasta la rotura y mueve α: solo hay un plano en el que τ llega a igualar a τ<sub>f</sub>. «Sin drenaje» es el corto plazo en una arcilla saturada.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Envolvente recta y parámetros constantes. No distingue entre resistencia de pico y residual.</li><li>Con drenaje se trabaja en tensiones efectivas; sin drenaje, en totales y con el suelo saturado.</li></ul></details>
+```
 :::
 
 ## 7.3 Ensayo de corte directo
 
 La muestra se coloca en una caja dividida en dos mitades. Se aplica una fuerza normal $N$ y se desplaza una mitad respecto a la otra, midiendo la fuerza $T$ necesaria (figura 7.1). La norma actual es la UNE-EN ISO 17892-10.
 
-![Figura 7.1. Caja de corte directo y resultados típicos.](figuras/t7/fig-7-1-corte-directo.svg){.figura-original fig-align="center" width="95%"}
+![Figura 7.1. Caja de corte directo y resultados típicos.](figuras/t7/fig-7-1-corte-directo.svg){.figura-original fig-alt="Caja en dos mitades con fuerza normal N y tangencial T, y plano de rotura horizontal entre ellas. Al lado, la curva del suelo denso tiene un pico y luego baja; la del suelto crece hasta un valor parecido." fig-align="center" width="95%"}
 
 Se repite con al menos **tres tensiones normales**. Cada ensayo da un punto $(\sigma', \tau_f)$, y la recta que mejor se ajusta proporciona $c'$ y $\varphi'$. Para obtener parámetros efectivos, el corte debe ser lento, de modo que no se generen presiones de agua.
 
@@ -200,6 +210,40 @@ print(f"Triaxial CD:    c' = {c:.1f} kPa   φ' = {np.degrees(np.arcsin(sen)):.1f
 ```
 :::
 
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Tu propio ensayo de corte directo
+:::
+
+```{ojs}
+//| echo: false
+viewof cd = panel("t7-corte", {
+  t: tabla([{k: "s", label: "σ′ normal (kPa)", min: 0, max: 2000}, {k: "t", label: "τ en rotura (kPa)", min: 0, max: 2000}], [[100, 68], [200, 121], [300, 177]], {min: 2, max: 8}),
+  z: rango([0, 1000], {step: 10, value: 150, label: "Calcular τf con σ′ (kPa)"})
+}, {validar: (v) => new Set(v.t.map((f) => f.s)).size < 2 ? "Hacen falta al menos dos tensiones normales distintas." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const pts = cd.t.map((f) => [f.s, f.t]), r = corteDirecto(pts), xm = Math.max(...pts.map((p) => p[0]), cd.z, 10) * 1.1, tz = r.c + cd.z * r.m, ym = Math.max(...pts.map((p) => p[1]), tz, r.c + r.m * xm, 10) * 1.12;
+  if (r.m <= 0) return html`<p class="aviso-panel mal"><b>Revisa los datos:</b> la resistencia no aumenta con la tensión normal, y saldría un ángulo de rozamiento nulo o negativo.</p>`;
+  const max = Math.max(...pts.map((p) => p[0])), min = Math.min(...pts.map((p) => p[0]));
+  return html`${svgDesdeTexto(grafico({x: [0, xm], y: [0, ym], xt: "tensión normal σ′ (kPa)", yt: "τ (kPa)", titulo: "Corte directo con datos propios", series: [{p: [[0, r.c], [xm, r.c + r.m * xm]], c: "#1f4e79"}], puntos: [...pts.map(([x, y]) => ({x, y, c: "#c0392b", r: 5})), {x: cd.z, y: tz, c: "#2c7a4b", r: 6, n: "τf = " + fmt(tz, 0), dy: 20}]}))}
+  <p>c′ = <b>${fmt(r.c, 1)} kPa</b> y φ′ = <b>${fmt(r.fi, 1)}°</b>${pts.length > 2 ? ` (r² = ${fmt(r.r2, 3)})` : ""}. Con σ′ = ${num(cd.z)} kPa, τ<sub>f</sub> = <b>${fmt(tz, 1)} kPa</b>.</p>
+  ${r.forzada ? html`<p>La recta libre daba una cohesión negativa (${fmt(r.cLibre, 1)} kPa), sin sentido físico: se ha repetido el ajuste con c′ = 0.</p>` : ""}
+  ${pts.length < 3 ? html`<p class="aviso-panel mal">Con solo dos ensayos la recta pasa siempre por los puntos: no se puede detectar un ensayo defectuoso.</p>` : r.r2 < .98 ? html`<p class="aviso-panel mal">Los puntos se alejan de la recta. Revisa si hay algún ensayo defectuoso o si la envolvente es curva.</p>` : ""}
+  ${cd.z > max || cd.z < min ? html`<p>σ′ = ${num(cd.z)} kPa queda fuera del intervalo ensayado: es una extrapolación.</p>` : ""}`;
+}
+```
+
+<small>Escribe las tensiones de tus ensayos, no las fuerzas: σ′ = N/A y τ = T/A. Rojo: ensayos. Azul: recta de ajuste.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Los ensayos tienen que ser lentos, con drenaje, para que las tensiones sean efectivas.</li><li>Usa todos con resistencias de pico o todos con residuales, sin mezclarlas.</li><li>No sustituye al criterio de quien interpreta el ensayo ni da valores característicos.</li></ul></details>
+```
+:::
+
 ### Valores orientativos
 
 La tabla D.27 del CTE DB SE-C da estos ángulos de rozamiento para terreno natural:
@@ -240,28 +284,62 @@ La alteración de la muestra y la falta de confinamiento hacen que $q_u$ suela d
 
 Es el ensayo que mejor controla las tensiones y el drenaje. La probeta, envuelta en una membrana, se somete a la presión de una célula, $\sigma_3$. Después se aumenta la tensión axial hasta la rotura. La diferencia $\sigma_1-\sigma_3$ es la **tensión desviadora** (figura 7.2).
 
-![Figura 7.2. Célula triaxial y tipos de ensayo.](figuras/t7/fig-7-2-triaxial.svg){.figura-original fig-align="center" width="98%"}
+![Figura 7.2. Célula triaxial y tipos de ensayo.](figuras/t7/fig-7-2-triaxial.svg){.figura-original fig-alt="Probeta con membrana dentro de una célula con agua a presión σ3, carga axial y válvula de drenaje. Tabla: en el UU la válvula está cerrada siempre; en el CU, abierta al consolidar y cerrada al romper; en el CD, siempre abierta." fig-align="center" width="98%"}
 
 - **UU, sin consolidar y sin drenaje** (UNE-EN ISO 17892-8). Es el más rápido. En un suelo saturado, aumentar $\sigma_3$ solo aumenta $u$ en la misma cantidad. La tensión efectiva no cambia, y por tanto la resistencia tampoco: todos los círculos totales tienen el **mismo radio**, $c_u$, y $\varphi_u = 0$.
 - **CU, consolidado sin drenaje** (UNE-EN ISO 17892-9). Se deja consolidar con $\sigma_3$, se cierra el drenaje y se rompe **midiendo** $u$. Da $c'$ y $\varphi'$ en menos tiempo que el CD, además de la resistencia sin drenaje.
 - **CD, consolidado con drenaje** (UNE-EN ISO 17892-9). Se rompe con la válvula abierta y tan despacio que $u$ no varía. Da directamente $c'$ y $\varphi'$, pero en arcillas es muy lento.
 
-![Figura 7.3. Círculos en rotura en los tres ensayos.](figuras/t7/fig-7-3-envolventes.svg){.figura-original fig-align="center" width="98%"}
+![Figura 7.3. Círculos en rotura en los tres ensayos.](figuras/t7/fig-7-3-envolventes.svg){.figura-original fig-alt="UU: círculos iguales con envolvente horizontal. CU: círculos totales y efectivos del mismo radio, con la envolvente tangente a los efectivos. CD: círculos crecientes tangentes a la envolvente efectiva." fig-align="center" width="98%"}
 
 En el CU, los círculos total y efectivo tienen el **mismo radio**, porque $\sigma_1' - \sigma_3' = (\sigma_1 - u) - (\sigma_3 - u)$. Solo están desplazados una distancia $u$.
 
 ::: {.interactivo}
 ::: {.interactivo-titulo}
-Interactivo 2 · Triaxial CU: tensiones totales y efectivas
+Interactivo 3 · Ensayo UU: por qué φᵤ = 0
 :::
 
 ```{ojs}
 //| echo: false
-viewof tr = Inputs.form({
-  s3: Inputs.range([50, 400], {step: 10, value: 200, label: "σ₃ (kPa)"}),
-  c: Inputs.range([0, 30], {step: 1, value: 0, label: "c′ (kPa)"}),
-  fi: Inputs.range([18, 38], {step: 1, value: 28, label: "φ′ (°)"}),
-  A: Inputs.range([-0.3, 1], {step: 0.05, value: 0.8, label: "Δu/(σ₁−σ₃)"})
+viewof uu = panel("t7-uu", {
+  s0: rango([20, 400], {step: 10, value: 100, label: "σ′ inicial de la muestra (kPa)"}),
+  fi: rango([15, 40], {step: 1, value: 25, label: "φ′ (°), con c′ = 0"}),
+  A: rango([-0.3, 1.2], {step: 0.05, value: 0.7, label: "Parámetro A en rotura"}),
+  a: rango([0, 800], {step: 10, value: 100, label: "σ₃, probeta 1 (kPa)"}),
+  b: rango([0, 800], {step: 10, value: 200, label: "σ₃, probeta 2 (kPa)"}),
+  c: rango([0, 800], {step: 10, value: 300, label: "σ₃, probeta 3 (kPa)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const r = ensayoUU(uu.s0, uu.fi, uu.A, [uu.a, uu.b, uu.c]);
+  return html`${svgDesdeTexto(svgMohr([{s1: r.s1e, s3: r.s3e, color: "#c0392b", relleno: "rgba(192,57,43,.12)"}, ...r.probetas.map((p) => ({s1: p.s1, s3: p.s3, color: "#1f4e79", trazo: true}))], 0, uu.fi, null, r.cu))}
+  <table class="tabla-res"><tbody><tr><th>Probeta</th><th>σ₃</th><th>σ₁</th><th>u</th><th>σ₃′</th><th>σ₁′</th></tr>${r.probetas.map((p, i) => html`<tr><td>${i + 1}</td><td class="num">${fmt(p.s3, 0)}</td><td class="num">${fmt(p.s1, 0)}</td><td class="num">${fmt(p.u, 0)}</td><td class="num"><b>${fmt(r.s3e, 0)}</b></td><td class="num"><b>${fmt(r.s1e, 0)}</b></td></tr>`)}</tbody></table>
+  <p>Al subir la presión de célula sube lo mismo la presión del agua. Las tres probetas rompen con las <b>mismas tensiones efectivas</b> y con el mismo radio: c<sub>u</sub> = <b>${fmt(r.cu, 0)} kPa</b> y φ<sub>u</sub> = 0.</p>`;
+}
+```
+
+<small>Tensiones en kPa, en rotura. Azul, en trazos: círculos totales. Rojo: el único círculo efectivo, tangente a la envolvente de φ′. Cambia las presiones de célula y después σ′ inicial: solo lo segundo cambia c<sub>u</sub>.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Suelo saturado (B = 1) y tres probetas idénticas. En ensayos reales los radios varían algo.</li><li>La muestra conserva una tensión efectiva inicial igual en todas direcciones, y c′ = 0.</li></ul></details>
+```
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · Triaxial CU: tensiones totales y efectivas
+:::
+
+```{ojs}
+//| echo: false
+viewof tr = panel("t7-triaxial", {
+  s3: rango([50, 400], {step: 10, value: 200, label: "σ₃ (kPa)"}),
+  c: rango([0, 30], {step: 1, value: 0, label: "c′ (kPa)"}),
+  fi: rango([18, 38], {step: 1, value: 28, label: "φ′ (°)"}),
+  A: rango([-0.3, 1], {step: 0.05, value: 0.8, label: "Δu/(σ₁−σ₃)"})
 })
 ```
 
@@ -280,6 +358,10 @@ viewof tr = Inputs.form({
 ```
 
 <small>El cociente Δu/(σ₁−σ₃) en rotura es el parámetro A de Skempton. Es alto y positivo en arcillas normalmente consolidadas, que tienden a comprimirse, y puede ser negativo en las muy sobreconsolidadas, que tienden a dilatar.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Suelo saturado. El parámetro A se elige: no se deduce del suelo.</li><li>Representa la rotura, no la trayectoria hasta llegar a ella.</li></ul></details>
+```
 :::
 
 ### Obtención de $c'$ y $\varphi'$ con dos probetas
@@ -314,7 +396,7 @@ El criterio de rotura permite calcular cuánto empuja un terreno contra un muro.
 - **Empuje activo.** El muro cede y se separa del terreno. $\sigma_h'$ **disminuye** hasta que el suelo rompe. Es el empuje **mínimo**.
 - **Empuje pasivo.** El muro se mueve contra el terreno. $\sigma_h'$ **aumenta** hasta la rotura. Es la resistencia **máxima** que puede oponer el suelo.
 
-![Figura 7.4. Estados activo y pasivo, y variación del empuje con el movimiento del muro (sin escala).](figuras/t7/fig-7-4-empujes.svg){.figura-original fig-align="center" width="98%"}
+![Figura 7.4. Estados activo y pasivo, y variación del empuje con el movimiento del muro (sin escala).](figuras/t7/fig-7-4-empujes.svg){.figura-original fig-alt="Activo: el muro se separa y la cuña forma 45° + φ′/2 con la horizontal. Pasivo: el muro empuja y la cuña, más tendida, forma 45° − φ′/2. El empuje crece del activo al reposo y al pasivo." fig-align="center" width="98%"}
 
 ### Teoría de Rankine
 
@@ -352,26 +434,35 @@ $$
 
 ::: {.interactivo}
 ::: {.interactivo-titulo}
-Interactivo 3 · Los dos círculos de rotura para una misma tensión vertical
+Interactivo 5 · Los dos círculos de rotura para una misma tensión vertical
 :::
 
 ```{ojs}
 //| echo: false
-viewof ra = Inputs.form({
-  sv: Inputs.range([20, 200], {step: 5, value: 100, label: "σᵥ′ (kPa)"}),
-  c: Inputs.range([0, 30], {step: 1, value: 0, label: "c′ (kPa)"}),
-  fi: Inputs.range([15, 42], {step: 1, value: 30, label: "φ′ (°)"})
-})
+viewof ra = panel("t7-rankine", {
+  d: opcion(["Con drenaje", "Sin drenaje"], {label: "Situación"}),
+  sv: rango([10, 400], {step: 5, value: 100, label: (v) => v.d === "Con drenaje" ? "σᵥ′ (kPa)" : "σᵥ total (kPa)"}),
+  c: rango([0, 50], {step: 1, value: 0, label: "c′ (kPa)", si: (v) => v.d === "Con drenaje"}),
+  fi: rango([10, 45], {step: 1, value: 30, label: "φ′ (°)", si: (v) => v.d === "Con drenaje"}),
+  cu: rango([0, 200], {step: 5, value: 30, label: "cᵤ (kPa), con φᵤ = 0", si: (v) => v.d !== "Con drenaje"})
+}, {validar: (v) => v.d !== "Con drenaje" && v.cu === 0 ? "Sin cohesión ni rozamiento el suelo no resiste ningún esfuerzo de corte: se comportaría como un líquido." : null})
 ```
 
 ```{ojs}
 //| echo: false
 {
-  const k = rankine(ra.fi), a = activa(ra.sv, ra.c, ra.fi), p = pasiva(ra.sv, ra.c, ra.fi);
-  return html`${svgDesdeTexto(svgMohr([{s1: ra.sv, s3: a, color: "#1f4e79", relleno: "rgba(31,78,121,.12)"}, {s1: p, s3: ra.sv, color: "#c0392b", relleno: "rgba(192,57,43,.07)"}], ra.c, ra.fi))}
-  <p><span style="color:#1f4e79"><b>Activo:</b></span> K<sub>a</sub> = ${fmt(k.Ka, 3)} y σ<sub>ha</sub>′ = <b>${fmt(a, 1)} kPa</b>. <span style="color:#c0392b"><b>Pasivo:</b></span> K<sub>p</sub> = ${fmt(k.Kp)} y σ<sub>hp</sub>′ = <b>${fmt(p, 0)} kPa</b>.</p>
-  <p>${a < 0 ? "La tensión activa sale negativa: el suelo tendría que resistir tracción. En la práctica se agrieta y no empuja." : `El terreno puede soportar sin romper cualquier tensión horizontal entre esos dos valores. El pasivo es ${fmt(p / a, 0)} veces el activo.`}</p>`;
+  const dren = ra.d === "Con drenaje", c = dren ? ra.c : ra.cu, fi = dren ? ra.fi : 0, t = dren ? "′" : "", k = rankine(fi), a = activa(ra.sv, c, fi), p = pasiva(ra.sv, c, fi);
+  return html`${svgDesdeTexto(svgMohr([{s1: ra.sv, s3: a, color: "#1f4e79", relleno: "rgba(31,78,121,.12)"}, {s1: p, s3: ra.sv, color: "#c0392b", relleno: "rgba(192,57,43,.07)"}], c, fi))}
+  <p><span style="color:#1f4e79"><b>Activo:</b></span> K<sub>a</sub> = ${fmt(k.Ka, 3)} y σ<sub>ha</sub>${t} = <b>${fmt(a, 1)} kPa</b>. <span style="color:#c0392b"><b>Pasivo:</b></span> K<sub>p</sub> = ${fmt(k.Kp)} y σ<sub>hp</sub>${t} = <b>${fmt(p, 0)} kPa</b>.</p>
+  <p>${a < 0 ? "La tensión activa sale negativa: el suelo tendría que resistir tracción. En la práctica se agrieta y no empuja." : `El terreno puede soportar sin romper cualquier tensión horizontal entre esos dos valores.${a > 1 ? ` El pasivo es ${fmt(p / a, 1)} veces el activo.` : ""}`}</p>
+  ${dren ? "" : html`<p>Sin drenaje, K<sub>a</sub> = K<sub>p</sub> = 1: la tensión horizontal es σ<sub>v</sub> ∓ 2c<sub>u</sub>, en tensiones <b>totales</b>.</p>`}`;
 }
+```
+
+<small>El círculo azul es el activo y el rojo, el pasivo. Los dos comparten la tensión vertical y son tangentes a la envolvente.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Teoría de Rankine: trasdós vertical y liso, terreno horizontal y todo el suelo en rotura.</li></ul></details>
 ```
 :::
 
@@ -399,33 +490,43 @@ Si la grieta se llena de agua, hay que sumar su presión. Conviene ser prudente 
 
 ::: {.interactivo}
 ::: {.interactivo-titulo}
-Interactivo 4 · Empuje activo sobre un muro
+Interactivo 6 · Empuje sobre un muro
 :::
 
 ```{ojs}
 //| echo: false
-viewof mu = Inputs.form({
-  H: Inputs.range([2, 10], {step: 0.5, value: 5, label: "H (m)"}),
-  fi: Inputs.range([18, 42], {step: 1, value: 30, label: "φ′ (°)"}),
-  c: Inputs.range([0, 20], {step: 1, value: 0, label: "c′ (kPa)"}),
-  q: Inputs.range([0, 30], {step: 1, value: 0, label: "q (kPa)"}),
-  hw: Inputs.range([0, 10], {step: 0.5, value: 0, label: "Agua (m)"}),
-  cte: Inputs.toggle({label: "Mínimo CTE"})
-})
+viewof mu = panel("t7-muro", {
+  t: opcion(["Activo", "Pasivo"], {label: "Empuje"}),
+  d: opcion(["Con drenaje", "Sin drenaje"], {label: "Situación"}),
+  H: rango([1, 15], {step: 0.5, value: 5, label: "Altura H (m)"}),
+  fi: rango([10, 45], {step: 1, value: 30, label: "φ′ (°)", si: (v) => v.d === "Con drenaje"}),
+  c: rango([0, 50], {step: 1, value: 0, label: "c′ (kPa)", si: (v) => v.d === "Con drenaje"}),
+  cu: rango([0, 200], {step: 5, value: 25, label: "cᵤ (kPa), con φᵤ = 0", si: (v) => v.d !== "Con drenaje"}),
+  g: rango([12, 24], {step: 0.5, value: 18, label: "γ sobre el agua (kN/m³)", si: (v) => v.d === "Con drenaje"}),
+  gs: rango([14, 25], {step: 0.5, value: 20, label: "γsat (kN/m³)"}),
+  q: rango([0, 100], {step: 1, value: 0, label: "Sobrecarga q (kPa)"}),
+  hw: rango([0, 15], {step: 0.5, value: 0, label: "Agua sobre el pie (m)", si: (v) => v.d === "Con drenaje"}),
+  cte: casilla({label: "Mínimo del CTE", si: (v) => v.d === "Con drenaje" && v.t === "Activo"})
+}, {validar: (v) => v.d !== "Con drenaje" ? (v.cu === 0 ? "Sin cohesión ni rozamiento el suelo no resiste ningún esfuerzo de corte: se comportaría como un líquido." : null) : v.hw > v.H ? `El agua no puede quedar por encima del muro: como mucho, ${num(v.H)} m.` : v.g > v.gs ? "γ no puede ser mayor que γsat." : null})
 ```
 
 ```{ojs}
 //| echo: false
 {
-  const hw = Math.min(mu.hw, mu.H), zw = mu.H - hw, d = {H: mu.H, g: 18, gs: 20, c: mu.c, fi: mu.fi, q: mu.q, kmin: mu.cte ? 0.25 : 0};
-  const r = empuje({...d, zw}), seco = empuje(d);
-  return html`${svgDesdeTexto(svgMuro(r, mu.H, zw, mu.cte))}
-  <p>Terreno: <b>${fmt(r.E, 0)} kN/m</b>. Agua: <b>${fmt(r.W, 0)} kN/m</b>. ${r.T > 0 ? html`La resultante actúa a ${fmt(r.y)} m del pie.` : "El suelo se sostiene solo, en teoría."}</p>
-  <p>${hw > 0 && seco.T > 0 ? `Sin agua, el empuje sería de ${fmt(seco.T, 0)} kN/m: el agua lo multiplica por ${fmt(r.T / seco.T, 1)}.` : "Sube el nivel del agua para ver su efecto."}</p>`;
+  const dren = mu.d === "Con drenaje", act = mu.t === "Activo", tipo = act ? "activo" : "pasivo", hw = dren ? mu.hw : 0, zw = hw > 0 ? mu.H - hw : Infinity, cte = dren && act && mu.cte;
+  const d = dren ? {H: mu.H, g: mu.g, gs: mu.gs, c: mu.c, fi: mu.fi, q: mu.q, kmin: cte ? 0.25 : 0} : {H: mu.H, g: mu.gs, c: mu.cu, fi: 0, q: mu.q};      // sin drenaje: tensiones totales, el agua va incluida
+  const r = empuje({...d, zw}, tipo), seco = empuje(d, tipo), k = rankine(d.fi);
+  return html`${svgDesdeTexto(svgMuro(r, mu.H, zw, cte))}
+  <p>${act ? html`K<sub>a</sub> = ${fmt(k.Ka, 3)}` : html`K<sub>p</sub> = ${fmt(k.Kp)}`}. ${dren ? html`Terreno: <b>${fmt(r.E, 0)} kN/m</b>. Agua: <b>${fmt(r.W, 0)} kN/m</b>.` : html`Empuje total: <b>${fmt(r.E, 0)} kN/m</b>, con el agua del terreno ya incluida.`} ${r.T > 0 ? html`La resultante actúa a ${fmt(r.y)} m del pie.` : "En teoría, el suelo se sostiene solo."}</p>
+  ${!act ? html`<p>Es la resistencia <b>máxima</b> del terreno, y movilizarla exige movimientos grandes (tabla 6.2 del CTE).</p>` : !dren ? html`<p>Es una situación de <b>corto plazo</b>. ${r.z0 > 0 ? `La grieta de tracción llega a ${fmt(r.z0)} m: si se llena de agua, hay que sumar ${fmt(9.81 * r.z0 ** 2 / 2, 0)} kN/m.` : ""} Con el tiempo la arcilla drena y hay que comprobar también el caso con drenaje.</p>` : hw > 0 && seco.T > 1 ? html`<p>Sin agua, el empuje sería de ${fmt(seco.T, 0)} kN/m: el agua lo multiplica por ${fmt(r.T / seco.T, 1)}.</p>` : hw > 0 ? "" : html`<p>Sube el nivel del agua para ver su efecto.</p>`}`;
 }
 ```
 
-<small>«Agua» es la altura del nivel freático sobre el pie, en el trasdós. γ = 18 kN/m³ por encima y 20 kN/m³ por debajo. En rojo, el empuje del terreno; en azul, el del agua. Con «Mínimo CTE» la presión del terreno no baja de 0,25·σᵥ′, como pide el CTE DB SE-C en estados límite últimos. Solo cambia el resultado si hay cohesión o si φ′ es de 37° o más.</small>
+<small>«Agua» es la altura del nivel freático sobre el pie, en el trasdós. En rojo, el terreno; en azul, el agua. Con «Mínimo del CTE» la presión del terreno no baja de 0,25·σᵥ′, como pide el DB SE-C en estados límite últimos: solo cambia el resultado si hay cohesión o si φ′ es de 37° o más.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Teoría de Rankine: sin rozamiento entre muro y terreno, trasdós vertical, terreno horizontal y un solo suelo.</li><li>Agua en reposo y solo en el trasdós. Sin sismo ni empuje de compactación.</li><li>Sin drenaje, la presión mínima del CTE no se aplica: hay que comprobarla aparte.</li><li>No comprueba vuelco, deslizamiento ni hundimiento.</li></ul></details>
+```
 :::
 
 El mismo cálculo para un muro de 6 m con $\gamma = 19$ kN/m³, $c' = 5$ kPa, $\varphi' = 28^\circ$ y una sobrecarga de 10 kPa:

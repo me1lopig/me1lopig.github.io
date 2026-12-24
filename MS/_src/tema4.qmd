@@ -9,8 +9,9 @@ jupyter: python3
 //| echo: false
 //| output: false
 import {fmt, tx} from "./ojs/suelos.js"
-import {perfil, k0, esquina, rectangulo, faja, reparto21, profundidad, ejercicioPerfil, ejercicioZapata, ejercicioRebaja} from "./ojs/tensiones.js"
+import {perfil, k0, esquina, rectangulo, faja, circular, terraplen, reparto21, profundidad, ejercicioPerfil, ejercicioZapata, ejercicioRebaja} from "./ojs/tensiones.js"
 import {grafico} from "./ojs/grafico.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ```
 
@@ -61,7 +62,7 @@ Dos consecuencias:
 - Si suben lo mismo $\sigma$ y $u$, el suelo **no se entera**. El fondo del mar soporta una presión enorme y puede ser un fango muy blando.
 - Si $u$ cambia y $\sigma$ no, el suelo **sí** se deforma y cambia su resistencia. Al bajar el nivel freático, el terreno asienta aunque nadie lo haya cargado.
 
-![Figura 4.1. Tensión total, presión del agua y tensión efectiva en un terreno con dos capas.](figuras/t4/fig-4-1-perfil.svg){.figura-original fig-align="center" width="95%"}
+![Figura 4.1. Tensión total, presión del agua y tensión efectiva en un terreno con dos capas.](figuras/t4/fig-4-1-perfil.svg){.figura-original fig-alt="Arena con el nivel freático a media capa sobre arcilla, y sus leyes con la profundidad: la tensión total es la suma de la presión del agua, que empieza en el nivel freático, y de la efectiva." fig-align="center" width="95%"}
 
 ::: {.callout-note collapse="true"}
 ## Desarrollo: ¿qué significa «efectiva»?
@@ -98,28 +99,31 @@ Interactivo 1 · Perfil de tensiones
 
 ```{ojs}
 //| echo: false
-viewof pe = Inputs.form({
-  zw: Inputs.range([-3, 12], {step: 0.5, value: 2, label: "Prof. agua (m)"}),
-  h1: Inputs.range([1, 8], {step: 0.5, value: 4, label: "Arena (m)"}),
-  gs2: Inputs.range([16, 21], {step: 0.5, value: 18.5, label: "γ arcilla"}),
-  q: Inputs.range([0, 100], {step: 5, value: 0, label: "q (kPa)"}),
-  hc: Inputs.range([0, 3], {step: 0.5, value: 0, label: "Capilar (m)"})
-})
+viewof pe = panel("t4-perfil", {
+  capas: tabla([{k: "h", label: "Espesor (m)", min: 0.2, max: 30}, {k: "g", label: "γ (kN/m³)", min: 10, max: 25}, {k: "gs", label: "γsat (kN/m³)", min: 10, max: 25}], [[4, 17, 20], [8, 18.5, 18.5]], {min: 1, max: 6}),
+  zw: rango([-5, 30], {step: 0.5, value: 2, label: "Profundidad del agua (m)"}),
+  q: rango([0, 200], {step: 5, value: 0, label: "Sobrecarga q (kPa)"}),
+  hc: rango([0, 5], {step: 0.5, value: 0, label: "Ascenso capilar (m)"})
+}, {validar: (v) => { const i = v.capas.findIndex((c) => c.g > c.gs); return i < 0 ? null : `En la capa ${i + 1}, γ no puede ser mayor que γsat.`; }})
 ```
 
 ```{ojs}
 //| echo: false
 {
-  const P = perfil([{h: pe.h1, g: 17, gs: 20}, {h: 12 - pe.h1, g: pe.gs2, gs: pe.gs2}], pe.zw, pe.q, pe.hc), b = P.at(-1), xm = Math.max(b.s, P[0].s) * 1.08, ci = P.find((p) => Math.abs(p.z - pe.h1) < 1e-9);
-  return html`${svgDesdeTexto(grafico({h: 380, abajo: true, x: [Math.min(0, ...P.map((p) => p.u)) * 1.1, xm], y: [0, 12], xt: "tensión (kPa)", yt: "profundidad (m)", titulo: "Leyes de tensiones", series: [{p: P.map((p) => [p.s, p.z]), c: "#22303c"}, {p: P.map((p) => [p.u, p.z]), c: "#1f6fb2", area: 0}, {p: P.map((p) => [p.se, p.z]), c: "#c0392b"}], rectas: [{y: pe.h1, c: "#8a5a00", n: "arcilla"}, ...(pe.zw > 0 && pe.zw < 12 ? [{y: pe.zw, c: "#1f6fb2", n: "nivel freático"}] : [])]}))}
+  let D = 0; const bases = pe.capas.map((c) => (D += c.h)), P = perfil(pe.capas, pe.zw, pe.q, pe.hc), en = (z) => P.findLast((p) => Math.abs(p.z - z) < 1e-9), xm = Math.max(...P.map((p) => Math.max(p.s, p.se))) * 1.08;
+  const filas = [...bases.map((z, i) => [z, `base de la capa ${i + 1}`]), ...(pe.zw > 0 && pe.zw < D && !bases.some((z) => Math.abs(z - pe.zw) < 1e-9) ? [[pe.zw, "nivel freático"]] : [])].sort((a, b) => a[0] - b[0]);
+  return html`${svgDesdeTexto(grafico({h: 380, abajo: true, x: [Math.min(0, ...P.map((p) => p.u)) * 1.1, xm], y: [0, D], xt: "tensión (kPa)", yt: "profundidad (m)", titulo: "Leyes de tensiones", series: [{p: P.map((p) => [p.s, p.z]), c: "#22303c"}, {p: P.map((p) => [p.u, p.z]), c: "#1f6fb2", area: 0}, {p: P.map((p) => [p.se, p.z]), c: "#c0392b"}], rectas: [...bases.slice(0, -1).map((z, i) => ({y: z, c: "#8a5a00", n: `base de la capa ${i + 1}`})), ...(pe.zw > 0 && pe.zw < D ? [{y: pe.zw, c: "#1f6fb2", n: "nivel freático"}] : [])]}))}
   <table class="tabla-res"><tbody><tr><th>Profundidad</th><th>σ (kPa)</th><th>u (kPa)</th><th>σ′ (kPa)</th></tr>
-  <tr><td>${fmt(pe.h1, 1)} m, techo de la arcilla</td><td class="num">${fmt(ci.s, 1)}</td><td class="num">${fmt(ci.u, 1)}</td><td class="num"><b>${fmt(ci.se, 1)}</b></td></tr>
-  <tr><td>12 m</td><td class="num">${fmt(b.s, 1)}</td><td class="num">${fmt(b.u, 1)}</td><td class="num"><b>${fmt(b.se, 1)}</b></td></tr></tbody></table>
+  ${filas.map(([z, n]) => { const p = en(z); return html`<tr><td>${fmt(z, 1)} m, ${n}</td><td class="num">${fmt(p.s, 1)}</td><td class="num">${fmt(p.u, 1)}</td><td class="num"><b>${fmt(p.se, 1)}</b></td></tr>`; })}</tbody></table>
   ${pe.zw < 0 ? html`<p>El agua cubre el terreno ${fmt(-pe.zw, 1)} m. Sube más el nivel: σ y u crecen lo mismo y σ′ no cambia.</p>` : ""}`;
 }
 ```
 
-<small>Negro: total. Azul: agua. Rojo: efectiva. Arena con γ = 17 y γsat = 20 kN/m³; la arcilla se supone siempre saturada. Un nivel del agua negativo indica terreno sumergido.</small>
+<small>Negro: total. Azul: agua. Rojo: efectiva. Las capas van de arriba abajo, hasta seis. En una capa que esté saturada también por encima del agua, como una arcilla, pon γ igual a γsat. Un nivel del agua negativo indica terreno sumergido.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Terreno y capas horizontales, con el agua en reposo y un solo nivel freático. No vale para acuíferos colgados o a presión.</li><li>En la franja capilar se supone el suelo saturado, con u negativa.</li></ul></details>
+```
 :::
 
 ## 4.3 Tensión horizontal: el empuje en reposo
@@ -224,7 +228,7 @@ con $\alpha_2 = \arctan(B_1/z)$ y $\alpha_1+\alpha_2 = \arctan\left[(B_1+B_2)/z\
 
 La fórmula (4.11) solo vale para una esquina, pero cualquier punto se puede convertir en esquina de varios rectángulos (figura 4.2):
 
-![Figura 4.2. Cómo se descompone una carga rectangular, vista en planta, según el punto.](figuras/t4/fig-4-2-superposicion.svg){.figura-original fig-align="center" width="95%"}
+![Figura 4.2. Cómo se descompone una carga rectangular, vista en planta, según el punto.](figuras/t4/fig-4-2-superposicion.svg){.figura-original fig-alt="Tres plantas: el centro se resuelve con cuatro rectángulos iguales, el borde con la suma de dos, y un punto exterior con el rectángulo total menos la parte sin cargar." fig-align="center" width="95%"}
 
 Para el **centro** de una zapata $B\times L$, $\Delta\sigma_v = 4\,q\,I$ con $m = \frac{B}{2z}$ y $n = \frac{L}{2z}$. Un error frecuente es olvidarse de dividir los lados entre 2.
 
@@ -232,7 +236,7 @@ Para el **centro** de una zapata $B\times L$, $\Delta\sigma_v = 4\,q\,I$ con $m 
 
 Al unir los puntos con el mismo incremento se obtiene el **bulbo de tensiones** (figura 4.3). Se suele dibujar el de $0{,}1\,q$, que marca la zona en la que la carga influye de forma apreciable.
 
-![Figura 4.3. Bulbos de tensiones bajo una zapata cuadrada y una corrida del mismo ancho.](figuras/t4/fig-4-3-bulbos.svg){.figura-original fig-align="center" width="90%"}
+![Figura 4.3. Bulbos de tensiones bajo una zapata cuadrada y una corrida del mismo ancho.](figuras/t4/fig-4-3-bulbos.svg){.figura-original fig-alt="Bulbos de tensiones de 0,9 q a 0,1 q. El de 0,1 q llega a unas dos veces el ancho en la zapata cuadrada y a más de seis en la corrida." fig-align="center" width="90%"}
 
 El bulbo de $0{,}1\,q$ llega a unas **2 veces** el ancho en una zapata cuadrada y a más de **6 veces** en una corrida. De ahí salen tres ideas prácticas:
 
@@ -257,12 +261,12 @@ Interactivo 2 · Incremento de tensión bajo una zapata
 
 ```{ojs}
 //| echo: false
-viewof za = Inputs.form({
-  B: Inputs.range([1, 10], {step: 0.5, value: 2, label: "B (m)"}),
-  L: Inputs.range([1, 30], {step: 0.5, value: 3, label: "L (m)"}),
-  q: Inputs.range([50, 400], {step: 10, value: 150, label: "q (kPa)"}),
-  p: Inputs.radio(["Centro", "Borde", "Esquina"], {label: "Punto", value: "Centro"}),
-  zw: Inputs.range([0, 15], {step: 0.5, value: 3, label: "Prof. agua (m)"})
+viewof za = panel("t4-zapata", {
+  B: rango([1, 10], {step: 0.5, value: 2, label: "B (m)"}),
+  L: rango([1, 30], {step: 0.5, value: 3, label: "L (m)"}),
+  q: rango([50, 400], {step: 10, value: 150, label: "q (kPa)"}),
+  p: opcion(["Centro", "Borde", "Esquina"], {label: "Punto", value: "Centro"}),
+  zw: rango([0, 15], {step: 0.5, value: 3, label: "Prof. agua (m)"})
 })
 ```
 
@@ -278,6 +282,10 @@ viewof za = Inputs.form({
 ```
 
 <small>Rojo: incremento de Boussinesq en el punto elegido. Verde: aproximación 2:1. Marrón: tensión efectiva natural, y su 10 % en trazos. La profundidad de influencia es aquella en la que el rojo cruza ese 10 %. Zapata en superficie, γ = 18 y γsat = 20 kN/m³.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Semiespacio elástico, homogéneo e isótropo, con carga uniforme en la superficie: no descuenta el terreno excavado.</li><li>Terreno natural fijo, con γ = 18 y γ<sub>sat</sub> = 20 kN/m³.</li></ul></details>
+```
 :::
 
 El mismo cálculo para una zapata de 2 × 3 m con 150 kPa y el nivel freático a 2 m:
@@ -310,6 +318,46 @@ for z in (1, 2, 4, 6):
 
 ```{.text .salida-julia}
 {{< include julia/salidas/t4_01_tensiones.txt >}}
+```
+:::
+
+Las otras cargas del apartado se pueden explorar en el interactivo 3.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Faja, círculo y terraplén
+:::
+
+```{ojs}
+//| echo: false
+viewof ca = panel("t4-cargas", {
+  t: opcion(["Faja", "Círculo", "Terraplén"], {label: "Carga"}),
+  q: rango([10, 500], {step: 10, value: 100, label: "q (kPa)", si: (v) => v.t !== "Terraplén"}),
+  B: rango([0.5, 30], {step: 0.5, value: 4, label: "Ancho B (m)", si: (v) => v.t === "Faja"}),
+  x: rango([0, 40], {step: 0.5, value: 0, label: "Distancia al eje (m)", si: (v) => v.t === "Faja"}),
+  R: rango([0.5, 30], {step: 0.5, value: 3, label: "Radio R (m)", si: (v) => v.t === "Círculo"}),
+  Ht: rango([0.5, 20], {step: 0.5, value: 5, label: "Altura H (m)", si: (v) => v.t === "Terraplén"}),
+  g: rango([15, 24], {step: 0.5, value: 20, label: "γ del relleno (kN/m³)", si: (v) => v.t === "Terraplén"}),
+  b1: rango([0.5, 30], {step: 0.5, value: 5, label: "Media coronación B₁ (m)", si: (v) => v.t === "Terraplén"}),
+  b2: rango([0.5, 60], {step: 0.5, value: 10, label: "Proyección del talud B₂ (m)", si: (v) => v.t === "Terraplén"}),
+  z: rango([0.1, 60], {step: 0.5, value: 5, label: "Profundidad z (m)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const q = ca.t === "Terraplén" ? ca.g * ca.Ht : ca.q, f = {"Faja": (z) => faja(q, ca.B, ca.x, z), "Círculo": (z) => circular(q, ca.R, z), "Terraplén": (z) => 2 * terraplen(q, ca.b1, ca.b2, z)}[ca.t];
+  const a = {"Faja": ca.B, "Círculo": 2 * ca.R, "Terraplén": 2 * ca.b1 + ca.b2}[ca.t], zM = Math.max(3 * a, 1.25 * ca.z), v = f(ca.z), donde = ca.t === "Faja" ? (ca.x === 0 ? "bajo el eje de la faja" : `a ${num(ca.x)} m del eje`) : ca.t === "Círculo" ? "bajo el centro" : "bajo el eje del terraplén";
+  return html`${svgDesdeTexto(grafico({h: 370, abajo: true, x: [0, q * 1.05], y: [0, zM], xt: "incremento de tensión (kPa)", yt: "profundidad (m)", titulo: "Incremento de tensión con la profundidad", series: [{p: d3.range(.002, 1.0001, .005).map((k) => [f(k * zM), k * zM]), c: "#c0392b", g: 3, area: 0}], rectas: [{x: .1 * q, c: "#8a5a00", n: "0,1·q"}], puntos: [{x: v, y: ca.z, c: "#1f4e79", r: 6, n: fmt(v, 1) + " kPa", ...(v > .7 * q ? {dx: -9, a: "end"} : {})}]}))}
+  <p>A ${num(ca.z)} m, ${donde}, Δσ<sub>v</sub> = <b>${fmt(v, 1)} kPa</b>, el ${fmt(100 * v / q, 0)} % de la presión aplicada${ca.t === "Terraplén" ? ` (q = γ·H = ${fmt(q, 0)} kPa)` : ""}.</p>`;
+}
+```
+
+<small>Usa las ecuaciones (4.9), (4.10) y (4.12). Compara la faja con el círculo del mismo ancho: la faja influye a mucha más profundidad.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Mismas hipótesis elásticas. La faja y el terraplén se suponen de longitud indefinida.</li><li>El círculo solo se calcula bajo el centro, y el terraplén, simétrico y bajo el eje.</li></ul></details>
 ```
 :::
 

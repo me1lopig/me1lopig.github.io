@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1e5880210b0baaa5a4f72c110ef2d593.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-eddeaa1ab129dbe47d426ee1b5295f5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-1e5880210b0baaa5a4f72c110ef2d593.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3b6efcc77ec4da30657367d7f1542b8c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a876e8631f5d17e843f8383f626cce08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-3b6efcc77ec4da30657367d7f1542b8c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -343,6 +343,10 @@ window.Quarto = {
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://me1lopig.github.io/calculo-estructuras/apuntes/"> 
+<span class="menu-text">Cálculo de Estructuras</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/me1lopig/me1lopig.github.io/tree/main/MS"> <i class="bi bi-github" role="img" aria-label="Código fuente">
 </i> 
@@ -488,13 +492,38 @@ window.Quarto = {
 </div>
 <section id="cómo-usar-estos-apuntes" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-usar-estos-apuntes">Cómo usar estos apuntes</h2>
-<p>Los interactivos funcionan en el navegador y no hace falta instalar nada. El código se puede copiar con el botón de la esquina de cada bloque. Los ejemplos de Python usan <code>numpy</code>, <code>sympy</code> y <code>matplotlib</code>, y los de Julia no necesitan ningún paquete.</p>
+<p>Los interactivos funcionan en el navegador y no hace falta instalar nada. En cada uno puedes escribir los datos, con decimales si hace falta, o mover los deslizadores. Si un valor no es posible, te avisa. Con los botones puedes volver a los datos iniciales, copiar un enlace que los conserva o descargar el gráfico y los resultados. Las figuras se amplían al pulsarlas. El código se puede copiar con el botón de la esquina de cada bloque. Los ejemplos de Python usan <code>numpy</code>, <code>sympy</code> y <code>matplotlib</code>, y los de Julia no necesitan ningún paquete.</p>
 <p><strong>Notación y unidades.</strong> Pesos específicos en kN/m³, con <span class="math inline">\(\gamma_w = 9{,}81\)</span> kN/m³. En los ensayos, masas en g y volúmenes en cm³, de modo que 1 g de agua ocupa 1 cm³. En las fórmulas, la humedad <span class="math inline">\(w\)</span>, la porosidad <span class="math inline">\(n\)</span>, el grado de saturación <span class="math inline">\(S_r\)</span> y la densidad relativa <span class="math inline">\(D_r\)</span> van <strong>en tanto por uno</strong>; en el texto se suelen dar en porcentaje.</p>
 
 
 </section>
 
 </main> <!-- /main -->
+<script>
+// Figuras ampliables: botón en el pie y pulsación sobre la imagen. Se abre a tamaño legible, con desplazamiento.
+document.addEventListener("DOMContentLoaded", () => {
+  const figuras = document.querySelectorAll("main figure img");
+  if (!figuras.length) return;
+  const d = document.createElement("dialog");
+  d.className = "visor-figura";
+  d.innerHTML = '<div class="barra"><button type="button" class="btn btn-sm btn-primary">Cerrar</button></div><div class="hoja" tabindex="0"></div><p></p>';
+  document.body.append(d);
+  const img = new Image(), pie = d.querySelector("p");
+  d.querySelector(".hoja").append(img);
+  d.querySelector("button").onclick = () => d.close();
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  figuras.forEach((f) => {
+    const caption = f.closest("figure").querySelector("figcaption");
+    const texto = caption ? caption.textContent.trim() : f.alt;
+    const abrir = () => { img.src = f.currentSrc || f.src; img.alt = f.alt; pie.textContent = texto; d.setAttribute("aria-label", texto); d.showModal(); d.querySelector(".hoja").scrollTo(0, 0); };
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "boton-ampliar"; b.textContent = "Ampliar figura";
+    b.setAttribute("aria-label", "Ampliar: " + texto);
+    b.onclick = abrir; f.onclick = abrir; f.style.cursor = "zoom-in";
+    (caption || f.parentElement).append(" ", b);
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

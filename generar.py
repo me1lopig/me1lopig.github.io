@@ -5,7 +5,7 @@ repos.json es la única fuente de datos. Este script escribe:
 
 - index.html   directorio de repositorios (fichas, recuentos, filtros y sitios)
 - 404.html     página de error
-- sitemap.xml  todas las páginas index.html del repositorio
+- sitemap.xml  todas las páginas index.html del repositorio y los temas de APUNTES_CON_TEMAS
 
 Uso:
     python3 generar.py               # regenera los tres ficheros
@@ -468,12 +468,18 @@ def generar_sitemap(rutas: list[tuple[str, str]]) -> str:
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
 
 
+# Webs de apuntes cuyas páginas interiores también van en el sitemap
+APUNTES_CON_TEMAS = ("MS",)
+
+
 def rutas_sitemap(raiz: Path = RAIZ) -> list[tuple[str, str]]:
     salida = []
     for p in paginas(raiz):
         carpeta = p.parent.relative_to(raiz).as_posix()
         ruta = "" if carpeta == "." else carpeta + "/"
         salida.append((ruta, ultima_modificacion(p)))
+        if carpeta in APUNTES_CON_TEMAS:
+            salida += [(ruta + t.name, ultima_modificacion(t)) for t in sorted(p.parent.glob("*.html")) if t.name != "index.html"]
     return salida
 
 

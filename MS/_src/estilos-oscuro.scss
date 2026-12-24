@@ -59,3 +59,10 @@ details.resolucion summary { color: #6ea8e0; }
 .interactivo svg, .ejercicio svg { background: #fff; border-radius: 8px; }
 .figura > p:last-child { color: #93a8bd; }
 .figura svg { background: #fff; border-radius: 8px; }
+.campo input[type="text"], .campo select { background: #0f1720; color: #dde3ea; border-color: #5a6d80; }
+.campo input[type="range"] { accent-color: #6ea8e0; }
+.error-campo, .tabla-datos .quitar { color: #f3a59b; }
+.aviso-panel.mal { background: #4a201b; color: #ffd9d3; }
+.interactivo .hipotesis summary { color: #6ea8e0; }
+.boton-ampliar { color: #8cbcec; }
+.interactivo .panel-controles .btn { background: #1b2632; color: #8cbcec; border-color: #5a6d80; &:hover { background: #26364a; color: #b5d5f5; } }

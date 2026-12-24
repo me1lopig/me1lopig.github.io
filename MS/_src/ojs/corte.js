@@ -18,6 +18,18 @@ export function ajusteCorte(pts) {
   const r2 = 1 - pts.reduce((a, p) => a + (p[1] - c - m * p[0]) ** 2, 0) / pts.reduce((a, p) => a + (p[1] - my) ** 2, 0);
   return { c, m, fi: Math.atan(m) / rad, r2 };
 }
+// Corte directo con datos propios. Si la recta da c < 0, se repite el ajuste obligando a pasar por el origen
+export function corteDirecto(pts) {
+  const r = ajusteCorte(pts); if (r.c >= 0) return { ...r, forzada: false };
+  const m = pts.reduce((a, p) => a + p[0] * p[1], 0) / pts.reduce((a, p) => a + p[0] ** 2, 0), my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  return { c: 0, m, fi: Math.atan(m) / rad, r2: 1 - pts.reduce((a, p) => a + (p[1] - m * p[0]) ** 2, 0) / pts.reduce((a, p) => a + (p[1] - my) ** 2, 0), cLibre: r.c, forzada: true };
+}
+// Ensayo UU en suelo saturado (B = 1), con c′ = 0. s0: tensión efectiva inicial de la muestra; celulas: presiones σ3.
+// Todas las probetas rompen con las mismas tensiones efectivas: la presión de célula solo cambia u
+export function ensayoUU(s0, fi, A, celulas) {
+  const t = triaxialCU(s0, 0, fi, A);
+  return { cu: t.cu, s3e: t.s3e, s1e: t.s1e, probetas: celulas.map((s3) => ({ s3, s1: s3 + t.q, u: s3 - t.s3e })) };
+}
 // c y φ a partir de dos círculos en rotura: senφ = (R2 − R1)/(C2 − C1)
 export function dosCirculos([s3a, s1a], [s3b, s1b]) {
   const Ca = (s1a + s3a) / 2, Ra = (s1a - s3a) / 2, Cb = (s1b + s3b) / 2, Rb = (s1b - s3b) / 2;

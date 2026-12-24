@@ -14,6 +14,14 @@ export function parabola(pts) {
   const [a, b, c] = M.map((f, i) => f[3] / f[i]), u = -b / (2 * c);
   return { x: x0 + u, y: a + b * u + c * u * u, f: (x) => a + b * (x - x0) + c * (x - x0) ** 2, concava: c < 0 };
 }
+// Ensayo Proctor con datos propios [{w (%), gd}]: óptimo, saturación de cada punto y fiabilidad del ajuste
+export function analizaProctor(filas, G) {
+  const pts = filas.map((f) => [f.w, f.gd]).sort((a, b) => a[0] - b[0]);
+  if (new Set(pts.map((p) => p[0])).size < 3) return { pts, error: "Hacen falta tres humedades distintas." };
+  const p = parabola(pts), Srs = pts.map(([w, gd]) => saturacion(w / 100, gd, G)), imposibles = Srs.filter((s) => s > 1 || s < 0).length;
+  if (!p.concava) return { pts, Srs, imposibles, error: "Los puntos no forman un máximo: la curva no baja a los dos lados. Revisa los datos o ensaya más humedades." };
+  return { pts, Srs, imposibles, w: p.x, gd: p.y, f: p.f, Sr: saturacion(p.x / 100, p.y, G), dentro: p.x > pts[0][0] && p.x < pts.at(-1)[0] };
+}
 // Suelos de ejemplo: pares [w %, γd] de los ensayos normal (PN) y modificado (PM)
 export const SUELOS_PROCTOR = {
   "Arena limosa": { G: 2.67, PN: [[7, 18.2], [9, 18.9], [11, 19.2], [13, 18.8], [15, 17.9]], PM: [[5, 19.5], [7, 20.4], [8.5, 20.6], [10, 20.3], [12, 19.2]] },
@@ -36,6 +44,9 @@ export function ejercicioProctor(rng = Math.random) {
   return { G, V, filas, wopt: p.x, gdmax: p.y, Sr: saturacion(p.x / 100, p.y, G), f: p.f };
 }
 export function ejercicioArena(rng = Math.random) {
+  for (;;) { const d = sorteoArena(rng); if (Math.abs(d.gc - d.exige) >= 0.1) return d; }      // sin casos en los que el redondeo contradiga el resultado
+}
+function sorteoArena(rng) {
   const wopt = entre(rng, 8, 14, 0.5), gdmax = red(gdSaturacion(wopt / 100, 2.70, 0.82), 1), da = entre(rng, 1.40, 1.50, 0.01), exige = entre(rng, 0, 1, 1) ? 95 : 100;
   const V = entre(rng, 1800, 2400, 10), gc = entre(rng, 0.93, 1.02, 0.005), w = red(wopt + entre(rng, -2, 0.7, 0.1), 1);
   const Ma = Math.round(V * da), Md = Math.round(gc * gdmax / GW * V), M = Math.round(Md * (1 + w / 100));

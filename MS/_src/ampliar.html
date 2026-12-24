@@ -1,0 +1,25 @@
+<script>
+// Figuras ampliables: botón en el pie y pulsación sobre la imagen. Se abre a tamaño legible, con desplazamiento.
+document.addEventListener("DOMContentLoaded", () => {
+  const figuras = document.querySelectorAll("main figure img");
+  if (!figuras.length) return;
+  const d = document.createElement("dialog");
+  d.className = "visor-figura";
+  d.innerHTML = '<div class="barra"><button type="button" class="btn btn-sm btn-primary">Cerrar</button></div><div class="hoja" tabindex="0"></div><p></p>';
+  document.body.append(d);
+  const img = new Image(), pie = d.querySelector("p");
+  d.querySelector(".hoja").append(img);
+  d.querySelector("button").onclick = () => d.close();
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  figuras.forEach((f) => {
+    const caption = f.closest("figure").querySelector("figcaption");
+    const texto = caption ? caption.textContent.trim() : f.alt;
+    const abrir = () => { img.src = f.currentSrc || f.src; img.alt = f.alt; pie.textContent = texto; d.setAttribute("aria-label", texto); d.showModal(); d.querySelector(".hoja").scrollTo(0, 0); };
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "boton-ampliar"; b.textContent = "Ampliar figura";
+    b.setAttribute("aria-label", "Ampliar: " + texto);
+    b.onclick = abrir; f.onclick = abrir; f.style.cursor = "zoom-in";
+    (caption || f.parentElement).append(" ", b);
+  });
+});
+</script>
