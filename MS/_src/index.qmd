@@ -4,7 +4,7 @@ subtitle: "Apuntes interactivos"
 toc: false
 ---
 
-Apuntes de Mecánica de Suelos convertidos en una web de estudio. Parten de las diapositivas de la asignatura y las completan con texto, figuras nuevas y material de fuentes de referencia (ver la [bibliografía](bibliografia.qmd)). Cada tema incluye:
+Apuntes de Mecánica de Suelos, con figuras y material de fuentes de referencia (ver la [bibliografía](bibliografia.qmd)). Cada tema incluye:
 
 - **Desarrollos paso a paso**, con las deducciones largas plegadas para no perder el hilo.
 - **Gráficos interactivos** en los que cambias los datos del suelo y ves el resultado al momento.
@@ -25,6 +25,6 @@ Apuntes de Mecánica de Suelos convertidos en una web de estudio. Parten de las 
 
 ## Cómo usar estos apuntes
 
-Los interactivos funcionan en el navegador y no hace falta instalar nada. El código se puede copiar con el botón de la esquina de cada bloque. Los ejemplos de Python usan `numpy`, `sympy` y `matplotlib`, y los de Julia no necesitan ningún paquete.
+Los interactivos funcionan en el navegador y no hace falta instalar nada. En cada uno puedes escribir los datos, con decimales si hace falta, o mover los deslizadores. Si un valor no es posible, te avisa. Con los botones puedes volver a los datos iniciales, copiar un enlace que los conserva o descargar el gráfico y los resultados. Las figuras se amplían al pulsarlas. El código se puede copiar con el botón de la esquina de cada bloque. Los ejemplos de Python usan `numpy`, `sympy` y `matplotlib`, y los de Julia no necesitan ningún paquete.
 
 **Notación y unidades.** Pesos específicos en kN/m³, con $\gamma_w = 9{,}81$ kN/m³. En los ensayos, masas en g y volúmenes en cm³, de modo que 1 g de agua ocupa 1 cm³. En las fórmulas, la humedad $w$, la porosidad $n$, el grado de saturación $S_r$ y la densidad relativa $D_r$ van **en tanto por uno**; en el texto se suelen dar en porcentaje.

@@ -17,6 +17,8 @@ Fuentes de la web, hechas con [Quarto](https://quarto.org). La web renderizada v
 | `ojs/compactacion.js`, `ojs/tensiones.js`, `ojs/consolidacion.js` | Cálculo de los temas 3, 4 y 5 |
 | `ojs/filtracion.js`, `ojs/dibujos6.js` | Cálculo y dibujos del tema 6, con la solución exacta de la tablestaca |
 | `ojs/grafico.js` | Gráfico de líneas de los temas 3 a 5 |
+| `ojs/controles.js` | Panel de los interactivos: validación, decimales, restablecer, enlace con datos y descargas |
+| `ampliar.html` | Visor para ampliar las figuras (se incluye en todas las páginas) |
 | `ojs/comun.js` | Test, plegables y botones (igual que en ERM) |
 | `CORRECCIONES.md` | Cambios respecto a las diapositivas originales (ninguna página lo enlaza) |
 | `julia/*.jl`, `julia/salidas/` | Scripts de Julia y su salida real |
@@ -32,6 +34,12 @@ python3 generar.py --comprobar && python3 -m pytest -q tests
 ```
 
 Hacen falta `quarto`, `node`, `julia` y Python 3 con `jupyter`, `numpy`, `sympy` y `matplotlib`.
+
+## Añadir o cambiar un interactivo
+
+- Los controles se crean con `panel("t7-mohr", {campo: rango([mín, máx], {step, value, label, si})}, {validar})`. El identificador forma parte de los enlaces copiados: no conviene cambiarlo, ni tampoco el nombre de los campos o el orden de las opciones.
+- El valor solo cambia si todos los datos son válidos. `validar` sirve para condiciones entre varios campos y devuelve el aviso, o `null`.
+- Cada interactivo termina con un plegable «Hipótesis y límites», y cada figura lleva su `fig-alt`.
 
 ## Plan de temas
 

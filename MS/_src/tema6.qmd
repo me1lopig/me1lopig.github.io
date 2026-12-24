@@ -9,8 +9,9 @@ jupyter: python3
 //| echo: false
 //| output: false
 import {fmt, tx} from "./ojs/suelos.js"
-import {equivalente, gradienteCritico, red, bloque, columna, ejercicioPermeametro, ejercicioEstratos, ejercicioFondo, ejercicioRed} from "./ojs/filtracion.js"
-import {svgRed, svgColumna, svgFondo} from "./ojs/dibujos6.js"
+import {presaSeccion, equivalente, gradienteCritico, red, bloque, columna, ejercicioPermeametro, ejercicioEstratos, ejercicioFondo, ejercicioRed} from "./ojs/filtracion.js"
+import {svgRed, svgColumna, svgFondo, svgPresa} from "./ojs/dibujos6.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 // número en notación científica, para texto y para fórmulas
 cien = (x, d = 1) => { const e = Math.floor(Math.log10(x) + 1e-9), s = [..."⁰¹²³⁴⁵⁶⁷⁸⁹"]; return `${fmt(x / 10 ** e, d)}·10${e < 0 ? "⁻" : ""}${[...String(Math.abs(e))].map((c) => s[c]).join("")}`; }
@@ -48,7 +49,7 @@ $$
 
 El término de velocidad de Bernoulli, $v^2/2g$, se desprecia porque el agua se mueve muy despacio. $h$ es la cota a la que sube el agua en un **piezómetro** (figura 6.1). Si $h$ es igual en todos los puntos, no hay movimiento.
 
-![Figura 6.1. Pérdida de carga entre dos piezómetros. La diferencia de niveles Δh es la carga que el agua gasta en ir de A a B.](figuras/t6/fig-6-1-darcy.svg){.figura-original fig-align="center" width="80%"}
+![Figura 6.1. Pérdida de carga entre dos piezómetros. La diferencia de niveles Δh es la carga que el agua gasta en ir de A a B.](figuras/t6/fig-6-1-darcy.svg){.figura-original fig-alt="Tubo inclinado con suelo y dos piezómetros, A y B. El nivel baja Δh de uno a otro a lo largo de la longitud L. En A se indican la cota z y la altura de presión." fig-align="center" width="80%"}
 
 ### Ascenso capilar
 
@@ -109,7 +110,7 @@ Los granos finos son los que mandan, porque rellenan los huecos. Un pequeño aum
 
 Se hace pasar agua por una muestra saturada (UNE-EN ISO 17892-11; antes, UNE 103403). Hay dos montajes (figura 6.2).
 
-![Figura 6.2. Permeámetros de carga constante y de carga variable.](figuras/t6/fig-6-2-permeametros.svg){.figura-original fig-align="center" width="96%"}
+![Figura 6.2. Permeámetros de carga constante y de carga variable.](figuras/t6/fig-6-2-permeametros.svg){.figura-original fig-alt="Carga constante: el nivel se mantiene y se recoge un volumen V en un tiempo t. Carga variable: el nivel de un tubo fino baja de h1 a h2." fig-align="center" width="96%"}
 
 **Carga constante.** Se mantiene la diferencia de niveles $\Delta h$ y se recoge un volumen $V$ en un tiempo $t$. Es adecuado para suelos permeables, en los que el volumen se mide bien:
 
@@ -175,7 +176,7 @@ $$
 
 Los suelos se depositan en capas. Para varias capas de espesor $d_i$ y permeabilidad $k_i$ hay dos casos extremos (figura 6.3):
 
-![Figura 6.3. Flujo paralelo y perpendicular a las capas.](figuras/t6/fig-6-3-estratos.svg){.figura-original fig-align="center" width="95%"}
+![Figura 6.3. Flujo paralelo y perpendicular a las capas.](figuras/t6/fig-6-3-estratos.svg){.figura-original fig-alt="Tres capas con flechas. En paralelo a las capas pasa más agua por la más permeable. En perpendicular, el agua las atraviesa todas y manda la menos permeable." fig-align="center" width="95%"}
 
 ::: {.ec-clave}
 **Paralelo.** El gradiente es el mismo en todas las capas y se suman los caudales:
@@ -198,14 +199,14 @@ Interactivo 1 · Permeabilidad equivalente
 
 ```{ojs}
 //| echo: false
-viewof es = Inputs.form({
-  d1: Inputs.range([0.5, 10], {step: 0.5, value: 3, label: "d₁ (m)"}),
-  e1: Inputs.range([-9, -2], {step: 0.5, value: -4, label: "log k₁"}),
-  d2: Inputs.range([0.1, 10], {step: 0.1, value: 0.2, label: "d₂ (m)"}),
-  e2: Inputs.range([-10, -2], {step: 0.5, value: -9, label: "log k₂"}),
-  d3: Inputs.range([0.5, 10], {step: 0.5, value: 4, label: "d₃ (m)"}),
-  e3: Inputs.range([-9, -2], {step: 0.5, value: -4.5, label: "log k₃"})
-})
+viewof es = panel("t6-estratos", {
+  d1: rango([0.5, 10], {step: 0.5, value: 3, label: "d₁ (m)"}),
+  e1: rango([-9, -2], {step: 0.5, value: -4, label: "log k₁"}),
+  d2: rango([0.1, 10], {step: 0.1, value: 0.2, label: "d₂ (m)"}),
+  e2: rango([-10, -2], {step: 0.5, value: -9, label: "log k₂"}),
+  d3: rango([0.5, 10], {step: 0.5, value: 4, label: "d₃ (m)"}),
+  e3: rango([-9, -2], {step: 0.5, value: -4.5, label: "log k₃"})
+}, {sinGrafico: true})
 ```
 
 ```{ojs}
@@ -219,6 +220,10 @@ viewof es = Inputs.form({
 ```
 
 <small>Los deslizadores de permeabilidad dan el exponente: −4 es 10⁻⁴ m/s. La capa 2 empieza siendo una arcilla de solo 20 cm.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Capas horizontales, continuas e isótropas, con flujo solo paralelo o solo perpendicular.</li></ul></details>
+```
 :::
 
 ## 6.5 Redes de flujo
@@ -247,7 +252,7 @@ Con $k_x = k_z$ constante se simplifica y queda la ecuación de Laplace.
 
 Su solución son dos familias de curvas que se cortan en **ángulo recto** (figura 6.4): las **líneas de corriente**, que sigue el agua, y las **equipotenciales**, en las que $h$ es constante.
 
-![Figura 6.4. Red de flujo bajo una tablestaca hincada hasta la mitad del estrato permeable.](figuras/t6/fig-6-4-red.svg){.figura-original fig-align="center" width="95%"}
+![Figura 6.4. Red de flujo bajo una tablestaca hincada hasta la mitad del estrato permeable.](figuras/t6/fig-6-4-red.svg){.figura-original fig-alt="Tablestaca hincada hasta la mitad de un estrato permeable, con más agua a un lado. Las líneas de corriente rodean el pie y las equipotenciales las cortan en ángulo recto." fig-align="center" width="95%"}
 
 ### Cómo se dibuja a mano
 
@@ -291,13 +296,13 @@ Interactivo 2 · Red de flujo bajo una tablestaca
 
 ```{ojs}
 //| echo: false
-viewof re = Inputs.form({
-  H: Inputs.range([0.5, 12], {step: 0.5, value: 5, label: "H (m)"}),
-  T: Inputs.range([5, 30], {step: 1, value: 12, label: "T (m)"}),
-  r: Inputs.range([0.1, 0.95], {step: 0.05, value: 0.35, label: "s/T"}),
-  e: Inputs.range([-8, -3], {step: 0.5, value: -5, label: "log k"}),
-  gs: Inputs.range([18, 22], {step: 0.5, value: 20, label: "γsat (kN/m³)"}),
-  nd: Inputs.range([6, 20], {step: 2, value: 10, label: "Saltos"})
+viewof re = panel("t6-red", {
+  H: rango([0.5, 12], {step: 0.5, value: 5, label: "H (m)"}),
+  T: rango([5, 30], {step: 1, value: 12, label: "T (m)"}),
+  r: rango([0.1, 0.95], {step: 0.05, value: 0.35, label: "s/T"}),
+  e: rango([-8, -3], {step: 0.5, value: -5, label: "log k"}),
+  gs: rango([18, 22], {step: 0.5, value: 20, label: "γsat (kN/m³)"}),
+  nd: rango([6, 20], {step: 2, value: 10, entero: true, label: "Saltos de la red"})
 })
 ```
 
@@ -313,6 +318,10 @@ viewof re = Inputs.form({
 ```
 
 <small>Azul: líneas de corriente. Rojo: equipotenciales. Al aumentar la hinca, el gradiente de salida baja mucho y el caudal, poco: solo se corta de verdad cuando la pantalla llega a la base impermeable.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Una sola tablestaca, con el terreno a la misma cota a los dos lados, suelo homogéneo e isótropo y régimen permanente.</li><li>No vale para excavaciones entre dos pantallas próximas, en las que el gradiente de salida es mayor.</li></ul></details>
+```
 :::
 
 ### Solución numérica
@@ -386,7 +395,7 @@ $$
 $$
 :::
 
-![Figura 6.5. El mismo suelo, con la misma tensión total en la base, en tres situaciones.](figuras/t6/fig-6-5-columnas.svg){.figura-original fig-align="center" width="95%"}
+![Figura 6.5. El mismo suelo, con la misma tensión total en la base, en tres situaciones.](figuras/t6/fig-6-5-columnas.svg){.figura-original fig-alt="Tres columnas de suelo con un tubo piezométrico: sin flujo, el nivel del tubo iguala al del agua; con flujo descendente queda por debajo, y con ascendente, por encima." fig-align="center" width="95%"}
 
 La tensión **total** es la misma en los tres casos. Lo que cambia es la presión del agua, y con ella la efectiva.
 
@@ -409,11 +418,11 @@ Interactivo 3 · Flujo vertical y tensión efectiva
 
 ```{ojs}
 //| echo: false
-viewof cu = Inputs.form({
-  i: Inputs.range([-1.5, 1.2], {step: 0.05, value: 0.5, label: "i"}),
-  L: Inputs.range([1, 8], {step: 0.5, value: 4, label: "L (m)"}),
-  hw: Inputs.range([0, 4], {step: 0.5, value: 1, label: "Agua (m)"}),
-  gs: Inputs.range([17, 22], {step: 0.5, value: 20, label: "γsat (kN/m³)"})
+viewof cu = panel("t6-columna", {
+  i: rango([-1.5, 1.2], {step: 0.05, value: 0.5, label: "i"}),
+  L: rango([1, 8], {step: 0.5, value: 4, label: "L (m)"}),
+  hw: rango([0, 4], {step: 0.5, value: 1, label: "Agua (m)"}),
+  gs: rango([17, 22], {step: 0.5, value: 20, label: "γsat (kN/m³)"})
 })
 ```
 
@@ -428,6 +437,10 @@ viewof cu = Inputs.form({
 ```
 
 <small>i positivo: el agua sube. Negativo: baja. El tubo azul es un piezómetro conectado a la base.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Flujo vertical y uniforme en un suelo homogéneo sin cohesión.</li></ul></details>
+```
 :::
 
 ### Sifonamiento junto a una pantalla
@@ -458,7 +471,7 @@ $$
 
 Como la rotura es **brusca** y depende de detalles difíciles de conocer, como una capa algo más permeable, se exigen márgenes amplios. El CTE DB SE-C (apartado 6.3.2.2.2) pide, en pantallas, que el gradiente real no supere el crítico dividido por **2**, es decir, $F \ge 2$. La ROM 0.5-05 admite un mínimo de 1,5 en la combinación casi permanente.
 
-![Figura 6.6. Dos formas de rotura del fondo de una excavación por efecto del agua.](figuras/t6/fig-6-6-roturas.svg){.figura-original fig-align="center" width="98%"}
+![Figura 6.6. Dos formas de rotura del fondo de una excavación por efecto del agua.](figuras/t6/fig-6-6-roturas.svg){.figura-original fig-alt="A la izquierda, el agua rodea una pantalla y levanta un bloque de altura s y ancho s/2. A la derecha, la presión de un acuífero confinado levanta el fondo de arcilla de una excavación." fig-align="center" width="98%"}
 
 ### Levantamiento del fondo por subpresión
 
@@ -485,18 +498,18 @@ Interactivo 4 · ¿Hasta dónde se puede excavar?
 
 ```{ojs}
 //| echo: false
-viewof fo = Inputs.form({
-  D: Inputs.range([5, 20], {step: 0.5, value: 10, label: "Arcilla (m)"}),
-  e: Inputs.range([0.5, 18], {step: 0.1, value: 4, label: "Fondo a (m)"}),
-  zw: Inputs.range([0, 8], {step: 0.5, value: 1, label: "Nivel a (m)"}),
-  gs: Inputs.range([17, 22], {step: 0.5, value: 19, label: "γsat (kN/m³)"})
-})
+viewof fo = panel("t6-fondo", {
+  D: rango([5, 20], {step: 0.5, value: 10, label: "Arcilla (m)"}),
+  e: rango([0.5, 18], {step: 0.1, value: 4, label: "Fondo a (m)"}),
+  zw: rango([0, 8], {step: 0.5, value: 1, label: "Nivel a (m)"}),
+  gs: rango([17, 22], {step: 0.5, value: 19, label: "γsat (kN/m³)"})
+}, {validar: (v) => v.e > v.D - 0.2 ? `El fondo tiene que quedar dentro de la arcilla: como mucho, a ${num(+(v.D - 0.2).toFixed(2))} m.` : v.zw > v.D ? "El nivel del acuífero no puede quedar por debajo de la base de la arcilla." : null})
 ```
 
 ```{ojs}
 //| echo: false
 {
-  const zw = Math.min(fo.zw, fo.D), e = Math.min(fo.e, fo.D - 0.2), u = 9.81 * (fo.D - zw), p = fo.gs * (fo.D - e), F = u > 0 ? p / u : Infinity, est = p < u ? 2 : 0.9 * p < u ? 1 : 0;
+  const zw = fo.zw, e = fo.e, u = 9.81 * (fo.D - zw), p = fo.gs * (fo.D - e), F = u > 0 ? p / u : Infinity, est = p < u ? 2 : 0.9 * p < u ? 1 : 0;
   const em = Math.max(0, fo.D - u / (0.9 * fo.gs));
   return html`${svgDesdeTexto(svgFondo(fo.D, e, zw, est))}
   <p><span class="fase fase-${["elastica", "elastoplastica", "colapso"][est]}">${["Cumple el criterio del CTE", "En equilibrio, pero no cumple el CTE", "El fondo se levanta"][est]}</span> Subpresión: ${fmt(u, 0)} kPa. Peso de la arcilla: ${fmt(p, 0)} kPa. ${Number.isFinite(F) ? html`F = <b>${fmt(F)}</b>.` : ""}</p>
@@ -505,6 +518,10 @@ viewof fo = Inputs.form({
 ```
 
 <small>«Nivel a» es la profundidad del nivel piezométrico del acuífero confinado. No se cuenta la resistencia de la arcilla en los bordes.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Arcilla impermeable y homogénea. No cuenta su resistencia en los bordes, lo que queda del lado de la seguridad.</li><li>No incluye sobrecargas ni acciones variables, que el CTE mayora con 1,5.</li></ul></details>
+```
 :::
 
 ### Cómo se evita
@@ -520,7 +537,7 @@ Un problema relacionado es la **tubificación** (*piping*): el agua arrastra gra
 
 En una presa homogénea el flujo es **no confinado**: su límite superior, la **línea de saturación**, no se conoce de antemano (figura 6.7). En ella la presión es nula, y si sale por el talud de aguas abajo puede erosionarlo.
 
-![Figura 6.7. Línea de saturación en una presa homogénea sobre una base impermeable.](figuras/t6/fig-6-7-presa.svg){.figura-original fig-align="center" width="95%"}
+![Figura 6.7. Línea de saturación en una presa homogénea sobre una base impermeable.](figuras/t6/fig-6-7-presa.svg){.figura-original fig-alt="Sección de una presa con agua a un lado. La línea de saturación arranca cerca de la orilla, baja por el interior y sale por el talud de aguas abajo, a lo largo de una longitud a." fig-align="center" width="95%"}
 
 Schaffernak y Van Iterson (1917) supusieron que el gradiente en cada vertical es la pendiente de la línea de saturación. Con un talud de aguas abajo $\alpha < 30^\circ$, el agua sale a lo largo de una longitud $a$:
 
@@ -535,6 +552,40 @@ $$
 :::
 
 $h$ es la altura del agua y $d$ la distancia horizontal desde el pie de aguas abajo hasta el punto de arranque. Según A. Casagrande, ese punto está en la superficie del embalse, a una distancia $0{,}3\,\Delta$ de la orilla, con $\Delta$ la proyección horizontal del talud mojado. Por eso el primer tramo de la curva se corrige a mano, para que arranque en la orilla y perpendicular al talud.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 5 · Línea de saturación en una presa
+:::
+
+```{ojs}
+//| echo: false
+viewof ps = panel("t6-presa", {
+  H: rango([5, 60], {step: 1, value: 20, label: "Altura de la presa (m)"}),
+  b: rango([3, 15], {step: 0.5, value: 6, label: "Coronación (m)"}),
+  m: rango([1.5, 5], {step: 0.1, value: 2.5, label: "Talud aguas arriba 1:m"}),
+  n: rango([1.8, 5], {step: 0.1, value: 2, label: "Talud aguas abajo 1:n"}),
+  h: rango([1, 59], {step: 0.5, value: 17, label: "Altura del agua h (m)"}),
+  e: rango([-10, -5], {step: 0.5, value: -7, label: "log k (k en m/s)"})
+}, {validar: (v) => v.h > v.H - 0.5 ? `El agua tiene que quedar al menos 0,5 m por debajo de la coronación: h ≤ ${num(+(v.H - 0.5).toFixed(2))} m.` : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const p = presaSeccion(ps), q = 10 ** ps.e * p.f;
+  return html`${svgDesdeTexto(svgPresa(p, ps))}
+  <p>Talud de aguas abajo: α = ${fmt(p.al, 1)}°. El agua sale por los últimos <b>a = ${fmt(p.a, 1)} m</b> del talud, hasta una altura de ${fmt(p.ya, 1)} m sobre la base.</p>
+  <p>Caudal de filtración: <b>${cien(q)} m³/s por metro</b> de presa, es decir, ${fmt(q * 86400 * 1000, q * 86400 * 1000 < 10 ? 1 : 0)} litros al día.</p>`;
+}
+```
+
+<small>Azul: línea de saturación con (6.23) y (6.24); en trazos, el enlace con la orilla, que se corrige a mano. Rojo: tramo del talud por el que sale el agua. Tiende el talud de aguas abajo y observa que el agua sigue saliendo por él: por eso hace falta un dren.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Presa homogénea e isótropa sobre base impermeable, sin núcleo ni drenes y sin agua aguas abajo.</li><li>Método aproximado de Schaffernak y Van Iterson, para taludes de aguas abajo de menos de 30°: por eso n empieza en 1,8.</li><li>No comprueba la estabilidad de los taludes.</li></ul></details>
+```
+:::
 
 Para taludes más inclinados hay otras expresiones. Lo importante es la solución de proyecto: un **dren** de pie o de chimenea que recoja el agua **antes** de que llegue al talud.
 

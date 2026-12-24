@@ -34,7 +34,8 @@ export function svgCarta(LL, IP, simbolo) {
 }
 
 // Círculos de Mohr: [{s1, s3, color, trazo, rotulo}], envolvente (c, fi) y plano opcional
-export function svgMohr(circulos, c, fi, plano) {
+// cu: si se da, añade la envolvente horizontal en tensiones totales
+export function svgMohr(circulos, c, fi, plano, cu) {
   const max = Math.max(...circulos.map((k) => k.s1), 50) * 1.12, min = Math.min(0, ...circulos.map((k) => k.s3)) * 1.1;
   const tmax = Math.max(...circulos.map((k) => (k.s1 - k.s3) / 2), c) * 1.35;
   const e = Math.min(520 / (max - min), 230 / tmax), ox = 45 - min * e, X = (s) => ox + s * e, Y = (t) => 265 - t * e;
@@ -45,6 +46,7 @@ export function svgMohr(circulos, c, fi, plano) {
   g += `<path d="M${ox},25 V265 M40,265 H585" stroke="${TI}" stroke-width="1.4" fill="none"/>`;
   const sf = Math.min(540 / e + min, fi > 0 ? (238 / e - c) / Math.tan(fi * Math.PI / 180) : Infinity);
   g += `<line x1="${X(0)}" y1="${Y(c)}" x2="${X(sf)}" y2="${Y(coulomb(sf, c, fi))}" stroke="${TI}" stroke-width="2"/>`;
+  if (cu != null) g += `<path d="M${X(0)},${Y(cu)} H${X(max)}" stroke="${AZ}" stroke-width="2"/><text x="${X(max) - 4}" y="${Y(cu) - 7}" text-anchor="end" fill="${AZ}" font-weight="600">cᵤ = ${fmt(cu, 0)} kPa, φᵤ = 0</text>`;
   for (const k of circulos) { const r = (k.s1 - k.s3) / 2 * e; g += `<path d="M${X(k.s3)},265 A${r},${r} 0 0 1 ${X(k.s1)},265" fill="${k.relleno ?? "none"}" stroke="${k.color}" stroke-width="2.4" ${k.trazo ? 'stroke-dasharray="6 4"' : ""}/>`; }
   if (plano != null) { const k = circulos[0], p = enPlano(k.s1, k.s3, plano); g += `<line x1="${X((k.s1 + k.s3) / 2)}" y1="265" x2="${X(p.s)}" y2="${Y(p.t)}" stroke="#66717b" stroke-dasharray="4 3"/><circle cx="${X(p.s)}" cy="${Y(p.t)}" r="5" fill="${RO}"/>`; }
   return cab(600, 305, "Círculos de Mohr y envolvente de rotura") + g + `<text x="585" y="302" text-anchor="end">tensión normal (kPa)</text><text x="${ox + 8}" y="22">τ (kPa)</text></svg>`;

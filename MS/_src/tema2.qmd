@@ -11,6 +11,7 @@ jupyter: python3
 import {fmt, tx} from "./ojs/suelos.js"
 import {tamano, coeficientes, lineaA, carta, NOMBRES, sucs, aashto, consistencia, actividad, SUELOS, ejercicioSucs, ejercicioTamizado, ejercicioConsistencia} from "./ojs/clasificacion.js"
 import {svgCurva, svgCarta} from "./ojs/dibujos2.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ```
 
@@ -27,7 +28,7 @@ El **análisis granulométrico** determina qué proporción del suelo, en peso, 
 - **Tamizado**, para las partículas gruesas. El suelo seco pasa por una serie de tamices de malla cada vez más fina y se pesa lo que retiene cada uno.
 - **Sedimentación**, para las finas, que pasan por el tamiz más pequeño. Se mide con un densímetro cómo se aclara una suspensión de suelo en agua.
 
-![Figura 2.1. Los dos ensayos granulométricos.](figuras/t2/fig-2-1-ensayos.svg){.figura-original fig-align="center" width="88%"}
+![Figura 2.1. Los dos ensayos granulométricos.](figuras/t2/fig-2-1-ensayos.svg){.figura-original fig-alt="A la izquierda, serie de tamices de 20 a 0,08 mm con bandeja. A la derecha, probeta con partículas en suspensión y un densímetro que mide a la profundidad L." fig-align="center" width="88%"}
 
 ### Sedimentación: la ley de Stokes
 
@@ -57,7 +58,7 @@ Con $v = L/t$ se despeja $D$. Las partículas de arcilla no son esferas sino lá
 
 Los resultados se dibujan como **porcentaje que pasa** frente al tamaño, este en escala logarítmica (figura 2.2). Cuanto más vertical es la curva, más parecidos son los granos.
 
-![Figura 2.2. Tres tipos de curva granulométrica.](figuras/t2/fig-2-2-curvas.svg){.figura-original fig-align="center" width="85%"}
+![Figura 2.2. Tres tipos de curva granulométrica.](figuras/t2/fig-2-2-curvas.svg){.figura-original fig-alt="Porcentaje que pasa frente al tamaño: la curva uniforme es casi vertical, la bien graduada sube de forma gradual y la discontinua tiene un tramo horizontal intermedio." fig-align="center" width="85%"}
 
 De la curva se leen los tamaños $D_{10}$, $D_{30}$ y $D_{60}$, por los que pasa el 10, el 30 y el 60 % del suelo. $D_{10}$ se llama **diámetro eficaz**. Con ellos se calculan los coeficientes de **uniformidad** y de **curvatura**:
 
@@ -88,13 +89,13 @@ Interactivo 1 · Lectura de la curva granulométrica
 
 ```{ojs}
 //| echo: false
-viewof su = Inputs.select(Object.keys(SUELOS), {label: "Suelo"})
+viewof su = panel("t2-curva", {s: lista(Object.keys(SUELOS), {label: "Suelo"})})
 ```
 
 ```{ojs}
 //| echo: false
 {
-  const c = SUELOS[su].curva, D = [10, 30, 60].map((p) => tamano(c, p));
+  const c = SUELOS[su.s].curva, D = [10, 30, 60].map((p) => tamano(c, p));
   const cab = svgDesdeTexto(svgCurva(c, [[10, D[0]], [30, D[1]], [60, D[2]]]));
   if (!D[0]) return html`${cab}<p>D<sub>10</sub> no se puede leer: más del 10 % del suelo es más fino que el menor tamaño medido. En un suelo fino, C<sub>u</sub> y C<sub>c</sub> no se usan y manda la <b>plasticidad</b>.</p>`;
   const k = coeficientes(...D), buena = k.Cc >= 1 && k.Cc <= 3;
@@ -103,6 +104,10 @@ viewof su = Inputs.select(Object.keys(SUELOS), {label: "Suelo"})
   p.querySelector("span").innerHTML = txt;
   return html`${cab}${p}`;
 }
+```
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Son cuatro suelos de ejemplo. Entre dos tamices se interpola en escala logarítmica.</li></ul></details>
 ```
 :::
 
@@ -156,7 +161,7 @@ La primera, la tercera y la cuarta evitan que el suelo sea **arrastrado** a trav
 
 La granulometría no basta para describir un suelo fino, porque su comportamiento depende del agua. Según su humedad, pasa por cuatro **estados de consistencia**. Las humedades que los separan son los **límites de Atterberg** (figura 2.3), llamados así por el científico sueco Albert Atterberg (1846-1916).
 
-![Figura 2.3. Estados de consistencia. Por debajo del límite de retracción, el suelo pierde agua sin perder volumen.](figuras/t2/fig-2-3-consistencia.svg){.figura-original fig-align="center" width="85%"}
+![Figura 2.3. Estados de consistencia. Por debajo del límite de retracción, el suelo pierde agua sin perder volumen.](figuras/t2/fig-2-3-consistencia.svg){.figura-original fig-alt="Volumen frente a humedad: constante en estado sólido hasta el límite de retracción y creciente en los estados semisólido, plástico y líquido, separados por LP y LL. IP es la distancia entre LP y LL." fig-align="center" width="85%"}
 
 Los límites líquido y plástico se miden sobre la fracción de suelo que pasa por el tamiz de 0,4 mm, amasada (UNE-EN ISO 17892-12):
 
@@ -164,7 +169,7 @@ Los límites líquido y plástico se miden sobre la fracción de suelo que pasa 
 - **Límite plástico, LP.** Humedad con la que un cilindro de suelo de 3 mm de diámetro, rodado a mano, empieza a agrietarse.
 - **Límite de retracción, LR (UNE 103108).** Humedad por debajo de la cual el suelo ya no pierde volumen al secarse.
 
-![Figura 2.4. Ensayos de límite líquido y límite plástico.](figuras/t2/fig-2-4-limites.svg){.figura-original fig-align="center" width="85%"}
+![Figura 2.4. Ensayos de límite líquido y límite plástico.](figuras/t2/fig-2-4-limites.svg){.figura-original fig-alt="A la izquierda, cuchara de Casagrande con la ranura en el suelo y 10 mm de caída. A la derecha, rodillos de suelo de 3 mm que se agrietan sobre una placa." fig-align="center" width="85%"}
 
 ### Índices
 
@@ -247,7 +252,7 @@ $$
 
 La vertical $LL = 50$ separa la plasticidad baja (**L**) de la alta (**H**). La línea U, $IP = 0{,}9\,(LL-8)$, marca el límite superior habitual: un punto por encima de ella suele indicar un error de ensayo.
 
-![Figura 2.5. Carta de plasticidad de Casagrande.](figuras/t2/fig-2-5-casagrande.svg){.figura-original fig-align="center" width="78%"}
+![Figura 2.5. Carta de plasticidad de Casagrande.](figuras/t2/fig-2-5-casagrande.svg){.figura-original fig-alt="Índice de plasticidad frente a límite líquido. Sobre la línea A quedan CL y CH; por debajo, ML y MH. La vertical LL = 50 los separa y una franja entre IP 4 y 7 es CL-ML. La línea U es el límite superior." fig-align="center" width="78%"}
 
 ### Sistema Unificado (SUCS)
 
@@ -318,16 +323,16 @@ Interactivo 2 · Clasificador SUCS y AASHTO
 
 ```{ojs}
 //| echo: false
-viewof cl = Inputs.form({
-  p4: Inputs.range([0, 100], {step: 1, value: 98, label: "% pasa 5 mm"}),
-  p10: Inputs.range([0, 100], {step: 1, value: 96, label: "% pasa 2 mm"}),
-  p40: Inputs.range([0, 100], {step: 1, value: 90, label: "% pasa 0,4"}),
-  p200: Inputs.range([0, 100], {step: 1, value: 72, label: "% pasa 0,08"}),
-  Cu: Inputs.range([1, 60], {step: 0.5, value: 8, label: "Cu"}),
-  Cc: Inputs.range([0.1, 6], {step: 0.1, value: 1.5, label: "Cc"}),
-  LL: Inputs.range([10, 100], {step: 1, value: 58, label: "LL"}),
-  LP: Inputs.range([5, 60], {step: 1, value: 25, label: "LP"}),
-  np: Inputs.toggle({label: "No plástico"})
+viewof cl = panel("t2-clasificador", {
+  p4: rango([0, 100], {step: 1, value: 98, label: "% pasa 5 mm"}),
+  p10: rango([0, 100], {step: 1, value: 96, label: "% pasa 2 mm"}),
+  p40: rango([0, 100], {step: 1, value: 90, label: "% pasa 0,4"}),
+  p200: rango([0, 100], {step: 1, value: 72, label: "% pasa 0,08"}),
+  Cu: rango([1, 60], {step: 0.5, value: 8, label: "Cu"}),
+  Cc: rango([0.1, 6], {step: 0.1, value: 1.5, label: "Cc"}),
+  LL: rango([10, 100], {step: 1, value: 58, label: "LL"}),
+  LP: rango([5, 60], {step: 1, value: 25, label: "LP"}),
+  np: casilla({label: "No plástico"})
 })
 ```
 
@@ -341,12 +346,17 @@ viewof cl = Inputs.form({
   const s = sucs(d), a = aashto(d), n = s.includes("-") && !NOMBRES[s] ? NOMBRES[s.split("-")[0]] + ", con finos " + (s.endsWith("C") ? "arcillosos" : "limosos") : NOMBRES[s];
   const usa = [d.p200 < 50 && d.p200 <= 12 ? "C<sub>u</sub> y C<sub>c</sub>" : "", d.p200 >= 5 ? "los límites de Atterberg" : ""].filter(Boolean).join(" y ");
   const p = html`<p style="font-size:1.1rem">SUCS: <b>${s}</b> (${n}) · AASHTO: <b>${a.grupo} (${a.IG})</b></p>`;
-  const q = html`<p></p>`; q.innerHTML = `Para el símbolo SUCS de este suelo cuentan ${usa}. La fracción gruesa tiene ${100 - d.p4} puntos de grava y ${d.p4 - d.p200} de arena.`;
-  return html`${p}${d.np ? "" : svgDesdeTexto(svgCarta(d.LL, d.IP, carta(d.LL, d.IP)))}${q}`;
+  const q = html`<p></p>`; q.innerHTML = `Para el símbolo SUCS de este suelo cuentan ${usa}. La fracción gruesa tiene ${num(100 - d.p4)} puntos de grava y ${num(d.p4 - d.p200)} de arena.`;
+  const u = !d.np && d.IP > 0.9 * (d.LL - 8) ? html`<p class="aviso-panel mal"><b>Revisa los límites:</b> el punto queda por encima de la línea U (IP = ${fmt(d.IP, 1)}, máximo habitual ${fmt(Math.max(0, 0.9 * (d.LL - 8)), 1)}). Suele indicar un error de ensayo.</p>` : "";
+  return html`${p}${u}${d.np ? "" : svgDesdeTexto(svgCarta(d.LL, d.IP, carta(d.LL, d.IP)))}${q}`;
 }
 ```
 
 <small>No incluye los suelos orgánicos ni las turbas, que necesitan otros datos. El símbolo junto al punto es el de la fracción fina.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Los tamices de 5 y 0,08 mm de la serie UNE sustituyen a los de 4,75 y 0,075 mm de la ASTM.</li><li>No comprueba que C<sub>u</sub> y C<sub>c</sub> sean coherentes con los porcentajes que pasan.</li><li>No clasifica suelos orgánicos ni turbas.</li></ul></details>
+```
 :::
 
 ## Cuestionario resuelto

@@ -57,6 +57,14 @@ export function columna(L, gs, hw, i) { const s = GW * hw + gs * L, u = GW * (hw
 // Presa homogénea (Schaffernak y Van Iterson): h nivel, d distancia del pie al arranque de la línea, al ángulo del talud
 export function presa(h, d, al) { const r = al * Math.PI / 180, a = d / Math.cos(r) - Math.sqrt((d / Math.cos(r)) ** 2 - (h / Math.sin(r)) ** 2); return { a, f: a * Math.sin(r) * Math.tan(r) }; }   // (6.23), (6.24)
 
+// Presa homogénea por su geometría: altura H, coronación b, taludes 1:m (aguas arriba) y 1:n (aguas abajo), agua h.
+// Origen en el pie de aguas abajo, x hacia aguas arriba. La línea arranca a 0,3Δ de la orilla
+export function presaSeccion({ H, b, m, n, h }) {
+  const base = H * (m + n) + b, d = base - 0.7 * m * h, al = Math.atan(1 / n), p = presa(h, d, al * 180 / Math.PI), ya = p.a * Math.sin(al), xa = p.a * Math.cos(al);
+  const y = (x) => x <= xa ? x / n : Math.sqrt(ya * ya + 2 * p.f * (x - xa));
+  return { base, d, al: al * 180 / Math.PI, ...p, xa, ya, y, orilla: base - m * h };
+}
+
 const entre = (rng, a, b, paso) => a + paso * Math.floor(rng() * (Math.round((b - a) / paso) + 1));
 export function ejercicioPermeametro(rng = Math.random) {
   if (rng() < 0.5) { const D = entre(rng, 7.5, 10, 2.5), L = entre(rng, 10, 20, 1), dh = entre(rng, 10, 40, 5), t = entre(rng, 60, 300, 30), A = Math.PI * D * D / 4, k0 = entre(rng, 1, 9, 1) * 1e-2, V = Math.round(k0 * dh / L * A * t); return { tipo: "constante", D, L, dh, t, A, V, k: kConstante(V, L, dh, A, t) / 100 }; }
