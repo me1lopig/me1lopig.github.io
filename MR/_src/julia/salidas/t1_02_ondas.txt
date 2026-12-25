@@ -1,0 +1,2 @@
+granito sano      ν = 0.25   G = 22.3 GPa   E = 55.6 GPa
+granito alterado  ν = 0.22   G =  5.4 GPa   E = 13.2 GPa
