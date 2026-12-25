@@ -53,6 +53,17 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - Tse, R. y Cruden, D. M. (1979). [*Estimating joint roughness coefficients*](https://trid.trb.org/View/152512). *International Journal of Rock Mechanics and Mining Sciences*, 16, 303–307. Relación entre $Z_2$ y JRC con la que se han generado los perfiles.
 - González de Vallejo, L. I. y otros (2002).
 
+## Fuentes usadas en el Tema 5
+
+- Bieniawski, Z. T. (1989). [*Engineering Rock Mass Classifications*](https://www.resolutionmineeis.us/sites/default/files/references/bieniawski-1989.pdf). Wiley. RMR de 1989, y resumen de Terzaghi y Lauffer.
+- Hoek, E. [*Practical Rock Engineering*, cap. 3](https://www.rocscience.com/assets/resources/learning/hoek/Practical-Rock-Engineering-Chapter-3-Rock-Mass-Classification.pdf). Tabla del RMR de 1989 con la que se han contrastado las puntuaciones.
+- Deere, D. U. y Deere, D. W. (1989). [*Rock Quality Designation (RQD) after twenty years*](https://www.nrc.gov/docs/ml0037/ML003749192.pdf). U.S. Army Corps of Engineers.
+- Palmström, A. (2005). *Measurements of and correlations between block size and rock quality designation (RQD)*. *Tunnelling and Underground Space Technology*, 20, 362–377.
+- Romana, M. (1985). *New adjustment ratings for application of Bieniawski classification to slopes*. ISRM, Zacatecas. SMR.
+- Tomás, R., Delgado, J. y Serón, J. B. (2007). *Modification of slope mass rating (SMR) by continuous functions*. *International Journal of Rock Mechanics and Mining Sciences*, 44, 1062–1069.
+- Unal, E. (1983). Presión de sostenimiento a partir del RMR, según Bieniawski (1989).
+- González de Vallejo, L. I. y otros (2002).
+
 ## Normas de ensayo citadas
 
 | Norma | Ensayo |
@@ -65,5 +76,6 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 | UNE 22950-4:1992 | Compresión triaxial |
 | UNE 22950-5:1996 | Carga puntual |
 | ASTM D5873 | Dureza al rebote (esclerómetro) |
+| ASTM D6032 | RQD de testigos de roca |
 
 Todas las figuras se han dibujado para esta web. Las fórmulas se comprueban con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.

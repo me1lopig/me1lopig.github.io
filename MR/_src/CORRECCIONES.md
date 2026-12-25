@@ -58,13 +58,23 @@ Se han añadido el paso de frágil a dúctil, el ajuste de ensayos por regresió
 
 El modelo de Patton solo aparece en las diapositivas como un dibujo (página 77). Se ha desarrollado, y se han añadido los valores de φ_b, la cohesión y el rozamiento instantáneos y los rellenos. La tabla de perfiles de JRC se ha sustituido por perfiles propios generados por ordenador.
 
-## Pendientes de los temas siguientes
+## Tema 5 · Clasificaciones geomecánicas I
 
-Detectadas en la primera lectura. Se contrastarán con las fuentes originales al redactar cada tema.
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 100 | f = tg φ + c/RCS para suelos | Igual, con la indicación de que f no tiene en cuenta las juntas | Aclaración |
+| 101 | Los resultados de Protodyakonov son «muy similares» a los de Terzaghi | Solo lo son si f se reduce por la fracturación. Con f = σ_c/10 en una roca dura pero fracturada, la presión sale varias veces menor | Aclaración |
+| 104 | En el primer dibujo, el vano se marca en la anchura aunque la longitud sin sostener es menor | El vano es la menor de las dos dimensiones, como dice el texto de la página 103 | Errata de la figura |
+| 109 | Diámetro mínimo del testigo: 57,4 mm | **54,7 mm** (tamaño NX, el original de Deere). Las cifras están cambiadas de orden | Errata |
+| 110 | Diámetro mínimo: 48 mm | 47,5 mm es el tamaño NQ. ASTM D6032 admite de BQ (36,5 mm) a PQ (85 mm) y da NX y NQ como óptimos | Aclaración |
+| 110 | En el ejemplo se suma un trozo de 3 cm: (35 + 3 + 20)/122 = 48 % | Con la definición de la misma página, un trozo de 3 cm no cuenta: 45 %. Se usa un ejemplo propio | Errata probable |
+| 114 | RQD del 25 al 50 %: 6 puntos | **8 puntos** | Errata |
+| 114 | Abertura de 0,1 a 1 mm: 3 puntos | **4 puntos**, según la tabla de 1989 recogida por Hoek | Errata |
+| 114 | Rugosidad «ondulada» (1 punto) y «suave» (0 puntos) | «Lisa» y «pulida» (*smooth* y *slickensided*) | Traducción |
+| 115 | Clase I: 10 años con 15 m. Clase II: 6 meses con 8 m | Clase I: 20 años con 15 m. Clase II: 1 año con 10 m. Los de las diapositivas son de la versión de 1979 | Actualización |
+| 115 | Túnel con juntas de buzamiento de 0 a 20°: «desfavorable» | «Media» en la versión de 1989 | Actualización |
+| 122 | a_j y a_s son «buzamientos», y F1 sin valor absoluto | Son **direcciones** de buzamiento: F1 = (1 − sen\|α_j − α_s\|)² | Errata |
+| 122 | F2 = (tg² β_j)² | F2 = tg² β_j | Errata |
+| 124 | Clase III del SMR: 41-40 | 41-60 | Errata |
 
-| Página | En las diapositivas | Corrección prevista |
-|---|---|---|
-| 109 – 110 | Diámetro mínimo del testigo para el RQD: 57,4 mm y 48 mm | Aclarar cuál se usa |
-| 122 | F1 con «buzamientos» y sin valor absoluto | **Direcciones** de buzamiento: (1 − sen\|α_j − α_s\|)² |
-| 122 | F2 = (tg² β_j)² | tg² β_j |
-| 124 | Clase III del SMR: 41-40 | 41-60 |
+La tabla de sostenimientos de la página 118 y los ábacos de las páginas 107, 108 y 117 se tratarán en el bloque de aplicaciones. Se han añadido la relación entre RQD y J_v y la comparación entre métodos de carga.
