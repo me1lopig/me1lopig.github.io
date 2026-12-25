@@ -1,0 +1,6 @@
+Jv = 12.3 juntas/m³   RQD = 79 %
+RMR básico = 7 + 17 + 10 + 20 + 10 = 64
+Talud a 65°:  F3 = -60   SMR = 29
+Talud a 45°:  F3 = -50   SMR = 36
+Talud a 40°:  F3 = -25   SMR = 54
+Talud a 35°:  F3 =  -6   SMR = 68

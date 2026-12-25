@@ -354,6 +354,54 @@ def fig45():
     s += fl(116, 80, 78, 106) + t(20, 70, "desliza", fill=RO, font_weight=700) + t(330, 96, "junta natural", font_weight=700) + p("M326,92 L226,60", g=1.2) + t(330, 176, "mesa que", font_size=14) + t(330, 194, "se inclina", font_size=14) + t(330, 212, "despacio", font_size=14)
     svg("t4/fig-4-5-mesa.svg", 460, 246, s, "Mesa inclinada un ángulo alfa con una muestra partida por una junta natural. La mitad superior empieza a deslizar")
 
+# ---------- Tema 5 ----------
+def fig51():
+    x, y, h, e = 14, 62, 44, 2.88; s = ""; tot = 0
+    P = [(38, "c", "38"), (7, "n", "7"), (24, "c", "24"), (17, "a", ""), (13, "c", "13"), (9, "n", "9"), (25, "x", "")]
+    for i, (L, k, n) in enumerate(P):
+        X, W = x + tot*e, L*e
+        if k == "c" or k == "n": s += f'<rect x="{X+1:.1f}" y="{y}" width="{W-2:.1f}" height="{h}" rx="7" fill="{R1 if k == "c" else "#dfe3e6"}" stroke="{BORDE if k == "c" else GR}" stroke-width="1.6"/>'
+        elif k == "a":
+            r = random.Random(3); s += "".join(f'<circle cx="{X+4+(W-8)*r.random():.1f}" cy="{y+5+(h-10)*r.random():.1f}" r="{3+3*r.random():.1f}" fill="#c9b79a" stroke="{BORDE}" stroke-width=".8"/>' for _ in range(34))
+        else: s += f'<rect x="{X:.1f}" y="{y}" width="{W:.1f}" height="{h}" fill="none" stroke="{GR}" stroke-dasharray="4 3"/>'
+        if n: s += t(f"{X+W/2:.1f}", y + 28, n, "middle", font_weight=700 if k == "c" else 400)
+        tot += L
+    X = x + 24*e; s += p(f"M{x+9*e:.0f},{y+1} l5,14 l-6,14 l4,14", c=RO, g=2) + fl(x + 9*e, 36, x + 9*e, y - 3, RO, 1.8) + t(x + 9*e + 4, 28, "rotura de perforación: se ignora", "start", fill=RO, font_size=14)
+    s += ln(x + 74.5*e, y + h + 4, x + 74.5*e, y + h + 16, 1.2) + t(x + 77*e, y + h + 31, "triturado", "middle", font_size=14) + ln(x + 120*e, y + h + 4, x + 120*e, y + h + 16, 1.2) + t(x + 120*e, y + h + 31, "sin recuperar", "middle", font_size=14)
+    s += cota(x, y + h + 48, x + 133*e, y + h + 48) + t(230, y + h + 68, "maniobra: 133 cm", "middle", font_size=14) + t(230, y + h + 98, "RQD = (38 + 24 + 13) / 133 = 56 %", "middle", font_weight=700, font_size=17)
+    svg("t5/fig-5-1-rqd.svg", 460, 216, s, "Testigo de 133 centímetros con piezas de 38, 7, 24, 13 y 9 centímetros, un tramo triturado y otro sin recuperar. El RQD es del 56 por ciento")
+
+def tunel(x, y, a, h): return f"M{x-a},{y} V{y-h+a} A{a},{a} 0 0 1 {x+a},{y-h+a} V{y} z"
+def fig52():
+    s = '<clipPath id="tu"><rect x="8" y="36" width="444" height="196"/></clipPath>' + rect(8, 36, 444, 196, R1, TI) + '<g clip-path="url(#tu)">' + motas(8, 36, 444, 196, 260, 51, "tu")
+    s += p("M86,206 C62,160 58,110 70,92 Q122,64 174,92 C186,110 182,160 158,206 z", "#b9824a", BORDE, 1.6) + p(tunel(122, 206, 30, 58), "#fff", TI, 2.4)
+    s += p("M306,148 Q346,62 386,148 z", "#b9824a", BORDE, 1.6) + p(f"M306,206 V148 H386 V206 z", "#fff", TI, 2.4) + ln(230, 36, 230, 232, 1.6, TI) + "</g>"
+    s += t(122, 24, "Terzaghi", "middle", font_weight=700, font_size=17) + t(346, 24, "Protodyakonov", "middle", font_weight=700, font_size=17)
+    H = dict(font_weight=700, paint_order="stroke", stroke="#fff", stroke_width=4)
+    s += cota(200, 78, 200, 147) + t(207, 118, sub("H", "p"), **H) + cota(200, 149, 200, 206) + t(207, 184, sub("H", "t"), **H) + cota(92, 220, 152, 220) + t(122, 252, "B", "middle", font_weight=700)
+    s += cota(406, 106, 406, 147) + t(414, 132, "h", **H) + cota(306, 220, 386, 220) + t(346, 252, "B", "middle", font_weight=700)
+    svg("t5/fig-5-2-carga.svg", 460, 264, s, "A la izquierda, la masa de roca suelta sobre un túnel según Terzaghi, de altura Hp. A la derecha, el arco parabólico de altura h de Protodyakonov")
+
+def fig53():
+    s = ""
+    for i, (y, L, tit) in enumerate(((44, 34, "Sostenimiento cerca del frente"), (164, 150, "Sostenimiento lejos del frente"))):
+        s += t(134, y - 12, tit, "start", font_weight=700)
+        s += rect(12, y, 92, 82, R1, TI) + p(f"M30,{y+72} V{y+40} A28,28 0 0 1 86,{y+40} V{y+72} z", "#fff", TI, 2.2) + rect(134, y, 314, 82, R1, TI) + f'<rect x="160" y="{y+14}" width="288" height="56" fill="#fff" stroke="{TI}" stroke-width="2"/>'
+        s += "".join(ln(x, y + 14, x, y + 70, 4, AZ) for x in range(160 + L, 446, 17)) + ln(160 + L, y + 17, 448, y + 17, 5, AZ)
+        s += cota(31, y + 58, 85, y + 58) if i else cota(161, y + 42, 158 + L, y + 42)
+        s += t(58, y + 50, "vano", "middle", fill=RO, font_weight=700) if i else t(177, y + 34, "vano", "middle", fill=RO, font_weight=700, paint_order="stroke", stroke="#fff", stroke_width=4)
+    s += t(58, 262, "sección", "middle", font_size=14) + t(290, 262, "perfil, con el frente a la izquierda", "middle", font_size=14)
+    svg("t5/fig-5-3-vano.svg", 460, 272, s, "Dos túneles. Si el sostenimiento llega cerca del frente, el vano es la longitud sin sostener; si queda lejos, es la anchura del túnel")
+
+def fig54():
+    s = ""
+    for i, (x, tit, bj) in enumerate(((10, "Rotura plana", -38), (238, "Vuelco", 72))):
+        roca = f"M{x},206 H{x+50} L{x+116},58 H{x+212} V226 H{x} z"; s += f'<clipPath id="ta{i}"><path d="{roca}"/></clipPath>' + p(roca, R1, TI, 2) + f'<g clip-path="url(#ta{i})"><g transform="translate({x+92},130) rotate({bj})">' + "".join(ln(-260, k*22, 260, k*22, 2) for k in range(-12, 13)) + "</g></g>" + t(x + 106, 26, tit, "middle", font_weight=700, font_size=17)
+        s += p(f"M{x+50+30},206 A30,30 0 0 0 {x+50+30*.407:.1f},{206-30*.913:.1f}", g=1.8) + f'<text x="{x+88}" y="200" font-weight="700" font-size="17" paint-order="stroke" stroke="#fff" stroke-width="4">{sub("β", "s")}</text>'
+    s += fl(76, 96, 30, 132) + t(12, 92, "desliza", fill=RO, font_weight=700) + p("M316,72 C296,64 276,84 266,116", c=RO, g=3, m='marker-end="url(#r)"') + t(244, 66, "vuelca", fill=RO, font_weight=700)
+    s += t(116, 250, "la junta buza como el talud", "middle", font_size=14) + t(344, 250, "la junta buza al revés", "middle", font_size=14)
+    svg("t5/fig-5-4-talud.svg", 460, 262, s, "Dos taludes. En la rotura plana, las juntas buzan hacia el mismo lado que el talud y los bloques deslizan. En el vuelco, buzan hacia dentro con mucha inclinación y los bloques giran")
+
 OCR = "#a8641f"
-for c in ("t1", "t2", "t3", "t4"): (D / c).mkdir(exist_ok=True)
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34, fig41, fig42, fig43, fig44, fig45): f()
+for c in ("t1", "t2", "t3", "t4", "t5"): (D / c).mkdir(exist_ok=True)
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34, fig41, fig42, fig43, fig44, fig45, fig51, fig52, fig53, fig54): f()
