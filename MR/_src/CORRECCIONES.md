@@ -21,14 +21,24 @@ Diferencias entre las diapositivas originales (`Apuntes_de_Mecanica_de_Rocas.pdf
 
 Se han añadido la corrección por esbeltez, el módulo relativo de Deere y Miller, las tensiones en el disco del ensayo brasileño y las constantes elásticas dinámicas.
 
+## Tema 2 · Discontinuidades y descripción del macizo
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 25 | «Dirección de buzamiento: ángulo que forma la horizontal del plano con el norte» | Esa es la **dirección** del plano. La de buzamiento es la de la línea de máxima pendiente, perpendicular a la anterior. Así aparece en la figura de la misma página | Error |
+| 33 | Abertura «ancha» (> 10 mm) y «muy ancha» (1 – 10 cm) | Los dos intervalos se solapan. Se deja «muy ancha» para 1 – 10 cm | Coherencia |
+| 41 | «ISMR» | **ISRM** | Errata |
+| 21, 28, 42 – 46, 67 – 72 | Fotografías escaneadas | No se reproducen. Hay dibujos propios de los tipos de discontinuidad y del perfil de meteorización | Material ajeno |
+| 40 | Perfiles de meteorización de seis autores | Un solo perfil, con los grados I a VI | Simplificación |
+
+Se han añadido la proyección estereográfica con cálculo vectorial, el buzamiento aparente, la media de una familia, la intersección de planos, el índice volumétrico, el volumen de bloque y la ley cúbica. Las clases de persistencia de la ISRM no están en las diapositivas.
+
 ## Pendientes de los temas siguientes
 
 Detectadas en la primera lectura. Se contrastarán con las fuentes originales al redactar cada tema.
 
 | Página | En las diapositivas | Corrección prevista |
 |---|---|---|
-| 25 | La «dirección de buzamiento» se define con la horizontal del plano | Eso es la dirección o rumbo. La de buzamiento es perpendicular |
-| 41 | «ISMR» | ISRM |
 | 82 | JCS_n con exponente −0,03·JCS₀ | −0,03·**JRC₀** |
 | 109 – 110 | Diámetro mínimo del testigo para el RQD: 57,4 mm y 48 mm | Aclarar cuál se usa |
 | 122 | F1 con «buzamientos» y sin valor absoluto | **Direcciones** de buzamiento: (1 − sen\|α_j − α_s\|)² |

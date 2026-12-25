@@ -116,5 +116,128 @@ def fig7():
     s += t(290, 90, "pistón", ) + p("M286,85 L220,58", g=1.1) + t(290, 128, "membrana", fill="#2c7a4b") + p("M286,124 L221,132", c="#2c7a4b", g=1.1) + t(290, 166, "probeta") + p("M286,162 L212,168", g=1.1) + t(290, 204, "líquido a presión", fill=AZ) + p("M286,200 L246,206", c=AZ, g=1.1)
     svg("t1/fig-1-7-triaxial.svg", 460, 246, s, "Célula triaxial: probeta con membrana, rodeada de líquido a presión y cargada por un pistón")
 
-(D / "t1").mkdir(exist_ok=True)
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7): f()
+
+# ---------- Tema 2 ----------
+def marco(x, y, w, h, dentro, i, fondo=R1):
+    return f'<clipPath id="m{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath>' + rect(x, y, w, h, fondo, "none") + f'<g clip-path="url(#m{i})">{dentro}</g>' + rect(x, y, w, h, "none", TI, 1.5)
+L1 = "#3f2d14"
+def ln(x1, y1, x2, y2, g=2.2, c=L1, m=""): return p(f"M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}", c=c, g=g, m=m)
+
+def fig21():
+    W, H = 210, 118
+    def titulo(x, y, a, b): return t(x, y, a, font_weight=700, font_size=16) + t(x, y + 18, b, font_size=13.5)
+    s = ""
+    # estratificación
+    ox, oy = 12, 10; d = ""
+    for k, (a, c) in enumerate([(26, "#e3c493"), (14, "#c79a5b"), (34, "#d9b27c"), (12, "#b98a62"), (32, "#e8d2a8")]):
+        y = oy + sum((26, 14, 34, 12, 32)[:k]); d += f'<path d="M{ox-5},{y+18} L{ox+W+5},{y-14} V{y+a+4-14} L{ox-5},{y+a+18} z" fill="{c}" stroke="{L1}" stroke-width="1.8"/>'
+    s += marco(ox, oy, W, H, rect(ox, oy, W, H, "#e8d2a8", "none") + d, 1) + titulo(ox, oy + H + 20, "Estratificación", "límites entre capas")
+    # diaclasas
+    ox = 238; d = "".join(ln(ox - 20 + k*38, oy - 5, ox + 4 + k*38, oy + H + 5) for k in range(7)) + "".join(ln(ox - 5, oy + 12 + k*34, ox + W + 5, oy + 4 + k*34) for k in range(5))
+    s += marco(ox, oy, W, H, d, 2) + titulo(ox, oy + H + 20, "Diaclasas", "roturas sin desplazamiento")
+    # falla
+    ox, oy = 12, 186; d = ""
+    for lado, dy in ((0, 0), (1, 30)):
+        zona = f"M{ox-5},{oy-5} H{ox+130} L{ox+70},{oy+H+5} H{ox-5} z" if not lado else f"M{ox+130},{oy-5} H{ox+W+5} V{oy+H+5} H{ox+70} z"
+        d += f'<clipPath id="fa{lado}"><path d="{zona}"/></clipPath><g clip-path="url(#fa{lado})">' + "".join(rect(ox - 5, oy - 40 + dy + 26*k, W + 10, 26, ("#e3c493", "#c79a5b", "#e8d2a8", "#b98a62")[k % 4], L1, 1) for k in range(7)) + "</g>"
+    d += ln(ox + 130, oy - 5, ox + 70, oy + H + 5, 4, RO)
+    s += marco(ox, oy, W, H, d + fl(ox + 86, oy + 66, ox + 103, oy + 32, TI, 2, "f") + fl(ox + 134, oy + 40, ox + 117, oy + 74, TI, 2, "f"), 3) + titulo(ox, oy + H + 20, "Falla", "rotura con desplazamiento")
+    # esquistosidad
+    ox = 238; d = "".join(p(f"M{ox-10},{oy+14+k*9} C{ox+50},{oy-14+k*9} {ox+110},{oy+18+k*9} {ox+W+10},{oy-22+k*9}", c=L1, g=1.1) for k in range(16))
+    s += marco(ox, oy, W, H, d, 4, "#b7bdb9") + titulo(ox, oy + H + 20, "Esquistosidad", "minerales orientados")
+    svg("t2/fig-2-1-tipos.svg", 460, 352, s, "Cuatro tipos de discontinuidad: estratificación, diaclasas, falla y esquistosidad")
+
+def fig22():
+    s = ""
+    def juntas(x0, x1, y0, y1, a, paso=17):
+        m = math.tan(math.radians(a)); return "".join(ln(x0 - 200, y - (-200)*0 + 0, x1 + 200, y - (x1 - x0 + 400)*m, 1.3) for y in range(int(y0 - 100), int(y1 + 500), paso))
+    # talud
+    s += '<clipPath id="ta"><path d="M10,40 H70 L112,150 H146 V178 H10 z"/></clipPath>' + p("M10,40 H70 L112,150 H146 V178 H10 z", R1) + '<g clip-path="url(#ta)">' + "".join(ln(-60, -20 + k*17, 160, 100 + k*17, 1.4) for k in range(-6, 14)) + "</g>" + p("M10,40 H70 L112,150 H146 V178 H10 z", g=1.8)
+    s += fl(84, 60, 112, 78)
+    # presa
+    s += '<clipPath id="pr"><path d="M160,132 H302 V178 H160 z"/></clipPath>' + rect(160, 132, 142, 46, R1) + '<g clip-path="url(#pr)">' + "".join(ln(140, 128 + k*13, 320, 146 + k*13, 1.4) for k in range(-2, 5)) + "</g>"
+    s += f'<path d="M160,62 H214 V132 H160 z" fill="{AG}"/>' + p("M214,52 H228 L262,132 H214 z", "#c3c8cd", TI, 1.6) + rect(160, 132, 142, 46, "none", TI, 1.8) + fl(240, 158, 284, 163)
+    # túnel
+    s += '<clipPath id="tu"><path d="M316,40 H450 V178 H316 z M352,150 V112 A31,31 0 0 1 414,112 V150 z" clip-rule="evenodd"/></clipPath><g clip-path="url(#tu)">' + rect(316, 40, 134, 138, R1) + "".join(ln(300, -30 + k*17, 470, 70 + k*17, 1.4) for k in range(-4, 16)) + "</g>"
+    s += p("M352,150 V112 A31,31 0 0 1 414,112 V150 z", "#fff", TI, 1.8) + rect(316, 40, 134, 138, "none", TI, 1.8) + fl(396, 74, 390, 104)
+    for x, a, b in ((78, "Talud", "desliza el bloque"), (231, "Presa", "desliza o filtra"), (383, "Túnel", "caen bloques")): s += t(x, 26, a, "middle", font_weight=700, font_size=17) + t(x, 200, b, "middle", font_size=14)
+    svg("t2/fig-2-2-influencia.svg", 460, 212, s, "Orientaciones desfavorables de las discontinuidades en un talud, el cimiento de una presa y un túnel")
+
+def fig23():
+    # bloque con un plano que buza: rumbo, buzamiento y dirección de buzamiento
+    s = p("M40,120 L150,58 H400 L290,120 z", "#ead7b0") + p("M40,120 H290 V260 H40 z", R1) + p("M290,120 L400,58 V198 L290,260 z", R2)
+    s += p("M120,120 L230,58 L330,198 V198 L290,220.5 L220,260 z", "none", "none", 0)
+    s += f'<path d="M120,120 L230,58 L230,58 L330,198 L220,260 z" fill="{AG}" opacity=".85" stroke="{AZ}" stroke-width="2"/>'
+    s += ln(120, 120, 230, 58, 4.5, RO) + p("M175,89 H292", c=TI, g=1.6, m='stroke-dasharray="5 4"') + fl(175, 89, 255, 201, AZ, 3.2, "a")
+    s += p("M225,89 A50,50 0 0 1 204,130", c=TI, g=1.6, m='marker-end="url(#f)"') + t(228, 122, "β", font_weight=700, font_size=20)
+    s += t(112, 74, "dirección", "end", fill=RO, font_weight=700) + p("M114,72 L146,102", c=RO, g=1.1)
+    s += "".join(t(304, y, q, fill=AZ, font_weight=700, paint_order="stroke", stroke="#fff", stroke_width=5) for y, q in ((236, "línea de máxima"), (255, "pendiente"))) + p("M300,230 L256,206", c=AZ, g=1.1)
+    # brújula en planta
+    s += t(60, 28, "Buzamiento: β, respecto a la horizontal", font_size=14.5)
+    svg("t2/fig-2-3-orientacion.svg", 460, 272, s, "Bloque cortado por un plano inclinado, con su dirección horizontal, su línea de máxima pendiente y el buzamiento beta")
+
+def fig24():
+    cx, cy, r = 150, 78, 122
+    s = p(f"M{cx-r},{cy} A{r},{r} 0 0 0 {cx+r},{cy} z", "#f1f6fb", TI, 1.8) + ln(cx - r - 14, cy, cx + r + 14, cy, 1.8, TI)
+    b = math.radians(50); x, y = cx + r*math.cos(b), cy + r*math.sin(b); px, py = cx - r*math.sin(b), cy + r*math.cos(b)
+    zen = (cx, cy - r)
+    corte = lambda X, Y: cx + (X - cx) * (cy - zen[1]) / (Y - zen[1])
+    s = f'<g transform="translate(0,62)">{s}' + ln(cx - 20, cy - 24, x, y, 3.4, AZ) + ln(cx, cy, px, py, 2.4, RO, 'stroke-dasharray="6 4"') + f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6" fill="{RO}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{AZ}"/>'
+    s += ln(cx, cy - r, x, y, 1.1, "#51606e", 'stroke-dasharray="3 3"') + ln(cx, cy - r, px, py, 1.1, "#51606e", 'stroke-dasharray="3 3"')
+    for q, c in ((corte(x, y), AZ), (corte(px, py), RO)): s += f'<circle cx="{q:.1f}" cy="{cy}" r="5.5" fill="#fff" stroke="{c}" stroke-width="2.6"/>'
+    s += f'<circle cx="{cx}" cy="{cy-r}" r="4" fill="{TI}"/>' + t(cx + 10, cy - r + 6, "cenit") + p(f"M{cx+38},{cy} A38,38 0 0 1 {cx+38*math.cos(b):.1f},{cy+38*math.sin(b):.1f}", g=1.4) + t(cx + 42, cy + 24, "β", font_weight=700, font_size=17)
+    s += t(px - 2, py + 24, "polo", "middle", fill=RO, font_weight=700) + t(x + 10, y + 14, "plano", fill=AZ, font_weight=700) + "</g>"
+    # planta
+    X, Y, Q = 382, 140, 62
+    d = lambda ang: Q * math.tan(math.radians(90 - ang) / 2)
+    s += f'<circle cx="{X}" cy="{Y}" r="{Q}" fill="#f1f6fb" stroke="{TI}" stroke-width="1.8"/>' + p(f"M{X},{Y-Q} A{Q/math.cos(b):.1f},{Q/math.cos(b):.1f} 0 0 1 {X},{Y+Q}", c=AZ, g=3.2)
+    s += f'<circle cx="{X-d(40):.1f}" cy="{Y}" r="6" fill="{RO}"/>' + t(X, Y - Q - 9, "N", "middle", font_weight=700) + t(X, 34, "Proyección", "middle", font_weight=700, font_size=16) + t(cx, 26, "", "middle") + t(36, 34, "Corte", font_weight=700, font_size=16)
+    s += t(X, Y + Q + 24, "vista en planta", "middle", font_size=14)
+    svg("t2/fig-2-4-proyeccion.svg", 460, 276, s, "Corte de la semiesfera inferior con un plano y su polo proyectados desde el cenit, y su representación en planta")
+
+def fig25():
+    s = '<clipPath id="af"><rect x="12" y="12" width="436" height="224"/></clipPath>' + rect(12, 12, 436, 224, R1) + '<g clip-path="url(#af)">'
+    for k in range(-1, 6): s += ln(-40, 70 + k*56, 520, -28 + k*56 + 0, 2.4)
+    # familia 2, no persistente
+    for x, y0, y1 in ((70, 30, 128), (150, 96, 232), (232, 0, 90), (318, 60, 236), (404, 0, 112)): s += ln(x, y0, x + (y1 - y0)*.28, y1, 2.4)
+    s += p("M-10,190 C60,176 110,172 170,160 C240,148 330,128 470,108 L470,122 C330,142 250,160 180,172 C110,186 60,190 -10,204 z", "#8f5b34", L1, 1.4) + "</g>" + rect(12, 12, 436, 224, "none", TI, 1.6)
+    def et(x, y, s_, a="middle"): return f'<text x="{x}" y="{y}" text-anchor="{a}" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">{s_}</text>'
+    s += cota(196, 31, 205, 80) + et(212, 60, "espaciado", "start") + cota(306, 62, 354, 234) + et(322, 208, "persistencia", "end") + et(96, 178, "relleno") 
+    s += p("M430,112 V126", c=RO, g=3) + et(442, 146, "abertura", "end") + et(75, 52, "tamaño de", "middle") + et(75, 69, "bloque", "middle")
+    s += f'<path d="M262,236 q-8,-12 0,-22 q8,10 0,22" fill="{AG}" stroke="{AZ}"/><path d="M280,236 q-7,-11 0,-20 q7,9 0,20" fill="{AG}" stroke="{AZ}"/>' + t(270, 258, "filtraciones", "middle", fill=AZ, font_weight=700)
+    svg("t2/fig-2-5-parametros.svg", 460, 268, s, "Afloramiento con dos familias de discontinuidades y rótulos de espaciado, persistencia, abertura, relleno, tamaño de bloque y filtraciones")
+
+def fig26():
+    r = random.Random(12); s = ""
+    formas = {"Escalonada": lambda u: 9 * (-1 if u % 1 > .5 else 1) * .55 - 7 * (u // .5 % 2), "Ondulada": lambda u: 8 * math.sin(2 * math.pi * u * .9), "Plana": lambda u: 0}
+    for i, (n, f) in enumerate(formas.items()):
+        s += t(100, 58 + i * 92 + 34, n, "end", font_weight=700)
+        for j, (m, a) in enumerate((("rugosa", 2.6), ("lisa", .7), ("pulida", 0))):
+            y = 40 + i * 92 + j * 28; q = 0; pts = []
+            for k in range(141):
+                q = .6 * q + a * (r.random() * 2 - 1); pts.append(f"{116 + k*1.86:.1f},{y + f(k/70) + q:.1f}")
+            s += f'<polyline points="{" ".join(pts)}" fill="none" stroke="{AZ}" stroke-width="2"/>' + t(388, y + 5, m) 
+        if i < 2: s += ln(12, 118 + i*92, 448, 118 + i*92, 1, "#d6e2ee")
+    svg("t2/fig-2-6-rugosidad.svg", 460, 296, s, "Nueve perfiles de rugosidad: escalonados, ondulados y planos, cada uno rugoso, liso y pulido")
+
+def fig27():
+    r = random.Random(4); s = '<clipPath id="me"><rect x="14" y="14" width="190" height="318"/></clipPath><g clip-path="url(#me)">'
+    H = [14, 58, 112, 168, 224, 278, 332]; C = ["#a9744a", "#c08a55", "#cfa06a", "#d6b483", "#d2c3a4", "#c3c8cd"]
+    for k in range(6): s += f'<rect x="14" y="{H[k]}" width="190" height="{H[k+1]-H[k]+1}" fill="{C[k]}"/>'
+    def bloque(x, y, a, b, red, c="#c3c8cd"):
+        n = 10; q = [(x + a*(1+.05*(r.random()-.5))*abs(math.cos(u))**red*math.copysign(1, math.cos(u)), y + b*(1+.05*(r.random()-.5))*abs(math.sin(u))**red*math.copysign(1, math.sin(u))) for u in (2*math.pi*i/28 for i in range(28))]
+        return p("M" + " L".join(f"{X:.1f},{Y:.1f}" for X, Y in q) + " z", c, "#6f7982", 1)
+    for x, y, a in ((60, 146, 13), (120, 158, 15), (172, 140, 12)): s += bloque(x, y, a, a*.75, 1)
+    for x in (42, 98, 154, 206): s += bloque(x, 196, 22, 21, .6)
+    for x in (32, 82, 132, 182): s += bloque(x, 251, 23, 24, .32)
+    for x in (8, 58, 108, 158, 208): s += ln(x, 278, x, 334, 1.8, "#4a5158")
+    s += ln(14, 306, 204, 306, 1.8, "#4a5158")
+    for _ in range(60): s += f'<circle cx="{14+190*r.random():.1f}" cy="{16+92*r.random():.1f}" r="1.2" fill="{BORDE}" opacity=".6"/>'
+    s += "</g>" + rect(14, 14, 190, 318, "none", TI, 1.6)
+    for k, (g, n) in enumerate((("VI", "Suelo residual"), ("V", "Completamente"), ("IV", "Muy"), ("III", "Moderadamente"), ("II", "Ligeramente"), ("I", "Roca sana"))):
+        y = (H[k] + H[k+1]) / 2 + 5; s += t(240, y, g, "middle", font_weight=700, font_size=17) + t(258, y, n + (" meteorizada" if 0 < k < 5 else ""), font_size=14)
+        if k: s += ln(204, H[k], 448, H[k], 1, "#d6e2ee")
+    svg("t2/fig-2-7-meteorizacion.svg", 460, 344, s, "Perfil de meteorización de arriba abajo: suelo residual, grados V, IV, III y II, y roca sana, con bloques cada vez mayores")
+
+for c in ("t1", "t2"): (D / c).mkdir(exist_ok=True)
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27): f()

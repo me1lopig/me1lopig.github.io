@@ -1,0 +1,3 @@
+J1 y J2: recta 213/07   ángulo 81°
+J1 y J3: recta 128/30   ángulo 81°
+J2 y J3: recta 291/70   ángulo 84°

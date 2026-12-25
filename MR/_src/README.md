@@ -9,8 +9,9 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MS](../../M
 | `_quarto.yml` | Menú, barra lateral y tema. **Cada tema nuevo se añade aquí en tres sitios**: `render`, `navbar` y `sidebar` |
 | `index.qmd`, `bibliografia.qmd`, `temaN.qmd` | Portada, fuentes y temas |
 | `estilos.scss`, `estilos-oscuro.scss` | Los de MS más un bloque final, «Ajustes propios de MR» |
-| `ojs/rocas.js` | Motor de cálculo del tema 1, con pruebas en `tests/` |
-| `ojs/dibujos.js` | Gráficos SVG de los interactivos |
+| `ojs/rocas.js` | Motor de cálculo del tema 1 y formato de números, con pruebas en `tests/` |
+| `ojs/discontinuidades.js` | Motor del tema 2: orientación, espaciado y tamaño de bloque |
+| `ojs/dibujos.js`, `ojs/dibujos2.js` | Gráficos SVG y red estereográfica |
 | `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables (iguales que en MS) |
 | `julia/*.jl`, `julia/salidas/` | Scripts de Julia y su salida real |
 | `figuras/generar_figuras.py` | Dibuja las figuras. Lienzo de 460 de ancho y letra de 15, para que se lean en el móvil |
@@ -28,7 +29,7 @@ python3 generar.py --comprobar && python3 -m pytest -q tests
 ## Plan de temas
 
 1. La matriz rocosa: propiedades y ensayos (hecho).
-2. Discontinuidades y descripción del macizo, con la meteorización.
+2. Discontinuidades y descripción del macizo, con la meteorización (hecho).
 3. Criterios de rotura de la matriz: Mohr-Coulomb y Hoek-Brown.
 4. Resistencia al corte de las discontinuidades.
 5. Clasificaciones geomecánicas I: Terzaghi, Protodyakonov, Lauffer, RQD, RMR y SMR.

@@ -33,8 +33,8 @@ export function grafico({ w = 440, h = 320, x, y, xt, yt, lx = false, ly = false
   const L = 58, R = 14, A = 14, B = 48, fx = lx ? Math.log10 : (v) => v, fy = ly ? Math.log10 : (v) => v;
   const X = (v) => L + (fx(v) - fx(x[0])) / (fx(x[1]) - fx(x[0])) * (w - L - R), Y = (v) => h - B - (fy(v) - fy(y[0])) / (fy(y[1]) - fy(y[0])) * (h - A - B);
   const id = "c" + Math.random().toString(36).slice(2, 8), DEC = [1, 2, 5]; let g = "";
-  const ejes = (r, log) => { if (!log) return pasos(r[0], r[1], 5); const v = []; for (let k = Math.floor(Math.log10(r[0])); k <= Math.log10(r[1]); k++) for (const m of DEC) { const z = m * 10 ** k; if (z >= r[0] * 0.999 && z <= r[1] * 1.001) v.push(z); } return [v, null]; };
-  const et = (v, d) => d == null ? String(+v.toPrecision(2)).replace(".", ",") : fmt(v, d);
+  const ejes = (r, log) => { if (!log) return pasos(r[0], r[1], 5); const v = [], largo = Math.log10(r[1] / r[0]) > 4; for (let k = Math.floor(Math.log10(r[0]) + 1e-9); k <= Math.log10(r[1]) + 1e-9; k += 1) for (const m of largo ? (k % 2 ? [] : [1]) : DEC) { const z = m * 10 ** k; if (z >= r[0] * 0.999 && z <= r[1] * 1.001) v.push(z); } return [v, largo ? "pot" : null]; };
+  const et = (v, d) => d === "pot" ? `10<tspan dy="-6" font-size="11">${String(Math.round(Math.log10(v))).replace("-", "−")}</tspan>` : d == null ? String(+v.toPrecision(2)).replace(".", ",") : fmt(v, d);
   const [vx, dx] = ejes(x, lx), [vy, dy] = ejes(y, ly);
   for (const v of vx) g += `<path d="M${X(v)},${A} V${h - B}" stroke="#e3e9ef"/>` + texto(X(v), h - B + 18, et(v, dx), "middle", 'font-size="14"');
   for (const v of vy) g += `<path d="M${L},${Y(v)} H${w - R}" stroke="#e3e9ef"/>` + texto(L - 6, Y(v) + 5, et(v, dy), "end", 'font-size="14"');
