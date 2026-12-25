@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Índice Q de Barton y vano sin sostenimiento. GSI: carta, cálculo y casos en los que no se debe usar. Relaciones entre RMR, Q y GSI, y limitaciones de las clasificaciones.">
+
+<title>Tema 6. Clasificaciones geomecánicas II – Mecánica de Rocas</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bibliografia.html" rel="next">
+<link href="./tema5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-df489d3612476d53072169d608ad9b39.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d79795faabab6a6bbed3f1c735631674.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-df489d3612476d53072169d608ad9b39.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mecánica de Rocas</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-temas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Temas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-temas">    
+        <li>
+    <a class="dropdown-item" href="./tema1.html">
+ <span class="dropdown-text">1 · La matriz rocosa</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema2.html">
+ <span class="dropdown-text">2 · Discontinuidades y macizo</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Criterios de rotura</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema4.html">
+ <span class="dropdown-text">4 · Resistencia de las juntas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema5.html">
+ <span class="dropdown-text">5 · Clasificaciones I</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema6.html">
+ <span class="dropdown-text">6 · Clasificaciones II</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./bibliografia.html"> 
+<span class="menu-text">Bibliografía</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://me1lopig.github.io/MS/"> 
+<span class="menu-text">Mecánica de Suelos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://me1lopig.github.io/calculo-estructuras/apuntes/"> 
+<span class="menu-text">Cálculo de Estructuras</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1lopig/me1lopig.github.io/tree/main/MR"> <i class="bi bi-github" role="img" aria-label="Código fuente">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema6.html">Tema 6. Clasificaciones geomecánicas II</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sección">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mecánica de Rocas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Temas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 1. La matriz rocosa: propiedades y ensayos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 2. Discontinuidades y descripción del macizo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 3. Criterios de rotura de la matriz rocosa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 4. Resistencia al corte de las discontinuidades</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 5. Clasificaciones geomecánicas I</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Tema 6. Clasificaciones geomecánicas II</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografía</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En este tema</h2>
+   
+  <ul>
+  <li><a href="#índice-q" id="toc-índice-q" class="nav-link active" data-scroll-target="#índice-q">6.1 Índice Q</a>
+  <ul class="collapse">
+  <li><a href="#valores-de-los-parámetros" id="toc-valores-de-los-parámetros" class="nav-link" data-scroll-target="#valores-de-los-parámetros">Valores de los parámetros</a></li>
+  <li><a href="#clases" id="toc-clases" class="nav-link" data-scroll-target="#clases">Clases</a></li>
+  <li><a href="#necesita-sostenimiento" id="toc-necesita-sostenimiento" class="nav-link" data-scroll-target="#necesita-sostenimiento">¿Necesita sostenimiento?</a></li>
+  </ul></li>
+  <li><a href="#gsi" id="toc-gsi" class="nav-link" data-scroll-target="#gsi">6.2 GSI</a>
+  <ul class="collapse">
+  <li><a href="#qué-no-incluye" id="toc-qué-no-incluye" class="nav-link" data-scroll-target="#qué-no-incluye">Qué no incluye</a></li>
+  <li><a href="#cuándo-no-se-debe-usar" id="toc-cuándo-no-se-debe-usar" class="nav-link" data-scroll-target="#cuándo-no-se-debe-usar">Cuándo no se debe usar</a></li>
+  <li><a href="#cálculo-con-datos-medidos" id="toc-cálculo-con-datos-medidos" class="nav-link" data-scroll-target="#cálculo-con-datos-medidos">Cálculo con datos medidos</a></li>
+  <li><a href="#a-partir-del-rmr-o-de-q" id="toc-a-partir-del-rmr-o-de-q" class="nav-link" data-scroll-target="#a-partir-del-rmr-o-de-q">A partir del RMR o de Q</a></li>
+  </ul></li>
+  <li><a href="#relación-entre-los-índices" id="toc-relación-entre-los-índices" class="nav-link" data-scroll-target="#relación-entre-los-índices">6.3 Relación entre los índices</a></li>
+  <li><a href="#limitaciones-de-las-clasificaciones" id="toc-limitaciones-de-las-clasificaciones" class="nav-link" data-scroll-target="#limitaciones-de-las-clasificaciones">6.4 Limitaciones de las clasificaciones</a></li>
+  <li><a href="#ejemplo-completo" id="toc-ejemplo-completo" class="nav-link" data-scroll-target="#ejemplo-completo">6.5 Ejemplo completo</a></li>
+  <li><a href="#cuestionario-resuelto" id="toc-cuestionario-resuelto" class="nav-link" data-scroll-target="#cuestionario-resuelto">Cuestionario resuelto</a></li>
+  <li><a href="#ejercicios-con-datos-aleatorios" id="toc-ejercicios-con-datos-aleatorios" class="nav-link" data-scroll-target="#ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</a>
+  <ul class="collapse">
+  <li><a href="#ejercicio-a-índice-q" id="toc-ejercicio-a-índice-q" class="nav-link" data-scroll-target="#ejercicio-a-índice-q">Ejercicio A · Índice Q</a></li>
+  <li><a href="#ejercicio-b-vano-sin-sostenimiento" id="toc-ejercicio-b-vano-sin-sostenimiento" class="nav-link" data-scroll-target="#ejercicio-b-vano-sin-sostenimiento">Ejercicio B · Vano sin sostenimiento</a></li>
+  <li><a href="#ejercicio-c-gsi-por-tres-caminos" id="toc-ejercicio-c-gsi-por-tres-caminos" class="nav-link" data-scroll-target="#ejercicio-c-gsi-por-tres-caminos">Ejercicio C · GSI por tres caminos</a></li>
+  </ul></li>
+  <li><a href="#test-de-autoevaluación" id="toc-test-de-autoevaluación" class="nav-link" data-scroll-target="#test-de-autoevaluación">Test de autoevaluación</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tema1.html">Temas</a></li><li class="breadcrumb-item"><a href="./tema6.html">Tema 6. Clasificaciones geomecánicas II</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Tema 6. Clasificaciones geomecánicas II</h1>
+<p class="subtitle lead">Mecánica de Rocas</p>
+</div>
+
+<div>
+  <div class="description">
+    Índice Q de Barton y vano sin sostenimiento. GSI: carta, cálculo y casos en los que no se debe usar. Relaciones entre RMR, Q y GSI, y limitaciones de las clasificaciones.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="11" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 10;"><span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {fmt<span class="op">,</span> tx} <span class="im">from</span> <span class="st">"./ojs/rocas.js"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {JN<span class="op">,</span> JR<span class="op">,</span> JA<span class="op">,</span> JW<span class="op">,</span> ESR<span class="op">,</span> q<span class="op">,</span> claseQ<span class="op">,</span> vanoMax<span class="op">,</span> dimEq<span class="op">,</span> qMin<span class="op">,</span> rmrDeQ<span class="op">,</span> gsiCarta<span class="op">,</span> gsiRmr<span class="op">,</span> gsiQ<span class="op">,</span> casilla <span class="im">as</span> celda<span class="op">,</span> ejercicioQ<span class="op">,</span> ejercicioVano<span class="op">,</span> ejercicioGSI} <span class="im">from</span> <span class="st">"./ojs/indices.js"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {opciones<span class="op">,</span> puntosDe<span class="op">,</span> clase} <span class="im">from</span> <span class="st">"./ojs/clasificaciones.js"</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {grafico<span class="op">,</span> AZ<span class="op">,</span> RO<span class="op">,</span> OC<span class="op">,</span> TI} <span class="im">from</span> <span class="st">"./ojs/dibujos.js"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {svgQ<span class="op">,</span> svgGSI<span class="op">,</span> numQ} <span class="im">from</span> <span class="st">"./ojs/dibujos6.js"</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {panel<span class="op">,</span> rango<span class="op">,</span> numero<span class="op">,</span> opcion<span class="op">,</span> lista<span class="op">,</span> casilla<span class="op">,</span> tabla<span class="op">,</span> num} <span class="im">from</span> <span class="st">"./ojs/controles.js"</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {crearTest<span class="op">,</span> plegable<span class="op">,</span> botonContador<span class="op">,</span> svgDesdeTexto} <span class="im">from</span> <span class="st">"./ojs/comun.js"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Qué vas a aprender en este tema
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A calcular el índice <strong>Q</strong> de Barton y a estimar con él si un túnel necesita sostenimiento. A obtener el <strong>GSI</strong> con la carta o con datos medidos, y a reconocer cuándo <strong>no</strong> se debe usar. A comparar los índices entre sí, y a conocer las <strong>limitaciones</strong> comunes a todas las clasificaciones.</p>
+</div>
+</div>
+<section id="índice-q" class="level2">
+<h2 class="anchored" data-anchor-id="índice-q">6.1 Índice Q</h2>
+<p>Lo desarrollaron en 1974 Barton, Lien y Lunde, del Instituto Geotécnico Noruego, a partir de cientos de túneles. A diferencia del RMR, que <strong>suma</strong>, Q <strong>multiplica</strong> tres cocientes (figura 6.1):</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+Q = \frac{\mathrm{RQD}}{J_n}\cdot\frac{J_r}{J_a}\cdot\frac{J_w}{\mathrm{SRF}} \tag{6.1}
+\]</span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t6/fig-6-1-cocientes.svg" class="figura-original img-fluid figure-img" alt="Tres dibujos. RQD entre Jn, un macizo dividido en bloques: tamaño de los bloques. Jr entre Ja, dos paredes rugosas que deslizan: resistencia de las juntas. Jw entre SRF, un túnel con goteo y tensiones alrededor: agua y tensiones." width="560"></p>
+<figcaption>Figura 6.1. Qué representa cada cociente.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong><span class="math inline">\(\mathrm{RQD}/J_n\)</span></strong>: tamaño de los bloques. <span class="math inline">\(J_n\)</span> depende del número de familias.</li>
+<li><strong><span class="math inline">\(J_r/J_a\)</span></strong>: resistencia al corte de las juntas. <span class="math inline">\(J_r\)</span> valora la rugosidad y <span class="math inline">\(J_a\)</span>, la alteración o el relleno.</li>
+<li><strong><span class="math inline">\(J_w/\mathrm{SRF}\)</span></strong>: esfuerzos activos. <span class="math inline">\(J_w\)</span> valora el agua y SRF (<em>stress reduction factor</em>), las tensiones.</li>
+</ul>
+<p>Q va de <strong>0,001 a 1000</strong>. La escala es <strong>logarítmica</strong>: pasar de 1 a 10 supone el mismo cambio de calidad que pasar de 10 a 100.</p>
+<p><span class="math inline">\(J_r\)</span> y <span class="math inline">\(J_a\)</span> se toman de la junta <strong>más desfavorable</strong> para la estabilidad, por su orientación y por su resistencia. El segundo cociente da una idea de su ángulo de rozamiento:</p>
+<p><span class="math display">\[
+\phi \approx \arctan\frac{J_r}{J_a} \tag{6.2}
+\]</span></p>
+<section id="valores-de-los-parámetros" class="level3">
+<h3 class="anchored" data-anchor-id="valores-de-los-parámetros">Valores de los parámetros</h3>
+<p><strong>RQD.</strong> Se usa directamente, de 5 en 5. Si es menor de 10, se toma <strong>10</strong>.</p>
+<p><strong>Familias de juntas, <span class="math inline">\(J_n\)</span></strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Juntas</th>
+<th><span class="math inline">\(J_n\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Roca masiva, sin juntas o con muy pocas</td>
+<td>0,5 – 1</td>
+</tr>
+<tr class="even">
+<td>Una familia / con juntas sueltas</td>
+<td>2 / 3</td>
+</tr>
+<tr class="odd">
+<td>Dos familias / con juntas sueltas</td>
+<td>4 / 6</td>
+</tr>
+<tr class="even">
+<td>Tres familias / con juntas sueltas</td>
+<td>9 / 12</td>
+</tr>
+<tr class="odd">
+<td>Cuatro o más familias, roca muy fracturada</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Roca triturada, como un suelo</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>En las intersecciones de túneles se usa <span class="math inline">\(3J_n\)</span>, y en las bocas, <span class="math inline">\(2J_n\)</span>.</p>
+<p><strong>Rugosidad, <span class="math inline">\(J_r\)</span></strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Superficie</th>
+<th>Onduladas</th>
+<th>Planas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rugosas</td>
+<td>3</td>
+<td>1,5</td>
+</tr>
+<tr class="even">
+<td>Lisas</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Pulidas</td>
+<td>1,5</td>
+<td>0,5</td>
+</tr>
+</tbody>
+</table>
+<p>Las juntas <strong>discontinuas</strong> tienen <span class="math inline">\(J_r = 4\)</span>. Con un relleno tan grueso que las paredes no llegan a tocarse, <span class="math inline">\(J_r = 1\)</span>. Si la familia principal tiene más de 3 m de espaciado, se suma 1.</p>
+<p><strong>Alteración, <span class="math inline">\(J_a\)</span></strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Estado de la junta</th>
+<th><span class="math inline">\(\phi_r\)</span> (°)</th>
+<th><span class="math inline">\(J_a\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Paredes en contacto</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Soldada, con relleno duro e impermeable</td>
+<td></td>
+<td>0,75</td>
+</tr>
+<tr class="odd">
+<td>Sana, solo manchas</td>
+<td>25 – 35</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Algo alterada, sin arcilla</td>
+<td>25 – 30</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Pátina limosa o arenosa, con algo de arcilla</td>
+<td>20 – 25</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Pátina de arcilla blanda, clorita, talco o yeso</td>
+<td>8 – 16</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td><strong>Se tocan tras un desplazamiento de menos de 10 cm</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Relleno arenoso, sin arcilla</td>
+<td>25 – 30</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Relleno de arcilla dura, de menos de 5 mm</td>
+<td>16 – 24</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Relleno de arcilla blanda, de menos de 5 mm</td>
+<td>12 – 16</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Relleno de arcilla expansiva, de menos de 5 mm</td>
+<td>6 – 12</td>
+<td>8 – 12</td>
+</tr>
+<tr class="even">
+<td><strong>No llegan a tocarse</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Bandas de arcilla limosa o arenosa</td>
+<td></td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Bandas de roca triturada y arcilla</td>
+<td>6 – 24</td>
+<td>6, 8 u 8 – 12</td>
+</tr>
+<tr class="odd">
+<td>Bandas gruesas y continuas de arcilla</td>
+<td>6 – 24</td>
+<td>10, 13 o 13 – 20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Agua, <span class="math inline">\(J_w\)</span></strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Agua</th>
+<th>Presión (MPa)</th>
+<th><span class="math inline">\(J_w\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seco o caudal pequeño, menos de 5 l/min</td>
+<td>menos de 0,1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Caudal medio, que lava algo los rellenos</td>
+<td>0,1 – 0,25</td>
+<td>0,66</td>
+</tr>
+<tr class="odd">
+<td>Caudal alto, en juntas sin relleno</td>
+<td>0,25 – 1</td>
+<td>0,5</td>
+</tr>
+<tr class="even">
+<td>Caudal alto, que lava los rellenos</td>
+<td>0,25 – 1</td>
+<td>0,33</td>
+</tr>
+<tr class="odd">
+<td>Excepcional al volar, disminuye con el tiempo</td>
+<td>más de 1</td>
+<td>0,1 – 0,2</td>
+</tr>
+<tr class="even">
+<td>Excepcional y continuo</td>
+<td>más de 1</td>
+<td>0,05 – 0,1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tensiones, SRF</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>SRF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Zonas débiles que cortan el túnel</strong></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Varias zonas con arcilla o roca descompuesta</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Varias zonas de fractura, sin arcilla</td>
+<td>7,5</td>
+</tr>
+<tr class="even">
+<td>Una zona, a menos de 50 m / a más de 50 m de profundidad</td>
+<td>5 / 2,5</td>
+</tr>
+<tr class="odd">
+<td>Juntas abiertas, roca en terrones</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>Roca competente</strong>, según <span class="math inline">\(\sigma_c/\sigma_1\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Más de 200: poca tensión, cerca de la superficie</td>
+<td>2,5</td>
+</tr>
+<tr class="even">
+<td>10 – 200: tensión media, situación favorable</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5 – 10: tensión alta</td>
+<td>0,5 – 2</td>
+</tr>
+<tr class="even">
+<td>3 – 5: lajamiento moderado tras una hora</td>
+<td>5 – 50</td>
+</tr>
+<tr class="odd">
+<td>2 – 3: lajamiento y estallido a los pocos minutos</td>
+<td>50 – 200</td>
+</tr>
+<tr class="even">
+<td>Menos de 2: estallido violento</td>
+<td>200 – 400</td>
+</tr>
+<tr class="odd">
+<td><strong>Roca fluyente</strong>, con deformación baja / alta</td>
+<td>5 – 10 / 10 – 20</td>
+</tr>
+<tr class="even">
+<td><strong>Roca expansiva</strong>, con presión baja / alta</td>
+<td>5 – 10 / 10 – 15</td>
+</tr>
+</tbody>
+</table>
+<p class="nota-fuente">
+Tablas resumidas de Barton y otros (1974), con los valores de SRF de Grimstad y Barton (1993).
+</p>
+<p>Si la zona débil está cerca, pero no corta la excavación, el SRF se puede reducir entre un 25 y un 50 %.</p>
+</section>
+<section id="clases" class="level3">
+<h3 class="anchored" data-anchor-id="clases">Clases</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Q</th>
+<th>Clase</th>
+<th>Calidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,001 – 0,01</td>
+<td>G</td>
+<td>Excepcionalmente mala</td>
+</tr>
+<tr class="even">
+<td>0,01 – 0,1</td>
+<td>F</td>
+<td>Extremadamente mala</td>
+</tr>
+<tr class="odd">
+<td>0,1 – 1</td>
+<td>E</td>
+<td>Muy mala</td>
+</tr>
+<tr class="even">
+<td>1 – 4</td>
+<td>D</td>
+<td>Mala</td>
+</tr>
+<tr class="odd">
+<td>4 – 10</td>
+<td>C</td>
+<td>Media</td>
+</tr>
+<tr class="even">
+<td>10 – 40</td>
+<td>B</td>
+<td>Buena</td>
+</tr>
+<tr class="odd">
+<td>más de 40</td>
+<td>A</td>
+<td>De muy buena a excepcionalmente buena</td>
+</tr>
+</tbody>
+</table>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 1 · Calculadora de Q</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="149" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 148;"><span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>viewof qq <span class="op">=</span> <span class="fu">panel</span>(<span class="st">"r6-q"</span><span class="op">,</span> {</span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a>  <span class="dt">r</span><span class="op">:</span> <span class="fu">rango</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">70</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"RQD (%)"</span>})<span class="op">,</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>  <span class="dt">n</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(JN)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"3 familias"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Familias, Jn"</span>})<span class="op">,</span></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>  <span class="dt">jr</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(JR)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"planas, rugosas"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Rugosidad, Jr"</span>})<span class="op">,</span></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ja</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(JA)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"algo alterada, sin arcilla"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Alteración, Ja"</span>})<span class="op">,</span></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a>  <span class="dt">w</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(JW)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"caudal medio"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Agua, Jw"</span>})<span class="op">,</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a>  <span class="dt">s</span><span class="op">:</span> <span class="fu">numero</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">400</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Tensiones, SRF"</span>})</span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="161" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 160;"><span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> p <span class="op">=</span> {<span class="dt">rqd</span><span class="op">:</span> qq<span class="op">.</span><span class="at">r</span><span class="op">,</span> <span class="dt">jn</span><span class="op">:</span> <span class="fu">puntosDe</span>(JN<span class="op">,</span> qq<span class="op">.</span><span class="at">n</span>)<span class="op">,</span> <span class="dt">jr</span><span class="op">:</span> <span class="fu">puntosDe</span>(JR<span class="op">,</span> qq<span class="op">.</span><span class="at">jr</span>)<span class="op">,</span> <span class="dt">ja</span><span class="op">:</span> <span class="fu">puntosDe</span>(JA<span class="op">,</span> qq<span class="op">.</span><span class="at">ja</span>)<span class="op">,</span> <span class="dt">jw</span><span class="op">:</span> <span class="fu">puntosDe</span>(JW<span class="op">,</span> qq<span class="op">.</span><span class="at">w</span>)<span class="op">,</span> <span class="dt">srf</span><span class="op">:</span> qq<span class="op">.</span><span class="at">s</span>}<span class="op">,</span> v <span class="op">=</span> <span class="fu">q</span>(p)<span class="op">,</span> c <span class="op">=</span> <span class="fu">claseQ</span>(v<span class="op">.</span><span class="at">q</span>)<span class="op">;</span></span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span><span class="sc">${</span><span class="fu">svgDesdeTexto</span>(<span class="fu">svgQ</span>([{<span class="dt">n</span><span class="op">:</span> <span class="st">"RQD/Jn"</span><span class="op">,</span> <span class="dt">d</span><span class="op">:</span> <span class="st">"tamaño de bloque"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> v<span class="op">.</span><span class="at">bloque</span>}<span class="op">,</span> {<span class="dt">n</span><span class="op">:</span> <span class="st">"Jr/Ja"</span><span class="op">,</span> <span class="dt">d</span><span class="op">:</span> <span class="st">"resistencia"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> v<span class="op">.</span><span class="at">corte</span>}<span class="op">,</span> {<span class="dt">n</span><span class="op">:</span> <span class="st">"Jw/SRF"</span><span class="op">,</span> <span class="dt">d</span><span class="op">:</span> <span class="st">"agua y tensiones"</span><span class="op">,</span> <span class="dt">v</span><span class="op">:</span> v<span class="op">.</span><span class="at">activa</span>}]<span class="op">,</span> v<span class="op">.</span><span class="at">q</span>))<span class="sc">}</span></span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Q = &lt;b&gt;</span><span class="sc">${</span><span class="fu">numQ</span>(v<span class="op">.</span><span class="at">q</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;, clase &lt;b&gt;</span><span class="sc">${</span>c<span class="op">.</span><span class="at">n</span><span class="sc">}</span><span class="vs">&lt;/b&gt;, calidad &lt;b&gt;</span><span class="sc">${</span>c<span class="op">.</span><span class="at">calidad</span><span class="sc">}</span><span class="vs">&lt;/b&gt;. Las juntas tienen un rozamiento aproximado de </span><span class="sc">${</span><span class="fu">fmt</span>(v<span class="op">.</span><span class="at">fi</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">°.&lt;/p&gt;</span></span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Valores usados: J&lt;sub&gt;n&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">num</span>(p<span class="op">.</span><span class="at">jn</span>)<span class="sc">}</span><span class="vs">, J&lt;sub&gt;r&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">num</span>(p<span class="op">.</span><span class="at">jr</span>)<span class="sc">}</span><span class="vs">, J&lt;sub&gt;a&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">num</span>(p<span class="op">.</span><span class="at">ja</span>)<span class="sc">}</span><span class="vs"> y J&lt;sub&gt;w&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">num</span>(p<span class="op">.</span><span class="at">jw</span>)<span class="sc">}</span><span class="vs">.&lt;/p&gt;`</span><span class="op">;</span></span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Cambia el estado de la junta de «algo alterada» a «relleno fino de arcilla blanda»: Q se divide entre 4. Una sola observación equivocada puede cambiar la clase.</small></p>
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>En las filas con un intervalo se usa un valor intermedio.</li><li>Q no tiene en cuenta de forma directa ni la orientación de las juntas ni la resistencia de la matriz, que solo entra en el SRF.</li></ul></details>
+</div>
+</section>
+<section id="necesita-sostenimiento" class="level3">
+<h3 class="anchored" data-anchor-id="necesita-sostenimiento">¿Necesita sostenimiento?</h3>
+<p>La exigencia no es la misma en una galería de mina que en una estación de metro. La anchura se corrige con un coeficiente <strong>ESR</strong> (<em>excavation support ratio</em>) para obtener la <strong>dimensión equivalente</strong>:</p>
+<p><span class="math display">\[
+D_e = \frac{B}{\mathrm{ESR}} \tag{6.3}
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Uso de la excavación</th>
+<th>ESR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Galería de mina temporal</td>
+<td>3 – 5</td>
+</tr>
+<tr class="even">
+<td>Galería de mina permanente, túnel hidráulico, galería piloto</td>
+<td>1,6</td>
+</tr>
+<tr class="odd">
+<td>Almacén, túnel secundario de carretera, túnel de acceso</td>
+<td>1,3</td>
+</tr>
+<tr class="even">
+<td>Túnel de carretera o de ferrocarril, central, emboquille</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Estación, central nuclear, instalación pública</td>
+<td>0,8</td>
+</tr>
+</tbody>
+</table>
+<p>El mayor vano que se mantiene <strong>sin sostenimiento</strong> es, aproximadamente:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+B_{\text{máx}} = 2\,\mathrm{ESR}\,Q^{0{,}4} \tag{6.4}
+\]</span></p>
+</div>
+<p>Cuando <span class="math inline">\(B\)</span> es mayor, el tipo de sostenimiento se elige con un ábaco en función de Q y de <span class="math inline">\(D_e\)</span>. Se verá en el bloque de aplicaciones.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 2 · Vano sin sostenimiento</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="209" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 208;"><span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a>viewof va <span class="op">=</span> <span class="fu">panel</span>(<span class="st">"r6-vano"</span><span class="op">,</span> {</span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a>  <span class="dt">q</span><span class="op">:</span> <span class="fu">numero</span>([<span class="fl">0.001</span><span class="op">,</span> <span class="dv">1000</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">3.9</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Índice Q"</span>})<span class="op">,</span></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>  <span class="dt">B</span><span class="op">:</span> <span class="fu">rango</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">30</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Anchura B (m)"</span>})<span class="op">,</span></span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a>  <span class="dt">u</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(ESR)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"carretera o ferrocarril"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Uso"</span>})</span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="218" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 217;"><span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> e <span class="op">=</span> <span class="fu">puntosDe</span>(ESR<span class="op">,</span> va<span class="op">.</span><span class="at">u</span>)<span class="op">,</span> v <span class="op">=</span> <span class="fu">vanoMax</span>(va<span class="op">.</span><span class="at">q</span><span class="op">,</span> e)<span class="op">,</span> ok <span class="op">=</span> va<span class="op">.</span><span class="at">B</span> <span class="op">&lt;=</span> v<span class="op">,</span> xs <span class="op">=</span> [<span class="fl">0.001</span><span class="op">,</span> <span class="dv">1000</span>]<span class="op">,</span> L <span class="op">=</span> xs<span class="op">.</span><span class="fu">map</span>((x) <span class="kw">=&gt;</span> [x<span class="op">,</span> <span class="fu">vanoMax</span>(x<span class="op">,</span> e)])<span class="op">;</span></span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span><span class="sc">${</span><span class="fu">svgDesdeTexto</span>(<span class="fu">grafico</span>({<span class="dt">x</span><span class="op">:</span> [<span class="fl">0.001</span><span class="op">,</span> <span class="dv">1000</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="fl">0.1</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> <span class="dt">lx</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">ly</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">h</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">xt</span><span class="op">:</span> <span class="st">"índice Q"</span><span class="op">,</span> <span class="dt">yt</span><span class="op">:</span> <span class="st">"anchura (m)"</span><span class="op">,</span> <span class="dt">titulo</span><span class="op">:</span> <span class="st">"Vano sin sostenimiento según Q"</span><span class="op">,</span></span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a>    <span class="dt">zonas</span><span class="op">:</span> [{<span class="dt">p</span><span class="op">:</span> [[<span class="fl">0.001</span><span class="op">,</span> <span class="fl">0.1</span>]<span class="op">,</span> <span class="op">...</span>L<span class="op">,</span> [<span class="dv">1000</span><span class="op">,</span> <span class="fl">0.1</span>]]<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#e2efe6"</span>}<span class="op">,</span> {<span class="dt">p</span><span class="op">:</span> [[<span class="fl">0.001</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> <span class="op">...</span>L<span class="op">,</span> [<span class="dv">1000</span><span class="op">,</span> <span class="dv">100</span>]]<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#f9e6e2"</span>}]<span class="op">,</span> <span class="dt">series</span><span class="op">:</span> [{<span class="dt">p</span><span class="op">:</span> L<span class="op">,</span> <span class="dt">c</span><span class="op">:</span> AZ<span class="op">,</span> <span class="dt">g</span><span class="op">:</span> <span class="dv">3</span>}]<span class="op">,</span></span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a>    <span class="dt">notas</span><span class="op">:</span> [{<span class="dt">x</span><span class="op">:</span> <span class="fl">0.003</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">25</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"con sostenimiento"</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#8f2b1f"</span>}<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="dv">400</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="fl">0.3</span><span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="st">"sin sostenimiento"</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> <span class="st">"#1b5e33"</span><span class="op">,</span> <span class="dt">a</span><span class="op">:</span> <span class="st">"end"</span>}]<span class="op">,</span></span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a>    <span class="dt">puntos</span><span class="op">:</span> [{<span class="dt">x</span><span class="op">:</span> va<span class="op">.</span><span class="at">q</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> va<span class="op">.</span><span class="at">B</span><span class="op">,</span> <span class="dt">c</span><span class="op">:</span> RO<span class="op">,</span> <span class="dt">n</span><span class="op">:</span> <span class="fu">fmt</span>(va<span class="op">.</span><span class="at">B</span><span class="op">,</span> <span class="dv">1</span>) <span class="op">+</span> <span class="st">" m"</span><span class="op">,</span> <span class="dt">a</span><span class="op">:</span> va<span class="op">.</span><span class="at">q</span> <span class="op">&gt;</span> <span class="dv">50</span> <span class="op">?</span> <span class="st">"end"</span> <span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> va<span class="op">.</span><span class="at">q</span> <span class="op">&gt;</span> <span class="dv">50</span> <span class="op">?</span> <span class="op">-</span><span class="dv">10</span> <span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">10</span>}]}))<span class="sc">}</span></span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;</span><span class="sc">${</span>ok <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;span class="fase fase-elastica"&gt;Sin sostenimiento&lt;/span&gt;`</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;span class="fase fase-plastica"&gt;Necesita sostenimiento&lt;/span&gt;`</span><span class="sc">}</span><span class="vs"> El vano máximo es de &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(v<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> m&lt;/b&gt;, con ESR = </span><span class="sc">${</span><span class="fu">num</span>(e)<span class="sc">}</span><span class="vs">. La dimensión equivalente es D&lt;sub&gt;e&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">fmt</span>(<span class="fu">dimEq</span>(va<span class="op">.</span><span class="at">B</span><span class="op">,</span> e)<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> m.&lt;/p&gt;</span></span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Para </span><span class="sc">${</span><span class="fu">fmt</span>(va<span class="op">.</span><span class="at">B</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> m de anchura sin sostener haría falta Q ≥ &lt;b&gt;</span><span class="sc">${</span><span class="fu">numQ</span>(<span class="fu">qMin</span>(va<span class="op">.</span><span class="at">B</span><span class="op">,</span> e))<span class="sc">}</span><span class="vs">&lt;/b&gt;.&lt;/p&gt;`</span><span class="op">;</span></span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Para duplicar el vano, Q se tiene que multiplicar por más de 5.</small></p>
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Relación empírica, con mucha dispersión. Un vano por debajo del límite también puede tener bloques sueltos que haya que sujetar.</li></ul></details>
+</div>
+</section>
+</section>
+<section id="gsi" class="level2">
+<h2 class="anchored" data-anchor-id="gsi">6.2 GSI</h2>
+<p>El <em>Geological Strength Index</em> lo introdujo Hoek en 1994 con un fin distinto: obtener los parámetros de <strong>resistencia y deformabilidad</strong> del macizo con el criterio de Hoek-Brown (Tema 7). No sirve para elegir directamente un sostenimiento.</p>
+<p>Se valora <strong>mirando</strong> el afloramiento o el frente, con dos preguntas (figura 6.2):</p>
+<ul>
+<li><strong>Estructura:</strong> cómo de fracturado está y cómo encajan los bloques.</li>
+<li><strong>Superficie de las juntas:</strong> rugosidad, alteración y relleno.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t6/fig-6-2-gsi.svg" class="figura-original img-fluid figure-img" alt="Carta con seis estructuras en filas: masiva, en bloques, muy fracturada, plegada, desintegrada y foliada; y cinco calidades de superficie en columnas, de muy buena a muy mala. Las líneas inclinadas dan el GSI, desde 90 arriba a la izquierda hasta 10 abajo a la derecha." width="600"></p>
+<figcaption>Figura 6.2. Carta del GSI.</figcaption>
+</figure>
+</div>
+<p class="nota-fuente">
+Carta propia, a partir de Hoek y Marinos. Las casillas con guion son combinaciones que no se dan en la naturaleza.
+</p>
+<p>El resultado va de 0 a 100. No tiene sentido buscar precisión: se da un <strong>intervalo</strong>, por ejemplo de 45 a 55, y no un número como 52.</p>
+<section id="qué-no-incluye" class="level3">
+<h3 class="anchored" data-anchor-id="qué-no-incluye">Qué no incluye</h3>
+<p>El GSI describe solo el <strong>macizo</strong>. No incluye ni el agua, ni las tensiones, ni la orientación de las juntas, ni la resistencia de la matriz. Todo eso entra después, en el cálculo. Si se restara también aquí, se contaría <strong>dos veces</strong>.</p>
+</section>
+<section id="cuándo-no-se-debe-usar" class="level3">
+<h3 class="anchored" data-anchor-id="cuándo-no-se-debe-usar">Cuándo no se debe usar</h3>
+<p>El GSI supone que el macizo se comporta igual en todas las direcciones. Depende de la <strong>escala</strong> (figura 6.3): hacen falta bastantes juntas en comparación con el tamaño de la obra.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/t6/fig-6-3-escala.svg" class="figura-original img-fluid figure-img" alt="Macizo fracturado con cuatro círculos. El 1 cabe en la matriz: criterio de la roca intacta. El 2 corta una junta: resistencia de esa junta. El 3 corta dos o tres: hay que estudiar cada bloque, sin GSI. El 4 abarca muchas: el macizo se trata como un todo, con GSI." width="560"></p>
+<figcaption>Figura 6.3. El mismo macizo a cuatro escalas.</figcaption>
+</figure>
+</div>
+<p><strong>No</strong> se debe usar:</p>
+<ul>
+<li>con <strong>una o dos familias</strong> dominantes, en las que la rotura sigue esos planos;</li>
+<li>si los bloques son <strong>grandes</strong> en comparación con el túnel o el talud;</li>
+<li>en roca <strong>masiva a gran profundidad</strong>, donde se producen lajamientos y estallidos.</li>
+</ul>
+</section>
+<section id="cálculo-con-datos-medidos" class="level3">
+<h3 class="anchored" data-anchor-id="cálculo-con-datos-medidos">Cálculo con datos medidos</h3>
+<p>Con poca experiencia es difícil situarse en la carta. Hoek, Carter y Diederichs (2013) propusieron calcularlo con dos datos que ya se miden:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\mathrm{GSI} = 1{,}5\,\mathrm{JCond}_{89} + \frac{\mathrm{RQD}}{2} \tag{6.5}
+\]</span></p>
+</div>
+<p><span class="math inline">\(\mathrm{JCond}_{89}\)</span> es la puntuación del <strong>estado de las juntas</strong> del RMR de 1989, de 0 a 30 (Tema 5).</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 3 · GSI con el RQD y el estado de las juntas</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="286" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 285;"><span id="cb6-286"><a href="#cb6-286" aria-hidden="true" tabindex="-1"></a>viewof gs <span class="op">=</span> <span class="fu">panel</span>(<span class="st">"r6-gsi"</span><span class="op">,</span> {</span>
+<span id="cb6-287"><a href="#cb6-287" aria-hidden="true" tabindex="-1"></a>  <span class="dt">r</span><span class="op">:</span> <span class="fu">rango</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">70</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"RQD (%)"</span>})<span class="op">,</span></span>
+<span id="cb6-288"><a href="#cb6-288" aria-hidden="true" tabindex="-1"></a>  <span class="dt">j</span><span class="op">:</span> <span class="fu">rango</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">30</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">22</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Estado de las juntas"</span>})</span>
+<span id="cb6-289"><a href="#cb6-289" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="294" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 293;"><span id="cb7-294"><a href="#cb7-294" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb7-295"><a href="#cb7-295" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> <span class="fu">gsiCarta</span>(gs<span class="op">.</span><span class="at">r</span><span class="op">,</span> gs<span class="op">.</span><span class="at">j</span>)<span class="op">,</span> c <span class="op">=</span> <span class="fu">celda</span>(gs<span class="op">.</span><span class="at">r</span><span class="op">,</span> gs<span class="op">.</span><span class="at">j</span>)<span class="op">;</span></span>
+<span id="cb7-296"><a href="#cb7-296" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span><span class="sc">${</span><span class="fu">svgDesdeTexto</span>(<span class="fu">svgGSI</span>(gs<span class="op">.</span><span class="at">r</span><span class="op">,</span> gs<span class="op">.</span><span class="at">j</span>))<span class="sc">}</span></span>
+<span id="cb7-297"><a href="#cb7-297" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;GSI ≈ &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(g<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;. Conviene usar un intervalo, de </span><span class="sc">${</span><span class="fu">fmt</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> g <span class="op">-</span> <span class="dv">5</span>)<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> a </span><span class="sc">${</span><span class="fu">fmt</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">100</span><span class="op">,</span> g <span class="op">+</span> <span class="dv">5</span>)<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">.&lt;/p&gt;</span></span>
+<span id="cb7-298"><a href="#cb7-298" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Corresponde a una estructura &lt;b&gt;</span><span class="sc">${</span>c<span class="op">.</span><span class="at">estructura</span><span class="sc">}</span><span class="vs">&lt;/b&gt; y a una superficie &lt;b&gt;</span><span class="sc">${</span>c<span class="op">.</span><span class="at">superficie</span><span class="sc">}</span><span class="vs">&lt;/b&gt;.&lt;/p&gt;</span></span>
+<span id="cb7-299"><a href="#cb7-299" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span>gs<span class="op">.</span><span class="at">r</span> <span class="op">&gt;</span> <span class="dv">80</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;Con un RQD de más de 80 %, el punto se sale por arriba de esta carta. El macizo es casi masivo: comprueba si de verdad se puede tratar como un todo.&lt;/p&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">`</span><span class="op">;</span></span>
+<span id="cb7-300"><a href="#cb7-300" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Una junta con relleno blando hace bajar el GSI tanto como una fracturación intensa.</small></p>
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Carta simplificada, con líneas rectas y paralelas. No incluye las estructuras masiva ni foliada.</li><li>El cálculo ayuda, pero no sustituye a la observación. Si no coincide con lo que se ve, hay que averiguar por qué.</li></ul></details>
+</div>
+</section>
+<section id="a-partir-del-rmr-o-de-q" class="level3">
+<h3 class="anchored" data-anchor-id="a-partir-del-rmr-o-de-q">A partir del RMR o de Q</h3>
+<p>Si solo se dispone de otra clasificación, se puede convertir, siempre que antes se le <strong>quiten</strong> el agua, las tensiones y la orientación. De Q se usa solo:</p>
+<p><span class="math display">\[
+Q' = \frac{\mathrm{RQD}}{J_n}\cdot\frac{J_r}{J_a} \tag{6.6}
+\]</span></p>
+<p>y del RMR de 1989, el valor <span class="math inline">\(\mathrm{RMR}'\)</span>, calculado con el terreno <strong>seco</strong> (15 puntos en agua) y <strong>sin</strong> ajuste por orientación:</p>
+<p><span class="math display">\[
+\mathrm{GSI} = \mathrm{RMR}' - 5 \qquad (\mathrm{RMR}' &gt; 23) \tag{6.7}
+\]</span></p>
+<p><span class="math display">\[
+\mathrm{GSI} = 9\,\ln Q' + 44 \tag{6.8}
+\]</span></p>
+<p>Son aproximaciones antiguas. Es mejor valorar el GSI directamente y usar estas para <strong>contrastar</strong>.</p>
+</section>
+</section>
+<section id="relación-entre-los-índices" class="level2">
+<h2 class="anchored" data-anchor-id="relación-entre-los-índices">6.3 Relación entre los índices</h2>
+<p>Entre el RMR y Q se usa mucho la relación de Bieniawski (1976):</p>
+<p><span class="math display">\[
+\mathrm{RMR} \approx 9\,\ln Q + 44 \tag{6.9}
+\]</span></p>
+<p>Los datos reales se apartan de ella con facilidad <strong>10 o 20 puntos</strong>, porque los dos índices no miden lo mismo:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>RMR</th>
+<th>Q</th>
+<th>GSI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Escala</td>
+<td>0 – 100, lineal</td>
+<td>0,001 – 1000, logarítmica</td>
+<td>0 – 100, lineal</td>
+</tr>
+<tr class="even">
+<td>Fracturación</td>
+<td>RQD y espaciado</td>
+<td>RQD y número de familias</td>
+<td>Estructura</td>
+</tr>
+<tr class="odd">
+<td>Estado de las juntas</td>
+<td>Sí</td>
+<td>Sí, con más peso</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Resistencia de la matriz</td>
+<td>Sí</td>
+<td>Solo en relación con la tensión</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Agua</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Tensiones</td>
+<td>No</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Orientación</td>
+<td>Sí, con un ajuste</td>
+<td>Solo al elegir la junta</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Uso principal</td>
+<td>Túneles, valoración general</td>
+<td>Sostenimiento de túneles</td>
+<td>Parámetros de Hoek-Brown</td>
+</tr>
+</tbody>
+</table>
+<p>No se debe convertir un índice en otro y presentarlos como <strong>dos</strong> valoraciones independientes. Lo correcto es calcular cada uno con los datos de campo.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 4 · Un macizo, tres caminos</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="360" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 359;"><span id="cb8-360"><a href="#cb8-360" aria-hidden="true" tabindex="-1"></a>viewof tr <span class="op">=</span> <span class="fu">panel</span>(<span class="st">"r6-tres"</span><span class="op">,</span> {</span>
+<span id="cb8-361"><a href="#cb8-361" aria-hidden="true" tabindex="-1"></a>  <span class="dt">r</span><span class="op">:</span> <span class="fu">rango</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">70</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"RQD (%)"</span>})<span class="op">,</span></span>
+<span id="cb8-362"><a href="#cb8-362" aria-hidden="true" tabindex="-1"></a>  <span class="dt">j</span><span class="op">:</span> <span class="fu">rango</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">30</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">22</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Estado de las juntas"</span>})<span class="op">,</span></span>
+<span id="cb8-363"><a href="#cb8-363" aria-hidden="true" tabindex="-1"></a>  <span class="dt">m</span><span class="op">:</span> <span class="fu">rango</span>([<span class="dv">5</span><span class="op">,</span> <span class="dv">35</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">22</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Matriz + espaciado"</span>})<span class="op">,</span></span>
+<span id="cb8-364"><a href="#cb8-364" aria-hidden="true" tabindex="-1"></a>  <span class="dt">n</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(JN)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"3 familias"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Familias, Jn"</span>})<span class="op">,</span></span>
+<span id="cb8-365"><a href="#cb8-365" aria-hidden="true" tabindex="-1"></a>  <span class="dt">jr</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(JR)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"planas, rugosas"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Rugosidad, Jr"</span>})<span class="op">,</span></span>
+<span id="cb8-366"><a href="#cb8-366" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ja</span><span class="op">:</span> <span class="fu">lista</span>(<span class="fu">opciones</span>(JA)<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="st">"algo alterada, sin arcilla"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Alteración, Ja"</span>})</span>
+<span id="cb8-367"><a href="#cb8-367" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="372" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 371;"><span id="cb9-372"><a href="#cb9-372" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-373"><a href="#cb9-373" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pr <span class="op">=</span> tr<span class="op">.</span><span class="at">r</span> <span class="op">&gt;=</span> <span class="dv">90</span> <span class="op">?</span> <span class="dv">20</span> <span class="op">:</span> tr<span class="op">.</span><span class="at">r</span> <span class="op">&gt;=</span> <span class="dv">75</span> <span class="op">?</span> <span class="dv">17</span> <span class="op">:</span> tr<span class="op">.</span><span class="at">r</span> <span class="op">&gt;=</span> <span class="dv">50</span> <span class="op">?</span> <span class="dv">13</span> <span class="op">:</span> tr<span class="op">.</span><span class="at">r</span> <span class="op">&gt;=</span> <span class="dv">25</span> <span class="op">?</span> <span class="dv">8</span> <span class="op">:</span> <span class="dv">3</span><span class="op">,</span> seco <span class="op">=</span> tr<span class="op">.</span><span class="at">m</span> <span class="op">+</span> pr <span class="op">+</span> tr<span class="op">.</span><span class="at">j</span> <span class="op">+</span> <span class="dv">15</span><span class="op">,</span> v <span class="op">=</span> <span class="fu">q</span>({<span class="dt">rqd</span><span class="op">:</span> tr<span class="op">.</span><span class="at">r</span><span class="op">,</span> <span class="dt">jn</span><span class="op">:</span> <span class="fu">puntosDe</span>(JN<span class="op">,</span> tr<span class="op">.</span><span class="at">n</span>)<span class="op">,</span> <span class="dt">jr</span><span class="op">:</span> <span class="fu">puntosDe</span>(JR<span class="op">,</span> tr<span class="op">.</span><span class="at">jr</span>)<span class="op">,</span> <span class="dt">ja</span><span class="op">:</span> <span class="fu">puntosDe</span>(JA<span class="op">,</span> tr<span class="op">.</span><span class="at">ja</span>)})<span class="op">;</span></span>
+<span id="cb9-374"><a href="#cb9-374" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> [[<span class="st">"RQD y juntas (6.5)"</span><span class="op">,</span> <span class="fu">gsiCarta</span>(tr<span class="op">.</span><span class="at">r</span><span class="op">,</span> tr<span class="op">.</span><span class="at">j</span>)]<span class="op">,</span> [<span class="st">"RMR′ − 5 (6.7)"</span><span class="op">,</span> <span class="fu">gsiRmr</span>(seco)]<span class="op">,</span> [<span class="st">"Con Q′ (6.8)"</span><span class="op">,</span> <span class="fu">gsiQ</span>(v<span class="op">.</span><span class="at">qp</span>)]]<span class="op">.</span><span class="fu">map</span>(([n<span class="op">,</span> x]) <span class="kw">=&gt;</span> [n<span class="op">,</span> x <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">100</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> x))])<span class="op">,</span> ok <span class="op">=</span> g<span class="op">.</span><span class="fu">filter</span>((x) <span class="kw">=&gt;</span> x[<span class="dv">1</span>] <span class="op">!=</span> <span class="kw">null</span>)<span class="op">,</span> a <span class="op">=</span> d3<span class="op">.</span><span class="fu">min</span>(ok<span class="op">,</span> (x) <span class="kw">=&gt;</span> x[<span class="dv">1</span>])<span class="op">,</span> b <span class="op">=</span> d3<span class="op">.</span><span class="fu">max</span>(ok<span class="op">,</span> (x) <span class="kw">=&gt;</span> x[<span class="dv">1</span>])<span class="op">;</span></span>
+<span id="cb9-375"><a href="#cb9-375" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w <span class="op">=</span> <span class="dv">440</span><span class="op">,</span> X <span class="op">=</span> (x) <span class="kw">=&gt;</span> <span class="dv">156</span> <span class="op">+</span> x <span class="op">*</span> <span class="fl">2.6</span><span class="op">,</span> col <span class="op">=</span> [AZ<span class="op">,</span> OC<span class="op">,</span> <span class="st">"#2c7a4b"</span>]<span class="op">;</span></span>
+<span id="cb9-376"><a href="#cb9-376" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> s <span class="op">=</span> <span class="vs">`&lt;svg viewBox="0 0 </span><span class="sc">${</span>w<span class="sc">}</span><span class="vs"> 156" width="506" style="max-width:100%;height:auto" role="img" aria-label="GSI obtenido por tres caminos" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="</span><span class="sc">${</span>TI<span class="sc">}</span><span class="vs">"&gt;&lt;rect width="</span><span class="sc">${</span>w<span class="sc">}</span><span class="vs">" height="156" fill="#fff"/&gt;&lt;rect x="</span><span class="sc">${</span><span class="fu">X</span>(a)<span class="sc">}</span><span class="vs">" y="8" width="</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">2</span><span class="op">,</span> <span class="fu">X</span>(b) <span class="op">-</span> <span class="fu">X</span>(a))<span class="sc">}</span><span class="vs">" height="112" fill="#e9eef3"/&gt;`</span> <span class="op">+</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">101</span><span class="op">,</span> <span class="dv">20</span>)<span class="op">.</span><span class="fu">map</span>((k) <span class="kw">=&gt;</span> <span class="vs">`&lt;path d="M</span><span class="sc">${</span><span class="fu">X</span>(k)<span class="sc">}</span><span class="vs">,8 V120" stroke="#d6e2ee"/&gt;&lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(k)<span class="sc">}</span><span class="vs">" y="140" text-anchor="middle" font-size="14"&gt;</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs">&lt;/text&gt;`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>) <span class="op">+</span> g<span class="op">.</span><span class="fu">map</span>(([n<span class="op">,</span> x]<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="vs">`&lt;text x="146" y="</span><span class="sc">${</span><span class="dv">34</span> <span class="op">+</span> i <span class="op">*</span> <span class="dv">36</span><span class="sc">}</span><span class="vs">" text-anchor="end" font-size="14"&gt;</span><span class="sc">${</span>n<span class="sc">}</span><span class="vs">&lt;/text&gt;`</span> <span class="op">+</span> (x <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`&lt;text x="166" y="</span><span class="sc">${</span><span class="dv">34</span> <span class="op">+</span> i <span class="op">*</span> <span class="dv">36</span><span class="sc">}</span><span class="vs">" font-size="14"&gt;no se aplica&lt;/text&gt;`</span> <span class="op">:</span> <span class="vs">`&lt;circle cx="</span><span class="sc">${</span><span class="fu">X</span>(x)<span class="sc">}</span><span class="vs">" cy="</span><span class="sc">${</span><span class="dv">29</span> <span class="op">+</span> i <span class="op">*</span> <span class="dv">36</span><span class="sc">}</span><span class="vs">" r="7" fill="</span><span class="sc">${</span>col[i]<span class="sc">}</span><span class="vs">"/&gt;&lt;text x="</span><span class="sc">${</span><span class="fu">X</span>(x) <span class="op">+</span> (x <span class="op">&gt;</span> <span class="dv">80</span> <span class="op">?</span> <span class="op">-</span><span class="dv">13</span> <span class="op">:</span> <span class="dv">13</span>)<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="dv">34</span> <span class="op">+</span> i <span class="op">*</span> <span class="dv">36</span><span class="sc">}</span><span class="vs">" text-anchor="</span><span class="sc">${</span>x <span class="op">&gt;</span> <span class="dv">80</span> <span class="op">?</span> <span class="st">"end"</span> <span class="op">:</span> <span class="st">"start"</span><span class="sc">}</span><span class="vs">" font-weight="700" fill="</span><span class="sc">${</span>col[i]<span class="sc">}</span><span class="vs">" paint-order="stroke" stroke="#fff" stroke-width="4"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(x<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">&lt;/text&gt;`</span>))<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>) <span class="op">+</span> <span class="st">"&lt;/svg&gt;"</span><span class="op">;</span></span>
+<span id="cb9-377"><a href="#cb9-377" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`</span><span class="sc">${</span><span class="fu">svgDesdeTexto</span>(s)<span class="sc">}</span></span>
+<span id="cb9-378"><a href="#cb9-378" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;RMR′ = </span><span class="sc">${</span>tr<span class="op">.</span><span class="at">m</span><span class="sc">}</span><span class="vs"> + </span><span class="sc">${</span>pr<span class="sc">}</span><span class="vs"> + </span><span class="sc">${</span>tr<span class="op">.</span><span class="at">j</span><span class="sc">}</span><span class="vs"> + 15 = &lt;b&gt;</span><span class="sc">${</span>seco<span class="sc">}</span><span class="vs">&lt;/b&gt; y Q′ = &lt;b&gt;</span><span class="sc">${</span><span class="fu">numQ</span>(v<span class="op">.</span><span class="at">qp</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;. El GSI va de &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(a<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; a &lt;b&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(b<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;</span><span class="sc">${</span>b <span class="op">-</span> a <span class="op">&gt;</span> <span class="dv">15</span> <span class="op">?</span> <span class="st">": la diferencia es grande, y habría que revisar los datos."</span> <span class="op">:</span> <span class="st">", una diferencia normal."</span><span class="sc">}</span><span class="vs">&lt;/p&gt;`</span><span class="op">;</span></span>
+<span id="cb9-379"><a href="#cb9-379" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><small>Las casillas se rellenan por separado, y es fácil ser incoherente: prueba con un estado de las juntas de 5 y pon la alteración en «sana».</small></p>
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>«Matriz + espaciado» es la suma de esas dos puntuaciones del RMR de 1989, como mucho 35.</li></ul></details>
+</div>
+</section>
+<section id="limitaciones-de-las-clasificaciones" class="level2">
+<h2 class="anchored" data-anchor-id="limitaciones-de-las-clasificaciones">6.4 Limitaciones de las clasificaciones</h2>
+<p>Sirven para <strong>ordenar</strong> la información, comparar tramos y comunicarse. En la obra son muy útiles para comprobar si el terreno es el que se esperaba en el proyecto. Pero:</p>
+<ul>
+<li><strong>No se deben usar solas.</strong> Forman parte de un proceso con reconocimientos, ensayos, cálculo y auscultación.</li>
+<li>Son adecuadas en <strong>estudios previos</strong>. No bastan para justificar el diseño definitivo.</li>
+<li>Se basan en <strong>obras anteriores</strong>. Fuera de esa experiencia, por ejemplo en rocas muy blandas o expansivas, no son fiables.</li>
+<li>Un número <strong>oculta</strong> el motivo: no dice si el problema es el agua, una falla o una familia mal orientada.</li>
+<li>Son <strong>subjetivas</strong>. Dos técnicos pueden dar valores distintos en el mismo frente.</li>
+</ul>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Buenas prácticas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Describir primero</strong> el macizo, con palabras, medidas, croquis y fotos. Puntuar después. Si solo se guardan las puntuaciones, nadie podrá revisarlas.</li>
+<li>Dar <strong>intervalos</strong>, no valores únicos.</li>
+<li>Aplicar <strong>al menos dos</strong> clasificaciones de forma independiente.</li>
+<li>Indicar la <strong>versión</strong> y las puntuaciones parciales.</li>
+<li>Dividir el macizo en tramos homogéneos. La media de un tramo bueno y una falla no representa a ninguno de los dos.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="ejemplo-completo" class="level2">
+<h2 class="anchored" data-anchor-id="ejemplo-completo">6.5 Ejemplo completo</h2>
+<p>Se estudia un túnel de carretera de <strong>10 m</strong> de anchura en granito, a profundidad media. En un afloramiento cercano se ha observado:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dato</th>
+<th>Para el RMR</th>
+<th>Para Q</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Matriz</td>
+<td><span class="math inline">\(\sigma_c\)</span> = 120 MPa: 12</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>RQD</td>
+<td>70 %: 13</td>
+<td>70</td>
+</tr>
+<tr class="odd">
+<td>Juntas</td>
+<td>Espaciado de 0,25 m: 10</td>
+<td>Tres familias: <span class="math inline">\(J_n\)</span> = 9</td>
+</tr>
+<tr class="even">
+<td>Estado de las juntas</td>
+<td>2 + 4 + 5 + 6 + 5 = 22</td>
+<td>Planas y rugosas, <span class="math inline">\(J_r\)</span> = 1,5; algo alteradas, <span class="math inline">\(J_a\)</span> = 2</td>
+</tr>
+<tr class="odd">
+<td>Agua</td>
+<td>Húmedo: 7</td>
+<td>Caudal medio: <span class="math inline">\(J_w\)</span> = 0,66</td>
+</tr>
+<tr class="even">
+<td>Tensiones</td>
+<td></td>
+<td>Favorables: SRF = 1</td>
+</tr>
+</tbody>
+</table>
+<p class="nota-fuente">
+Datos de ejemplo.
+</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Julia</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="d7ae9ad1" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> log</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>RQD, Jn, Jr, Ja, Jw, SRF <span class="op">=</span> <span class="dv">70</span>, <span class="dv">9</span>, <span class="fl">1.5</span>, <span class="dv">2</span>, <span class="fl">0.66</span>, <span class="dv">1</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>Q <span class="op">=</span> RQD<span class="op">/</span>Jn <span class="op">*</span> Jr<span class="op">/</span>Ja <span class="op">*</span> Jw<span class="op">/</span>SRF                            <span class="co"># (6.1)</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Q = </span><span class="sc">{</span>RQD<span class="op">/</span>Jn<span class="sc">:.2f}</span><span class="ss"> × </span><span class="sc">{</span>Jr<span class="op">/</span>Ja<span class="sc">:.2f}</span><span class="ss"> × </span><span class="sc">{</span>Jw<span class="op">/</span>SRF<span class="sc">:.2f}</span><span class="ss"> = </span><span class="sc">{</span>Q<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>B, ESR <span class="op">=</span> <span class="dv">10</span>, <span class="fl">1.0</span>                                       <span class="co"># (6.4)</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Vano sin sostenimiento: </span><span class="sc">{</span><span class="dv">2</span><span class="op">*</span>ESR<span class="op">*</span>Q<span class="op">**</span><span class="fl">0.4</span><span class="sc">:.1f}</span><span class="ss"> m, y el túnel tiene </span><span class="sc">{</span>B<span class="sc">}</span><span class="ss"> m"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>estado <span class="op">=</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">4</span> <span class="op">+</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">6</span> <span class="op">+</span> <span class="dv">5</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>RMR <span class="op">=</span> <span class="dv">12</span> <span class="op">+</span> <span class="dv">13</span> <span class="op">+</span> <span class="dv">10</span> <span class="op">+</span> estado <span class="op">+</span> <span class="dv">7</span>                        <span class="co"># RMR básico de 1989</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"RMR = </span><span class="sc">{</span>RMR<span class="sc">}</span><span class="ss">   desde Q: </span><span class="sc">{</span><span class="dv">9</span><span class="op">*</span>log(Q) <span class="op">+</span> <span class="dv">44</span><span class="sc">:.0f}</span><span class="ss">"</span>)   <span class="co"># (6.9)</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>Qp <span class="op">=</span> RQD<span class="op">/</span>Jn <span class="op">*</span> Jr<span class="op">/</span>Ja                                    <span class="co"># (6.6)</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>gsi <span class="op">=</span> (<span class="fl">1.5</span><span class="op">*</span>estado <span class="op">+</span> RQD<span class="op">/</span><span class="dv">2</span>,                             <span class="co"># (6.5)</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>       <span class="dv">12</span> <span class="op">+</span> <span class="dv">13</span> <span class="op">+</span> <span class="dv">10</span> <span class="op">+</span> estado <span class="op">+</span> <span class="dv">15</span> <span class="op">-</span> <span class="dv">5</span>,                 <span class="co"># (6.7)</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>       <span class="dv">9</span><span class="op">*</span>log(Qp) <span class="op">+</span> <span class="dv">44</span>)                                 <span class="co"># (6.8)</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"GSI = </span><span class="sc">{:.0f}</span><span class="st"> (RQD y juntas), </span><span class="sc">{:.0f}</span><span class="st"> (RMR'), </span><span class="sc">{:.0f}</span><span class="st"> (Q')"</span>.<span class="bu">format</span>(<span class="op">*</span>gsi))</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Si en cada parámetro se elige la clase vecina</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>peor  <span class="op">=</span> <span class="dv">60</span><span class="op">/</span><span class="dv">12</span> <span class="op">*</span> <span class="dv">1</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> <span class="fl">0.5</span><span class="op">/</span><span class="dv">1</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>mejor <span class="op">=</span> <span class="dv">80</span><span class="op">/</span><span class="dv">6</span>  <span class="op">*</span> <span class="dv">2</span><span class="op">/</span><span class="dv">1</span> <span class="op">*</span> <span class="dv">1</span><span class="op">/</span><span class="dv">1</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Q entre </span><span class="sc">{</span>peor<span class="sc">:.1f}</span><span class="ss"> y </span><span class="sc">{</span>mejor<span class="sc">:.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Q = 7.78 × 0.75 × 0.66 = 3.9
+Vano sin sostenimiento: 3.4 m, y el túnel tiene 10 m
+RMR = 64   desde Q: 56
+GSI = 68 (RQD y juntas), 67 (RMR'), 60 (Q')
+Q entre 0.8 y 27</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Printf</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Índice Q                                                (6.1)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>RQD, Jn, Jr, Ja, Jw, SRF <span class="op">=</span> <span class="fl">70</span>, <span class="fl">9</span>, <span class="fl">1.5</span>, <span class="fl">2</span>, <span class="fl">0.66</span>, <span class="fl">1</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>Q <span class="op">=</span> RQD<span class="op">/</span>Jn <span class="op">*</span> Jr<span class="op">/</span>Ja <span class="op">*</span> Jw<span class="op">/</span>SRF</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Q = %.2f × %.2f × %.2f = %.1f</span><span class="sc">\n</span><span class="st">"</span>, RQD<span class="op">/</span>Jn, Jr<span class="op">/</span>Ja, Jw<span class="op">/</span>SRF, Q)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Vano sin sostenimiento, túnel de carretera              (6.4)</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>B, ESR <span class="op">=</span> <span class="fl">10</span>, <span class="fl">1.0</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Vano sin sostenimiento: %.1f m, y el túnel tiene %d m</span><span class="sc">\n</span><span class="st">"</span>, <span class="fl">2</span>ESR<span class="op">*</span>Q<span class="op">^</span><span class="fl">0.4</span>, B)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co"># RMR básico de 1989 y el que correspondería a Q          (6.9)</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>estado <span class="op">=</span> <span class="fl">2</span> <span class="op">+</span> <span class="fl">4</span> <span class="op">+</span> <span class="fl">5</span> <span class="op">+</span> <span class="fl">6</span> <span class="op">+</span> <span class="fl">5</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>RMR <span class="op">=</span> <span class="fl">12</span> <span class="op">+</span> <span class="fl">13</span> <span class="op">+</span> <span class="fl">10</span> <span class="op">+</span> estado <span class="op">+</span> <span class="fl">7</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"RMR = %d   desde Q: %.0f</span><span class="sc">\n</span><span class="st">"</span>, RMR, <span class="fl">9</span><span class="fu">log</span>(Q) <span class="op">+</span> <span class="fl">44</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="co"># GSI por tres caminos</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>Qp <span class="op">=</span> RQD<span class="op">/</span>Jn <span class="op">*</span> Jr<span class="op">/</span>Ja                                     <span class="co"># (6.6)</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>gsi <span class="op">=</span> [<span class="fl">1.5</span>estado <span class="op">+</span> RQD<span class="op">/</span><span class="fl">2</span>,                               <span class="co"># (6.5)</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>       <span class="fl">12</span> <span class="op">+</span> <span class="fl">13</span> <span class="op">+</span> <span class="fl">10</span> <span class="op">+</span> estado <span class="op">+</span> <span class="fl">15</span> <span class="op">-</span> <span class="fl">5</span>,                  <span class="co"># (6.7)</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>       <span class="fl">9</span><span class="fu">log</span>(Qp) <span class="op">+</span> <span class="fl">44</span>]                                   <span class="co"># (6.8)</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"GSI = %.0f (RQD y juntas), %.0f (RMR'), %.0f (Q')</span><span class="sc">\n</span><span class="st">"</span>, gsi<span class="op">...</span>)</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Si en cada parámetro se elige la clase vecina</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>peor, mejor <span class="op">=</span> <span class="fl">60</span><span class="op">/</span><span class="fl">12</span> <span class="op">*</span> <span class="fl">1</span><span class="op">/</span><span class="fl">3</span> <span class="op">*</span> <span class="fl">0.5</span><span class="op">/</span><span class="fl">1</span>, <span class="fl">80</span><span class="op">/</span><span class="fl">6</span> <span class="op">*</span> <span class="fl">2</span><span class="op">/</span><span class="fl">1</span> <span class="op">*</span> <span class="fl">1</span><span class="op">/</span><span class="fl">1</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a><span class="pp">@printf</span>(<span class="st">"Q entre %.1f y %.0f</span><span class="sc">\n</span><span class="st">"</span>, peor, mejor)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text salida-julia"><code>Q = 7.78 × 0.75 × 0.66 = 3.9
+Vano sin sostenimiento: 3.4 m, y el túnel tiene 10 m
+RMR = 64   desde Q: 56
+GSI = 68 (RQD y juntas), 67 (RMR'), 60 (Q')
+Q entre 0.8 y 27
+</code></pre>
+</div>
+</div>
+</div>
+<p><strong>Qué se deduce:</strong></p>
+<ul>
+<li>Q = 3,9 es calidad <strong>mala</strong>, justo en el límite con la media. El RMR básico, 64, es calidad <strong>buena</strong>. No es una contradicción: Q penaliza más unas juntas planas y algo alteradas, y el RMR premia la matriz resistente.</li>
+<li>El túnel <strong>necesita sostenimiento</strong>: sin él solo aguantarían unos 3,4 m.</li>
+<li>El GSI está entre <strong>60 y 68</strong>. Para el cálculo se tomaría un intervalo de 60 a 70, y se comprobaría el resultado en los dos extremos.</li>
+<li>Si en cada parámetro se hubiera elegido la clase de al lado, Q iría de <strong>0,8 a 27</strong>. Por eso no se debe dar un único valor.</li>
+</ul>
+</section>
+<section id="cuestionario-resuelto" class="level2">
+<h2 class="anchored" data-anchor-id="cuestionario-resuelto">Cuestionario resuelto</h2>
+<p>Intenta responder cada pregunta antes de desplegar la solución.</p>
+<p><strong>1. Dos túneles tienen Q = 0,5 y Q = 5. ¿Es el segundo macizo diez veces mejor?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No en sentido literal. La escala es logarítmica: hay un orden de magnitud de diferencia, que equivale a unos 20 puntos de RMR según (6.9). El vano sin sostenimiento se multiplica por <span class="math inline">\(10^{0{,}4} = 2{,}5\)</span>, no por 10.</p>
+</div>
+</div>
+</div>
+<p><strong>2. ¿Por qué se toma RQD = 10 cuando el medido es 0?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Porque Q es un producto. Con RQD = 0 daría siempre 0, sin distinguir una roca triturada seca y sin arcilla de una falla con agua y arcilla expansiva.</p>
+</div>
+</div>
+</div>
+<p><strong>3. Un informe da GSI = 40 «porque hay mucha agua». ¿Es correcto?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;El agua no interviene en el GSI. Se tiene en cuenta después, en el cálculo, con tensiones <strong>efectivas</strong>. Si se baja además el GSI, se penaliza dos veces. Otra cosa es que el agua haya alterado las juntas: entonces lo que baja es la calidad de su superficie.</p>
+</div>
+</div>
+</div>
+<p><strong>4. Un talud de 8 m de altura está en una caliza con juntas cada 3 m. ¿Se puede usar el GSI?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;Los bloques son grandes en comparación con el talud, y la rotura será la de bloques concretos. Hay que estudiar la cinemática y la resistencia de cada junta (Temas 2 y 4). El SMR también puede dar una primera idea.</p>
+</div>
+</div>
+</div>
+<p><strong>5. Con <span class="math inline">\(J_r/J_a = 1{,}5/2\)</span>, ¿qué ángulo de rozamiento tienen aproximadamente las juntas? ¿Y con relleno de arcilla blanda y juntas planas y lisas?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>En el primer caso, <span class="math inline">\(\arctan 0{,}75 = 37°\)</span>. En el segundo, <span class="math inline">\(J_r = 1\)</span> y <span class="math inline">\(J_a = 8\)</span>: <span class="math inline">\(\arctan 0{,}125 = 7°\)</span>. El orden de magnitud coincide con los valores de arcillas del Tema 4.</p>
+</div>
+</div>
+</div>
+<p><strong>6. Se ha calculado el RMR en un tramo y se ha pasado a Q con la relación (6.9). El informe dice que «las dos clasificaciones coinciden». ¿Qué opinas?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Que no demuestra nada. Q se ha obtenido del propio RMR, así que tienen que coincidir. Para contrastar hay que valorar <span class="math inline">\(J_n\)</span>, <span class="math inline">\(J_r\)</span>, <span class="math inline">\(J_a\)</span>, <span class="math inline">\(J_w\)</span> y SRF con las observaciones de campo.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicios-con-datos-aleatorios" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</h2>
+<p>Cada vez que pulsas el botón cambian los datos. Resuelve el ejercicio y despliega la solución para comprobarlo.</p>
+<section id="ejercicio-a-índice-q" class="level3">
+<h3 class="anchored" data-anchor-id="ejercicio-a-índice-q">Ejercicio A · Índice Q</h3>
+<div class="ejercicio">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb14" data-startfrom="526" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 525;"><span id="cb14-526"><a href="#cb14-526" aria-hidden="true" tabindex="-1"></a>viewof nA <span class="op">=</span> <span class="fu">botonContador</span>(<span class="st">"Datos nuevos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb15" data-startfrom="531" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 530;"><span id="cb15-531"><a href="#cb15-531" aria-hidden="true" tabindex="-1"></a>eA <span class="op">=</span> { nA<span class="op">;</span> <span class="cf">return</span> <span class="fu">ejercicioQ</span>()<span class="op">;</span> }</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb16" data-startfrom="536" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 535;"><span id="cb16-536"><a href="#cb16-536" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Calcula Q y la calidad de este macizo:&lt;/p&gt;</span></span>
+<span id="cb16-537"><a href="#cb16-537" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;table class="tabla-res"&gt;&lt;tbody&gt;</span></span>
+<span id="cb16-538"><a href="#cb16-538" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tr&gt;&lt;td&gt;RQD&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>eA<span class="op">.</span><span class="at">rqd</span><span class="sc">}</span><span class="vs"> %&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Juntas&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>eA<span class="op">.</span><span class="at">n</span>[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Rugosidad&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>eA<span class="op">.</span><span class="at">r</span>[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Alteración&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>eA<span class="op">.</span><span class="at">a</span>[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Agua&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span>eA<span class="op">.</span><span class="at">w</span>[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;SRF&lt;/td&gt;&lt;td&gt;</span><span class="sc">${</span><span class="fu">num</span>(eA<span class="op">.</span><span class="at">srf</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;</span></span>
+<span id="cb16-539"><a href="#cb16-539" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/tbody&gt;&lt;/table&gt;</span></span>
+<span id="cb16-540"><a href="#cb16-540" aria-hidden="true" tabindex="-1"></a><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver la solución"</span><span class="op">,</span></span>
+<span id="cb16-541"><a href="#cb16-541" aria-hidden="true" tabindex="-1"></a>  eA<span class="op">.</span><span class="at">rqd</span> <span class="op">&lt;</span> <span class="dv">10</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;El RQD es menor de 10: se usa 10.&lt;/p&gt;`</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">``</span><span class="op">,</span></span>
+<span id="cb16-542"><a href="#cb16-542" aria-hidden="true" tabindex="-1"></a>  tex<span class="op">.</span><span class="fu">block</span><span class="vs">`J_n = </span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">n</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> </span><span class="sc">\q</span><span class="vs">quad J_r = </span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">r</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> </span><span class="sc">\q</span><span class="vs">quad J_a = </span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">a</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> </span><span class="sc">\q</span><span class="vs">quad J_w = </span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">w</span>[<span class="dv">1</span>])<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb16-543"><a href="#cb16-543" aria-hidden="true" tabindex="-1"></a>  tex<span class="op">.</span><span class="fu">block</span><span class="vs">`Q = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">10</span><span class="op">,</span> eA<span class="op">.</span><span class="at">rqd</span>)<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">n</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">}</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">r</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">a</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">}</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">w</span>[<span class="dv">1</span>])<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">srf</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">tx</span>(eA<span class="op">.</span><span class="at">q</span><span class="op">,</span> eA<span class="op">.</span><span class="at">q</span> <span class="op">&lt;</span> <span class="dv">1</span> <span class="op">?</span> <span class="dv">2</span> <span class="op">:</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb16-544"><a href="#cb16-544" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html</span><span class="vs">`&lt;p&gt;Es de clase &lt;b&gt;</span><span class="sc">${</span>eA<span class="op">.</span><span class="at">clase</span><span class="op">.</span><span class="at">n</span><span class="sc">}</span><span class="vs">&lt;/b&gt;, calidad &lt;b&gt;</span><span class="sc">${</span>eA<span class="op">.</span><span class="at">clase</span><span class="op">.</span><span class="at">calidad</span><span class="sc">}</span><span class="vs">&lt;/b&gt;.&lt;/p&gt;`</span>)<span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-12" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-b-vano-sin-sostenimiento" class="level3">
+<h3 class="anchored" data-anchor-id="ejercicio-b-vano-sin-sostenimiento">Ejercicio B · Vano sin sostenimiento</h3>
+<div class="ejercicio">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb17" data-startfrom="553" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 552;"><span id="cb17-553"><a href="#cb17-553" aria-hidden="true" tabindex="-1"></a>viewof nB <span class="op">=</span> <span class="fu">botonContador</span>(<span class="st">"Datos nuevos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-13" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb18" data-startfrom="558" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 557;"><span id="cb18-558"><a href="#cb18-558" aria-hidden="true" tabindex="-1"></a>eB <span class="op">=</span> { nB<span class="op">;</span> <span class="cf">return</span> <span class="fu">ejercicioVano</span>()<span class="op">;</span> }</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-14" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb19" data-startfrom="563" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 562;"><span id="cb19-563"><a href="#cb19-563" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Se va a excavar un túnel de &lt;b&gt;</span><span class="sc">${</span>eB<span class="op">.</span><span class="at">B</span><span class="sc">}</span><span class="vs"> m&lt;/b&gt; de anchura en un macizo con Q = &lt;b&gt;</span><span class="sc">${</span><span class="fu">num</span>(eB<span class="op">.</span><span class="at">Q</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;. Su uso es «</span><span class="sc">${</span>eB<span class="op">.</span><span class="at">e</span>[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">», con ESR = &lt;b&gt;</span><span class="sc">${</span><span class="fu">num</span>(eB<span class="op">.</span><span class="at">e</span>[<span class="dv">1</span>])<span class="sc">}</span><span class="vs">&lt;/b&gt;. ¿Necesita sostenimiento?&lt;/p&gt;</span></span>
+<span id="cb19-564"><a href="#cb19-564" aria-hidden="true" tabindex="-1"></a><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver la solución"</span><span class="op">,</span></span>
+<span id="cb19-565"><a href="#cb19-565" aria-hidden="true" tabindex="-1"></a>  tex<span class="op">.</span><span class="fu">block</span><span class="vs">`D_e = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>eB<span class="op">.</span><span class="at">B</span><span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(eB<span class="op">.</span><span class="at">e</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">tx</span>(eB<span class="op">.</span><span class="at">de</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \t</span><span class="vs">ext{m}`</span><span class="op">,</span></span>
+<span id="cb19-566"><a href="#cb19-566" aria-hidden="true" tabindex="-1"></a>  tex<span class="op">.</span><span class="fu">block</span><span class="vs">`B_{</span><span class="sc">\t</span><span class="vs">ext{máx}} = 2</span><span class="sc">\c</span><span class="vs">dot </span><span class="sc">${</span><span class="fu">tx</span>(eB<span class="op">.</span><span class="at">e</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\c</span><span class="vs">dot </span><span class="sc">${</span><span class="fu">tx</span>(eB<span class="op">.</span><span class="at">Q</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">^{0{,}4} = </span><span class="sc">${</span><span class="fu">tx</span>(eB<span class="op">.</span><span class="at">v</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \t</span><span class="vs">ext{m}`</span><span class="op">,</span></span>
+<span id="cb19-567"><a href="#cb19-567" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html</span><span class="vs">`&lt;p&gt;</span><span class="sc">${</span>eB<span class="op">.</span><span class="at">estable</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`La anchura es menor: &lt;b&gt;no necesita&lt;/b&gt; sostenimiento sistemático, aunque puede haber que sujetar algún bloque.`</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`La anchura es mayor: &lt;b&gt;necesita&lt;/b&gt; sostenimiento. Para no necesitarlo haría falta Q ≥ </span><span class="sc">${</span><span class="fu">numQ</span>(eB<span class="op">.</span><span class="at">qmin</span>)<span class="sc">}</span><span class="vs">.`</span><span class="sc">}</span><span class="vs">&lt;/p&gt;`</span>)<span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-15" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicio-c-gsi-por-tres-caminos" class="level3">
+<h3 class="anchored" data-anchor-id="ejercicio-c-gsi-por-tres-caminos">Ejercicio C · GSI por tres caminos</h3>
+<div class="ejercicio">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb20" data-startfrom="576" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 575;"><span id="cb20-576"><a href="#cb20-576" aria-hidden="true" tabindex="-1"></a>viewof nC <span class="op">=</span> <span class="fu">botonContador</span>(<span class="st">"Datos nuevos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-16" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb21" data-startfrom="581" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 580;"><span id="cb21-581"><a href="#cb21-581" aria-hidden="true" tabindex="-1"></a>eC <span class="op">=</span> { nC<span class="op">;</span> <span class="cf">return</span> <span class="fu">ejercicioGSI</span>()<span class="op">;</span> }</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-17" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb22" data-startfrom="586" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 585;"><span id="cb22-586"><a href="#cb22-586" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p&gt;Un macizo tiene un RQD del &lt;b&gt;</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">rqd</span><span class="sc">}</span><span class="vs"> %&lt;/b&gt; y &lt;b&gt;</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">jc</span><span class="sc">}</span><span class="vs">&lt;/b&gt; puntos por el estado de las juntas. En el RMR de 1989, la matriz obtiene &lt;b&gt;</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">psc</span><span class="sc">}</span><span class="vs">&lt;/b&gt; puntos y el espaciado, &lt;b&gt;</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">ps</span><span class="sc">}</span><span class="vs">&lt;/b&gt;. Para Q, hay &lt;b&gt;</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">n</span>[<span class="dv">0</span>]<span class="sc">}</span><span class="vs">&lt;/b&gt; (J&lt;sub&gt;n&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">num</span>(eC<span class="op">.</span><span class="at">n</span>[<span class="dv">1</span>])<span class="sc">}</span><span class="vs">), J&lt;sub&gt;r&lt;/sub&gt; = &lt;b&gt;</span><span class="sc">${</span><span class="fu">num</span>(eC<span class="op">.</span><span class="at">jr</span>[<span class="dv">1</span>])<span class="sc">}</span><span class="vs">&lt;/b&gt; y J&lt;sub&gt;a&lt;/sub&gt; = &lt;b&gt;</span><span class="sc">${</span><span class="fu">num</span>(eC<span class="op">.</span><span class="at">ja</span>[<span class="dv">1</span>])<span class="sc">}</span><span class="vs">&lt;/b&gt;. Calcula el GSI de tres formas.&lt;/p&gt;</span></span>
+<span id="cb22-587"><a href="#cb22-587" aria-hidden="true" tabindex="-1"></a><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver la solución"</span><span class="op">,</span></span>
+<span id="cb22-588"><a href="#cb22-588" aria-hidden="true" tabindex="-1"></a>  tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\m</span><span class="vs">athrm{GSI} = 1{,}5</span><span class="sc">\c</span><span class="vs">dot </span><span class="sc">${</span>eC<span class="op">.</span><span class="at">jc</span><span class="sc">}</span><span class="vs"> + </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">rqd</span><span class="sc">}</span><span class="vs">}{2} = </span><span class="sc">${</span><span class="fu">tx</span>(eC<span class="op">.</span><span class="at">g</span>[<span class="dv">0</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb22-589"><a href="#cb22-589" aria-hidden="true" tabindex="-1"></a>  tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\m</span><span class="vs">athrm{RMR}' = </span><span class="sc">${</span>eC<span class="op">.</span><span class="at">psc</span><span class="sc">}</span><span class="vs">+</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">prqd</span><span class="sc">}</span><span class="vs">+</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">ps</span><span class="sc">}</span><span class="vs">+</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">jc</span><span class="sc">}</span><span class="vs">+15 = </span><span class="sc">${</span>eC<span class="op">.</span><span class="at">seco</span><span class="sc">}</span><span class="vs"> </span><span class="sc">\;\R</span><span class="vs">ightarrow</span><span class="sc">\;</span><span class="vs"> </span><span class="sc">\m</span><span class="vs">athrm{GSI} = </span><span class="sc">${</span>eC<span class="op">.</span><span class="at">g</span>[<span class="dv">1</span>]<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb22-590"><a href="#cb22-590" aria-hidden="true" tabindex="-1"></a>  tex<span class="op">.</span><span class="fu">block</span><span class="vs">`Q' = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>eC<span class="op">.</span><span class="at">rqd</span><span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(eC<span class="op">.</span><span class="at">n</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">}</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span><span class="fu">tx</span>(eC<span class="op">.</span><span class="at">jr</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">tx</span>(eC<span class="op">.</span><span class="at">ja</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">tx</span>(eC<span class="op">.</span><span class="at">qp</span>)<span class="sc">}</span><span class="vs"> </span><span class="sc">\;\R</span><span class="vs">ightarrow</span><span class="sc">\;</span><span class="vs"> </span><span class="sc">\m</span><span class="vs">athrm{GSI} = 9</span><span class="sc">\l</span><span class="vs">n </span><span class="sc">${</span><span class="fu">tx</span>(eC<span class="op">.</span><span class="at">qp</span>)<span class="sc">}</span><span class="vs"> + 44 = </span><span class="sc">${</span><span class="fu">tx</span>(eC<span class="op">.</span><span class="at">g</span>[<span class="dv">2</span>]<span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb22-591"><a href="#cb22-591" aria-hidden="true" tabindex="-1"></a>  <span class="fu">html</span><span class="vs">`&lt;p&gt;La media es </span><span class="sc">${</span><span class="fu">fmt</span>(eC<span class="op">.</span><span class="at">media</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs">. Se usaría un intervalo de unos 10 puntos alrededor, después de comprobarlo con la carta.&lt;/p&gt;`</span>)<span class="sc">}</span><span class="vs">`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-18" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="test-de-autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="test-de-autoevaluación">Test de autoevaluación</h2>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb23" data-startfrom="600" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 599;"><span id="cb23-600"><a href="#cb23-600" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-19" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb24" data-startfrom="605" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 604;"><span id="cb24-605"><a href="#cb24-605" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"En el índice Q, el cociente RQD/Jn representa…"</span><span class="op">,</span> [<span class="st">"la resistencia de las juntas"</span><span class="op">,</span> <span class="st">"el tamaño de los bloques"</span><span class="op">,</span> <span class="st">"el agua"</span><span class="op">,</span> <span class="st">"la orientación"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Más RQD y menos familias dan bloques más grandes."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-20" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb25" data-startfrom="610" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 609;"><span id="cb25-610"><a href="#cb25-610" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"RQD = 90, Jn = 9, Jr = 2, Ja = 1, Jw = 1 y SRF = 2. Q vale…"</span><span class="op">,</span> [<span class="st">"5"</span><span class="op">,</span> <span class="st">"10"</span><span class="op">,</span> <span class="st">"20"</span><span class="op">,</span> <span class="st">"40"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"(90/9)·(2/1)·(1/2) = 10·2·0,5 = 10."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-21" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb26" data-startfrom="615" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 614;"><span id="cb26-615"><a href="#cb26-615" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"¿Qué índice incluye de forma explícita las tensiones naturales?"</span><span class="op">,</span> [<span class="st">"el RMR"</span><span class="op">,</span> <span class="st">"el RQD"</span><span class="op">,</span> <span class="st">"el GSI"</span><span class="op">,</span> <span class="st">"Q"</span>]<span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="st">"Con el factor SRF."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-22" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb27" data-startfrom="620" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 619;"><span id="cb27-620"><a href="#cb27-620" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"Un ESR mayor corresponde a una obra…"</span><span class="op">,</span> [<span class="st">"más importante"</span><span class="op">,</span> <span class="st">"con menos exigencia de seguridad"</span><span class="op">,</span> <span class="st">"más profunda"</span><span class="op">,</span> <span class="st">"con más agua"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Una galería de mina temporal tiene un ESR de 3 a 5; una estación, 0,8."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-23" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb28" data-startfrom="625" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 624;"><span id="cb28-625"><a href="#cb28-625" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"El GSI se valora con…"</span><span class="op">,</span> [<span class="st">"la estructura y la superficie de las juntas"</span><span class="op">,</span> <span class="st">"el agua y las tensiones"</span><span class="op">,</span> <span class="st">"la resistencia de la matriz y el RQD"</span><span class="op">,</span> <span class="st">"la orientación y el espaciado"</span>]<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="st">"Son la fila y la columna de la carta."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-24" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb29" data-startfrom="630" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 629;"><span id="cb29-630"><a href="#cb29-630" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"RQD = 60 % y 20 puntos por el estado de las juntas. El GSI es…"</span><span class="op">,</span> [<span class="st">"40"</span><span class="op">,</span> <span class="st">"50"</span><span class="op">,</span> <span class="st">"60"</span><span class="op">,</span> <span class="st">"80"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"1,5·20 + 60/2 = 30 + 30 = 60."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-25" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb30" data-startfrom="635" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 634;"><span id="cb30-635"><a href="#cb30-635" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">7</span><span class="op">,</span> <span class="st">"El GSI no se debe usar en un macizo…"</span><span class="op">,</span> [<span class="st">"con cuatro familias de juntas"</span><span class="op">,</span> <span class="st">"muy fracturado"</span><span class="op">,</span> <span class="st">"con una sola familia dominante"</span><span class="op">,</span> <span class="st">"con juntas alteradas"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"La rotura sigue esos planos y el comportamiento depende de la dirección."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-26" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb31" data-startfrom="640" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 639;"><span id="cb31-640"><a href="#cb31-640" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">8</span><span class="op">,</span> <span class="st">"Lo más importante que se debe guardar de una estación de medida es…"</span><span class="op">,</span> [<span class="st">"el valor del RMR"</span><span class="op">,</span> <span class="st">"la descripción y las medidas de campo"</span><span class="op">,</span> <span class="st">"la clase, de I a V"</span><span class="op">,</span> <span class="st">"el valor medio de Q"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Con ellas se puede revisar o calcular cualquier clasificación más tarde."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-27" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb32" data-startfrom="645" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 644;"><span id="cb32-645"><a href="#cb32-645" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-28" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Figuras ampliables: botón en el pie y pulsación sobre la imagen. Se abre a tamaño legible, con desplazamiento.
+document.addEventListener("DOMContentLoaded", () => {
+  const figuras = document.querySelectorAll("main figure img");
+  if (!figuras.length) return;
+  const d = document.createElement("dialog");
+  d.className = "visor-figura";
+  d.innerHTML = '<div class="barra"><button type="button" class="btn btn-sm btn-primary">Cerrar</button></div><div class="hoja" tabindex="0"></div><p></p>';
+  document.body.append(d);
+  const img = new Image(), pie = d.querySelector("p");
+  d.querySelector(".hoja").append(img);
+  d.querySelector("button").onclick = () => d.close();
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  figuras.forEach((f) => {
+    const caption = f.closest("figure").querySelector("figcaption");
+    const texto = caption ? caption.textContent.trim() : f.alt;
+    const abrir = () => { img.src = f.currentSrc || f.src; img.alt = f.alt; pie.textContent = texto; d.setAttribute("aria-label", texto); d.showModal(); d.querySelector(".hoja").scrollTo(0, 0); };
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "boton-ampliar"; b.textContent = "Ampliar figura";
+    b.setAttribute("aria-label", "Ampliar: " + texto);
+    b.onclick = abrir; f.onclick = abrir; f.style.cursor = "zoom-in";
+    (caption || f.parentElement).append(" ", b);
+  });
+});
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7Zm10LCB0eH0gZnJvbSBcIi4vb2pzL3JvY2FzLmpzXCJcbmltcG9ydCB7Sk4sIEpSLCBKQSwgSlcsIEVTUiwgcSwgY2xhc2VRLCB2YW5vTWF4LCBkaW1FcSwgcU1pbiwgcm1yRGVRLCBnc2lDYXJ0YSwgZ3NpUm1yLCBnc2lRLCBjYXNpbGxhIGFzIGNlbGRhLCBlamVyY2ljaW9RLCBlamVyY2ljaW9WYW5vLCBlamVyY2ljaW9HU0l9IGZyb20gXCIuL29qcy9pbmRpY2VzLmpzXCJcbmltcG9ydCB7b3BjaW9uZXMsIHB1bnRvc0RlLCBjbGFzZX0gZnJvbSBcIi4vb2pzL2NsYXNpZmljYWNpb25lcy5qc1wiXG5pbXBvcnQge2dyYWZpY28sIEFaLCBSTywgT0MsIFRJfSBmcm9tIFwiLi9vanMvZGlidWpvcy5qc1wiXG5pbXBvcnQge3N2Z1EsIHN2Z0dTSSwgbnVtUX0gZnJvbSBcIi4vb2pzL2RpYnVqb3M2LmpzXCJcbmltcG9ydCB7cGFuZWwsIHJhbmdvLCBudW1lcm8sIG9wY2lvbiwgbGlzdGEsIGNhc2lsbGEsIHRhYmxhLCBudW19IGZyb20gXCIuL29qcy9jb250cm9sZXMuanNcIlxuaW1wb3J0IHtjcmVhclRlc3QsIHBsZWdhYmxlLCBib3RvbkNvbnRhZG9yLCBzdmdEZXNkZVRleHRvfSBmcm9tIFwiLi9vanMvY29tdW4uanNcIlxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHFxID0gcGFuZWwoXCJyNi1xXCIsIHtcbiAgcjogcmFuZ28oWzAsIDEwMF0sIHtzdGVwOiA1LCB2YWx1ZTogNzAsIGxhYmVsOiBcIlJRRCAoJSlcIn0pLFxuICBuOiBsaXN0YShvcGNpb25lcyhKTiksIHt2YWx1ZTogXCIzIGZhbWlsaWFzXCIsIGxhYmVsOiBcIkZhbWlsaWFzLCBKblwifSksXG4gIGpyOiBsaXN0YShvcGNpb25lcyhKUiksIHt2YWx1ZTogXCJwbGFuYXMsIHJ1Z29zYXNcIiwgbGFiZWw6IFwiUnVnb3NpZGFkLCBKclwifSksXG4gIGphOiBsaXN0YShvcGNpb25lcyhKQSksIHt2YWx1ZTogXCJhbGdvIGFsdGVyYWRhLCBzaW4gYXJjaWxsYVwiLCBsYWJlbDogXCJBbHRlcmFjacOzbiwgSmFcIn0pLFxuICB3OiBsaXN0YShvcGNpb25lcyhKVyksIHt2YWx1ZTogXCJjYXVkYWwgbWVkaW9cIiwgbGFiZWw6IFwiQWd1YSwgSndcIn0pLFxuICBzOiBudW1lcm8oWzAuNSwgNDAwXSwge3N0ZXA6IDAuNSwgdmFsdWU6IDEsIGxhYmVsOiBcIlRlbnNpb25lcywgU1JGXCJ9KVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgcCA9IHtycWQ6IHFxLnIsIGpuOiBwdW50b3NEZShKTiwgcXEubiksIGpyOiBwdW50b3NEZShKUiwgcXEuanIpLCBqYTogcHVudG9zRGUoSkEsIHFxLmphKSwganc6IHB1bnRvc0RlKEpXLCBxcS53KSwgc3JmOiBxcS5zfSwgdiA9IHEocCksIGMgPSBjbGFzZVEodi5xKTtcbiAgcmV0dXJuIGh0bWxgJHtzdmdEZXNkZVRleHRvKHN2Z1EoW3tuOiBcIlJRRC9KblwiLCBkOiBcInRhbWHDsW8gZGUgYmxvcXVlXCIsIHY6IHYuYmxvcXVlfSwge246IFwiSnIvSmFcIiwgZDogXCJyZXNpc3RlbmNpYVwiLCB2OiB2LmNvcnRlfSwge246IFwiSncvU1JGXCIsIGQ6IFwiYWd1YSB5IHRlbnNpb25lc1wiLCB2OiB2LmFjdGl2YX1dLCB2LnEpKX1cbiAgPHA+USA9IDxiPiR7bnVtUSh2LnEpfTwvYj4sIGNsYXNlIDxiPiR7Yy5ufTwvYj4sIGNhbGlkYWQgPGI+JHtjLmNhbGlkYWR9PC9iPi4gTGFzIGp1bnRhcyB0aWVuZW4gdW4gcm96YW1pZW50byBhcHJveGltYWRvIGRlICR7Zm10KHYuZmksIDApfcKwLjwvcD5cbiAgPHA+VmFsb3JlcyB1c2Fkb3M6IEo8c3ViPm48L3N1Yj4gPSAke251bShwLmpuKX0sIEo8c3ViPnI8L3N1Yj4gPSAke251bShwLmpyKX0sIEo8c3ViPmE8L3N1Yj4gPSAke251bShwLmphKX0geSBKPHN1Yj53PC9zdWI+ID0gJHtudW0ocC5qdyl9LjwvcD5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHZhID0gcGFuZWwoXCJyNi12YW5vXCIsIHtcbiAgcTogbnVtZXJvKFswLjAwMSwgMTAwMF0sIHtzdGVwOiAxLCB2YWx1ZTogMy45LCBsYWJlbDogXCLDjW5kaWNlIFFcIn0pLFxuICBCOiByYW5nbyhbMSwgMzBdLCB7c3RlcDogMC41LCB2YWx1ZTogMTAsIGxhYmVsOiBcIkFuY2h1cmEgQiAobSlcIn0pLFxuICB1OiBsaXN0YShvcGNpb25lcyhFU1IpLCB7dmFsdWU6IFwiY2FycmV0ZXJhIG8gZmVycm9jYXJyaWxcIiwgbGFiZWw6IFwiVXNvXCJ9KVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgZSA9IHB1bnRvc0RlKEVTUiwgdmEudSksIHYgPSB2YW5vTWF4KHZhLnEsIGUpLCBvayA9IHZhLkIgPD0gdiwgeHMgPSBbMC4wMDEsIDEwMDBdLCBMID0geHMubWFwKCh4KSA9PiBbeCwgdmFub01heCh4LCBlKV0pO1xuICByZXR1cm4gaHRtbGAke3N2Z0Rlc2RlVGV4dG8oZ3JhZmljbyh7eDogWzAuMDAxLCAxMDAwXSwgeTogWzAuMSwgMTAwXSwgbHg6IHRydWUsIGx5OiB0cnVlLCBoOiAzMDAsIHh0OiBcIsOtbmRpY2UgUVwiLCB5dDogXCJhbmNodXJhIChtKVwiLCB0aXR1bG86IFwiVmFubyBzaW4gc29zdGVuaW1pZW50byBzZWfDum4gUVwiLFxuICAgIHpvbmFzOiBbe3A6IFtbMC4wMDEsIDAuMV0sIC4uLkwsIFsxMDAwLCAwLjFdXSwgYzogXCIjZTJlZmU2XCJ9LCB7cDogW1swLjAwMSwgMTAwXSwgLi4uTCwgWzEwMDAsIDEwMF1dLCBjOiBcIiNmOWU2ZTJcIn1dLCBzZXJpZXM6IFt7cDogTCwgYzogQVosIGc6IDN9XSxcbiAgICBub3RhczogW3t4OiAwLjAwMywgeTogMjUsIG46IFwiY29uIHNvc3RlbmltaWVudG9cIiwgYzogXCIjOGYyYjFmXCJ9LCB7eDogNDAwLCB5OiAwLjMsIG46IFwic2luIHNvc3RlbmltaWVudG9cIiwgYzogXCIjMWI1ZTMzXCIsIGE6IFwiZW5kXCJ9XSxcbiAgICBwdW50b3M6IFt7eDogdmEucSwgeTogdmEuQiwgYzogUk8sIG46IGZtdCh2YS5CLCAxKSArIFwiIG1cIiwgYTogdmEucSA+IDUwID8gXCJlbmRcIiA6IFwic3RhcnRcIiwgZHg6IHZhLnEgPiA1MCA/IC0xMCA6IDEwLCBkeTogLTEwfV19KSl9XG4gIDxwPiR7b2sgPyBodG1sYDxzcGFuIGNsYXNzPVwiZmFzZSBmYXNlLWVsYXN0aWNhXCI+U2luIHNvc3RlbmltaWVudG88L3NwYW4+YCA6IGh0bWxgPHNwYW4gY2xhc3M9XCJmYXNlIGZhc2UtcGxhc3RpY2FcIj5OZWNlc2l0YSBzb3N0ZW5pbWllbnRvPC9zcGFuPmB9IEVsIHZhbm8gbcOheGltbyBlcyBkZSA8Yj4ke2ZtdCh2LCAxKX0gbTwvYj4sIGNvbiBFU1IgPSAke251bShlKX0uIExhIGRpbWVuc2nDs24gZXF1aXZhbGVudGUgZXMgRDxzdWI+ZTwvc3ViPiA9ICR7Zm10KGRpbUVxKHZhLkIsIGUpLCAxKX0gbS48L3A+XG4gIDxwPlBhcmEgJHtmbXQodmEuQiwgMSl9IG0gZGUgYW5jaHVyYSBzaW4gc29zdGVuZXIgaGFyw61hIGZhbHRhIFEg4omlIDxiPiR7bnVtUShxTWluKHZhLkIsIGUpKX08L2I+LjwvcD5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGdzID0gcGFuZWwoXCJyNi1nc2lcIiwge1xuICByOiByYW5nbyhbMCwgMTAwXSwge3N0ZXA6IDEsIHZhbHVlOiA3MCwgbGFiZWw6IFwiUlFEICglKVwifSksXG4gIGo6IHJhbmdvKFswLCAzMF0sIHtzdGVwOiAxLCB2YWx1ZTogMjIsIGxhYmVsOiBcIkVzdGFkbyBkZSBsYXMganVudGFzXCJ9KVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgZyA9IGdzaUNhcnRhKGdzLnIsIGdzLmopLCBjID0gY2VsZGEoZ3MuciwgZ3Muaik7XG4gIHJldHVybiBodG1sYCR7c3ZnRGVzZGVUZXh0byhzdmdHU0koZ3MuciwgZ3MuaikpfVxuICA8cD5HU0kg4omIIDxiPiR7Zm10KGcsIDApfTwvYj4uIENvbnZpZW5lIHVzYXIgdW4gaW50ZXJ2YWxvLCBkZSAke2ZtdChNYXRoLm1heCgwLCBnIC0gNSksIDApfSBhICR7Zm10KE1hdGgubWluKDEwMCwgZyArIDUpLCAwKX0uPC9wPlxuICA8cD5Db3JyZXNwb25kZSBhIHVuYSBlc3RydWN0dXJhIDxiPiR7Yy5lc3RydWN0dXJhfTwvYj4geSBhIHVuYSBzdXBlcmZpY2llIDxiPiR7Yy5zdXBlcmZpY2llfTwvYj4uPC9wPlxuICAke2dzLnIgPiA4MCA/IGh0bWxgPHA+Q29uIHVuIFJRRCBkZSBtw6FzIGRlIDgwICUsIGVsIHB1bnRvIHNlIHNhbGUgcG9yIGFycmliYSBkZSBlc3RhIGNhcnRhLiBFbCBtYWNpem8gZXMgY2FzaSBtYXNpdm86IGNvbXBydWViYSBzaSBkZSB2ZXJkYWQgc2UgcHVlZGUgdHJhdGFyIGNvbW8gdW4gdG9kby48L3A+YCA6IFwiXCJ9YDtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiB0ciA9IHBhbmVsKFwicjYtdHJlc1wiLCB7XG4gIHI6IHJhbmdvKFswLCAxMDBdLCB7c3RlcDogMSwgdmFsdWU6IDcwLCBsYWJlbDogXCJSUUQgKCUpXCJ9KSxcbiAgajogcmFuZ28oWzAsIDMwXSwge3N0ZXA6IDEsIHZhbHVlOiAyMiwgbGFiZWw6IFwiRXN0YWRvIGRlIGxhcyBqdW50YXNcIn0pLFxuICBtOiByYW5nbyhbNSwgMzVdLCB7c3RlcDogMSwgdmFsdWU6IDIyLCBsYWJlbDogXCJNYXRyaXogKyBlc3BhY2lhZG9cIn0pLFxuICBuOiBsaXN0YShvcGNpb25lcyhKTiksIHt2YWx1ZTogXCIzIGZhbWlsaWFzXCIsIGxhYmVsOiBcIkZhbWlsaWFzLCBKblwifSksXG4gIGpyOiBsaXN0YShvcGNpb25lcyhKUiksIHt2YWx1ZTogXCJwbGFuYXMsIHJ1Z29zYXNcIiwgbGFiZWw6IFwiUnVnb3NpZGFkLCBKclwifSksXG4gIGphOiBsaXN0YShvcGNpb25lcyhKQSksIHt2YWx1ZTogXCJhbGdvIGFsdGVyYWRhLCBzaW4gYXJjaWxsYVwiLCBsYWJlbDogXCJBbHRlcmFjacOzbiwgSmFcIn0pXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBwciA9IHRyLnIgPj0gOTAgPyAyMCA6IHRyLnIgPj0gNzUgPyAxNyA6IHRyLnIgPj0gNTAgPyAxMyA6IHRyLnIgPj0gMjUgPyA4IDogMywgc2VjbyA9IHRyLm0gKyBwciArIHRyLmogKyAxNSwgdiA9IHEoe3JxZDogdHIuciwgam46IHB1bnRvc0RlKEpOLCB0ci5uKSwganI6IHB1bnRvc0RlKEpSLCB0ci5qciksIGphOiBwdW50b3NEZShKQSwgdHIuamEpfSk7XG4gIGNvbnN0IGcgPSBbW1wiUlFEIHkganVudGFzICg2LjUpXCIsIGdzaUNhcnRhKHRyLnIsIHRyLmopXSwgW1wiUk1S4oCyIOKIkiA1ICg2LjcpXCIsIGdzaVJtcihzZWNvKV0sIFtcIkNvbiBR4oCyICg2LjgpXCIsIGdzaVEodi5xcCldXS5tYXAoKFtuLCB4XSkgPT4gW24sIHggPT0gbnVsbCA/IG51bGwgOiBNYXRoLm1pbigxMDAsIE1hdGgubWF4KDAsIHgpKV0pLCBvayA9IGcuZmlsdGVyKCh4KSA9PiB4WzFdICE9IG51bGwpLCBhID0gZDMubWluKG9rLCAoeCkgPT4geFsxXSksIGIgPSBkMy5tYXgob2ssICh4KSA9PiB4WzFdKTtcbiAgY29uc3QgdyA9IDQ0MCwgWCA9ICh4KSA9PiAxNTYgKyB4ICogMi42LCBjb2wgPSBbQVosIE9DLCBcIiMyYzdhNGJcIl07XG4gIGNvbnN0IHMgPSBgPHN2ZyB2aWV3Qm94PVwiMCAwICR7d30gMTU2XCIgd2lkdGg9XCI1MDZcIiBzdHlsZT1cIm1heC13aWR0aDoxMDAlO2hlaWdodDphdXRvXCIgcm9sZT1cImltZ1wiIGFyaWEtbGFiZWw9XCJHU0kgb2J0ZW5pZG8gcG9yIHRyZXMgY2FtaW5vc1wiIGZvbnQtZmFtaWx5PVwiU2Vnb2UgVUksIEhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWZcIiBmb250LXNpemU9XCIxNVwiIGZpbGw9XCIke1RJfVwiPjxyZWN0IHdpZHRoPVwiJHt3fVwiIGhlaWdodD1cIjE1NlwiIGZpbGw9XCIjZmZmXCIvPjxyZWN0IHg9XCIke1goYSl9XCIgeT1cIjhcIiB3aWR0aD1cIiR7TWF0aC5tYXgoMiwgWChiKSAtIFgoYSkpfVwiIGhlaWdodD1cIjExMlwiIGZpbGw9XCIjZTllZWYzXCIvPmAgKyBkMy5yYW5nZSgwLCAxMDEsIDIwKS5tYXAoKGspID0+IGA8cGF0aCBkPVwiTSR7WChrKX0sOCBWMTIwXCIgc3Ryb2tlPVwiI2Q2ZTJlZVwiLz48dGV4dCB4PVwiJHtYKGspfVwiIHk9XCIxNDBcIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiIGZvbnQtc2l6ZT1cIjE0XCI+JHtrfTwvdGV4dD5gKS5qb2luKFwiXCIpICsgZy5tYXAoKFtuLCB4XSwgaSkgPT4gYDx0ZXh0IHg9XCIxNDZcIiB5PVwiJHszNCArIGkgKiAzNn1cIiB0ZXh0LWFuY2hvcj1cImVuZFwiIGZvbnQtc2l6ZT1cIjE0XCI+JHtufTwvdGV4dD5gICsgKHggPT0gbnVsbCA/IGA8dGV4dCB4PVwiMTY2XCIgeT1cIiR7MzQgKyBpICogMzZ9XCIgZm9udC1zaXplPVwiMTRcIj5ubyBzZSBhcGxpY2E8L3RleHQ+YCA6IGA8Y2lyY2xlIGN4PVwiJHtYKHgpfVwiIGN5PVwiJHsyOSArIGkgKiAzNn1cIiByPVwiN1wiIGZpbGw9XCIke2NvbFtpXX1cIi8+PHRleHQgeD1cIiR7WCh4KSArICh4ID4gODAgPyAtMTMgOiAxMyl9XCIgeT1cIiR7MzQgKyBpICogMzZ9XCIgdGV4dC1hbmNob3I9XCIke3ggPiA4MCA/IFwiZW5kXCIgOiBcInN0YXJ0XCJ9XCIgZm9udC13ZWlnaHQ9XCI3MDBcIiBmaWxsPVwiJHtjb2xbaV19XCIgcGFpbnQtb3JkZXI9XCJzdHJva2VcIiBzdHJva2U9XCIjZmZmXCIgc3Ryb2tlLXdpZHRoPVwiNFwiPiR7Zm10KHgsIDApfTwvdGV4dD5gKSkuam9pbihcIlwiKSArIFwiPC9zdmc+XCI7XG4gIHJldHVybiBodG1sYCR7c3ZnRGVzZGVUZXh0byhzKX1cbiAgPHA+Uk1S4oCyID0gJHt0ci5tfSArICR7cHJ9ICsgJHt0ci5qfSArIDE1ID0gPGI+JHtzZWNvfTwvYj4geSBR4oCyID0gPGI+JHtudW1RKHYucXApfTwvYj4uIEVsIEdTSSB2YSBkZSA8Yj4ke2ZtdChhLCAwKX08L2I+IGEgPGI+JHtmbXQoYiwgMCl9PC9iPiR7YiAtIGEgPiAxNSA/IFwiOiBsYSBkaWZlcmVuY2lhIGVzIGdyYW5kZSwgeSBoYWJyw61hIHF1ZSByZXZpc2FyIGxvcyBkYXRvcy5cIiA6IFwiLCB1bmEgZGlmZXJlbmNpYSBub3JtYWwuXCJ9PC9wPmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIG5BID0gYm90b25Db250YWRvcihcIkRhdG9zIG51ZXZvc1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImVBID0geyBuQTsgcmV0dXJuIGVqZXJjaWNpb1EoKTsgfVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPHA+Q2FsY3VsYSBRIHkgbGEgY2FsaWRhZCBkZSBlc3RlIG1hY2l6bzo8L3A+XG48dGFibGUgY2xhc3M9XCJ0YWJsYS1yZXNcIj48dGJvZHk+XG4gIDx0cj48dGQ+UlFEPC90ZD48dGQ+JHtlQS5ycWR9ICU8L3RkPjwvdHI+PHRyPjx0ZD5KdW50YXM8L3RkPjx0ZD4ke2VBLm5bMF19PC90ZD48L3RyPjx0cj48dGQ+UnVnb3NpZGFkPC90ZD48dGQ+JHtlQS5yWzBdfTwvdGQ+PC90cj48dHI+PHRkPkFsdGVyYWNpw7NuPC90ZD48dGQ+JHtlQS5hWzBdfTwvdGQ+PC90cj48dHI+PHRkPkFndWE8L3RkPjx0ZD4ke2VBLndbMF19PC90ZD48L3RyPjx0cj48dGQ+U1JGPC90ZD48dGQ+JHtudW0oZUEuc3JmKX08L3RkPjwvdHI+XG48L3Rib2R5PjwvdGFibGU+XG4ke3BsZWdhYmxlKFwiVmVyIGxhIHNvbHVjacOzblwiLFxuICBlQS5ycWQgPCAxMCA/IGh0bWxgPHA+RWwgUlFEIGVzIG1lbm9yIGRlIDEwOiBzZSB1c2EgMTAuPC9wPmAgOiBodG1sYGAsXG4gIHRleC5ibG9ja2BKX24gPSAke3R4KGVBLm5bMV0sIDApfSBcXHFxdWFkIEpfciA9ICR7dHgoZUEuclsxXSwgMSl9IFxccXF1YWQgSl9hID0gJHt0eChlQS5hWzFdLCAwKX0gXFxxcXVhZCBKX3cgPSAke3R4KGVBLndbMV0pfWAsXG4gIHRleC5ibG9ja2BRID0gXFxmcmFjeyR7TWF0aC5tYXgoMTAsIGVBLnJxZCl9fXske3R4KGVBLm5bMV0sIDApfX1cXGNkb3RcXGZyYWN7JHt0eChlQS5yWzFdLCAxKX19eyR7dHgoZUEuYVsxXSwgMCl9fVxcY2RvdFxcZnJhY3ske3R4KGVBLndbMV0pfX17JHt0eChlQS5zcmYsIDEpfX0gPSAke3R4KGVBLnEsIGVBLnEgPCAxID8gMiA6IDEpfWAsXG4gIGh0bWxgPHA+RXMgZGUgY2xhc2UgPGI+JHtlQS5jbGFzZS5ufTwvYj4sIGNhbGlkYWQgPGI+JHtlQS5jbGFzZS5jYWxpZGFkfTwvYj4uPC9wPmApfWBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgbkIgPSBib3RvbkNvbnRhZG9yKFwiRGF0b3MgbnVldm9zXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE0IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiZUIgPSB7IG5COyByZXR1cm4gZWplcmNpY2lvVmFubygpOyB9XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbGA8cD5TZSB2YSBhIGV4Y2F2YXIgdW4gdMO6bmVsIGRlIDxiPiR7ZUIuQn0gbTwvYj4gZGUgYW5jaHVyYSBlbiB1biBtYWNpem8gY29uIFEgPSA8Yj4ke251bShlQi5RKX08L2I+LiBTdSB1c28gZXMgwqske2VCLmVbMF19wrssIGNvbiBFU1IgPSA8Yj4ke251bShlQi5lWzFdKX08L2I+LiDCv05lY2VzaXRhIHNvc3RlbmltaWVudG8/PC9wPlxuJHtwbGVnYWJsZShcIlZlciBsYSBzb2x1Y2nDs25cIixcbiAgdGV4LmJsb2NrYERfZSA9IFxcZnJhY3ske2VCLkJ9fXske3R4KGVCLmVbMV0sIDEpfX0gPSAke3R4KGVCLmRlLCAxKX1cXCBcXHRleHR7bX1gLFxuICB0ZXguYmxvY2tgQl97XFx0ZXh0e23DoXh9fSA9IDJcXGNkb3QgJHt0eChlQi5lWzFdLCAxKX1cXGNkb3QgJHt0eChlQi5RLCAxKX1eezB7LH00fSA9ICR7dHgoZUIudiwgMSl9XFwgXFx0ZXh0e219YCxcbiAgaHRtbGA8cD4ke2VCLmVzdGFibGUgPyBodG1sYExhIGFuY2h1cmEgZXMgbWVub3I6IDxiPm5vIG5lY2VzaXRhPC9iPiBzb3N0ZW5pbWllbnRvIHNpc3RlbcOhdGljbywgYXVucXVlIHB1ZWRlIGhhYmVyIHF1ZSBzdWpldGFyIGFsZ8O6biBibG9xdWUuYCA6IGh0bWxgTGEgYW5jaHVyYSBlcyBtYXlvcjogPGI+bmVjZXNpdGE8L2I+IHNvc3RlbmltaWVudG8uIFBhcmEgbm8gbmVjZXNpdGFybG8gaGFyw61hIGZhbHRhIFEg4omlICR7bnVtUShlQi5xbWluKX0uYH08L3A+YCl9YFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBuQyA9IGJvdG9uQ29udGFkb3IoXCJEYXRvcyBudWV2b3NcIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJlQyA9IHsgbkM7IHJldHVybiBlamVyY2ljaW9HU0koKTsgfVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgPHA+VW4gbWFjaXpvIHRpZW5lIHVuIFJRRCBkZWwgPGI+JHtlQy5ycWR9ICU8L2I+IHkgPGI+JHtlQy5qY308L2I+IHB1bnRvcyBwb3IgZWwgZXN0YWRvIGRlIGxhcyBqdW50YXMuIEVuIGVsIFJNUiBkZSAxOTg5LCBsYSBtYXRyaXogb2J0aWVuZSA8Yj4ke2VDLnBzY308L2I+IHB1bnRvcyB5IGVsIGVzcGFjaWFkbywgPGI+JHtlQy5wc308L2I+LiBQYXJhIFEsIGhheSA8Yj4ke2VDLm5bMF19PC9iPiAoSjxzdWI+bjwvc3ViPiA9ICR7bnVtKGVDLm5bMV0pfSksIEo8c3ViPnI8L3N1Yj4gPSA8Yj4ke251bShlQy5qclsxXSl9PC9iPiB5IEo8c3ViPmE8L3N1Yj4gPSA8Yj4ke251bShlQy5qYVsxXSl9PC9iPi4gQ2FsY3VsYSBlbCBHU0kgZGUgdHJlcyBmb3JtYXMuPC9wPlxuJHtwbGVnYWJsZShcIlZlciBsYSBzb2x1Y2nDs25cIixcbiAgdGV4LmJsb2NrYFxcbWF0aHJte0dTSX0gPSAxeyx9NVxcY2RvdCAke2VDLmpjfSArIFxcZnJhY3ske2VDLnJxZH19ezJ9ID0gJHt0eChlQy5nWzBdLCAwKX1gLFxuICB0ZXguYmxvY2tgXFxtYXRocm17Uk1SfScgPSAke2VDLnBzY30rJHtlQy5wcnFkfSske2VDLnBzfSske2VDLmpjfSsxNSA9ICR7ZUMuc2Vjb30gXFw7XFxSaWdodGFycm93XFw7IFxcbWF0aHJte0dTSX0gPSAke2VDLmdbMV19YCxcbiAgdGV4LmJsb2NrYFEnID0gXFxmcmFjeyR7ZUMucnFkfX17JHt0eChlQy5uWzFdLCAwKX19XFxjZG90XFxmcmFjeyR7dHgoZUMuanJbMV0sIDEpfX17JHt0eChlQy5qYVsxXSwgMCl9fSA9ICR7dHgoZUMucXApfSBcXDtcXFJpZ2h0YXJyb3dcXDsgXFxtYXRocm17R1NJfSA9IDlcXGxuICR7dHgoZUMucXApfSArIDQ0ID0gJHt0eChlQy5nWzJdLCAwKX1gLFxuICBodG1sYDxwPkxhIG1lZGlhIGVzICR7Zm10KGVDLm1lZGlhLCAwKX0uIFNlIHVzYXLDrWEgdW4gaW50ZXJ2YWxvIGRlIHVub3MgMTAgcHVudG9zIGFscmVkZWRvciwgZGVzcHXDqXMgZGUgY29tcHJvYmFybG8gY29uIGxhIGNhcnRhLjwvcD5gKX1gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE5IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdCA9IGNyZWFyVGVzdCg4KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoMSwgXCJFbiBlbCDDrW5kaWNlIFEsIGVsIGNvY2llbnRlIFJRRC9KbiByZXByZXNlbnRh4oCmXCIsIFtcImxhIHJlc2lzdGVuY2lhIGRlIGxhcyBqdW50YXNcIiwgXCJlbCB0YW1hw7FvIGRlIGxvcyBibG9xdWVzXCIsIFwiZWwgYWd1YVwiLCBcImxhIG9yaWVudGFjacOzblwiXSwgMSwgXCJNw6FzIFJRRCB5IG1lbm9zIGZhbWlsaWFzIGRhbiBibG9xdWVzIG3DoXMgZ3JhbmRlcy5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMjEiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDIsIFwiUlFEID0gOTAsIEpuID0gOSwgSnIgPSAyLCBKYSA9IDEsIEp3ID0gMSB5IFNSRiA9IDIuIFEgdmFsZeKAplwiLCBbXCI1XCIsIFwiMTBcIiwgXCIyMFwiLCBcIjQwXCJdLCAxLCBcIig5MC85KcK3KDIvMSnCtygxLzIpID0gMTDCtzLCtzAsNSA9IDEwLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoMywgXCLCv1F1w6kgw61uZGljZSBpbmNsdXllIGRlIGZvcm1hIGV4cGzDrWNpdGEgbGFzIHRlbnNpb25lcyBuYXR1cmFsZXM/XCIsIFtcImVsIFJNUlwiLCBcImVsIFJRRFwiLCBcImVsIEdTSVwiLCBcIlFcIl0sIDMsIFwiQ29uIGVsIGZhY3RvciBTUkYuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIzIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg0LCBcIlVuIEVTUiBtYXlvciBjb3JyZXNwb25kZSBhIHVuYSBvYnJh4oCmXCIsIFtcIm3DoXMgaW1wb3J0YW50ZVwiLCBcImNvbiBtZW5vcyBleGlnZW5jaWEgZGUgc2VndXJpZGFkXCIsIFwibcOhcyBwcm9mdW5kYVwiLCBcImNvbiBtw6FzIGFndWFcIl0sIDEsIFwiVW5hIGdhbGVyw61hIGRlIG1pbmEgdGVtcG9yYWwgdGllbmUgdW4gRVNSIGRlIDMgYSA1OyB1bmEgZXN0YWNpw7NuLCAwLDguXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTI0IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg1LCBcIkVsIEdTSSBzZSB2YWxvcmEgY29u4oCmXCIsIFtcImxhIGVzdHJ1Y3R1cmEgeSBsYSBzdXBlcmZpY2llIGRlIGxhcyBqdW50YXNcIiwgXCJlbCBhZ3VhIHkgbGFzIHRlbnNpb25lc1wiLCBcImxhIHJlc2lzdGVuY2lhIGRlIGxhIG1hdHJpeiB5IGVsIFJRRFwiLCBcImxhIG9yaWVudGFjacOzbiB5IGVsIGVzcGFjaWFkb1wiXSwgMCwgXCJTb24gbGEgZmlsYSB5IGxhIGNvbHVtbmEgZGUgbGEgY2FydGEuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTI1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg2LCBcIlJRRCA9IDYwICUgeSAyMCBwdW50b3MgcG9yIGVsIGVzdGFkbyBkZSBsYXMganVudGFzLiBFbCBHU0kgZXPigKZcIiwgW1wiNDBcIiwgXCI1MFwiLCBcIjYwXCIsIFwiODBcIl0sIDIsIFwiMSw1wrcyMCArIDYwLzIgPSAzMCArIDMwID0gNjAuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTI2IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg3LCBcIkVsIEdTSSBubyBzZSBkZWJlIHVzYXIgZW4gdW4gbWFjaXpv4oCmXCIsIFtcImNvbiBjdWF0cm8gZmFtaWxpYXMgZGUganVudGFzXCIsIFwibXV5IGZyYWN0dXJhZG9cIiwgXCJjb24gdW5hIHNvbGEgZmFtaWxpYSBkb21pbmFudGVcIiwgXCJjb24ganVudGFzIGFsdGVyYWRhc1wiXSwgMiwgXCJMYSByb3R1cmEgc2lndWUgZXNvcyBwbGFub3MgeSBlbCBjb21wb3J0YW1pZW50byBkZXBlbmRlIGRlIGxhIGRpcmVjY2nDs24uXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTI3IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg4LCBcIkxvIG3DoXMgaW1wb3J0YW50ZSBxdWUgc2UgZGViZSBndWFyZGFyIGRlIHVuYSBlc3RhY2nDs24gZGUgbWVkaWRhIGVz4oCmXCIsIFtcImVsIHZhbG9yIGRlbCBSTVJcIiwgXCJsYSBkZXNjcmlwY2nDs24geSBsYXMgbWVkaWRhcyBkZSBjYW1wb1wiLCBcImxhIGNsYXNlLCBkZSBJIGEgVlwiLCBcImVsIHZhbG9yIG1lZGlvIGRlIFFcIl0sIDEsIFwiQ29uIGVsbGFzIHNlIHB1ZWRlIHJldmlzYXIgbyBjYWxjdWxhciBjdWFscXVpZXIgY2xhc2lmaWNhY2nDs24gbcOhcyB0YXJkZS5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMjgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0Lm1hcmNhZG9yKClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncXEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndmEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnZ3MnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndHInKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbkEnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbkInKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbkMnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/me1lopig\.github\.io\/MR\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./tema5.html" class="pagination-link" aria-label="Tema 5. Clasificaciones geomecánicas I">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tema 5. Clasificaciones geomecánicas I</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bibliografia.html" class="pagination-link" aria-label="Bibliografía">
+        <span class="nav-page-text">Bibliografía</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© German · Mecánica de Rocas</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

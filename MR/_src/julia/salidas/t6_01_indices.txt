@@ -1,0 +1,5 @@
+Q = 7.78 × 0.75 × 0.66 = 3.9
+Vano sin sostenimiento: 3.4 m, y el túnel tiene 10 m
+RMR = 64   desde Q: 56
+GSI = 68 (RQD y juntas), 67 (RMR'), 60 (Q')
+Q entre 0.8 y 27
