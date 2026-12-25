@@ -220,3 +220,5 @@ main ol > li { margin-bottom: .45rem; }
   main table.caption-top td:nth-child(4):last-child { min-width: 12rem; }
   main table.caption-top td:nth-child(3):not(:last-child) { white-space: nowrap; }
 }
+/* Tablas de datos con un número fijo de filas: sin botones que no se pueden usar */
+.campo-tabla .btn:disabled, .tabla-datos .quitar:disabled { display: none; }
