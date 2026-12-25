@@ -57,6 +57,8 @@ details.resolucion summary { color: #6ea8e0; }
 .errata { background: #2a2416; }
 .nota-fuente { color: #93a8bd; }
 .interactivo svg, .ejercicio svg { background: #fff; border-radius: 8px; }
+// Las raíces y llaves de las ecuaciones de KaTeX también son SVG: sin fondo.
+.interactivo .katex svg, .ejercicio .katex svg { background: none; border-radius: 0; }
 .figura > p:last-child { color: #93a8bd; }
 .figura svg { background: #fff; border-radius: 8px; }
 .campo input[type="text"], .campo select { background: #0f1720; color: #dde3ea; border-color: #5a6d80; }

@@ -1,0 +1,5 @@
+Mohr-Coulomb:  c = 25.7 MPa   φ = 49.9°   σc = 141 MPa   r² = 0.982
+Hoek-Brown:    σci = 119 MPa   mi = 28.5   r² = 0.996
+σ3 =  0 MPa:  σ1 = 141 (M-C)   119 (H-B)
+σ3 =  2 MPa:  σ1 = 156 (M-C)   147 (H-B)
+σ3 = 60 MPa:  σ1 = 591 (M-C)   526 (H-B)
