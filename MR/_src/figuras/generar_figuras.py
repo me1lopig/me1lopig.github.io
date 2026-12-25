@@ -290,6 +290,70 @@ def fig34():
         s += t(x, 246, n, "middle", font_weight=700, font_size=16) + t(x, 265, "resistencia " + r, "middle", font_size=14, fill=RO if i == 1 else TI, font_weight=700 if i == 1 else 400)
     svg("t3/fig-3-4-anisotropia.svg", 460, 274, s, "Tres probetas de roca foliada con los planos horizontales, inclinados 60 grados y verticales, y su resistencia: alta, mínima y alta")
 
+# ---------- Tema 4 ----------
+def fig41():
+    s = t(112, 26, "Corte directo", "middle", font_weight=700, font_size=16) + t(338, 26, "Resultado", "middle", font_weight=700, font_size=16)
+    d = "M36,150 " + " ".join(f"L{36+k*4},{150 - (5 if (k//4)%2 else 0) - (k%3)}" for k in range(1, 38)) + " L184,150"
+    s += p(d.replace("M36,150", "M36,150") + " V212 H36 z", R1) + f'<g transform="translate(14,-3)">' + p(d + " V90 H36 z", R2) + "</g>"
+    s += fl(124, 44, 124, 82, AZ, 2.8, "a") + fl(110, 254, 110, 217, AZ, 2.8, "a") + fl(6, 112, 46, 112) + fl(226, 184, 189, 184)
+    s += t(134, 62, sub("σ", "n"), fill=AZ, font_weight=700, font_size=18) + t(22, 102, "τ", "middle", fill=RO, font_weight=700, font_size=18) + t(208, 174, "τ", "middle", fill=RO, font_weight=700, font_size=18)
+    ox, oy = 262, 216
+    s += p(f"M{ox},44 V{oy} H452", g=1.6) + p(f"M{ox},{oy} C{ox+20},{oy-90} {ox+30},{oy-140} {ox+50},{oy-140} C{ox+80},{oy-140} {ox+84},{oy-78} {ox+126},{oy-72} L{ox+184},{oy-70}", c=RO, g=3.2)
+    s += p(f"M{ox},{oy} C{ox+18},{oy-46} {ox+34},{oy-66} {ox+70},{oy-68} L{ox+184},{oy-68}", c=AZ, g=3.2)
+    s += t(ox + 58, oy - 146, "pico", fill=RO, font_weight=700) + t(ox + 184, oy - 80, "residual", "end", font_weight=700) + t(ox + 70, oy - 42, "junta lisa", fill=AZ, font_weight=700) + t(ox + 98, oy - 112, "junta rugosa", fill=RO, font_weight=700)
+    s += t(ox + 8, 54, "τ", font_weight=700, font_size=17) + t(448, oy + 22, "desplazamiento", "end", font_size=14)
+    svg("t4/fig-4-1-corte.svg", 460, 264, s, "Dos bloques separados por una junta rugosa, con tensión normal y de corte. Curvas de tensión de corte y desplazamiento: la junta rugosa tiene un pico y baja al valor residual, y la lisa llega a él sin pico")
+
+def fig42():
+    s = ""
+    for i, (x, tit, a, b) in enumerate(((20, "Tensión normal baja", "el bloque sube", "la junta se abre"), (250, "Tensión normal alta", "los dientes se rompen", "la junta no se abre"))):
+        n, w, h = 5, 38, 17; Y = 168
+        inf = [(x, Y)] + [q for k in range(n) for q in ((x + k*w + w*.72, Y - h), (x + (k+1)*w, Y))]
+        D = lambda q: " L".join(f"{X:.1f},{Z:.1f}" for X, Z in q)
+        s += p(("M" + D(inf) if i == 0 else f"M{x},{Y} L{x+n*w},{Y}") + f" L{x+n*w},{Y+48} L{x},{Y+48} z", R1)
+        if i == 0:
+            dx, dy = 13.7, -8.5; s += p("M" + D([(X + dx, Z + dy) for X, Z in inf]) + f" L{x+n*w+dx:.1f},{Y-72} L{x+dx:.1f},{Y-72} z", R2)
+            s += fl(x + 95, 48, x + 95, 86, AZ, 2, "a") + fl(x + 212, 172, x + 212, 130, TI, 2.4, "f")
+        else:
+            s += rect(x, Y - 7, n*w + 13, 7, "#8f5b34", "none", 0) + rect(x + 13, Y - 71, n*w, 64, R2) + p("M" + D(inf), c=TI, g=1.6, m='stroke-dasharray="5 4"') + ln(x - 4, Y, x + n*w + 17, Y, 3, RO)
+            s += "".join(fl(x + q, 42, x + q, 93, AZ, 3.4, "a") for q in (55, 95, 135))
+        s += t(x + 100, 26, tit, "middle", font_weight=700, font_size=15) + t(x + 100, 240, a, "middle", font_weight=700, fill=("#2c7a4b", RO)[i]) + t(x + 100, 259, b, "middle", font_size=14)
+    svg("t4/fig-4-2-dientes.svg", 460, 270, s, "Junta en dientes de sierra. Con tensión normal baja, el bloque superior sube por los dientes y la junta se abre. Con tensión alta, los dientes se cortan por la base")
+
+def fig43():
+    ox, oy, W, H = 52, 236, 392, 200; e, m = 26, 26 * 1.32
+    fb, i, fr, c = 28, 18, 26, 2.1; T = lambda a: math.tan(math.radians(a)); st = c/(T(fb+i)-T(fr)); X = lambda q: ox + q*e; Y = lambda q: oy - q*e*.86
+    s = p(f"M{ox},24 V{oy} H452", g=1.6) + ln(ox, oy, X(14.6), Y(14.6*T(fr)), 2, "#51606e", 'stroke-dasharray="6 4"')
+    s += p(f"M{X(0)},{Y(0)} L{X(st):.1f},{Y(st*T(fb+i)):.1f} L{X(14.6):.1f},{Y(c+14.6*T(fr)):.1f}", c=OCR, g=3)
+    jr, jc = 11, 60; q = [(.02 + 14.58*(k/90)**2) for k in range(91)]; s += '<polyline points="' + f"{ox},{oy} " + " ".join(f"{X(a):.1f},{Y(a*T(min(70, fr + jr*math.log10(jc/a)))):.1f}" for a in q) + f'" fill="none" stroke="{RO}" stroke-width="3.2"/>'
+    s += ln(X(st), Y(st*T(fb+i)), X(st), oy, 1.2, OCR, 'stroke-dasharray="4 3"') + t(X(st), oy + 21, sub("σ", "T"), "middle", fill=OCR, font_weight=700, font_size=17)
+    K = dict(font_weight=700, paint_order="stroke", stroke="#fff", stroke_width=4)
+    s += t(X(1.9), Y(1.9*T(fb+i)) + 30, "suben", fill=OCR, **K) + t(X(2.9), Y(7.7), "se rompen los dientes", fill=OCR, **K) + ln(X(5.6), Y(1.25), X(6.2), Y(4.45), 1.2, RO) + t(X(4.6), Y(.5), "curva real", fill=RO, **K) + t(X(10.6), Y(10.6*T(fr)) + 34, "residual", fill="#51606e", **K)
+    s += t(ox + 8, 36, "τ", font_weight=700, font_size=17) + t(448, oy + 22, "tensión normal", "end", font_size=14)
+    svg("t4/fig-4-3-envolventes.svg", 460, 266, s, "Resistencia de una junta frente a la tensión normal: modelo de Patton, con dos rectas que se cortan en sigma T, curva real entre ellas y recta residual por debajo")
+
+def perfil(jrc, semilla):
+    """Perfil sintético de 10 cm cuyo Z2 da el JRC pedido (Tse y Cruden, 1979)."""
+    r = random.Random(semilla); on = [(k, k**-1.35*(.6 + .8*r.random()), 2*math.pi*r.random()) for k in range(1, 41)]
+    y = [sum(a*math.sin(2*math.pi*k*j/200 + f) for k, a, f in on) for j in range(201)]; m = sum(y)/201
+    z = math.sqrt(sum(((y[j] - y[j-1])/.5)**2 for j in range(1, 201))/200); e = 10**((jrc - 32.2)/32.47)/z
+    return [(j*.5, (v - m)*e) for j, v in enumerate(y)]
+
+def fig44():
+    s = t(18, 22, "Perfil", font_weight=700) + t(446, 22, "JRC", "end", font_weight=700); y = 36
+    for k in range(10):
+        jrc = 2*k + 1; q = perfil(jrc, 21 + 5*k); a = max(v for _, v in q)*3.6; b = -min(v for _, v in q)*3.6; y += a + 9
+        s += '<polyline points="' + " ".join(f"{18 + X*3.6:.1f},{y - Z*3.6:.1f}" for X, Z in q) + f'" fill="none" stroke="{AZ}" stroke-width="2"/>' + t(446, f"{y+5:.1f}", f"{2*k} – {2*k+2}", "end"); y += b + 9
+    y += 14; s += "".join(f'<rect x="{18 + 36*k}" y="{y:.0f}" width="36" height="7" fill="{TI if k % 2 == 0 else "#fff"}" stroke="{TI}"/>' for k in range(10)) + "".join(t(18 + 3.6*v, f"{y+24:.0f}", n, "middle", font_size=14) for v, n in ((0, "0"), (50, "5 cm"), (97, "10 cm")))
+    svg("t4/fig-4-4-jrc.svg", 460, round(y + 34), s, "Diez perfiles de rugosidad de 10 centímetros, de JRC 0 a 20, cada vez más irregulares")
+
+def fig45():
+    a = 34; g = "M-20,0 " + " ".join(f"L{-20+k*5},{(-4, 2, -1, 3, -3, 1)[k % 6]}" for k in range(1, 36)) + " L160,0"
+    s = p("M30,232 H330", c=TI, g=2) + f'<g transform="translate(66,216) rotate({-a})">' + rect(0, 0, 268, 12, "#c3c8cd", TI) + '<g transform="translate(60,-46)">' + p(g + " V46 H-20 z", R1) + '<g transform="translate(-12,-3)">' + p(g + " V-46 H-20 z", R2) + "</g></g>" + "</g>"
+    ar = math.radians(a); s += p(f"M{66+78},228 A78,78 0 0 0 {66+78*math.cos(ar):.1f},{222-78*math.sin(ar):.1f}", g=1.5) + t(154, 210, "α", font_weight=700, font_size=19, fill=RO)
+    s += fl(116, 80, 78, 106) + t(20, 70, "desliza", fill=RO, font_weight=700) + t(330, 96, "junta natural", font_weight=700) + p("M326,92 L226,60", g=1.2) + t(330, 176, "mesa que", font_size=14) + t(330, 194, "se inclina", font_size=14) + t(330, 212, "despacio", font_size=14)
+    svg("t4/fig-4-5-mesa.svg", 460, 246, s, "Mesa inclinada un ángulo alfa con una muestra partida por una junta natural. La mitad superior empieza a deslizar")
+
 OCR = "#a8641f"
-for c in ("t1", "t2", "t3"): (D / c).mkdir(exist_ok=True)
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34): f()
+for c in ("t1", "t2", "t3", "t4"): (D / c).mkdir(exist_ok=True)
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34, fig41, fig42, fig43, fig44, fig45): f()

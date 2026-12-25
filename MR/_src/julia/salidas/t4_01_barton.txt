@@ -1,0 +1,9 @@
+φr = 28°   JCS = 68 MPa   JRC = 7.2
+A 2 m: JCSn = 36 MPa   JRCn = 4.7
+σn = 0.170 MPa   τ = 0.119 MPa
+Sin corregir la escala: φp = 46.6°   FS = 1.51
+Con la escala:          φp = 38.8°   FS = 1.15
+Residual:               φr = 28.0°   FS = 0.76
+u = 0.01 MPa (1 m de agua): FS = 1.09
+u = 0.02 MPa (2 m de agua): FS = 1.02
+u = 0.03 MPa (3 m de agua): FS = 0.96

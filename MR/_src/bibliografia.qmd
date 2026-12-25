@@ -43,6 +43,16 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - Jaeger, J. C. (1960). *Shear failure of anisotropic rocks*. *Geological Magazine*, 97, 65–72. Modelo del plano débil.
 - González de Vallejo, L. I. y otros (2002). Valores típicos de $c$ y $\phi$.
 
+## Fuentes usadas en el Tema 4
+
+- Barton, N. y Choubey, V. (1977). [*The shear strength of rock joints in theory and practice*](https://www.doi.org/10.1007/BF01261801). *Rock Mechanics*, 10, 1–54. Criterio de Barton, ángulo residual y ensayo de la mesa inclinada.
+- Barton, N. y Bandis, S. (1982). *Effects of block size on the shear behaviour of jointed rock*. 23rd U.S. Symposium on Rock Mechanics, Berkeley. Corrección por escala.
+- Hoek, E. [*Rock Engineering*, cap. 4: Shear strength of discontinuities](https://www.slideshare.net/slideshow/chapter-4-of-rock-engineering/2196780). Límites del criterio, cohesión y rozamiento instantáneos y tabla de rellenos de Barton (1974).
+- Patton, F. D. (1966). *Multiple modes of shear failure in rock*. 1st ISRM Congress, Lisboa. Modelo de los dientes de sierra.
+- Laboratório Nacional de Engenharia Civil. [Estudio sobre el ángulo de rozamiento básico en mesa inclinada](https://repositorio.lnec.pt/bitstream/123456789/1003995/2/10.1007_s00603-012-0265-7%5b1%5d.pdf). *Rock Mechanics and Rock Engineering*. Recopila los valores de $\phi_b$ y recomienda cómo hacer el ensayo.
+- Tse, R. y Cruden, D. M. (1979). [*Estimating joint roughness coefficients*](https://trid.trb.org/View/152512). *International Journal of Rock Mechanics and Mining Sciences*, 16, 303–307. Relación entre $Z_2$ y JRC con la que se han generado los perfiles.
+- González de Vallejo, L. I. y otros (2002).
+
 ## Normas de ensayo citadas
 
 | Norma | Ensayo |

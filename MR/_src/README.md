@@ -12,7 +12,8 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MS](../../M
 | `ojs/rocas.js` | Motor de cálculo del tema 1 y formato de números, con pruebas en `tests/` |
 | `ojs/discontinuidades.js` | Motor del tema 2: orientación, espaciado y tamaño de bloque |
 | `ojs/rotura.js` | Motor del tema 3: Mohr-Coulomb, Hoek-Brown, ajustes y plano débil |
-| `ojs/dibujos.js`, `ojs/dibujos2.js`, `ojs/dibujos3.js` | Gráficos SVG, red estereográfica y diagrama de Mohr |
+| `ojs/juntas.js` | Motor del tema 4: corte directo, Patton, Barton, escala y losa |
+| `ojs/dibujos.js`, `ojs/dibujos2.js`, `ojs/dibujos3.js`, `ojs/dibujos4.js` | Gráficos SVG, red estereográfica, diagrama de Mohr y perfiles de rugosidad |
 | `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables (iguales que en MS) |
 | `julia/*.jl`, `julia/salidas/` | Scripts de Julia y su salida real |
 | `figuras/generar_figuras.py` | Dibuja las figuras. Lienzo de 460 de ancho y letra de 15, para que se lean en el móvil |
@@ -32,7 +33,7 @@ python3 generar.py --comprobar && python3 -m pytest -q tests
 1. La matriz rocosa: propiedades y ensayos (hecho).
 2. Discontinuidades y descripción del macizo, con la meteorización (hecho).
 3. Criterios de rotura de la matriz: Mohr-Coulomb y Hoek-Brown (hecho).
-4. Resistencia al corte de las discontinuidades.
+4. Resistencia al corte de las discontinuidades (hecho).
 5. Clasificaciones geomecánicas I: Terzaghi, Protodyakonov, Lauffer, RQD, RMR y SMR.
 6. Clasificaciones geomecánicas II: Q, GSI y limitaciones.
 7. Resistencia y deformabilidad del macizo.
