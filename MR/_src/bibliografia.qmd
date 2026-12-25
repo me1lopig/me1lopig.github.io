@@ -75,6 +75,14 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - Universidad de Columbia Británica. [Notas sobre GSI, RMR y Q](https://www.eoas.ubc.ca/courses/eosc547/lecture-material/Part1-SupplementaryNotes.pdf). Conversión del RMR y de Q a GSI.
 - González de Vallejo, L. I. y otros (2002).
 
+## Fuentes usadas en el Tema 7
+
+- Hoek, E., Carranza-Torres, C. y Corkum, B. (2002). [*Hoek-Brown failure criterion – 2002 edition*](https://www.eoas.ubc.ca/courses/eosc433/lecture-material/2002-HoekBrownCriterion.pdf). Criterio generalizado y parámetros equivalentes. Sus dos ejemplos numéricos se usan para comprobar el motor de cálculo.
+- Hoek, E. y Brown, E. T. (2019). [*The Hoek-Brown failure criterion and GSI – 2018 edition*](https://www.rocscience.com/assets/resources/learning/hoek/2019-The-Hoek-Brown-failure-criterion-and-GSI-2018-edition-1.pdf). Valores actualizados de $D$ y espesor de la zona dañada.
+- Hoek, E. y Diederichs, M. S. (2006). [*Empirical estimation of rock mass modulus*](https://www.rocscience.com/assets/resources/learning/hoek/2006-Hoek-and-Diederichs-estimating-rock-mass-modulus.pdf). *International Journal of Rock Mechanics and Mining Sciences*, 43, 203–215.
+- Hoek, E. [*Practical Rock Engineering*, cap. 11](https://www.rocscience.com/assets/resources/learning/hoek/Practical-Rock-Engineering-Chapter-11-Rock-Mass-Properties.pdf). Relación de módulos y comportamiento después de la rotura.
+- González de Vallejo, L. I. y otros (2002).
+
 ## Normas de ensayo citadas
 
 | Norma | Ensayo |

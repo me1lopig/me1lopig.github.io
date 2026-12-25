@@ -455,6 +455,36 @@ def fig63():
     for i, (n, a, b) in enumerate((("1", "matriz:", "criterio de la roca intacta (Tema 3)"), ("2", "una junta:", "resistencia de esa junta (Tema 4)"), ("3", "dos o tres juntas:", "estudiar cada bloque, sin GSI"), ("4", "muchas juntas:", "macizo como un todo, con GSI"))): s += t(14, 232 + i*22, n, font_weight=700, fill=RO) + f'<text x="32" y="{232+i*22}"><tspan font-weight="700">{a}</tspan> {b}</text>'
     svg("t6/fig-6-3-escala.svg", 460, 308, s, "Macizo fracturado con cuatro círculos de tamaño creciente: el menor cabe en la matriz, el segundo corta una junta, el tercero corta pocas y el mayor abarca muchas")
 
+# ---------- Tema 7 ----------
+def fig71():
+    B = dict(font_weight=700); s = ""
+    def caja(x, y, w, h, l, c="#eef3f8", b="#8fa3b7"): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{c}" stroke="{b}" stroke-width="1.5"/>' + "".join(t(x + w/2, y + 22 + 19*i, q, "middle", font_weight=700 if i == 0 else 400, font_size=15 if i == 0 else 14) for i, q in enumerate(l))
+    s += caja(10, 10, 136, 66, ("Laboratorio", sub("σ", "ci") + '<tspan dy="-4">,</tspan> ' + sub("m", "i") + '<tspan dy="-4">,</tspan> ' + sub("E", "i"), "de la matriz"), "#f6ead6", R2) + caja(162, 10, 136, 66, ("Campo", "GSI", "del macizo"), "#f6ead6", R2) + caja(314, 10, 136, 66, ("Excavación", "factor D", "daño del borde"), "#f6ead6", R2)
+    s += p("M78,76 V100 H382 V76 M230,76 V100", g=2) + fl(230, 100, 230, 122, TI, 2, "f") + caja(110, 124, 240, 48, ("Hoek-Brown generalizado", sub("m", "b") + '<tspan dy="-4">, s, a</tspan>'), "#dfeaf5", AZ)
+    s += p("M230,172 V192 M78,192 H382", g=2) + fl(78, 192, 78, 214, TI, 2, "f") + fl(230, 192, 230, 214, TI, 2, "f") + fl(382, 192, 382, 214, TI, 2, "f")
+    s += caja(10, 216, 136, 48, ("Resistencia", "curva " + sub("σ", "1") + '<tspan dy="-4"> – </tspan>' + sub("σ", "3"))) + caja(162, 216, 136, 48, ("c y φ", "para un intervalo")) + caja(314, 216, 136, 48, ("Módulo", sub("E", "m")))
+    svg("t7/fig-7-1-camino.svg", 460, 276, s, "Los datos de laboratorio, el GSI y el factor D dan las constantes de Hoek-Brown del macizo, y con ellas se obtienen la curva de resistencia, c y fi equivalentes y el módulo de deformación")
+
+def fig72():
+    s = '<clipPath id="d7"><rect x="10" y="40" width="212" height="176"/></clipPath>' + rect(10, 40, 212, 176, R1) + '<g clip-path="url(#d7)">' + "".join(ln(0, 30 + k*28, 240, 50 + k*28, 1.3) for k in range(8)) + "".join(ln(10 + k*34, 30, -4 + k*34, 230, 1.3) for k in range(9)) + "</g>"
+    s += p(tunel(116, 176, 56, 96), "#d98a72", RO, 1.6) + p(tunel(116, 166, 42, 72), "#fff", TI, 2.4) + rect(10, 40, 212, 176, "none", TI, 1.5)
+    roca = "M238,206 H280 L330,80 H450 V216 H238 z"; s += f'<clipPath id="e7"><path d="{roca}"/></clipPath>' + p(roca, R1, TI, 1.5) + '<g clip-path="url(#e7)">' + "".join(ln(220, 60 + k*28, 470, 40 + k*28, 1.3) for k in range(8)) + "".join(ln(250 + k*32, 40, 268 + k*32, 230, 1.3) for k in range(8)) + p("M238,206 H280 L330,80 H450 V94 H341 L291,220 H238 z", "#d98a72", RO, 1.6) + "</g>" + p(roca, "none", TI, 2)
+    s += t(116, 26, "Túnel", "middle", font_weight=700, font_size=17) + t(344, 26, "Talud", "middle", font_weight=700, font_size=17) + rect(30, 232, 18, 14, "#d98a72", RO) + t(56, 244, "zona dañada: con D") + rect(240, 232, 18, 14, R1) + t(266, 244, "resto del macizo: D = 0")
+    svg("t7/fig-7-2-dano.svg", 460, 258, s, "Túnel y talud con una banda dañada junto al borde de la excavación, en la que se aplica D. En el resto del macizo, D es cero")
+
+def fig73():
+    s = ""
+    for i, (tit, a, b, d) in enumerate((("Macizo muy bueno", "rotura frágil", "GSI alto", "M0,0 L44,-138 L50,-40 H118"), ("Macizo medio", "se reblandece", "GSI medio", "M0,0 L44,-96 C62,-96 66,-58 84,-56 H118"), ("Macizo muy malo", "plástico", "GSI bajo", "M0,0 L40,-38 H118"))):
+        x = 26 + i*150; s += p(f"M{x},34 V196 H{x+124}", g=1.6) + f'<g transform="translate({x},196)">' + p(d, c=(AZ, OCR, RO)[i], g=3.4) + "</g>" + t(x + 62, 20, tit, "middle", font_weight=700, font_size=14.5) + t(x + 62, 220, a, "middle", font_weight=700, fill=(AZ, OCR, RO)[i]) + t(x + 62, 239, b, "middle", font_size=14) + t(x + 6, 46, "σ", font_weight=700)
+    svg("t7/fig-7-3-postrotura.svg", 460, 250, s, "Tres curvas de tensión y deformación: un macizo muy bueno rompe de forma frágil, uno medio se reblandece después del pico y uno muy malo se comporta de forma plástica")
+
+def fig74():
+    s = '<clipPath id="g7"><rect x="10" y="38" width="440" height="190"/></clipPath>' + rect(10, 38, 440, 190, R1) + '<g clip-path="url(#g7)">' + "".join(ln(0, 40 + k*30, 470, 28 + k*30, 1.3) for k in range(9)) + "".join(ln(20 + k*44, 20, 34 + k*44, 240, 1.3) for k in range(12)) + "</g>"
+    s += rect(40, 74, 160, 122, "#fff", TI, 2.2) + rect(76, 74, 88, 9, "#c3c8cd", TI) + rect(76, 187, 88, 9, "#c3c8cd", TI) + rect(110, 83, 20, 38, "#c3c8cd", TI) + rect(104, 121, 32, 30, AZ, TI) + rect(110, 151, 20, 36, "#c3c8cd", TI) + fl(92, 112, 92, 86) + fl(148, 112, 148, 86) + fl(92, 158, 92, 184) + fl(148, 158, 148, 184)
+    s += rect(318, 38, 22, 178, "#fff", TI, 2) + rect(321, 110, 16, 62, AZ, TI) + "".join(fl(319, y, 292, y) + fl(339, y, 366, y) for y in (120, 141, 162)) + ln(329, 38, 329, 110, 2.4, TI)
+    s += t(120, 24, "Placa de carga", "middle", font_weight=700, font_size=16) + t(329, 24, "Dilatómetro", "middle", font_weight=700, font_size=16) + t(120, 250, "en una galería, con un gato", "middle", font_size=14) + t(329, 250, "dentro de un sondeo", "middle", font_size=14)
+    svg("t7/fig-7-4-ensayos.svg", 460, 262, s, "Dos ensayos de deformabilidad en el terreno: placa de carga, con un gato que empuja el techo y la solera de una galería, y dilatómetro, una sonda que se expande dentro de un sondeo")
+
 OCR = "#a8641f"
-for c in ("t1", "t2", "t3", "t4", "t5", "t6"): (D / c).mkdir(exist_ok=True)
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34, fig41, fig42, fig43, fig44, fig45, fig51, fig52, fig53, fig54, fig61, fig62, fig63): f()
+for c in ("t1", "t2", "t3", "t4", "t5", "t6", "t7"): (D / c).mkdir(exist_ok=True)
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34, fig41, fig42, fig43, fig44, fig45, fig51, fig52, fig53, fig54, fig61, fig62, fig63, fig71, fig72, fig73, fig74): f()

@@ -10,6 +10,7 @@ project:
     - tema4.qmd
     - tema5.qmd
     - tema6.qmd
+    - tema7.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
@@ -47,6 +48,8 @@ website:
             text: "5 · Clasificaciones I"
           - href: tema6.qmd
             text: "6 · Clasificaciones II"
+          - href: tema7.qmd
+            text: "7 · El macizo rocoso"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
@@ -69,6 +72,7 @@ website:
           - tema4.qmd
           - tema5.qmd
           - tema6.qmd
+          - tema7.qmd
       - bibliografia.qmd
   page-footer:
     left: "© German · Mecánica de Rocas"
