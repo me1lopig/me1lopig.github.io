@@ -41,7 +41,7 @@ No es necesario instalar nada para consultar los interactivos publicados. Las ma
 
 ## 🛠️ Edición y publicación
 
-Los documentos fuente están en [`_src/`]( _src/README.md). Edita allí los archivos `.qmd`; los HTML de esta carpeta son la versión publicada y se regeneran al renderizar, por lo que no conviene modificarlos manualmente. Las instrucciones y pruebas de publicación se describen en [`_src/README.md`](_src/README.md).
+Los documentos fuente están en [`_src/`](_src/README.md). Edita allí los archivos `.qmd`; los HTML de esta carpeta son la versión publicada y se regeneran al renderizar, por lo que no conviene modificarlos manualmente. Las instrucciones y pruebas de publicación se describen en [`_src/README.md`](_src/README.md).
 
 ---
 
