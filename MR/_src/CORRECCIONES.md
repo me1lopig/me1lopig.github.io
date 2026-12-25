@@ -91,3 +91,15 @@ La tabla de sostenimientos de la página 118 y los ábacos de las páginas 107, 
 | 139 | La carta marca GSI = 45 en la casilla y 29 en el punto | Se usa una carta propia, con el punto calculado | Sustitución |
 
 El ábaco de sostenimientos de la página 137 se tratará en el bloque de aplicaciones. Se han añadido la dimensión equivalente y el vano sin sostenimiento, el cálculo del GSI a partir del RQD y del estado de las juntas, las relaciones entre índices, y los casos en los que no se debe usar el GSI. La frase final de la página 140 se ha sustituido por recomendaciones concretas.
+
+## Tema 7 · Resistencia y deformabilidad del macizo
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 89 | Valores de m_i de 1997 | Se remite a la tabla del Tema 3, con los valores revisados | Actualización |
+| 90 | Columnas de la carta del GSI rotuladas «condición del frente» | Es la condición de la **superficie de las juntas**, no la del frente de excavación | Errata de traducción |
+| 91 – 92 | Valores de D de la edición de 2002 | Se dan junto a los de la edición de 2018. Cambian la voladura muy mala en túnel (0,8 → 1, que disminuye hasta 0 a unos 2 m) y el talud con voladura controlada (0,7 → 0,5) | Actualización |
+| 91 – 92 | D sin indicar dónde se aplica | Solo en la **zona dañada** junto al borde, nunca en todo el macizo | Aclaración |
+| 94 | E_m con 10^((GSI−10)/40) | Se da como referencia. La principal es la de Hoek y Diederichs (2006), que no crece sin límite | Actualización |
+
+Las fórmulas de las páginas 88 y 93 son correctas: con ellas se reproducen los dos ejemplos publicados por Hoek y otros (2002). Se han añadido la compresión simple y la tracción del macizo, el comportamiento después de la rotura, los ensayos en el terreno y la sensibilidad al GSI.

@@ -1,0 +1,589 @@
+---
+title: "Tema 7. Resistencia y deformabilidad del macizo rocoso"
+subtitle: "Mecánica de Rocas"
+description: "Criterio de Hoek-Brown generalizado: constantes mb, s y a, y factor D. Parámetros equivalentes de Mohr-Coulomb para túneles y taludes. Módulo de deformación y sensibilidad al GSI."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {fmt, tx} from "./ojs/rocas.js"
+import {hoek} from "./ojs/rotura.js"
+import {macizo, s3max, coulombEq, eHD, eSimple, e2002, ejercicioMacizo, ejercicioEquivalente, ejercicioModulo} from "./ojs/macizo.js"
+import {grafico, AZ, RO, OC, TI} from "./ojs/dibujos.js"
+import {svgSensibilidad} from "./ojs/dibujos7.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+GR = "#8fa3b7"
+sig = (v) => v >= 0.1 ? fmt(v, 2) : v >= 0.001 ? fmt(v, 4) : fmt(v, 6)
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A pasar de la **probeta** al **macizo**. A obtener su resistencia con el criterio de **Hoek-Brown generalizado** y a convertirla en una **cohesión** y un **rozamiento** válidos para un túnel o un talud. A estimar el **módulo de deformación**. Y a comprobar cuánto cambia todo si el GSI no es exacto.
+:::
+
+## 7.1 De la matriz al macizo
+
+La resistencia de un macizo no se puede medir en una probeta: haría falta una de varios metros. Lo que se hace es partir de la **matriz**, que sí se ensaya, y **reducir** su resistencia según lo fracturado que esté el macizo y lo mal que estén sus juntas. Esa reducción la da el **GSI** (figura 7.1).
+
+![Figura 7.1. Datos y resultados.](figuras/t7/fig-7-1-camino.svg){.figura-original fig-alt="Esquema. Entradas: del laboratorio, σci, mi y Ei de la matriz; del campo, el GSI; de la excavación, el factor D. Con ellas, el criterio de Hoek-Brown generalizado da mb, s y a. Resultados: la curva de resistencia σ1–σ3, c y φ para un intervalo, y el módulo Em." fig-align="center" width="560px"}
+
+Vale solo para macizos que se puedan tratar **como un todo**, con muchas juntas en comparación con el tamaño de la obra (Tema 6). Si manda una familia, se usa la resistencia de esa junta (Tema 4).
+
+## 7.2 Criterio de Hoek-Brown generalizado
+
+Es el criterio del Tema 3 con tres constantes en lugar de una:
+
+::: {.ec-clave}
+$$
+\sigma_1' = \sigma_3' + \sigma_{ci}\left(m_b\,\frac{\sigma_3'}{\sigma_{ci}} + s\right)^{a} \tag{7.1}
+$$
+:::
+
+Las constantes dependen del GSI y del factor de alteración $D$:
+
+::: {.ec-clave}
+$$
+m_b = m_i\,\exp\!\left(\frac{\mathrm{GSI}-100}{28-14D}\right) \tag{7.2}
+$$
+
+$$
+s = \exp\!\left(\frac{\mathrm{GSI}-100}{9-3D}\right) \tag{7.3}
+$$
+
+$$
+a = \frac12 + \frac16\left(e^{-\mathrm{GSI}/15} - e^{-20/3}\right) \tag{7.4}
+$$
+:::
+
+- **$m_b$** es el valor reducido de $m_i$: el papel del rozamiento.
+- **$s$** mide lo que queda de la cohesión. Vale 1 en roca intacta y casi 0 en un macizo muy fracturado.
+- **$a$** está entre 0,5 y 0,67. Solo se aparta de 0,5 cuando el GSI es bajo.
+
+Con GSI = 100 y $D$ = 0 resultan $m_b = m_i$, $s = 1$ y $a = 0{,}5$, y se recupera la ecuación (3.6) de la matriz. Los valores de $m_i$ están en la tabla del Tema 3. Las tensiones son **efectivas**.
+
+### Compresión simple y tracción
+
+Con $\sigma_3' = 0$ se obtiene la resistencia a compresión simple del macizo:
+
+$$
+\sigma_c = \sigma_{ci}\,s^{a} \tag{7.5}
+$$
+
+y con $\sigma_1' = \sigma_3' = -\sigma_t$, su resistencia a tracción, en valor absoluto:
+
+$$
+\sigma_t = \frac{s\,\sigma_{ci}}{m_b} \tag{7.6}
+$$
+
+### Factor D
+
+$D$ va de **0** a **1** y tiene en cuenta el daño por la voladura y por la descompresión del terreno al excavar:
+
+| Excavación | Edición de 2002 | Edición de 2018 |
+|---|---|---|
+| Túnel con tuneladora o con voladura muy bien controlada | 0 | 0 |
+| Túnel mecánico o manual en macizo malo | 0 | 0 |
+| El mismo, con levantamiento de la solera y sin contrabóveda | 0,5 | 0,5 |
+| Túnel en roca dura con voladura muy mala | 0,8 | 1 en el borde, 0 a unos 2 m |
+| Talud de obra civil, voladura controlada | 0,7 | 0,5 |
+| Talud de obra civil, voladura mala | 1 | 1 |
+| Corta minera, con voladuras de producción | 1 | 1 |
+| Talud en roca blanda, excavación mecánica | 0,7 | 0,7 |
+
+<p class="nota-fuente">Hoek y otros (2002) y Hoek y Brown (2019).</p>
+
+::: {.callout-important appearance="simple"}
+## D no se aplica a todo el macizo
+
+El daño se concentra en una **banda junto al borde**, normalmente de 1 a 3 m (figura 7.2). Aplicar $D$ a todo el terreno es un error muy frecuente, y da diseños exageradamente conservadores. La zona dañada se modela aparte.
+:::
+
+![Figura 7.2. Dónde se aplica D.](figuras/t7/fig-7-2-dano.svg){.figura-original fig-alt="Un túnel y un talud. Junto al borde de la excavación hay una banda dañada, en la que se aplica D. En el resto del macizo, D = 0." fig-align="center" width="560px"}
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · De la matriz al macizo
+:::
+
+```{ojs}
+//| echo: false
+viewof mz = panel("r7-macizo", {
+  s: numero([1, 400], {step: 5, value: 100, label: "Matriz σci (MPa)"}),
+  m: rango([4, 35], {step: 1, value: 20, label: "Constante mi"}),
+  g: rango([5, 100], {step: 1, value: 60, label: "GSI"}),
+  D: rango([0, 1], {step: 0.1, value: 0, label: "Factor D"}),
+  s3: numero([0, 50], {step: 0.5, value: 5, label: "Confinamiento σ₃′ (MPa)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const h = hoek(mz.s, mz.m), M = macizo({sci: mz.s, mi: mz.m, gsi: mz.g, D: mz.D}), X = Math.max(2.2 * mz.s3, 0.15 * mz.s), Y = 1.08 * h.s1(X), xs = d3.range(0, 1.0001, 0.02).map((q) => q * q * X), r = M.s1(mz.s3);
+  return html`${svgDesdeTexto(grafico({x: [0, X], y: [0, Y], xt: "σ₃′ (MPa)", yt: "σ₁′ (MPa)", titulo: "Resistencia de la matriz y del macizo",
+    series: [{p: xs.map((q) => [q, h.s1(q)]), c: GR, d: "7 5"}, {p: xs.map((q) => [q, M.s1(q)]), c: AZ, g: 3}],
+    notas: [{x: 0.62 * X, y: h.s1(0.62 * X), n: "matriz", c: "#51606e", a: "end", dx: -6, dy: -8}],
+    puntos: [{x: mz.s3, y: r, c: RO, n: fmt(r, r < 10 ? 1 : 0) + " MPa", dx: 10, dy: 20}]}))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Constantes</td><td class="num">m<sub>b</sub> = <b>${fmt(M.mb, 2)}</b>, s = <b>${sig(M.s)}</b>, a = <b>${fmt(M.a, 3)}</b></td></tr>
+    <tr><td>Compresión simple del macizo</td><td class="num"><b>${fmt(M.sc, 1)} MPa</b> (${fmt(100 * M.sc / mz.s, M.sc / mz.s < 0.1 ? 1 : 0)} % de la matriz)</td></tr>
+    <tr><td>Tracción del macizo</td><td class="num">${fmt(M.st, 2)} MPa</td></tr>
+  </tbody></table>
+  <p>Con σ₃′ = ${num(mz.s3)} MPa, el macizo rompe con σ₁′ = <b>${fmt(r, 1)} MPa</b>, el ${fmt(100 * r / h.s1(mz.s3), 0)} % de lo que aguantaría la matriz.</p>`;
+}
+```
+
+<small>Sube σ₃′ y compara los porcentajes: el confinamiento aprieta los bloques, y el macizo se acerca a la matriz.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Macizo con muchas juntas, igual en todas las direcciones, y tensiones efectivas.</li><li>Con un GSI de más de 65 en roca dura y a gran profundidad, el criterio puede dar una resistencia excesiva: el macizo se rompe por lajamiento.</li></ul></details>
+```
+:::
+
+### Resistencia global
+
+$\sigma_c$ indica cuándo empieza a romper el **borde** de una excavación, donde no hay confinamiento. Para el conjunto, por ejemplo un pilar, es más útil la **resistencia global**:
+
+$$
+\sigma_{cm} = \sigma_{ci}\,\frac{\left[m_b + 4s - a\,(m_b-8s)\right]\left(\dfrac{m_b}{4}+s\right)^{a-1}}{2(1+a)(2+a)} \tag{7.7}
+$$
+
+Es la compresión simple que da la recta de Mohr-Coulomb ajustada hasta $\sigma_3' = \sigma_{ci}/4$.
+
+## 7.3 Cohesión y rozamiento equivalentes
+
+Como en el Tema 3, la recta equivalente depende del **intervalo** de tensiones. Aquí se añade una pregunta práctica: qué $\sigma_{3max}'$ se toma en cada obra. Hoek y otros (2002) compararon muchos cálculos y proponen, con $\gamma$ el peso específico del macizo:
+
+::: {.ec-clave}
+$$
+\textbf{Túneles:}\quad \frac{\sigma_{3max}'}{\sigma_{cm}} = 0{,}47\left(\frac{\sigma_{cm}}{\gamma H}\right)^{-0{,}94} \tag{7.8}
+$$
+
+$$
+\textbf{Taludes:}\quad \frac{\sigma_{3max}'}{\sigma_{cm}} = 0{,}72\left(\frac{\sigma_{cm}}{\gamma H}\right)^{-0{,}91} \tag{7.9}
+$$
+:::
+
+$H$ es la **profundidad** del túnel o la **altura** del talud. En túneles, si la tensión horizontal es mayor que la vertical, se usa en lugar de $\gamma H$.
+
+Con $\sigma_{3n} = \sigma_{3max}'/\sigma_{ci}$ y $q = (s + m_b\,\sigma_{3n})^{a-1}$:
+
+::: {.ec-clave}
+$$
+\operatorname{sen}\phi' = \frac{6a\,m_b\,q}{2(1+a)(2+a) + 6a\,m_b\,q} \tag{7.10}
+$$
+
+$$
+c' = \frac{\sigma_{ci}\left[(1+2a)s + (1-a)\,m_b\,\sigma_{3n}\right]q}{(1+a)(2+a)\sqrt{1 + \dfrac{6a\,m_b\,q}{(1+a)(2+a)}}} \tag{7.11}
+$$
+:::
+
+Si el programa admite Hoek-Brown directamente, es **mejor** no hacer la conversión.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · c′ y φ′ para una obra
+:::
+
+```{ojs}
+//| echo: false
+viewof ce = panel("r7-equivalente", {
+  s: numero([1, 400], {step: 5, value: 80, label: "Matriz σci (MPa)"}),
+  m: rango([4, 35], {step: 1, value: 10, label: "Constante mi"}),
+  g: rango([10, 90], {step: 1, value: 45, label: "GSI"}),
+  D: rango([0, 1], {step: 0.1, value: 0, label: "Factor D"}),
+  o: opcion(["túnel", "talud"], {value: "talud", label: "Obra"}),
+  H: numero([5, 3000], {step: 5, value: 40, label: "Profundidad o altura H (m)"}),
+  p: rango([18, 30], {step: 0.5, value: 26, label: "Peso esp. γ (kN/m³)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const M = macizo({sci: ce.s, mi: ce.m, gsi: ce.g, D: ce.D}), p = ce.p * ce.H / 1000, s3 = s3max(ce.o, M.cm, p), e = coulombEq(M, s3), X = 1.6 * s3, Y = 1.05 * Math.max(M.s1(X), e.s1(X)), xs = d3.range(0, 1.0001, 0.02).map((q) => q * q * X);
+  return html`${svgDesdeTexto(grafico({x: [0, X], y: [0, Y], xt: "σ₃′ (MPa)", yt: "σ₁′ (MPa)", titulo: "Curva de Hoek-Brown y recta equivalente",
+    zonas: [{p: [[0, 0], [s3, 0], [s3, Y], [0, Y]], c: "#eef3f8"}], series: [{p: [[s3, 0], [s3, Y]], c: GR, g: 1.4, d: "4 3"}, {p: xs.map((q) => [q, M.s1(q)]), c: AZ, g: 3}, {p: [[0, e.sc], [X, e.s1(X)]], c: OC, d: "8 5"}],
+    notas: [{x: s3, y: 0.06 * Y, n: "σ₃ máx", c: "#51606e", dx: 6}]}))}
+  <p>Hasta σ₃′ = ${fmt(s3, 2)} MPa: c′ = <b>${fmt(e.c, 2)} MPa</b> (${fmt(1000 * e.c, 0)} kPa) y φ′ = <b>${fmt(e.fi, 1)}°</b>.</p>
+  <p>Resistencia global del macizo: σ<sub>cm</sub> = ${fmt(M.cm, 1)} MPa, frente a γH = ${fmt(p, 2)} MPa.</p>`;
+}
+```
+
+<small>Cambia H de 40 a 200 m: φ′ baja y c′ sube, aunque el macizo es el mismo. Después sube D a 1 y observa cuánto se pierde.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>La zona sombreada es el intervalo del ajuste. Fuera de él, la recta sobrestima la resistencia.</li><li>En túneles, las expresiones no valen si la zona rota llega a la superficie.</li></ul></details>
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Por qué no coinciden con la tabla del RMR
+
+En el Tema 5, la clase II del RMR tenía $c$ de 0,3 a 0,4 MPa y $\phi$ de 35 a 45°. Para un macizo parecido, estas ecuaciones suelen dar valores mucho mayores. Las dos cosas son compatibles: los de la tabla son valores **prudentes** y generales, sin relación con la obra. Los de este tema dependen de la matriz y de la tensión que hay en cada caso. Si la diferencia es decisiva, hay que contrastar con el comportamiento de taludes u obras cercanas.
+:::
+
+## 7.4 Después de la rotura
+
+Las constantes anteriores dan la resistencia de **pico**. Lo que ocurre después también depende de la calidad del macizo (figura 7.3), y es muy importante para el sostenimiento.
+
+![Figura 7.3. Comportamiento después del pico.](figuras/t7/fig-7-3-postrotura.svg){.figura-original fig-alt="Tres curvas de tensión y deformación. Un macizo muy bueno, con GSI alto, rompe de forma frágil y pierde de golpe la resistencia. Uno medio se reblandece poco a poco. Uno muy malo, con GSI bajo, mantiene su resistencia: es plástico." fig-align="center" width="560px"}
+
+- **Muy bueno:** rompe de forma frágil. Quedan bloques sueltos que solo resisten por rozamiento.
+- **Medio:** se **reblandece** hasta los valores de un macizo roto.
+- **Muy malo:** ya está roto. Se deforma sin perder resistencia.
+
+## 7.5 Módulo de deformación
+
+### Medida en el terreno
+
+Se puede medir con una **placa de carga** en una galería o con un **dilatómetro** en un sondeo (figura 7.4). Son ensayos caros y afectan a un volumen pequeño, a menudo dañado por la propia excavación. Se reservan para obras importantes, como las presas.
+
+![Figura 7.4. Ensayos de deformabilidad.](figuras/t7/fig-7-4-ensayos.svg){.figura-original fig-alt="A la izquierda, placa de carga: un gato empuja contra el techo y la solera de una galería. A la derecha, dilatómetro: una sonda se expande contra las paredes de un sondeo." fig-align="center" width="560px"}
+
+### Estimación con el GSI
+
+Hoek y Diederichs (2006) ajustaron un gran número de ensayos en el terreno con una curva en forma de S:
+
+::: {.ec-clave}
+$$
+E_m = E_i\left(0{,}02 + \frac{1-D/2}{1+e^{(60+15D-\mathrm{GSI})/11}}\right) \tag{7.12}
+$$
+:::
+
+$E_i$ es el módulo de la matriz (Tema 1). Si no se ha medido, se estima con la **relación de módulos**, $E_i = MR\cdot\sigma_{ci}$:
+
+| Roca | $MR$ | Roca | $MR$ |
+|---|---|---|---|
+| Arenisca | 200 – 350 | Granito | 300 – 550 |
+| Lutita | 150 – 250 | Diorita | 300 – 350 |
+| Marga | 150 – 200 | Gabro | 400 – 500 |
+| Caliza cristalina | 400 – 600 | Basalto | 250 – 450 |
+| Caliza micrítica | 800 – 1000 | Toba | 200 – 400 |
+| Mármol | 700 – 1000 | Cuarcita | 300 – 450 |
+| Pizarra | 400 – 600 | Gneis | 300 – 750 |
+
+<p class="nota-fuente">Hoek, <em>Practical Rock Engineering</em>, cap. 11.</p>
+
+Si no se sabe nada de la matriz, hay una versión **simplificada**, en GPa, que se debe usar con precaución:
+
+$$
+E_m = 100\,\frac{1-D/2}{1+e^{(75+25D-\mathrm{GSI})/11}} \tag{7.13}
+$$
+
+La fórmula **anterior**, de 2002, que aparece en muchos textos y en las diapositivas, es:
+
+$$
+E_m = \left(1-\frac D2\right)\sqrt{\frac{\sigma_{ci}}{100}}\;10^{(\mathrm{GSI}-10)/40} \qquad (\sigma_{ci}\le 100\ \text{MPa}) \tag{7.14}
+$$
+
+con la raíz igual a 1 si $\sigma_{ci} > 100$ MPa. Crece sin límite con el GSI, y puede dar un macizo **más rígido que su propia matriz**, lo que no es posible.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Módulo de deformación
+:::
+
+```{ojs}
+//| echo: false
+viewof mo = panel("r7-modulo", {
+  s: numero([1, 400], {step: 5, value: 60, label: "Matriz σci (MPa)"}),
+  r: rango([100, 1200], {step: 25, value: 300, label: "Relación MR"}),
+  g: rango([5, 100], {step: 1, value: 55, label: "GSI"}),
+  D: rango([0, 1], {step: 0.1, value: 0, label: "Factor D"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const Ei = mo.r * mo.s / 1000, xs = d3.range(5, 100.01, 1), a = eHD(Ei, mo.g, mo.D), b = eSimple(mo.g, mo.D), c = e2002(mo.s, mo.g, mo.D), Y = 1.25 * Math.max(Ei, 1.3 * a, c), VE = "#2c7a4b";
+  return html`${svgDesdeTexto(grafico({x: [0, 100], y: [0, Y], xt: "GSI", yt: "Em (GPa)", titulo: "Módulo del macizo según el GSI",
+    series: [{p: [[0, Ei], [100, Ei]], c: GR, d: "4 4"}, {p: xs.map((x) => [x, eSimple(x, mo.D)]), c: VE, d: "3 4"}, {p: xs.map((x) => [x, e2002(mo.s, x, mo.D)]), c: OC, d: "8 5"}, {p: xs.map((x) => [x, eHD(Ei, x, mo.D)]), c: AZ, g: 3}],
+    notas: [{x: 3, y: Ei, n: "matriz, Ei", c: "#51606e", dy: -8}], puntos: [{x: mo.g, y: a, c: RO}]}))}
+  <table class="tabla-res"><tbody>
+    <tr><th><span style="color:${AZ}">—</span> Con Ei (7.12)</th><td class="num"><b>${fmt(a, 1)} GPa</b></td><td class="num">${fmt(100 * a / Ei, 0)} % de Ei</td></tr>
+    <tr><th><span style="color:${VE}">···</span> Simplificada (7.13)</th><td class="num">${fmt(b, 1)} GPa</td><td></td></tr>
+    <tr><th><span style="color:${OC}">– –</span> De 2002 (7.14)</th><td class="num">${fmt(c, 1)} GPa</td><td></td></tr>
+  </tbody></table>
+  <p>Módulo de la matriz: E<sub>i</sub> = ${fmt(Ei, 1)} GPa.${c > Ei || b > Ei ? " Alguna de las otras dos fórmulas da más que la matriz: no se puede aceptar." : ""}</p>`;
+}
+```
+
+<small>Con GSI = 85, las dos fórmulas que no usan Ei superan el módulo de la propia roca.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Son ajustes con mucha dispersión: el valor real puede ser la mitad o el doble.</li><li>En macizos foliados, el módulo depende de la dirección.</li></ul></details>
+```
+:::
+
+## 7.6 ¿Cuánto influye el GSI?
+
+El GSI se valora a ojo, y dos personas pueden diferir en 10 puntos. Como entra en **exponenciales**, ese error se multiplica. Por eso no se debe calcular con un único valor.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · Sensibilidad al GSI
+:::
+
+```{ojs}
+//| echo: false
+viewof sn = panel("r7-sensibilidad", {
+  s: numero([1, 400], {step: 5, value: 80, label: "Matriz σci (MPa)"}),
+  m: rango([4, 35], {step: 1, value: 12, label: "Constante mi"}),
+  g: rango([20, 80], {step: 1, value: 45, label: "GSI medio"}),
+  d: rango([1, 15], {step: 1, value: 5, label: "Error ± en el GSI"}),
+  o: opcion(["túnel", "talud"], {label: "Obra"}),
+  H: numero([5, 3000], {step: 10, value: 150, label: "Profundidad o altura H (m)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const f = (g) => { const M = macizo({sci: sn.s, mi: sn.m, gsi: g}), e = coulombEq(M, s3max(sn.o, M.cm, 0.026 * sn.H)); return [M.sc, e.c, e.fi, eHD(0.35 * sn.s, g)]; }, v = [sn.g - sn.d, sn.g, sn.g + sn.d].map(f), n = ["σc (MPa)", "c′ (MPa)", "φ′ (°)", "Em (GPa)"], d = [1, 2, 0, 1];
+  return html`${svgDesdeTexto(svgSensibilidad(n.map((k, i) => ({n: k, v: v.map((q) => q[i]), d: d[i]}))))}
+  <table class="tabla-res"><thead><tr><th>GSI</th>${n.map((k) => html`<th class="num">${k}</th>`)}</tr></thead><tbody>
+    ${v.map((q, j) => html`<tr><td>${sn.g + (j - 1) * sn.d}</td>${q.map((x, i) => html`<td class="num">${j === 1 ? html`<b>${fmt(x, d[i])}</b>` : fmt(x, d[i])}</td>`)}</tr>`)}
+  </tbody></table>`;
+}
+```
+
+<small>φ′ casi no se mueve. Lo que más cambia es la compresión simple y el módulo: justo lo que decide las deformaciones y la rotura del borde.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>D = 0, γ = 26 kN/m³ y MR = 350.</li><li>Solo varía el GSI. En la realidad también son inciertos σci y mi.</li></ul></details>
+```
+:::
+
+## 7.7 Ejemplo completo
+
+Se continúa con el túnel del Tema 6: granito, a **200 m** de profundidad. El GSI estaba entre 60 y 70. De la matriz se conocen $\sigma_{ci}$ = 120 MPa, $m_i$ = 32 y $MR$ = 425. El peso específico es de 27 kN/m³.
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+from math import exp, sqrt, asin, degrees
+
+sci, mi, MR = 120, 32, 425                 # granito, matriz (MPa)
+H, gam = 200, 0.027                        # m, MN/m³
+
+def macizo(GSI, D=0):
+    mb = mi*exp((GSI - 100)/(28 - 14*D))                        # (7.2)
+    s  = exp((GSI - 100)/(9 - 3*D))                             # (7.3)
+    a  = 1/2 + (exp(-GSI/15) - exp(-20/3))/6                    # (7.4)
+    p  = (1 + a)*(2 + a)
+    scm = sci*(mb + 4*s - a*(mb - 8*s))*(mb/4 + s)**(a - 1)/(2*p)     # (7.7)
+    s3m = scm*0.47*(scm/(gam*H))**-0.94                         # (7.8), túnel
+    n = s3m/sci
+    q = (s + mb*n)**(a - 1)
+    k = 6*a*mb*q
+    phi = degrees(asin(k/(2*p + k)))                            # (7.10)
+    c = sci*((1 + 2*a)*s + (1 - a)*mb*n)*q/(p*sqrt(1 + k/p))    # (7.11)
+    Ei = MR*sci/1000
+    E = Ei*(0.02 + (1 - D/2)/(1 + exp((60 + 15*D - GSI)/11)))   # (7.12)
+    return mb, s, a, scm, s3m, c, phi, E
+
+print(" GSI   D     mb      s      a    σcm   σ3max    c     φ     Em")
+for GSI, D in ((60, 0), (65, 0), (70, 0), (65, 1)):
+    formato = "{:4d}  {:2d}  {:5.2f}  {:.4f}  {:.3f}  {:4.1f}" + "  {:5.2f}"*2 + "  {:4.1f}"*2
+    print(formato.format(GSI, D, *macizo(GSI, D)))
+```
+
+## Julia
+
+```julia
+{{< include julia/t7_01_macizo.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t7_01_macizo.txt >}}
+```
+:::
+
+**Qué se deduce:**
+
+- Con GSI = 65, el macizo tiene **c′ = 2,5 MPa**, **φ′ = 62°** y **E<sub>m</sub> = 32 GPa**, dos tercios del módulo de la matriz, 51 GPa.
+- Entre GSI 60 y 70, $\phi'$ cambia menos de 2°, pero la cohesión pasa de **2,1 a 2,9 MPa** y el módulo, de **27 a 37 GPa**.
+- Si se aplicara $D$ = 1 a todo el macizo, la cohesión bajaría un **39 %** y el módulo se dividiría casi entre **cuatro**. Ese cálculo no representa el terreno: el daño afecta solo a la banda junto al borde.
+- La tensión natural, 5,4 MPa, es mucho menor que la resistencia global, unos 50 MPa. El macizo en conjunto no plastificará. El problema serán los **bloques** sueltos entre las juntas, que hay que estudiar aparte.
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. ¿Qué valen $m_b$, $s$ y $a$ en roca intacta?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Con GSI = 100 y $D$ = 0, los exponentes de (7.2) y (7.3) son cero: $m_b = m_i$ y $s = 1$. En (7.4), $e^{-100/15} = e^{-20/3}$, y el paréntesis se anula: $a = 0{,}5$. Se recupera el criterio de la matriz.
+:::
+
+**2. Un túnel somero y otro profundo atraviesan el mismo macizo. ¿Se usan los mismos $c'$ y $\phi'$?**
+
+::: {.callout-note collapse="true"}
+## Solución
+No. El intervalo de confinamiento es distinto. En el somero, la recta se ajusta a la parte inicial de la curva, que es más inclinada: $\phi'$ alto y $c'$ bajo. En el profundo, al revés. Con Hoek-Brown se usarían las **mismas** constantes en los dos.
+:::
+
+**3. En un talud de obra civil se ha usado $D = 1$ en todo el macizo «para quedarse del lado de la seguridad». ¿Qué opinas?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Que no es correcto. El daño afecta a unos pocos metros junto a la cara. Una rotura profunda pasa por roca sin alterar, y se está infravalorando mucho su resistencia. Lo adecuado es modelar una banda con $D$ alto y el resto con $D$ = 0, y tratar la seguridad con el coeficiente correspondiente.
+:::
+
+**4. Con GSI = 20, ¿qué resistencia a compresión simple conserva un macizo con $\sigma_{ci}$ = 50 MPa y $D$ = 0?**
+
+::: {.callout-note collapse="true"}
+## Solución
+$s = e^{-80/9} = 0{,}00014$ y $a = 0{,}5 + (e^{-1{,}33} - e^{-6{,}67})/6 = 0{,}544$. Con (7.5), $\sigma_c = 50\cdot 0{,}00014^{0{,}544} = 0{,}40$ MPa, menos del 1 % de la matriz. Sin sostenimiento, el borde de la excavación se rompería enseguida.
+:::
+
+**5. Una fórmula da un módulo del macizo de 45 GPa, y el de la matriz medido en el laboratorio es de 30 GPa. ¿Qué ha pasado?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Se ha usado una expresión que no tiene en cuenta la matriz, como (7.13) o (7.14), con un GSI alto. El macizo no puede ser más rígido que la roca que lo forma. Hay que usar (7.12), con el $E_i$ medido.
+:::
+
+**6. Un macizo tiene una familia de estratificación con arcilla que buza hacia el talud. Un programa con GSI = 55 da un coeficiente de seguridad de 2,5. ¿Es fiable?**
+
+::: {.callout-note collapse="true"}
+## Solución
+No. El criterio supone que el macizo es igual en todas las direcciones, y aquí hay un plano débil que decide la rotura. Hay que calcular el deslizamiento por ese plano, con la resistencia de la arcilla (Tema 4). Puede dar un coeficiente mucho menor.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulsas el botón cambian los datos. Resuelve el ejercicio y despliega la solución para comprobarlo.
+
+### Ejercicio A · Constantes y resistencia
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nA = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eA = { nA; return ejercicioMacizo(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Un macizo tiene σ<sub>ci</sub> = <b>${eA.sci} MPa</b>, m<sub>i</sub> = <b>${eA.mi}</b>, GSI = <b>${eA.gsi}</b> y D = <b>${num(eA.D)}</b>. Calcula sus constantes, su compresión simple y la tensión σ₁′ con la que rompe si σ₃′ = <b>${num(eA.s3)} MPa</b>.</p>
+${plegable("Ver la solución",
+  tex.block`m_b = ${eA.mi}\,\exp\!\left(\frac{${eA.gsi}-100}{${28 - 14 * eA.D}}\right) = ${tx(eA.mb)}`,
+  tex.block`s = \exp\!\left(\frac{${eA.gsi}-100}{${tx(9 - 3 * eA.D, eA.D ? 1 : 0)}}\right) = ${tx(eA.s, 5)} \qquad a = ${tx(eA.a, 3)}`,
+  tex.block`\sigma_c = ${eA.sci}\cdot ${tx(eA.s, 5)}^{${tx(eA.a, 3)}} = ${tx(eA.sc)}\ \text{MPa}`,
+  tex.block`\sigma_1' = ${tx(eA.s3, 1)} + ${eA.sci}\left(${tx(eA.mb)}\,\frac{${tx(eA.s3, 1)}}{${eA.sci}} + ${tx(eA.s, 5)}\right)^{${tx(eA.a, 3)}} = ${tx(eA.r, 1)}\ \text{MPa}`)}`
+```
+:::
+
+### Ejercicio B · c′ y φ′ de un túnel o un talud
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nB = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eB = { nB; return ejercicioEquivalente(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Calcula c′ y φ′ para un <b>${eB.obra}</b> ${eB.obra === "túnel" ? "a" : "de"} <b>${eB.H} m</b> ${eB.obra === "túnel" ? "de profundidad" : "de altura"}, en un macizo con σ<sub>ci</sub> = <b>${eB.sci} MPa</b>, m<sub>i</sub> = <b>${eB.mi}</b>, GSI = <b>${eB.gsi}</b>, D = 0 y γ = <b>${eB.gamma} kN/m³</b>.</p>
+${plegable("Ver la solución",
+  tex.block`m_b = ${tx(eB.m.mb)} \qquad s = ${tx(eB.m.s, 5)} \qquad a = ${tx(eB.m.a, 3)}`,
+  tex.block`\sigma_{cm} = ${tx(eB.m.cm, 1)}\ \text{MPa} \qquad \gamma H = ${tx(eB.p)}\ \text{MPa}`,
+  tex.block`\sigma_{3max}' = ${tx(eB.m.cm, 1)}\cdot ${eB.obra === "túnel" ? "0{,}47" : "0{,}72"}\left(\frac{${tx(eB.m.cm, 1)}}{${tx(eB.p)}}\right)^{${eB.obra === "túnel" ? "-0{,}94" : "-0{,}91"}} = ${tx(eB.s3m)}\ \text{MPa}`,
+  tex.block`\sigma_{3n} = ${tx(eB.n, 4)} \qquad q = ${tx(eB.q)}`,
+  tex.block`\phi' = ${tx(eB.fi, 1)}° \qquad c' = ${tx(eB.c)}\ \text{MPa}`)}`
+```
+:::
+
+### Ejercicio C · Módulo de deformación
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nC = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eC = { nC; return ejercicioModulo(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>La matriz de un macizo tiene σ<sub>ci</sub> = <b>${eC.sci} MPa</b> y una relación de módulos MR = <b>${eC.MR}</b>. El GSI es <b>${eC.gsi}</b> y D = <b>${num(eC.D)}</b>. Calcula el módulo de la matriz y el del macizo.</p>
+${plegable("Ver la solución",
+  tex.block`E_i = ${eC.MR}\cdot ${eC.sci} = ${tx(eC.MR * eC.sci, 0)}\ \text{MPa} = ${tx(eC.Ei, 1)}\ \text{GPa}`,
+  tex.block`E_m = ${tx(eC.Ei, 1)}\left(0{,}02 + \frac{1-${tx(eC.D, 1)}/2}{1+e^{(60+15\cdot ${tx(eC.D, 1)}-${eC.gsi})/11}}\right) = ${tx(eC.E, 1)}\ \text{GPa}`,
+  html`<p>Es el ${fmt(100 * eC.E / eC.Ei, 0)} % del módulo de la matriz.</p>`)}`
+```
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "La constante s del criterio de Hoek-Brown vale 1 en…", ["un macizo triturado", "la roca intacta", "un macizo con D = 1", "una junta lisa"], 1, "Con GSI = 100. Baja hacia 0 al fracturarse el macizo.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Si el GSI baja, la constante mb…", ["aumenta", "no cambia", "disminuye", "vale siempre mi"], 2, "mb = mi·exp((GSI − 100)/(28 − 14D)).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "El factor D se debe aplicar…", ["a todo el macizo", "a la zona dañada junto a la excavación", "solo a la matriz", "solo a los sondeos"], 1, "Normalmente, una banda de 1 a 3 m.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Un macizo tiene σci = 100 MPa, s = 0,01 y a = 0,5. Su compresión simple es…", ["1 MPa", "5 MPa", "10 MPa", "50 MPa"], 2, "100·√0,01 = 100·0,1 = 10 MPa.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Para el mismo macizo, al aumentar la profundidad del túnel, la recta equivalente tiene…", ["φ′ mayor y c′ menor", "φ′ menor y c′ mayor", "los mismos valores", "φ′ y c′ menores"], 1, "Se ajusta a una parte de la curva más tendida y con más ordenada en el origen.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Con GSI = 60 y D = 0, el módulo del macizo es aproximadamente…", ["el 5 % del de la matriz", "la mitad del de la matriz", "igual al de la matriz", "el doble del de la matriz"], 1, "Ei·(0,02 + 1/(1 + e⁰)) = 0,52·Ei.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "Un macizo muy malo, con GSI bajo, después del pico…", ["pierde de golpe la resistencia", "se comporta de forma plástica", "aumenta su resistencia", "vuelve a ser elástico"], 1, "Ya está roto, y se deforma sin perder resistencia.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "El criterio de Hoek-Brown generalizado no se debe usar si…", ["hay agua", "el macizo tiene cuatro familias", "una junta con arcilla controla la rotura", "el GSI es menor de 50"], 2, "La rotura sigue ese plano: se usa la resistencia de la junta.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
