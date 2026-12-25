@@ -33,6 +33,16 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 - Fisher, R. (1953). *Dispersion on a sphere*. *Proceedings of the Royal Society of London A*, 217, 295–305. Dispersión de una familia.
 - Hong Kong Government. [*Weathering grades*](https://rockmass.net/files/weathering_grades.pdf), extracto de *Geoguide 3* (1988).
 
+## Fuentes usadas en el Tema 3
+
+- Hoek, E. y Brown, E. T. (2019). [*The Hoek-Brown failure criterion and GSI – 2018 edition*](https://www.rocscience.com/assets/resources/learning/hoek/2019-The-Hoek-Brown-failure-criterion-and-GSI-2018-edition-1.pdf). *Journal of Rock Mechanics and Geotechnical Engineering*, 11, 445–463. Corte de tracción y límite entre comportamiento frágil y dúctil.
+- Hoek, E. [*Practical Rock Engineering*, cap. 11](https://www.rocscience.com/assets/resources/learning/hoek/Practical-Rock-Engineering-Chapter-11-Rock-Mass-Properties.pdf). Ajuste de ensayos y valores revisados de $m_i$.
+- Hoek, E. y Brown, E. T. (1997). [*Practical estimates of rock mass strength*](https://www.rocscience.com/assets/resources/learning/hoek/1997-Practical-Estimates-of-Rock-Mass-Strength.pdf). *International Journal of Rock Mechanics and Mining Sciences*, 34, 1165–1186.
+- Hoek, E., Carranza-Torres, C. y Corkum, B. (2002). *Hoek-Brown failure criterion – 2002 edition*. Parámetros equivalentes de Mohr-Coulomb.
+- Mogi, K. (1966). Paso de comportamiento frágil a dúctil, según Hoek y Brown (2019).
+- Jaeger, J. C. (1960). *Shear failure of anisotropic rocks*. *Geological Magazine*, 97, 65–72. Modelo del plano débil.
+- González de Vallejo, L. I. y otros (2002). Valores típicos de $c$ y $\phi$.
+
 ## Normas de ensayo citadas
 
 | Norma | Ensayo |

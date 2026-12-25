@@ -6,6 +6,7 @@ project:
     - index.qmd
     - tema1.qmd
     - tema2.qmd
+    - tema3.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
@@ -35,6 +36,8 @@ website:
             text: "1 · La matriz rocosa"
           - href: tema2.qmd
             text: "2 · Discontinuidades y macizo"
+          - href: tema3.qmd
+            text: "3 · Criterios de rotura"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
@@ -53,6 +56,7 @@ website:
         contents:
           - tema1.qmd
           - tema2.qmd
+          - tema3.qmd
       - bibliografia.qmd
   page-footer:
     left: "© German · Mecánica de Rocas"

@@ -33,6 +33,18 @@ Se han añadido la corrección por esbeltez, el módulo relativo de Deere y Mill
 
 Se han añadido la proyección estereográfica con cálculo vectorial, el buzamiento aparente, la media de una familia, la intersección de planos, el índice volumétrico, el volumen de bloque y la ley cúbica. Las clases de persistencia de la ISRM no están en las diapositivas.
 
+## Tema 3 · Criterios de rotura de la matriz
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 15 | φ de la roca sana llamado «ángulo de fricción básico, φ_b» | Es el ángulo de rozamiento **interno** de la roca intacta. El básico, φ_b, es el de una superficie lisa y se usa en el criterio de Barton (Tema 4) | Aclaración |
+| 50 | σ₁ en función de θ | Se usa la forma equivalente con N_φ, más corta. Las pruebas comprueban que coinciden cuando θ = 45° + φ/2 | Simplificación |
+| 52 | La envolvente es «una curva de tipo cóncavo» | Se dice solo que es curva y que crece cada vez menos | Aclaración |
+| 54 | Valores de m_i de Hoek y Brown (1997) | Se dan junto a los revisados por Hoek. Cambian bastante el yeso (16 → 8), el basalto (17 → 25) y la andesita (19 → 25) | Actualización |
+| 55 | σ_t = ½σ_ci(m_i − √(m_i² + 4)), negativa | Se da en valor absoluto, y se añade el corte de tracción de la edición de 2018 | Actualización |
+
+Se han añadido el paso de frágil a dúctil, el ajuste de ensayos por regresión, la recta equivalente para un intervalo de tensiones y el modelo del plano débil de Jaeger.
+
 ## Pendientes de los temas siguientes
 
 Detectadas en la primera lectura. Se contrastarán con las fuentes originales al redactar cada tema.

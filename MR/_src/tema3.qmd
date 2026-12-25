@@ -1,0 +1,755 @@
+---
+title: "Tema 3. Criterios de rotura de la matriz rocosa"
+subtitle: "Mecánica de Rocas"
+description: "Qué es un criterio de rotura. Mohr-Coulomb y Hoek-Brown en la roca intacta, ajuste de ensayos triaxiales, parámetros equivalentes y anisotropía."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {fmt, tx, pct} from "./ojs/rocas.js"
+import {coulomb, enPlano, hoek, MOGI, s3Mogi, equivalente, ajusteCoulomb, ajusteHoek, s1Debil, anisotropa, ejercicioEstado, ejercicioDos, ejercicioHoek} from "./ojs/rotura.js"
+import {grafico, AZ, RO, OC, TI} from "./ojs/dibujos.js"
+import {mohr} from "./ojs/dibujos3.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla, num} from "./ojs/controles.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+VE = "#2c7a4b"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A predecir **con qué tensiones rompe** una roca intacta que está confinada. A usar el criterio lineal de **Mohr-Coulomb** y el no lineal de **Hoek-Brown**, y a saber cuándo conviene cada uno. A obtener sus parámetros a partir de **ensayos triaxiales** y a tener en cuenta la **dirección** de la carga en las rocas foliadas.
+:::
+
+## 3.1 Qué es un criterio de rotura
+
+En el Tema 1 se vio que un poco de confinamiento aumenta mucho la resistencia. Un **criterio de rotura** es la expresión que relaciona las tensiones principales en el momento de romper:
+
+$$
+\sigma_1 = f(\sigma_3)
+$$
+
+Si la $\sigma_1$ que actúa es menor que la que da el criterio, la roca aguanta. Si la alcanza, rompe. Los dos criterios de este tema no tienen en cuenta la tensión intermedia, $\sigma_2$, que en la realidad aumenta algo la resistencia.
+
+Se trabaja con la **matriz**, sin discontinuidades. La compresión es positiva, y si hay agua a presión en los poros, las tensiones son las **efectivas**, $\sigma' = \sigma - u$.
+
+### Frágil y dúctil
+
+El confinamiento cambia también la **forma** de romper (figura 3.1). Una roca sin confinar se abre en grietas paralelas a la carga y pierde de golpe casi toda su resistencia. Con algo de confinamiento se forma un **plano de corte**. Con mucho, la roca se deforma sin romper bruscamente.
+
+![Figura 3.1. Formas de romper según el confinamiento.](figuras/t3/fig-3-3-modos.svg){.figura-original fig-alt="Tres probetas. Sin confinar: grietas verticales, rotura frágil. Poco confinada: un plano de corte inclinado, rotura frágil. Muy confinada: la probeta se abomba, comportamiento dúctil." fig-align="center" width="560px"}
+
+El paso de frágil a dúctil se produce, de media, cuando $\sigma_1 = 3{,}4\,\sigma_3$ (Mogi, 1966). En obras civiles casi siempre se está muy por debajo de ese confinamiento, así que la rotura es **frágil**.
+
+## 3.2 Criterio de Mohr-Coulomb
+
+Supone que la roca rompe por **corte** a lo largo de un plano. La resistencia en ese plano tiene una parte fija, la **cohesión** $c$, y otra proporcional a la tensión normal, a través del **ángulo de rozamiento** $\phi$:
+
+::: {.ec-clave}
+$$
+\tau = c + \sigma_n\,\tan\phi \tag{3.1}
+$$
+:::
+
+La roca rompe cuando su círculo de Mohr **toca** esa recta (figura 3.2). El punto de contacto da las tensiones en el plano de rotura y su inclinación.
+
+![Figura 3.2. Plano de rotura y círculo de Mohr.](figuras/t3/fig-3-1-coulomb.svg){.figura-original fig-alt="Probeta con un plano de rotura que forma un ángulo θ con la horizontal. A la derecha, círculo de Mohr entre σ3 y σ1, tangente a una recta de ordenada c e inclinación φ. El radio en el punto de contacto forma un ángulo 2θ con el eje." fig-align="center" width="560px"}
+
+En función de las tensiones principales, la expresión es más cómoda, porque son las que se controlan en el ensayo:
+
+::: {.ec-clave}
+$$
+\sigma_1 = \sigma_c + N_\phi\,\sigma_3 \qquad\qquad N_\phi = \frac{1+\operatorname{sen}\phi}{1-\operatorname{sen}\phi} \tag{3.2}
+$$
+
+$$
+\theta = 45° + \frac{\phi}{2} \tag{3.3}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo de (3.2) y (3.3)
+
+El círculo tiene su centro en $\frac{\sigma_1+\sigma_3}{2}$ y radio $\frac{\sigma_1-\sigma_3}{2}$. La recta (3.1) corta el eje horizontal en $-c\cot\phi$. En el triángulo que forman ese punto, el centro y el punto de contacto, el ángulo es $\phi$ y el radio es el cateto opuesto:
+
+$$
+\operatorname{sen}\phi = \frac{\dfrac{\sigma_1-\sigma_3}{2}}{c\cot\phi + \dfrac{\sigma_1+\sigma_3}{2}}
+$$
+
+Al despejar $\sigma_1$ y usar $\sqrt{N_\phi} = \cos\phi/(1-\operatorname{sen}\phi)$:
+
+$$
+\sigma_1 = \frac{2c\cos\phi}{1-\operatorname{sen}\phi} + \frac{1+\operatorname{sen}\phi}{1-\operatorname{sen}\phi}\,\sigma_3
+$$
+
+El radio en el punto de contacto es perpendicular a la recta, así que forma un ángulo de $90°+\phi$ con el eje. En el círculo los ángulos son dobles: $2\theta = 90°+\phi$.
+:::
+
+De (3.2) salen dos casos particulares. Con $\sigma_3 = 0$ se obtiene la **compresión simple**, y con $\sigma_1 = 0$, la **tracción** (en valor absoluto):
+
+::: {.ec-clave}
+$$
+\sigma_c = \frac{2c\cos\phi}{1-\operatorname{sen}\phi} \tag{3.4}
+$$
+
+$$
+\sigma_t = \frac{2c\cos\phi}{1+\operatorname{sen}\phi} \tag{3.5}
+$$
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · ¿Rompe con estas tensiones?
+:::
+
+```{ojs}
+//| echo: false
+viewof mc = panel("r3-coulomb", {
+  c: rango([1, 60], {step: 1, value: 25, label: "Cohesión c (MPa)"}),
+  f: rango([15, 60], {step: 1, value: 45, label: "Rozamiento φ (°)"}),
+  s3: rango([0, 60], {step: 1, value: 10, label: "Confinamiento σ₃ (MPa)"}),
+  s1: numero([0, 1500], {step: 5, value: 130, label: "Tensión axial σ₁ (MPa)"})
+}, {validar: (v) => v.s1 < v.s3 ? "La tensión axial σ₁ tiene que ser mayor o igual que el confinamiento σ₃." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const m = coulomb(mc.c, mc.f), rot = m.s1(mc.s3), rompe = mc.s1 >= rot, p = enPlano(rot, mc.s3, m.theta), M = Math.max(rot, mc.s1), x = [-0.12 * M, 1.06 * M], alto = Math.min(0.75 * M, 1.12 * Math.max((M - mc.s3) / 2, p.tau, mc.c));
+  return html`${svgDesdeTexto(mohr({x, alto, titulo: "Círculo de tensiones y recta de Coulomb",
+    circulos: [{s1: rot, s3: mc.s3, c: "#8fa3b7", f: 0, d: "6 4"}, {s1: mc.s1, s3: mc.s3, c: rompe ? RO : AZ, f: 0.14}],
+    curvas: [{p: [[-m.c / Math.tan(mc.f * Math.PI / 180), 0], [x[1], m.tau(x[1])]], c: OC}],
+    puntos: [{x: p.sn, y: p.tau, c: OC}]}))}
+  <p>${rompe ? html`<span class="fase fase-plastica">Rompe</span>` : html`<span class="fase fase-elastica">Resiste</span>`} Con σ₃ = ${fmt(mc.s3, 0)} MPa, la roca rompe con σ₁ = <b>${fmt(rot, 0)} MPa</b>${rompe ? "." : html`, y se usa el <b>${fmt(100 * mc.s1 / rot, 0)} %</b> de esa resistencia.`}</p>
+  <table class="tabla-res"><tbody>
+    <tr><td>Compresión simple σ<sub>c</sub></td><td class="num">${fmt(m.sc, 0)} MPa</td></tr>
+    <tr><td>Tracción σ<sub>t</sub> según el criterio</td><td class="num">${fmt(m.st, 1)} MPa</td></tr>
+    <tr><td>Inclinación del plano de rotura θ</td><td class="num">${fmt(m.theta, 1)}°</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>El círculo de trazos es el de rotura. Cuando el tuyo lo alcanza, la roca rompe. Deja σ₁ fija y baja σ₃: quitar confinamiento, como al excavar un túnel, también puede romper la roca.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Roca intacta e isótropa y tensiones efectivas.</li><li>Un círculo que sobrepasa la recta representa un estado imposible: la roca habría roto antes.</li></ul></details>
+```
+:::
+
+### Valores orientativos
+
+| Roca | $c$ (MPa) | $\phi$ (°) |
+|---|---|---|
+| Arenisca | 8 – 34 | 30 – 50 |
+| Basalto | 20 – 60 | 48 – 55 |
+| Caliza | 5 – 40 | 35 – 50 |
+| Cuarcita | 25 – 70 | 40 – 55 |
+| Gneis | 15 – 40 | 30 – 40 |
+| Granito | 15 – 50 | 45 – 58 |
+| Lutita | 3 – 35 | 40 – 60 |
+| Mármol | 15 – 35 | 35 – 45 |
+| Pizarra | 10 – 50 | 40 – 55 |
+| Lutita, en la laminación | | 15 – 25 |
+| Pizarra, en la esquistosidad | menos de 10 | 15 – 30 |
+
+<p class="nota-fuente">Roca sana. A partir de González de Vallejo y otros (2002), con la cohesión pasada de kp/cm² a MPa y redondeada.</p>
+
+Las dos últimas filas muestran cuánto baja la resistencia cuando la rotura sigue los planos de la roca (apartado 3.6).
+
+### Limitaciones
+
+La gran ventaja del criterio es su sencillez, y por eso está en casi todos los programas de cálculo. Pero en roca tiene tres problemas:
+
+- **La envolvente real es curva.** La resistencia crece cada vez menos con el confinamiento (figura 3.3). Una sola recta no sirve para todo el intervalo, y a tensiones bajas suele dar una **cohesión aparente** demasiado alta.
+- **Sobrestima la tracción.** Con $c = 25$ MPa y $\phi = 45°$, (3.5) da 21 MPa, el 17 % de $\sigma_c$. Lo normal es del 5 al 10 %. Se corrige limitando la tracción al valor de ensayo, con un **corte de tracción**.
+- **El plano de rotura** no siempre coincide con (3.3), sobre todo sin confinar.
+
+![Figura 3.3. Envolvente real y recta de Mohr-Coulomb.](figuras/t3/fig-3-2-envolvente.svg){.figura-original fig-alt="Círculos de tracción, compresión simple y dos triaxiales. La envolvente curva los toca todos. La recta se ajusta a los triaxiales, pero queda por encima de la curva a tensiones bajas y a tensiones altas." fig-align="center" width="560px"}
+
+## 3.3 Criterio de Hoek-Brown
+
+Hoek y Brown propusieron en 1980 un criterio **no lineal** y **empírico**, ajustado a muchos ensayos triaxiales. Para la matriz rocosa:
+
+::: {.ec-clave}
+$$
+\sigma_1 = \sigma_3 + \sqrt{m_i\,\sigma_{ci}\,\sigma_3 + \sigma_{ci}^2} \tag{3.6}
+$$
+:::
+
+- $\sigma_{ci}$ es la resistencia a compresión simple de la roca intacta.
+- $m_i$ es una constante sin dimensiones que depende del tipo de roca. Hace un papel parecido al del rozamiento: cuanto mayor es, más ayuda el confinamiento.
+
+Al dividir por $\sigma_{ci}$, la forma de la curva depende solo de $m_i$:
+
+$$
+\frac{\sigma_1}{\sigma_{ci}} = \frac{\sigma_3}{\sigma_{ci}} + \sqrt{m_i\,\frac{\sigma_3}{\sigma_{ci}} + 1} \tag{3.7}
+$$
+
+Con $\sigma_3 = 0$ se recupera $\sigma_1 = \sigma_{ci}$. Con $\sigma_1 = 0$ se obtiene la tracción, en valor absoluto:
+
+::: {.ec-clave}
+$$
+\sigma_t = \frac{\sigma_{ci}}{2}\left(\sqrt{m_i^2+4} - m_i\right) \approx \frac{\sigma_{ci}}{m_i} \tag{3.8}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo de (3.8)
+
+Con $\sigma_1 = 0$ y $\sigma_3 = -\sigma_t$, la ecuación (3.6) queda $\sigma_t = \sqrt{\sigma_{ci}^2 - m_i\sigma_{ci}\sigma_t}$. Se eleva al cuadrado:
+
+$$
+\sigma_t^2 + m_i\,\sigma_{ci}\,\sigma_t - \sigma_{ci}^2 = 0
+$$
+
+La solución positiva es (3.8). Si $m_i$ es grande, $\sqrt{m_i^2+4} \approx m_i + 2/m_i$, y queda $\sigma_t \approx \sigma_{ci}/m_i$.
+:::
+
+### Valores de $m_i$
+
+Lo mejor es obtenerlo de ensayos. Si no los hay, se toma de tablas. Las primeras se han revisado con más datos, y algunos valores han cambiado bastante:
+
+| Roca | Hoek y Brown (1997) | Hoek (revisión posterior) |
+|---|---|---|
+| Conglomerado | (22) | 21 ± 3 |
+| Arenisca | 19 | 17 ± 4 |
+| Limolita | 9 | 7 ± 2 |
+| Caliza micrítica | 8 | 9 ± 2 |
+| Caliza esparítica | (10) | 10 ± 2 |
+| Yeso | 16 | 8 ± 2 |
+| Anhidrita | 13 | 12 ± 2 |
+| Mármol | 9 | 9 ± 3 |
+| Cuarcita | 24 | 20 ± 3 |
+| Granito | 33 | 32 ± 3 |
+| Andesita | 19 | 25 ± 5 |
+| Basalto | (17) | 25 ± 5 |
+| Gabro | 27 | 27 ± 3 |
+| Toba | (15) | 13 ± 5 |
+
+<p class="nota-fuente">Entre paréntesis, valores estimados. Segunda columna: Hoek, <em>Practical Rock Engineering</em>, cap. 11.</p>
+
+Las rocas de grano grueso y cristales bien trabados, como el granito, tienen los valores más altos. Las de grano fino, los más bajos.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Resistencia según Hoek-Brown
+:::
+
+```{ojs}
+//| echo: false
+viewof hb = panel("r3-hoek", {
+  s: numero([1, 400], {step: 5, value: 120, label: "Resistencia σci (MPa)"}),
+  m: rango([4, 35], {step: 0.5, value: 28, label: "Constante mi"}),
+  k: rango([0, 100], {step: 1, value: 15, label: "σ₃ (% de σci)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const h = hoek(hb.s, hb.m), s3 = hb.s * hb.k / 100, s1 = h.s1(s3), X = 1.0 * hb.s, xs = d3.range(0, 1.0001, 0.02).map((q) => -h.st + q * q * (X + h.st)), Y = 1.05 * h.s1(X);
+  return html`${svgDesdeTexto(grafico({x: [-0.1 * hb.s, X], y: [0, Y], h: 340, xt: "σ₃ (MPa)", yt: "σ₁ (MPa)", titulo: "Criterio de Hoek-Brown en tensiones principales",
+    series: [{p: [[0, 0], [0, Y]], c: "#8fa3b7", g: 1.2}, {p: [[0, 0], [X, MOGI * X]], c: "#8fa3b7", d: "6 4"}, {p: xs.map((q) => [q, h.s1(q)]), c: AZ, g: 3}],
+    notas: [{x: 0.6 * X, y: MOGI * 0.6 * X, n: "límite dúctil", c: "#51606e", dy: 24, dx: 4}],
+    puntos: [{x: s3, y: s1, c: RO, n: fmt(s1, 0) + " MPa", a: hb.k > 45 ? "end" : "start", dx: hb.k > 45 ? -10 : 12, dy: hb.k > 45 ? -10 : 18}]}))}
+  <p>Con σ₃ = ${fmt(s3, 1)} MPa, la roca rompe con σ₁ = <b>${fmt(s1, 0)} MPa</b>, <b>${fmt(s1 / hb.s, 1)} veces</b> la resistencia a compresión simple.</p>
+  <p>Tracción según (3.8): ${fmt(h.st, 1)} MPa. Con el corte de tracción (3.10): <b>${fmt(h.stCorte, 1)} MPa</b>.</p>`;
+}
+```
+
+<small>Con σ₃ del 5 % de σci, un granito aguanta más de un 50 % más que sin confinar. Por debajo de la línea de trazos el comportamiento sería dúctil y el criterio no se aplica.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Roca intacta, isótropa y frágil. En la matriz, s = 1 y a = 0,5.</li><li>En rocas foliadas, σci y mi dependen de la dirección.</li></ul></details>
+```
+:::
+
+### En el diagrama de Mohr
+
+Muchos cálculos necesitan $\tau$ y $\sigma_n$. La envolvente se obtiene punto a punto, dando valores a $\sigma_3$:
+
+$$
+\sigma_n = \sigma_3 + \frac{\sigma_1-\sigma_3}{D+1}
+\qquad\quad
+\tau = (\sigma_n-\sigma_3)\sqrt{D} \tag{3.9}
+$$
+
+donde $D$ es la pendiente de la curva en tensiones principales:
+
+$$
+D = \frac{d\sigma_1}{d\sigma_3} = 1 + \frac{m_i\,\sigma_{ci}}{2(\sigma_1-\sigma_3)}
+$$
+
+En las diapositivas se da también una expresión aproximada, $\tau = A\,\sigma_{ci}\left(\dfrac{\sigma_n+\sigma_t}{\sigma_{ci}}\right)^{B}$, con $\sigma_t$ en valor absoluto y $A$ y $B$ constantes que se ajustan para cada $m_i$.
+
+### La tracción
+
+El criterio se dedujo de roturas por **corte**, y no es fiable en tracción. En su edición de 2018, Hoek y Brown recomiendan completarlo con un corte de tracción:
+
+$$
+\sigma_t \approx \frac{\sigma_{ci}}{0{,}81\,m_i + 7} \tag{3.10}
+$$
+
+Lo mejor, como siempre, es medir $\sigma_t$ con ensayos brasileños (Tema 1).
+
+## 3.4 Ajuste de ensayos triaxiales
+
+Los parámetros se obtienen rompiendo varias probetas con distinto confinamiento. Se recomiendan al menos **cinco** ensayos bien repartidos entre $\sigma_3 = 0$ y $0{,}5\,\sigma_{ci}$, cada uno con una probeta **nueva**.
+
+**Mohr-Coulomb** es una recta en $\sigma_3$ y $\sigma_1$. Con (3.2), la ordenada del ajuste es $\sigma_c$ y la pendiente, $N_\phi$. De ellas:
+
+$$
+\operatorname{sen}\phi = \frac{N_\phi-1}{N_\phi+1} \qquad\qquad c = \frac{\sigma_c}{2\sqrt{N_\phi}}
+$$
+
+**Hoek-Brown** se convierte en una recta al pasar $\sigma_3$ al primer miembro de (3.6) y elevar al cuadrado:
+
+::: {.ec-clave}
+$$
+\underbrace{(\sigma_1-\sigma_3)^2}_{y} = \sigma_{ci}^2 + m_i\,\sigma_{ci}\,\underbrace{\sigma_3}_{x} \tag{3.11}
+$$
+:::
+
+Se hace la regresión de $y$ sobre $x$. La raíz de la ordenada es $\sigma_{ci}$, y la pendiente dividida por $\sigma_{ci}$ es $m_i$.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Ajusta tus ensayos
+:::
+
+```{ojs}
+//| echo: false
+viewof aj = panel("r3-ajuste", {
+  d: tabla([{k: "s3", label: "σ₃ (MPa)", min: 0, max: 500}, {k: "s1", label: "σ₁ (MPa)", min: 0, max: 3000}], [[0, 118], [5, 186], [10, 224], [20, 312], [30, 363], [40, 430]], {min: 3, max: 10, label: "Ensayos"})
+}, {validar: (v) => new Set(v.d.map((q) => q.s3)).size < 3 ? "Hacen falta al menos tres valores distintos de σ₃." : v.d.some((q) => q.s1 <= q.s3) ? "En todos los ensayos, σ₁ tiene que ser mayor que σ₃." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const a = ajusteCoulomb(aj.d), b = ajusteHoek(aj.d), X = 1.15 * d3.max(aj.d, (q) => q.s3), Y = 1.12 * d3.max(aj.d, (q) => q.s1), h = b.valido ? hoek(b.sci, b.mi) : null, xs = d3.range(0, 1.0001, 0.02).map((q) => q * X);
+  return html`${svgDesdeTexto(grafico({x: [0, X], y: [0, Y], h: 340, xt: "σ₃ (MPa)", yt: "σ₁ (MPa)", titulo: "Ajuste de los dos criterios a los ensayos",
+    series: [...(a.valido ? [{p: [[0, a.a], [X, a.a + a.b * X]], c: OC, d: "8 5"}] : []), ...(h ? [{p: xs.map((q) => [q, h.s1(q)]), c: AZ, g: 3}] : [])],
+    puntos: aj.d.map((q) => ({x: q.s3, y: q.s1, c: TI}))}))}
+  <table class="tabla-res"><tbody>
+    <tr><th><span style="color:${OC}">– –</span> Mohr-Coulomb</th><td class="num">${a.valido ? html`c = <b>${fmt(a.c, 1)} MPa</b>, φ = <b>${fmt(a.fi, 1)}°</b>` : "sin ajuste válido"}</td><td class="num">${a.valido ? "r² = " + fmt(a.r2, 3) : ""}</td></tr>
+    <tr><th><span style="color:${AZ}">—</span> Hoek-Brown</th><td class="num">${b.valido ? html`σ<sub>ci</sub> = <b>${fmt(b.sci, 0)} MPa</b>, m<sub>i</sub> = <b>${fmt(b.mi, 1)}</b>` : "sin ajuste válido"}</td><td class="num">${b.valido ? "r² = " + fmt(b.r2, 3) : ""}</td></tr>
+  </tbody></table>
+  ${a.valido && b.valido ? html`<p>Compresión simple: ${fmt(a.a, 0)} MPa según Mohr-Coulomb y ${fmt(b.sci, 0)} MPa según Hoek-Brown.</p>` : html`<p>Revisa los datos: la resistencia tiene que aumentar con el confinamiento.</p>`}`;
+}
+```
+
+<small>Quita el último ensayo: c baja y φ sube, porque la recta depende del intervalo de tensiones. También cambian algo σci y mi, y por eso conviene tener bastantes ensayos.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Mínimos cuadrados. En Hoek-Brown se minimiza el error de (σ₁ − σ₃)², que da más peso a los ensayos con mucho confinamiento.</li><li>Los r² de los dos ajustes no se pueden comparar directamente, porque sus variables son distintas.</li></ul></details>
+```
+:::
+
+## 3.5 De Hoek-Brown a Mohr-Coulomb
+
+Muchos programas solo admiten $c$ y $\phi$. La recta que mejor sustituye a la curva **depende del intervalo** de confinamiento, desde la tracción hasta un valor máximo $\sigma_{3max}$. Con $\sigma_{3n} = \sigma_{3max}/\sigma_{ci}$, y para la matriz ($s = 1$, $a = 0{,}5$), Hoek, Carranza-Torres y Corkum (2002) obtienen:
+
+::: {.ec-clave}
+$$
+\operatorname{sen}\phi = \frac{B}{2{,}5+B} \qquad\quad c = \frac{\sigma_{ci}\,(2+0{,}5\,m_i\,\sigma_{3n})\,q}{3{,}75\,\sqrt{1+B/1{,}25}} \tag{3.12}
+$$
+
+$$
+q = \frac{1}{\sqrt{1+m_i\,\sigma_{3n}}} \qquad\qquad B = m_i\,q
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## De dónde salen los números
+
+La expresión general, que se verá en el Tema 7, es:
+
+$$
+\operatorname{sen}\phi = \frac{6a\,m_b\,(s+m_b\sigma_{3n})^{a-1}}{2(1+a)(2+a)+6a\,m_b\,(s+m_b\sigma_{3n})^{a-1}}
+$$
+
+Con $a = 0{,}5$, $6a = 3$ y $(1+a)(2+a) = 3{,}75$. Al dividir numerador y denominador por 3, y con $m_b = m_i$ y $s = 1$, queda (3.12). En la cohesión, $(1+2a)s = 2$ y $1-a = 0{,}5$, y el término $6a\,m_b\,q/3{,}75$ se convierte en $B/1{,}25$.
+
+Estas expresiones igualan, de forma aproximada, las áreas que quedan entre la recta y la curva por encima y por debajo.
+:::
+
+Al aumentar $\sigma_{3max}$, $\phi$ **baja** y $c$ **sube**. Por eso no tiene sentido dar un valor de $c$ y $\phi$ de una roca sin indicar para qué tensiones vale.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · La recta equivalente
+:::
+
+```{ojs}
+//| echo: false
+viewof eq = panel("r3-equivalente", {
+  s: numero([1, 400], {step: 5, value: 120, label: "Resistencia σci (MPa)"}),
+  m: rango([4, 35], {step: 0.5, value: 20, label: "Constante mi"}),
+  k: rango([2, 100], {step: 1, value: 25, label: "σ₃ máxima (% de σci)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const h = hoek(eq.s, eq.m), sm = eq.s * eq.k / 100, e = equivalente(eq.s, eq.m, sm), m = coulomb(e.c, e.fi), XM = eq.s, t0 = -h.st * 0.9999;
+  const env = d3.range(0, 1.0001, 0.01).map((q) => h.envolvente(t0 + q * q * (XM - t0))).map((p) => [p.sn, p.tau]), x1 = 1.12 * Math.max(h.s1(sm), 1.1 * eq.s), x = [-0.12 * x1, x1];
+  const cr = {s1: h.s1(sm), s3: sm}, alto = Math.min(0.72 * x1, 1.15 * Math.max((cr.s1 - cr.s3) / 2, m.tau(cr.s1 * 0.6)));
+  return html`${svgDesdeTexto(mohr({x, alto, titulo: "Envolvente de Hoek-Brown y recta equivalente",
+    circulos: [{s1: eq.s, s3: 0, c: "#8fa3b7", f: 0.08}, {...cr, c: "#8fa3b7", f: 0.08}],
+    curvas: [{p: [[-h.st, 0], ...env], c: AZ}, {p: [[-e.c / Math.tan(e.fi * Math.PI / 180), 0], [x[1], m.tau(x[1])]], c: OC, d: "8 5"}]}))}
+  <p>Recta equivalente hasta σ₃ = ${fmt(sm, 0)} MPa: c = <b>${fmt(e.c, 1)} MPa</b> y φ = <b>${fmt(e.fi, 1)}°</b>.</p>
+  <p>Con ella, la compresión simple sería de ${fmt(m.sc, 0)} MPa (${m.sc >= eq.s ? "+" : "−"}${fmt(Math.abs(100 * (m.sc / eq.s - 1)), 0)} %) y la tracción, de ${fmt(m.st, 1)} MPa, frente a ${fmt(h.st, 1)} MPa en Hoek-Brown.</p>`;
+}
+```
+
+<small>La curva continua es Hoek-Brown y la recta de trazos, Mohr-Coulomb. Los círculos son los de compresión simple y de σ₃ máxima.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Vale solo dentro del intervalo elegido. Fuera de él, la recta queda por encima de la curva y sobrestima la resistencia.</li><li>La recta se debe usar siempre con un corte de tracción.</li></ul></details>
+```
+:::
+
+### Cuál usar
+
+| Situación | Criterio más adecuado |
+|---|---|
+| Intervalo de tensiones amplio, o túneles profundos | Hoek-Brown |
+| Programa que solo admite $c$ y $\phi$ | Mohr-Coulomb equivalente, con el intervalo de la obra |
+| Rotura a lo largo de un plano concreto | Mohr-Coulomb en ese plano |
+| Rocas muy blandas o casi suelos | Mohr-Coulomb |
+
+## 3.6 Rocas anisótropas
+
+Las pizarras, los esquistos y las lutitas laminadas tienen planos débiles muy juntos. Su resistencia depende del ángulo $\beta$ entre esos planos y el plano perpendicular a la carga (figura 3.4).
+
+![Figura 3.4. Influencia de la dirección en una roca foliada.](figuras/t3/fig-3-4-anisotropia.svg){.figura-original fig-alt="Tres probetas foliadas comprimidas en vertical. Con los planos horizontales, β = 0°, la resistencia es alta. Con β cerca de 60°, es mínima. Con los planos verticales, β = 90°, vuelve a ser alta." fig-align="center" width="560px"}
+
+El modelo más sencillo, de Jaeger (1960), compara dos roturas posibles y toma la más desfavorable: a través de la **matriz**, con (3.2), o a lo largo del **plano débil**, con su propia cohesión $c_j$ y su rozamiento $\phi_j$:
+
+::: {.ec-clave}
+$$
+\sigma_1 = \sigma_3 + \frac{2\,(c_j + \sigma_3\tan\phi_j)}{\left(1-\tan\phi_j\cot\beta\right)\operatorname{sen}2\beta}
+\qquad (\phi_j < \beta < 90°) \tag{3.13}
+$$
+:::
+
+El mínimo está en $\beta = 45° + \phi_j/2$, lo mismo que en (3.3). Si $\beta < \phi_j$, el plano no puede deslizar por mucho que aumente la carga, y manda la matriz.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 5 · Resistencia de una roca foliada
+:::
+
+```{ojs}
+//| echo: false
+viewof an = panel("r3-anisotropia", {
+  b: rango([0, 90], {step: 1, value: 60, label: "Ángulo β (°)"}),
+  s3: rango([0, 50], {step: 1, value: 10, label: "Confinamiento σ₃ (MPa)"}),
+  c: rango([5, 60], {step: 1, value: 25, label: "Matriz: c (MPa)"}),
+  f: rango([20, 60], {step: 1, value: 40, label: "Matriz: φ (°)"}),
+  cj: rango([0, 30], {step: 0.5, value: 5, label: "Plano: cj (MPa)"}),
+  fj: rango([10, 45], {step: 1, value: 25, label: "Plano: φj (°)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const q = {c: an.c, fi: an.f, cj: an.cj, fj: an.fj}, r = anisotropa(q, an.s3, an.b), xs = d3.range(0, 90.01, 0.5), Y = 1.15 * r.matriz, bm = 45 + an.fj / 2, mn = anisotropa(q, an.s3, bm);
+  return html`${svgDesdeTexto(grafico({x: [0, 90], y: [0, Y], h: 320, xt: "ángulo β de los planos (°)", yt: "σ₁ de rotura (MPa)", titulo: "Resistencia según la dirección de los planos",
+    series: [{p: [[0, r.matriz], [90, r.matriz]], c: "#8fa3b7", d: "6 4"}, {p: xs.map((b) => [b, anisotropa(q, an.s3, b).s1]), c: AZ, g: 3}],
+    puntos: [{x: an.b, y: r.s1, c: RO, n: fmt(r.s1, 0) + " MPa", a: an.b > 45 ? "end" : "start", dx: an.b > 45 ? 0 : 10, dy: r.porPlano ? 26 : -10}]}))}
+  <p>Rompe con σ₁ = <b>${fmt(r.s1, 0)} MPa</b>, ${r.porPlano ? html`deslizando por el <b>plano débil</b>` : html`a través de la <b>matriz</b>`}. La matriz sola aguantaría ${fmt(r.matriz, 0)} MPa.</p>
+  <p>${mn.porPlano ? html`La dirección más desfavorable es β = ${fmt(bm, 0)}°, con ${fmt(mn.s1, 0)} MPa: la resistencia se divide entre <b>${fmt(r.matriz / mn.s1, 1)}</b>.` : "Con estos datos el plano es tan resistente que nunca decide la rotura."}</p>`;
+}
+```
+
+<small>Sube σ₃: la diferencia entre direcciones se reduce en proporción, porque el confinamiento también cierra los planos.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Un solo plano débil, con el criterio de Mohr-Coulomb. En los ensayos reales la curva es más suave, sin tramos planos.</li><li>Con β cercano a 90°, una roca real puede romper por pandeo de las láminas, que aquí no se considera.</li></ul></details>
+```
+:::
+
+La misma ecuación sirve para una probeta o un bloque con **una discontinuidad**. Es el puente entre este tema y el siguiente.
+
+## 3.7 Ejemplo completo
+
+Se han ensayado seis probetas de un granito:
+
+| $\sigma_3$ (MPa) | 0 | 5 | 10 | 20 | 30 | 40 |
+|---|---|---|---|---|---|---|
+| $\sigma_1$ (MPa) | 118 | 186 | 224 | 312 | 363 | 430 |
+
+<p class="nota-fuente">Datos de ejemplo.</p>
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+
+s3 = np.array([0, 5, 10, 20, 30, 40.0])                # MPa
+s1 = np.array([118, 186, 224, 312, 363, 430.0])
+
+def recta(x, y):
+    """Mínimos cuadrados y = a + b·x, con su r²."""
+    b, a = np.polyfit(x, y, 1)
+    return a, b, np.corrcoef(x, y)[0, 1]**2
+
+# Mohr-Coulomb: σ1 = σc + N·σ3
+sc, N, r2 = recta(s3, s1)
+phi = np.degrees(np.arcsin((N - 1)/(N + 1)))
+c = sc / (2*np.sqrt(N))
+print(f"Mohr-Coulomb:  c = {c:.1f} MPa   φ = {phi:.1f}°",
+      f"  σc = {sc:.0f} MPa   r² = {r2:.3f}")
+
+# Hoek-Brown: (σ1 - σ3)² = σci² + mi·σci·σ3
+a, b, r2 = recta(s3, (s1 - s3)**2)
+sci = np.sqrt(a)
+mi = b / sci
+print(f"Hoek-Brown:    σci = {sci:.0f} MPa   mi = {mi:.1f}   r² = {r2:.3f}")
+
+for s in (0, 2, 60):
+    hb = s + np.sqrt(mi*sci*s + sci**2)
+    print(f"σ3 = {s:2d} MPa:  σ1 = {sc + N*s:3.0f} (M-C)   {hb:3.0f} (H-B)")
+```
+
+## Julia
+
+```julia
+{{< include julia/t3_01_ajuste.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t3_01_ajuste.txt >}}
+```
+:::
+
+**Qué se deduce:**
+
+- Los dos ajustes tienen un $r^2$ muy alto, pero la recta da una compresión simple de **141 MPa**, un 19 % más que la medida, 118 MPa. Hoek-Brown da 119 MPa.
+- El valor $m_i = 28{,}5$ es coherente con un granito, cuya referencia es $32 \pm 3$, aunque algo bajo.
+- La recta se aparta **por exceso** cerca de $\sigma_3 = 0$, que es lo que hay en las paredes de una excavación, y fuera del intervalo ensayado: con $\sigma_3 = 60$ MPa da un 12 % más. En los dos casos está del lado de la **inseguridad**.
+
+La tabla siguiente calcula la resistencia de una pizarra según la dirección, con $c = 25$ MPa y $\phi = 40°$ en la matriz, y $c_j = 5$ MPa y $\phi_j = 25°$ en la esquistosidad:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+from math import tan, sin, radians, sqrt, inf
+
+def mc(c, phi, s3):                                    # (3.2)
+    N = (1 + sin(radians(phi))) / (1 - sin(radians(phi)))
+    return 2*c*sqrt(N) + N*s3
+
+def debil(c, phi, s3, beta):                           # (3.13)
+    if not phi < beta < 90: return inf
+    t = tan(radians(phi))
+    b = radians(beta)
+    return s3 + 2*(c + s3*t) / ((1 - t/tan(b)) * sin(2*b))
+
+for s3 in (0, 10, 30):
+    fila = ""
+    for beta in (0, 30, 45, 60, 75, 90):
+        s1 = min(mc(25, 40, s3), debil(5, 25, s3, beta))
+        fila += f"  {beta:2d}° {s1:4.0f}"
+    print(f"σ3 = {s3:2d} MPa: {fila}")
+```
+
+## Julia
+
+```julia
+{{< include julia/t3_02_anisotropia.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t3_02_anisotropia.txt >}}
+```
+:::
+
+Sin confinar, la resistencia pasa de 107 a 16 MPa solo por girar la probeta. En una roca foliada, un dato de compresión simple **sin la dirección** apenas sirve.
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. Al excavar un túnel, $\sigma_3$ en la pared baja casi a cero y $\sigma_1$ aumenta. ¿Qué le pasa al círculo de Mohr?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Se hace más grande y se desplaza hacia la izquierda, donde la resistencia es menor. Las dos cosas lo acercan a la envolvente. Por eso el sostenimiento, aunque aplique una presión pequeña, ayuda tanto: devuelve algo de $\sigma_3$.
+:::
+
+**2. Un informe da $c = 30$ MPa y $\phi = 48°$ para una caliza, sin más datos. ¿Qué falta?**
+
+::: {.callout-note collapse="true"}
+## Solución
+El **intervalo de $\sigma_3$** en el que se han obtenido. La envolvente es curva, y otra recta ajustada con otras tensiones daría otros valores. También convendría saber cuántos ensayos hay y con qué dispersión.
+:::
+
+**3. ¿Por qué $m_i$ es mayor en un granito que en una caliza micrítica?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Porque los cristales del granito son gruesos y están muy trabados. Para que rompa por corte, unos granos tienen que pasar sobre otros, y el confinamiento lo dificulta. En una caliza de grano muy fino ese efecto es menor.
+:::
+
+**4. Con $c = 20$ MPa y $\phi = 50°$, Mohr-Coulomb da una resistencia a tracción de unos 14,6 MPa. ¿Se puede usar?**
+
+::: {.callout-note collapse="true"}
+## Solución
+No. La compresión simple correspondiente es de 110 MPa, así que la tracción sería el 13 %, más de lo habitual en rocas. Hay que limitarla con un corte de tracción, a partir de ensayos brasileños. Si no los hay, el 5 – 10 % de $\sigma_c$ da de 5,5 a 11 MPa.
+:::
+
+**5. Se ensayan dos probetas de un esquisto a compresión simple, y dan 90 y 20 MPa. ¿Hay que repetir los ensayos?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Antes hay que mirar la dirección de la foliación en cada una. Si en la primera era perpendicular a la carga y en la segunda estaba a unos 60°, los dos resultados pueden ser correctos. No se deben promediar.
+:::
+
+**6. Los triaxiales de una arenisca saturada se han hecho sin medir la presión de poros. ¿Qué problema hay?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Los criterios se expresan en tensiones **efectivas**. Si durante el ensayo se generó presión de poros, las tensiones efectivas eran menores que las aplicadas, y los parámetros obtenidos no son los de la roca. Hay que ensayar despacio, con drenaje, o medir $u$.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulsas el botón cambian los datos. Resuelve el ejercicio y despliega la solución para comprobarlo.
+
+### Ejercicio A · Comprobar un estado de tensiones
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nA = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eA = { nA; return ejercicioEstado(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Una roca tiene c = <b>${eA.c} MPa</b> y φ = <b>${eA.fi}°</b>. En un punto del terreno, σ₁ = <b>${eA.s1} MPa</b> y σ₃ = <b>${eA.s3} MPa</b>. ¿Rompe? ¿Con qué inclinación rompería?</p>
+${plegable("Ver la solución",
+  tex.block`N_\phi = \frac{1+\operatorname{sen}${eA.fi}°}{1-\operatorname{sen}${eA.fi}°} = ${tx(eA.N)} \qquad \sigma_c = 2c\sqrt{N_\phi} = ${tx(eA.sc, 0)}\ \text{MPa}`,
+  tex.block`\sigma_{1,rot} = ${tx(eA.sc, 0)} + ${tx(eA.N)}\cdot ${eA.s3} = ${tx(eA.rot, 0)}\ \text{MPa}`,
+  html`<p>${eA.rompe ? html`La tensión que actúa, ${eA.s1} MPa, es mayor o igual: la roca <b>rompe</b>.` : html`La tensión que actúa, ${eA.s1} MPa, es menor: la roca <b>resiste</b>, y se usa el ${fmt(100 * eA.s1 / eA.rot, 0)} % de su resistencia.`}</p>`,
+  tex.block`\theta = 45° + \frac{${eA.fi}°}{2} = ${tx(eA.theta, 1)}°`,
+  svgDesdeTexto(mohr({x: [-0.1 * Math.max(eA.rot, eA.s1), 1.05 * Math.max(eA.rot, eA.s1)], alto: 0.56 * Math.max(eA.rot, eA.s1), circulos: [{s1: eA.rot, s3: eA.s3, c: "#8fa3b7", f: 0, d: "6 4"}, {s1: eA.s1, s3: eA.s3, c: eA.rompe ? RO : AZ, f: 0.14}], curvas: [{p: [[-eA.c / Math.tan(eA.fi * Math.PI / 180), 0], [2 * eA.rot, eA.tau(2 * eA.rot)]], c: OC}]})))}`
+```
+:::
+
+### Ejercicio B · Dos ensayos triaxiales
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nB = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eB = { nB; return ejercicioDos(); }
+```
+
+```{ojs}
+//| echo: false
+{
+  const [p, q] = eB.d;
+  return html`<p>Dos triaxiales de la misma roca rompen con σ₃ = <b>${p.s3}</b> y σ₁ = <b>${p.s1} MPa</b>, y con σ₃ = <b>${q.s3}</b> y σ₁ = <b>${q.s1} MPa</b>. Calcula c, φ y la compresión simple según Mohr-Coulomb.</p>
+${plegable("Ver la solución",
+  tex.block`N_\phi = \frac{${q.s1}-${p.s1}}{${q.s3}-${p.s3}} = ${tx(eB.b)} \qquad \sigma_c = ${p.s1} - ${tx(eB.b)}\cdot ${p.s3} = ${tx(eB.sc, 0)}\ \text{MPa}`,
+  tex.block`\operatorname{sen}\phi = \frac{${tx(eB.b)}-1}{${tx(eB.b)}+1} \;\Rightarrow\; \phi = ${tx(eB.fi, 1)}°`,
+  tex.block`c = \frac{${tx(eB.sc, 0)}}{2\sqrt{${tx(eB.b)}}} = ${tx(eB.c, 1)}\ \text{MPa}`,
+  html`<p>Los datos salen de una envolvente curva con una compresión simple real de <b>${fmt(eB.real, 0)} MPa</b>. La recta la sobrestima un ${fmt(100 * (eB.sc / eB.real - 1), 0)} %, porque se ha ajustado con confinamientos altos y se ha prolongado hasta cero.</p>`)}`;
+}
+```
+:::
+
+### Ejercicio C · Hoek-Brown
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nC = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eC = { nC; return ejercicioHoek(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Una roca intacta tiene σ<sub>ci</sub> = <b>${eC.sci} MPa</b> y m<sub>i</sub> = <b>${eC.mi}</b>. Calcula la tensión σ₁ con la que rompe si σ₃ = <b>${eC.s3} MPa</b>, y su resistencia a tracción.</p>
+${plegable("Ver la solución",
+  tex.block`\sigma_1 = ${eC.s3} + \sqrt{${eC.mi}\cdot ${eC.sci}\cdot ${eC.s3} + ${eC.sci}^2} = ${tx(eC.s1, 0)}\ \text{MPa}`,
+  html`<p>Es ${fmt(eC.s1 / eC.sci, 1)} veces la compresión simple. La relación σ₁/σ₃ es ${fmt(eC.s1 / eC.s3, 1)}, mayor que 3,4: la rotura es frágil y el criterio se puede aplicar.</p>`,
+  tex.block`\sigma_t = \frac{${eC.sci}}{2}\left(\sqrt{${eC.mi}^2+4}-${eC.mi}\right) = ${tx(eC.st, 1)}\ \text{MPa}`,
+  html`<p>Con el corte de tracción (3.10) serían ${fmt(eC.stCorte, 1)} MPa. En ese punto, la recta tangente a la envolvente tiene c = ${fmt(eC.c, 1)} MPa y φ = ${fmt(eC.fi, 1)}°.</p>`)}`
+```
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En el diagrama de Mohr, la roca rompe cuando su círculo…", ["corta el eje horizontal", "toca la envolvente", "pasa por el origen", "tiene el centro en c"], 1, "El punto de contacto da las tensiones en el plano de rotura.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Una roca tiene φ = 40°. Según Mohr-Coulomb, el plano de rotura forma con la horizontal, en una probeta vertical…", ["40°", "45°", "65°", "85°"], 2, "θ = 45° + 40°/2 = 65°.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "El criterio de Hoek-Brown se diferencia del de Mohr-Coulomb en que…", ["no depende de σ₃", "su envolvente es curva", "solo sirve en tracción", "necesita conocer σ₂"], 1, "La resistencia crece cada vez menos con el confinamiento.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "En Hoek-Brown, con σ₃ = 0 se obtiene…", ["σ₁ = 0", "σ₁ = mi", "σ₁ = σci", "σ₁ = σci/mi"], 2, "Es la resistencia a compresión simple.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Una roca con σci = 100 MPa y mi = 20, según (3.8), tiene una tracción de unos…", ["5 MPa", "20 MPa", "50 MPa", "0,2 MPa"], 0, "σt ≈ σci/mi = 100/20 = 5 MPa.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Si se ajusta una recta a un intervalo de σ₃ más alto, normalmente…", ["c y φ suben", "c y φ bajan", "c sube y φ baja", "c baja y φ sube"], 2, "La envolvente se tiende: su tangente tiene menos pendiente y más ordenada en el origen.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "Para ajustar Hoek-Brown con una recta se representa…", ["σ₁ frente a σ₃", "(σ₁ − σ₃)² frente a σ₃", "log σ₁ frente a σ₃", "τ frente a σn"], 1, "Al elevar al cuadrado, la ecuación se hace lineal en σ₃.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "En una pizarra con φj = 30°, la dirección más débil es β igual a…", ["0°", "30°", "60°", "90°"], 2, "β = 45° + 30°/2 = 60°.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

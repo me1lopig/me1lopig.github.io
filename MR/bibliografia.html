@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./tema2.html" rel="prev">
+<link href="./tema3.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -51,7 +51,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-df489d3612476d53072169d608ad9b39.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-eb208c0af32df1a5be67910eabbda0fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-d79795faabab6a6bbed3f1c735631674.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-df489d3612476d53072169d608ad9b39.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -81,6 +81,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -287,6 +316,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./tema2.html">
  <span class="dropdown-text">2 · Discontinuidades y macizo</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Criterios de rotura</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -362,6 +395,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Tema 2. Discontinuidades y descripción del macizo</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 3. Criterios de rotura de la matriz rocosa</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -383,6 +422,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#textos-de-referencia" id="toc-textos-de-referencia" class="nav-link active" data-scroll-target="#textos-de-referencia">Textos de referencia</a></li>
   <li><a href="#fuentes-usadas-en-el-tema-1" id="toc-fuentes-usadas-en-el-tema-1" class="nav-link" data-scroll-target="#fuentes-usadas-en-el-tema-1">Fuentes usadas en el Tema 1</a></li>
   <li><a href="#fuentes-usadas-en-el-tema-2" id="toc-fuentes-usadas-en-el-tema-2" class="nav-link" data-scroll-target="#fuentes-usadas-en-el-tema-2">Fuentes usadas en el Tema 2</a></li>
+  <li><a href="#fuentes-usadas-en-el-tema-3" id="toc-fuentes-usadas-en-el-tema-3" class="nav-link" data-scroll-target="#fuentes-usadas-en-el-tema-3">Fuentes usadas en el Tema 3</a></li>
   <li><a href="#normas-de-ensayo-citadas" id="toc-normas-de-ensayo-citadas" class="nav-link" data-scroll-target="#normas-de-ensayo-citadas">Normas de ensayo citadas</a></li>
   </ul>
 </nav>
@@ -449,6 +489,18 @@ ul.task-list li input[type="checkbox"] {
 <li>Terzaghi, R. D. (1965). <a href="https://trid.trb.org/View/121001"><em>Sources of error in joint surveys</em></a>. <em>Géotechnique</em>, 15, 287–304. Sesgo de las medidas según la dirección.</li>
 <li>Fisher, R. (1953). <em>Dispersion on a sphere</em>. <em>Proceedings of the Royal Society of London A</em>, 217, 295–305. Dispersión de una familia.</li>
 <li>Hong Kong Government. <a href="https://rockmass.net/files/weathering_grades.pdf"><em>Weathering grades</em></a>, extracto de <em>Geoguide 3</em> (1988).</li>
+</ul>
+</section>
+<section id="fuentes-usadas-en-el-tema-3" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes-usadas-en-el-tema-3">Fuentes usadas en el Tema 3</h2>
+<ul>
+<li>Hoek, E. y Brown, E. T. (2019). <a href="https://www.rocscience.com/assets/resources/learning/hoek/2019-The-Hoek-Brown-failure-criterion-and-GSI-2018-edition-1.pdf"><em>The Hoek-Brown failure criterion and GSI – 2018 edition</em></a>. <em>Journal of Rock Mechanics and Geotechnical Engineering</em>, 11, 445–463. Corte de tracción y límite entre comportamiento frágil y dúctil.</li>
+<li>Hoek, E. <a href="https://www.rocscience.com/assets/resources/learning/hoek/Practical-Rock-Engineering-Chapter-11-Rock-Mass-Properties.pdf"><em>Practical Rock Engineering</em>, cap. 11</a>. Ajuste de ensayos y valores revisados de <span class="math inline">\(m_i\)</span>.</li>
+<li>Hoek, E. y Brown, E. T. (1997). <a href="https://www.rocscience.com/assets/resources/learning/hoek/1997-Practical-Estimates-of-Rock-Mass-Strength.pdf"><em>Practical estimates of rock mass strength</em></a>. <em>International Journal of Rock Mechanics and Mining Sciences</em>, 34, 1165–1186.</li>
+<li>Hoek, E., Carranza-Torres, C. y Corkum, B. (2002). <em>Hoek-Brown failure criterion – 2002 edition</em>. Parámetros equivalentes de Mohr-Coulomb.</li>
+<li>Mogi, K. (1966). Paso de comportamiento frágil a dúctil, según Hoek y Brown (2019).</li>
+<li>Jaeger, J. C. (1960). <em>Shear failure of anisotropic rocks</em>. <em>Geological Magazine</em>, 97, 65–72. Modelo del plano débil.</li>
+<li>González de Vallejo, L. I. y otros (2002). Valores típicos de <span class="math inline">\(c\)</span> y <span class="math inline">\(\phi\)</span>.</li>
 </ul>
 </section>
 <section id="normas-de-ensayo-citadas" class="level2">
@@ -1076,8 +1128,8 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="./tema2.html" class="pagination-link" aria-label="Tema 2. Discontinuidades y descripción del macizo">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tema 2. Discontinuidades y descripción del macizo</span>
+      <a href="./tema3.html" class="pagination-link" aria-label="Tema 3. Criterios de rotura de la matriz rocosa">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tema 3. Criterios de rotura de la matriz rocosa</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

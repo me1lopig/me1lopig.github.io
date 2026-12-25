@@ -239,5 +239,57 @@ def fig27():
         if k: s += ln(204, H[k], 448, H[k], 1, "#d6e2ee")
     svg("t2/fig-2-7-meteorizacion.svg", 460, 344, s, "Perfil de meteorización de arriba abajo: suelo residual, grados V, IV, III y II, y roca sana, con bloques cada vez mayores")
 
-for c in ("t1", "t2"): (D / c).mkdir(exist_ok=True)
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27): f()
+
+# ---------- Tema 3 ----------
+def fig31():
+    s = '<clipPath id="q3"><rect x="62" y="62" width="70" height="150"/></clipPath>' + rect(62, 62, 70, 150, R1) + motas(62, 62, 70, 150, 100, 31, "q3")
+    a = math.radians(62); cx, cy, dx = 97, 137, 35
+    s += ln(cx - dx, cy + dx*math.tan(a), cx + dx, cy - dx*math.tan(a), 3.4, RO)
+    s += fl(97, 18, 97, 56) + fl(97, 256, 97, 218) + t(110, 32, sub("σ", "1"), fill=RO, font_weight=700, font_size=18)
+    for y in (100, 174): s += fl(20, y, 54, y, AZ, 2.4, "a") + fl(174, y, 140, y, AZ, 2.4, "a")
+    s += t(18, 142, sub("σ", "3"), fill=AZ, font_weight=700, font_size=18)
+    s += ln(cx - dx, cy + dx*math.tan(a), cx + dx, cy + dx*math.tan(a), 1.3, TI, 'stroke-dasharray="4 3"') + p(f"M{cx-dx+26},{cy+dx*math.tan(a):.1f} A26,26 0 0 0 {cx-dx+26*math.cos(a):.1f},{cy+dx*math.tan(a)-26*math.sin(a):.1f}", g=1.5) + t(92, 196, "θ", font_weight=700, font_size=18, paint_order="stroke", stroke="#fff", stroke_width=4)
+    # círculo
+    ox, oy, fi = 214, 218, math.radians(34); s3, s1 = 26, 196; C, R = (s1+s3)/2, (s1-s3)/2; c = R/math.cos(fi) - C*math.tan(fi)
+    s += p(f"M{ox},40 V{oy} H452", g=1.6) + f'<path d="M{ox+s3},{oy} A{R},{R} 0 0 1 {ox+s1},{oy}" fill="{AZ}" fill-opacity=".1" stroke="{AZ}" stroke-width="2.6"/>'
+    s += ln(ox, oy - c, ox + 236, oy - c - 236*math.tan(fi), 3, RO); tx_, ty_ = ox + C - R*math.sin(fi), oy - R*math.cos(fi)
+    s += ln(ox + C, oy, tx_, ty_, 1.4, TI, 'stroke-dasharray="5 4"') + f'<circle cx="{tx_:.1f}" cy="{ty_:.1f}" r="5.5" fill="{RO}"/>' + p(f"M{ox+C+24},{oy} A24,24 0 0 0 {ox+C-24*math.sin(fi):.1f},{oy-24*math.cos(fi):.1f}", g=1.5) + t(ox + C + 10, oy - 28, "2θ", font_weight=700, font_size=17)
+    s += t(ox - 6, oy - c + 6, "c", "end", font_weight=700, font_size=18, fill=RO) + t(ox + s3, oy + 22, sub("σ", "3"), "middle", fill=AZ, font_weight=700, font_size=17) + t(ox + s1, oy + 22, sub("σ", "1"), "middle", fill=AZ, font_weight=700, font_size=17) + t(ox + 6, 50, "τ", font_weight=700, font_size=17)
+    x0 = 150; y0 = oy - c - x0*math.tan(fi); s += ln(ox + x0, y0, ox + x0 + 60, y0, 1.2) + p(f"M{ox+x0+46},{y0:.1f} A46,46 0 0 0 {ox+x0+46*math.cos(fi):.1f},{y0-46*math.sin(fi):.1f}", g=1.4) + t(ox + x0 + 52, y0 - 10, "φ", font_weight=700, font_size=18, fill=RO)
+    s += t(448, 262, "tensión normal", "end", font_size=14)
+    svg("t3/fig-3-1-coulomb.svg", 460, 272, s, "Probeta con un plano de rotura inclinado un ángulo theta y su círculo de Mohr, tangente a la recta de Coulomb")
+
+def fig32():
+    m, e, ox, oy = 14, 66, 74, 252; f = lambda q: q + math.sqrt(max(0, m*q + 1)); st = (math.sqrt(m*m+4) - m)/2; s = ""
+    def env(q): D = f(q) - q; d = 1 + m/(2*D); sn = q + D/(d+1); return sn, (sn - q)*math.sqrt(d)
+    for a, b, c, n in ((-st, 0, "#2c7a4b", ""), (0, 1, OCR, ""), (.18, f(.18), AZ, ""), (.55, f(.55), AZ, "")): R = (b-a)/2*e; s += f'<path d="M{ox+a*e:.1f},{oy} A{R:.1f},{R:.1f} 0 0 1 {ox+b*e:.1f},{oy}" fill="{c}" fill-opacity=".10" stroke="{c}" stroke-width="2.4"/>'
+    q = [env(-st*.999 + (2.4 + st)*(k/80)**2) for k in range(81)]; s += '<polyline points="' + " ".join(f"{ox+a*e:.1f},{oy-b*e:.1f}" for a, b in [(-st, 0)] + q if b*e < 226) + f'" fill="none" stroke="{RO}" stroke-width="3.4"/>'
+    (x1, y1), (x2, y2) = env(.18), env(.55); k = (y2-y1)/(x2-x1); xi = -.62; s += ln(ox + xi*e, oy - (y1 + k*(xi-x1))*e, ox + 4.8*e, oy - (y1 + k*(4.8-x1))*e, 2.4, TI, 'stroke-dasharray="7 5"')
+    s = '<clipPath id="ev"><rect x="6" y="20" width="450" height="234"/></clipPath><g clip-path="url(#ev)">' + s + "</g>" + p(f"M10,{oy} H452 M{ox},24 V{oy}", g=1.6)
+    H = dict(font_weight=700, paint_order="stroke", stroke="#fff", stroke_width=4)
+    s += t(ox + 8, 36, "τ", font_weight=700, font_size=17) + t(12, oy + 22, "tracción", fill="#2c7a4b", font_weight=700) + t(ox + .52*e, oy + 42, "compresión simple", "middle", fill=OCR, font_weight=700) + ln(ox + .5*e, oy + 28, ox + .5*e, oy + 4, 1.2, OCR) + t(ox + 2.9*e, oy + 22, "triaxiales", "middle", fill=AZ, font_weight=700)
+    s += t(362, 78, "curva", fill=RO, **H) + t(ox + 3.3*e - 14, oy - (y1 + k*(3.3-x1))*e, "recta", "end", **H)
+    svg("t3/fig-3-2-envolvente.svg", 460, 304, s, "Círculos de tracción, compresión simple y triaxiales, con una envolvente curva que los toca todos y una recta que se aparta de ella a bajas tensiones")
+
+def fig33():
+    s = ""
+    def pr(x, ancho, i): return f'<clipPath id="r3{i}"><rect x="{x}" y="58" width="{ancho}" height="132"/></clipPath>' + rect(x, 58, ancho, 132, R1) + motas(x, 58, ancho, 132, 80, 40+i, f"r3{i}")
+    s += pr(46, 60, 0) + "".join(p(f"M{x},58 L{x-3},100 L{x+3},146 L{x-1},190", c=RO, g=2.2) for x in (60, 76, 92))
+    s += pr(200, 60, 1) + ln(204, 188, 256, 60, 3.2, RO)
+    s += p("M352,58 H412 C430,100 430,148 412,190 H352 C334,148 334,100 352,58 z", R1) + "".join(ln(382 - s_*13 + 15*k, 100, 382 + s_*13 + 15*k, 148, 1.8, RO) for k in (-1, 0, 1) for s_ in (-1, 1))
+    for x in (76, 230, 382): s += rect(x - 36, 48, 72, 10, "#c3c8cd", TI) + rect(x - 36, 190, 72, 10, "#c3c8cd", TI) + fl(x, 20, x, 45)
+    for y in (106, 142): s += fl(172, y, 194, y, AZ, 1.8, "a") + fl(288, y, 266, y, AZ, 1.8, "a") + fl(308, y, 336, y, AZ, 2.8, "a") + fl(456, y, 428, y, AZ, 2.8, "a")
+    for x, a, b, c in ((76, "Sin confinar", "grietas verticales", "frágil"), (230, "Poco confinada", "plano de corte", "frágil"), (382, "Muy confinada", "se abomba", "dúctil")): s += t(x, 222, a, "middle", font_weight=700) + t(x, 241, b, "middle", font_size=14) + t(x, 260, c, "middle", font_size=14, fill=RO, font_weight=700)
+    svg("t3/fig-3-3-modos.svg", 460, 270, s, "Tres probetas: sin confinar, con grietas verticales; con poco confinamiento, rota por un plano inclinado; y muy confinada, abombada y sin rotura brusca")
+
+def fig34():
+    s = ""
+    for i, (x, b, n, r) in enumerate(((76, 0, "β = 0°", "alta"), (230, 60, "β ≈ 60°", "mínima"), (384, 90, "β = 90°", "alta"))):
+        g = "".join(ln(-140, k*13, 140, k*13, 1.8) for k in range(-12, 13))
+        s += f'<clipPath id="a3{i}"><rect x="{x-32}" y="52" width="64" height="134"/></clipPath>' + rect(x - 32, 52, 64, 134, "#b7bdb9") + f'<g clip-path="url(#a3{i})"><g transform="translate({x},119) rotate({-b})">{g}</g></g>' + rect(x - 32, 52, 64, 134, "none", TI, 1.6) + fl(x, 12, x, 48) + fl(x, 226, x, 190)
+        s += t(x, 246, n, "middle", font_weight=700, font_size=16) + t(x, 265, "resistencia " + r, "middle", font_size=14, fill=RO if i == 1 else TI, font_weight=700 if i == 1 else 400)
+    svg("t3/fig-3-4-anisotropia.svg", 460, 274, s, "Tres probetas de roca foliada con los planos horizontales, inclinados 60 grados y verticales, y su resistencia: alta, mínima y alta")
+
+OCR = "#a8641f"
+for c in ("t1", "t2", "t3"): (D / c).mkdir(exist_ok=True)
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34): f()
