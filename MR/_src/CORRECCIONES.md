@@ -45,13 +45,25 @@ Se han añadido la proyección estereográfica con cálculo vectorial, el buzami
 
 Se han añadido el paso de frágil a dúctil, el ajuste de ensayos por regresión, la recta equivalente para un intervalo de tensiones y el modelo del plano débil de Jaeger.
 
+## Tema 4 · Resistencia al corte de las discontinuidades
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 77 | μ para el desplazamiento tangencial | Se escribe «desplazamiento», para no confundirlo con un coeficiente de rozamiento | Notación |
+| 78 | El criterio de Barton, sin límites de uso | Se añaden: ángulo de pico de 70° como máximo y σ_n′ menor que JCS | Aclaración |
+| 80 | JRC con la mesa inclinada, sin decir cómo se obtiene σ_n | σ_n = γ·h·cos α, con h medido en perpendicular a la junta | Aclaración |
+| 82 | JCS_n = JCS₀·(L_n/L₀)^(−0,03·**JCS₀**) | Exponente −0,03·**JRC₀**. Con el de las diapositivas, una junta de JCS₀ = 100 MPa perdería el 99,9 % al pasar de 0,1 a 1 m | Errata |
+| 83 | «El agua solo adquiere importancia cuando rellena las discontinuidades y crea presiones» | La presión es el efecto principal, pero mojar las paredes también baja algo φ_b en muchas rocas | Aclaración |
+| 83 | «las propiedades resistentes de las rocas no varían entre el estado seco y el húmedo», salvo en algunas | Los valores publicados de φ_b mojado son iguales o algo menores que en seco | Aclaración |
+
+El modelo de Patton solo aparece en las diapositivas como un dibujo (página 77). Se ha desarrollado, y se han añadido los valores de φ_b, la cohesión y el rozamiento instantáneos y los rellenos. La tabla de perfiles de JRC se ha sustituido por perfiles propios generados por ordenador.
+
 ## Pendientes de los temas siguientes
 
 Detectadas en la primera lectura. Se contrastarán con las fuentes originales al redactar cada tema.
 
 | Página | En las diapositivas | Corrección prevista |
 |---|---|---|
-| 82 | JCS_n con exponente −0,03·JCS₀ | −0,03·**JRC₀** |
 | 109 – 110 | Diámetro mínimo del testigo para el RQD: 57,4 mm y 48 mm | Aclarar cuál se usa |
 | 122 | F1 con «buzamientos» y sin valor absoluto | **Direcciones** de buzamiento: (1 − sen\|α_j − α_s\|)² |
 | 122 | F2 = (tg² β_j)² | tg² β_j |
