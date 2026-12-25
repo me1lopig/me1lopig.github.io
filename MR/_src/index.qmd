@@ -1,0 +1,25 @@
+---
+title: "Mecánica de Rocas"
+subtitle: "Apuntes interactivos"
+toc: false
+---
+
+Continuación de los apuntes de [Mecánica de Suelos](https://me1lopig.github.io/MS/). Tratan de la roca, de los planos que la dividen y de cómo se comporta el conjunto. Cada tema incluye desarrollos paso a paso, gráficos interactivos, código en Python y en Julia, cuestionarios resueltos, ejercicios con datos aleatorios y un test de autoevaluación.
+
+```{=html}
+<div class="temas">
+<a class="tema activo" href="tema1.html"><span class="num">Tema 1</span><h3>La matriz rocosa</h3><p>Densidad, porosidad, permeabilidad y durabilidad. Resistencia a compresión y a tracción, y deformabilidad, con sus ensayos.</p></a>
+<div class="tema pendiente"><span class="num">Tema 2 · en preparación</span><h3>Discontinuidades y macizo</h3><p>Tipos, descripción de afloramientos, orientación y meteorización.</p></div>
+<div class="tema pendiente"><span class="num">Tema 3 · en preparación</span><h3>Criterios de rotura</h3><p>Mohr-Coulomb y Hoek-Brown en la matriz rocosa.</p></div>
+<div class="tema pendiente"><span class="num">Tema 4 · en preparación</span><h3>Resistencia de las juntas</h3><p>Rugosidad, criterio de Barton y efecto de escala.</p></div>
+<div class="tema pendiente"><span class="num">Tema 5 · en preparación</span><h3>Clasificaciones I</h3><p>Terzaghi, Protodyakonov, Lauffer, RQD, RMR y SMR.</p></div>
+<div class="tema pendiente"><span class="num">Tema 6 · en preparación</span><h3>Clasificaciones II</h3><p>Índice Q, GSI y limitaciones de las clasificaciones.</p></div>
+<div class="tema pendiente"><span class="num">Tema 7 · en preparación</span><h3>El macizo rocoso</h3><p>Resistencia y deformabilidad: Hoek-Brown generalizado.</p></div>
+</div>
+```
+
+## Cómo usar estos apuntes
+
+Los interactivos funcionan en el navegador y no hace falta instalar nada. Puedes escribir los datos o mover los deslizadores, y si un valor no es posible, te avisa. Los botones permiten volver a los datos iniciales, copiar un enlace que los conserva y descargar el gráfico y los resultados. Las figuras se amplían al pulsarlas.
+
+**Notación y unidades.** Tensiones y resistencias en MPa, módulos en GPa, cargas en kN y dimensiones de las probetas en mm. La compresión es positiva. Muchas tablas antiguas están en kp/cm²: 1 MPa equivale a 10,2 kp/cm².

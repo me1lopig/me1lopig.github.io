@@ -1,0 +1,39 @@
+---
+title: "Bibliografía"
+subtitle: "Mecánica de Rocas"
+description: "Textos de referencia y fuentes usadas para completar los apuntes."
+---
+
+## Textos de referencia
+
+- González de Vallejo, L. I. y otros. *Ingeniería Geológica*. Prentice Hall, Madrid, 2002.
+- Goodman, R. E. *Introduction to Rock Mechanics*, 2.ª ed. Wiley, Nueva York, 1989.
+- Hoek, E. [*Practical Rock Engineering*](https://www.rocscience.com/assets/resources/learning/hoek/Practical-Rock-Engineering-Chapter-11-Rock-Mass-Properties.pdf). Rocscience.
+
+## Fuentes usadas en el Tema 1
+
+- González de Vallejo, L. I. y otros (2002), a partir de Goodman, Rahn, Waltham y Farmer. Valores típicos de densidad, porosidad, permeabilidad, resistencia, velocidad de ondas y constantes elásticas. En los originales, las resistencias y los módulos están en kp/cm². Aquí se han pasado a MPa y GPa y se han redondeado.
+- Marinos, P. y Hoek, E. (2000). [*GSI: a geologically friendly tool for rock mass strength estimation*](https://www.rocscience.com/assets/resources/learning/hoek/2000-GSI-A-Geologically-Friendly-Tool-for-Rock-Mass-Strength-Estimation.pdf). Grados R0 a R6, intervalos del índice de carga puntual y límite de 25 MPa.
+- ASTM. [*D5731. Point load strength index of rock*](https://fenix.ciencias.ulisboa.pt/downloadFile/844562369085595/D5731%20Point%20Load%20Strength.pdf). Forma de las probetas, diámetro equivalente, corrección de tamaño y factores de conversión. Se ha consultado la edición de 1995.
+- U.S. Army Corps of Engineers. [*Point load testing*](https://dots.el.erdc.dren.mil/drptnote/drp2-01.pdf). Factor medio de 20 a 25 entre la resistencia a compresión y el índice de carga puntual, según la ISRM (1985).
+- ASTM. [*D4644. Slake durability of shales and other similar weak rocks*](https://standards.iteh.ai/catalog/standards/astm/0f3ab718-f659-405d-a20b-254ee52e685f/astm-d4644-16). Procedimiento del ensayo de durabilidad.
+- Gamble, J. C. (1971), recogido en Goodman (1989). Clases de durabilidad.
+- Deere, D. U. y Miller, R. P. (1966). *Engineering classification and index properties for intact rock*. Air Force Weapons Laboratory, AFWL-TR-65-116. Correlación del esclerómetro y módulo relativo.
+- Aydin, A. (2009). *ISRM suggested method for determination of the Schmidt hammer rebound hardness: revised version*. *International Journal of Rock Mechanics and Mining Sciences*, 46, 627–634.
+- Universidad de La Laguna. [*Compresión simple de rocas*](https://campusvirtual.ull.es/ocw/mod/resource/view.php?id=5695). OpenCourseWare. Requisitos de las probetas según la UNE 22950-1.
+- Gobierno Vasco. [Registro de laboratorios de ensayo](https://euskadi.eus/contenidos/informacion/registro_laboratorio/es_def/adjuntos/002-EPTISA_20240502.pdf) (2024). Normas en vigor de los ensayos de rocas.
+
+## Normas de ensayo citadas
+
+| Norma | Ensayo |
+|---|---|
+| UNE-EN 1936:2007 | Densidad y porosidad (piedra natural) |
+| NLT 251 y ASTM D4644 | Durabilidad (*slake durability test*) |
+| UNE 22950-1:1990 | Compresión uniaxial |
+| UNE 22950-2:1990 | Tracción indirecta (brasileño) |
+| UNE 22950-3:1990 | Módulo de elasticidad y coeficiente de Poisson |
+| UNE 22950-4:1992 | Compresión triaxial |
+| UNE 22950-5:1996 | Carga puntual |
+| ASTM D5873 | Dureza al rebote (esclerómetro) |
+
+Todas las figuras se han dibujado para esta web. Las fórmulas se comprueban con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.

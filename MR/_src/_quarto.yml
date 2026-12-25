@@ -1,0 +1,73 @@
+project:
+  type: website
+  # Se renderiza en una carpeta oculta y publicar.sh copia el resultado a MR/.
+  output-dir: .site
+  render:
+    - index.qmd
+    - tema1.qmd
+    - bibliografia.qmd
+  resources:
+    - ojs/*
+    - julia/*.jl
+
+lang: es
+
+execute:
+  freeze: auto        # el código Python solo se vuelve a ejecutar si cambia el .qmd
+
+website:
+  title: "Mecánica de Rocas"
+  site-url: https://me1lopig.github.io/MR/
+  description: "Apuntes interactivos de Mecánica de Rocas: desarrollos, gráficos interactivos, código en Python y Julia y cuestionarios resueltos."
+  page-navigation: true
+  reader-mode: true
+  search:
+    location: navbar
+    type: textbox
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - text: "Temas"
+        menu:
+          - href: tema1.qmd
+            text: "1 · La matriz rocosa"
+      - href: bibliografia.qmd
+        text: Bibliografía
+    right:
+      - text: "Mecánica de Suelos"
+        href: https://me1lopig.github.io/MS/
+      - text: "Cálculo de Estructuras"
+        href: https://me1lopig.github.io/calculo-estructuras/apuntes/
+      - icon: github
+        href: https://github.com/me1lopig/me1lopig.github.io/tree/main/MR
+        aria-label: Código fuente
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - section: "Temas"
+        contents:
+          - tema1.qmd
+      - bibliografia.qmd
+  page-footer:
+    left: "© German · Mecánica de Rocas"
+    right: "Hecho con [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilos.scss]
+      dark: [darkly, estilos.scss, estilos-oscuro.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "En este tema"
+    number-sections: false
+    code-copy: true
+    code-tools: false
+    code-fold: false
+    html-math-method: mathjax
+    fig-cap-location: bottom
+    smooth-scroll: true
+    link-external-newwindow: true
+    include-after-body: ampliar.html
