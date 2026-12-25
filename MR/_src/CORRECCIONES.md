@@ -78,3 +78,16 @@ El modelo de Patton solo aparece en las diapositivas como un dibujo (página 77)
 | 124 | Clase III del SMR: 41-40 | 41-60 | Errata |
 
 La tabla de sostenimientos de la página 118 y los ábacos de las páginas 107, 108 y 117 se tratarán en el bloque de aplicaciones. Se han añadido la relación entre RQD y J_v y la comparación entre métodos de carga.
+
+## Tema 6 · Clasificaciones geomecánicas II
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 126 | La variación de Q «no es lineal, sino exponencial» | Es **logarítmica**: cada clase abarca un orden de magnitud, o casi | Aclaración |
+| 133 | τ ≈ σ_n tg⁻¹ (J_r/J_a) | El ángulo de rozamiento es el arco tangente, φ ≈ arctg (J_r/J_a), así que τ ≈ σ_n · J_r/J_a | Errata de notación |
+| 133 | J_a de las filas K, L y M: «6,8 ó 8-12» | «6, 8 u 8-12»: son tres valores, no 6,8 | Errata |
+| 134 | El SRF se reduce «entre un 20-50 %» si la zona de fractura no corta la excavación | **25-50 %** | Errata |
+| 138 | *Strengh* | *Strength* | Errata |
+| 139 | La carta marca GSI = 45 en la casilla y 29 en el punto | Se usa una carta propia, con el punto calculado | Sustitución |
+
+El ábaco de sostenimientos de la página 137 se tratará en el bloque de aplicaciones. Se han añadido la dimensión equivalente y el vano sin sostenimiento, el cálculo del GSI a partir del RQD y del estado de las juntas, las relaciones entre índices, y los casos en los que no se debe usar el GSI. La frase final de la página 140 se ha sustituido por recomendaciones concretas.

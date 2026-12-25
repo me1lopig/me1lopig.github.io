@@ -402,6 +402,59 @@ def fig54():
     s += t(116, 250, "la junta buza como el talud", "middle", font_size=14) + t(344, 250, "la junta buza al revés", "middle", font_size=14)
     svg("t5/fig-5-4-talud.svg", 460, 262, s, "Dos taludes. En la rotura plana, las juntas buzan hacia el mismo lado que el talud y los bloques deslizan. En el vuelco, buzan hacia dentro con mucha inclinación y los bloques giran")
 
+# ---------- Tema 6 ----------
+def fig61():
+    s = ""
+    for i, (a, b, tit, d) in enumerate((("RQD", ("J", "n"), "Tamaño", "de los bloques"), (("J", "r"), ("J", "a"), "Resistencia", "de las juntas"), (("J", "w"), "SRF", "Agua", "y tensiones"))):
+        x = 14 + i*150; s += rect(x, 14, 132, 112, "#fff", TI, 1.4) + f'<clipPath id="q6{i}"><rect x="{x}" y="14" width="132" height="112"/></clipPath><g clip-path="url(#q6{i})">'
+        if i == 0: s += rect(x, 14, 132, 112, R1) + "".join(ln(x-20, 30+k*34, x+150, 14+k*34, 2.2) for k in range(5)) + "".join(ln(x+14+k*36, 0, x+30+k*36, 140, 2.2) for k in range(4))
+        elif i == 1:
+            z = " ".join(f"L{x+k*6},{70 + (-7, 5, -3, 8, -5, 3)[k % 6]}" for k in range(0, 23)); s += p(f"M{x},140 {z} V140 z", R1) + f'<g transform="translate(5,-7)">' + p(f"M{x-20},0 L{x-20},70 {z} V0 z", R2) + "</g>" + fl(x + 84, 38, x + 40, 38) + fl(x + 48, 104, x + 92, 104)
+        else:
+            s += rect(x, 14, 132, 112, R1) + p(tunel(x + 66, 104, 26, 50), "#fff", TI, 2.2) + "".join(fl(x + q, 20, x + q, 44, RO, 2.4) for q in (38, 66, 94)) + fl(x + 6, 82, x + 32, 82, RO, 2.4) + fl(x + 126, 82, x + 100, 82, RO, 2.4) + "".join(p(f"M{x+q},66 q-5,9 0,14 q5,-5 0,-14", AG, AZ, 1) for q in (56, 76))
+        s += "</g>" + rect(x, 14, 132, 112, "none", TI, 1.4)
+        fr = lambda q: q if isinstance(q, str) else sub(*q)
+        s += t(x + 66, 152, fr(a), "middle", font_weight=700, font_size=18) + ln(x + 40, 160, x + 92, 160, 1.6, TI) + t(x + 66, 180, fr(b), "middle", font_weight=700, font_size=18) + t(x + 66, 212, tit, "middle", font_weight=700, fill=AZ) + t(x + 66, 231, d, "middle", font_size=14)
+        if i < 2: s += t(x + 141, 167, "×", "middle", font_weight=700, font_size=20)
+    svg("t6/fig-6-1-cocientes.svg", 460, 242, s, "Los tres cocientes del índice Q: RQD entre Jn, tamaño de los bloques; Jr entre Ja, resistencia de las juntas; y Jw entre SRF, agua y tensiones")
+
+def fig62():
+    X0, Y0, W, H = 196, 62, 252, 336; cx, cy = W/5, H/6; s = ""
+    s += t(X0 + W/2, 18, "Superficie de las juntas", "middle", font_weight=700)
+    for i, (a, b) in enumerate((("muy", "buena"), ("buena", ""), ("media", ""), ("mala", ""), ("muy", "mala"))): s += t(X0 + (i+.5)*cx, 38 if b else 46, a, "middle", font_size=13) + t(X0 + (i+.5)*cx, 54, b, "middle", font_size=13)
+    # y crece hacia abajo: fila 0 masiva (RQD/2 de 50 a 40), filas 1 a 4 según la carta, fila 5 foliada
+    F = lambda c: ((45 - c + 50)/45*W, None)
+    s += f'<clipPath id="gs"><path d="M{X0},{Y0} h{3*cx} v{cy} h{2*cx} v{5*cy} h{-3*cx} v{-cy} h{-2*cx} z"/></clipPath><g clip-path="url(#gs)">' + rect(X0, Y0, W, H, "#f1f6fb", "none")
+    px = lambda v: X0 + (45 - v)/45*W; py = lambda r: Y0 + (50 - r)/10*cy
+    for c in range(0, 100, 5): s += ln(px(c - 50), py(50), px(c + 10), py(-10), 2 if c % 10 == 0 else .8, "#51606e")
+    s += "</g>"
+    for c, r in ((90, 47), (80, 41), (70, 34), (60, 28), (50, 22), (40, 17), (30, 11), (20, 5), (10, -3)): s += t(f"{px(c - r):.1f}", f"{py(r)+5:.1f}", c, "middle", font_weight=700, fill=RO, paint_order="stroke", stroke="#fff", stroke_width=4)
+    for i in range(6): s += ln(X0 + i*cx, Y0, X0 + i*cx, Y0 + H, 1, GR)
+    for j in range(7): s += ln(8, Y0 + j*cy, X0 + W, Y0 + j*cy, 1, GR)
+    for (i, j) in ((3, 0), (4, 0), (0, 5), (1, 5)): s += t(X0 + (i+.5)*cx, Y0 + (j+.5)*cy + 5, "–", "middle", fill="#51606e")
+    r = random.Random(8)
+    for j, (a, b) in enumerate((("Masiva", "pocas juntas"), ("En bloques", "3 familias"), ("Muy fracturada", "4 o más familias"), ("Plegada", "bloques angulosos"), ("Desintegrada", "trozos sueltos"), ("Foliada", "sin bloques"))):
+        y = Y0 + j*cy + 5; g = rect(12, y, 46, 46, R1)
+        if j == 0: g += ln(14, y+34, 40, y+18, 1.6)
+        elif j == 1: g += "".join(ln(12, y+k*15.3, 58, y+k*15.3, 1.4) + ln(12+k*15.3, y, 12+k*15.3, y+46, 1.4) for k in (1, 2))
+        elif j == 2: g += "".join(ln(12, y+k*11.5, 58, y+k*11.5-4, 1.2) + ln(12+k*11.5, y, 12+k*11.5+5, y+46, 1.2) + ln(12, y+k*15+8, 12+k*15+8, y, 1) for k in (1, 2, 3))
+        elif j == 3: g += "".join(p(f"M12,{y+6+k*9} q12,-9 23,0 t23,0", g=1.2) for k in range(5)) + "".join(ln(14+k*8, y+2+(k % 3)*14, 18+k*8, y+14+(k % 3)*14, 1.1) for k in range(6)) + "".join(ln(14+k*8, y+24-(k % 2)*14, 17+k*8, y+36-(k % 2)*14, 1.1) for k in range(6))
+        elif j == 4: g += "".join(f'<circle cx="{16+38*r.random():.1f}" cy="{y+4+38*r.random():.1f}" r="{2.5+2.5*r.random():.1f}" fill="{R2}" stroke="{BORDE}" stroke-width=".8"/>' for _ in range(60))
+        else: g += "".join(p(f"M12,{y+3+k*4.4:.1f} q12,{-5+k*.4:.1f} 23,0 t23,0", g=1) for k in range(10))
+        s += f'<clipPath id="ge{j}"><rect x="12" y="{y}" width="46" height="46"/></clipPath><g clip-path="url(#ge{j})">{g}</g>' + rect(12, y, 46, 46, "none", TI, 1.2) + t(66, y + 21, a, font_weight=700, font_size=14) + t(66, y + 38, b, font_size=12.5)
+    s += t(12, 46, "Estructura", font_weight=700)
+    svg("t6/fig-6-2-gsi.svg", 460, 408, s, "Carta del GSI. Las filas son seis estructuras, de masiva a foliada, y las columnas, cinco calidades de la superficie de las juntas. Las líneas inclinadas dan el GSI, de 90 arriba a la izquierda a 10 abajo a la derecha")
+
+def fig63():
+    s = '<clipPath id="es"><rect x="10" y="10" width="440" height="196"/></clipPath>' + rect(10, 10, 440, 196, R1) + '<g clip-path="url(#es)">'
+    for k in range(-1, 9): s += ln(0, 20 + k*30, 470, -6 + k*30, 2)
+    for k in range(-1, 13): s += ln(8 + k*42, 0, 34 + k*42, 220, 2)
+    for k in range(-2, 9): s += ln(-10 + k*70, 220, 90 + k*70, 0, 1.3)
+    s += "</g>" + rect(10, 10, 440, 196, "none", TI, 1.6)
+    for (x, y, r, n) in ((52, 146, 7, "1"), (112, 128, 20, "2"), (206, 118, 38, "3"), (352, 108, 82, "4")): s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" fill-opacity=".45" stroke="{RO}" stroke-width="3"/>' + t(x, y - r - 6 if r < 80 else y + 6, n, "middle", font_weight=700, font_size=18, fill=RO, paint_order="stroke", stroke="#fff", stroke_width=5)
+    for i, (n, a, b) in enumerate((("1", "matriz:", "criterio de la roca intacta (Tema 3)"), ("2", "una junta:", "resistencia de esa junta (Tema 4)"), ("3", "dos o tres juntas:", "estudiar cada bloque, sin GSI"), ("4", "muchas juntas:", "macizo como un todo, con GSI"))): s += t(14, 232 + i*22, n, font_weight=700, fill=RO) + f'<text x="32" y="{232+i*22}"><tspan font-weight="700">{a}</tspan> {b}</text>'
+    svg("t6/fig-6-3-escala.svg", 460, 308, s, "Macizo fracturado con cuatro círculos de tamaño creciente: el menor cabe en la matriz, el segundo corta una junta, el tercero corta pocas y el mayor abarca muchas")
+
 OCR = "#a8641f"
-for c in ("t1", "t2", "t3", "t4", "t5"): (D / c).mkdir(exist_ok=True)
-for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34, fig41, fig42, fig43, fig44, fig45, fig51, fig52, fig53, fig54): f()
+for c in ("t1", "t2", "t3", "t4", "t5", "t6"): (D / c).mkdir(exist_ok=True)
+for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig21, fig22, fig23, fig24, fig25, fig26, fig27, fig31, fig32, fig33, fig34, fig41, fig42, fig43, fig44, fig45, fig51, fig52, fig53, fig54, fig61, fig62, fig63): f()
