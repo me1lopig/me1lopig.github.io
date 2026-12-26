@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de resistencia</title>
+<meta name="description" content="Laboratorio virtual de resistencia de suelos: simuladores de compresión simple, compresión confinada y ensayo triaxial UU, CU y CD, con círculos de Mohr.">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+.lab{padding-bottom:0;margin-bottom:0}
+.lab h1{font-size:clamp(34px,4.6vw,56px);margin:0}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;padding:8px 0 28px}
+.portada h1{grid-column:1/-1}.portada p{font-size:18px;max-width:46ch}
+.carga label{margin:0;font-size:16px;color:#fff}
+.carga input[type=range]{accent-color:#7fdccb;margin:6px 0}
+.carga .fila{display:flex;align-items:center;gap:14px}.carga .fila input{flex:1}
+.carga button{margin:0}
+#ensayos{background:linear-gradient(var(--petroleo) 190px,var(--papel) 190px)}
+#ensayos .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ensayo{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:14px 20px 20px;display:grid;grid-template-rows:auto auto auto 1fr auto auto}
+.ensayo .prensa{height:270px}
+.ensayo .mohr text{font-size:15px;fill:var(--gris)}
+.ensayo h2{font-size:26px;margin-top:12px}
+.ensayo p{margin:0}
+.obt{border-top:1px solid var(--linea);margin:14px 0!important;padding-top:10px}.obt b{display:block;font-weight:600}
+.boton{display:inline-block;text-decoration:none;justify-self:start;margin:0;padding:11px 18px}
+.pie-graf{color:var(--gris);font-size:14.5px;padding:12px 0 20px}
+.bloque{padding:30px 0 10px;border-top:1px solid var(--linea)}
+.bloque h2{font-size:30px}
+#casos{list-style:none;margin:14px 0;padding:0}
+#casos li{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:4px 28px;padding:14px 0;border-top:1px solid var(--linea);align-items:center}
+#casos b{font-weight:600;display:block}#casos span{color:var(--gris)}
+#casos a{font-weight:600}
+#comparar{margin:14px 0 26px}#comparar table{font-size:15.5px}
+#comparar td,#comparar th{white-space:normal;text-align:left;vertical-align:top;padding:11px 14px 11px 0}
+#comparar th{background:#fff;font:600 18px var(--titular)}#comparar td:first-child{font-weight:600;width:17%}
+#comparar td{width:27%}
+@media(max-width:900px){
+  .portada{grid-template-columns:minmax(0,1fr)}
+  #ensayos .wrap{grid-template-columns:minmax(0,1fr)}
+  .ensayo{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto;column-gap:20px;align-items:start}
+  .ensayo .prensa{height:auto;grid-column:1;grid-row:1/6}
+  .ensayo .mohr,.ensayo h2,.ensayo p,.ensayo .boton{grid-column:2}
+}
+@media(max-width:600px){
+  .ensayo{padding:12px 14px 18px;column-gap:10px}
+  .ensayo .prensa{grid-row:1/3}.ensayo .mohr{grid-row:2}.ensayo h2{grid-row:1;align-self:center}
+  .ensayo p,.ensayo .boton{grid-column:1/-1}
+  .ensayo .mohr text{font-size:22px}
+  #casos li{grid-template-columns:minmax(0,1fr)}
+  #comparar thead{display:none}#comparar tr{display:block;padding:12px 0;border-top:1px solid var(--linea)}
+  #comparar td,#comparar td:first-child{display:block;width:auto;border:0;padding:2px 0}#comparar td:first-child{font:600 18px var(--titular)}
+  #comparar td+td::before{content:attr(data-l) ": ";color:var(--gris)}
+}
+@media(max-width:860px){.lab{margin-bottom:0}}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="portada"><h1>Rompe una probeta y mira su círculo de Mohr</h1><p>Simuladores de ensayos de resistencia al corte de suelos. Carga las tres probetas a la vez, compara qué ocurre y abre el ensayo que quieras hacer.</p>
+<div class="carga"><label for="carga">Carga axial hasta la rotura</label><div class="fila"><input id="carga" type="range" min="0" max="100" value="100"><button id="repetir">Cargar de nuevo</button></div></div></div></div></header>
+<div id="ensayos"><div class="wrap" id="tarjetas"></div></div>
+<div class="wrap">
+<p class="pie-graf">Círculos con los valores iniciales de cada simulador y la misma escala. En el triaxial se muestran las tensiones efectivas de un ensayo CU, y la prensa corresponde a la probeta de σ′₃ inicial 100 kPa.</p>
+<div class="bloque"><h2>Qué ensayo abrir</h2><ul id="casos"></ul></div>
+<div class="bloque"><h2>En qué se diferencian</h2><div id="comparar"></div></div>
+<p class="pie">Material didáctico. Las curvas son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), {ENSAYOS, fmt, prensa} = LAB;
+
+/* Situaciones y enlace directo al ensayo que las responde */
+const CASOS = [
+  ['Tengo arcilla que se sostiene sola y quiero una resistencia rápida', 'Una probeta, sin célula', 'compresion-simple.html', 'Compresión simple'],
+  ['Quiero saber si la presión lateral del terreno cambia el resultado', 'La misma probeta con y sin confinar, lado a lado', 'compresion-confinada.html', 'Compresión confinada'],
+  ['Un terraplén se construye deprisa sobre arcilla saturada', 'Corto plazo, sin tiempo para drenar: sᵤ', 'triaxial.html#uu', 'Triaxial UU'],
+  ['Necesito c′ y φ′ de una arcilla en un plazo razonable', 'Corte sin drenaje midiendo la presión de poros', 'triaxial.html#cu', 'Triaxial CU'],
+  ['Me interesa el largo plazo o el suelo es arena', 'Corte lento con drenaje y cambio de volumen', 'triaxial.html#cd', 'Triaxial CD']
+];
+
+/* Valores iniciales de cada simulador. s va de 0 a 1, del inicio a la rotura */
+const N = (1 + Math.sin(28 * Math.PI / 180)) / (1 - Math.sin(28 * Math.PI / 180));
+const cu = P => ((N - 1) * P + 2 * 5 * Math.sqrt(N)) / (1 + .35 * (N - 1));
+const DIB = {
+  simple: {D: 38, H: 76, ep: 5, celda: false, S: 0, circulos: s => [[0, 120 * s * Math.exp(1 - s), '--libre']], env: [60, 0]},
+  confinada: {D: 50, H: 100, ep: 8, celda: true, S: 124.43, drenaje: 'cerrado', circulos: s => [[124.43, 100 * s * (2 - s), '--celda']], env: [50, 0]},
+  triaxial: {D: 50, H: 100, ep: 9, celda: true, S: 300, drenaje: 'cerrado', circulos: s => [50, 100, 200].map((P, j) => { const q = cu(P) * s * (2 - s); return [P - .35 * q, q, '--p' + (j + 1)]; }), env: [5, Math.tan(28 * Math.PI / 180)]}
+};
+const XM = 360, esc = 330 / XM, cx = v => 24 + v * esc, cy = v => 176 - v * esc;
+function mohr(d, s) {
+  const [c, tg] = d.env, fin = tg ? Math.min(XM, (172 / esc - c) / tg) : XM;
+  let g = [0, 100, 200, 300].map(v => '<path d="M' + cx(v) + ' 176v5" stroke="var(--gris)"/><text x="' + cx(v) + '" y="197" text-anchor="' + (v === 300 ? 'start" dx="-12' : 'middle') + '">' + v + (v === 300 ? ' kPa' : '') + '</text>').join('');
+  g += '<path d="M24 4V176H358" fill="none" stroke="var(--gris)"/>';
+  g += '<path d="M24 ' + cy(c) + 'L' + cx(fin) + ' ' + cy(c + tg * fin) + '" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="7 5" opacity="' + (s > .985 ? 1 : .3) + '"/>';
+  return g + d.circulos(s).map(([a, q, col]) => { const r = q / 2 * esc; return '<path d="M' + cx(a) + ' 176a' + r + ' ' + r + ' 0 0 1 ' + 2 * r + ' 0" fill="var(' + col + ')" fill-opacity=".13" stroke="var(' + col + ')" stroke-width="3"/>'; }).join('');
+}
+$('tarjetas').innerHTML = ENSAYOS.map(e => '<article class="ensayo"><svg class="prensa" id="pr-' + e.id + '" viewBox="0 0 300 310" role="img" aria-label="Prensa de ' + e.nombre.toLowerCase() + '"></svg><svg class="mohr" id="mo-' + e.id + '" viewBox="0 0 364 202" role="img" aria-label="Círculo de Mohr de ' + e.nombre.toLowerCase() + '"></svg><h2>' + e.nombre + '</h2><p>' + e.resumen + '</p><p class="obt"><b>Obtienes</b>' + e.obtienes + '</p><a class="boton" href="' + e.href + '">Abrir ' + e.nombre.toLowerCase().replace(/\bu(u|\b)|\bc[ud]\b/g, m => m.toUpperCase()) + '</a></article>').join('');
+function dibujar(s) {
+  for (const e of ENSAYOS) {
+    const d = DIB[e.id]; if (!d) continue;
+    const def = d.ep * s / 100, A = Math.PI * d.D ** 2 / 4 / (1 - def);
+    $('pr-' + e.id).innerHTML = prensa({...d, h: d.H * (1 - def), A, montada: true, plano: s > .985});
+    $('mo-' + e.id).innerHTML = mohr(d, s);
+  }
+}
+$('casos').innerHTML = CASOS.map(([t, n, h, a]) => '<li><div><b>' + t + '</b><span>' + n + '</span></div><a href="' + h + '">' + a + '</a></li>').join('');
+$('comparar').innerHTML = '<table><thead><tr><th></th>' + ENSAYOS.map(e => '<th>' + e.nombre + '</th>').join('') + '</tr></thead><tbody>' +
+  [['Presión lateral', 'lateral'], ['Drenaje', 'drenaje'], ['Presión de poros', 'poros'], ['Probetas', 'probetas'], ['El simulador', 'simulador'], ['Norma de referencia', 'norma']].map(([t, k]) => '<tr><td>' + t + '</td>' + ENSAYOS.map(e => '<td data-l="' + e.nombre + '">' + e[k] + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+
+let raf = 0;
+function cargar() {
+  cancelAnimationFrame(raf); let t0 = 0;
+  raf = requestAnimationFrame(function paso(ms) {
+    t0 = t0 || ms; const s = Math.min(1, (ms - t0) / 2600);
+    $('carga').value = s * 100; dibujar(s);
+    if (s < 1) raf = requestAnimationFrame(paso);
+  });
+}
+$('carga').oninput = e => { cancelAnimationFrame(raf); dibujar(e.target.value / 100); };
+$('repetir').onclick = cargar;
+LAB.navegar('');
+dibujar(1);
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) cargar();
+}
+</script></body></html>

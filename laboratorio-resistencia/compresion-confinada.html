@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compresión simple confinada</title>
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+#layers{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:5px;font-size:13px;align-items:center}
+#layers button{padding:4px;margin:0}#layers input{padding:7px 6px;font-size:15px}
+#profile{max-height:220px}#profile text{font-size:13px}#lesson{min-height:80px}
+#speed{width:auto}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav><h1>Compresión simple confinada</h1><p>Una probeta en la célula, carga axial rápida y tensiones totales</p><div class="cinta"><div id="mode"></div></div></div></header>
+<div class="wrap">
+<section id=controls><div id=modes class=fases></div><div id=lesson class=nota aria-live=polite></div>
+<div id=line><span id=status></span><span id=counter></span></div>
+<input id=range type=range min=0 max=200 value=0 aria-label="Avance del ensayo">
+<div class=mando><button class=on id=play>Iniciar</button><button id=advance>Siguiente fase</button><button id=restart>Volver al inicio</button><select id=speed aria-label="Ritmo de reproducción"><option value="1">Ritmo × 1</option><option value="2">Ritmo × 2</option><option value=".5">Ritmo × 0,5</option></select><button onclick="$('form').scrollIntoView()">Configurar ensayo</button></div>
+</section><div id=warn role=alert></div>
+<main><div id=form><section id=presets><h2>Prácticas guiadas</h2><p class=sub>Elige una hipótesis para explorarla. Cada práctica restablece los valores iniciales.</p><div id=practices><button onclick="preset(0)">Arcilla saturada</button><button onclick="preset(1)">Efecto del confinamiento</button><button onclick="preset(2)">Presión manual</button></div></section>
+<section><h2>Terreno y toma de muestra</h2>
+<div class=two><label>Profundidad z (m)<input id=z type=number min=.1 max=1000 step=any value=10></label><label>Nivel freático (m)<input id=nf type=number min=0 max=2000 step=any value=4></label></div>
+<p class=sub>Estratos desde la superficie. Introduce el espesor y los pesos específicos natural y saturado, en kN/m³.</p>
+<div id=layers></div><button id=add>+ Estrato</button>
+<label>Coeficiente K₀ en la muestra<input id=ko type=number min=0 max=5 value=0.5 step=any></label>
+<svg id=profile class=derivado viewBox="0 0 310 210" role=img aria-label="Perfil vertical de la muestra y el nivel freático"></svg><div id=stresses class=derivado></div>
+<label>Presión de célula objetivo<select id=choice><option>Horizontal total del perfil</option><option>Manual · kPa</option></select></label>
+<label id=manlabel hidden>Presión manual (kPa)<input id=manual type=number min=0 max=5000 step=any value=125></label>
+<div id=rule class="nota derivado"></div><p class=sub>El perfil estima una referencia lateral. La célula aplica presión isótropa y no restituye por sí sola el estado efectivo del terreno.</p>
+</section>
+<section><h2>Probeta y comportamiento</h2>
+<div class=two><label>Diámetro (mm)<input type=number id=D min=10 max=300 value=50 step=any></label><label>Altura (mm)<input type=number id=H min=15 max=900 value=100 step=any></label></div>
+<label>Modelo didáctico<select id=model><option>UU ideal · φᵤ = 0°</option><option>Mohr-Coulomb · φ total supuesto</option></select></label>
+<label><span id=clabel>sᵤ supuesto</span> (kPa)<input id=c type=number min=.1 max=3000 step=any value=50></label>
+<label id=philabel hidden>φ total supuesto (°)<input id=phi type=number min=0 max=45 step=any value=12></label>
+<label>Deformación de pico (%)<input type=number id=ep min=1 max=14 step=.1 value=8></label>
+<label>Descenso de q tras el pico hasta εₐ = 15 % (%)<input type=number id=loss min=0 max=90 step=any value=25></label>
+<label>Velocidad axial (mm/min)<input type=number id=rate min=.001 max=100 step=any value=1></label>
+<p class=sub>Los límites del simulador son didácticos. El cambio de velocidad modifica el tiempo de corte, sin efecto viscoso sobre la resistencia.</p>
+<button onclick="$('controls').scrollIntoView()">Volver a la prensa</button></section></div>
+<div id=experiment><section><div class=benchTitle><h2 id=mainTitle>Prensa triaxial</h2><span id=pressureVal></span></div>
+<div class=bench><div><svg id=cell viewBox="0 0 300 310" role=img aria-label="Esquema de la prensa y deformación de la probeta"></svg><p id=sampleText></p></div><div id=meters></div></div><p id=readout></p><div id=math class=calculo></div></section>
+<section><h2>Resultados durante el ensayo</h2><div id=graphTabs></div><svg id=plot class=plot viewBox="0 0 600 322" role=img aria-label="Gráfica de resultados"></svg><div id=legend></div><p id=guide></p></section>
+<section id=results><h2>Interpretación de la rotura</h2><div id=interpret></div><div id=replay><button id=jump class=on>Ir al pico</button><button id=download>Lecturas CSV</button><button class=imprimir onclick="print()">Imprimir</button></div></section>
+<section id=quiz><h2>Comprueba lo aprendido</h2><p id=question></p><div id=answers></div><p id=feedback></p></section>
+<details id=records><summary>Tabla de lecturas · probeta activa</summary><div id=log class=scroll></div></details>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p>Se idealiza un ensayo rápido sin consolidación previa. En la modalidad confinada se aplica σ₃ sin drenaje, se mantiene la presión y se aumenta la tensión axial hasta pasar el pico. En la modalidad libre la superficie lateral se encuentra a presión atmosférica. Se usan presiones manométricas. La vista comparada utiliza dos probetas virtuales equivalentes. La prensa representa la confinada.</p>
+<p>El perfil suma γ·h con el peso natural por encima del freático y saturado por debajo. Se adopta u₀ = 9,81 máx(0, z − zNF) en kPa, sin succión ni sobrecargas. σ′ᵥ = σᵥ − u₀ y σₕ = K₀σ′ᵥ + u₀. El valor en el terreno no es una medida de la presión de poros durante el ensayo.</p>
+<p>Volumen constante y deformación uniforme. A = A₀/(1 − εₐ), q = 1000 F/A con F en N, A en mm² y q en kPa. F es la fuerza desviadora neta. El radio de Mohr es R = q/2 y su centro es C = σ₃ + R. El esquema conserva la relación de dimensiones y representa la rotura mediante una marca ilustrativa.</p>
+<p>Con N = (1 + sen φ)/(1 − sen φ), se impone qf = (N − 1)σ₃ + 2c√N. Para φᵤ = 0 se obtiene qf = 2sᵤ. Con r = εₐ/εp, q = qf(2r − r²) hasta el pico y descenso lineal posterior. E₅₀ es la secante desde el origen al 50 % de qf en la rama ascendente. La curva sintética fija el pico y la pérdida posterior. Una sola probeta no determina simultáneamente c y φ.</p></details>
+<details><summary>Referencias y alcance</summary><p>Referencias de procedimiento para suelos · <a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-8-2019-n0061757">UNE-EN ISO 17892-8:2019, UU</a> y <a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-7-2019-n0061867">UNE-EN ISO 17892-7:2019, compresión no confinada</a>. Ejemplo de la denominación <a href="https://aceweb.cat/wp-content/uploads/quaderns/Quaderns_estructures_25.pdf#page=40">compresión simple confinada</a>. Para las tensiones horizontales, <a href="https://www.fhwa.dot.gov/engineering/geotech/pubs/nhi16072.pdf#page=511">FHWA · Geotechnical Site Characterization</a>.</p><p>El modelo usa una sola probeta por ensayo y excluye correcciones instrumentales, fisuración real, evolución de presión de poros y efectos de preparación. No certifica cumplimiento UNE ni permite dimensionar una obra. No se asigna un valor normativo a K₀ ni a la presión elegida.</p></details>
+<p class=pie>Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
+<script src="assets/lab.js"></script>
+<script>
+const $=id=>document.getElementById(id),{fmt,prensa,ejes}=LAB,teal='var(--celda)',ochre='var(--libre)'
+const phases=['Preparación','Montaje','Confinamiento','Carga axial','Pico','Pospico','Resultados'],modes=['Confinada','Sin confinar','Comparar'],graphs=['q – εₐ','Círculo de Mohr','Fuerza – ΔH','Área – εₐ']
+let mode=0,chart=0,t=0,timer=null,p,rows=[],starts=[],layers=[[12,19,19]],valid=false,prev=-1
+function table(cols,data){return '<table><thead><tr>'+cols.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function buttons(id,a,k,fn){$(id).innerHTML=a.map((v,j)=>'<button class="'+(k===j?'on':'')+'" aria-pressed="'+(k===j)+'" onclick="'+fn+'('+j+')">'+v+'</button>').join('')}
+function drawLayers(){
+ $('layers').innerHTML='<span>h · m</span><span>γ nat.</span><span>γ sat.</span><span></span>'+layers.map((l,i)=>l.map((v,j)=>'<input aria-label="Estrato '+(i+1)+' '+['espesor','peso natural','peso saturado'][j]+'" type=number step=any min=0.01 max='+(j?50:2000)+' value="'+v+'" data-i="'+i+'" data-j="'+j+'">').join('')+'<button aria-label="Eliminar estrato '+(i+1)+'" onclick="removeLayer('+i+')" '+(layers.length===1?'disabled':'')+'>×</button>').join('')
+ $('add').disabled=layers.length>=8
+}
+$('add').onclick=()=>{layers.push([5,18,20]);drawLayers();compute()}
+function removeLayer(i){layers.splice(i,1);drawLayers();compute()}
+$('form').oninput=e=>{let a=e.target;if(a.dataset.i!=null)layers[+a.dataset.i][+a.dataset.j]=a.value===''?'':+a.value;compute()}
+function value(id){let a=$(id),mal=!a.value||!a.validity.valid;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+a.closest('label').textContent.trim()+' · intervalo '+a.min+' a '+a.max+'.');return +a.value}
+function compute(){
+ stop();valid=false;prev=-1;t=0
+ let alt=$('model').selectedIndex===1,manual=$('choice').selectedIndex===1
+ $('philabel').hidden=!alt;$('manlabel').hidden=!manual;$('clabel').textContent=alt?'c total supuesto':'sᵤ supuesto'
+ $('warn').textContent=''
+ try{
+ let z=value('z'),nf=value('nf'),ko=value('ko'),D=value('D'),H=value('H'),phi=alt?value('phi'):0,c=value('c'),ep=value('ep'),loss=value('loss')/100,rate=value('rate')
+ if(H/D<1.3||H/D>3.5)throw Error('Para esta representación usa una relación H/D entre 1,3 y 3,5.')
+ let depth=0,sv=0
+ for(let [h,g,gs] of layers){
+ if(!(h>0&&h<=2000&&g>0&&g<=50&&gs>9.81&&gs<=50&&gs>=g))throw Error('Revisa los estratos. El espesor debe ser positivo y γ sat. debe ser mayor que 9,81 y al menos igual a γ natural.')
+ let bottom=Math.min(depth+h,z),dz=Math.max(0,bottom-depth),dry=Math.max(0,Math.min(nf,bottom)-depth)
+ sv+=dry*g+(dz-dry)*gs;depth+=h
+ }
+ if(depth<z-1e-8)throw Error('El perfil llega a '+fmt(depth)+' m. Añade espesor hasta cubrir la muestra.')
+ let u=9.81*Math.max(0,z-nf),eff=sv-u,sh=eff*ko+u,S=manual?value('manual'):sh
+ let N=(1+Math.sin(phi*Math.PI/180))/(1-Math.sin(phi*Math.PI/180))
+ p={z,nf,ko,D,H,phi,c,ep,loss,rate,depth,sv,u,eff,sh,S,N,A0:Math.PI*D**2/4,manual}
+ starts=[0,10,20,40,40+Math.round(ep*10),41+Math.round(ep*10),190]
+ rows=Array.from({length:191},(_,j)=>[calc(j,S),calc(j,0)])
+ valid=true;profile();
+ }catch(e){$('warn').textContent=e.message;}
+ for(let id of ['play','advance','range','restart'])$(id).disabled=!valid
+ document.body.classList.toggle('sin-datos',!valid);for(let id of ['experiment','modes'])$(id).inert=!valid
+ $('range').max=190;$('range').value=0
+ if(valid)draw()
+}
+function calc(j,pressure){
+ let S=pressure*Math.min(1,Math.max(0,(j-20)/20)),e=Math.max(0,j-40)/10,r=e/p.ep,A=p.A0/(1-e/100),d=p.H*e/100,qf=(p.N-1)*pressure+2*p.c*Math.sqrt(p.N)
+ let q=qf*(r<=1?r*(2-r):1-p.loss*(e-p.ep)/(15-p.ep))
+ return {S,e,A,d,qf,q,F:q*A/1000,T:S+q,h:p.H-d,min:d/p.rate,R:q/2,C:S+q/2,E:qf/2/(p.ep/100*(1-Math.sqrt(.5)))/1000}
+}
+function profile(){
+ let scale=165/p.depth,y=z=>22+z*scale,h=0,svg=''
+ layers.forEach(([a,g,gs],i)=>{svg+='<rect x="52" width="147" y="'+y(h)+'" height="'+a*scale+'" fill="'+['#d7ad75','#ba855d','#e2c8a9','#a98068'][i%4]+'" stroke="white"/>';if(a*scale>24)svg+='<text x="64" y="'+(y(h+a/2)+4)+'">Estrato '+(i+1)+'</text>';h+=a})
+ if(p.nf<=p.depth)svg+='<rect x="52" y="'+y(p.nf)+'" width="147" height="'+(p.depth-p.nf)*scale+'" fill="#0778ae" opacity=".19"/><path d="M45 '+y(p.nf)+'h158" stroke="var(--celda)" stroke-dasharray="6 3" stroke-width="2"/><text x="44" text-anchor="end" y="'+(y(p.nf)+4)+'" fill="var(--celda)">NF</text>'
+ $('profile').innerHTML='<g font-size="13" fill="var(--tinta)">'+svg+'<text x="52" y="15">Superficie · 0 m</text><text x="52" y="205">'+fmt(p.depth)+' m</text><circle cx="180" cy="'+y(p.z)+'" r="6" fill="#12364a" stroke="white"/><path d="M185 '+y(p.z)+'h26" stroke="#15384a"/><text x="213" y="'+(y(p.z)+4)+'">'+fmt(p.z)+' m</text></g>'
+ $('stresses').innerHTML=table(['Tensión','kPa'],[['Vertical σᵥ',fmt(p.sv)],['Agua u₀',fmt(p.u)],['Vertical efectiva σ′ᵥ',fmt(p.eff)],['Horizontal efectiva σ′ₕ',fmt(p.eff*p.ko)],['Horizontal total σₕ',fmt(p.sh)]])
+ $('rule').innerHTML='σₕ = '+fmt(p.ko)+' × '+fmt(p.eff)+' + '+fmt(p.u)+'<strong>'+fmt(p.sh)+' kPa</strong>'+(mode===1?'Sin confinar · σ₃ = 0':(p.manual?'Manual':'Objetivo de célula')+' · '+fmt(p.S)+' kPa')
+}
+function cell(x,phase){
+ let free=mode===1
+ $('cell').innerHTML=prensa({D:p.D,H:p.H,h:x.h,A:x.A,montada:phase>0,celda:!free,S:x.S,drenaje:free?null:'cerrado',plano:phase>=4,cota:phase?'':'H/D = '+fmt(p.H/p.D)})
+ $('sampleText').textContent=phase>=4?'Plano de rotura esquemático':phase===0?'Probeta cilíndrica':free?'Superficie lateral libre':'Membrana y fluido de célula'
+}
+function plot(){
+ let mohr=chart===1,indices=mode===2?[0,1]:[mode],ax=['εₐ (%)','σ (kPa)','ΔH (mm)','εₐ (%)'][chart],ay=['q (kPa)','τ (kPa)','F (N)','A (mm²)'][chart]
+ let traces=indices.map(k=>{
+ let x=rows[t][k],pts=mohr?Array.from({length:121},(_,j)=>[x.C-x.R*Math.cos(j*Math.PI/120),x.R*Math.sin(j*Math.PI/120)]):rows.slice(40,Math.max(41,t+1)).map(pair=>{let v=pair[k];return [chart===2?v.d:v.e,chart===2?v.F:chart===3?v.A:v.q]})
+ return {pts,k}})
+ let all=indices.flatMap(k=>rows.map(r=>r[k])),M=fn=>Math.max(...all.map(fn)),X=mohr?M(v=>v.T)*1.12:chart===2?p.H*.15:15,Y=mohr?X/2:1.12*M(v=>chart===2?v.F:chart===3?v.A:v.q)
+ let {svg,px,py}=ejes({X,Y,x:ax,y:ay})
+ if(mohr){
+ let slope=Math.tan(p.phi*Math.PI/180),end=Math.min(X,(Y-p.c)/Math.max(slope,1e-10))
+ svg+=`<path d="M74 ${py(p.c)}L${px(end)} ${py(p.c+end*slope)}" stroke="var(--tinta)" fill="none" stroke-dasharray="8 5" stroke-width="2"/>`
+ }
+ for(let {pts,k} of traces){
+ let color=k?ochre:teal,points=pts.map(([a,b])=>[px(a),py(b)]),tail=points.at(-1)
+ svg+=`<polyline fill="none" points="${points.join(' ')}" stroke="${color}" stroke-width="${k&&mode===2?2.5:3.5}" stroke-dasharray="${k&&mode===2?'7 5':'none'}"/><circle cx="${tail[0]}" cy="${tail[1]}" r="4" fill="${color}"/>`
+ if(mohr){let v=rows[t][k];svg+=`<circle cx="${px(v.C)}" cy="272" r="3" fill="${color}"/>`}
+ if(chart===0&&t>=starts[4]){let q=rows[t][k].qf;svg+=`<path d="M74 272L${px(p.ep*(1-Math.sqrt(.5)))} ${py(q/2)}" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${px(p.ep)}" cy="${py(q)}" r="5" stroke="white" fill="${color}"/>`}
+ }
+ $('plot').innerHTML=svg
+ $('legend').innerHTML=indices.map(k=>'<span style="color:'+(k?ochre:teal)+'">● '+(k?'Sin confinar':'Confinada')+'</span>').join('')+(mohr?'<span>– – Envolvente supuesta</span>':chart===0&&t>=starts[4]?'<span>– – Secante E₅₀</span>':'')
+ $('guide').textContent=(mode===2&&(p.phi===0||p.S===0)&&chart!==1?'Las curvas coinciden en este modelo. ':'')+['El pico de q define la rotura simulada. La secante se calcula en la rama ascendente.','El centro está en σ₃ + q/2 y el radio vale q/2. En rotura, el círculo toca la envolvente impuesta.','El máximo de fuerza puede producirse después del máximo de q porque aumenta la sección.','El acortamiento incrementa el área al mantenerse constante el volumen.'][chart]
+}
+function phaseIndex(j){return starts.filter(a=>j>=a).length-1}
+function quiz(k){
+ let qs=[['¿Para qué se mide el diámetro?','Para calcular A₀','Para obtener K₀','A₀ = πD²/4.'],['¿Qué aísla la membrana en la célula?','El suelo del fluido','El pistón de la prensa','La membrana transmite presión y limita la entrada de fluido.'],['¿Se espera a que consolide la probeta en UU?','No','Sí','El drenaje permanece cerrado al aplicar la presión.'],['¿Qué área se usa para calcular q?','El área corregida','Siempre el área inicial','El área cambia con el acortamiento.'],['¿Cuánto mide el radio de Mohr?','q/2','σ₁/2 en todos los casos','El radio es la mitad de la diferencia de tensiones principales.'],['¿Coinciden necesariamente los picos de F y q?','No','Sí','La relación entre ambos depende del área instantánea.'],['¿Un círculo determina c y φ simultáneamente?','No','Sí','Hay muchas rectas tangentes posibles. Hace falta información adicional.']]
+ LAB.pregunta(qs[k],k,stop)
+}
+function draw(){
+ if(!valid)return
+ let k=phaseIndex(t),x=rows[t][mode===1?1:0],free=mode===1
+ $('range').value=t
+ if(prev!==k){
+ prev=k;buttons('modes',phases,k,'jumpPhase');LAB.centrar('modes');quiz(k)
+ let tips=['Mide H y D. Elige la profundidad y revisa cómo se estima la presión lateral.','Centra la probeta entre los platos. '+(free?'Deja libre la superficie lateral.':'Coloca la membrana y cierra las válvulas de drenaje.'),free?'La superficie lateral queda a presión atmosférica. σ₃ = 0 kPa.':'Aplica la presión isótropa sin drenaje. No esperes a que se disipe la presión de poros. Durante esta fase q = 0.','Mantén σ₃ constante y acorta la probeta. Observa el cambio de área y la carga desviadora.','Se alcanza el máximo del desviador. Mira la tangencia en el gráfico de Mohr.','Continúa el corte. La pérdida de resistencia está fijada por el modelo. La marca diagonal solo ilustra una posible rotura.','Compara la resistencia, la tensión mayor y el radio. Cambia la hipótesis del suelo para repetir la práctica.']
+ $('lesson').innerHTML='<strong>'+phases[k]+'</strong>'+tips[k]
+ }
+ $('status').textContent=phases[k]+' · '+(k+1)+'/7';$('counter').textContent='Corte · '+fmt(x.min)+' min'
+ $('advance').disabled=k===6
+ $('mainTitle').textContent=free?'Prensa sin célula':mode===2?'Prensa · probeta confinada':'Célula triaxial'
+ $('pressureVal').textContent='Objetivo σ₃ = '+fmt(free?0:p.S)+' kPa'
+ cell(x,k)
+ $('meters').innerHTML=[['σ₃ · kPa',x.S],['σ₁ · kPa',x.T],['q · kPa',x.q],['εₐ · %',x.e],['F neta · N',x.F],['ΔH · mm',x.d]].map(([l,v])=>'<article>'+l+'<strong>'+fmt(v)+'</strong></article>').join('')
+ $('readout').textContent='Altura '+fmt(x.h)+' mm · Volumen '+fmt(p.A0*p.H/1000)+' cm³ · Área '+fmt(x.A)+' mm²'
+ $('math').innerHTML='<p>A = '+fmt(p.A0)+' / (1 − '+fmt(x.e/100,4)+') = '+fmt(x.A)+' mm²</p><p>q = 1000 × '+fmt(x.F)+' / '+fmt(x.A)+' = '+fmt(x.q)+' kPa</p><p>σ₁ = '+fmt(x.S)+' + '+fmt(x.q)+' = '+fmt(x.T)+' kPa</p>'
+ plot()
+ let peak=rows[starts[4]],idx=mode===2?[0,1]:[free?1:0]
+ $('interpret').innerHTML=k<4?'<p class=sub>Avanza hasta el pico para ver la resistencia y el módulo secante.</p>':'<div class=scroll>'+table(['Probeta','σ₃','σ₁f','qf','R','E₅₀ (MPa)'],idx.map(n=>[n?'Libre':'Confinada',...[peak[n].S,peak[n].T,peak[n].q,peak[n].R,peak[n].E].map(v=>fmt(v))]))+'</div><p class=sub>Tensiones y radio en kPa. εₐ de pico = '+fmt(p.ep)+' %.</p><div class=nota>'+(p.phi===0?'<strong>sᵤ = qf/2 = '+fmt(p.c)+' kPa</strong>Con φᵤ = 0°, el confinamiento desplaza el centro del círculo y deja el radio constante.':'El ángulo supuesto hace que el desviador de pico dependa de la presión lateral. El radio por sí solo no representa una cohesión independiente.')+(mode===2?'<p>Diferencia de qf entre probetas · '+fmt(peak[0].q-peak[1].q)+' kPa.</p>':'')+'</div>'
+ if($('records').open)log()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=t===190?'Repetir':t?'Continuar':'Iniciar'}
+function go(j){t=Math.max(0,Math.min(190,j));stop();draw()}
+function jumpPhase(k){go(starts[k]);if(k===4)graph(1)}
+function graph(n){chart=n;buttons('graphTabs',graphs,n,'graph');if(valid)plot()}
+function change(n){mode=n;buttons('mode',modes,n,'change');compute()}
+$('play').onclick=()=>{if(timer)return stop();if(t===190)go(0)
+ $('play').textContent='Pausa'
+ function tick(){let before=phaseIndex(t);t++;draw();if(t>=190)return stop();let delay=before===phaseIndex(t)?90:t===starts[4]?2500:1350;timer=setTimeout(tick,delay/+$('speed').value)}
+ timer=setTimeout(tick,450/+$('speed').value)}
+$('range').oninput=e=>go(+e.target.value)
+$('restart').onclick=()=>go(0)
+$('advance').onclick=()=>jumpPhase(Math.min(6,phaseIndex(t)+1))
+$('jump').onclick=()=>jumpPhase(4)
+function readings(){
+ let a=[['Ensayo','Paso','Fase','Tiempo_corte_min','dh_mm','eps_pct','H_mm','A_mm2','F_N','s3_kPa','s1_kPa','q_kPa','R_kPa','C_kPa','z_m','NF_m','K0','phi_sup_deg','c_sup_kPa','vel_mm_min','E50_pico_MPa']]
+ for(let j=0;j<=t;j++)for(let n of (mode===2?[0,1]:[mode===1?1:0])){
+ let v=rows[j][n]
+ a.push([n?'Libre':'CSC',j,phases[phaseIndex(j)],v.min,v.d,v.e,v.h,v.A,v.F,v.S,v.T,v.q,v.R,v.C,p.z,p.nf,p.ko,p.phi,p.c,p.rate,j===starts[4]?v.E:''])
+ }
+ return a
+}
+function log(){let [head,...data]=readings();$('log').innerHTML=table(head.slice(0,14),data.reverse().map(row=>row.slice(0,14).map(v=>typeof v==='number'?fmt(v,3):v)))}
+$('records').ontoggle=()=>{if(valid&&$('records').open)log()}
+$('download').onclick=()=>{
+ LAB.descargar('CSC_paso_'+t+'.csv','\ufeff'+readings().map(row=>row.map(v=>typeof v==='number'?fmt(v,7):v).join(';')).join('\r\n'))}
+function preset(n){
+ layers=n===1?[[4,18,20],[8,19,21]]:[[12,19,19]];drawLayers()
+ for(let [key,v] of Object.entries({z:10,nf:4,ko:.5,D:50,H:100,c:n===1?25:50,phi:12,ep:8,loss:25,rate:1,manual:125}))$(key).value=v
+ $('model').selectedIndex=n===1?1:0;$('choice').selectedIndex=n===2?1:0;change(n===2?0:2);graph(0);$('controls').scrollIntoView()
+}
+LAB.navegar('confinada');drawLayers();change(0);graph(0)
+</script></body></html>
