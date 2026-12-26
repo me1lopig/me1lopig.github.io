@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corte directo</title>
 <meta name="description" content="Simulador didáctico del ensayo de corte directo consolidado y drenado: consolidación, velocidad máxima, curvas, dilatancia y obtención de c′ y φ′.">
-<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/lab.css?v=2">
 <style>
 #lesson{min-height:80px}#speed{width:auto}
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;align-items:end}
@@ -56,7 +56,7 @@
 <p><a href="https://www.une.org/encuentra-tu-norma/busca-tu-norma/norma?c=N0062509" target="_blank" rel="noopener">UNE-EN ISO 17892-10:2019, ensayos de corte directo</a>. La norma vigente recoge el ensayo consolidado y drenado, en caja o en corte anular. Este simulador representa el de caja, con sus dimensiones mínimas: 50 mm de lado, 20 mm de altura y relación entre ambos de 2,5 o más.</p>
 <p>El tiempo mínimo hasta la rotura, t<sub>f</sub> = 12,7·t₁₀₀, y la velocidad máxima, v = s<sub>f</sub>/t<sub>f</sub>, se toman de <a href="https://ace.il.pw.edu.pl/pdf-166620-111357?filename=111357.pdf" target="_blank" rel="noopener">un artículo de la Universidad Tecnológica de Varsovia</a> que cita la norma. No se ha consultado el texto íntegro de esta. Teoría en el <a href="https://me1lopig.github.io/MS/tema7.html" target="_blank" rel="noopener">tema 7 de Mecánica de Suelos</a>.</p></details>
 <p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="assets/lab.js"></script><script src="assets/corte.js"></script>
+<script src="assets/lab.js?v=2"></script><script src="assets/corte.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt,caja,ejes}=LAB,{SUELOS,grado,velocidad,ajuste,mohr,ensayo}=CORTE
 const claves=Object.keys(SUELOS),colores=['var(--p1)','var(--p2)','var(--p3)']

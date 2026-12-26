@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Triaxial UU, CU y CD</title>
-<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/lab.css?v=2">
 <style>
 #fields label:first-child,#fields .ancho{grid-column:1/-1}
 #options{border-top:1px solid var(--linea);padding-top:8px}
@@ -67,7 +67,7 @@ ol li{margin:6px 0;max-width:78ch}
 <p>UU ideal saturado con φᵤ = 0 y qf = 2sᵤ. Para CU/CD, N = (1 + sen φ′)/(1 − sen φ′), qf = [(N−1)P + 2c′√N]/[1+a(N−1)]. CU usa Δu = a q. CD usa a = 0 y variación volumétrica lineal. Hasta el pico q/qf = 2r − r², con r = εₐ/εp. Después se aplica el ablandamiento lineal elegido hasta el 15 %. Las curvas son sintéticas. La recuperación de las entradas no valida un suelo real.</p>
 <p><a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-8-2019-n0061757">UNE-EN ISO 17892-8:2019 · UU</a> y <a href="https://tienda.aenor.com/es/p/norma-une-en-iso-17892-9-2019-n0061758">UNE-EN ISO 17892-9:2019 · CU y CD</a>. Referencias de alcance y definiciones. No se ha contrastado íntegramente el articulado ni el anexo B. Herramienta educativa y de revisión preliminar, sin certificación de conformidad ni validación para dimensionamiento.</p></details>
 <p class=pie>Simulación didáctica y revisión preliminar. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="assets/lab.js"></script>
+<script src="assets/lab.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt,ejes,prensa}=LAB,colors=['var(--p1)','var(--p2)','var(--p3)'],modes=['UU','CU','CD'],works=['Simulación','Interpretación'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let m='CU',w=0,i=0,timer,sets,cur,uu,cd,s,group

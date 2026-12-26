@@ -33,6 +33,10 @@ HTML, CSS y JavaScript sin dependencias ni compilación. Funciona sin conexión 
 
 Pruebas: `node --test laboratorio-resistencia/tests/corte.test.cjs`
 
+## 🔄 Al cambiar `lab.css`, `lab.js` o `corte.js`
+
+Sube el número de versión (`?v=2`) en **todas** las páginas HTML. Así los navegadores no mezclan páginas nuevas con archivos antiguos guardados en caché.
+
 ## ➕ Añadir un ensayo
 
 1. Crea su página enlazando `assets/lab.css` y `assets/lab.js`.
