@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compresión simple</title>
+<link rel="stylesheet" href="assets/lab.css">
+<style>#lesson{min-height:80px}@media(min-width:861px){#form{position:sticky;top:12px;align-self:start}}#speed{width:auto}</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav><h1>Compresión simple</h1><p>Probeta cohesiva sin confinamiento lateral, σ₃ = 0. Carga axial y respuesta tensión-deformación</p><div class="cinta"><div id="mode"></div></div></div></header>
+<div class="wrap">
+<section id="controls"><div id="modes" class="fases"></div><div id="lesson" class="nota" aria-live="polite"></div>
+<div id="line"><span id="status"></span><span id="counter"></span></div>
+<input id="range" type="range" min="0" value="0" aria-label="Avance del ensayo">
+<div class="mando"><button class="on" id="play">Iniciar</button><button id="advance">Siguiente fase</button><button id="restart">Volver al inicio</button>
+<select id="speed" aria-label="Velocidad de visualización"><option value="15">Tiempo × 15</option><option value="30" selected>Tiempo × 30</option><option value="60">Tiempo × 60</option><option value="100">Tiempo × 100</option></select>
+<button onclick="$('form').scrollIntoView()">Configurar ensayo</button></div>
+</section><div id="warn" role="alert"></div>
+<main><div id="form">
+<section><h2>Probeta</h2>
+<div class="two"><label>Diámetro D₀ (mm)<input id="diameter" type="number" value="38" min="10" max="200" step="any"></label><label>Altura H₀ (mm)<input id="height" type="number" value="76" min="20" max="400" step="any"></label></div>
+<p class="sub derivado" id="geometry"></p></section>
+<section><h2>Comportamiento y carga</h2>
+<label id="qulabel"><span>Resistencia de pico</span> (kPa)<input id="qu" type="number" value="120" min="1" max="2000" step="any"></label>
+<label id="peaklabel">Deformación de pico (%)<input id="peak" type="number" value="5" min="0.5" max="14" step="0.1"></label>
+<label>Velocidad axial (%/min)<input id="rate" type="number" value="1" min="1" max="2" step="0.1"></label>
+<p class="sub">La norma de referencia sitúa la velocidad entre 1 y 2 %/min. Cambia el tiempo del ensayo, no la resistencia del modelo.</p>
+<button onclick="$('controls').scrollIntoView()">Volver a la prensa</button></section></div>
+<div id="experiment"><section><div class="benchTitle"><h2>Prensa de compresión</h2><span>σ₃ = 0 kPa</span></div>
+<div class="bench"><div><svg id="cell" viewBox="0 0 300 310" role="img" aria-label="Esquema de la prensa y deformación de la probeta"></svg><p id="sampleText"></p></div><div id="meters"></div></div><p id="readout"></p><div id="math" class="calculo"></div></section>
+<section><h2>Resultados durante el ensayo</h2><div id="graphTabs"></div><svg id="plot" class="plot" viewBox="0 0 600 322" role="img" aria-label="Gráfica de resultados"></svg><p id="guide"></p></section>
+<section id="results"><h2>Interpretación de la rotura</h2><div id="interpret"></div><button id="jump" class="on">Ir a la rotura</button><button id="download">Lecturas CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section id="quiz"><h2>Comprueba lo aprendido</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+<details id="records"><summary>Tabla de lecturas</summary><p class="sub">Una lectura cada 0,025 puntos porcentuales de deformación hasta la posición actual. Son datos simulados.</p><div id="log" class="scroll"></div></details>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p>A = A₀/(1 − εₐ) supone volumen constante y deformación uniforme. Para estimar sᵤ = qᵤ/2 se presupone suelo saturado, respuesta no drenada y φᵤ = 0. No se simula la presión intersticial ni se obtienen c′ o φ′. La resistencia máxima registrada no es automáticamente un valor de cálculo.</p>
+<p>Los perfiles con pico usan q = qₚ·(ε/εₚ)·exp(1 − ε/εₚ). El dúctil usa una curva exponencial creciente que alcanza la tensión de referencia al 15 %. E₅₀ es la secante desde el origen hasta el 50 % de la tensión de rotura en la rama ascendente. Son modelos didácticos, no leyes constitutivas calibradas.</p>
+<p>El plano de rotura y el abombamiento del dibujo son esquemáticos.</p></details>
+<details><summary>Referencias y alcance</summary>
+<p>Criterios de ISO 17892-7:2017, 6.4. Sin otro límite especificado, el ensayo para al 15 % de deformación, a 5 puntos porcentuales tras el pico o con una caída del 20 % respecto al pico, lo que ocurra antes. La rotura se identifica por el pico de tensión o, sin pico, por el límite de deformación. El registro cada 0,025 puntos es una elección de esta simulación. <a href="https://www.iso.org/standard/70789.html" target="_blank" rel="noopener">Ficha de la norma en ISO</a>.</p></details>
+<p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
+<script src="assets/lab.js"></script>
+<script>
+const $=id=>document.getElementById(id),{fmt,prensa,ejes}=LAB
+const perfiles=['Frágil','Intermedio','Dúctil'],claves=['rigido','medio','ductil'],graphs=['q – εₐ','Círculo de Mohr','Fuerza – ΔH','Área – εₐ']
+const phases=['Preparación','Medición','Montaje','Compresión','Rotura','Resultados']
+const PRE=30 // pasos de animación previos a la carga
+let mode=1,chart=0,t=0,raf=0,corriendo=false,p,rows=[],starts=[],valid=false,prev=-1
+
+/* Modelo */
+function record(e,c=p){
+ let x=e/c.peak,q=c.profile==='ductil'?c.qu*(1-Math.exp(-3*e/15))/(1-Math.exp(-3)):c.qu*x*Math.exp(1-x)
+ let A=c.A0/(1-e/100),d=c.height*e/100
+ return {e,q,A,F:q*A/1000,time:e/c.rate,d,h:c.height-d}
+}
+function bisecar(f,lo,hi){for(let i=0;i<60;i++){let m=(lo+hi)/2;f(m)?hi=m:lo=m}return hi}
+function parada(c){ // ISO 17892-7, 6.4: lo que ocurra antes
+ let e=15,por='deformación axial del 15 %'
+ if(c.profile!=='ductil'){
+  if(record(15,c).q<=.8*c.qu){let x=bisecar(v=>record(v,c).q<=.8*c.qu,c.peak,15);if(x<e){e=x;por='descenso del 20 % respecto a la tensión de pico'}}
+  if(c.peak+5<e){e=c.peak+5;por='5 puntos porcentuales de deformación tras el pico'}
+ }
+ return {e,por}
+}
+function value(id){let a=$(id),mal=!a.value||!a.validity.valid&&!a.validity.stepMismatch;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+a.closest('label').textContent.trim()+' · intervalo '+a.min.replace('.',',')+' a '+a.max+'.');return +a.value}
+function compute(){
+ stop();valid=false;prev=-1;t=0
+ let profile=claves[mode],ductil=profile==='ductil'
+ $('peaklabel').hidden=ductil;$('qulabel').firstElementChild.textContent=ductil?'Tensión al 15 % de deformación':'Resistencia de pico'
+ $('warn').textContent=''
+ try{
+  let c={profile,diameter:value('diameter'),height:value('height'),qu:value('qu'),peak:ductil?5:value('peak'),rate:value('rate')}
+  c.A0=Math.PI*c.diameter**2/4;c.fin=parada(c);p=c
+  let H=c.height/c.diameter
+  $('geometry').textContent='A₀ = '+fmt(c.A0)+' mm² · H₀/D₀ = '+fmt(H)+(H<1.3||H>3.5?'. Esbeltez alejada de la habitual, próxima a 2. Los platos o el pandeo alterarían un ensayo real.':'')
+  rows=[];for(let k=0;k*.025<c.fin.e-1e-8;k++)rows.push(record(Math.round(k*25)/1000))
+  rows.push(record(c.fin.e))
+  p.rot=record(ductil?c.fin.e:Math.min(c.peak,c.fin.e))
+  p.E50=p.rot.q/2/(bisecar(v=>record(v).q>=p.rot.q/2,0,p.rot.e)/100)/1000
+  let ir=rows.findIndex(r=>r.e>=p.rot.e-1e-8)
+  starts=[0,10,20,PRE,PRE+ir,PRE+rows.length] // un paso final para los resultados
+  valid=true
+ }catch(e){$('warn').textContent=e.message}
+ document.body.classList.toggle('sin-datos',!valid)
+ for(let id of ['experiment','modes'])$(id).inert=!valid
+ for(let id of ['play','advance','range','restart'])$(id).disabled=!valid
+ $('range').max=PRE+rows.length
+ if(valid)draw()
+}
+
+/* Dibujo */
+function buttons(id,a,k,fn){$(id).innerHTML=a.map((v,j)=>'<button class="'+(k===j?'on':'')+'" aria-pressed="'+(k===j)+'" onclick="'+fn+'('+j+')">'+v+'</button>').join('')}
+function table(cols,data){return '<table><thead><tr>'+cols.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function phaseIndex(j){return starts.filter(a=>j>=a).length-1}
+function fila(){return rows[Math.min(rows.length-1,Math.max(0,t-PRE))]}
+function draw(){
+ if(!valid)return
+ let k=phaseIndex(t),x=fila(),ductil=p.profile==='ductil'
+ $('range').value=t
+ if(prev!==k){
+  prev=k;buttons('modes',phases,k,'jumpPhase');LAB.centrar('modes')
+  LAB.pregunta([['¿Qué suelo admite este ensayo?','Una arcilla que se sostiene sola','Una arena limpia y seca','Sin presión lateral, un suelo sin cohesión se desmorona antes de cargarlo.'],['¿Para qué se mide el diámetro?','Para calcular A₀','Para obtener σ₃','A₀ = πD₀²/4.'],['¿Cuánto vale la presión lateral total?','Cero','La que tenía en el terreno','La superficie lateral queda a presión atmosférica.'],['¿Por qué aumenta el área durante la carga?','El volumen se mantiene y la altura baja','El suelo gana agua','A = A₀/(1 − εₐ).'],['¿Qué relación hay entre qᵤ y sᵤ si φᵤ = 0?','sᵤ = qᵤ/2','sᵤ = qᵤ','El radio del círculo de Mohr es la mitad de su diámetro, qᵤ.'],['¿Dónde pasa siempre el círculo de este ensayo?','Por el origen','Por c′','σ₃ = 0 fija el extremo izquierdo del círculo.']][k],k,stop)
+  let tips=['Elige el comportamiento de la probeta en la cabecera y ajusta sus datos.','Comprueba el diámetro y la altura. Con ellos se obtiene el área inicial.','Centra la probeta entre los platos de la prensa, sin membrana ni presión lateral.','Compresión continua a velocidad de deformación constante. Observa cómo crecen la tensión y el área.',ductil?'No hay pico. La resistencia se toma al 15 % de deformación.':'Se alcanza la tensión máxima. Mira el círculo de Mohr: su diámetro es qᵤ.','Parada por '+p.fin.por+'. Cambia de perfil para comparar la forma de la curva.']
+  $('lesson').innerHTML='<strong>'+phases[k]+'</strong>'+tips[k]
+ }
+ $('status').textContent=phases[k]+' · '+(k+1)+'/6';$('counter').textContent='Compresión · '+fmt(x.time)+' min'
+ $('advance').disabled=k===5
+ $('cell').innerHTML=prensa({D:p.diameter,H:p.height,h:x.h,A:x.A,montada:k>=2,plano:k>=4&&!ductil,panza:ductil?x.e*.9:0,cota:k<2?'H₀/D₀ = '+fmt(p.height/p.diameter):''})
+ $('sampleText').textContent=k<2?'Probeta cilíndrica':k>=4?(ductil?'Abombamiento esquemático':'Plano de rotura esquemático'):'Superficie lateral libre'
+ $('meters').innerHTML=[['σ₁ = q · kPa',x.q],['F · N',x.F],['εₐ · %',x.e],['ΔH · mm',x.d]].map(([l,v])=>'<article>'+l+'<strong>'+fmt(v)+'</strong></article>').join('')
+ $('readout').textContent='Altura '+fmt(x.h)+' mm · Área '+fmt(x.A)+' mm²'
+ $('math').innerHTML='<p>A = '+fmt(p.A0)+' / (1 − '+fmt(x.e/100,4)+') = '+fmt(x.A)+' mm²</p><p>q = 1000 × '+fmt(x.F)+' / '+fmt(x.A)+' = '+fmt(x.q)+' kPa</p>'
+ plot()
+ $('interpret').innerHTML=k<4?'<p class=sub>Avanza hasta la rotura para ver la resistencia y el módulo secante.</p>':'<div class=scroll>'+table(['Criterio','qᵤ (kPa)','εₐ (%)','F (N)','E₅₀ (MPa)'],[[ductil?'Límite del 15 %':'Pico de tensión',fmt(p.rot.q),fmt(p.rot.e),fmt(p.rot.F),fmt(p.E50)]])+'</div><div class=nota><strong>sᵤ = qᵤ/2 = '+fmt(p.rot.q/2)+' kPa</strong>Válido solo para arcilla saturada en rotura no drenada, con φᵤ = 0.</div>'
+ if($('records').open)log()
+}
+function plot(){
+ let x=fila(),mohr=chart===1,vistas=rows.slice(0,Math.max(1,t-PRE+1)),M=f=>Math.max(...rows.map(f))
+ let get=[v=>[v.e,v.q],null,v=>[v.d,v.F],v=>[v.e,v.A]][chart]
+ let X=mohr?p.rot.q*1.6:chart===2?p.height*.15:15,Y=mohr?X/2:1.12*M(v=>get(v)[1])
+ let {svg,px,py}=ejes({X,Y,x:['εₐ (%)','σ (kPa)','ΔH (mm)','εₐ (%)'][chart],y:['q (kPa)','τ (kPa)','F (N)','A (mm²)'][chart]})
+ let pts=mohr?Array.from({length:121},(_,j)=>[x.q/2*(1-Math.cos(j*Math.PI/120)),x.q/2*Math.sin(j*Math.PI/120)]):vistas.map(get)
+ let xy=pts.map(([a,b])=>[px(a),py(b)]),fin=xy.at(-1),rota=t>=starts[4]
+ if(mohr&&rota)svg+='<path d="M74 '+py(p.rot.q/2)+'H570" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="8 5"/><text x="566" y="'+(py(p.rot.q/2)-8)+'" text-anchor="end">sᵤ = '+fmt(p.rot.q/2,1)+' kPa</text>'
+ svg+='<polyline fill="none" points="'+xy.join(' ')+'" stroke="var(--libre)" stroke-width="3.5"/><circle cx="'+fin[0]+'" cy="'+fin[1]+'" r="4" fill="var(--libre)"/>'
+ if(chart===0&&rota)svg+='<path d="M74 272L'+px(p.rot.q/2/p.E50/10)+' '+py(p.rot.q/2)+'" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="'+px(p.rot.e)+'" cy="'+py(p.rot.q)+'" r="5" stroke="#fff" fill="var(--libre)"/>'
+ $('plot').innerHTML=svg
+ $('guide').textContent=['El máximo de q define la rotura. La línea de trazos es la secante E₅₀.','El círculo parte siempre del origen porque σ₃ = 0. Su radio es q/2.','La fuerza puede seguir subiendo después del pico de q porque aumenta la sección.','El acortamiento aumenta el área al mantenerse constante el volumen.'][chart]
+}
+
+/* Mandos */
+function stop(){corriendo=false;cancelAnimationFrame(raf);$('play').textContent=valid&&t===+$('range').max?'Repetir':t?'Continuar':'Iniciar'}
+function go(j){t=Math.max(0,Math.min(+$('range').max,j));stop();draw()}
+function jumpPhase(k){go(starts[k]);if(k===4)graph(1)}
+function graph(n){chart=n;buttons('graphTabs',graphs,n,'graph');if(valid)plot()}
+function change(n){mode=n;if(n<2)$('peak').value=n?5:1.5;buttons('mode',perfiles,n,'change');compute()}
+$('play').onclick=()=>{
+ if(corriendo)return stop()
+ if(t===+$('range').max)go(0)
+ corriendo=true;$('play').textContent='Pausa'
+ let pos=t,antes=0,espera=0
+ raf=requestAnimationFrame(function tick(ms){
+  if(!corriendo)return
+  let dt=antes?Math.min((ms-antes)/1000,.1):0;antes=ms
+  if(espera>0)espera-=dt
+  else{
+   pos+=dt*(pos<PRE?6:$('speed').value*p.rate/60/.025)
+   let j=Math.min(+$('range').max,Math.floor(pos))
+   if(t<starts[4]&&j>=starts[4]){j=pos=starts[4];espera=1.8} // detenerse a mirar la rotura
+   if(j!==t){t=j;draw()}
+   if(t===+$('range').max)return stop()
+  }
+  raf=requestAnimationFrame(tick)})
+}
+$('form').oninput=compute
+$('range').oninput=e=>go(+e.target.value)
+$('restart').onclick=()=>go(0)
+$('advance').onclick=()=>jumpPhase(Math.min(5,phaseIndex(t)+1))
+$('jump').onclick=()=>jumpPhase(4)
+function readings(){return rows.slice(0,Math.max(1,t-PRE+1)).map((r,k)=>[k,r.time,r.F,r.q,r.e,r.d,r.h,r.A])}
+function log(){$('log').innerHTML=table(['Lectura','Tiempo (min)','Carga (N)','Tensión (kPa)','Deformación (%)','Acortamiento (mm)','Altura (mm)','Área (mm²)'],readings().reverse().map(r=>r.map((v,j)=>j?fmt(v,[0,3,2,2,3,3,3,2][j]):v)))}
+$('records').ontoggle=()=>{if(valid&&$('records').open)log()}
+$('download').onclick=()=>{
+ let filas=[['tipo','simulación didáctica'],['perfil',p.profile],['diametro_inicial_mm',p.diameter],['altura_inicial_mm',p.height],['tension_referencia_kPa',p.qu],['deformacion_pico_modelo_pct',p.profile==='ductil'?'sin pico':p.peak],['velocidad_deformacion_pct_min',p.rate],['estado',t===+$('range').max?'finalizado: '+p.fin.por:'ensayo incompleto'],[],['lectura','tiempo_simulado_min','carga_N','tension_kPa','deformacion_pct','acortamiento_mm','altura_mm','area_corregida_mm2'],...readings()]
+ LAB.descargar('lecturas_compresion_simple.csv','\ufeff'+filas.map(r=>r.map(v=>typeof v==='number'?v.toFixed(5).replace('.',','):v).join(';')).join('\r\n'))
+}
+LAB.navegar('simple');change(1);graph(0)
+</script></body></html>

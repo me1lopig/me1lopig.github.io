@@ -1,0 +1,142 @@
+/* Laboratorio de resistencia · estilo común a todos los ensayos.
+   Cambia aquí los colores y se actualizan el portal y las tres apps. */
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(fonts/FiraSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:600;font-display:swap;src:url(fonts/FiraSans-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans Condensed";font-weight:600;font-display:swap;src:url(fonts/FiraSansCondensed-SemiBold.woff2) format("woff2")}
+:root{
+  color-scheme:light;
+  --petroleo:#0b3442; --petroleo-2:#15505f; --claro:#a8ccd3;
+  --tinta:#10262e; --gris:#4b6069; --linea:#ccd6d8; --campo:#f0f4f3; --papel:#fff;
+  --accion:#00766c; --suave:#e2f1ee; --aviso:#8f3c0f; --aviso-fondo:#fdeedc;
+  --celda:#0a6c98; --libre:#b04f1b;              /* con célula / sin célula */
+  --p1:#a44717; --p2:#00776d; --p3:#404fb0;      /* probetas de una serie */
+  --rejilla:#dde5e6; --agua:#cfe8f1; --acero:#566a74; --acero-2:#a9b8be;
+  --titular:"Fira Sans Condensed","Arial Narrow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 "Fira Sans",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:var(--titular);font-weight:600;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,42px)} h2{font-size:23px} h3{font-size:18px}
+p{margin:6px 0;max-width:78ch}
+a{color:var(--accion)}
+:focus-visible{outline:3px solid #f0a53a;outline-offset:2px}
+svg{display:block;width:100%}
+svg text{font-family:"Fira Sans",system-ui,sans-serif}
+
+/* Cabecera y navegación entre ensayos */
+.lab{background:var(--petroleo);color:#fff;padding-bottom:20px;margin-bottom:22px}
+.lab p{color:var(--claro);margin:0}
+.lab :focus-visible{outline-color:#fff}
+#labnav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:stretch;border-bottom:1px solid var(--petroleo-2);margin-bottom:22px;font-size:15px}
+#labnav a{color:var(--claro);text-decoration:none;padding:12px 0;border-bottom:3px solid transparent;display:flex;align-items:center;gap:9px}
+#labnav a:hover{color:#fff}
+#labnav a[aria-current]{color:#fff;border-color:#7fdccb}
+#labnav .casa{color:#fff;font:600 17px var(--titular);margin-right:auto}
+#labnav svg{width:15px;height:24px}
+.cinta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cinta>div{display:flex;flex-wrap:wrap;border:1px solid #4d7c89;border-radius:5px;overflow:hidden}
+.cinta button{background:none;color:#fff;border:0;border-radius:0;margin:0;min-width:92px}
+.cinta button+button{border-left:1px solid #4d7c89}
+.cinta button:hover{background:var(--petroleo-2)}
+.cinta button.on{background:#fff;color:var(--petroleo)}
+
+/* Controles */
+button,select,.boton{font:600 15px/1.25 "Fira Sans",system-ui,sans-serif;min-height:42px;padding:8px 14px;margin:2px 4px 2px 0;border:1px solid #9fb2b7;border-radius:4px;background:#fff;color:var(--tinta);cursor:pointer}
+select{font-weight:400;max-width:100%;padding-right:8px}
+button:hover,.boton:hover{border-color:var(--accion);color:var(--accion)}
+button.on,.boton{background:var(--accion);border-color:var(--accion);color:#fff}
+button.on:hover,.boton:hover{background:#005f57;color:#fff}
+button.on:disabled{color:#fff}
+.nota{max-width:none}
+button:disabled:not(.on){opacity:.45;cursor:default;border-color:#9fb2b7;color:inherit}
+input,textarea{font:inherit;color:inherit;min-width:0;width:100%;border:1px solid #9fb2b7;border-radius:4px;padding:8px 10px;background:#fff}
+input[aria-invalid=true]{border-color:var(--aviso);background:var(--aviso-fondo)}
+input[type=range]{padding:0;border:0;background:none;height:34px;accent-color:var(--accion);cursor:pointer;display:block;margin:0}
+label{display:block;font-size:14.5px;margin:8px 0}
+label input:not([type=range]),label select{display:block;margin:4px 0 0;width:100%;font-size:16px}
+
+/* Bloques */
+section{padding:20px 0;border-top:1px solid var(--linea)}
+.lab+section,.lab+.wrap>section:first-child,main>div>section:first-child{border-top:0}
+main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 32px;border-top:1px solid var(--linea)}
+main>*{min-width:0}
+#form{background:var(--campo);padding:0 20px;margin-bottom:24px;align-self:stretch}
+details{border-top:1px solid var(--linea);padding:14px 0}
+summary{cursor:pointer;font:600 18px var(--titular)}
+.sub,.hint,#guide,#readout,#sampleText{color:var(--gris);font-size:14.5px}
+p.nota,.nota{background:var(--suave);padding:12px 16px;border-radius:4px;margin:12px 0}
+.nota strong{display:block;font:600 18px var(--titular)}
+.calculo{background:var(--campo);padding:10px 16px;border-radius:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:12px 0;font-size:15px}
+.calculo p{margin:3px 0;max-width:none}
+.aviso{color:var(--aviso);background:var(--aviso-fondo);padding:10px 14px;border-radius:4px;white-space:pre-line;max-width:none}
+.aviso:empty,.nota:empty,.calculo:empty{display:none}
+/* Dato no válido: el aviso queda a la vista y los resultados anteriores se atenúan */
+#warn:not(:empty){position:fixed;z-index:9;left:16px;right:16px;bottom:16px;margin:auto;width:fit-content;max-width:640px;border:1px solid var(--aviso);color:var(--aviso);background:var(--aviso-fondo);padding:12px 16px;border-radius:4px}
+.sin-datos #experiment,.sin-datos #controls,.sin-datos .derivado{opacity:.3}
+.two,#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}
+
+/* Fases del ensayo */
+.fases{display:flex;gap:3px;overflow-x:auto;padding:3px 0;margin-bottom:8px}
+.fases button{flex:1 0 auto;margin:0;border:0;border-bottom:4px solid var(--linea);border-radius:0;background:none;color:var(--gris);padding:8px 10px}
+.fases button:hover{border-color:var(--accion)}
+.fases button.on{background:none;border-color:var(--accion);color:var(--accion)}
+#line{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-variant-numeric:tabular-nums}
+#status{font-weight:600}
+.mando{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+
+/* Pantallas de lectura de la prensa */
+#meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+#meters article{background:var(--petroleo);color:var(--claro);padding:9px 14px;font-size:14px}
+#meters article:first-child{border-radius:4px 0 0 0}#meters article:nth-child(2){border-radius:0 4px 0 0}
+#meters article:nth-last-child(2){border-radius:0 0 0 4px}#meters article:last-child{border-radius:0 0 4px 0}
+#meters strong{display:block;color:#fff;font:600 25px/1.2 var(--titular);font-variant-numeric:tabular-nums}
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:center;margin:10px 0}
+.bench #cell{max-height:330px}
+.benchTitle{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+#sampleText{text-align:center;margin-inline:auto}
+
+/* Gráficas y tablas */
+.plot{max-width:760px;margin:8px auto}
+.plot text{font-size:14px;fill:var(--gris)}
+#legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:14.5px}
+.scroll{overflow:auto;max-height:290px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+td,th{padding:7px 10px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--campo);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+
+dialog{border:0;border-radius:6px;padding:22px;max-width:min(440px,92vw);color:inherit}
+dialog::backdrop{background:#0b3442b0}
+dialog p{margin-bottom:16px;white-space:pre-line}
+.pie{max-width:none;border-top:1px solid var(--linea);color:var(--gris);font-size:14.5px;padding:16px 0 36px;margin-top:8px}
+
+@media(max-width:860px){
+  .wrap{padding:0 14px}
+  main{display:flex;flex-direction:column}
+  main>*{width:100%}
+  #form{order:2;margin-top:14px;padding:0 14px}
+  .invertir #form{order:0}
+  .lab{margin-bottom:8px}
+}
+@media(max-width:600px){
+  #labnav{gap:0 16px;margin-bottom:16px}
+  #labnav .casa{width:100%;padding-bottom:0}
+  h2{font-size:21px}
+  .plot text{font-size:21px}
+  #cell text{font-size:19px}
+  #labnav .casa{flex-basis:100%}
+  .cinta,.cinta>div{width:100%}.cinta button{flex:1;min-width:0;padding-inline:6px}
+  .bench{gap:10px}
+  #meters article{padding:7px 9px;font-size:13px}#meters strong{font-size:19px}
+  td,th{padding:7px 8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  #labnav,button,.cinta,.mando,input[type=range],#quiz,#presets,#warn,textarea,.no-imprimir{display:none!important}
+  .lab{background:none;color:var(--tinta);margin:0;padding:0}.lab p{color:var(--gris)}
+  body{font-size:12px}main{display:block}section{break-inside:avoid;padding:8px 0}.scroll{max-height:none}#records{display:none}
+  #meters article{background:none;color:var(--gris);border:1px solid var(--linea)}#meters strong{color:var(--tinta);font-size:17px}
+}

@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triaxial UU, CU y CD</title>
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+#fields label:first-child,#fields .ancho{grid-column:1/-1}
+#options{border-top:1px solid var(--linea);padding-top:8px}
+#raw{font:14px/1.4 ui-monospace,Consolas,monospace}
+#units{overflow-wrap:anywhere}
+#policy,#constraint label,.selectores{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+#policy select,#policy input,#constraint select{width:auto;margin:0}#policy input{width:90px;display:inline-block}
+#teach{min-height:104px}#math{white-space:pre-line}
+#duo,#cdStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:3px;margin:14px 0}
+#duo article,#cdStats article{background:var(--campo);padding:12px 16px;font-size:14.5px;border-radius:4px}
+#duo strong,#cdStats strong{display:block;font:600 23px/1.25 var(--titular);color:var(--tone,var(--tinta))}
+#cdBox{margin-bottom:10px}#quiz{border:0;padding:4px 0 12px}
+#lesson details{border:0;padding:6px 0}#lesson summary summary{font-size:16px}
+#fit{font-weight:600;white-space:pre-line}#alerts{white-space:pre-line}
+#mode{white-space:nowrap}
+ol li{margin:6px 0;max-width:78ch}
+#lesson a{overflow-wrap:anywhere}
+@media(max-width:860px){.interpretar #form{order:0}}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav><h1>Compresión triaxial</h1><p id="desc"></p>
+<div class="cinta"><div id="modes" aria-label="Modalidad"></div><div id="work" aria-label="Modo de trabajo"></div></div></div></header>
+<div class="wrap">
+<section id=tutorial><h2>Cómo se hace el ensayo</h2><p id=goal></p><button id=tour class=on>Recorrer las fases en simulación</button><button onclick="$('lesson').open=true;$('lesson').scrollIntoView()">Practicar con casos reales</button><button id=cdOpen>Arena en corte drenado</button><button id=return hidden>Volver a mi proyecto</button></section>
+<details id=lesson><summary>Prácticas guiadas · datos de laboratorio</summary>
+<select id=cases aria-label="Práctica"><option>UU · Fairfield · 34 lecturas</option><option>CU · Sites Reservoir · 25 lecturas y dos sensores</option><option>CD · Diavik 1–3 · rotura</option><option>CD · Diavik 4–6 · rotura</option><option>CU · Sizewell · rotura</option><option>UU · Fairhurst · rotura</option><option>CD · Yamuna · 41 lecturas</option><option>CD · Hostun · 22 lecturas</option></select>
+<p id=learn class=nota></p><div id=cdBox hidden><div id=cdStats></div><label>Comparación interactiva<select id=cdLook><option>Desviador calculado y publicado</option><option>Deformación volumétrica</option><option>¿Y si ignoramos el cambio de volumen?</option><option>Hostun · cm frente a mm</option></select></label><p id=cdLegend></p></div><div id=caseGraph class=plot></div><div id=cdExtra hidden><details id=solution><summary>Comprobar mi respuesta</summary><p id=cdSolution></p></details><details><summary>Unidades, hipótesis y límites</summary><p id=cdNotes></p></details><button id=cdInput>Descargar entrada CD · CSV</button><p>Fila resaltada · máximo observado. Tiempo estimado. Para reproducir con la geometría correcta pulsa «Reproducir lecturas en Interpretación».</p></div><div id=caseTable class=scroll></div><p id=caseResult></p><button class=on id=use>Reproducir lecturas en Interpretación</button><button id=caseCsv>Descargar contraste CSV</button><p id=caseSource></p><p>Las prácticas con lecturas se abren en una copia temporal. «Volver a mi proyecto» recupera los datos anteriores. Guarda cualquier práctica que quieras conservar antes de cambiarla. Los casos con solo datos de rotura se resuelven aquí sin fabricar curvas.</p></details>
+<section><div id=tabs></div><p id=status></p>
+<div id=policy><label for=criterion>Rotura de la serie</label><select id=criterion><option>Máximo de q</option><option>Máximo de σ′₁/σ′₃</option><option>Deformación especificada</option></select><label id=target>εₐ (%) <input id=eps type=number min=0.01 max=30 step=any></label></div>
+<div id=actions><button id=backup>Guardar proyecto</button><button onclick="$('restore').click()">Abrir proyecto</button><input hidden id=restore type=file accept=".json"><button class=imprimir onclick="print()">Imprimir</button><button id=reiniciar>Restablecer valores</button></div>
+<p id=source class=sub>El archivo JSON guarda las nueve probetas de cada modo. Los cambios se guardan también en este navegador.</p></section>
+<main><div id=form><section><h2 id=heading></h2><p id=hint class=sub></p><div id=fields></div>
+<div id=load><div id=options><h3>Preparar las lecturas</h3>
+<label>Carga al inicio<select id=initial><option>Exigir q inicial nulo</option><option>Tara constante · restar F inicial neta</option><option>Asiento · conservar carga</option><option>Precarga · conservar carga</option><option>Lectura ya corregida · conservar</option></select></label>
+<label>Unidades del CSV<select id=system><option>mm · N · kPa · cm³</option><option>cm · kgf · kgf/cm² · cm³</option><option>in · lbf · psi · in³</option></select></label>
+<label id=sensLabel>Presión de poros<select id=sensors><option>Un sensor</option><option>Dos · promedio</option><option>Dos · superior</option><option>Dos · inferior</option></select></label>
+<label>Correcciones de tensión<select id=split><option>Conjunta</option><option>Membrana + filtros</option></select></label>
+<p>El tiempo se introduce en minutos. La geometría de arriba sigue en mm y uB en kPa. Las correcciones son magnitudes algebraicas que se restan. Usa 0 si ya se aplicaron. Cambiar las unidades reinterpreta las cifras del CSV.</p></div><div id=refbox><label>Referencia de esta probeta<select id=ref><option>σ₃ de célula y u medida</option><option>σ₃ ya corregida y Δu</option></select></label><div id=original><label>uB original · kPa<input type=number min=0 step=any id=back></label></div><p id=refhelp></p></div><h3>Lecturas de corte</h3><p>Una fila por instante. Usa la plantilla de esta modalidad. Admite punto y coma o tabulador y coma decimal.</p>
+<button id=template>Plantilla CSV</button><button id=importer>Importar CSV</button><input id=file type=file hidden accept=".txt,.csv,.tsv"><textarea id=raw rows=7 spellcheck=false aria-label="Lecturas de corte"></textarea>
+<button id=example>Ejemplo sintético</button><button id=clear>Vaciar lecturas</button><p id=units></p></div>
+<p id=errors class=aviso role=alert></p></section></div>
+<div id=experiment><section><h2 id=banner></h2><div id=steps class=fases></div><p id=guide></p><div id=teach class=nota></div><details id=quiz><summary>Antes de continuar · comprueba lo aprendido</summary><p id=question></p><div id=answers></div><p id=feedback aria-live=polite></p></details><button id=prev>Fase anterior</button><button id=next>Siguiente fase</button>
+<div id=panel class=bench><div><svg id=cell viewBox="0 0 300 310" role=img aria-label="Esquema de la célula triaxial y la probeta"></svg></div><div id=meters></div></div>
+<p id=geom class=sub></p><input type=range id=time min=0 value=0 aria-label="Posición"><button id=play class=on>Reproducir</button><button id=reset>Inicio</button><button id=go>Ir a rotura</button>
+<div id=math class=calculo></div><p id=result></p><p id=qc class=aviso></p></section>
+<section><h2>Lecturas de la probeta</h2><select id=chart aria-label="Gráfica de la probeta"><option>Desviador</option><option>Presión intersticial</option><option>Deformación volumétrica</option><option>Trayectoria de tensiones</option><option>Consolidación</option><option>Velocidad axial</option><option>Área corregida · mm²</option></select>
+<div id=chartArea class=plot></div><p id=curveInfo></p><button id=save>Exportar probeta · CSV</button><div class=scroll id=records></div></section></div></main>
+<section><h2 id=titleSeries></h2><div id=constraint><label>Envolvente efectiva<select id=method><option>Ajuste libre</option><option>Hipótesis c′ = 0 · recalcular φ′</option></select></label><p id=diff class=sub></p></div><div id=duo></div><p id=explain class=sub></p><div class=scroll><table id=summary></table></div><p id=fit></p><details id=diagnostic hidden><summary>Diagnóstico de la regresión</summary><p id=detail></p></details><div id=view><div class=selectores><select id=overlay aria-label="Gráfica de la serie"><option>Mohr y envolvente</option><option>q frente a εₐ</option><option>Trayectorias p–q</option><option>u frente a εₐ</option><option>εᵥ frente a εₐ</option></select><select id=basis aria-label="Referencia de tensiones"><option>Efectivas</option><option>Célula · diagnóstico</option><option>Totales CU (−uB)</option><option>Tres referencias · diagnóstico</option><option>Totales CU + efectivas</option></select></div><div id=slide><button id=animate>Desplazar círculos</button><span id=legend></span></div><div id=compare class=plot></div><p id=key class=sub></p><div id=pair></div></div><p class=aviso id=alerts></p>
+<button id=batch class=on>Exportar serie · CSV</button><button id=report>Resumen de rotura · CSV</button></section>
+<details class=no-imprimir><summary>Pruebas de referencia · siete roturas publicadas y control de la contrapresión</summary>
+<p id=checks></p><div class=scroll><table id=tests></table></div>
+<p>Magnitudes en kPa. La marca de coincidencia compara tensiones publicadas con las calculadas a partir de los datos de rotura. El ajuste de la serie es propio. Se comprueba la aritmética de esfuerzos, sin reconstruir fuerzas, tiempos ni volúmenes ausentes.</p>
+<ol><li><a href="https://www.segro.com/media/afanhbrg/133-2-appendix-14b-fairhurst-ground-investigation-report-emg2-2-of-2.pdf#page=134">Fairhurst · EMG2</a>. UU a 4,50 m, q corregido. Se contrasta sᵤ.</li>
+<li><a href="https://nsip-documents.planninginspectorate.gov.uk/published-documents/EN010012-002984-SZC_Bk6_6.14_ESAdd_V3_Ch2_Appx2.13.A_Geo-Environmental_Part%2023%20of%2025.pdf">SZC Offshore 2019 · IT1_SB_03, muestra 1</a>. CU al máximo desviador. Se comprueban las dos tensiones efectivas con u de rotura.</li>
+<li><a href="https://registry.mvlwb.ca/Documents/W2007L2-0003/W2007L2-0003%20-%20Diavik%20-%20A21%20Dike%20Design%20Report%20-%20Appendix%20C%20-%20Jan%205_15.pdf">Diavik A21 · E12103056-01</a>. CD-1 a CD-3. Se toma la contrapresión de 800 kPa como u drenada. Para estas tres probetas, la regresión libre da una intersección negativa aun en efectivas. La recta se conserva únicamente para diagnóstico.</li></ol>
+<p id=audit32></p><p id=control></p><p>El control de la captura usa una serie sintética fija, independiente del proyecto. Si se suma una presión común b a las dos tensiones principales, q no cambia y la intersección de Mohr pasa de c a c − b tan φ. En CU la presión de poros al romper puede diferir de la inicial. Los informes externos no certifican el cumplimiento de las UNE.</p></details>
+<details><summary>Referencia de tensiones</summary><p>En CU y CD se resta a ambas tensiones principales la presión intersticial equilibrada al inicio del corte, uB de cada probeta. σ₃,corr = σ₃ − uB y σ₁,corr = σ₁ − uB. El radio q/2 permanece constante. Para pasar a efectivas se descuenta además Δu = uf − uB. El gráfico de célula es instrumental. Las envolventes se recalculan con las tres parejas transformadas. La estimación CU depende de las condiciones de consolidación y corte. Con presión de célula variable debe revisarse su interpretación.</p><p>En CD ideal Δu = 0 y ambas referencias coinciden. En UU se mantiene la interpretación total. El origen se determina por la presión de poros inicial, no por el pulso del control B. Solo deben usarse valores iniciales estabilizados. Con datos ya corregidos selecciona el formato de entrada correspondiente. No se detecta automáticamente el origen de una tabla sin metadatos.</p><p>En el ajuste restringido de efectivas, N = Σ(σ′₃σ′₁)/Σ(σ′₃²), K = 0 y se recalcula φ′. Los errores se comparan sobre σ′₁. La selección se guarda por serie.</p><p>El criterio para CU convencional sigue el esquema de tensiones de <a href="https://www.astm.org/d4767-11r20.html">ASTM D4767-11(2020)</a>, §10.7, y la discusión de Lade, Triaxial Testing of Soils (2016), cap. 2, fig. 2.52. El ajuste lineal es propio. Los máximos de extremo, sin descenso posterior o con una sola lectura posterior en interpretación, se señalan para revisión. Es una cautela didáctica, no un umbral de la norma.</p></details><details id=protocol><summary>Guía de interpretación y trazabilidad</summary>
+<p>Selecciona UU, CU o CD y configura P1, P2 y P3 por separado. En interpretación, introduce el diámetro y la altura <b>al inicio del corte</b>. En CU y CD corresponden al estado consolidado. Introduce lecturas desde tiempo y desplazamiento cero, con la referencia inicial de fuerza documentada. Compresión y reducción de volumen positivas. Presiones manométricas con la misma referencia. Las plantillas son específicas por modalidad.</p>
+<p>En la plantilla SI, la carga F se expresa en N. Introduce en corr_N la corrección algebraica que se resta a F (tara, rozamiento o empuje ya evaluados) y en corr_kPa la corrección que se resta a q (membrana, filtros u otros efectos). Si ya están corregidas, escribe cero. No duplicar correcciones. El operador debe justificar valores y calibraciones en las notas de cada probeta. No se estiman correcciones instrumentales sin datos del equipo.</p>
+<p>εₐ = ΔH/Hc. A = (Vc − ΔV)/(Hc − ΔH). En CU y UU se idealiza volumen constante durante el corte. q = 1000(F − corr_N)/A − corr_kPa con A en mm². σ₁ = σ₃ + q. σ′ = σ − u. p = σ₃ + q/3. En CD introduce u medida o contrapresión representativa y ΔV acumulada en cm³ desde el inicio del corte. Velocidad por diferencias entre lecturas consecutivas. Tiempo de corte en minutos.</p>
+<p>Sin descenso posterior al máximo no se asigna automáticamente una rotura. En ese caso revisa si corresponde especificar deformación. El criterio de deformación interpola linealmente las lecturas originales y recalcula el área. En UU usa deformación especificada cuando no se alcance un pico. El máximo de razón solo se aplica a tensiones efectivas positivas. El ajuste lineal ordinario de σ₁ = Nσ₃ + K da φ = asin((N−1)/(N+1)) y c = K/(2√N). El ajuste total en CU depende de la trayectoria. En UU se presenta sᵤ = qf/2 por probeta y su media. Verifica comparabilidad y estado inicial antes de interpretar el conjunto.</p>
+<p>Control previo CU/CD en interpretación. Introduce los incrementos de presión del pulso B y los tiempos de consolidación observado y previsto según tu protocolo. Los límites opcionales de B y velocidad son del usuario. Estos controles documentales no comprueban por sí solos la saturación, el fin de consolidación ni la disipación de presiones. La aplicación procesa las lecturas de corte y no reconstruye etapas previas sin registros.</p></details>
+<details><summary>Modelo didáctico y referencias españolas</summary><p>Simulación de compresión isótropamente consolidada en CU/CD. Se eleva la contrapresión al valor de cada probeta (200 kPa por defecto) con confinamiento efectivo de 20 kPa. Pulso B cerrado y retirado antes de consolidar. U = 1 − exp(−ln(10)t/t₉₀), εᵥ = U(P − 20)/5000. Estado inicial de corte idealizado con disipación completa tras 3t₉₀. El tiempo de animación es independiente del tiempo físico.</p>
+<p>UU ideal saturado con φᵤ = 0 y qf = 2sᵤ. Para CU/CD, N = (1 + sen φ′)/(1 − sen φ′), qf = [(N−1)P + 2c′√N]/[1+a(N−1)]. CU usa Δu = a q. CD usa a = 0 y variación volumétrica lineal. Hasta el pico q/qf = 2r − r², con r = εₐ/εp. Después se aplica el ablandamiento lineal elegido hasta el 15 %. Las curvas son sintéticas. La recuperación de las entradas no valida un suelo real.</p>
+<p><a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-8-2019-n0061757">UNE-EN ISO 17892-8:2019 · UU</a> y <a href="https://tienda.aenor.com/es/p/norma-une-en-iso-17892-9-2019-n0061758">UNE-EN ISO 17892-9:2019 · CU y CD</a>. Referencias de alcance y definiciones. No se ha contrastado íntegramente el articulado ni el anexo B. Herramienta educativa y de revisión preliminar, sin certificación de conformidad ni validación para dimensionamiento.</p></details>
+<p class=pie>Simulación didáctica y revisión preliminar. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
+<script src="assets/lab.js"></script>
+<script>
+const $=id=>document.getElementById(id),{fmt,ejes,prensa}=LAB,colors=['var(--p1)','var(--p2)','var(--p3)'],modes=['UU','CU','CD'],works=['Simulación','Interpretación'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let m='CU',w=0,i=0,timer,sets,cur,uu,cd,s,group
+function create(){return works.map((_,k)=>Object.fromEntries(modes.map(M=>[M,{criterion:0,eps:15,items:[0,1,2].map(j=>({id:M+'-P'+(j+1),soil:'',initial:0,system:0,sensors:0,split:0,bp:200,net:0,D:50,H:100,P:[50,100,200][j],su:50,c:5,phi:28,a:.35,dv:3,peak:8+j,soft:10,speed:M==='UU'?1:M==='CU'?.1:.02,t90:30,du:k?'':19.6,ds:k?'':20,minB:'',maxRate:'',tc:'',need:'',raw:'',demo:false,pos:0}))}])) )}
+let db=create()
+const labels={bp:'Contrapresión uB · kPa',id:'Identificación',soil:'Suelo, estado y notas de calibración',D:'Diámetro · mm',H:'Altura · mm',P:'σ′₃c · kPa',su:'sᵤ · kPa',c:'c′ · kPa',phi:'φ′ · °',a:'Δu / q',dv:'εᵥ al 15 % · %',peak:'ε de pico · %',soft:'Pérdida final · %',speed:'Velocidad · mm/min',t90:'t₉₀ · min',du:'Δu pulso · kPa',ds:'Δσ₃ pulso · kPa',minB:'B mínimo propio',maxRate:'Velocidad máxima · mm/min',tc:'Consolidación · min',need:'Consolidación mínima · min'}
+function fields(){return ['id','soil','D','H',...w?[]:['P',...uu?[]:['bp'],...uu?['su']:['c','phi',cd?'dv':'a','t90'],'peak','soft','speed'],...uu?[]:['du','ds','minB',...w?['tc','need']:[]],'maxRate']}
+function buttons(id,arr,index,f){$(id).innerHTML=arr.map((x,j)=>'<button class="'+(j===index?'on':'')+'" aria-pressed="'+(j===index)+'" onclick="'+f+'('+j+')">'+x+'</button>').join('')}
+function switchWork(j){w=j;render()}
+function switchM(j){m=modes[j];render()}
+function switchI(j){i=j;render()}
+function render(){
+ stop();document.body.classList.toggle('interpretar',!!w);uu=m==='UU';cd=m==='CD';group=db[w][m];s=group.items[i]
+ buttons('work',works,w,'switchWork');buttons('modes',modes,modes.indexOf(m),'switchM');buttons('tabs',group.items.map((x,j)=>'P'+(j+1)+' · '+esc(x.id)),i,'switchI')
+ $('desc').textContent=uu?'Sin consolidación ni drenaje · Tensiones totales':cd?'Consolidado drenado · Cambio de volumen':'Consolidado sin drenaje · Presión intersticial'
+ $('criterion').options[1].disabled=uu;$('criterion').selectedIndex=group.criterion;$('eps').value=group.eps;$('target').hidden=group.criterion!==2
+ $('heading').textContent=m+' / P'+(i+1);$('hint').textContent=w?'Geometría al iniciar el corte. Revisa los valores de ejemplo antes de calcular.':'Geometría de preparación y parámetros sintéticos.'
+ $('fields').innerHTML=fields().map(k=>'<label class="'+(k==='soil'?'ancho':'')+'">'+(uu&&k==='P'?'σ₃ · kPa':labels[k])+'<input id="f_'+k+'" type="'+(['id','soil'].includes(k)?'text':'number" step="any')+'" value="'+esc(s[k])+'"></label>').join('')
+ $('refbox').hidden=uu;$('ref').selectedIndex=s.net;$('original').hidden=!s.net;$('back').value=s.bp
+ $('refhelp').textContent=s.net?'En s3_kPa introduce σ₃ − uB y en u_kPa, Δu desde cero. Indica uB original para reconstruir las lecturas instrumentales.':'Introduce las presiones de célula y de poros sin restar uB. Se toma uB de la primera lectura de corte.'
+ $('goal').textContent=uu?'UU · Aplica confinamiento sin drenaje y mide la resistencia sin consolidar. Observa por qué el radio del círculo es q/2.':cd?'CD · Consolida y deja salir o entrar agua durante el corte. Relaciona el volumen drenado con el área y la resistencia.':'CU · Consolida con drenaje, cierra las válvulas y comprime la probeta. Sigue la presión de poros y compara los dos círculos de cada probeta.'
+ $('constraint').hidden=uu;$('method').selectedIndex=group.fixed?1:0
+ $('sensLabel').hidden=uu;for(let key of ['initial','system','sensors','split'])$(key).selectedIndex=s[key]
+ $('load').hidden=!w;$('raw').value=s.raw;$('units').textContent=header().join(' · ')
+ $('chart').options[1].disabled=uu;$('chart').options[4].disabled=uu||!!w
+ if($('chart').selectedOptions[0].disabled)$('chart').selectedIndex=0
+ $('overlay').options[3].disabled=uu;if(uu&&$('overlay').selectedIndex===3)$('overlay').selectedIndex=0
+ $('basis').options[2].text=cd?'Restando uB · control':'Totales CU (−uB)'
+ $('basis').options[4].hidden=cd||uu
+ $('basis').hidden=uu;if($('basis').dataset.mode!==m){$('overlay').selectedIndex=0;$('basis').selectedIndex=uu?1:cd?0:4;$('basis').dataset.mode=m}
+ refresh()
+}
+function check(ok,msg){if(!ok)throw Error(msg)}
+const factors=[[1,1,1,1],[10,9.80665,98.0665,1],[25.4,4.44822161526,6.894757293,16.387064]]
+function header(x=s){let [l,f,p,v]=[['mm','N','kPa','cm3'],['cm','kgf','kgfcm2','cm3'],['in','lbf','psi','in3']][x.system]
+ return ['min','dh_'+l,'F_'+f,'s3_'+p,...uu?[]:x.sensors?['uSup_'+p,'uInf_'+p]:['u_'+p],...cd?['dV_'+v]:[],'corr_'+f,...x.split?['mem_'+p,'filtro_'+p]:['corr_'+p]]}
+function parse(x){
+ let lines=x.raw.trim().replace(/^\uFEFF/,'').split(/\r?\n/),h=header(x)
+ check(x.raw.trim(),'Sin lecturas. Importa o pega una tabla con cabecera.')
+ check(lines.shift().trim().split(/[;\t]/).map(y=>y.trim()).join(';')===h.join(';'),'Cabecera incorrecta. Usa la plantilla de '+m+'.')
+ check(lines.length>=2&&lines.length<=20000,'Introduce entre 2 y 20 000 lecturas.')
+ let last
+ return lines.map((l,j)=>{
+ let a=l.split(/[;\t]/).map(v=>v.trim().replace(',','.')),msg='Fila '+(j+2)+' · '
+ check(a.length===h.length&&a.every(v=>v!==''&&Number.isFinite(+v)),msg+'revisa columnas y números.')
+ let [time,d,F,S,...rest]=a.map(Number),[len,f,p,v]=factors[x.system]
+ d*=len;F*=f;S*=p
+ let upper=uu?null:rest.shift()*p,lower=uu||!x.sensors?null:rest.shift()*p
+ let u=uu?null:x.sensors===1?(upper+lower)/2:x.sensors===3?lower:upper,V=cd?rest.shift()*v:0,cn=rest.shift()*f,mem=rest.shift()*p,filter=x.split?rest.shift()*p:0,ck=mem+filter
+ check(j?time>last.time&&d>=last.d:time===0&&d===0&&V===0,msg+'usa tiempo creciente, desplazamiento no decreciente y origen a cero.')
+ check(S>0&&S>u,msg+'confinamiento o tensión efectiva no positiva.')
+ return last={time,d,F,S,u,V,cn,ck,upper,lower,mem:x.split?mem:null,filter:x.split?filter:null}
+ })
+}
+function calculate(x){
+ let warnings=[],pre=[],B=null
+ if(w&&['Hostun · A. Comtet','Yamuna · G1'].includes(x.id))warnings.push('Práctica CD. Tiempo estimado y u de referencia sin sensor. Los controles de B y consolidación necesitan registros que no figuran en la tabla de corte.')
+ check(x.id.trim(),'Falta identificar la probeta.')
+ check(x.D>0&&x.H>0,'Revisa el diámetro y la altura.')
+ if(x.maxRate!=='' )check(x.maxRate>0,'El límite de velocidad debe ser positivo.')
+ if(!uu){
+ check(x.minB===''||x.minB>=0&&x.minB<=1,'El umbral B debe estar entre 0 y 1.')
+ if(w)check([x.tc,x.need,x.ds,x.du].every(y=>y===''||y>=0),'No introduzcas tiempos o incrementos negativos.')
+ if(x.ds>0&&x.du!==''&&x.du>=0)B=x.du/x.ds
+ else if(w)warnings.push('Falta el control B completo.')
+ else check(false,'Introduce un pulso positivo y Δu ≥ 0.')
+ if(B!==null&&(B>1||x.minB!==''&&B<x.minB))warnings.push('Revisar B y el pulso registrado.')
+ if(w&&(!(x.tc>0)||!(x.need>0)||x.tc<x.need))warnings.push('Fin de consolidación pendiente de justificar.')
+ if(w&&x.minB==='')warnings.push('Sin umbral propio para B.')
+ }
+ let H=+x.H,V=Math.PI*x.D**2*H/4000,raw
+ if(w){
+ raw=parse(x)
+ if(x.initial===1){let offset=raw[0].F-raw[0].cn;raw.forEach(z=>{z.cn+=offset});warnings.push('Tara adicional constante de '+fmt(offset,3)+' N. Comprueba que sea instrumental.')}
+ if(x.initial>=2)warnings.push('Se conserva la carga inicial tras las correcciones declaradas. Revisa si corresponde a un estado isótropo.')
+ if(!uu&&x.sensors)warnings.push('Diferencia máxima entre sensores '+fmt(Math.max(...raw.map(z=>Math.abs(z.upper-z.lower))))+' kPa. Verifica equilibrio y calibración.')
+ if(x.split)warnings.push('Correcciones de membrana y filtros introducidas por separado. Verifica signos y unidades.')
+ if(!uu&&x.net){
+ check(Number.isFinite(x.bp)&&x.bp>=0,'Introduce la contrapresión original para reconstruir las presiones de célula.')
+ check(Math.abs(raw[0].u)<1e-8,'En datos corregidos, u representa Δu y debe empezar en cero.')
+ raw=raw.map(z=>({...z,S:z.S+x.bp,u:z.u+x.bp}))
+ }
+ if(!uu)check(raw[0].u>=0,'Revisa la presión intersticial inicial.')
+ }
+ else{
+ if(!uu)check(Number.isFinite(x.bp)&&x.bp>=0,"Introduce una contrapresión no negativa.");check(x.P>(uu?0:20)&&x.speed>0&&x.peak>0&&x.peak<15&&x.soft>=0&&x.soft<=100&&x.soft!=='','Revisa presión, velocidad, pico (0–15 %) y pérdida (0–100 %).')
+ check(uu?x.su>0:x.t90>0&&x.c!==''&&x.c>=0&&x.phi!==''&&x.phi>=0&&x.phi<80&&(x.c>0||x.phi>0)&&(cd?x.dv!==''&&Math.abs(x.dv)<50:x.a!==''&&x.a>=0&&x.a<=1),'Parámetros de resistencia o consolidación fuera del dominio.')
+ function stage(name,S,u,v=0,time=null){pre.push({phase:name,S,u,T:S,q:0,p:S-(u??0),h:H*Math.cbrt(1-v),vol:V*(1-v),A:V*1000/H*(1-v)**(2/3),ev:100*v,time,F:0})}
+ stage('Preparación',0,null);stage('Montaje',0,null)
+ if(uu)stage('Confinamiento',x.P,null)
+ else{
+ for(let j=0;j<=10;j++)stage('Saturación',20+x.bp*j/10,x.bp*j/10)
+ stage('Pulso B',20+x.bp+x.ds,x.bp+x.du);stage('Descarga',20+x.bp,x.bp)
+ let v=(x.P-20)/5000
+ check(v<.5&&x.du<20+x.ds,'Consolidación o pulso fuera del dominio.')
+ for(let j=0;j<=30;j++){let U=j===30?1:1-10**(-j/10);stage('Consolidación',x.bp+x.P,x.bp+(x.P-20)*(1-U),v*U,x.t90*j/10)}
+ H*=Math.cbrt(1-v);V*=1-v
+ }
+ let sin=Math.sin(x.phi*Math.PI/180),N=(1+sin)/(1-sin),Q=uu?2*x.su:((N-1)*x.P+2*x.c*Math.sqrt(N))/(1+(cd?0:x.a)*(N-1))
+ raw=[...new Set([...Array.from({length:151},(_,j)=>j/10),x.peak])].sort((a,b)=>a-b).map(e=>{
+ let r=e/x.peak,q=Q*(r<=1?r*(2-r):1-x.soft/100*(e-x.peak)/(15-x.peak)),d=H*e/100,L=cd?V*x.dv/100*e/15:0
+ return {time:d/x.speed,d,F:q*(V-L)/(H-d),S:uu?x.P:x.bp+x.P,u:uu?null:x.bp+(cd?0:x.a*q),V:L,cn:0,ck:0}
+ })
+ }
+ function derive(z,j){
+ let h=H-z.d,vol=V-z.V,A=1000*vol/h,q=(z.F-z.cn)*1000/A-z.ck,s3=minor(z.S,z.u)
+ check(h>0&&vol>0&&s3>0&&Number.isFinite(q)&&q>=-1e-8,'Revisa altura, volumen, fuerza corregida y tensión efectiva en lectura '+(j+1)+'.')
+ return {...z,phase:'Corte',h,vol,A,q,T:z.S+q,s3,s1:major(s3,q),p:s3+q/3,e:100*z.d/H,ev:100*z.V/V,ratio:(s3+q)/s3,rate:j?(z.d-raw[j-1].d)/(z.time-raw[j-1].time):null}
+ }
+ if(!uu)check(raw.every(z=>z.S>raw[0].u),'La presión de célula debe superar uB. Comprueba la referencia de entrada.')
+ let data=raw.map(derive),f=null,k=group.criterion
+ if(!w||x.initial===0)check(Math.abs(data[0].q)<1e-6,'Carga inicial no nula. Identifica su origen en Preparar las lecturas.')
+ else warnings.push('q inicial = '+fmt(data[0].q)+' kPa.')
+ if(w&&x.maxRate==='')warnings.push('Sin límite de velocidad documentado.')
+ if(x.maxRate!==''&&data.some(z=>z.rate>x.maxRate+1e-8))warnings.push('Se supera el límite propio de velocidad.')
+ if(cd&&w&&data.some(z=>Math.abs(z.u-data[0].u)>.001))warnings.push('u variable en CD. Verifica drenaje y referencia.')
+ if(w&&data.some(z=>z.S!==data[0].S))warnings.push('Presión de célula variable. Revisar trayectoria.')
+ if(k===2){
+ let E=group.eps,n=data.findIndex(z=>z.e>=E-1e-9)
+ if(E>0&&n>0){let a=raw[n-1],b=raw[n],r=(E-data[n-1].e)/(data[n].e-data[n-1].e)
+ f=derive(Object.fromEntries(Object.keys(a).map(y=>[y,a[y]===null?null:a[y]+r*(b[y]-a[y])])),n)}
+ else warnings.push('Deformación objetivo fuera de las lecturas.')
+ }else{
+ let key=k?'ratio':'q',max=Math.max(...data.map(z=>z[key]))
+ f=data.find(z=>Math.abs(z[key]-max)<=1e-9)
+ if(w&&f===data.at(-2)&&f!==data[0]){warnings.push('Máximo penúltimo con un único descenso. Revisa la resolución del equipo. No se asigna rotura automáticamente.');f=null}
+ else if(f===data.at(-1)||f===data[0]||!data.slice(data.indexOf(f)+1).some(z=>z[key]<max-1e-9)){
+ warnings.push('Sin pico interior confirmado. El máximo observado se conserva solo como lectura. Elige una deformación documentada si procede.');f=null}
+ }
+ if(f&&f.q<=0){f=null;warnings.push('Sin resistencia movilizada.')}
+ if(f&&k===2&&!data.some(z=>Math.abs(z.e-f.e)<1e-8))warnings.push('Rotura interpolada entre dos lecturas.')
+ return {x,data,all:pre.concat(data),warnings,f,B,H,V}
+}
+function refresh(){
+ stop();guardar();sets=group.items.map(x=>{try{return calculate(x)}catch(e){return {x,error:e.message}}});cur=sets[i]
+ $('status').textContent=sets.filter(v=>v.f).length+' de 3 probetas con punto de rotura · '+works[w]+' · '+m
+ $('errors').textContent=cur.error||'';$('banner').textContent=(w?s.demo?'Ejemplo sintético':'Datos introducidos':'Simulación')+' · '+s.id
+ $('time').max=(cur.all?.length||1)-1
+ for(let id of ['time','play','reset','save','chart'])$(id).disabled=!!cur.error
+ $('go').disabled=!!cur.error;$('go').textContent=cur.f?'Ir al criterio':'Última lectura'
+ $('curveInfo').textContent=''
+ $('prev').disabled=$('next').disabled=!!cur.error
+ $('steps').innerHTML=cur.error?'':[...new Set(cur.all.map(z=>z.phase))].map(p=>'<button onclick="stop();show('+cur.all.findIndex(z=>z.phase===p)+')">'+p+'</button>').join('')
+ $('qc').textContent=cur.warnings?.join(' ')||''
+ $('result').textContent=cur.f?(group.criterion===2?'Criterio de deformación':group.criterion===1?'Máximo de razón efectiva':'Pico de q')+' · εₐ '+fmt(cur.f.e)+' % · q '+fmt(cur.f.q)+' kPa · '+(uu?'sᵤ '+fmt(suFromQ(cur.f.q))+' kPa':'B '+fmt(cur.B,3)):cur.error?'':'Última lectura · q = '+fmt(cur.data.at(-1).q)+' kPa · sin rotura asignada'
+ $('records').innerHTML=cur.error?'':'<table><tr><th>min</th><th>εₐ %</th><th>q kPa</th><th>u kPa</th><th>εᵥ %</th><th>mm/min</th></tr>'+cur.data.slice(0,500).map(z=>'<tr>'+[z.time,z.e,z.q,z.u,z.ev,z.rate].map(v=>'<td>'+fmt(v,3)+'</td>').join('')+'</tr>').join('')+'</table>'+(cur.data.length>500?'Vista de 500 filas. CSV completo disponible.':'')
+ show(s.pos);series()
+}
+function show(j){
+ $('panel').hidden=!!cur.error;
+ $('quiz').hidden=!!cur.error;if(cur.error){for(let id of ['guide','geom','chartArea','math','teach'])$(id).innerHTML='';return}
+ j=s.pos=Math.min(+j,cur.all.length-1);$('time').value=j
+ let z=cur.all[j],cut=z.phase==='Corte',open=!uu&&(['Saturación','Consolidación'].includes(z.phase)||cd&&cut)
+ $('guide').textContent=z.phase+' · '+(j+1)+'/'+cur.all.length+' · '+(z.time==null?'':fmt(z.time)+' min · ')+(['Preparación','Montaje'].includes(z.phase)?'Sin carga':open?'Drenaje abierto':'Drenaje cerrado')
+ $('cell').innerHTML=prensa({D:s.D,H:s.H,h:z.h,A:z.A,montada:z.phase!=='Preparación',celda:true,S:z.S,drenaje:open?'abierto':'cerrado',plano:cut&&!!cur.f&&z.e>=cur.f.e-1e-8})
+ for(let b of $('steps').children){let on=b.textContent===z.phase;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
+ LAB.centrar('steps')
+ $('meters').innerHTML=[['q · kPa',z.q],['σ₃ · kPa',z.S],uu?['σ₁ · kPa',z.T]:['u · kPa',z.u],[uu?'p · kPa':'p′ · kPa',z.p],['εₐ · %',z.e],[cut?'εᵥ corte · %':'εᵥ · %',z.ev]].map(([k,v])=>'<article>'+k+'<strong>'+fmt(v)+'</strong></article>').join('')
+ $('geom').textContent='H '+fmt(z.h)+' mm · A '+fmt(z.A)+' mm² · V '+fmt(z.vol)+' cm³ · F '+fmt(z.F)+' N'+(!uu&&cut?' · σ′₃ '+fmt(z.s3)+' kPa · σ′₁ '+fmt(z.s1)+' kPa':'')
+ if(!cut&&z.phase==='Pulso B')$('guide').textContent+=' · B = '+fmt(cur.B,3)
+ if(cut)$('guide').textContent+=' · '+fmt(z.rate,3)+' mm/min'
+ teach(z,j);let k=$('chart').selectedIndex
+ $('curveInfo').textContent=k===6?'Área durante el corte. Compara A = V/H con el área al inicio del corte. El área usa el desplazamiento acumulado.':''
+ if(k===6)k=7
+ plot('chartArea',[{...cur,data:cur.all.slice(0,j+1).filter(d=>d.phase===(k===4?'Consolidación':'Corte')),completo:cur.all.filter(d=>d.phase===(k===4?'Consolidación':'Corte')),index:i}],k,uu)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+$('play').onclick=()=>{if(timer)return stop();if(s.pos===cur.all.length-1)show(0);$('play').textContent='Pausa';timer=setInterval(()=>{show(s.pos+Math.ceil(cur.all.length/300));if(s.pos===cur.all.length-1)stop()},85)}
+$('time').oninput=e=>{stop();show(+e.target.value)}
+$('reset').onclick=()=>{stop();show(0)}
+$('go').onclick=()=>{stop();if(!cur.f)return show(cur.all.length-1);show(cur.all.findIndex(z=>z.e>=cur.f.e-1e-8));if(Math.abs(cur.all[s.pos].e-cur.f.e)>1e-7)$('guide').textContent+=' · Lectura posterior al punto interpolado'}
+$('chart').onchange=()=>show(s.pos)
+function translated(z,b){return [z.S-b,z.T-b]}
+function axes(z,basis,ub){return basis===2?translated(z,ub):basis===1?[z.S,z.T]:[z.s3,z.s1]}
+function regression(basis){return fitPoints(sets.map(v=>v.f&&axes(v.f,basis,v.data[0].u)),basis===0&&group.fixed)}
+function compareMethods(){
+ if(uu)return
+ let pts=sets.map(v=>v.f&&axes(v.f,0,v.data[0].u))
+ $('diff').textContent=methods(pts)+' El paso por el origen es una hipótesis didáctica. Revisa su justificación. No modifica la envolvente total CU.'
+}
+function methods(pts){if(pts.some(v=>!v))return 'Faltan tres puntos comparables para contrastar ajustes.'
+ return [false,true].map(f=>{let a=fitPoints(pts,f);return (f?'Con c′ = 0':'Libre')+' · '+(!a?'sin ajuste':(a.negative?'intersección '+fmt(a.raw)+' kPa, descartada':result(a))+' · RMSE '+fmt(a.rmse,3)+' kPa')}).join(' | ')}
+
+function result(r){return !r?'Sin ajuste':r.negative?'Intersección negativa · revisar':fmt(r.c)+' kPa / '+fmt(r.phi*180/Math.PI)+'°'}
+function compareFits(){
+ let a=regression(2),b=regression(0)
+ $('pair').innerHTML='<h3>Centros y radios en rotura</h3><div class=scroll><table><tr><th>P</th><th>uB</th><th>Δu</th><th>Centro célula</th><th>Centro corr.</th><th>Centro ef.</th><th>Radio</th></tr>'+sets.map((v,j)=>{if(!v.f)return '';let f=v.f,u=v.data[0].u,C=f.S+f.q/2;return '<tr><td>P'+(j+1)+'</td>'+[u,f.u-u,C,C-u,C-f.u,f.q/2].map(z=>'<td>'+fmt(z)+'</td>').join('')+'</tr>'}).join('')+'</table></div><p>Centros y radio en kPa. Los cálculos de la tabla corresponden a la rotura.</p>'
+}
+let movie
+const ABRE='<svg viewBox="0 0 600 322">'
+function motion(frac){
+ let L=sets.filter(v=>v.f);if(!L.length){$('compare').textContent='Sin puntos de rotura.';return}let scale=496/(1.07*Math.max(...L.map(v=>v.f.T)))
+ let svg=ABRE+ejes({X:496/scale,Y:248/scale,x:'σ · kPa',y:'τ · kPa'}).svg
+ sets.forEach((v,j)=>{if(!v.f)return
+ let f=v.f,u=v.data[0].u,R=f.q*scale/2
+ for(let [b,d] of frac==null?[[0,'2 4'],[u,'9 4'],[f.u,'none']]:[[0,'2 4'],[frac*u,'none']]){
+ svg+='<path d="M'+(74+(f.S-b)*scale)+' 272a'+R+' '+R+' 0 0 1 '+(2*R)+' 0" fill="none" stroke="'+colors[j]+'" stroke-width="2.4" stroke-dasharray="'+d+'"/>'}})
+ $('compare').innerHTML=svg+'</svg>'
+ $('key').textContent=frac==null?'Puntos · célula　 Rayas · corregidas　 Continua · efectivas. Los círculos coinciden si Δu = 0 para las dos últimas referencias.':'Traslación por uB de cada probeta · '+Math.round(frac*100)+' %. Puntos en posición inicial.'
+}
+$('animate').onclick=()=>{clearInterval(movie);$('basis').selectedIndex=2;series();let j=0;motion(0);movie=setInterval(()=>{motion(++j/50);if(j>=50){clearInterval(movie);series()}},35)}
+function fitPoints(points,fixed=false){
+ if(points.some(x=>!x))return null
+ let X=points.map(z=>z[0]),Y=points.map(z=>z[1]),mean=a=>a.reduce((u,v)=>u+v)/a.length,x=mean(X),y=mean(Y),v=mean(X.map(a=>(a-x)**2))
+ if(v<1e-8||new Set(X.map(a=>a.toFixed(5))).size<3)return null
+ let N=mean(X.map((a,j)=>(a-x)*(Y[j]-y)))/v,K=y-N*x
+ if(fixed){N=mean(X.map((v,j)=>v*Y[j]))/mean(X.map(v=>v*v));K=0}
+ if(N<1-1e-9)return null
+ let raw=K/(2*Math.sqrt(N)),negative=raw< -1e-8
+ return {raw,negative,N,K,c:negative?null:Math.max(0,raw),phi:Math.asin((N-1)/(N+1)),rmse:Math.sqrt(mean(X.map((a,j)=>(N*a+K-Y[j])**2)))}
+}
+function plot(id,list,k,total){
+ let corrected=id==='compare'&&total===2;let mohr=k===6,px=k===3?(corrected?'p corr.':total?'p':'p′')+' · kPa':mohr?(corrected?'σ corr.':total?'σ':'σ′')+' · kPa':k===4?'min':'εₐ · %',py=['q · kPa','u · kPa','εᵥ corte · %','q · kPa','εᵥ consolidación · %','mm/min','τ · kPa','A · mm²'][k]
+ let trazar=(v,L)=>{
+ let f=v.f;return mohr?f?Array.from({length:101},(_,j)=>[(corrected?f.S-v.data[0].u:total?f.S:f.s3)+f.q*(1-Math.cos(j*Math.PI/100))/2,f.q*Math.sin(j*Math.PI/100)/2]):[]:L.filter(z=>k!==5||z.rate!==null).map(z=>[k===3?(total?z.S+z.q/3-(corrected?v.data[0].u:0):z.p):k===4?z.time:z.e,[z.q,z.u,z.ev,z.q,z.ev,z.rate,0,z.A][k]])}
+ let lines=list.map(v=>[trazar(v,v.data||[]),colors[v.index]])
+ let all=lines.flatMap(l=>l[0])
+ if(!all.length){$(id).textContent=k===4?'Avanza hasta la consolidación.':'Sin puntos disponibles para este gráfico.';return}
+ if(list[0].completo)all=trazar(list[0],list[0].completo)
+ let X=Math.max(.001,...all.map(z=>z[0]))*1.07,Y=Math.max(.0001,...all.map(z=>z[1]))*1.09,y0=Math.min(0,...all.map(z=>z[1]))*1.08
+ if(mohr){Y=X/2;let reg=uu?sets.every(v=>v.f)&&Math.max(...sets.map(v=>v.f.q))-Math.min(...sets.map(v=>v.f.q))<1e-7?{c:sets.reduce((a,v)=>a+v.f.q/6,0),phi:0}:null:total===1?null:regression(total)
+ if(reg&&!reg.negative){let h=Math.min(X,(Y-reg.c)/Math.max(1e-12,Math.tan(reg.phi)));if(h>0)lines.push([[[0,reg.c],[h,reg.c+h*Math.tan(reg.phi)]],'var(--tinta)'])}}
+ let eje=ejes({X,Y,y0,x:px,y:py}),svg=ABRE+eje.svg
+ for(let [pts,color] of lines){if(!pts.length)continue
+ let p=pts.map(([a,b])=>[74+496*a/X,272-248*(b-y0)/(Y-y0)])
+ svg+=`<polyline points="${p.join(' ')}" fill="none" stroke="${color}" stroke-width="2.6" ${color==='var(--tinta)'?'stroke-dasharray="7 4"':''}/>`
+ if(!mohr)svg+=`<circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1]}" r="4" fill="${color}"/>`}
+ $(id).innerHTML=svg+'</svg>'
+}
+function dualGraph(){
+ let list=sets.filter(v=>v.f)
+ if(!list.length){$('compare').textContent='Introduce lecturas para visualizar los círculos.';return}
+ let fits=[regression(2),regression(0)],X=Math.max(...list.flatMap(v=>[v.f.s1,v.f.T-v.data[0].u]))*1.1,k=496/X
+ let svg=ABRE.replace('<svg ','<svg role="img" aria-label="Círculos y envolventes en totales CU y efectivas" ')+ejes({X,Y:X/2,x:'σ CU / σ′ · kPa',y:'τ · kPa'}).svg
+ let layers=[0,2]
+ for(let ref of layers)sets.forEach((v,j)=>{
+ if(!v.f)return
+ let f=v.f,R=k*f.q/2,x=74+k*axes(f,ref,v.data[0].u)[0]
+ svg+='<path class="circle" d="M'+x+' 272a'+R+' '+R+' 0 0 1 '+(2*R)+' 0" fill="none" stroke="'+colors[j]+'" stroke-width="'+(ref?2.8:1.9)+'" stroke-dasharray="'+(ref?'7 4':'none')+'"><title>P'+(j+1)+(ref?' total CU':' efectiva')+' · R '+fmt(f.q/2)+' kPa</title></path>'
+ })
+ fits.forEach((a,j)=>{if(!a||a.negative)return
+ let t=Math.tan(a.phi),end=Math.min(X,(X/2-a.c)/Math.max(t,1e-12))
+ if(end>0)svg+='<path class="envelope" d="M74 '+(272-k*a.c)+'L'+(74+k*end)+' '+(272-k*(a.c+t*end))+'" stroke="'+'var(--tinta)'+'" stroke-width="3" stroke-dasharray="'+(j?'none':'10 5')+'"/>'})
+ $('compare').innerHTML=svg+'</svg>'
+ $('key').textContent='Trazo discontinuo, totales CU. Trazo continuo, efectivas. El color identifica la probeta y las envolventes van en negro. Si Δu = 0, ambos círculos coinciden. Solo se trazan ajustes admisibles.'
+}
+function cards(done){
+ let panel=(title,value,note,tone='var(--tinta)')=>'<article style="--tone:'+tone+'">'+title+'<strong>'+value+'</strong>'+note+'</article>'
+ function card(ref,title,tone='var(--tinta)'){
+ let a=regression(ref),good=a&&!a.negative
+ return panel(title,good?(ref?'cCU ':'c′ ')+fmt(a.c)+' kPa · '+(ref?'φCU ':'φ′ ')+fmt(a.phi*180/Math.PI)+'°':done.length<3?'Serie incompleta':a?'Intersección negativa':'Sin ajuste admisible',good?'RMSE en σ₁ · '+fmt(a.rmse,3)+' kPa':a?'Diagnóstico · '+fmt(a.raw,3)+' kPa. No se adopta la recta.':'Revisa las tres presiones de rotura y la pendiente.',good?tone:'var(--aviso)')
+ }
+ let content=''
+ if(uu){
+ let vals=done.map(v=>v.f.q/2),avg=vals.reduce((p,q)=>p+q,0)/3
+ content=panel('UU · resistencia no drenada',vals.length===3?'sᵤ media '+fmt(avg)+' kPa':'Serie incompleta','sᵤ = qf / 2 por probeta')
+ if(vals.length===3)content+=panel('Dispersión entre probetas',fmt(Math.min(...vals))+' – '+fmt(Math.max(...vals))+' kPa','Desviación típica muestral · '+fmt(Math.sqrt(vals.reduce((a,b)=>a+(b-avg)**2,0)/2))+' kPa')
+ }else if(cd){
+ let dif=sets.flatMap(v=>v.data?v.data.map(z=>Math.abs(z.u-v.data[0].u)):[])
+ content=card(0,'CD · efectivas')+panel('Control durante el corte',dif.length?'Máx. |Δu| '+fmt(Math.max(...dif),3)+' kPa':'Sin datos','La presión por sí sola no acredita el drenaje.')
+ }else content=card(2,'CU · totales corregidas por uB')+card(0,'CU · efectivas')
+ $('duo').innerHTML=content
+}
+function series(){
+ clearInterval(movie);$('key').textContent=''
+ let over=$('overlay').selectedIndex,choice=$('basis').selectedIndex,combined=choice===3&&!uu
+ let dual=choice===4&&over===0&&!uu&&!cd
+ $('basis').options[4].disabled=over!==0||cd||uu
+ if(choice===4&&!dual){choice=0;$('basis').selectedIndex=0}
+ let total=uu?1:dual?0:combined?2:choice,corrected=total===2,done=sets.filter(v=>v.f),all=done.length===3,reg=!uu&&total!==1&&regression(total)
+ $('slide').hidden=uu||over!==0||!done.length;$('pair').hidden=uu
+ $('basis').options[3].disabled=over!==0
+ if(combined&&over!==0)$('basis').selectedIndex=2
+ compareMethods();cards(done)
+ if(!uu)compareFits()
+ 
+ $('titleSeries').textContent=m+' · Serie de tres probetas'
+ $('explain').textContent=(w?'Lecturas de corte':'Predicción completa independiente de la reproducción')+' · Tensiones '+(corrected?'corregidas por uB':total?'totales':'efectivas')+' en kPa'
+ let headers=uu?['σ₃','σ₁','qf','sᵤ']:cd?['σ′₃','σ′₁','qf','Δu','εᵥ corte %','B']:['σ₃ CU','σ₁ CU','σ′₃','σ′₁','qf','Δu','sᵤ','B']
+ $('summary').innerHTML='<tr><th>Probeta</th><th>εₐ %</th>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr>'+sets.map(({x,f,B,data},j)=>{
+ let vals=!f?[]:uu?[f.S,f.T,f.q,f.q/2]:cd?[f.s3,f.s1,f.q,f.u-data[0].u,f.ev,B]:[...axes(f,2,data[0].u),f.s3,f.s1,f.q,f.u-data[0].u,f.q/2,B]
+ return '<tr><td style="color:'+colors[j]+'">● P'+(j+1)+' '+esc(x.id)+(w&&x.demo?' (ejemplo)':'')+'</td>'+(f?[f.e,...vals].map(v=>'<td>'+fmt(v)+'</td>').join(''):'<td colspan="'+(headers.length+1)+'">Pendiente</td>')+'</tr>'}).join('')
+ $('explain').textContent=(w?'Lecturas de corte':'Predicción sintética')+' · Tensiones en kPa · '+(uu?'Totales':cd?'Efectivas y cambio de volumen':'CU referidas a uB y efectivas en rotura')
+ $('fit').textContent=uu?'La línea horizontal solo se dibuja si las tres resistencias coinciden. La media es descriptiva.':dual?'Envolventes CU y efectiva en los mismos ejes.':total===1?'Vista instrumental sin ajuste.':cd&&corrected?'Control de referencia. Se resta uB sin descontar el exceso de presión.':(corrected?'Totales CU · ':'Efectivas · ')+result(reg)
+  let alerts=[]
+ if(uu&&all&&Math.max(...done.map(v=>v.f.q))-Math.min(...done.map(v=>v.f.q))>1e-7)alerts.push('Las resistencias UU difieren. Comprueba la comparabilidad antes de emplear la media.');if(!w)alerts.push('Resultados sintéticos. El ajuste utiliza las curvas generadas con los parámetros de cada probeta.')
+ if(w&&all&&sets.some(v=>!v.x.soil.trim()))alerts.push('Documenta la procedencia y comparabilidad de las tres probetas antes de utilizar el ajuste.')
+ if(new Set(group.items.map(x=>x.id.trim())).size<3)alerts.push('Identificadores repetidos.')
+ if(w&&done.some(v=>v.x.demo))alerts.push('Contiene ejemplos sintéticos. No usar como serie experimental.')
+ $('diagnostic').hidden=!reg||dual
+ $('detail').textContent=reg?'σ₁* = N σ₃* + K en el sistema seleccionado. N = '+fmt(reg.N,6)+' · K = '+fmt(reg.K,4)+' kPa · intersección extrapolada en el plano de Mohr = '+fmt(reg.raw,5)+' kPa · ángulo de la recta = '+fmt(reg.phi,5)+' rad ('+fmt(reg.phi*180/Math.PI,3)+'°) · RMSE = '+fmt(reg.rmse,4)+' kPa. Rango de σ₃* ensayado de '+fmt(Math.min(...done.map(v=>axes(v.f,total,v.data[0].u)[0])))+' a '+fmt(Math.max(...done.map(v=>axes(v.f,total,v.data[0].u)[0])))+' kPa. El ajuste no acredita validez fuera de ese intervalo.':''
+ if(!dual&&reg?.negative)alerts.push('No se adopta cohesión ni ángulo de esta recta. El valor bruto queda en Diagnóstico. No se fuerza el paso por el origen. Revisa las referencias de presión, la comparabilidad y el criterio de rotura.')
+ if(total===1&&!uu&&all){
+ let u0=done.map(v=>v.data[0].u)
+ alerts.push('Tensiones totales de célula. u inicial (kPa) de P1, P2 y P3 = '+u0.map(z=>fmt(z)).join(' / ')+'. La intersección depende del origen de presiones. La vista Efectivas descuenta u en rotura.')
+ }
+ if(corrected&&all)alerts.push('uB por probeta (kPa) · '+sets.map(v=>fmt(v.data[0].u)).join(' / ')+'. Se ha restado una sola vez a σ₁ y σ₃.')
+ $('alerts').textContent=alerts.join('\n')
+ $('batch').disabled=sets.some(v=>v.error);$('report').disabled=!all
+ if(uu&&over===0)$('key').textContent='Círculos en tensiones totales. No se estima u ni se ajustan parámetros efectivos.'
+ if(dual)dualGraph();else if(combined&&over===0)motion(null);else plot('compare',sets.map((v,index)=>({...v,index})),[6,0,3,1,2][$('overlay').selectedIndex],total)
+}
+$('overlay').onchange=$('basis').onchange=series
+$('criterion').onchange=e=>{group.criterion=e.target.selectedIndex;render()}
+$('eps').onchange=e=>{group.eps=+e.target.value;refresh()}
+$('fields').onchange=e=>{let k=e.target.id.slice(2);s[k]=e.target.type==='number'&&e.target.value!==''?+e.target.value:e.target.value;s.pos=0;refresh();if(k==='id')buttons('tabs',group.items.map((x,j)=>'P'+(j+1)+' · '+esc(x.id)),i,'switchI')}
+$('ref').onchange=e=>{s.net=e.target.selectedIndex;if(s.net)s.bp='';render()}
+$('back').onchange=e=>{s.bp=e.target.value===''?'':+e.target.value;refresh()}
+function readings(str,demo=false){s.raw=$('raw').value=str;s.demo=demo;s.pos=0;refresh()}
+$('raw').oninput=e=>readings(e.target.value,s.demo)
+$('clear').onclick=async()=>{let x=s;if((!s.raw||await LAB.confirmar('¿Vaciar las lecturas de esta probeta?','Vaciar'))&&x===s)readings('')}
+$('example').onclick=async()=>{
+ if(s.raw&&!await LAB.confirmar('¿Sustituir las lecturas actuales por un ejemplo sintético?','Sustituir'))return
+ s.net=0;s.initial=s.system=s.sensors=s.split=0;render();let S=[50,100,200][i]
+ readings([header(),...[0,1,3,6,9,12,15].map((e,j)=>[e*10,e,+([0,60,130,195,220,210,190][j]*(uu?1:1+i*.7)).toFixed(3),S+(uu?0:200),...uu?[]:[200+(cd?0:j*4)],...cd?[+(e*.3).toFixed(3)]:[],0,0])].map(a=>a.join(';')).join('\n'),true)
+}
+function download(name,str){LAB.descargar(name,str,name.endsWith('json')?'application/json':undefined)}
+function csv(name,rs){download(m+'_'+name+'.csv','\ufeff'+rs.map(r=>r.map(y=>typeof y==='number'?String(+y.toFixed(9)).replace('.',','):'"'+String(y??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n'))}
+$('template').onclick=()=>download(m+'_plantilla.csv','\ufeff'+header().join(';')+'\r\n')
+$('importer').onclick=()=>$('file').click()
+$('file').onchange=async e=>{let file=e.target.files[0],x=s;e.target.value='';if(!file)return;let t=await file.text();if((!s.raw||await LAB.confirmar('¿Reemplazar las lecturas de esta probeta?','Reemplazar'))&&x===s)readings(t)}
+function exportRows(vs,name,summary=false){
+ let head=['Modalidad','Origen','P','ID','Notas','Criterio','B','Hc_mm','Vc_cm3','Fase','min_fase','dh_mm','F_N','corr_N','corr_kPa','dV_corte_cm3','A_mm2','eps_a_pct','eps_v_fase_pct','mm_min','s3_kPa','u_kPa','q_kPa','s1_kPa',uu?'s3_total':'s3_ef',uu?'s1_total':'s1_ef',uu?'p_total':'p_ef','su_kPa','Avisos','B_min','vel_max_mm_min','consolidacion_min','minimo_consolidacion_min','objetivo_pct','D_inicial_mm','H_inicial_mm','dU_B','dSigma_B','Referencia_entrada','uB_kPa','delta_u_kPa','s3_corr_kPa','s1_corr_kPa','radio_kPa','c_CU_kPa','phi_CU_deg','c_ef_kPa','phi_ef_deg','inicio','u1_entrada_kPa','u2_entrada_kPa','mem_kPa','filtro_kPa','ajuste_ef','estado','criterio_lectura']
+ csv(name,[head,...vs.flatMap(v=>(summary?[v.f]:v.all).map(z=>[m,w?v.x.demo?'Ejemplo':'Entrada':'Simulación',sets.indexOf(v)+1,v.x.id,v.x.soil,$('criterion').selectedOptions[0].text,v.B,v.H,v.V,z.phase,z.time,z.d,z.F,z.cn,z.ck,z.V,z.A,z.e,z.ev,z.rate,z.S,z.u,z.q,z.T,z.s3,z.s1,z.p,!cd&&summary?suFromQ(z.q):null,v.warnings.join(' '),v.x.minB,v.x.maxRate,uu?null:w?v.x.tc:3*v.x.t90,uu?null:v.x.need,group.criterion===2?group.eps:null,v.x.D,v.x.H,uu?null:v.x.du,uu?null:v.x.ds,uu?'UU':w&&v.x.net?'Corregida':'Celula',...(!uu&&z.phase==='Corte'?[v.data[0].u,z.u-v.data[0].u,...translated(z,v.data[0].u)]:[null,null,null,null]),z.q/2,...(summary&&!uu?[2,0].flatMap(b=>{let r=cd&&b===2?null:regression(b);return r&&!r.negative?[r.c,r.phi*180/Math.PI]:[null,null]}):[null,null,null,null]),w?$('initial').options[v.x.initial].text:'Modelo',z.upper,z.lower,z.mem,z.filter,uu?'':group.fixed?'c=0':'libre',!v.f?'Sin rotura':group.criterion===2?'Deformacion':'Pico',v.f&&Math.abs(z.e-v.f.e)<1e-8?'Si':'']))])
+}
+$('save').onclick=()=>exportRows([cur],'P'+(i+1))
+$('batch').onclick=()=>exportRows(sets,'serie')
+$('report').onclick=()=>exportRows(sets,'rotura',true)
+$('backup').onclick=()=>download('Triaxial_35.json',JSON.stringify({version:3,w,m,i,db}))
+function validar(obj){
+ let sample=create()
+ check(obj.version===3&&[0,1].includes(obj.w)&&modes.includes(obj.m)&&[0,1,2].includes(obj.i)&&obj.db.length===2,'Formato incompatible')
+ for(let j of [0,1])for(let M of modes){
+ let g=obj.db[j][M];g.fixed=g.fixed===true;check([0,1,2].includes(g.criterion)&&!(M==='UU'&&g.criterion===1)&&Number.isFinite(g.eps)&&Array.isArray(g.items)&&g.items.length===3,'Serie no válida')
+ for(let x of g.items){for(let [k,n] of Object.entries({initial:4,system:2,sensors:3,split:1})){x[k]??=0;check(Number.isInteger(x[k])&&x[k]>=0&&x[k]<=n,'Configuración incorrecta')}
+ x.bp??=200;x.net??=0;check([0,1].includes(x.net),"Referencia inválida");for(let [key,val] of Object.entries(sample[j][M].items[0]))check(['id','soil','raw'].includes(key)?typeof x[key]==='string':key==='demo'?typeof x[key]==='boolean':x[key]===''||Number.isFinite(x[key]),'Campo inválido '+key)
+ check(Number.isInteger(x.pos)&&x.pos>=0,'Paso inválido')}
+ }
+ return obj
+}
+$('restore').onchange=async e=>{
+ let file=e.target.files[0];e.target.value='';if(!file)return
+ try{let obj=validar(JSON.parse(await file.text()))
+ if(await LAB.confirmar('¿Sustituir el proyecto abierto por el del archivo?','Sustituir')){({db,w,m,i}=obj);saved=null;$('return').hidden=true;render()}
+ }catch(err){LAB.avisar('No se pudo abrir el proyecto. '+err.message)}
+}
+/* Guardado automático en este navegador. Durante una práctica se conserva el proyecto propio */
+const CLAVE='lab-triaxial-v3'
+let reloj
+function guardar(){clearTimeout(reloj);reloj=setTimeout(escribir,400)}
+function escribir(){clearTimeout(reloj);try{localStorage.setItem(CLAVE,JSON.stringify({version:3,...(saved||{w,m,i,db})}))}catch(e){}}
+function recuperar(){try{let t=localStorage.getItem(CLAVE);if(t)({db,w,m,i}=validar(JSON.parse(t)))}catch(e){db=create();w=0;m='CU';i=0}}
+$('reiniciar').onclick=async()=>{if(await LAB.confirmar('Se borran los datos de todas las probetas y vuelven los valores iniciales. Guarda antes el proyecto si quieres conservarlo.','Restablecer')){db=create();i=0;saved=null;$('return').hidden=true;render()}}
+addEventListener('pagehide',escribir)
+function minor(S,u){return S-(u??0)}
+function major(S,q){return S+q}
+function suFromQ(q){return q/2}
+function audit(){
+ let cases=[['UU',24,null,316,null,158],['CU1',750,492,336,258,594],['CU2',1200,695,576,505,1081],['CU3',1800,944,785,856,1641],['CD1',850,800,154,50,204],['CD2',900,800,333,100,433],['CD3',950,800,491,150,641]]
+ let count=0,p=[]
+ $('tests').innerHTML='<tr><th>Tipo</th><th>σ₃</th><th>u</th><th>q</th><th>Publicado</th><th>Calculado</th><th>Control</th></tr>'+cases.map(([id,S,u,q,a,b])=>{
+ let x=minor(S,u),y=u===null?suFromQ(q):major(x,q),ok=y===b&&(a===null||x===a)
+ if(ok)count++;if(u!==null)p.push([x,y])
+ return '<tr>'+[id,S,u??'—',q,a===null?'sᵤ '+b:a+' / '+b,a===null?'sᵤ '+y:x+' / '+y,ok?'Coincide':'Revisar'].map(z=>'<td>'+z+'</td>').join('')+'</tr>'}).join('')
+ let cu=fitPoints(p.slice(0,3)),cdFit=fitPoints(p.slice(3)),q=[64.920070259,119.563252601,228.849617284],check=t=>fitPoints(q.map((v,j)=>{let x=[50,100,200][j]+(t?200:-.35*v);return [x,x+v]})),raw=check(true),eff=check(false)
+ let netfit=(S,Q,U)=>fitPoints(S.map((s,j)=>translated({S:s,T:s+Q[j]},U[j])))
+ let pub=netfit([750,1200,1800],[336,576,785],[300,300,300]),dr=netfit([850,900,950],[154,333,491],[800,800,800]),original=netfit([250,300,400],q,[200,200,200]),mixed=netfit([150,300,550],q,[100,200,350])
+ let ok=Math.abs(pub.c-68.52269748)<1e-6&&Math.abs(pub.phi*180/Math.PI-10.060648)<1e-5&&dr.negative&&Math.abs(dr.raw-cdFit.raw)<1e-8&&Math.abs(original.c-3.55190349)<1e-6&&Math.abs(original.phi*180/Math.PI-20.692359)<1e-5&&Math.abs(mixed.c-original.c)<1e-8&&Math.abs(mixed.phi-original.phi)<1e-8
+ $('audit32').textContent='Corrección 3.2 · '+(ok?'Verificada':'Revisar')+'. CU publicada con uB = 300 kPa, σ₃ corregidas 450 / 900 / 1500 kPa, c / φ = '+result(pub)+'. CD con uB = 800 kPa, intersección bruta '+fmt(dr.raw)+' kPa. Captura corregida con 200 kPa, '+result(original)+'. Control adicional con 100 / 200 / 350 kPa y las mismas presiones efectivas de consolidación, '+result(mixed)+'. UU se mantiene sin traslación.'
+ let pass=ok&&count===7&&Math.abs(cu.c-62.959278)<1e-5&&cdFit.negative&&cdFit.c===null&&Math.abs(cdFit.raw+2.631007)<1e-5&&raw.negative&&Math.abs(raw.raw+71.99132)<1e-5&&Math.abs(eff.c-5)<1e-6&&Math.abs(eff.phi*180/Math.PI-28)<1e-6
+ $('checks').textContent=count+'/7 contrastes de rotura coincidentes · '+(pass?'Controles de regresión superados':'Revisar los cálculos')
+ $('control').textContent='Regresiones independientes de la serie activa. CU publicada, c′ = '+fmt(cu.c)+' kPa y φ′ = '+fmt(cu.phi*180/Math.PI)+'°. CD publicada, intersección bruta = '+fmt(cdFit.raw)+' kPa. Captura en totales, intersección bruta = '+fmt(raw.raw)+' kPa. Captura en efectivas, c′ = '+fmt(eff.c)+' kPa y φ′ = '+fmt(eff.phi*180/Math.PI)+'°.'
+}
+const lab={"uu": [[0, 0, 0.01, 0, 6.344, 0], [0.5, 14, 0.038, 0.005, 6.376, 2], [1, 24, 0.068, 0.005, 6.378, 4], [1.5, 34, 0.095, 0.005, 6.375, 5], [2, 42, 0.123, 0.005, 6.376, 7], [2.5, 51, 0.152, 0.005, 6.377, 8], [3, 58, 0.18, 0.005, 6.376, 9], [3.5, 65, 0.208, 0.005, 6.376, 10], [4, 73, 0.237, 0.005, 6.377, 11], [4.5, 79, 0.266, 0.005, 6.377, 12], [5, 86, 0.295, 0.005, 6.377, 13], [6, 98, 0.352, 0.01, 6.41, 15], [7, 107, 0.41, 0.01, 6.411, 17], [8, 117, 0.47, 0.011, 6.413, 18], [8.5, 122, 0.493, 0.004, 6.37, 19], [9, 125, 0.523, 0.005, 6.378, 20], [9.5, 129, 0.551, 0.005, 6.376, 20], [10, 133, 0.581, 0.005, 6.378, 21], [10.5, 136, 0.61, 0.005, 6.377, 21], [11, 140, 0.638, 0.005, 6.376, 22], [11.5, 143, 0.667, 0.005, 6.377, 22], [12, 145, 0.696, 0.005, 6.377, 23], [12.5, 148, 0.724, 0.005, 6.376, 23], [13, 151, 0.752, 0.005, 6.376, 24], [13.5, 153, 0.782, 0.005, 6.378, 24], [14, 156, 0.81, 0.005, 6.376, 24], [14.5, 158, 0.838, 0.005, 6.376, 25], [15, 160, 0.868, 0.005, 6.378, 25], [15.5, 162, 0.896, 0.005, 6.376, 25], [16, 164, 0.924, 0.005, 6.376, 26], [16.5, 166, 0.952, 0.005, 6.376, 26], [17, 168, 0.98, 0.005, 6.376, 26], [17.5, 170, 1.008, 0.005, 6.376, 27], [18, 171, 1.036, 0.005, 6.376, 27]], "cu": [[0, 0, 2.36, 4.7, 3.56, 3.6, 31.87, 0, 0, 1.12, 1.07, 0.07], [0.015, 0.1, 16.69, 4.7, 3.79, 3.82, 31.9, 0, 0.22, 0.89, 1.59, 0.52], [0.03, 0.2, 27.26, 4.7, 3.99, 3.99, 31.93, 0, 0.43, 0.71, 2.2, 0.85], [0.046, 0.3, 34.61, 4.7, 4.16, 4.12, 31.97, 0, 0.6, 0.56, 2.94, 1.08], [0.062, 0.4, 38.15, 4.7, 4.24, 4.19, 32, 0, 0.68, 0.49, 3.44, 1.19], [0.079, 0.5, 42.55, 4.7, 4.35, 4.27, 32.04, 0, 0.79, 0.38, 4.46, 1.33], [0.099, 0.6, 44.27, 4.7, 4.39, 4.32, 32.08, 0, 0.83, 0.34, 5.04, 1.38], [0.109, 0.7, 45.36, 4.7, 4.42, 4.34, 32.1, 0, 0.86, 0.32, 5.46, 1.41], [0.127, 0.8, 45.45, 4.7, 4.42, 4.34, 32.13, 0, 0.86, 0.32, 5.37, 1.41], [0.137, 0.9, 46.4, 4.7, 4.45, 4.36, 32.16, 0, 0.89, 0.29, 5.94, 1.44], [0.152, 1, 46.67, 4.7, 4.46, 4.37, 32.19, 0, 0.9, 0.28, 6.15, 1.45], [0.31, 2, 49.67, 4.7, 4.53, 4.42, 32.53, 0, 0.97, 0.22, 7.77, 1.52], [0.46, 3, 52.66, 4.7, 4.56, 4.42, 32.86, -0.01, 1, 0.21, 8.7, 1.6], [0.612, 4, 54.66, 4.7, 4.58, 4.43, 33.2, -0.01, 1.02, 0.2, 9.32, 1.64], [0.765, 5, 56.74, 4.7, 4.6, 4.42, 33.55, -0.01, 1.04, 0.19, 9.7, 1.68], [0.917, 6, 58.88, 4.7, 4.61, 4.41, 33.91, -0.01, 1.05, 0.2, 9.76, 1.72], [1.072, 7, 60.65, 4.7, 4.61, 4.39, 34.28, -0.01, 1.05, 0.2, 9.76, 1.76], [1.222, 8, 62.37, 4.7, 4.61, 4.38, 34.64, -0.02, 1.05, 0.2, 9.75, 1.78], [1.377, 9, 63.87, 4.7, 4.6, 4.36, 35.03, -0.02, 1.04, 0.22, 9.02, 1.81], [1.534, 10, 65.14, 4.7, 4.58, 4.33, 35.43, -0.02, 1.02, 0.25, 8.39, 1.82], [1.681, 11, 66.09, 4.7, 4.56, 4.3, 35.81, -0.02, 1, 0.27, 7.74, 1.82], [1.834, 12, 67.22, 4.7, 4.53, 4.27, 36.22, -0.02, 0.97, 0.3, 7.13, 1.83], [1.989, 13, 68.18, 4.7, 4.52, 4.25, 36.64, -0.03, 0.96, 0.32, 6.8, 1.83], [2.144, 14, 69.35, 4.7, 4.5, 4.23, 37.08, -0.03, 0.94, 0.34, 6.41, 1.84], [2.301, 15.1, 70.9, 4.7, 4.49, 4.2, 37.53, -0.03, 0.93, 0.35, 6.29, 1.86]], "urls": ["www.fairfieldtwp.org/media/meetings-and-minutes/20-114-1002.pdf#page=71", "sitesreservoirproject.riptideweb.com/references/REMAINDER/03.0%20Other%20Documents%20Reviewed%20but%20Not%20Cited%20in%20EIR/_Other%20Documents%20Reviewed%20but%20not%20Cited%20-%20for%20Upload/DWR%202002_Sites%20Reservoir%20Feasibility%20Study%2C%20Materials%20Investigation%2C%20Testing%2C%20and%20Evaluation%20Program.pdf#page=200", "registry.mvlwb.ca/Documents/W2007L2-0003/W2007L2-0003%20-%20Diavik%20-%20A21%20Dike%20Design%20Report%20-%20Appendix%20C%20-%20Jan%205_15.pdf#page=193", "nsip-documents.planninginspectorate.gov.uk/published-documents/EN010012-002984-SZC_Bk6_6.14_ESAdd_V3_Ch2_Appx2.13.A_Geo-Environmental_Part%2023%20of%2025.pdf#page=42", "www.segro.com/media/afanhbrg/133-2-appendix-14b-fairhurst-ground-investigation-report-emg2-2-of-2.pdf#page=134"]}
+let saved=null
+const questions={
+'Preparación':['¿Qué medidas necesitas para estimar el volumen inicial?','Diámetro y altura','Presión de célula y tiempo','Se aproxima la probeta a un cilindro de volumen πD²H/4.'],
+'Montaje':['¿Qué separa la membrana?','El fluido de célula y la probeta','El pistón y el sensor de fuerza','Una fuga altera el drenaje y puede invalidar el ensayo.'],
+'Confinamiento':['¿Se deja consolidar una probeta UU?','No, se mantiene sin drenaje','Sí, se abre el drenaje','En UU la carga de célula se aplica sin consolidación previa.'],
+'Saturación':['Si σ₃ y u suben por igual, ¿qué ocurre con σ′₃?','Se conserva','Aumenta','σ′₃ = σ₃ − u. Los incrementos iguales se cancelan.'],
+'Pulso B':['¿Cómo se obtiene B con las válvulas cerradas?','Δu / Δσ₃','u / q','Se usan incrementos medidos durante el mismo pulso.'],
+'Descarga':['¿Qué presión se retira?','El incremento del pulso','Toda la contrapresión','Se recupera el estado previo al control B.'],
+'Consolidación':['¿Qué ocurre al disiparse el exceso de u con σ₃ constante?','Aumenta σ′₃','Disminuye σ′₃','La tensión efectiva aumenta y la probeta puede perder volumen.'],
+UU:['¿A qué equivale el radio en rotura?','sᵤ = qf/2','sᵤ = qf','El desviador es el diámetro del círculo.'],
+CU:['¿Qué se resta a σ₃ de célula para obtener σ′₃ al romper?','La presión de poros final','Solo la contrapresión inicial','Restar solo uB da la referencia total corregida. Falta descontar Δu.'],
+CD:['Si disminuye el volumen durante el corte, ¿qué área se usa?','Volumen actual / altura actual','Volumen inicial / altura actual','Con drenaje puede cambiar el volumen. Usa el balance de agua y el acortamiento.']}
+function lessonQuestion(z){
+ let k=z.phase==='Corte'?m:z.phase
+ if($('quiz').dataset.stage===k)return
+ $('quiz').dataset.stage=k;$('quiz').open=false;$('feedback').textContent=''
+ LAB.pregunta(questions[k],questions[k][0].length)
+}
+$('quiz').ontoggle=()=>{if($('quiz').open)stop()}
+function teach(z,j){
+ lessonQuestion(z)
+ let lines={
+ 'Preparación':'Mide el diámetro y la altura. Con ellos se calcula el área inicial. Anota el estado y la procedencia de la muestra.',
+ 'Montaje':'Centra la probeta, coloca la membrana y comprueba la estanqueidad. Distingue la presión de la célula de la presión del agua en los poros.',
+ 'Confinamiento':'Aplica la presión de célula con el drenaje cerrado. En UU se inicia el corte sin consolidación previa.',
+ 'Saturación':'Aumenta la contrapresión y la presión de célula a la vez. Observa que la diferencia entre ellas permanece en 20 kPa en este modelo.',
+ 'Pulso B':'Cierra las válvulas y aumenta la presión de célula. B = Δu/Δσ₃ = '+fmt(+s.du)+' / '+fmt(+s.ds)+' = '+fmt(cur.B,3)+'. El pulso es una comprobación, no la carga de corte.',
+ 'Descarga':'Retira el pulso antes de consolidar. La presión intersticial regresa al valor de contrapresión.',
+ 'Consolidación':'Abre el drenaje. El agua sale, disminuye el volumen y aumenta la tensión efectiva. Las dimensiones finales son la referencia del corte.',
+ 'Corte':uu?'Acorta la probeta sin permitir el drenaje. Observa cómo aumenta el área. En el punto de rotura sᵤ = qf/2.':cd?'Mantén el drenaje abierto y carga lentamente. Una salida de agua positiva indica contracción. Comprueba el volumen antes de calcular el área.':'Cierra el drenaje y mide u. La tensión efectiva es σ₃ − u. Compara los círculos de la misma probeta y observa cuánto se separan.'}
+ $('teach').innerHTML='<strong>'+z.phase+' · '+(w?'Interpretación':'Simulación')+'</strong>'+lines[z.phase]
+ $('prev').disabled=j===0;$('next').disabled=j===cur.all.length-1
+ let ref=cur.V*1000/cur.H
+ $('math').textContent=z.phase==='Corte'?'1. Área actual = '+fmt(z.vol,3)+' cm³ × 1000 / '+fmt(z.h,3)+' mm = '+fmt(z.A)+' mm² (inicio '+fmt(ref)+').\n2. q = 1000 × ('+fmt(z.F,3)+' − '+fmt(z.cn,3)+') / '+fmt(z.A)+' − '+fmt(z.ck,3)+' = '+fmt(z.q)+' kPa.'+(uu?'\n3. Radio actual = '+fmt(z.q/2)+' kPa.':'\n3. σ′₃ = '+fmt(z.S)+' − '+fmt(z.u)+' = '+fmt(z.s3)+' kPa.')+(z.lower!=null?'\nSensores de entrada · superior '+fmt(z.upper)+' e inferior '+fmt(z.lower)+' kPa.':'')+(z.mem!=null?'\nMembrana '+fmt(z.mem)+' y filtros '+fmt(z.filter)+' kPa.':''):''
+}
+function movePhase(dir){
+ stop();let phases=[...new Set(cur.all.map(z=>z.phase))],n=phases.indexOf(cur.all[s.pos].phase)
+ if(dir===1&&n===phases.length-1){let ix=cur.all.findIndex(z=>z.e>=(cur.f?.e??Infinity)-1e-8);show(ix>s.pos?ix:cur.all.length-1)}
+ else show(Math.max(0,cur.all.findIndex(z=>z.phase===phases[n+dir])))
+}
+$('next').onclick=()=>movePhase(1);$('prev').onclick=()=>movePhase(-1)
+$('tour').onclick=()=>{switchWork(0);show(0);$('banner').scrollIntoView();$('play').click()}
+for(let id of ['system','initial','sensors','split'])$(id).onchange=e=>{s[id]=e.target.selectedIndex;s.pos=0;render()}
+$('method').onchange=e=>{group.fixed=e.target.selectedIndex===1;series();guardar()}
+const cdSets=[[[0, 0, 0, 0, 0, 0, 9.194], [25, 23.568, 0, 0.331, 25.548, 0, 9.225], [50, 33.668, 0, 0.662, 36.375, 0, 9.256], [75, 31.985, 0, 0.994, 34.441, 0, 9.287], [100, 30.301, 0, 1.325, 32.519, 0, 9.318], [125, 33.668, -0.05, 1.656, 36.037, -0.072, 9.343], [150, 42.085, -0.05, 1.987, 44.895, -0.072, 9.374], [175, 143.089, -0.1, 2.318, 152.237, -0.144, 9.399], [200, 225.575, -0.2, 2.65, 239.529, -0.288, 9.417], [225, 291.228, -0.3, 2.981, 308.636, -0.432, 9.436], [250, 348.463, -0.35, 3.312, 368.299, -0.504, 9.461], [275, 393.915, -0.35, 3.643, 414.911, -0.504, 9.494], [300, 434.316, -0.2, 3.974, 454.906, -0.288, 9.547], [325, 466.301, -0.1, 4.306, 486.02, -0.144, 9.594], [350, 491.552, 0, 4.637, 509.83, 0, 9.641], [375, 515.119, 0.1, 4.968, 531.652, 0.144, 9.689], [400, 530.27, 0.3, 5.299, 543.817, 0.432, 9.751], [425, 545.42, 0.4, 5.63, 556.599, 0.576, 9.799], [450, 557.204, 0.6, 5.962, 565.01, 0.865, 9.862], [475, 570.671, 0.8, 6.293, 574.985, 1.153, 9.925], [500, 580.772, 0.95, 6.624, 581.851, 1.369, 9.981], [525, 585.822, 1.2, 6.955, 582.758, 1.729, 10.053], [550, 589.189, 1.3, 7.286, 583.195, 1.873, 10.103], [575, 589.189, 1.5, 7.618, 579.472, 2.161, 10.168], [600, 589.189, 1.7, 7.949, 575.771, 2.449, 10.233], [625, 589.189, 1.9, 8.28, 572.09, 2.738, 10.299], [650, 589.189, 2.1, 8.611, 568.43, 3.026, 10.365], [675, 589.189, 2.2, 8.942, 565.579, 3.17, 10.417], [700, 589.189, 2.45, 9.274, 561.561, 3.53, 10.492], [725, 589.189, 2.6, 9.605, 558.345, 3.746, 10.552], [750, 589.189, 2.8, 9.936, 554.759, 4.034, 10.621], [775, 589.189, 3, 10.267, 551.192, 4.323, 10.689], [800, 589.189, 3.15, 10.598, 548.022, 4.539, 10.751], [825, 589.189, 3.3, 10.929, 544.865, 4.755, 10.813], [850, 589.189, 3.4, 11.261, 542.094, 4.899, 10.869], [875, 589.189, 3.6, 11.592, 538.591, 5.187, 10.939], [900, 589.189, 3.7, 11.923, 535.839, 5.331, 10.996], [925, 580.772, 3.8, 12.254, 525.479, 5.475, 11.052], [950, 577.405, 3.95, 12.585, 519.397, 5.691, 11.117], [975, 572.355, 4, 12.917, 512.554, 5.763, 11.167], [1000, 563.938, 4.2, 13.248, 501.729, 6.052, 11.24]], [[0, 0, 0, 0, 0, 0], [0.02, 0.127, -0.36, 0.12, 16.8, 0.05], [0.04, 0.319, -0.67, 0.22, 42, 0.09], [0.08, 0.529, -1.36, 0.43, 69.6, 0.18], [0.14, 0.692, -2.43, 0.71, 91, 0.33], [0.18, 0.799, -3.17, 0.94, 104.8, 0.43], [0.24, 0.915, -4.01, 1.23, 119.9, 0.54], [0.29, 1.003, -4.82, 1.51, 131.2, 0.65], [0.37, 1.112, -5.58, 1.89, 145, 0.76], [0.45, 1.212, -6.24, 2.33, 157.6, 0.84], [0.59, 1.317, -7.22, 3.05, 170.1, 0.98], [0.72, 1.412, -7.91, 3.67, 181.4, 1.07], [0.79, 1.446, -8.33, 4.06, 185.1, 1.13], [0.91, 1.513, -8.76, 4.67, 192.6, 1.19], [1.03, 1.571, -9.16, 5.27, 198.8, 1.24], [1.19, 1.614, -9.59, 6.12, 202.6, 1.3], [1.32, 1.665, -9.84, 6.76, 207.5, 1.33], [1.48, 1.699, -9.97, 7.58, 210, 1.35], [1.63, 1.733, -10.03, 8.36, 212.4, 1.36], [1.76, 1.746, -10.01, 9.02, 212.4, 1.36], [1.83, 1.774, -9.99, 9.4, 214.9, 1.35], [1.97, 1.787, -9.95, 10.1, 214.8, 1.35]]]
+function cdSample(idx,literal=false){
+ const h=idx===7,H=h?194.9:75.484,V=h?738.77:69.40319,rate=h?2:.19,S=h?200:100
+ const x=create()[1].CD.items[0]
+ Object.assign(x,{H,D:Math.sqrt(4000*V/(Math.PI*H)),id:h?'Hostun · A. Comtet':'Yamuna · G1',soil:(h?'Bardet, fig. 14. Δh en cm deducidos por ε. B publicado 0,99.':'A. Kumar, grupo 1. Δh en divisiones de 0,01 mm. Drenaje a presión de referencia supuesta cero.')+' Tiempos estimados con la velocidad nominal. Sin registro de u durante el corte. D equivalente calculado con Vc y Hc.'})
+ let ref=[],rows=[]
+ for(let a of cdSets[idx-6]){
+ let [d,F,dV,e,q,ev,A]=h?[a[0]*(literal?1:10),a[1]*1000,-a[2],a[3],2*a[4],a[5],null]:[a[0]/100,a[1],-a[2],a[3],a[4],-a[5],a[6]*100]
+ rows.push([d/rate,d,F,S,0,dV,0,0]);ref.push({e,q,ev,A})
+ }
+ x.raw=[['min','dh_mm','F_N','s3_kPa','u_kPa','dV_cm3','corr_N','corr_kPa'],...rows].map(a=>a.join(';')).join('\n')
+ return {x,ref}
+}
+function cdCalculate(idx,literal=false){
+ let state=[w,m,uu,cd,group]
+ try{
+ w=1;m='CD';uu=false;cd=true;group={criterion:0}
+ let {x,ref}=cdSample(idx,literal),trial=calculate(x)
+ return {...trial,ref}
+ }finally{[w,m,uu,cd,group]=state}
+}
+function showCD(idx){
+ const h=idx===7,trial=cdCalculate(idx),{data,ref}=trial
+ let peak=data.reduce((a,b)=>a.q>b.q?a:b),pq=Math.max(...ref.map(z=>z.q)),diff=data.map((z,j)=>z.q-ref[j].q)
+ let absmax=v=>Math.max(...v.map(Math.abs)),err=absmax(diff),strain=absmax(data.map((z,j)=>z.e-ref[j].e)),vol=absmax(data.map((z,j)=>z.ev-ref[j].ev))
+ $('use').hidden=false
+ $('learn').textContent=h?'Hostun · arena suelta, A. Comtet, abril de 1978. Sigue la contracción de la probeta. ¿Por qué aumenta el desviador aunque se reduzca el volumen? Compara el efecto del área corregida y la fuerza aplicada.':'Yamuna · arena depositada en agua, grupo 1. Localiza el cambio de contracción a dilatación. ¿Por qué disminuye q cuando la fuerza se mantiene en 589,189 N?'
+ $('caseSource').innerHTML=h?'<a target="_blank" rel="noopener" href="https://studylib.net/doc/28164696/kupdf.net-bardet-experimental-soil-mechanics">J.-P. Bardet · Experimental Soil Mechanics (1997), cap. 7-7, figs. 13–15</a>. Ejemplo experimental transcrito de la tabla del libro.':'<a target="_blank" rel="noopener" href="https://es.slideshare.net/slideshow/consolidated-drained-triaxial-testpdf/251392663">Abhinav Kumar · Consolidated Drained (CD) Triaxial Test, págs. 5–8</a>. Informe docente de un estudiante del IIT Delhi, sin aval institucional.'
+ $('cdNotes').textContent=(h?'Hc = 194,9 mm, Vc = 738,77 cm³, σ₃ = 200 kPa. La cabecera indica mm, pero el cálculo de εₐ y las cifras de la tabla son coherentes con cm. Ejemplo: 1,97 cm / 19,49 cm = 10,11 %. En la comparación se usa q = 2t. La fuerza se convierte de kN a N.':'Hc = 75,484 mm, Vc = 69,40319 cm³, σ₃ = 100 kPa. Las divisiones se convierten en 0,01 mm según εₐ publicada. Se toma la carga desviadora acumulada del anillo en N, no los incrementos de carga.')+' En ambos casos ΔV de entrada = −ΔV publicada, con contracción positiva. El diámetro equivalente se deduce de Vc y Hc. Se estima el tiempo dividiendo el desplazamiento por '+(h?'2':'0,19')+' mm/min. u = 0 kPa es la referencia drenada adoptada, sin serie piezométrica. Las correcciones instrumentales adicionales se dejan a cero. La reproducción usa siempre la conversión indicada, aunque cambies la gráfica.'
+ $('cdStats').innerHTML=[['Lecturas',data.length],['q máx. publicado',fmt(pq,3)+' kPa'],['q máx. calculado',fmt(peak.q,3)+' kPa'],['Mayor |Δq|',fmt(err,4)+' kPa']].map(([l,v])=>'<article>'+l+'<strong>'+v+'</strong></article>').join('')
+ $('caseResult').textContent='Diferencia máxima de deformación axial '+fmt(strain,4)+' puntos porcentuales y volumétrica '+fmt(vol,4)+' puntos. '+(h?'El máximo está en la penúltima fila. Solo hay una lectura posterior. La aplicación conserva el máximo como observación y deja la rotura sin confirmar.':'El máximo interior se alcanza con '+fmt(peak.d,2)+' mm de acortamiento y εₐ = '+fmt(peak.e,3)+' %. El área difiere como máximo '+fmt(absmax(data.map((z,j)=>z.A-ref[j].A)),4)+' mm² de la publicada.')+' Cada arena corresponde a una única probeta. No deben combinarse para obtener una envolvente.'
+ expCSV=[['Lectura','min_estimados','dh_mm','F_N','dV_compresion_cm3','eps_a_web_pct','eps_a_ficha_pct','eps_v_web_pct','eps_v_ficha_pct','A_web_mm2','A_ficha_mm2','q_web_kPa','q_ficha_kPa','error_q_kPa'],...data.map((z,j)=>[j+1,z.time,z.d,z.F,z.V,z.e,ref[j].e,z.ev,ref[j].ev,z.A,ref[j].A,z.q,ref[j].q,diff[j]])]
+ $('caseTable').innerHTML='<table><thead><tr>'+['N.º','ΔH mm','F N','ΔV cm³','εₐ %','εᵥ %','A mm²','q web','q ficha','Δq kPa'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map((z,j)=>'<tr '+(peak===z?'style="background:var(--suave)"':'')+'><td>'+(j+1)+'</td>'+[z.d,z.F,z.V,z.e,z.ev,z.A,z.q,ref[j].q,diff[j]].map(t=>'<td>'+fmt(t,4)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ $('cdLook').options[3].disabled=!h
+ if(!h&&$('cdLook').selectedIndex===3)$('cdLook').selectedIndex=0
+ let j=$('cdLook').selectedIndex,other=j===3?cdCalculate(idx,true).data:j===2?data.map(z=>({...z,q:z.F*z.h/trial.V})):ref
+ plot('caseGraph',[{data:other,index:0},{data,index:1}],j===1?2:0,false)
+ $('cdLegend').textContent='Verde, cálculo de la web. Ocre, '+['q publicado. Si coinciden, las líneas se superponen.','εᵥ publicada con compresión positiva. Los valores negativos indican dilatación.','Hipótesis de volumen constante. Compara los valores al final del corte.','Lectura literal en mm. Comprueba el cambio de escala respecto a la deformación publicada.'][j]
+ $('cdSolution').textContent=h?'La fuerza aumenta y el área también. El cociente F/A determina q. Si se usan mm literalmente, la última deformación es 1,01 %, frente al 10,1 % publicado. Con cm se recupera el orden de magnitud y el máximo de q.':'La probeta primero pierde volumen y después se dilata. Al crecer V y reducirse H aumenta A = V/H. A fuerza constante disminuye q = F/A, aunque el pistón siga avanzando.'
+}
+$('cdLook').onchange=()=>showCD($('cases').selectedIndex)
+$('cdInput').onclick=()=>{let idx=$('cases').selectedIndex;download((idx===6?'Yamuna':'Hostun')+'_CD.csv','\ufeff'+cdSample(idx).x.raw)}
+$('cdOpen').onclick=()=>{$('lesson').open=true;$('cases').selectedIndex=6;practice();$('lesson').scrollIntoView()}
+
+let expCSV=[]
+function realSample(idx){
+ if(idx>=6)return cdSample(idx).x
+ let x=create()[1][idx?'CU':'UU'].items[0]
+ if(idx)Object.assign(x,{id:'DWR 1419B1',D:63.67,H:152.75,initial:3,system:1,sensors:1,split:1,soil:'Sites · carga original conservada como hipótesis. Tiempo estimado a 0,0762 mm/min. Dos sensores promediados. B publicado 0,96. No hay pulso bruto.'})
+ else Object.assign(x,{id:'Fairfield 18-043',D:2.842*25.4,H:5.534*25.4,system:2,soil:'Arcilla limosa con arena. Altura de la ficha dimensional. Se resta la lectura inicial del comparador, 0,010 in.'})
+ let rows=idx?lab.cu.map(([h,e,F,S,u1,u2,A,c])=>[h*10/.0762,h,F,S,u1,u2,0,-c,0]):lab.uu.map(([t,F,h])=>[t,+(h-.01).toFixed(6),F,5,0,0])
+ x.raw=[idx?['min','dh_cm','F_kgf','s3_kgfcm2','uSup_kgfcm2','uInf_kgfcm2','corr_kgf','mem_kgfcm2','filtro_kgfcm2']:['min','dh_in','F_lbf','s3_psi','corr_lbf','corr_psi'],...rows].map(a=>a.join(';')).join('\n')
+ return x
+}
+function practice(){
+ let k=$('cases').selectedIndex
+ $('caseGraph').innerHTML='';$('use').hidden=k>1
+ $('cdBox').hidden=$('cdExtra').hidden=k<6;$('solution').open=false;$('cdLook').selectedIndex=0
+ if(k>=6)return showCD(k)
+ let sources=[0,1,2,2,3,4],urls=lab.urls
+ $('caseSource').innerHTML='<a href="https://'+esc(urls[sources[k]])+'" target="_blank" rel="noopener">Consultar el informe de laboratorio</a> · Las unidades de tensión del contraste son kPa.'
+ let texts=['Fairfield · ATC 18-043. ¿Por qué cambia el área? Usa el acortamiento acumulado. Se resta la lectura inicial del comparador. Las fichas discrepan sobre la altura. Se usa 5,534 in, coherente con la media y H/D.','Sites Reservoir · DWR 1419B1. Compara la carga conservada con la hipótesis de tara. La fuente registra 2,36 kgf al inicio y no demuestra que sea tara. Tiempo estimado a partir de la velocidad nominal. Se promedian los dos sensores y se invierte el signo de la corrección tabulada.','Diavik A21 · CD 1–3. A partir de σ₃, u y q calcula σ′₃ y σ′₁. ¿Cómo cambia φ′ si impones c′ = 0?','Diavik A21 · CD 4–6. Contrasta los dos ajustes. Se supone u igual a la contrapresión drenada.','Sizewell · IT1_SB_03. Descuenta primero los 300 kPa de contrapresión y después el exceso de u. Compara las dos envolventes.','Fairhurst · 4,50 m. El desviador corregido es el diámetro del círculo. ¿Qué valor tiene el radio?']
+ $('learn').textContent=texts[k]
+ let R,info
+ if(k<2){
+ let backup=[w,m,uu,cd,group],x=realSample(k),trial,tare
+ try{w=1;m=k?'CU':'UU';uu=!k;cd=false;group={criterion:0};trial=calculate(x);if(k)tare=calculate({...x,initial:1})}
+ finally{[w,m,uu,cd,group]=backup}
+ R=[k?['εₐ %','q ficha','q conservada','q con tara','σ′₃ ficha','σ′₃ web']:['min','εₐ %','A ficha mm²','A web mm²','q ficha','q web']]
+ trial.data.forEach((z,n)=>{let r=(k?lab.cu:lab.uu)[n];R.push(k?[z.e,r[11]*98.0665,z.q,tare.data[n].q,r[9]*98.0665,z.s3]:[z.time,z.e,r[4]*645.16,z.A,r[5]*6.894757293,z.q])})
+ let last=R.at(-1)
+ info=k?'Último q de la ficha '+fmt(last[1])+'. Conservando la carga '+fmt(last[2])+'. Como tara '+fmt(last[3])+'.':'Último q publicado '+fmt(last[4])+'. Con área acumulada '+fmt(last[5])+'. Máximo calculado en la penúltima lectura 151,45 kPa. El descenso de 0,05 kPa exige revisar la resolución de la ficha.'
+ info+=' Sin pico interior confirmado. Avanza hasta el final para inspeccionar la última lectura.'
+ plot('caseGraph',[{data:trial.data,index:1},{data:trial.data.map((z,n)=>({...z,q:R[n+1][k?1:4]})),index:0}],0,false)
+ info+=' Verde, web. Ocre, ficha. Las curvas pueden coincidir.'
+ }else{
+ let arr=[[[850,800,154,50,204],[900,800,333,100,433],[950,800,491,150,641]],[[850,800,179,50,229],[900,800,322,100,422],[950,800,531,150,681]],[[750,492,336,258,594],[1200,695,576,505,1081],[1800,944,785,856,1641]],[[24,null,316,158]]][k-2]
+ R=[k===5?['σ₃','q','sᵤ ficha','sᵤ web']:['σ₃','u','q','σ′₃ ficha','σ′₃ web','σ′₁ ficha','σ′₁ web']]
+ let pts=arr.map(([S,u,q,a,b])=>{let x=minor(S,u),y=major(x,q);R.push(k===5?[S,q,a,suFromQ(q)]:[S,u,q,a,x,b,y]);return [x,y]})
+ info=k===5?'sᵤ = '+fmt(suFromQ(316))+' kPa.':(k===4?'Totales CU · '+result(fitPoints(arr.map(([S,u,q])=>[S-300,S-300+q])))+'. ':'')+'Efectivas · '+methods(pts)+'. Los ajustes son cálculos propios.'
+ if(k<4)info+=' No se dispone de las lecturas sincronizadas de fuerza y volumen. El paso por el origen requiere una justificación independiente.'
+ }
+ expCSV=R
+ $('caseTable').innerHTML='<table>'+R.map((row,n)=>'<tr>'+row.map(z=>n?'<td>'+fmt(z,3)+'</td>':'<th>'+z+'</th>').join('')+'</tr>').join('')+'</table>'
+ $('caseResult').textContent=info
+}
+$('cases').onchange=practice
+$('caseCsv').onclick=()=>{let idx=$('cases').selectedIndex;if(idx<6)return csv('practica_'+(idx+1),expCSV)
+download((idx===6?'Yamuna':'Hostun')+'_contraste.csv','\ufeff'+expCSV.map(row=>row.map(v=>typeof v==='number'?fmt(v,7):v??'').join(';')).join('\r\n'))}
+$('use').onclick=()=>{
+ if(!saved)saved={w,m,i,db}
+ let k=$('cases').selectedIndex;db=create();w=1;m=k>=6?'CD':k?'CU':'UU';i=0;db[1][m].items[0]=realSample(k)
+ $('return').hidden=false;$('lesson').open=false;render();$('chart').selectedIndex=k?0:6;show(0);$('banner').scrollIntoView()
+}
+$('return').onclick=()=>{if(!saved)return;({w,m,i,db}=saved);saved=null;$('return').hidden=true;render()}
+
+LAB.navegar('triaxial');recuperar()
+function enlace(){let M=location.hash.slice(1).toUpperCase();if(modes.includes(M)){w=0;m=M;return true}} // triaxial.html#uu, #cu o #cd
+enlace();render();audit();practice()
+addEventListener('hashchange',()=>{if(enlace())render()})
+</script></body></html>
