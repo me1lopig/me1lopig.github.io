@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corte directo</title>
+<meta name="description" content="Simulador didáctico del ensayo de corte directo consolidado y drenado: consolidación, velocidad máxima, curvas, dilatancia y obtención de c′ y φ′.">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+#lesson{min-height:80px}#speed{width:auto}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;align-items:end}
+#velocidad p{margin:3px 0}
+#probetas{margin-bottom:6px}
+#legend i{display:inline-block;width:22px;border-top:3px solid;margin-right:6px;vertical-align:middle}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav><h1>Corte directo</h1><p>Ensayo consolidado y drenado (CD) en caja. Tres probetas y tensiones efectivas</p><div class="cinta"><div id="mode"></div></div></div></header>
+<div class="wrap">
+<section id="controls"><div id="modes" class="fases"></div><div id="lesson" class="nota" aria-live="polite"></div>
+<div id="line"><span id="status"></span><span id="counter"></span></div>
+<input id="range" type="range" min="0" value="0" aria-label="Avance del ensayo">
+<div class="mando"><button class="on" id="play">Iniciar</button><button id="advance">Siguiente fase</button><button id="restart">Volver al inicio</button>
+<select id="speed" aria-label="Ritmo de reproducción"><option value=".5">Ritmo × 0,5</option><option value="1" selected>Ritmo × 1</option><option value="2">Ritmo × 2</option></select>
+<button onclick="$('form').scrollIntoView()">Configurar ensayo</button></div></section>
+<div id="warn" role="alert"></div>
+<main><div id="form">
+<section><h2>Caja y cargas</h2>
+<div class="two"><label>Lado L (mm)<input id="L" type="number" min="50" max="300" step="any"></label><label>Altura H₀ (mm)<input id="H" type="number" min="20" max="120" step="any"></label></div>
+<p class="sub">Tensión normal de cada probeta, σ′ (kPa)</p>
+<div class="tres"><label>P1<input id="s1" type="number" min="5" max="2000" step="any"></label><label>P2<input id="s2" type="number" min="5" max="2000" step="any"></label><label>P3<input id="s3" type="number" min="5" max="2000" step="any"></label></div>
+<label>Área para calcular σ′ y τ<select id="area"><option>Inicial, A₀ = L²</option><option>Corregida, A = L·(L − δₕ)</option></select></label></section>
+<section><h2>Comportamiento del suelo</h2>
+<label data-de="arcilla">c′ (kPa)<input id="c" type="number" min="0" max="200" step="any"></label>
+<label><span id="philabel">φ′ de pico</span> (°)<input id="phi" type="number" min="5" max="55" step="any"></label>
+<label data-de="densa arcilla">φ′cv a volumen constante (°)<input id="phicv" type="number" min="5" max="45" step="any"></label>
+<label data-de="arcilla">φ′ᵣ residual (°)<input id="phir" type="number" min="3" max="45" step="any"></label>
+<label><span id="dplabel">Desplazamiento en el pico</span> (mm)<input id="dp" type="number" min="0.2" max="20" step="any"></label>
+<label>Módulo edométrico (MPa)<input id="E" type="number" min="0.5" max="500" step="any"></label></section>
+<section><h2>Corte</h2>
+<label>Desplazamiento final (mm)<input id="dfin" type="number" min="1" max="60" step="any"></label>
+<label data-de="arcilla">t₁₀₀ de la consolidación (min)<input id="t100" type="number" min="0.1" max="5000" step="any"></label>
+<label>Velocidad de corte (mm/min)<input id="v" type="number" min="0.00001" max="10" step="any"></label>
+<div id="velocidad" class="nota derivado"></div>
+<button onclick="$('controls').scrollIntoView()">Volver a la caja</button></section></div>
+<div id="experiment"><section><div class="benchTitle"><h2>Caja de corte</h2><span id="carga"></span></div>
+<div id="probetas"></div>
+<div class="bench"><div><svg id="cell" viewBox="0 0 300 310" role="img" aria-label="Esquema de la caja de corte y la probeta"></svg><p id="sampleText"></p></div><div id="meters"></div></div><p id="alerta" class="aviso"></p><div id="math" class="calculo"></div></section>
+<section><h2>Resultados durante el ensayo</h2><div id="graphTabs"></div><svg id="plot" class="plot" viewBox="0 0 600 322" role="img" aria-label="Gráfica de resultados"></svg><div id="legend"></div><p id="guide"></p></section>
+<section id="results"><h2>Interpretación de la rotura</h2><div id="interpret"></div><button id="jump" class="on">Ir a la rotura</button><button id="download">Lecturas CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section id="quiz"><h2>Comprueba lo aprendido</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+<details id="records"><summary>Tabla de lecturas de la probeta activa</summary><div id="log" class="scroll"></div></details>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p>La carga normal N se mantiene constante. σ′ = 1000·N/A y τ = 1000·T/A, con fuerzas en N, áreas en mm² y tensiones en kPa. El corte se supone drenado, así que la presión de poros es nula y las tensiones son efectivas.</p>
+<p>La resistencia de pico es τ = c′ + σ′·tan φ′. En los suelos con pico, τ sube como 2x − x², con x = δₕ/δpico, y después baja de forma gradual hacia σ′·tan φ′cv en la arena densa y σ′·tan φ′ᵣ en la arcilla. La arena suelta sube de forma exponencial hasta su resistencia en el desplazamiento final.</p>
+<p>El cambio de volumen sale de la regla de Taylor, dδᵥ/dδₕ = τ/σ′ − tan φ′cv. Antes del pico se aplica solo a la parte plástica del desplazamiento, que se toma proporcional a la resistencia movilizada. El descenso de φ′cv a φ′ᵣ, por orientación de las partículas, no cambia el volumen.</p>
+<p>La consolidación sigue la teoría de Terzaghi y el asiento es σ′·H₀/E. En arenas es casi instantánea y se dibuja solo para completar la secuencia. El círculo de Mohr se traza únicamente en rotura, porque antes no se conocen las tensiones principales.</p>
+<p>No se simulan los ciclos de ida y vuelta para llegar al residual, el rozamiento de la caja ni el reparto no uniforme de tensiones. Las curvas son didácticas, no leyes calibradas.</p></details>
+<details><summary>Referencias y alcance</summary>
+<p><a href="https://www.une.org/encuentra-tu-norma/busca-tu-norma/norma?c=N0062509" target="_blank" rel="noopener">UNE-EN ISO 17892-10:2019, ensayos de corte directo</a>. La norma vigente recoge el ensayo consolidado y drenado, en caja o en corte anular. Este simulador representa el de caja, con sus dimensiones mínimas: 50 mm de lado, 20 mm de altura y relación entre ambos de 2,5 o más.</p>
+<p>El tiempo mínimo hasta la rotura, t<sub>f</sub> = 12,7·t₁₀₀, y la velocidad máxima, v = s<sub>f</sub>/t<sub>f</sub>, se toman de <a href="https://ace.il.pw.edu.pl/pdf-166620-111357?filename=111357.pdf" target="_blank" rel="noopener">un artículo de la Universidad Tecnológica de Varsovia</a> que cita la norma. No se ha consultado el texto íntegro de esta. Teoría en el <a href="https://me1lopig.github.io/MS/tema7.html" target="_blank" rel="noopener">tema 7 de Mecánica de Suelos</a>.</p></details>
+<p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
+<script src="assets/lab.js"></script><script src="assets/corte.js"></script>
+<script>
+const $=id=>document.getElementById(id),{fmt,caja,ejes}=LAB,{SUELOS,grado,velocidad,ajuste,mohr,ensayo}=CORTE
+const claves=Object.keys(SUELOS),colores=['var(--p1)','var(--p2)','var(--p3)']
+const graphs=['τ – δₕ','δᵥ – δₕ','Recta τ – σ′','Círculo de Mohr','Consolidación'],phases=['Preparación','Montaje','Consolidación','Corte','Rotura','Resultados']
+const CONS=20,PRE=60 // pasos de animación: 20 previos, 40 de consolidación y después el corte
+let mode=2,chart=0,activa=0,t=0,raf=0,corriendo=false,p,E,recta,final,lim,starts=[],nf=0,valid=false,prev=-1
+
+function value(id){let a=$(id),mal=!a.value||!a.validity.valid;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+a.closest('label').textContent.trim()+' · intervalo '+a.min.replace('.',',')+' a '+a.max+'.');return +a.value}
+function falla(id,txt){$(id).setAttribute('aria-invalid',true);throw Error(txt)}
+function compute(){
+ stop();valid=false;prev=-1;t=0;$('warn').textContent=''
+ let suelo=claves[mode],arcilla=suelo==='arcilla',suelta=suelo==='suelta'
+ document.querySelectorAll('[data-de]').forEach(l=>l.hidden=!l.dataset.de.split(' ').includes(suelo))
+ $('philabel').textContent=suelta?'φ′':'φ′ de pico';$('dplabel').textContent=suelta?'Desplazamiento al 95 % de la resistencia':'Desplazamiento en el pico'
+ try{
+  let q={suelo,L:value('L'),H:value('H'),cargas:['s1','s2','s3'].map(value),corregir:$('area').selectedIndex===1,c:arcilla?value('c'):0,phi:value('phi'),dp:value('dp'),E:value('E'),dfin:value('dfin'),v:value('v'),t100:arcilla?value('t100'):.1}
+  q.phicv=suelta?q.phi:value('phicv');q.phir=arcilla?value('phir'):q.phicv
+  if(q.L/q.H<2.5)falla('H','La relación L/H₀ debe ser 2,5 como mínimo. Ahora es '+fmt(q.L/q.H)+'.')
+  if(!(q.cargas[0]<q.cargas[1]&&q.cargas[1]<q.cargas[2]))falla('s2','Ordena las tres tensiones normales de menor a mayor, sin repetirlas.')
+  if(q.phicv>q.phi)falla('phicv','φ′cv no puede superar a φ′ de pico.')
+  if(q.phir>q.phicv)falla('phir','φ′ᵣ no puede superar a φ′cv.')
+  if(q.dfin<=q.dp)falla('dfin','El desplazamiento final debe superar los '+fmt(q.dp)+' mm del campo anterior.')
+  if(q.dfin>q.L*.25)falla('dfin','El desplazamiento final no debe pasar del 25 % del lado, '+fmt(q.L*.25)+' mm.')
+  if(q.cargas[2]/q.E/1000>.3)falla('E','El asiento superaría el 30 % de la altura. Aumenta el módulo edométrico.')
+  p=q;E=ensayo(p);nf=E[0].filas.length
+  recta=ajuste(E.map(e=>[e.filas[e.rot].s,e.filas[e.rot].t]));final=ajuste(E.map(e=>[e.filas.at(-1).s,e.filas.at(-1).t]))
+  lim=arcilla?velocidad(p.t100,p.dp):null
+  starts=[0,10,CONS,PRE,PRE+Math.max(...E.map(e=>e.rot)),PRE+nf]
+  $('velocidad').innerHTML=lim?'<p>Tiempo mínimo hasta la rotura<br>t<sub>f</sub> = 12,7 × '+fmt(p.t100,1)+' = '+tiempo(lim.tf)+'</p><p>Velocidad máxima<br>v = '+fmt(p.dp)+' / '+fmt(lim.tf,1)+'</p><strong>'+fmt(lim.vmax,4)+' mm/min</strong>':'<p>En una arena limpia el agua sale casi al instante. El cálculo con t₁₀₀ es para suelos finos saturados y aquí no limita la velocidad.</p>'
+  $('alerta').textContent=lim&&p.v>lim.vmax*1.0001?'Velocidad excesiva: '+fmt(p.v,4)+' frente a un máximo de '+fmt(lim.vmax,4)+' mm/min. En un ensayo real quedaría presión de poros en la probeta y el corte no sería drenado. Las curvas de esta página suponen siempre drenaje completo.':''
+  valid=true
+ }catch(e){$('warn').textContent=e.message}
+ document.body.classList.toggle('sin-datos',!valid)
+ for(let id of ['experiment','modes'])$(id).inert=!valid
+ for(let id of ['play','advance','range','restart'])$(id).disabled=!valid
+ $('range').max=PRE+nf
+ if(valid)draw()
+}
+function tiempo(m){return m>=120?fmt(m/60,1)+' h':fmt(m,m<10?2:1)+' min'}
+
+function buttons(id,a,k,fn){$(id).innerHTML=a.map((v,j)=>'<button class="'+(k===j?'on':'')+'" aria-pressed="'+(k===j)+'" onclick="'+fn+'('+j+')">'+v+'</button>').join('')}
+function table(cols,data){return '<table><thead><tr>'+cols.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function phaseIndex(j){return starts.filter(a=>j>=a).length-1}
+function nfila(){return Math.min(nf-1,Math.max(0,t-PRE))}
+function tcons(j=t){return 3*p.t100*(Math.min(PRE,Math.max(CONS,j))-CONS)**2/(PRE-CONS)**2} // avance uniforme en √t
+function draw(){
+ if(!valid)return
+ let k=phaseIndex(t),e=E[activa],x=e.filas[nfila()],cons=t<PRE,U=t<CONS?0:cons?grado(tcons(),p.t100):1,dv=cons?-e.asiento*U:x.dv,h=cons?p.H-e.asiento*U:x.h,cargada=t>=CONS,sinpico=!E.some(e=>e.pico)
+ $('range').value=t
+ if(prev!==k){
+  prev=k;buttons('modes',phases,k,'jumpPhase');LAB.centrar('modes')
+  LAB.pregunta([['¿Cuántas probetas hacen falta para obtener c′ y φ′ con garantías?','Tres o más, con cargas distintas','Una, cargada hasta la rotura','Con dos puntos la recta siempre ajusta y no se detecta un ensayo defectuoso.'],['¿Para qué sirven las piedras porosas?','Dejan salir el agua','Miden la presión de poros','La caja drena por arriba y por abajo, pero no mide la presión de poros.'],['¿Qué dato de la consolidación fija la velocidad de corte?','El tiempo t₁₀₀','El asiento final','El tiempo mínimo hasta la rotura es 12,7·t₁₀₀. Cuanto más tarda en drenar, más despacio hay que cortar.'],['¿Por qué se corta despacio?','Para que el agua no acumule presión','Para que la caja no se caliente','Si la presión de poros es nula, las tensiones medidas son efectivas.'],['¿Por qué dilata una arena densa al cortarla?','Los granos montan unos sobre otros','El agua hincha los granos','Ese trabajo contra la carga normal explica la resistencia extra del pico.'],['¿Cuál es un inconveniente de este ensayo?','El plano de rotura está impuesto','No permite medir φ′','La rotura va por la unión de las dos mitades, que no tiene por qué ser el plano más débil.']][k],k,stop)
+  let tips=['Elige el suelo en la cabecera. Mide el lado y la altura y prepara tres probetas iguales.','Coloca la probeta entre piedras porosas, con las dos mitades de la caja sujetas, y llena la cubeta de agua.','Aplica la carga normal con el drenaje abierto y registra el asiento. '+(lim?'De esta curva sale t₁₀₀ y, con él, la velocidad máxima.':'En arena termina casi al instante.'),'Separa ligeramente las dos mitades y desplaza la inferior a velocidad constante. Mide T, δₕ y δᵥ.',sinpico?'No aparece un pico. La resistencia se toma en el desplazamiento final, fijado de antemano.':'Se alcanza la τ máxima. Compara la recta de rotura y el círculo de Mohr.',p.suelo==='arcilla'?'τ sigue por encima de la residual. Con '+fmt(p.dfin,1)+' mm de recorrido no basta para orientar las partículas.':p.suelo==='densa'?'Pasado el pico, la arena tiende a la resistencia a volumen constante y deja de dilatar.':'La arena suelta ha contraído durante todo el corte.']
+  $('lesson').innerHTML='<strong>'+phases[k]+'</strong>'+tips[k]
+ }
+ $('status').textContent=phases[k]+' · '+(k+1)+'/6';$('counter').textContent=cons?(cargada&&lim?'Consolidación · '+tiempo(tcons()):cargada?'Consolidación':''):'Corte · '+tiempo(x.min)
+ $('advance').disabled=k===5
+ buttons('probetas',p.cargas.map((s,j)=>'P'+(j+1)+' · '+fmt(s,s%1?1:0)+' kPa'),activa,'elegir')
+ $('carga').textContent='N = '+fmt(e.N,1)+' N'
+ $('cell').innerHTML=caja({L:p.L,H:p.H,h,d:x.d*(cons?0:1),montada:k>0,N:cargada,corte:t>PRE,rota:t>=starts[4],cota:k===0?'L/H₀ = '+fmt(p.L/p.H):''})
+ $('sampleText').textContent=k===0?'Probeta de planta cuadrada':cons?'Las dos mitades sujetas':'Mitad inferior en movimiento. Escala vertical ampliada'
+ $('meters').innerHTML=[['σ′ · kPa',cargada?(cons?p.cargas[activa]*U:x.s):0],['τ · kPa',x.t*(cons?0:1)],['δₕ · mm',x.d*(cons?0:1)],['δᵥ · mm',dv],['T · N',x.T*(cons?0:1)],['Altura · mm',h]].map(([l,v])=>'<article>'+l+'<strong>'+fmt(v).replace('-','−')+'</strong></article>').join('')
+ $('math').innerHTML=!cargada?'<p>A₀ = '+fmt(p.L,1)+'² = '+fmt(p.L**2,1)+' mm²</p><p>N = σ′ · A₀ / 1000 = '+fmt(e.N,1)+' N</p>':cons?'<p>Asiento final = σ′ · H₀ / E = '+fmt(p.cargas[activa],0)+' × '+fmt(p.H,1)+' / '+fmt(p.E*1000,0)+' = '+fmt(e.asiento,3)+' mm</p><p>Grado de consolidación = '+fmt(U*100,1)+' %</p>':'<p>A = '+(p.corregir?fmt(p.L,1)+' × ('+fmt(p.L,1)+' − '+fmt(x.d)+')':'L²')+' = '+fmt(x.A,1)+' mm²</p><p>σ′ = 1000 × '+fmt(x.N,1)+' / '+fmt(x.A,1)+' = '+fmt(x.s)+' kPa</p><p>τ = 1000 × '+fmt(x.T)+' / '+fmt(x.A,1)+' = '+fmt(x.t)+' kPa</p>'
+ plot()
+ let g=v=>fmt(v,1),fila=(e,j)=>{let r=e.filas[e.rot],u=e.filas.at(-1);return ['P'+(j+1),fmt(r.s),fmt(r.t),fmt(r.d),fmt(r.dv).replace('-','−'),fmt(u.t)]}
+ $('interpret').innerHTML=k<4?'<p class=sub>Avanza hasta la rotura para ver la resistencia y los parámetros c′ y φ′.</p>':'<div class=scroll>'+table(['Probeta','σ′ (kPa)','τ rotura','δₕ (mm)','δᵥ (mm)','τ final'],E.map(fila))+'</div><div class=nota><strong>c′ = '+g(recta.c)+' kPa y φ′ = '+g(recta.phi)+'°</strong>'+(sinpico?'Resistencia en el desplazamiento final, sin pico.':'Resistencia de pico, con la recta que mejor ajusta los tres puntos.')+(recta.forzada?' La recta libre daba una cohesión negativa y se ha repetido con c′ = 0.':'')+(sinpico?'':'<p>Al terminar, con δₕ = '+g(p.dfin)+' mm, la recta baja a c′ = '+g(final.c)+' kPa y φ′ = '+g(final.phi)+'°.'+(p.suelo==='arcilla'?' El residual es φ′ᵣ = '+g(p.phir)+'°: para medirlo hacen falta más ciclos o un corte anular.':'')+'</p>')+'</div>'
+ if($('records').open)log()
+}
+function plot(){
+ let n=nfila(),rota=t>=starts[4],fin=t>=starts[5],svg='',px,py,ley=E.map((e,j)=>'<span style="color:'+colores[j]+'"><i></i>P'+(j+1)+' · '+fmt(p.cargas[j],0)+' kPa</span>').join('')
+ let poli=(pts,j,extra='')=>'<polyline fill="none" points="'+pts.map(([a,b])=>[px(a),py(b)]).join(' ')+'" stroke="'+colores[j]+'" stroke-width="'+(j===activa?4:2.2)+'" '+extra+'/>'
+ let punto=(a,b,j,r=4)=>'<circle cx="'+px(a)+'" cy="'+py(b)+'" r="'+r+'" fill="'+colores[j]+'" stroke="#fff"/>'
+ let eje=o=>({svg,px,py}=ejes(o)),linea=(r,X,Y,extra='')=>{let f=Math.min(X,(Y-r.c)/r.m);return '<path d="M'+px(0)+' '+py(r.c)+'L'+px(f)+' '+py(r.c+r.m*f)+'" stroke="var(--tinta)" stroke-width="2.4" '+extra+'/>'}
+ let guia=''
+ if(chart===0||chart===1){
+  let k=chart?'dv':'t',v=E.flatMap(e=>e.filas.map(f=>f[k])),mx=Math.max(...v),mn=Math.min(0,...v),r=(mx-mn)*.08
+  eje({X:p.dfin,Y:chart?Math.max(mx+r,.02):mx*1.1,y0:chart?mn-r:0,x:'δₕ (mm)',y:chart?'δᵥ (mm), positivo si dilata':'τ (kPa)'})
+  E.forEach((e,j)=>{let pts=e.filas.slice(0,n+1).map(f=>[f.d,f[k]]);svg+=poli(pts,j)+punto(...pts.at(-1),j);if(rota&&!chart)svg+=punto(e.filas[e.rot].d,e.filas[e.rot].t,j,6)})
+  guia=chart?'Se mide desde el final de la consolidación. Con la regla de Taylor, la probeta contrae mientras τ/σ′ es menor que tan φ′cv y dilata cuando lo supera.'+(p.suelo==='arcilla'?' Con menos carga dilata más.':' En este modelo de arena las tres curvas coinciden. En una real, la dilatancia baja al aumentar σ′.'):p.suelo==='suelta'?'Sin pico: τ crece hasta estabilizarse.':'El punto grande marca el pico de cada probeta.'
+  if(t<PRE)guia='La curva empieza en la fase de corte.'
+ }else if(chart===2){
+  let X=Math.max(...E.map(e=>Math.max(...e.filas.map(f=>f.s))))*1.12,Y=Math.max(...E.map(e=>e.filas[e.rot].t),recta.c+recta.m*X)*1.05
+  eje({X,Y,x:'σ′ (kPa)',y:'τ (kPa)'})
+  if(rota)svg+=linea(recta,X,Y);if(fin&&E.some(e=>e.pico))svg+=linea(final,X,Y,'stroke-dasharray="8 5"')
+  E.forEach((e,j)=>{let f=t<PRE?[[e.filas[0].s,0]]:e.filas.slice(0,n+1).map(f=>[f.s,f.t]);svg+=poli(f,j,'opacity=".55"')+punto(...f.at(-1),j,rota?4:5);if(rota)svg+=punto(e.filas[e.rot].s,e.filas[e.rot].t,j,7)})
+  if(rota)ley+='<span><i></i>Recta de rotura</span>';if(fin&&E.some(e=>e.pico))ley+='<span><i style="border-style:dashed"></i>Al final del corte</span>'
+  guia=rota?'La ordenada en el origen es c′ y la pendiente, tan φ′.':'Cada probeta sube desde su σ′. La recta aparece al romper las tres.'
+ }else if(chart===3){
+  let cs=E.map(e=>{let f=e.filas[e.rot];return {...mohr(f.s,f.t,recta.phi),s:f.s,t:f.t}}),X=Math.max(...cs.map(c=>c.s1))*1.05,Y=X/2
+  eje({X,Y,x:'σ′ (kPa)',y:'τ (kPa)'})
+  if(rota){svg+=linea(recta,X,Y);cs.forEach((c,j)=>{let R=c.R*496/X;svg+='<path d="M'+px(c.s3)+' 272a'+R+' '+R+' 0 0 1 '+2*R+' 0" fill="none" stroke="'+colores[j]+'" stroke-width="'+(j===activa?4:2.2)+'"/>'+punto(c.s,c.t,j,6)})
+   let c=cs[activa];guia='P'+(activa+1)+' · σ′₁ = '+fmt(c.s1,1)+' kPa y σ′₃ = '+fmt(c.s3,1)+' kPa. El punto de tangencia es el plano horizontal de rotura, y por eso σ′₁ no es vertical: las direcciones principales han girado.'}
+  else guia='Antes de la rotura solo se conocen las tensiones en el plano horizontal, y con ellas no se puede dibujar el círculo. Avanza hasta la rotura.'
+ }else{
+  let mx=E[2].asiento,X=Math.sqrt(3*p.t100),T=t<CONS?0:tcons()
+  eje({X,Y:mx*.04,y0:-mx*1.1,x:'√t (√min)',y:'δᵥ (mm), asiento negativo'})
+  E.forEach((e,j)=>{let pts=Array.from({length:61},(_,i)=>i/60*Math.sqrt(T)).map(r=>[r,-e.asiento*grado(r*r,p.t100)]);svg+=poli(pts,j)+punto(...pts.at(-1),j)})
+  if(t>=PRE&&lim){let r=Math.sqrt(p.t100),a=E[activa].asiento;svg+='<path d="M'+px(0)+' '+py(0)+'L'+px(r)+' '+py(-a)+'H570" stroke="var(--tinta)" stroke-width="1.8" fill="none" stroke-dasharray="6 4"/><path d="M'+px(r)+' '+py(-a)+'V24" stroke="var(--tinta)" stroke-dasharray="2 4"/><text x="'+(px(r)+6)+'" y="46">√t₁₀₀ = '+fmt(r)+'</text>'}
+  guia=lim?'La tangente inicial corta a la horizontal del asiento final en √t₁₀₀. Con t₁₀₀ = '+fmt(p.t100,1)+' min, la velocidad máxima es '+fmt(lim.vmax,4)+' mm/min.':'En arena la consolidación es casi instantánea. La escala de tiempo es solo ilustrativa.'
+ }
+ $('plot').innerHTML=svg;$('legend').innerHTML=ley;$('guide').textContent=guia
+}
+
+/* Mandos */
+function stop(){corriendo=false;cancelAnimationFrame(raf);$('play').textContent=valid&&t===PRE+nf?'Repetir':t?'Continuar':'Iniciar'}
+function go(j){t=Math.max(0,Math.min(PRE+nf,j));stop();draw()}
+function jumpPhase(k){go(starts[k]);if(k===2)graph(4);if(k===3&&chart>2)graph(0);if(k===4)graph(2)}
+function graph(n){chart=n;buttons('graphTabs',graphs,n,'graph');if(valid)plot()}
+function elegir(n){activa=n;if(valid)draw()}
+function change(n){mode=n;let s=SUELOS[claves[n]];for(let k of ['c','phi','phicv','phir','dp','E','t100','v'])$(k).value=s[k];buttons('mode',claves.map(k=>SUELOS[k].nombre.replace('sobrec','sobre&shy;c')),n,'change');compute()}
+$('play').onclick=()=>{
+ if(corriendo)return stop()
+ if(t===PRE+nf)go(0)
+ corriendo=true;$('play').textContent='Pausa'
+ let pos=t,antes=0,espera=0
+ raf=requestAnimationFrame(function tick(ms){
+  if(!corriendo)return
+  let dt=antes?Math.min((ms-antes)/1000,.1):0;antes=ms
+  if(espera>0)espera-=dt
+  else{
+   pos+=dt*$('speed').value*(pos<CONS?6:pos<PRE?10:22)
+   let j=Math.min(PRE+nf,Math.floor(pos)),corte=[CONS,PRE,starts[4]].find(c=>t<c&&j>=c)
+   if(corte!=null){j=pos=corte;espera=corte===starts[4]?2:1.2;let g=corte===CONS?4:corte===PRE?0:chart;t=j;if(g!==chart)graph(g);draw()}
+   else if(j!==t){t=j;draw()}
+   if(t===PRE+nf)return stop()
+  }
+  raf=requestAnimationFrame(tick)})
+}
+$('form').oninput=compute
+$('range').oninput=e=>go(+e.target.value)
+$('restart').onclick=()=>go(0)
+$('advance').onclick=()=>jumpPhase(Math.min(5,phaseIndex(t)+1))
+$('jump').onclick=()=>jumpPhase(4)
+const lecturas=e=>t<PRE?[]:e.filas.slice(0,nfila()+1)
+function log(){$('log').innerHTML=t<PRE?'<p class=sub>Las lecturas empiezan en la fase de corte.</p>':table(['Tiempo (min)','δₕ (mm)','δᵥ (mm)','T (N)','Área (mm²)','σ′ (kPa)','τ (kPa)'],lecturas(E[activa]).reverse().map(f=>[f.min,f.d,f.dv,f.T,f.A,f.s,f.t].map(v=>fmt(v,3))))}
+$('records').ontoggle=()=>{if(valid&&$('records').open)log()}
+$('download').onclick=()=>{
+ let f=[['tipo','simulación didáctica, corte directo CD en caja'],['suelo',SUELOS[p.suelo].nombre],['lado_mm',p.L],['altura_mm',p.H],['area',p.corregir?'corregida':'inicial'],['c_kPa',p.c],['phi_pico_deg',p.phi],['phi_cv_deg',p.phicv],['phi_r_deg',p.phir],['velocidad_mm_min',p.v],['velocidad_maxima_mm_min',lim?lim.vmax:'no procede'],['c_ajuste_kPa',t>=starts[4]?recta.c:'pendiente'],['phi_ajuste_deg',t>=starts[4]?recta.phi:'pendiente'],[],['probeta','tiempo_min','dh_mm','dv_mm','N_N','T_N','area_mm2','sigma_kPa','tau_kPa'],...E.flatMap((e,j)=>lecturas(e).map(x=>['P'+(j+1),x.min,x.d,x.dv,x.N,x.T,x.A,x.s,x.t]))]
+ LAB.descargar('lecturas_corte_directo.csv','\ufeff'+f.map(r=>r.map(v=>typeof v==='number'?fmt(v,5):v).join(';')).join('\r\n'))
+}
+for(let [k,v] of Object.entries({L:60,H:20,s1:100,s2:200,s3:300,dfin:10}))$(k).value=v
+LAB.navegar('corte');change(2);graph(0)
+</script></body></html>

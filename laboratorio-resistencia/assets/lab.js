@@ -20,11 +20,18 @@ const ENSAYOS = [
     simulador: 'Compara la probeta confinada con la misma sin confinar'
   }, {
     id: 'triaxial', href: 'triaxial.html', nombre: 'Triaxial UU, CU y CD', menu: 'Triaxial',
-    resumen: 'Tres probetas a presiones distintas, con o sin consolidación y drenaje. Es el que separa cohesión y rozamiento.',
+    resumen: 'Tres probetas a presiones distintas, con o sin consolidación y drenaje. Es el más completo: controla el drenaje y separa cohesión y rozamiento.',
     obtienes: 'c′ y φ′ en CU y CD, sᵤ en UU',
     lateral: 'Tres, una por probeta', drenaje: 'UU cerrado. CU consolida y cierra. CD abierto',
     probetas: '3', poros: 'Se mide en CU', norma: 'UNE-EN ISO 17892-8 y 17892-9',
     simulador: 'También interpreta lecturas propias en CSV y ocho casos publicados'
+  }, {
+    id: 'corte', href: 'corte-directo.html', nombre: 'Corte directo', menu: 'Corte directo',
+    resumen: 'Una caja partida en dos obliga al suelo a romper por un plano horizontal. Tres probetas, cada una con su carga vertical.',
+    obtienes: 'c′ y φ′, y cuánto dilata el suelo',
+    lateral: 'No se controla. Las paredes de la caja impiden la deformación', drenaje: 'Abierto. Consolida y corta despacio (CD)',
+    probetas: '3', poros: 'No se mide', norma: 'UNE-EN ISO 17892-10',
+    simulador: 'Arena suelta, arena densa y arcilla sobreconsolidada, con la velocidad máxima de corte'
   }
 ];
 
@@ -76,7 +83,7 @@ function ejes({X, Y, y0 = 0, x, y}) {
   const dec = s => (String(+s.toPrecision(3)).split('.')[1] || '').length;
   const sx = paso(X), sy = paso(Y - y0);
   let s = '';
-  for (let k = Math.ceil(y0 / sy - 1e-9); k * sy <= Y * (1 + 1e-9); k++) { const v = py(k * sy); s += '<path d="M74 ' + v + 'H570" stroke="var(--' + (k ? 'rejilla' : 'gris') + ')"/><text x="67" y="' + (v + 5) + '" text-anchor="end">' + fmt(k * sy, dec(sy)) + '</text>'; }
+  for (let k = Math.ceil(y0 / sy - 1e-9); k * sy <= Y * (1 + 1e-9); k++) { const v = py(k * sy); s += '<path d="M74 ' + v + 'H570" stroke="var(--' + (k ? 'rejilla' : 'gris') + ')"/><text x="67" y="' + (v + 5) + '" text-anchor="end">' + fmt(k * sy, dec(sy)).replace('-', '−') + '</text>'; }
   for (let k = 0; k * sx <= X * (1 + 1e-9); k++) { const u = px(k * sx); s += '<path d="M' + u + ' 24V272" stroke="var(--' + (k ? 'rejilla' : 'gris') + ')"/><text x="' + u + '" y="292" text-anchor="middle">' + fmt(k * sx, dec(sx)) + '</text>'; }
   s += '<text x="74" y="15">' + y + '</text><text x="570" y="315" text-anchor="end">' + x + '</text>';
   return {svg: s, px, py};
@@ -106,6 +113,30 @@ function prensa({D, H, h = H, A = Math.PI * D * D / 4, montada = false, celda = 
   return '<g font-size="15" fill="var(--tinta)">' + s + '</g>';
 }
 
+/* Caja de corte. Lienzo de 300 × 310. El movimiento vertical se dibuja ampliado */
+function caja({L, H, h = H, d = 0, montada = true, N = true, corte = false, rota = false, cota = ''}) {
+  const k = 128 / L, x0 = 78, x1 = x0 + 128, yc = 168, m = Math.min(4, 80 / H) * H / 2, dx = d * k, top = yc - m + (H - h) * 9;
+  const rect = (x, y, w, h, f, extra = '') => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '" ' + extra + '/>';
+  const flecha = (x, y, a, b) => '<path d="M' + x + ' ' + y + 'l' + a + ' ' + b + 'm' + (a ? -8 * Math.sign(a) + ' -5l' + 8 * Math.sign(a) + ' 5l' + -8 * Math.sign(a) + ' 5' : '-5 -8l5 8l5 -8') + '" fill="none" stroke="var(--tinta)" stroke-width="2.4"/>';
+  let s = '<defs><linearGradient id="barro"><stop stop-color="#8a5231"/><stop offset=".4" stop-color="#e0ab74"/><stop offset="1" stop-color="#99613b"/></linearGradient><linearGradient id="metal"><stop stop-color="#4b606b"/><stop offset=".45" stop-color="#b9c6cb"/><stop offset="1" stop-color="#4b606b"/></linearGradient></defs>';
+  if (montada) {
+    s += rect(20, 268, 260, 14, '#2c4551') + [70, 130, 190].map(x => '<circle cx="' + (x + dx / 2) + '" cy="261" r="6.5" fill="#8fa1a9"/>').join('');
+    s += '<path d="M' + (x0 - 32 + dx) + ' 120V254H' + (x1 + 32 + dx) + 'V120" fill="var(--agua)" stroke="#8fa1a9" stroke-width="4"/>';
+    s += rect(x0 - 18 + dx, yc + 1.5, 164, 80, '#566a74') + rect(x0 - 18, yc - 66, 18, 64.5, '#72858e') + rect(x1, yc - 66, 18, 64.5, '#72858e');
+    s += rect(x0 + dx, yc + m, 128, 12, '#dfe6e4', 'stroke="#8fa1a9"');
+  }
+  s += rect(x0, top, 128, yc - top, 'url(#barro)') + rect(x0 + dx, yc, 128, m, 'url(#barro)');
+  if (rota) s += '<path d="M' + (x0 + dx) + ' ' + yc + 'H' + x1 + '" stroke="#40200f" stroke-width="4"/>';
+  if (montada) {
+    s += rect(x0 + 2, top - 12, 124, 12, '#dfe6e4', 'stroke="#8fa1a9"') + rect(x0 + 2, top - 26, 124, 14, '#8fa1a9') + rect(134, 52, 16, Math.max(0, top - 78), 'url(#metal)');
+    if (N) s += flecha(142, 14, 0, 34) + '<text x="154" y="32">N</text>';
+    if (corte) s += flecha(8, 226, 34 + dx * .7, 0) + '<text x="10" y="215">T</text>' + '<path d="M' + (x1 + 18) + ' 140H284M284 128V152" stroke="var(--acero)" stroke-width="5"/>';
+    if (d > 0) s += '<path d="M' + x0 + ' 290v12M' + (x0 + dx) + ' 290v12M' + x0 + ' 296h' + dx + '" stroke="var(--tinta)" stroke-width="1.5"/><text x="' + (x0 + dx + 8) + '" y="302">δₕ = ' + fmt(d) + ' mm</text>';
+  }
+  if (cota) s += '<text x="142" y="' + (montada ? 302 : 236) + '" text-anchor="middle">' + cota + '</text>';
+  return '<g font-size="15" fill="var(--tinta)">' + s + '</g>';
+}
+
 /* Pregunta de repaso con dos respuestas */
 function pregunta([q, bien, mal, nota], k, alPulsar = () => {}) {
   const $ = id => document.getElementById(id);
@@ -123,7 +154,7 @@ function centrar(id) {
   if (b) tira.scrollLeft = b.offsetLeft - tira.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2;
 }
 
-window.LAB = {centrar, ENSAYOS, fmt, navegar, descargar, confirmar, avisar, ejes, prensa, pregunta, enVisor};
+window.LAB = {centrar, ENSAYOS, fmt, navegar, descargar, confirmar, avisar, ejes, prensa, caja, pregunta, enVisor};
 // En el visor de artefactos no se puede imprimir: se oculta el botón
 addEventListener('DOMContentLoaded', () => { if (enVisor()) document.querySelectorAll('.imprimir').forEach(b => b.hidden = true); });
 })();

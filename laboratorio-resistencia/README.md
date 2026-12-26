@@ -8,9 +8,10 @@ Portal docente con simuladores de ensayos de resistencia de suelos, publicado en
 
 | Página | Ensayo |
 |---|---|
-| `index.html` | Portal: compara las tres probetas y ayuda a elegir ensayo |
+| `index.html` | Portal: compara las probetas y ayuda a elegir ensayo |
 | `compresion-simple.html` | Compresión simple con perfil frágil, intermedio o dúctil |
 | `compresion-confinada.html` | Compresión simple confinada, comparable con la misma probeta sin confinar |
+| `corte-directo.html` | Corte directo consolidado y drenado (CD) en caja, con velocidad máxima de corte, dilatancia y ajuste de c′ y φ′ |
 | `triaxial.html` | Triaxial UU, CU y CD: simulación, interpretación de lecturas propias y casos publicados |
 
 Enlaces directos a cada modalidad: `triaxial.html#uu`, `triaxial.html#cu` y `triaxial.html#cd`.
@@ -19,14 +20,18 @@ Enlaces directos a cada modalidad: `triaxial.html#uu`, `triaxial.html#cu` y `tri
 
 ```text
 laboratorio-resistencia/
-├── index.html, compresion-simple.html, compresion-confinada.html, triaxial.html
+├── index.html, compresion-simple.html, compresion-confinada.html, triaxial.html, corte-directo.html
+├── tests/          # Pruebas del motor de corte directo
 └── assets/
     ├── lab.css     # Colores, tipografía y componentes comunes
+    ├── corte.js    # Motor de cálculo del corte directo, sin interfaz
     ├── lab.js      # Catálogo de ensayos, navegación, prensa, ejes, diálogos y descargas
     └── fonts/      # Fira Sans (licencia OFL)
 ```
 
 HTML, CSS y JavaScript sin dependencias ni compilación. Funciona sin conexión abriendo `index.html`.
+
+Pruebas: `node --test laboratorio-resistencia/tests/corte.test.cjs`
 
 ## ➕ Añadir un ensayo
 
