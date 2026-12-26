@@ -27,11 +27,11 @@ const ENSAYOS = [
     simulador: 'También interpreta lecturas propias en CSV y ocho casos publicados'
   }, {
     id: 'corte', href: 'corte-directo.html', nombre: 'Corte directo', menu: 'Corte directo',
-    resumen: 'Una caja partida en dos obliga al suelo a romper por un plano horizontal. Tres probetas, cada una con su carga vertical.',
-    obtienes: 'c′ y φ′, y cuánto dilata el suelo',
+    resumen: 'Para suelos arcillosos o con muchos finos. Una caja partida en dos obliga a tres probetas a romper por un plano horizontal.',
+    obtienes: 'c′ y φ′, y el cambio de volumen',
     lateral: 'No se controla. Las paredes de la caja impiden la deformación', drenaje: 'Abierto. Consolida y corta despacio (CD)',
     probetas: '3', poros: 'No se mide', norma: 'UNE-EN ISO 17892-10',
-    simulador: 'Arena suelta, arena densa y arcilla sobreconsolidada, con la velocidad máxima de corte'
+    simulador: 'Arcilla normalmente consolidada, limo arcilloso y arcilla sobreconsolidada, con la velocidad máxima de corte'
   }
 ];
 

@@ -16,22 +16,22 @@ test('cohesión negativa: se repite con c = 0', () => {
   const r = C.ajuste([[100, 50], [200, 120], [300, 190]]); assert.equal(r.c, 0); assert.ok(r.forzada);
 });
 test('la fuerza normal y las tensiones son coherentes con el área', () => {
-  const e = C.ensayo(caso('arcilla', {corregir: true}))[0], f = e.filas.at(-1);
+  const e = C.ensayo(caso('sc', {corregir: true}))[0], f = e.filas.at(-1);
   cerca(e.N, 360); cerca(f.A, 3000); cerca(f.s, 120); cerca(f.t, 1000 * f.T / 3000);
 });
 test('corregir el área no cambia φ′ si no hay cohesión', () => {
-  cerca(C.ajuste(enRotura(caso('suelta', {corregir: true}))).phi, 31);
-  cerca(C.ajuste(enRotura(caso('densa', {corregir: true}))).phi, 40, .05);
+  cerca(C.ajuste(enRotura(caso('nc', {corregir: true}))).phi, 23);
+  cerca(C.ajuste(enRotura(caso('limo', {corregir: true, c: 0}))).phi, 31);
 });
-test('regla de Taylor en el pico: tan ψ = tan φ′ − tan φ′cv', () => {
-  const p = caso('densa'); cerca(C.dilatancia(p, 200, p.dp), C.tan(40) - C.tan(32));
+test('regla de Taylor en el pico: tan ψ = τ/σ′ − tan φ′cv', () => {
+  const p = caso('limo'); cerca(C.dilatancia(p, 200, p.dp), 5 / 200 + C.tan(31) - C.tan(29));
 });
-test('la arena suelta contrae y no tiene pico; la densa contrae y luego dilata', () => {
-  const s = C.ensayo(caso('suelta')); s.forEach(e => { assert.ok(!e.pico); e.filas.slice(1).forEach((f, j) => assert.ok(f.dv <= e.filas[j].dv + 1e-6 || f.d > 8)); assert.ok(e.filas.at(-1).dv < 0); });
-  C.ensayo(caso('densa')).forEach(e => { assert.ok(e.pico); assert.ok(Math.min(...e.filas.map(f => f.dv)) < 0); assert.ok(e.filas.at(-1).dv > 0); });
+test('la arcilla normalmente consolidada contrae y no tiene pico; el limo y la sobreconsolidada sí lo tienen', () => {
+  const s = C.ensayo(caso('nc')); s.forEach(e => { assert.ok(!e.pico); e.filas.slice(1).forEach((f, j) => assert.ok(f.dv <= e.filas[j].dv + 1e-6 || f.d > 8)); assert.ok(e.filas.at(-1).dv < 0); });
+  for (const s of ['limo', 'sc']) C.ensayo(caso(s)).forEach(e => { assert.ok(e.pico); assert.ok(Math.min(...e.filas.map(f => f.dv)) < 0); });
 });
-test('la arcilla dilata más con menos carga y al final sigue por encima del residual', () => {
-  const p = caso('arcilla'), dv = C.ensayo(p).map(e => e.filas.at(-1).dv); assert.ok(dv[0] > dv[1] && dv[1] > dv[2]);
+test('la arcilla sobreconsolidada dilata más con menos carga y al final sigue por encima del residual', () => {
+  const p = caso('sc'), dv = C.ensayo(p).map(e => e.filas.at(-1).dv); assert.ok(dv[0] > dv[1] && dv[1] > dv[2]);
   assert.ok(C.tau(p, 200, 10) > 200 * C.tan(14));
 });
 test('velocidad: t_f = 12,7·t100 y v = s_f/t_f', () => { const v = C.velocidad(4, 5); cerca(v.tf, 50.8); cerca(v.vmax, 5 / 50.8); });

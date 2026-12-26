@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio de resistencia</title>
 <meta name="description" content="Laboratorio virtual de resistencia de suelos: simuladores de compresión simple, compresión confinada, triaxial UU, CU y CD y corte directo, con círculos de Mohr.">
-<link rel="stylesheet" href="assets/lab.css?v=2">
+<link rel="stylesheet" href="assets/lab.css?v=3">
 <style>
 .lab{padding-bottom:0;margin-bottom:0}
 .lab h1{font-size:clamp(34px,4.6vw,56px);margin:0}
@@ -62,7 +62,7 @@
 <div class="bloque"><h2>En qué se diferencian</h2><div id="comparar"></div></div>
 <p class="pie">Material didáctico. Las curvas son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
 </div>
-<script src="assets/lab.js?v=2"></script>
+<script src="assets/lab.js?v=3"></script>
 <script>
 {
 const $ = id => document.getElementById(id), {ENSAYOS, prensa, caja} = LAB;
@@ -73,7 +73,7 @@ const CASOS = [
   ['Quiero saber si la presión lateral del terreno cambia el resultado', 'La misma probeta con y sin confinar, lado a lado', 'compresion-confinada.html', 'Compresión confinada'],
   ['Un terraplén se construye deprisa sobre arcilla saturada', 'Corto plazo, sin tiempo para drenar: sᵤ', 'triaxial.html#uu', 'Triaxial UU'],
   ['Necesito c′ y φ′ de una arcilla en un plazo razonable', 'Corte sin drenaje midiendo la presión de poros', 'triaxial.html#cu', 'Triaxial CU'],
-  ['Quiero c′ y φ′ con un equipo sencillo y ver cuánto dilata el suelo', 'Rotura en un plano horizontal, con drenaje', 'corte-directo.html', 'Corte directo'],
+  ['Quiero c′ y φ′ de un suelo con muchos finos con un equipo sencillo', 'Rotura en un plano horizontal, con drenaje y corte lento', 'corte-directo.html', 'Corte directo'],
   ['Me interesa el largo plazo o el suelo es arena', 'Corte lento con drenaje y cambio de volumen', 'triaxial.html#cd', 'Triaxial CD']
 ];
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compresión simple</title>
-<link rel="stylesheet" href="assets/lab.css?v=2">
+<link rel="stylesheet" href="assets/lab.css?v=3">
 <style>#lesson{min-height:80px}@media(min-width:861px){#form{position:sticky;top:12px;align-self:start}}#speed{width:auto}</style></head><body>
 <header class="lab"><div class="wrap"><nav id="labnav"></nav><h1>Compresión simple</h1><p>Probeta cohesiva sin confinamiento lateral, σ₃ = 0. Carga axial y respuesta tensión-deformación</p><div class="cinta"><div id="mode"></div></div></div></header>
 <div class="wrap">
@@ -9,11 +9,12 @@
 <div id="line"><span id="status"></span><span id="counter"></span></div>
 <input id="range" type="range" min="0" value="0" aria-label="Avance del ensayo">
 <div class="mando"><button class="on" id="play">Iniciar</button><button id="advance">Siguiente fase</button><button id="restart">Volver al inicio</button>
-<select id="speed" aria-label="Velocidad de visualización"><option value="15">Tiempo × 15</option><option value="30" selected>Tiempo × 30</option><option value="60">Tiempo × 60</option><option value="100">Tiempo × 100</option></select>
+<select id="speed" aria-label="Velocidad de visualización"><option value="30">Tiempo × 30</option><option value="60">Tiempo × 60</option><option value="120" selected>Tiempo × 120</option><option value="240">Tiempo × 240</option></select>
 <button onclick="$('form').scrollIntoView()">Configurar ensayo</button></div>
 </section><div id="warn" role="alert"></div>
 <main><div id="form">
 <section><h2>Probeta</h2>
+<p class="sub">Puedes cambiar cualquier valor de esta columna. Las gráficas y los resultados se actualizan al momento.</p>
 <div class="two"><label>Diámetro D₀ (mm)<input id="diameter" type="number" value="38" min="10" max="200" step="any"></label><label>Altura H₀ (mm)<input id="height" type="number" value="76" min="20" max="400" step="any"></label></div>
 <p class="sub derivado" id="geometry"></p></section>
 <section><h2>Comportamiento y carga</h2>
@@ -36,13 +37,13 @@
 <details><summary>Referencias y alcance</summary>
 <p>Criterios de ISO 17892-7:2017, 6.4. Sin otro límite especificado, el ensayo para al 15 % de deformación, a 5 puntos porcentuales tras el pico o con una caída del 20 % respecto al pico, lo que ocurra antes. La rotura se identifica por el pico de tensión o, sin pico, por el límite de deformación. El registro cada 0,025 puntos es una elección de esta simulación. <a href="https://www.iso.org/standard/70789.html" target="_blank" rel="noopener">Ficha de la norma en ISO</a>.</p></details>
 <p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="assets/lab.js?v=2"></script>
+<script src="assets/lab.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt,prensa,ejes}=LAB
 const perfiles=['Frágil','Intermedio','Dúctil'],claves=['rigido','medio','ductil'],graphs=['q – εₐ','Círculo de Mohr','Fuerza – ΔH','Área – εₐ']
 const phases=['Preparación','Medición','Montaje','Compresión','Rotura','Resultados']
 const PRE=30 // pasos de animación previos a la carga
-let mode=1,chart=0,t=0,raf=0,corriendo=false,p,rows=[],starts=[],valid=false,prev=-1
+let mode=1,chart=0,t=0,raf=0,corriendo=false,p,rows=[],starts=[],valid=false,prev=-1,memo={k:0,ini:true,t:0}
 
 /* Modelo */
 function record(e,c=p){
@@ -60,8 +61,10 @@ function parada(c){ // ISO 17892-7, 6.4: lo que ocurra antes
  return {e,por}
 }
 function value(id){let a=$(id),mal=!a.value||!a.validity.valid&&!a.validity.stepMismatch;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+a.closest('label').textContent.trim()+' · intervalo '+a.min.replace('.',',')+' a '+a.max+'.');return +a.value}
-function compute(){
- stop();valid=false;prev=-1;t=0
+function compute(conservar){ // al editar un dato se conserva la fase que se está viendo
+ stop();if(valid)memo={k:phaseIndex(t),ini:starts.includes(t),t}
+ if(conservar!==true)memo={k:0,ini:true,t:0}
+ valid=false;prev=-1;t=0
  let profile=claves[mode],ductil=profile==='ductil'
  $('peaklabel').hidden=ductil;$('qulabel').firstElementChild.textContent=ductil?'Tensión al 15 % de deformación':'Resistencia de pico'
  $('warn').textContent=''
@@ -76,13 +79,14 @@ function compute(){
   p.E50=p.rot.q/2/(bisecar(v=>record(v).q>=p.rot.q/2,0,p.rot.e)/100)/1000
   let ir=rows.findIndex(r=>r.e>=p.rot.e-1e-8)
   starts=[0,10,20,PRE,PRE+ir,PRE+rows.length] // un paso final para los resultados
+  t=memo.ini?starts[memo.k]:Math.max(starts[memo.k],Math.min(memo.t,starts[memo.k+1]-1))
   valid=true
  }catch(e){$('warn').textContent=e.message}
  document.body.classList.toggle('sin-datos',!valid)
  for(let id of ['experiment','modes'])$(id).inert=!valid
  for(let id of ['play','advance','range','restart'])$(id).disabled=!valid
  $('range').max=PRE+rows.length
- if(valid)draw()
+ if(valid){stop();draw()}
 }
 
 /* Dibujo */
@@ -141,15 +145,15 @@ $('play').onclick=()=>{
   let dt=antes?Math.min((ms-antes)/1000,.1):0;antes=ms
   if(espera>0)espera-=dt
   else{
-   pos+=dt*(pos<PRE?6:$('speed').value*p.rate/60/.025)
+   pos+=dt*(pos<PRE?16:$('speed').value*p.rate/60/.025)
    let j=Math.min(+$('range').max,Math.floor(pos))
-   if(t<starts[4]&&j>=starts[4]){j=pos=starts[4];espera=1.8} // detenerse a mirar la rotura
+   if(t<starts[4]&&j>=starts[4]){j=pos=starts[4];espera=1} // detenerse a mirar la rotura
    if(j!==t){t=j;draw()}
    if(t===+$('range').max)return stop()
   }
   raf=requestAnimationFrame(tick)})
 }
-$('form').oninput=compute
+$('form').oninput=()=>compute(true)
 $('range').oninput=e=>go(+e.target.value)
 $('restart').onclick=()=>go(0)
 $('advance').onclick=()=>jumpPhase(Math.min(5,phaseIndex(t)+1))
