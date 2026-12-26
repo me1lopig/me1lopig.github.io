@@ -16,11 +16,12 @@
 <div id="line"><span id="status"></span><span id="counter"></span></div>
 <input id="range" type="range" min="0" value="0" aria-label="Avance del ensayo">
 <div class="mando"><button class="on" id="play">Iniciar</button><button id="advance">Siguiente fase</button><button id="restart">Volver al inicio</button>
-<select id="speed" aria-label="Ritmo de reproducción"><option value=".5">Ritmo × 0,5</option><option value="1" selected>Ritmo × 1</option><option value="2">Ritmo × 2</option></select>
+<select id="speed" aria-label="Ritmo de reproducción"><option value=".5">Ritmo × 0,5</option><option value="1" selected>Ritmo × 1</option><option value="2">Ritmo × 2</option><option value="4">Ritmo × 4</option></select>
 <button onclick="$('form').scrollIntoView()">Configurar ensayo</button></div></section>
 <div id="warn" role="alert"></div>
 <main><div id="form">
 <section><h2>Caja y cargas</h2>
+<p class="sub">Puedes cambiar cualquier valor de esta columna. Las gráficas y los resultados se actualizan al momento.</p>
 <div class="two"><label>Lado L (mm)<input id="L" type="number" min="50" max="300" step="any"></label><label>Altura H₀ (mm)<input id="H" type="number" min="20" max="120" step="any"></label></div>
 <p class="sub">Tensión normal de cada probeta, σ′ (kPa)</p>
 <div class="tres"><label>P1<input id="s1" type="number" min="5" max="2000" step="any"></label><label>P2<input id="s2" type="number" min="5" max="2000" step="any"></label><label>P3<input id="s3" type="number" min="5" max="2000" step="any"></label></div>
@@ -62,15 +63,17 @@ const $=id=>document.getElementById(id),{fmt,caja,ejes}=LAB,{SUELOS,grado,veloci
 const claves=Object.keys(SUELOS),colores=['var(--p1)','var(--p2)','var(--p3)']
 const graphs=['τ – δₕ','δᵥ – δₕ','Recta τ – σ′','Círculo de Mohr','Consolidación'],phases=['Preparación','Montaje','Consolidación','Corte','Rotura','Resultados']
 const CONS=20,PRE=60 // pasos de animación: 20 previos, 40 de consolidación y después el corte
-let mode=2,chart=0,activa=0,t=0,raf=0,corriendo=false,p,E,recta,final,lim,starts=[],nf=0,valid=false,prev=-1
+let mode=2,chart=0,activa=0,t=0,raf=0,corriendo=false,p,E,recta,final,lim,starts=[],nf=0,valid=false,prev=-1,memo={k:0,ini:true,t:0}
 
 function value(id){let a=$(id),mal=!a.value||!a.validity.valid;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+a.closest('label').textContent.trim()+' · intervalo '+a.min.replace('.',',')+' a '+a.max+'.');return +a.value}
 function falla(id,txt){$(id).setAttribute('aria-invalid',true);throw Error(txt)}
-function compute(){
- stop();valid=false;prev=-1;t=0;$('warn').textContent=''
+function compute(conservar){ // al editar un dato se conserva la fase que se está viendo
+ stop();if(valid)memo={k:phaseIndex(t),ini:starts.includes(t),t}
+ if(conservar!==true)memo={k:0,ini:true,t:0}
+ valid=false;prev=-1;t=0;$('warn').textContent=''
  let suelo=claves[mode],arcilla=suelo==='arcilla',suelta=suelo==='suelta'
  document.querySelectorAll('[data-de]').forEach(l=>l.hidden=!l.dataset.de.split(' ').includes(suelo))
- $('philabel').textContent=suelta?'φ′':'φ′ de pico';$('dplabel').textContent=suelta?'Desplazamiento al 95 % de la resistencia':'Desplazamiento en el pico'
+ $('philabel').textContent=suelta?'φ′':'φ′ de pico';$('dplabel').textContent=suelta?'Desplazamiento para alcanzar el 95 % de la resistencia':'Desplazamiento en el pico'
  try{
   let q={suelo,L:value('L'),H:value('H'),cargas:['s1','s2','s3'].map(value),corregir:$('area').selectedIndex===1,c:arcilla?value('c'):0,phi:value('phi'),dp:value('dp'),E:value('E'),dfin:value('dfin'),v:value('v'),t100:arcilla?value('t100'):.1}
   q.phicv=suelta?q.phi:value('phicv');q.phir=arcilla?value('phir'):q.phicv
@@ -85,6 +88,7 @@ function compute(){
   recta=ajuste(E.map(e=>[e.filas[e.rot].s,e.filas[e.rot].t]));final=ajuste(E.map(e=>[e.filas.at(-1).s,e.filas.at(-1).t]))
   lim=arcilla?velocidad(p.t100,p.dp):null
   starts=[0,10,CONS,PRE,PRE+Math.max(...E.map(e=>e.rot)),PRE+nf]
+  t=memo.ini?starts[memo.k]:Math.max(starts[memo.k],Math.min(memo.t,starts[memo.k+1]-1))
   $('velocidad').innerHTML=lim?'<p>Tiempo mínimo hasta la rotura<br>t<sub>f</sub> = 12,7 × '+fmt(p.t100,1)+' = '+tiempo(lim.tf)+'</p><p>Velocidad máxima<br>v = '+fmt(p.dp)+' / '+fmt(lim.tf,1)+'</p><strong>'+fmt(lim.vmax,4)+' mm/min</strong>':'<p>En una arena limpia el agua sale casi al instante. El cálculo con t₁₀₀ es para suelos finos saturados y aquí no limita la velocidad.</p>'
   $('alerta').textContent=lim&&p.v>lim.vmax*1.0001?'Velocidad excesiva: '+fmt(p.v,4)+' frente a un máximo de '+fmt(lim.vmax,4)+' mm/min. En un ensayo real quedaría presión de poros en la probeta y el corte no sería drenado. Las curvas de esta página suponen siempre drenaje completo.':''
   valid=true
@@ -93,7 +97,7 @@ function compute(){
  for(let id of ['experiment','modes'])$(id).inert=!valid
  for(let id of ['play','advance','range','restart'])$(id).disabled=!valid
  $('range').max=PRE+nf
- if(valid)draw()
+ if(valid){stop();draw()}
 }
 function tiempo(m){return m>=120?fmt(m/60,1)+' h':fmt(m,m<10?2:1)+' min'}
 
@@ -177,15 +181,15 @@ $('play').onclick=()=>{
   let dt=antes?Math.min((ms-antes)/1000,.1):0;antes=ms
   if(espera>0)espera-=dt
   else{
-   pos+=dt*$('speed').value*(pos<CONS?6:pos<PRE?10:22)
+   pos+=dt*$('speed').value*(pos<CONS?16:pos<PRE?22:50)
    let j=Math.min(PRE+nf,Math.floor(pos)),corte=[CONS,PRE,starts[4]].find(c=>t<c&&j>=c)
-   if(corte!=null){j=pos=corte;espera=corte===starts[4]?2:1.2;let g=corte===CONS?4:corte===PRE?0:chart;t=j;if(g!==chart)graph(g);draw()}
+   if(corte!=null){j=pos=corte;espera=corte===starts[4]?1:.4;let g=corte===CONS?4:corte===PRE?0:chart;t=j;if(g!==chart)graph(g);draw()}
    else if(j!==t){t=j;draw()}
    if(t===PRE+nf)return stop()
   }
   raf=requestAnimationFrame(tick)})
 }
-$('form').oninput=compute
+$('form').oninput=()=>compute(true)
 $('range').oninput=e=>go(+e.target.value)
 $('restart').onclick=()=>go(0)
 $('advance').onclick=()=>jumpPhase(Math.min(5,phaseIndex(t)+1))
