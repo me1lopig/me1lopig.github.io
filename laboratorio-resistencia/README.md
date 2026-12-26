@@ -11,7 +11,7 @@ Portal docente con simuladores de ensayos de resistencia de suelos, publicado en
 | `index.html` | Portal: compara las probetas y ayuda a elegir ensayo |
 | `compresion-simple.html` | Compresión simple con perfil frágil, intermedio o dúctil |
 | `compresion-confinada.html` | Compresión simple confinada, comparable con la misma probeta sin confinar |
-| `corte-directo.html` | Corte directo consolidado y drenado (CD) en caja, con velocidad máxima de corte, dilatancia y ajuste de c′ y φ′ |
+| `corte-directo.html` | Corte directo consolidado y drenado (CD) en caja, para suelos arcillosos o con alto contenido de finos, con velocidad máxima de corte, dilatancia y ajuste de c′ y φ′ |
 | `triaxial.html` | Triaxial UU, CU y CD: simulación, interpretación de lecturas propias y casos publicados |
 
 Enlaces directos a cada modalidad: `triaxial.html#uu`, `triaxial.html#cu` y `triaxial.html#cd`.
@@ -35,7 +35,7 @@ Pruebas: `node --test laboratorio-resistencia/tests/corte.test.cjs`
 
 ## 🔄 Al cambiar `lab.css`, `lab.js` o `corte.js`
 
-Sube el número de versión (`?v=2`) en **todas** las páginas HTML. Así los navegadores no mezclan páginas nuevas con archivos antiguos guardados en caché.
+Sube el número de versión (ahora `?v=3`) en **todas** las páginas HTML. Así los navegadores no mezclan páginas nuevas con archivos antiguos guardados en caché.
 
 ## ➕ Añadir un ensayo
 

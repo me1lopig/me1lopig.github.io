@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compresión simple confinada</title>
-<link rel="stylesheet" href="assets/lab.css?v=2">
+<link rel="stylesheet" href="assets/lab.css?v=3">
 <style>
 #layers{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:5px;font-size:13px;align-items:center}
 #layers button{padding:4px;margin:0}#layers input{padding:7px 6px;font-size:15px}
@@ -13,10 +13,11 @@
 <section id=controls><div id=modes class=fases></div><div id=lesson class=nota aria-live=polite></div>
 <div id=line><span id=status></span><span id=counter></span></div>
 <input id=range type=range min=0 max=200 value=0 aria-label="Avance del ensayo">
-<div class=mando><button class=on id=play>Iniciar</button><button id=advance>Siguiente fase</button><button id=restart>Volver al inicio</button><select id=speed aria-label="Ritmo de reproducción"><option value="1">Ritmo × 1</option><option value="2">Ritmo × 2</option><option value=".5">Ritmo × 0,5</option></select><button onclick="$('form').scrollIntoView()">Configurar ensayo</button></div>
+<div class=mando><button class=on id=play>Iniciar</button><button id=advance>Siguiente fase</button><button id=restart>Volver al inicio</button><select id=speed aria-label="Ritmo de reproducción"><option value="1">Ritmo × 1</option><option value="2">Ritmo × 2</option><option value="4">Ritmo × 4</option><option value=".5">Ritmo × 0,5</option></select><button onclick="$('form').scrollIntoView()">Configurar ensayo</button></div>
 </section><div id=warn role=alert></div>
 <main><div id=form><section id=presets><h2>Prácticas guiadas</h2><p class=sub>Elige una hipótesis para explorarla. Cada práctica restablece los valores iniciales.</p><div id=practices><button onclick="preset(0)">Arcilla saturada</button><button onclick="preset(1)">Efecto del confinamiento</button><button onclick="preset(2)">Presión manual</button></div></section>
 <section><h2>Terreno y toma de muestra</h2>
+<p class="sub">Puedes cambiar cualquier valor de esta columna. Las gráficas y los resultados se actualizan al momento.</p>
 <div class=two><label>Profundidad z (m)<input id=z type=number min=.1 max=1000 step=any value=10></label><label>Nivel freático (m)<input id=nf type=number min=0 max=2000 step=any value=4></label></div>
 <p class=sub>Estratos desde la superficie. Introduce el espesor y los pesos específicos natural y saturado, en kN/m³.</p>
 <div id=layers></div><button id=add>+ Estrato</button>
@@ -50,23 +51,25 @@
 <p>Con N = (1 + sen φ)/(1 − sen φ), se impone qf = (N − 1)σ₃ + 2c√N. Para φᵤ = 0 se obtiene qf = 2sᵤ. Con r = εₐ/εp, q = qf(2r − r²) hasta el pico y descenso lineal posterior. E₅₀ es la secante desde el origen al 50 % de qf en la rama ascendente. La curva sintética fija el pico y la pérdida posterior. Una sola probeta no determina simultáneamente c y φ.</p></details>
 <details><summary>Referencias y alcance</summary><p>Referencias de procedimiento para suelos · <a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-8-2019-n0061757">UNE-EN ISO 17892-8:2019, UU</a> y <a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-7-2019-n0061867">UNE-EN ISO 17892-7:2019, compresión no confinada</a>. Ejemplo de la denominación <a href="https://aceweb.cat/wp-content/uploads/quaderns/Quaderns_estructures_25.pdf#page=40">compresión simple confinada</a>. Para las tensiones horizontales, <a href="https://www.fhwa.dot.gov/engineering/geotech/pubs/nhi16072.pdf#page=511">FHWA · Geotechnical Site Characterization</a>.</p><p>El modelo usa una sola probeta por ensayo y excluye correcciones instrumentales, fisuración real, evolución de presión de poros y efectos de preparación. No certifica cumplimiento UNE ni permite dimensionar una obra. No se asigna un valor normativo a K₀ ni a la presión elegida.</p></details>
 <p class=pie>Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="assets/lab.js?v=2"></script>
+<script src="assets/lab.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt,prensa,ejes}=LAB,teal='var(--celda)',ochre='var(--libre)'
 const phases=['Preparación','Montaje','Confinamiento','Carga axial','Pico','Pospico','Resultados'],modes=['Confinada','Sin confinar','Comparar'],graphs=['q – εₐ','Círculo de Mohr','Fuerza – ΔH','Área – εₐ']
-let mode=0,chart=0,t=0,timer=null,p,rows=[],starts=[],layers=[[12,19,19]],valid=false,prev=-1
+let mode=0,chart=0,t=0,timer=null,p,rows=[],starts=[],layers=[[12,19,19]],valid=false,prev=-1,memo={k:0,ini:true,t:0}
 function table(cols,data){return '<table><thead><tr>'+cols.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
 function buttons(id,a,k,fn){$(id).innerHTML=a.map((v,j)=>'<button class="'+(k===j?'on':'')+'" aria-pressed="'+(k===j)+'" onclick="'+fn+'('+j+')">'+v+'</button>').join('')}
 function drawLayers(){
  $('layers').innerHTML='<span>h · m</span><span>γ nat.</span><span>γ sat.</span><span></span>'+layers.map((l,i)=>l.map((v,j)=>'<input aria-label="Estrato '+(i+1)+' '+['espesor','peso natural','peso saturado'][j]+'" type=number step=any min=0.01 max='+(j?50:2000)+' value="'+v+'" data-i="'+i+'" data-j="'+j+'">').join('')+'<button aria-label="Eliminar estrato '+(i+1)+'" onclick="removeLayer('+i+')" '+(layers.length===1?'disabled':'')+'>×</button>').join('')
  $('add').disabled=layers.length>=8
 }
-$('add').onclick=()=>{layers.push([5,18,20]);drawLayers();compute()}
-function removeLayer(i){layers.splice(i,1);drawLayers();compute()}
-$('form').oninput=e=>{let a=e.target;if(a.dataset.i!=null)layers[+a.dataset.i][+a.dataset.j]=a.value===''?'':+a.value;compute()}
+$('add').onclick=()=>{layers.push([5,18,20]);drawLayers();compute(true)}
+function removeLayer(i){layers.splice(i,1);drawLayers();compute(true)}
+$('form').oninput=e=>{let a=e.target;if(a.dataset.i!=null)layers[+a.dataset.i][+a.dataset.j]=a.value===''?'':+a.value;compute(true)}
 function value(id){let a=$(id),mal=!a.value||!a.validity.valid;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+a.closest('label').textContent.trim()+' · intervalo '+a.min+' a '+a.max+'.');return +a.value}
-function compute(){
- stop();valid=false;prev=-1;t=0
+function compute(conservar){ // al editar un dato se conserva la fase que se está viendo
+ stop();if(valid)memo={k:phaseIndex(t),ini:starts.includes(t),t}
+ if(conservar!==true)memo={k:0,ini:true,t:0}
+ valid=false;prev=-1;t=0
  let alt=$('model').selectedIndex===1,manual=$('choice').selectedIndex===1
  $('philabel').hidden=!alt;$('manlabel').hidden=!manual;$('clabel').textContent=alt?'c total supuesto':'sᵤ supuesto'
  $('warn').textContent=''
@@ -84,13 +87,14 @@ function compute(){
  let N=(1+Math.sin(phi*Math.PI/180))/(1-Math.sin(phi*Math.PI/180))
  p={z,nf,ko,D,H,phi,c,ep,loss,rate,depth,sv,u,eff,sh,S,N,A0:Math.PI*D**2/4,manual}
  starts=[0,10,20,40,40+Math.round(ep*10),41+Math.round(ep*10),190]
+ t=memo.ini?starts[memo.k]:Math.max(starts[memo.k],Math.min(memo.t,starts[memo.k+1]-1))
  rows=Array.from({length:191},(_,j)=>[calc(j,S),calc(j,0)])
  valid=true;profile();
  }catch(e){$('warn').textContent=e.message;}
  for(let id of ['play','advance','range','restart'])$(id).disabled=!valid
  document.body.classList.toggle('sin-datos',!valid);for(let id of ['experiment','modes'])$(id).inert=!valid
- $('range').max=190;$('range').value=0
- if(valid)draw()
+ $('range').max=190
+ if(valid){stop();draw()}
 }
 function calc(j,pressure){
  let S=pressure*Math.min(1,Math.max(0,(j-20)/20)),e=Math.max(0,j-40)/10,r=e/p.ep,A=p.A0/(1-e/100),d=p.H*e/100,qf=(p.N-1)*pressure+2*p.c*Math.sqrt(p.N)
@@ -165,8 +169,8 @@ function graph(n){chart=n;buttons('graphTabs',graphs,n,'graph');if(valid)plot()}
 function change(n){mode=n;buttons('mode',modes,n,'change');compute()}
 $('play').onclick=()=>{if(timer)return stop();if(t===190)go(0)
  $('play').textContent='Pausa'
- function tick(){let before=phaseIndex(t);t++;draw();if(t>=190)return stop();let delay=before===phaseIndex(t)?90:t===starts[4]?2500:1350;timer=setTimeout(tick,delay/+$('speed').value)}
- timer=setTimeout(tick,450/+$('speed').value)}
+ function tick(){let before=phaseIndex(t);t++;draw();if(t>=190)return stop();let delay=before===phaseIndex(t)?35:t===starts[4]?1000:400;timer=setTimeout(tick,delay/+$('speed').value)}
+ timer=setTimeout(tick,150/+$('speed').value)}
 $('range').oninput=e=>go(+e.target.value)
 $('restart').onclick=()=>go(0)
 $('advance').onclick=()=>jumpPhase(Math.min(6,phaseIndex(t)+1))

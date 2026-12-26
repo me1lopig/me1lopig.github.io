@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Triaxial UU, CU y CD</title>
-<link rel="stylesheet" href="assets/lab.css?v=2">
+<link rel="stylesheet" href="assets/lab.css?v=3">
 <style>
 #fields label:first-child,#fields .ancho{grid-column:1/-1}
 #options{border-top:1px solid var(--linea);padding-top:8px}
@@ -67,7 +67,7 @@ ol li{margin:6px 0;max-width:78ch}
 <p>UU ideal saturado con φᵤ = 0 y qf = 2sᵤ. Para CU/CD, N = (1 + sen φ′)/(1 − sen φ′), qf = [(N−1)P + 2c′√N]/[1+a(N−1)]. CU usa Δu = a q. CD usa a = 0 y variación volumétrica lineal. Hasta el pico q/qf = 2r − r², con r = εₐ/εp. Después se aplica el ablandamiento lineal elegido hasta el 15 %. Las curvas son sintéticas. La recuperación de las entradas no valida un suelo real.</p>
 <p><a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-8-2019-n0061757">UNE-EN ISO 17892-8:2019 · UU</a> y <a href="https://tienda.aenor.com/es/p/norma-une-en-iso-17892-9-2019-n0061758">UNE-EN ISO 17892-9:2019 · CU y CD</a>. Referencias de alcance y definiciones. No se ha contrastado íntegramente el articulado ni el anexo B. Herramienta educativa y de revisión preliminar, sin certificación de conformidad ni validación para dimensionamiento.</p></details>
 <p class=pie>Simulación didáctica y revisión preliminar. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="assets/lab.js?v=2"></script>
+<script src="assets/lab.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt,ejes,prensa}=LAB,colors=['var(--p1)','var(--p2)','var(--p3)'],modes=['UU','CU','CD'],works=['Simulación','Interpretación'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let m='CU',w=0,i=0,timer,sets,cur,uu,cd,s,group
@@ -235,7 +235,7 @@ function show(j){
  plot('chartArea',[{...cur,data:cur.all.slice(0,j+1).filter(d=>d.phase===(k===4?'Consolidación':'Corte')),completo:cur.all.filter(d=>d.phase===(k===4?'Consolidación':'Corte')),index:i}],k,uu)
 }
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
-$('play').onclick=()=>{if(timer)return stop();if(s.pos===cur.all.length-1)show(0);$('play').textContent='Pausa';timer=setInterval(()=>{show(s.pos+Math.ceil(cur.all.length/300));if(s.pos===cur.all.length-1)stop()},85)}
+$('play').onclick=()=>{if(timer)return stop();if(s.pos===cur.all.length-1)show(0);$('play').textContent='Pausa';timer=setInterval(()=>{show(s.pos+Math.ceil(cur.all.length/300));if(s.pos===cur.all.length-1)stop()},40)}
 $('time').oninput=e=>{stop();show(+e.target.value)}
 $('reset').onclick=()=>{stop();show(0)}
 $('go').onclick=()=>{stop();if(!cur.f)return show(cur.all.length-1);show(cur.all.findIndex(z=>z.e>=cur.f.e-1e-8));if(Math.abs(cur.all[s.pos].e-cur.f.e)>1e-7)$('guide').textContent+=' · Lectura posterior al punto interpolado'}
@@ -373,7 +373,7 @@ function series(){
 $('overlay').onchange=$('basis').onchange=series
 $('criterion').onchange=e=>{group.criterion=e.target.selectedIndex;render()}
 $('eps').onchange=e=>{group.eps=+e.target.value;refresh()}
-$('fields').onchange=e=>{let k=e.target.id.slice(2);s[k]=e.target.type==='number'&&e.target.value!==''?+e.target.value:e.target.value;s.pos=0;refresh();if(k==='id')buttons('tabs',group.items.map((x,j)=>'P'+(j+1)+' · '+esc(x.id)),i,'switchI')}
+$('fields').onchange=e=>{let k=e.target.id.slice(2);s[k]=e.target.type==='number'&&e.target.value!==''?+e.target.value:e.target.value;refresh();if(k==='id')buttons('tabs',group.items.map((x,j)=>'P'+(j+1)+' · '+esc(x.id)),i,'switchI')}
 $('ref').onchange=e=>{s.net=e.target.selectedIndex;if(s.net)s.bp='';render()}
 $('back').onchange=e=>{s.bp=e.target.value===''?'':+e.target.value;refresh()}
 function readings(str,demo=false){s.raw=$('raw').value=str;s.demo=demo;s.pos=0;refresh()}
