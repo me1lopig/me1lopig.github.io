@@ -171,6 +171,11 @@ Se repite con al menos **tres tensiones normales**. Cada ensayo da un punto $(\s
 
 **Ventajas e inconvenientes.** Es sencillo y rápido, y permite medir la resistencia residual. A cambio, el plano de rotura está **impuesto**, la distribución de tensiones no es uniforme y el drenaje se controla mal.
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Haz tu propio [ensayo de corte directo](https://me1lopig.github.io/laboratorio-resistencia/corte-directo.html) en arcillas y limos: consolidación, velocidad máxima de corte, curvas de tres probetas y ajuste de $c'$ y $\varphi'$.
+:::
+
 ### Resistencia de pico y residual
 
 Los suelos densos y las arcillas sobreconsolidadas alcanzan un máximo, la **resistencia de pico**, y después pierden resistencia hasta estabilizarse en la **residual**. Los suelos sueltos y las arcillas normalmente consolidadas suelen aumentar su resistencia de forma gradual, sin pico marcado.
@@ -280,6 +285,11 @@ $$
 
 La alteración de la muestra y la falta de confinamiento hacen que $q_u$ suela dar valores **por debajo** de la resistencia real. Con la misma probeta, ensayada antes y después de amasarla, se obtiene la **susceptibilidad**, fórmula (2.8) del [Tema 2](tema2.qmd#propiedades-de-las-arcillas).
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Rompe una probeta en el simulador de [compresión simple](https://me1lopig.github.io/laboratorio-resistencia/compresion-simple.html) y compárala con la misma probeta [confinada en la célula](https://me1lopig.github.io/laboratorio-resistencia/compresion-confinada.html). Allí la resistencia sin drenaje $c_u$ se llama $s_u$.
+:::
+
 ## 7.5 Ampliación: ensayo triaxial
 
 Es el ensayo que mejor controla las tensiones y el drenaje. La probeta, envuelta en una membrana, se somete a la presión de una célula, $\sigma_3$. Después se aumenta la tensión axial hasta la rotura. La diferencia $\sigma_1-\sigma_3$ es la **tensión desviadora** (figura 7.2).
@@ -364,6 +374,11 @@ viewof tr = panel("t7-triaxial", {
 ```
 :::
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Recorre paso a paso los ensayos [UU](https://me1lopig.github.io/laboratorio-resistencia/triaxial.html#uu), [CU](https://me1lopig.github.io/laboratorio-resistencia/triaxial.html#cu) y [CD](https://me1lopig.github.io/laboratorio-resistencia/triaxial.html#cd) con tres probetas, o interpreta tus propias lecturas de laboratorio.
+:::
+
 ### Obtención de $c'$ y $\varphi'$ con dos probetas
 
 Con dos círculos de centros $C_1$, $C_2$ y radios $R_1$, $R_2$, la recta tangente a ambos cumple $R = c'\cos\varphi' + C\operatorname{sen}\varphi'$, y por tanto:
@@ -387,6 +402,8 @@ En la práctica se ensayan tres o más probetas y se ajusta la recta de $R$ fren
 | Triaxial UU | $c_u$ | Corto plazo en arcillas saturadas |
 | Corte directo | $c'$, $\varphi'$, $\varphi'_r$ | Arenas y resistencia residual |
 | Compresión simple | $c_u = q_u/2$ | Estimación rápida en arcillas. Valores bajos |
+
+En el [laboratorio virtual](https://me1lopig.github.io/laboratorio-resistencia/) puedes comparar los cuatro equipos y abrir el simulador de cada ensayo.
 
 ## 7.6 Ampliación: empujes activo y pasivo
 
