@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compresión simple confinada</title>
-<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/lab.css?v=2">
 <style>
 #layers{display:grid;grid-template-columns:1fr 1fr 1fr 34px;gap:5px;font-size:13px;align-items:center}
 #layers button{padding:4px;margin:0}#layers input{padding:7px 6px;font-size:15px}
@@ -50,7 +50,7 @@
 <p>Con N = (1 + sen φ)/(1 − sen φ), se impone qf = (N − 1)σ₃ + 2c√N. Para φᵤ = 0 se obtiene qf = 2sᵤ. Con r = εₐ/εp, q = qf(2r − r²) hasta el pico y descenso lineal posterior. E₅₀ es la secante desde el origen al 50 % de qf en la rama ascendente. La curva sintética fija el pico y la pérdida posterior. Una sola probeta no determina simultáneamente c y φ.</p></details>
 <details><summary>Referencias y alcance</summary><p>Referencias de procedimiento para suelos · <a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-8-2019-n0061757">UNE-EN ISO 17892-8:2019, UU</a> y <a href="https://tienda.aenor.com/p/norma-une-en-iso-17892-7-2019-n0061867">UNE-EN ISO 17892-7:2019, compresión no confinada</a>. Ejemplo de la denominación <a href="https://aceweb.cat/wp-content/uploads/quaderns/Quaderns_estructures_25.pdf#page=40">compresión simple confinada</a>. Para las tensiones horizontales, <a href="https://www.fhwa.dot.gov/engineering/geotech/pubs/nhi16072.pdf#page=511">FHWA · Geotechnical Site Characterization</a>.</p><p>El modelo usa una sola probeta por ensayo y excluye correcciones instrumentales, fisuración real, evolución de presión de poros y efectos de preparación. No certifica cumplimiento UNE ni permite dimensionar una obra. No se asigna un valor normativo a K₀ ni a la presión elegida.</p></details>
 <p class=pie>Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="assets/lab.js"></script>
+<script src="assets/lab.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt,prensa,ejes}=LAB,teal='var(--celda)',ochre='var(--libre)'
 const phases=['Preparación','Montaje','Confinamiento','Carga axial','Pico','Pospico','Resultados'],modes=['Confinada','Sin confinar','Comparar'],graphs=['q – εₐ','Círculo de Mohr','Fuerza – ΔH','Área – εₐ']
