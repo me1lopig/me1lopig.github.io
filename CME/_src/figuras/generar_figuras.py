@@ -568,6 +568,72 @@ def fig73():
         s += rect(x0, 32, n * ce, n * ce, "none", GR, 1)
     svg("t7/fig-7-4-guardar.svg", 472, 202, s, "Tres formas de guardar la matriz de rigidez de un pórtico de dos vanos y cinco plantas: completa, en banda aprovechando la simetría, y dispersa")
 
+# ---------- Tema 8: enunciados de los problemas ----------
+def rep8(A, B, lado=(0, -1), alto=24, n=8, sep=5, c=RO):     # carga repartida sobre AB, con la cola de las flechas hacia «lado»
+    q = [(A[0] + (B[0] - A[0]) * k / n + lado[0] * sep, A[1] + (B[1] - A[1]) * k / n + lado[1] * sep) for k in range(n + 1)]; z = lambda v: (v[0] + lado[0] * alto, v[1] + lado[1] * alto)
+    return linea(z(q[0]), z(q[-1]), c=c, g=1.6) + "".join(fl(round(z(v)[0], 1), round(z(v)[1], 1), round(v[0], 1), round(v[1], 1), c, 1.6) for v in q)
+def txt(x, y, s, c=TI, a="middle", w=700, z=14, **k): return t(x, y, s, a, fill=c, font_weight=w, font_size=z, **k)
+def cotas(xs, y, tt): return "".join(cota(a, y, b, y) + t((a + b) / 2, y + 18, s, "middle", font_size=14) for a, b, s in zip(xs, xs[1:], tt)) + "".join(p(f"M{x},{y-6} V{y+6}", c=GR, g=1) for x in xs)
+def cotav(ys, x, tt): return "".join(cota(x, a, x, b) + t(x + 8, (a + b) / 2 + 5, s, font_size=14) for a, b, s in zip(ys, ys[1:], tt)) + "".join(p(f"M{x-6},{y} H{x+6}", c=GR, g=1) for y in ys)
+def nudos8(N, D): return "".join(num_nudo(N[k][0] + dx, N[k][1] + dy, k) for k, (dx, dy) in D.items())
+
+def fig81():
+    y = 92; X = [40 + 29 * x for x in (0, 6, 11, 13)]; s = pared(X[0], y, 48) + linea((X[0], y), (X[3], y), g=4) + rep8((X[0] + 3, y), (X[3] - 3, y), n=13) + articulado(X[1], y + 3, True) + articulado(X[2], y + 3, True) + "".join(nudo(x, y, 4.5) for x in X[1:])
+    s += txt((X[0] + X[1]) / 2, 50, "24 kN/m", RO) + fl(X[3], 24, X[3], y - 8) + txt(X[3] - 8, 40, "15 kN", RO, "end") + nudos8({1: (X[0], y), 2: (X[1], y), 3: (X[2], y), 4: (X[3], y)}, {1: (16, 26), 2: (-24, 26), 3: (-24, 26), 4: (0, 26)}) + cotas(X, 156, ("6 m", "5 m", "2 m")) + txt(230, 200, "IPE 400:  A = 84,5 cm²,  I = 23 130 cm⁴,  E = 210 GPa", w=400)
+    svg("t8/fig-8-1.svg", 460, 212, s, "Viga empotrada en 1, con rodillos en 2 y 3 y un voladizo hasta 4. Tramos de 6, 5 y 2 metros, 24 kilonewtons por metro y 15 kilonewtons en el extremo")
+def fig82():
+    y = 92; X = [36 + 27.5 * x for x in (0, 4, 8, 14)]; s = linea((X[0], y), (X[3], y), g=4) + articulado(X[0], y + 3) + articulado(X[2], y + 3, True) + articulado(X[3], y + 3, True) + rep8((X[2] + 6, y), (X[3], y), n=7) + fl(X[1], 34, X[1], y - 8) + "".join(nudo(x, y, 4.5) for x in X)
+    s += txt(X[1] + 10, 50, "80 kN", RO, "start") + txt((X[2] + X[3]) / 2, 50, "15 kN/m", RO) + nudos8({1: (X[0], y), 2: (X[1], y), 3: (X[2], y), 4: (X[3], y)}, {1: (24, 24), 2: (0, 24), 3: (-26, 24), 4: (-24, 24)}) + fl(X[2] + 24, 100, X[2] + 24, 128, OC, 2.2) + txt(X[2] + 34, 121, "10 mm", OC, "start") + cotas(X, 158, ("4 m", "4 m", "6 m")) + txt(230, 202, "IPE 450:  A = 98,8 cm²,  I = 33 740 cm⁴,  E = 210 GPa", w=400)
+    svg("t8/fig-8-2.svg", 460, 214, s, "Viga de dos vanos de 8 y 6 metros. 80 kilonewtons en el centro del primero, 15 kilonewtons por metro en el segundo y un asiento de 10 milímetros en el apoyo central")
+def fig83():
+    y = 86; X = [40 + 37 * x for x in (0, 4, 10)]; s = pared(X[0], y, 48) + linea((X[0], y), (X[2], y), g=4) + rep8((X[0] + 3, y), (X[2], y), n=12) + articulado(X[2], y + 3, True) + nudo(X[2], y, 4.5) + nudo(X[1], y, 6, "#fff", RO)
+    s += txt((X[0] + X[2]) / 2, 44, "15 kN/m", RO) + txt(X[1], 126, "rótula", RO, w=600) + nudos8({1: (X[0], y), 2: (X[1], y), 3: (X[2], y)}, {1: (16, 26), 2: (0, 22), 3: (-26, 26)}) + cotas(X, 148, ("4 m", "6 m")) + txt(230, 192, "IPE 360:  A = 72,7 cm²,  I = 16 270 cm⁴,  E = 210 GPa", w=400)
+    svg("t8/fig-8-3.svg", 460, 204, s, "Viga empotrada en 1, con una rótula a 4 metros y un rodillo en 3, 6 metros más allá. Lleva 15 kilonewtons por metro en toda su longitud")
+def fig84():
+    N = {1: (70, 210), 2: (70, 66), 3: (262, 210), 4: (262, 66)}; s = pared(48, 210, 40) + pared(48, 66, 40) + "".join(f'<g transform="translate({N[k][0]},{N[k][1]}) rotate(90)">{p("M0,0 L-10,20 H10 z", "#fff", g=1.6)}</g>' for k in (1, 2))
+    for a, b in ((1, 3), (2, 4), (3, 4), (1, 4)): s += linea(N[a], N[b], g=3.4)
+    s += linea(N[2], N[3], c=RO, g=3.4) + "".join(nudo(*v, 5.5, "#fff", AZ) for v in N.values()) + fl(262, 218, 262, 262) + txt(274, 256, "40 kN", RO, "start") + txt(214, 162, "+40 °C", RO, "start")
+    s += nudos8(N, {1: (0, 26), 2: (0, -22), 3: (-22, 20), 4: (0, -22)}) + "".join(txt(x, y, k, AZ if k != 5 else RO, font_style="italic") for k, (x, y) in enumerate(((166, 228), (166, 58), (274, 144), (128, 154), (128, 126)), 1)) + cotas((70, 262), 292, ("4 m",)) + cotav((66, 210), 318, ("3 m",))
+    for k, x in enumerate(("Todas las barras:", "A = 12 cm²", "E = 210 GPa", "α = 1,2·10⁻⁵ °C⁻¹")): s += t(334, 214 + 21 * k, x, font_size=14, font_weight=700 if k == 0 else 400)
+    svg("t8/fig-8-4.svg", 464, 322, s, "Celosía de un recuadro de 4 por 3 metros con dos diagonales, sujeta en los nudos 1 y 2. 40 kilonewtons hacia abajo en el nudo 3, y la diagonal de 2 a 3 calentada 40 grados")
+def marco8(L, h, e, x0, y0, y4=0):
+    N = {1: (x0, y0), 2: (x0, y0 - e * h), 3: (x0 + e * L, y0 - e * h), 4: (x0 + e * L, y0 - e * y4)}; return N, linea(N[1], N[2], N[3], N[4], g=4) + nudo(*N[2], 5) + nudo(*N[3], 5)
+def fig85():
+    N, s = marco8(6, 4, 36, 84, 228); s += suelo(*N[1]) + suelo(*N[4]) + fl(32, 84, 74, 84) + txt(48, 72, "30 kN", RO) + "".join(fl(x, 34, x, 76) for x in (84, 300)) + txt(94, 48, "120 kN", RO, "start") + txt(310, 48, "120 kN", RO, "start") + nudos8(N, {1: (-24, -4), 2: (20, 22), 3: (-20, 22), 4: (24, -4)}) + cotas((84, 300), 262, ("6 m",)) + cotav((84, 228), 346, ("4 m",))
+    s += txt(192, 76, "IPE 330", AZ, w=600) + txt(108, 166, "HEB 200", AZ, "start", w=600)
+    svg("t8/fig-8-5.svg", 460, 292, s, "Pórtico empotrado de 6 metros de luz y 4 de altura, con 30 kilonewtons horizontales en el nudo 2 y 120 hacia abajo en los nudos 2 y 3")
+def fig86():
+    N, s = marco8(8, 5, 32, 86, 238); s += articulado(*N[1]) + articulado(*N[4]) + rep8((90, 78), (338, 78), n=10) + txt(214, 36, "18 kN/m", RO) + rep8((86, 84), (86, 234), (-1, 0), 22, 7) + txt(6, 252, "4 kN/m", RO, "start") + nudos8(N, {1: (24, -6), 2: (20, 22), 3: (-20, 22), 4: (-24, -6)}) + cotas((86, 342), 282, ("8 m",)) + cotav((78, 238), 384, ("5 m",)) + txt(214, 98, "IPE 400", AZ, w=600) + txt(98, 166, "HEB 220", AZ, "start", w=600)
+    svg("t8/fig-8-6.svg", 460, 312, s, "Pórtico de bases articuladas, de 8 metros de luz y 5 de altura, con 18 kilonewtons por metro en la viga y viento de 4 en el pilar izquierdo")
+def fig87():
+    e = 48; O = (52, 238); N = {1: O, 2: (O[0] + 4 * e, O[1] - 3 * e), 3: (O[0] + 6.5 * e, O[1] - 3 * e)}; s = linea(N[1], N[2], N[3], g=5) + articulado(*N[1]) + articulado(*N[3]) + nudo(*N[2], 5)
+    s += "".join(fl(round(N[1][0] + 4 * e * k / 7, 1), 44, round(N[1][0] + 4 * e * k / 7, 1), round(N[1][1] - 3 * e * k / 7 - 7, 1), RO, 1.4) for k in range(8)) + p(f"M{N[1][0]},44 H{N[2][0]}", c=RO, g=1.6) + txt(148, 34, "10 kN/m en planta", RO) + rep8((N[2][0] + 8, 94), (N[3][0], 94), n=5) + txt(304, 56, "8 kN/m", RO)
+    s += nudos8(N, {1: (32, 4), 2: (6, 26), 3: (26, -12)}) + cotas((N[1][0], N[2][0], N[3][0]), 284, ("4 m", "2,5 m")) + cotav((94, 238), 402, ("3 m",)) + txt(300, 176, "Losa de 1 × 0,18 m", w=400) + txt(300, 196, "E = 30 GPa", w=400)
+    svg("t8/fig-8-7.svg", 460, 314, s, "Zanca de escalera que sube 3 metros en 4 de planta, seguida de un rellano de 2,5 metros. 10 kilonewtons por metro en planta en la zanca y 8 en el rellano, con apoyos en los dos extremos")
+def fig88():
+    N, s = marco8(10, 4, 27, 62, 190); s += suelo(*N[1]) + suelo(*N[4]) + txt(197, 34, "media: +30 °C", RO) + txt(197, 54, "cara superior 20 °C más caliente que la inferior", OC, w=600, z=13.5) + p("M68,70 H326", c=RO, g=2.4, m='stroke-dasharray="2 5"') + nudos8(N, {1: (-24, -4), 2: (20, 22), 3: (-20, 22), 4: (24, -4)}) + cotas((62, 332), 224, ("10 m",)) + cotav((82, 190), 374, ("4 m",)) + txt(197, 104, "IPE 450, h = 0,45 m", AZ, w=600) + txt(74, 156, "HEB 240", AZ, "start", w=600)
+    svg("t8/fig-8-8.svg", 460, 254, s, "Pórtico empotrado de 10 metros de luz y 4 de altura con la viga calentada 30 grados de media y con la cara superior 20 grados más caliente que la inferior")
+def fig89():
+    N, s = marco8(6, 4, 36, 60, 208); s += suelo(*N[1]) + suelo(*N[4]); x, y = N[4]
+    s += p(f"M{x+34},{y+30} m-17,0 h34", c=OC, g=1.8) + p(f"M{x},{y+4} L{x+34},{y+28}", c=OC, g=1.3, m='stroke-dasharray="4 3"') + horario(x, y - 28, 15, OC) + txt(x + 26, y - 26, "2 mrad", OC, "start") + txt(x + 58, y + 34, "5 mm →", OC, "start") + txt(x + 58, y + 16, "12 mm ↓", OC, "start") + nudos8(N, {1: (-24, -4), 2: (20, 22), 3: (-20, 22), 4: (-24, -4)}) + cotas((60, 276), 260, ("6 m",)) + cotav((64, 208), 412, ("4 m",)) + txt(168, 56, "IPE 330", AZ, w=600) + txt(72, 146, "HEB 200", AZ, "start", w=600)
+    svg("t8/fig-8-9.svg", 460, 290, s, "El pórtico del problema 5, sin cargas. La base 4 baja 12 milímetros, se desplaza 5 hacia fuera y gira 2 milirradianes en sentido horario")
+def fig810():
+    N, s = marco8(6, 4, 36, 84, 222, 1); s += suelo(*N[1]) + articulado(*N[4], True, -20) + rep8((88, 78), (296, 78), n=9) + txt(192, 36, "18 kN/m", RO) + fl(32, 78, 74, 78) + txt(46, 66, "15 kN", RO) + nudos8(N, {1: (-24, -4), 2: (20, 22), 3: (-20, 22), 4: (-26, -2)}); x, y = N[4]
+    a = math.radians(20); g = lambda r: (round(x - 26 * math.sin(a) * -1 + r * math.cos(a), 1), round(y + 26 * math.cos(a) - r * math.sin(a), 1)); s += p(f"M{g(-60)[0]},{g(-60)[1]} L{g(70)[0]},{g(70)[1]}", c=GR, g=1.4) + p(f"M{g(-60)[0]},{g(-60)[1]} h56", c=GR, g=1, m='stroke-dasharray="4 3"') + txt(g(-60)[0] + 74, g(-60)[1] + 5, "20°") + cotas((84, 300), 268, ("6 m",)) + cotav((78, 186, 222), 408, ("3 m", "1 m")) + txt(192, 98, "IPE 400", AZ, w=600) + txt(96, 166, "HEB 240", AZ, "start", w=600)
+    svg("t8/fig-8-10.svg", 460, 298, s, "Pórtico empotrado en 1, con pilares de 4 y 3 metros. El pie del segundo descansa en un rodillo sobre un plano inclinado 20 grados. 18 kilonewtons por metro en la viga y 15 horizontales en el nudo 2")
+def fig811():
+    e = 40; x0 = 30; y = 96; X = [x0 + e * v for v in (0, .5, 5, 9.5, 10)]; s = rect(x0, y, 10 * e, 24, CL, AZ, 1.8) + "".join(rect(x - 8, 62, 16, 34, "#fff", AZ, 1.5) + fl(x, 26, x, 58) for x in X[1:4]) + "".join(txt(x + d, 18, f"{v} kN", RO, a) for x, v, d, a in ((X[1], 350, -20, "start"), (X[2], 600, 0, "middle"), (X[3], 350, 20, "end")))
+    s += "".join(resorte(x0 + 10 + 38 * k, y + 24, x0 + 10 + 38 * k, y + 60) for k in range(11)) + p(f"M{x0},{y+60} H{x0+10*e}", g=1.8) + "".join(p(f"M{x0+8+12*k},{y+60} l-5,7", c=GR, g=1.1) for k in range(33)) + cotas((X[1], X[2], X[3]), 186, ("4,5 m", "4,5 m")) + cotas((X[0], X[4]), 222, ("10 m",))
+    s += txt(230, 266, "Sección 1,2 × 0,6 m,  E = 30 GPa,  balasto 30 000 kN/m³", w=400)
+    svg("t8/fig-8-11.svg", 460, 278, s, "Viga de cimentación de 10 metros con tres pilares que bajan 350, 600 y 350 kilonewtons, a medio metro de los extremos y en el centro, sobre un terreno representado por muelles")
+def fig812():
+    e = 30; X = (92, 92 + 6 * e); Y = (266, 266 - 4 * e, 266 - 7.5 * e); N = {1: (X[0], Y[0]), 2: (X[1], Y[0]), 3: (X[0], Y[1]), 4: (X[1], Y[1]), 5: (X[0], Y[2]), 6: (X[1], Y[2])}; s = linea(N[1], N[5], g=4) + linea(N[2], N[6], g=4) + linea(N[3], N[4], g=4) + linea(N[5], N[6], g=4) + suelo(*N[1]) + suelo(*N[2]) + "".join(nudo(*N[k], 5) for k in (3, 4, 5, 6))
+    for y in Y[1:]: s += rep8((X[0] + 5, y), (X[1] - 5, y), alto=18, n=8)
+    s += fl(42, Y[2], 82, Y[2]) + txt(60, Y[2] - 9, "8 kN", RO) + fl(42, Y[1], 82, Y[1]) + txt(58, Y[1] - 9, "14 kN", RO) + nudos8(N, {1: (-24, -4), 2: (-22, -4), 3: (20, 20), 4: (-20, 20), 5: (20, 20), 6: (-20, 20)}) + cotas(X, 296, ("6 m",)) + cotav((Y[2], Y[1], Y[0]), 306, ("3,5 m", "4 m")) + txt(182, Y[2] + 20, "IPE 360", AZ, w=600) + txt(104, 226, "HEB 240", AZ, "start", w=600)
+    for k, (x, c) in enumerate((("G: 22 kN/m", RO), ("Q: 12 kN/m", RO), ("V: viento", RO), ("T: +25 °C", OC))): s += txt(366, 60 + 24 * k, x, c, "start")
+    s += txt(366, 156, "G, Q y T, en las", w=400, a="start", z=13) + txt(366, 172, "dos vigas", w=400, a="start", z=13)
+    svg("t8/fig-8-12.svg", 468, 326, s, "Pórtico empotrado de una crujía de 6 metros y dos plantas de 4 y 3,5 metros, con carga permanente, sobrecarga y temperatura en las vigas, y viento de 14 y 8 kilonewtons en los nudos de la izquierda")
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46, fig51, fig52, fig53, fig54, fig55, fig56, fig61, fig62, fig63, fig64, fig65, fig66, fig71, fig72, fig73): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46, fig51, fig52, fig53, fig54, fig55, fig56, fig61, fig62, fig63, fig64, fig65, fig66, fig71, fig72, fig73, fig81, fig82, fig83, fig84, fig85, fig86, fig87, fig88, fig89, fig810, fig811, fig812): f()
     print("Figuras dibujadas")

@@ -4,7 +4,7 @@ subtitle: "Apuntes interactivos"
 toc: false
 ---
 
-Apuntes para aprender a calcular estructuras de barras con matrices, desde la rigidez de un muelle hasta un programa propio. Cada tema incluye desarrollos paso a paso, gráficos interactivos, ejemplos resueltos, código en Python, Julia y MATLAB/Octave, un cuestionario, ejercicios con datos aleatorios y un test de autoevaluación.
+Apuntes para aprender a calcular estructuras de barras con matrices, desde la rigidez de un muelle hasta un programa propio. Los siete primeros temas incluyen desarrollos paso a paso, gráficos interactivos, ejemplos resueltos, código en Python, Julia y MATLAB/Octave, un cuestionario, ejercicios con datos aleatorios y un test de autoevaluación. El último reúne problemas resueltos con la biblioteca CALFEM.
 
 ```{=html}
 <div class="temas">
@@ -15,6 +15,7 @@ Apuntes para aprender a calcular estructuras de barras con matrices, desde la ri
 <a class="tema activo" href="tema5.html"><span class="num">Tema 5</span><h3>Técnicas complementarias</h3><p>Apoyos inclinados y elásticos, condensación estática, subestructuras y ligaduras.</p></a>
 <a class="tema activo" href="tema6.html"><span class="num">Tema 6</span><h3>Métodos indirectos</h3><p>Matrices estática y cinemática, y métodos indirectos de la rigidez y de la flexibilidad.</p></a>
 <a class="tema activo" href="tema7.html"><span class="num">Tema 7</span><h3>Programación del método</h3><p>Un programa corto y comentado para celosías y pórticos planos, y una calculadora en la propia página.</p></a>
+<a class="tema activo" href="tema8.html"><span class="num">Tema 8</span><h3>Problemas resueltos</h3><p>Doce problemas de vigas, celosías y pórticos, a mano y con CALFEM: cargas, temperatura, asientos, apoyos no concordantes y terreno elástico.</p></a>
 </div>
 ```
 

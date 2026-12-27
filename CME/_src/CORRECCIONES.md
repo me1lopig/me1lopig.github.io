@@ -101,3 +101,7 @@ Se han añadido la comprobación αᵀb = I, el pilar y la viga resueltos por lo
 ## Tema 7 · Programación del método
 
 No está en las diapositivas, y todo su contenido es nuevo. El programa se ha comprobado con ocho casos de los temas 3 a 6.
+
+## Tema 8 · Problemas resueltos
+
+No está en las diapositivas. Los enunciados son propios. Los resultados se han comprobado a mano, con el programa del tema 7 y, el código, con diez resultados publicados por otros autores.

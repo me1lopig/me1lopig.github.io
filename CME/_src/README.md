@@ -20,6 +20,8 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MR](../../M
 | `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables. Como en MR, más la opción `ejemplos` de los paneles, que usa la calculadora |
 | `julia/*.jl`, `octave/*.m` y sus `salidas/` | Scripts y su salida real. Los `.m` sirven para MATLAB y Octave |
 | `python/cme.py`, `julia/programa/`, `octave/programa/` | El programa del tema 7 en los tres lenguajes. `tema7.qmd` contiene el código de `cme.py` por partes: si cambia uno, hay que cambiar el otro (lo comprueba `tests/programa.test.mjs`) |
+| `python/cme_calfem.py`, `python/t8_*.py` | Funciones de apoyo y problemas del tema 8, con CALFEM. `tema8.qmd` contiene su código (lo comprueba `tests/problemas.test.mjs`) |
+| `tests/problemas8.mjs` | Los mismos problemas en el formato de la calculadora: sirven para comprobarlos con `programa.js` y para los enlaces «Abrir este problema en la calculadora» |
 | `figuras/generar_figuras.py` | Dibuja las figuras. Lienzo de 460 de ancho y letra de 15, para que se lean en el móvil |
 | `CORRECCIONES.md` | Cambios respecto a las diapositivas (ninguna página lo enlaza) |
 
@@ -42,6 +44,7 @@ python3 generar.py --comprobar && python3 -m pytest -q tests
 5. Técnicas complementarias (hecho).
 6. Métodos matriciales indirectos (hecho).
 7. Programación del método, que no está en las diapositivas (hecho).
+8. Problemas resueltos con CALFEM, que no está en las diapositivas (hecho). Para volver a ejecutarlo hace falta `pip install calfem-python`.
 
 ## Convenciones
 
