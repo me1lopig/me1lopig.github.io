@@ -1,0 +1,873 @@
+---
+title: "Tema 6. Métodos indirectos"
+subtitle: "Cálculo Matricial de Estructuras"
+description: "Matrices estática y cinemática, relaciones de contragradiencia y métodos indirectos de la rigidez y de la flexibilidad."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {cinematica, estatica, rigidezIndirecta, flexibilidadIndirecta, HIPER, vigaContinua, ejercicioEstatica, ejercicioRigidez, ejercicioFlexibilidad} from "./ojs/indirectos.js"
+import {fmt, tx} from "./ojs/barras.js"
+import {svgUnidad, svgResultado, svgSuperposicion, svgViga} from "./ojs/dibujos6.js"
+import {panel, rango, opcion, lista} from "./ojs/controles.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A escribir **todo el equilibrio** de una estructura en una matriz y **toda su compatibilidad** en otra, y a comprobar que cada una es la traspuesta de la inversa de la otra. Con ellas resolverás la misma estructura de dos formas: con los **movimientos** como incógnitas y con las **fuerzas hiperestáticas**.
+:::
+
+## 6.1 Introducción
+
+En el método directo, la matriz de la estructura se forma sumando la de cada barra en las filas y columnas de sus nudos. En los métodos **indirectos** ese paso cambia: se escriben unas ecuaciones de equilibrio o de compatibilidad de la estructura completa, que pueden relacionar nudos que no están unidos entre sí.
+
+| | Directo de la rigidez | Indirecto de la rigidez | Indirecto de la flexibilidad |
+|---|---|---|---|
+| Incógnitas | Movimientos | Movimientos | Fuerzas hiperestáticas |
+| Ecuaciones | Equilibrio | Equilibrio | Compatibilidad |
+| A favor | Sistemático, fácil de programar | Muestra de dónde sale $\mathbf K$ | Puede dar un sistema muy pequeño |
+| En contra | Sistema grande | Sistema grande, menos sistemático | Hay que elegir las hiperestáticas |
+
+El método **indirecto de la rigidez** apenas se usa para calcular, pero ayuda a entender el directo, y es la forma en que se plantean los elementos finitos. El de la **flexibilidad** es el de compatibilidad del [Tema 1](tema1.qmd), escrito con matrices. Interesa cuando la estructura tiene pocas hiperestáticas y en problemas de optimización, por una razón que se ve en el apartado 6.6.
+
+## 6.2 Coordenadas generales y elementales
+
+Se usan dos juegos de coordenadas:
+
+- Las **generales** describen la estructura completa. A ellas se refieren las fuerzas $\mathbf F$ y los movimientos $\mathbf u$.
+- Las **elementales** describen cada barra por separado. A ellas se refieren las fuerzas $\mathbf P$ y los movimientos $\boldsymbol\delta$.
+
+$$
+\mathbf F = \mathbf K\,\mathbf u \qquad\qquad \mathbf u = \mathbf A\,\mathbf F \tag{6.1}
+$$
+
+$$
+\mathbf P = \mathbf k\,\boldsymbol\delta \qquad\qquad \boldsymbol\delta = \mathbf a\,\mathbf P \tag{6.2}
+$$
+
+La figura 6.1 muestra la estructura que se usa en todo el tema, un pilar con una viga. Se supone que las barras **no se alargan**, y por eso le bastan cuatro coordenadas generales: el desplazamiento horizontal $u_2$ y el giro $\theta_2$ de la esquina, y el desplazamiento vertical $v_3$ y el giro $\theta_3$ del extremo.
+
+![Figura 6.1. Coordenadas del pilar y la viga. Todos los giros y momentos son positivos en sentido antihorario.](figuras/t6/fig-6-1-coordenadas.svg){.figura-original fig-alt="Coordenadas generales: 1, horizontal en la esquina; 2, giro en la esquina; 3, vertical en el extremo; 4, giro en el extremo. Coordenadas elementales: 1 y 2, giros en la base y en la cabeza del pilar; 3 y 4, giros en los extremos de la viga." fig-align="center" width="560px"}
+
+La elección no es única, pero tiene condiciones, que dependen del método:
+
+- En el de la **rigidez**, los movimientos elegidos tienen que poder representar **todas las deformadas posibles** y no puede haber relaciones entre ellos. Si las hay, sobran filas y columnas.
+- En el de la **flexibilidad**, las fuerzas tienen que ser **independientes**. Por eso los movimientos de una barra se miden siempre respecto a algo de la propia barra: su otro extremo o la cuerda que los une.
+
+## 6.3 Matrices elementales
+
+En el Tema 2 una barra plana tenía seis movimientos, y tres de ellos eran de sólido rígido. Con coordenadas relativas quedan solo los **tres que la deforman**. La matriz $\mathbf k$ ya no es singular, y existe su inversa $\mathbf a$ (figura 6.2).
+
+![Figura 6.2. Coordenadas elementales más comunes.](figuras/t6/fig-6-2-elementales.svg){.figura-original fig-alt="Alargamiento de la barra, giros de los extremos respecto a la cuerda, y desplazamiento y giro del extremo J respecto al I." fig-align="center" width="560px"}
+
+**Axil.** Un solo movimiento, el alargamiento $e$:
+
+$$
+k = \frac{EA}{L} \qquad\qquad a = \frac{L}{EA} \tag{6.3}
+$$
+
+**Flexión, con los giros de los extremos** respecto a la cuerda, $\theta^* = \theta - \dfrac{v_J - v_I}{L}$:
+
+::: {.ec-clave}
+$$
+\mathbf k = \frac{EI}{L}\begin{bmatrix} 4 & 2\\ 2 & 4 \end{bmatrix} \qquad\qquad
+\mathbf a = \frac{L}{6EI}\begin{bmatrix} 2 & -1\\ -1 & 2 \end{bmatrix} \tag{6.4}
+$$
+:::
+
+**Flexión, con el desplazamiento y el giro de un extremo** respecto al otro, que se supone empotrado:
+
+$$
+\mathbf k = \begin{bmatrix} \dfrac{12EI}{L^3} & -\dfrac{6EI}{L^2}\\[2mm] -\dfrac{6EI}{L^2} & \dfrac{4EI}{L} \end{bmatrix} \qquad\qquad
+\mathbf a = \begin{bmatrix} \dfrac{L^3}{3EI} & \dfrac{L^2}{2EI}\\[2mm] \dfrac{L^2}{2EI} & \dfrac{L}{EI} \end{bmatrix} \tag{6.5}
+$$
+
+Las dos parejas describen la misma barra y dan los mismos resultados. En este tema se usa la de los giros.
+
+::: {.callout-warning appearance="simple"}
+## Los giros, respecto a la cuerda
+
+Si en (6.4) se usan los giros **absolutos**, la matriz solo sirve para barras cuyos extremos no se desplazan transversalmente, como en una viga continua. Al medirlos respecto a la cuerda el desplazamiento ya está incluido, y vale para cualquier barra.
+:::
+
+## 6.4 Matrices estática y cinemática
+
+### Matriz cinemática
+
+La **matriz cinemática** $\boldsymbol\alpha$ expresa la compatibilidad. Da los movimientos de las barras en función de los de la estructura:
+
+::: {.ec-clave}
+$$
+\boldsymbol\delta = \boldsymbol\alpha\,\mathbf u \tag{6.6}
+$$
+:::
+
+El término $\alpha_{ij}$ es el movimiento de la coordenada elemental $i$ cuando la general $j$ se mueve una unidad **y las demás están impedidas**. No hay que confundir esta matriz, en negrita, con el ángulo α de los temas anteriores.
+
+En el pilar, un desplazamiento $u_2$ hacia la derecha inclina la cuerda $u_2/h$ en sentido horario, y los dos giros respecto a ella son $+u_2/h$. En la viga, $v_3$ hacia arriba la inclina $v_3/L$ en sentido antihorario:
+
+$$
+\begin{Bmatrix} \delta_1\\ \delta_2\\ \delta_3\\ \delta_4 \end{Bmatrix} =
+\begin{bmatrix} 1/h & 0 & 0 & 0\\ 1/h & 1 & 0 & 0\\ 0 & 1 & -1/L & 0\\ 0 & 0 & -1/L & 1 \end{bmatrix}
+\begin{Bmatrix} u_2\\ \theta_2\\ v_3\\ \theta_3 \end{Bmatrix} \tag{6.7}
+$$
+
+### Matriz estática
+
+La **matriz estática** $\mathbf b$ expresa el equilibrio. Da las fuerzas en las barras en función de las aplicadas en la estructura:
+
+::: {.ec-clave}
+$$
+\mathbf P = \mathbf b\,\mathbf F \tag{6.8}
+$$
+:::
+
+El término $b_{ij}$ es la fuerza en la coordenada elemental $i$ cuando en la general $j$ actúa una fuerza unidad **y las demás son nulas**. Para obtenerla basta la estática, pero la estructura tiene que ser **isostática**. El pilar con la viga en voladizo lo es:
+
+- $F_1 = 1$, horizontal en la esquina. La base recibe un momento $h$, y la viga no trabaja.
+- $M_2 = 1$ en la esquina. Baja por todo el pilar **hasta la base**.
+- $F_3 = 1$, vertical en el extremo. Produce un momento $L$ en la esquina, que también baja hasta la base.
+- $M_3 = 1$ en el extremo. Recorre las dos barras.
+
+$$
+\mathbf b = \begin{bmatrix} h & -1 & -L & -1\\ 0 & 1 & L & 1\\ 0 & 0 & -L & -1\\ 0 & 0 & 0 & 1 \end{bmatrix} \tag{6.9}
+$$
+
+En cada columna el signo cambia a un lado y otro de un nudo, porque el momento que la viga ejerce sobre el nudo es opuesto al que el nudo ejerce sobre el pilar. La comprobación es rápida: en la esquina, las filas 2 y 3 **suman el momento aplicado** en ella, que es 1 en la segunda columna y 0 en las demás.
+
+![Figura 6.3. Significado de las columnas de las dos matrices.](figuras/t6/fig-6-3-unidad.svg){.figura-original fig-alt="Arriba, las cuatro deformadas con un solo movimiento unidad y los demás impedidos. Abajo, los cuatro diagramas de flectores con una sola fuerza unidad." fig-align="center" width="600px"}
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Columna a columna
+:::
+
+```{ojs}
+//| echo: false
+viewof uni = panel("c6-unidad", {
+  m: opcion(["Cinemática α", "Estática b"], {label: "Matriz"}),
+  j: lista(["1 · horizontal en la esquina", "2 · giro en la esquina", "3 · vertical en el extremo", "4 · giro en el extremo"], {label: "Coordenada general"}),
+  h: rango([2, 6], {step: 0.5, value: 3, label: "Altura del pilar h (m)"}),
+  L: rango([2, 6], {step: 0.5, value: 4, label: "Longitud de la viga L (m)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const j = +uni.j[0], cin = uni.m.startsWith("Cin"), a = cinematica(uni.h, uni.L), b = estatica(uni.h, uni.L), M = cin ? a : b, col = M.map((f) => f[j - 1]), n = (x) => fmt(x, cin ? 3 : 1);
+  const pr = b.map((_, c) => a.reduce((s, f, k) => s + f[j - 1] * b[k][c], 0));
+  return html`${svgDesdeTexto(svgUnidad({h: uni.h, L: uni.L, j, cinem: cin, col}))}
+  <div class="fila-matriz"><strong>${cin ? "α" : "b"} =</strong><table class="matriz"><tbody>${M.map((f) => html`<tr>${f.map((x, c) => html`<td class="${c === j - 1 ? "col" : ""}">${Math.abs(x) < 1e-12 ? "0" : n(x)}</td>`)}</tr>`)}</tbody></table></div>
+  <table class="tabla-res"><tbody>
+    <tr><td>${cin ? "Giros en el pilar, abajo y arriba" : "Momentos en el pilar, abajo y arriba"}</td><td class="num">${n(col[0])} y ${n(col[1])}</td></tr>
+    <tr><td>${cin ? "Giros en la viga, izquierda y derecha" : "Momentos en la viga, izquierda y derecha"}</td><td class="num">${n(col[2])} y ${n(col[3])}</td></tr>
+    <tr><td>Fila ${j} del producto αᵀb</td><td class="num">${pr.map((x) => fmt(x, 0)).join("  ")}</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Elige una coordenada y compara las dos matrices. En la cinemática, un movimiento solo afecta a las barras que llegan a ese nudo. En la estática, una fuerza afecta a **todo el camino** hasta el apoyo.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Barras sin alargamiento, con la base empotrada y el otro extremo libre.</li><li>Los giros elementales se miden respecto a la cuerda de cada barra, en sentido antihorario.</li><li>Las unidades de cada término dependen de su fila y de su columna.</li></ul></details>
+```
+:::
+
+### Relaciones de contragradiencia
+
+Las dos matrices no son independientes. El **principio de los trabajos virtuales** iguala el trabajo en las coordenadas elementales y en las generales, para cualquier sistema de fuerzas en equilibrio y cualquier sistema de movimientos compatible:
+
+$$
+\boldsymbol\delta^T\,\mathbf P = \mathbf u^T\,\mathbf F
+$$
+
+Se sustituye $\boldsymbol\delta = \boldsymbol\alpha\,\mathbf u$ y queda $\mathbf u^T\boldsymbol\alpha^T\mathbf P = \mathbf u^T\mathbf F$. Como la igualdad se cumple **para cualquier** $\mathbf u$, los factores que lo multiplican tienen que ser iguales. Con $\mathbf P = \mathbf b\,\mathbf F$ y cualquier $\mathbf F$ se hace lo mismo:
+
+::: {.ec-clave}
+$$
+\mathbf F = \boldsymbol\alpha^T\,\mathbf P \qquad\qquad \mathbf u = \mathbf b^T\,\boldsymbol\delta \tag{6.10}
+$$
+:::
+
+La matriz que da los movimientos de las barras sirve, traspuesta, para escribir el equilibrio, y la del equilibrio, traspuesta, para la compatibilidad. Al combinar (6.10) con las definiciones:
+
+::: {.ec-clave}
+$$
+\boldsymbol\alpha^T\,\mathbf b = \mathbf b^T\,\boldsymbol\alpha = \mathbf I \tag{6.11}
+$$
+:::
+
+Es una comprobación muy útil, porque $\boldsymbol\alpha$ se obtiene con geometría y $\mathbf b$, con estática. Si alguna tiene un error de signo, el producto no da la unidad.
+
+::: {.callout-note collapse="true"}
+## Qué cambia si la estructura es hiperestática
+
+En una estructura isostática las dos matrices son cuadradas y $\mathbf b = (\boldsymbol\alpha^T)^{-1}$. En una hiperestática hay más fuerzas en las barras que ecuaciones de equilibrio, y $\boldsymbol\alpha$ tiene más filas que columnas. La relación $\mathbf F = \boldsymbol\alpha^T\mathbf P$ sigue siendo válida, pero no basta para despejar $\mathbf P$: hay infinitas matrices $\mathbf b$ que cumplen (6.11), una por cada forma de elegir las hiperestáticas.
+:::
+
+## 6.5 Método indirecto de la rigidez
+
+Se ponen juntas las ecuaciones de todas las barras, cada una por su cuenta. La matriz es diagonal por bloques y se llama **desacoplada**:
+
+$$
+\mathbf P = \mathbf K_D\,\boldsymbol\delta \qquad\qquad
+\mathbf K_D = \begin{bmatrix} \mathbf k^a & \mathbf 0\\ \mathbf 0 & \mathbf k^b \end{bmatrix} \tag{6.12}
+$$
+
+La **matriz cinemática** se encarga de unirlas, una vez en la compatibilidad y otra, traspuesta, en el equilibrio:
+
+$$
+\mathbf F = \boldsymbol\alpha^T\mathbf P = \boldsymbol\alpha^T\mathbf K_D\,\boldsymbol\delta = \boldsymbol\alpha^T\mathbf K_D\,\boldsymbol\alpha\,\mathbf u
+$$
+
+::: {.ec-clave}
+$$
+\mathbf F = \mathbf K\,\mathbf u \qquad\qquad \mathbf K = \boldsymbol\alpha^T\,\mathbf K_D\,\boldsymbol\alpha \tag{6.13}
+$$
+:::
+
+Después de resolver, se vuelve a las barras:
+
+$$
+\boldsymbol\delta = \boldsymbol\alpha\,\mathbf u \qquad\qquad \mathbf P = \mathbf K_D\,\boldsymbol\delta \tag{6.14}
+$$
+
+La matriz $\mathbf K$ es **la misma** que la del método directo. Allí se obtiene sumando $\mathbf L\,\mathbf K'\,\mathbf L^T$ barra a barra, y aquí con un solo producto de matrices más grandes.
+
+### Ejemplo: pilar y viga con un rodillo
+
+Se añade un rodillo en el extremo 3, con $h = 3$ m, $L = 4$ m, $EI = 12\,600$ kN·m² y una fuerza de 30 kN en la esquina. Con (6.13):
+
+$$
+\mathbf K = EI\begin{bmatrix}
+\frac{12}{h^3} & \frac{6}{h^2} & 0 & 0\\
+\frac{6}{h^2} & \frac4h + \frac4L & -\frac{6}{L^2} & \frac2L\\
+0 & -\frac{6}{L^2} & \frac{12}{L^3} & -\frac{6}{L^2}\\
+0 & \frac2L & -\frac{6}{L^2} & \frac4L
+\end{bmatrix}
+$$
+
+Son los términos del Tema 2. El rodillo impide $v_3$, y se tachan la fila y la columna 3:
+
+$$
+12\,600\begin{bmatrix} 0{,}444 & 0{,}667 & 0\\ 0{,}667 & 2{,}333 & 0{,}5\\ 0 & 0{,}5 & 1 \end{bmatrix}
+\begin{Bmatrix} u_2\\ \theta_2\\ \theta_3 \end{Bmatrix} = \begin{Bmatrix} 30\\ 0\\ 0 \end{Bmatrix}
+$$
+
+$$
+u_2 = 10{,}30\ \text{mm} \qquad \theta_2 = -3{,}30\cdot 10^{-3}\ \text{rad} \qquad \theta_3 = 1{,}65\cdot 10^{-3}\ \text{rad}
+$$
+
+Con (6.14), los momentos en los extremos son $\mathbf P = \{58{,}85\ \ 31{,}15\ \ {-31{,}15}\ \ 0\}^T$ kN·m. Se comprueba que los del pilar suman $30\cdot 3 = 90$ y que en la esquina hay equilibrio.
+
+### Cargas en las barras
+
+Como en el Tema 4, se añaden las fuerzas de empotramiento $\mathbf P^*$:
+
+$$
+\mathbf P = \mathbf K_D\,\boldsymbol\delta + \mathbf P^* \tag{6.15}
+$$
+
+Hay un detalle nuevo. Las coordenadas elementales solo recogen los **momentos** de los extremos, y la carga produce también las reacciones de la barra como si estuviera biapoyada. Hay que sumarlas aparte, cambiadas de signo, como $\mathbf F^{iso}$:
+
+::: {.ec-clave}
+$$
+\mathbf K\,\mathbf u = \mathbf F + \mathbf F^{iso} - \boldsymbol\alpha^T\,\mathbf P^* \tag{6.16}
+$$
+:::
+
+Con una carga $q$ hacia abajo en la viga, $\mathbf P^* = \{0\ \ 0\ \ qL^2/12\ \ {-qL^2/12}\}^T$ y $\mathbf F^{iso}$ tiene un solo término, $-qL/2$ en la coordenada 3. Si se olvida, el resultado del pórtico no cambia, porque $v_3$ está impedido, pero la reacción del rodillo sale mal.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Pilar y viga por el método de la rigidez
+:::
+
+```{ojs}
+//| echo: false
+viewof mir = panel("c6-rigidez", {
+  m: opcion(["Deformada", "Flector M"], {label: "Ver"}),
+  H: rango([-40, 40], {step: 5, value: 30, label: "Fuerza en la esquina (kN)"}),
+  q: rango([0, 40], {step: 5, value: 0, label: "Carga en la viga (kN/m)"}),
+  s: rango([0, 20], {step: 1, value: 0, label: "Descenso del rodillo (mm)"}),
+  h: rango([2, 6], {step: 0.5, value: 3, label: "Altura h (m)"}),
+  L: rango([2, 8], {step: 0.5, value: 4, label: "Luz L (m)"}),
+  r: rango([0.5, 5], {step: 0.5, value: 1, label: "Inercia de la viga / pilar"})
+}, {validar: (v) => v.H === 0 && v.q === 0 && v.s === 0 ? "Sin cargas ni descenso no hay movimientos. Escribe alguno." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const o = {h: mir.h, L: mir.L, EI: 12600, r: mir.r, H: mir.H, q: mir.q, s: mir.s / 1000}, r = rigidezIndirecta(o), l = [0, 1, 3];
+  return html`${svgDesdeTexto(svgResultado(r, o, mir.m))}
+  <div class="fila-matriz"><strong>K / 1000 =</strong><table class="matriz"><tbody>${l.map((i) => html`<tr>${l.map((j) => html`<td>${fmt(r.K[i][j] / 1000, 2)}</td>`)}</tr>`)}</tbody></table></div>
+  <table class="tabla-res"><tbody>
+    <tr><td>Desplazamiento u₂</td><td class="num">${fmt(1000 * r.u[0], 2)} mm</td></tr>
+    <tr><td>Giros θ₂ y θ₃</td><td class="num">${fmt(1000 * r.u[1], 2)} y ${fmt(1000 * r.u[3], 2)} mrad</td></tr>
+    <tr><td>Momentos P en el pilar</td><td class="num">${fmt(r.P[0], 1)} y ${fmt(r.P[1], 1)} kN·m</td></tr>
+    <tr><td>Momentos P en la viga</td><td class="num">${fmt(r.P[2], 1)} y ${fmt(Math.abs(r.P[3]) < 1e-9 ? 0 : r.P[3], 1)} kN·m</td></tr>
+    <tr><td>Reacción del rodillo</td><td class="num">${fmt(r.R, 2)} kN</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Aumenta la inercia de la viga: la esquina gira menos y el pilar se acerca a estar empotrado en los dos extremos. Con un descenso del rodillo y sin cargas, los momentos crecen al aumentar la inercia, como en el Tema 4.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>EI = 12 600 kN·m² en el pilar. Las barras no se alargan.</li><li>K está en el orden u₂, θ₂, θ₃, sin la fila y la columna de v₃.</li><li>El rodillo impide el movimiento en los dos sentidos: una reacción negativa tira de la viga hacia abajo.</li></ul></details>
+```
+:::
+
+## 6.6 Método indirecto de la flexibilidad
+
+Ahora las incógnitas son fuerzas. La matriz que se usa es la **estática**.
+
+### Elección de las hiperestáticas
+
+Se suprimen vínculos hasta que la estructura queda **isostática**, y en su lugar se ponen las fuerzas que ejercían. Esas fuerzas son las incógnitas **hiperestáticas**. Pueden ser externas, como una reacción, o internas, como el momento en una sección. La estructura que queda se llama **base** (figura 6.4).
+
+![Figura 6.4. Tres estructuras base para el mismo problema.](figuras/t6/fig-6-4-hiperestaticas.svg){.figura-original fig-alt="El pilar y la viga con rodillo se convierten en isostáticos al quitar el rodillo, al poner una rótula en la base o al poner una rótula en la esquina." fig-align="center" width="560px"}
+
+Son coordenadas generales las hiperestáticas, $\mathbf F^H$, y los puntos donde hay fuerzas o donde se quiere conocer un movimiento, $\mathbf F^0$. **No hace falta incluir las demás**, y por eso el sistema puede ser tan pequeño.
+
+### Planteamiento
+
+Las ecuaciones de las barras se escriben con las flexibilidades:
+
+$$
+\boldsymbol\delta = \mathbf A_D\,\mathbf P \qquad\qquad
+\mathbf A_D = \begin{bmatrix} \mathbf a^a & \mathbf 0\\ \mathbf 0 & \mathbf a^b \end{bmatrix} \tag{6.17}
+$$
+
+Con (6.8) y (6.10), $\mathbf u = \mathbf b^T\boldsymbol\delta = \mathbf b^T\mathbf A_D\,\mathbf P = \mathbf b^T\mathbf A_D\,\mathbf b\,\mathbf F$:
+
+::: {.ec-clave}
+$$
+\mathbf u = \mathbf A\,\mathbf F \qquad\qquad \mathbf A = \mathbf b^T\,\mathbf A_D\,\mathbf b \tag{6.18}
+$$
+:::
+
+Este sistema es el de la estructura **base**, a la que todavía le faltan los vínculos suprimidos. Para imponerlos se separan las dos clases de coordenadas:
+
+$$
+\mathbf P = \begin{bmatrix} \mathbf b^0 & \mathbf b^H \end{bmatrix} \begin{Bmatrix} \mathbf F^0\\ \mathbf F^H \end{Bmatrix} \tag{6.19}
+$$
+
+$$
+\begin{Bmatrix} \mathbf u^0\\ \mathbf u^H \end{Bmatrix} =
+\begin{bmatrix} \mathbf A^{00} & \mathbf A^{0H}\\ \mathbf A^{H0} & \mathbf A^{HH} \end{bmatrix}
+\begin{Bmatrix} \mathbf F^0\\ \mathbf F^H \end{Bmatrix} \qquad
+\begin{aligned} \mathbf A^{HH} &= \mathbf b^{HT}\mathbf A_D\,\mathbf b^H\\ \mathbf A^{H0} &= \mathbf b^{HT}\mathbf A_D\,\mathbf b^0 \end{aligned} \tag{6.20}
+$$
+
+En la estructura real el vínculo existe, y su movimiento es nulo: $\mathbf u^H = \mathbf 0$. De ahí salen las hiperestáticas, y con ellas todo lo demás:
+
+::: {.ec-clave}
+$$
+\mathbf F^H = -\left(\mathbf A^{HH}\right)^{-1}\mathbf A^{H0}\,\mathbf F^0
+\qquad\qquad
+\mathbf u^0 = \mathbf A^{00}\,\mathbf F^0 + \mathbf A^{0H}\,\mathbf F^H \tag{6.21}
+$$
+:::
+
+Solo se resuelven tantas ecuaciones como hiperestáticas haya.
+
+### El mismo ejemplo
+
+Se quita el rodillo, y la incógnita es su reacción $X$. La estructura base es la del apartado 6.4, y sus columnas ya están en (6.9), la primera y la tercera:
+
+$$
+\mathbf b^0 = \begin{Bmatrix} 3\\ 0\\ 0\\ 0 \end{Bmatrix} \qquad
+\mathbf b^H = \begin{Bmatrix} -4\\ 4\\ -4\\ 0 \end{Bmatrix} \qquad
+\mathbf A_D = \frac{1}{EI}\begin{bmatrix} 1 & -\frac12 & 0 & 0\\ -\frac12 & 1 & 0 & 0\\ 0 & 0 & \frac43 & -\frac23\\ 0 & 0 & -\frac23 & \frac43 \end{bmatrix}
+$$
+
+$$
+A^{HH} = \frac{69{,}33}{EI} \qquad A^{H0} = -\frac{18}{EI} \qquad X = \frac{18\cdot 30}{69{,}33} = 7{,}79\ \text{kN}
+$$
+
+$$
+\mathbf P = \mathbf b^0\cdot 30 + \mathbf b^H\cdot 7{,}79 = \{58{,}85\ \ 31{,}15\ \ {-31{,}15}\ \ 0\}^T\ \text{kN}\cdot\text{m}
+$$
+
+Son los momentos del apartado 6.5, con **una ecuación en lugar de tres**.
+
+### Cargas en las barras y movimientos impuestos
+
+Se descompone el problema en dos estados, distintos de los del Tema 4 (figura 6.5). En el (b1) no se bloquean los nudos, sino que se **sueltan los extremos** de cada barra, que queda biapoyada. No hay momentos en ellos, $\mathbf P^* = \mathbf 0$, pero sí giros, $\boldsymbol\delta^*$. En el (b2) se aplican en los nudos las reacciones de esas barras, cambiadas de signo.
+
+![Figura 6.5. Descomposición con las barras biapoyadas.](figuras/t6/fig-6-5-cargas.svg){.figura-original fig-alt="La carga en la viga es la suma de la viga biapoyada, con reacciones qL/2, y de esas reacciones cambiadas de signo aplicadas en los nudos." fig-align="center" width="560px"}
+
+Los giros $\boldsymbol\delta^*$ producen movimientos $\mathbf u^* = \mathbf b^T\boldsymbol\delta^*$, que se suman. Si además un vínculo tiene un movimiento conocido $\bar{\mathbf u}^H$, como un asiento, se sustituye el cero por su valor:
+
+::: {.ec-clave}
+$$
+\mathbf A^{HH}\,\mathbf F^H = \bar{\mathbf u}^H - \mathbf A^{H0}\left(\mathbf F^0 + \mathbf F^{iso}\right) - \mathbf b^{HT}\,\boldsymbol\delta^* \tag{6.22}
+$$
+:::
+
+$\mathbf F^{iso}$ son las mismas fuerzas que en (6.16). En una viga con carga repartida $q$ hacia abajo, los giros de los extremos son $\mp qL^3/24EI$. Con $q = 20$ kN/m en el ejemplo, y tomando $qL/2 = 40$ kN sobre la propia coordenada del rodillo:
+
+$$
+69{,}33\,X = 69{,}33\cdot 40 - 4\cdot\frac{20\cdot 4^3}{24} \qquad\Rightarrow\qquad X = 36{,}92\ \text{kN}
+$$
+
+Los momentos finales a lo largo de la viga son los que dan los extremos **más los de la viga biapoyada**.
+
+::: {.callout-important appearance="simple"}
+## Los movimientos que se obtienen son relativos
+
+Los $\boldsymbol\delta$ calculados con (6.17) están medidos respecto a la cuerda de cada barra. No son los giros de los nudos y no tienen por qué ser nulos en un empotramiento. Para conocer el movimiento de un punto hay que incluirlo en $\mathbf F^0$, aunque su fuerza sea cero, y usar $\mathbf u = \mathbf b^T\boldsymbol\delta$.
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · La misma solución con tres hiperestáticas
+:::
+
+```{ojs}
+//| echo: false
+viewof mif = panel("c6-flexibilidad", {
+  x: lista(HIPER, {label: "Hiperestática X"}),
+  H: rango([-40, 40], {step: 5, value: 30, label: "Fuerza en la esquina (kN)"}),
+  q: rango([0, 40], {step: 5, value: 20, label: "Carga en la viga (kN/m)"}),
+  s: rango([0, 20], {step: 1, value: 0, label: "Descenso del rodillo (mm)"})
+}, {validar: (v) => v.H === 0 && v.q === 0 && v.s === 0 ? "Sin cargas ni descenso no hay esfuerzos. Escribe alguno." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const o = {H: mif.H, q: mif.q, s: mif.s / 1000}, f = flexibilidadIndirecta(o, mif.x), k = HIPER.indexOf(mif.x), un = k ? "kN·m" : "kN", d = k ? "mrad" : "mm";
+  return html`${svgDesdeTexto(svgSuperposicion(f, o, k))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Movimiento del vínculo suprimido, con X = 0</td><td class="num">${fmt(1000 * f.uH0, 2)} ${d}</td></tr>
+    <tr><td>El que produce X = 1 ${un}</td><td class="num">${fmt(1000 * f.aHH, 3)} ${d}</td></tr>
+    <tr><td>Hiperestática X</td><td class="num">${fmt(f.X, 2)} ${un}</td></tr>
+    <tr><td>Reacción del rodillo</td><td class="num">${fmt(f.R, 2)} kN</td></tr>
+    <tr><td>Desplazamiento de la esquina, u₂</td><td class="num">${fmt(1000 * f.u[0], 2)} mm</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Cambia la hiperestática: los dos primeros diagramas son otros, pero la suma siempre es la misma. Con los datos iniciales, la rótula en la esquina es la que menos corrección necesita, porque su estructura base es la que más se parece a la real.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>h = 3 m, L = 4 m y EI = 12 600 kN·m² en las dos barras, sin alargamientos.</li><li>Los círculos blancos son las rótulas que se ponen en la estructura base.</li><li>El primer movimiento de la tabla es el de las cargas, sin el descenso del rodillo.</li></ul></details>
+```
+:::
+
+### No todas las elecciones son igual de buenas
+
+Cualquier estructura base isostática lleva al mismo resultado con aritmética exacta. Un ordenador redondea, y entonces importa cómo es $\mathbf A^{HH}$. Una viga continua es el caso típico. Se puede hacer isostática quitando los apoyos intermedios o poniendo rótulas sobre ellos.
+
+Con las **reacciones**, cada incógnita mueve toda la viga, y la matriz está llena de números parecidos. Con los **momentos en los apoyos**, cada incógnita solo afecta a los dos vanos vecinos, y la matriz tiene tres diagonales:
+
+$$
+\frac{L}{6EI}\left(M_{i-1} + 4M_i + M_{i+1}\right) = -\frac{qL^3}{12EI}
+$$
+
+Es la **ecuación de los tres momentos**, para vanos iguales con carga $q$ en todos y con $M$ positivo si tracciona abajo.
+
+El **número de condición** mide cuánto se amplifican los errores de redondeo. Cuanto mayor es, menos cifras de la solución son fiables.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · Buenas y malas hiperestáticas
+:::
+
+```{ojs}
+//| echo: false
+viewof vig = panel("c6-viga", {
+  x: opcion(["Reacciones", "Momentos en los apoyos"], {label: "Hiperestáticas"}),
+  n: rango([2, 8], {step: 1, value: 6, label: "Número de vanos"}),
+  c: rango([3, 8], {step: 1, value: 4, label: "Cifras con las que se calcula A"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const m = vig.x !== "Reacciones", e = vigaContinua(vig.n, vig.x), r = vigaContinua(vig.n, vig.x, vig.c), er = 100 * Math.abs(r.M1 / e.M1 - 1), mal = !r.X || !Number.isFinite(er);
+  return html`${svgDesdeTexto(svgViga(vig.n, r, m))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Número de condición de A</td><td class="num">${fmt(e.cond, e.cond < 10 ? 2 : 0)}</td></tr>
+    <tr><td>Momento exacto en el primer apoyo intermedio</td><td class="num">${fmt(e.M1, 4)} qL²</td></tr>
+    <tr><td>Con A redondeada a ${vig.c} cifras</td><td class="num">${mal ? "sin solución" : `${fmt(r.M1, 4)} qL²`}</td></tr>
+    <tr><td>Error</td><td class="num">${mal ? "—" : `${fmt(er, er < 1 ? 3 : 1)} %`}</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Con las reacciones, redondear a 4 cifras una viga de 6 vanos ya da un error de varios puntos. Con los momentos, el mismo redondeo apenas se nota. Baja a 3 cifras y compara.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Vanos iguales, de inercia constante y con carga q en todos. Extremos apoyados.</li><li>Se redondean A y los términos independientes, y el resto se calcula con toda la precisión. Un ordenador trabaja con unas 16 cifras: el ejemplo exagera el efecto para que se vea.</li><li>Las dos matrices tienen unidades distintas. En cada una se comparan términos del mismo tipo.</li></ul></details>
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Por qué interesa en optimización
+
+Al dimensionar se cambian muchas veces las secciones sin tocar la geometría. En (6.18) las secciones solo aparecen en $\mathbf A_D$. Las matrices $\mathbf b^0$ y $\mathbf b^H$ dependen de la geometría y **no cambian**. En una estructura isostática los esfuerzos ni siquiera dependen de las secciones. En una hiperestática basta con rehacer un sistema de pocas ecuaciones en cada intento.
+:::
+
+## 6.7 Barras con alargamiento
+
+Si no se desprecian los alargamientos, cada barra plana tiene tres coordenadas elementales: $e$, $\theta_I^*$ y $\theta_J^*$, con las fuerzas $N$, $M_I$ y $M_J$. Con $c$ y $s$ el coseno y el seno del ángulo de la barra, sus filas de $\boldsymbol\alpha$ salen de proyectar los movimientos de los extremos sobre la barra y sobre su perpendicular:
+
+::: {.ec-clave}
+$$
+\begin{Bmatrix} e\\ \theta_I^*\\ \theta_J^* \end{Bmatrix} =
+\begin{bmatrix} -c & -s & 0 & c & s & 0\\[1mm] -\frac sL & \frac cL & 1 & \frac sL & -\frac cL & 0\\[1mm] -\frac sL & \frac cL & 0 & \frac sL & -\frac cL & 1 \end{bmatrix}
+\begin{Bmatrix} u_I\\ v_I\\ \theta_I\\ u_J\\ v_J\\ \theta_J \end{Bmatrix} \tag{6.23}
+$$
+:::
+
+Se escriben una vez y sirven para cualquier barra. Con $\mathbf k$ de (6.3) y (6.4), el producto $\boldsymbol\alpha^T\mathbf k\,\boldsymbol\alpha$ da la matriz de $6\times 6$ en ejes globales del Tema 2.
+
+## 6.8 Ejemplo completo
+
+El pórtico de cinco nudos del Tema 3, con 30 kN horizontales en el nudo 2 y 60 kN verticales en el 3, se resuelve con los dos métodos.
+
+**Rigidez.** Hay 5 barras con 3 coordenadas elementales cada una, y 3 nudos libres. $\boldsymbol\alpha$ es de $15\times 9$ y $\mathbf K_D$, de $15\times 15$. Quedan **9 ecuaciones**.
+
+**Flexibilidad.** El pórtico es seis veces hiperestático: hay 15 esfuerzos y 6 reacciones para 15 ecuaciones de equilibrio. Se suprime el apoyo 4, con sus tres reacciones, y se corta la barra $b$ junto al nudo 3, con sus tres esfuerzos (figura 6.6). La estructura base es un árbol empotrado en 1. Quedan **6 ecuaciones**.
+
+![Figura 6.6. Estructura base e hiperestáticas del pórtico.](figuras/t6/fig-6-6-portico.svg){.figura-original fig-alt="Pórtico empotrado solo en el nudo 1, con la barra b cortada junto al nudo 3. X1, X2 y X3 son las reacciones en 4, y X4, X5 y X6, los esfuerzos en el corte." fig-align="center" width="560px"}
+
+En un árbol, la matriz $\mathbf b$ se puede escribir a mano, porque cada fuerza baja por un único camino hasta el apoyo. En el programa se obtiene con (6.11), invirtiendo la matriz $\boldsymbol\alpha^T$ de la estructura base, que es cuadrada.
+
+Las hiperestáticas son las reacciones en 4, de −15,26 kN, 69,73 kN y 25,75 kN·m, y las tres del corte, de 2,28 kN, 3,21 kN y −0,45 kN·m. Los momentos en los extremos y el desplazamiento coinciden con los del Tema 3:
+
+| Barra | $N$ (kN) | $M_I$ (kN·m) | $M_J$ (kN·m) |
+|---|--:|--:|--:|
+| $a$ (1–2) | 9,73 | 25,34 | 18,87 |
+| $b$ (2–3) | 3,76 | −5,55 | −0,45 |
+| $c$ (5–2) | −17,55 | −12,74 | −13,32 |
+| $d$ (5–3) | −63,21 | −7,30 | 0,45 |
+| $e$ (5–4) | −69,73 | 20,04 | 25,75 |
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+
+nudos = np.array([[0, 0], [0, 3], [4, 6], [4, 0], [4, 3], [4, 6]], float)   # el 6 es el extremo cortado de la barra b
+barras = [(1, 2), (2, 3), (5, 2), (5, 3), (5, 4)]                          # a, b, c, d, e
+EA, EI = 210e6*80e-4, 210e6*6000e-8                                        # kN, kN·m²
+
+def matrices(barras):
+    """Matriz cinemática y rigidez desacoplada. Elementales de cada barra: N, M_I, M_J"""
+    al, KD = np.zeros((15, 18)), np.zeros((15, 15))
+    for e, (i, j) in enumerate(barras):
+        d = nudos[j-1] - nudos[i-1]
+        L = np.hypot(*d)
+        c, s = d/L
+        f = slice(3*e, 3*e+3)
+        al[f, 3*i-3:3*i] = [[-c, -s, 0], [-s/L, c/L, 1], [-s/L, c/L, 0]]   # (6.23)
+        al[f, 3*j-3:3*j] = [[c, s, 0], [s/L, -c/L, 0], [s/L, -c/L, 1]]
+        KD[f, f] = [[EA/L, 0, 0], [0, 4*EI/L, 2*EI/L], [0, 2*EI/L, 4*EI/L]]
+    return al, KD
+
+# 1. Rigidez: movimientos de los nudos 2, 3 y 5
+al, KD = matrices(barras)
+al = al[:, [3, 4, 5, 6, 7, 8, 12, 13, 14]]
+K = al.T @ KD @ al                                                         # (6.13)
+F = np.zeros(9)
+F[0], F[4] = 30, -60
+u = np.linalg.solve(K, F)
+Pr = KD @ al @ u                                                           # (6.14)
+
+# 2. Flexibilidad: sin el apoyo 4 y con la barra b cortada junto al nudo 3
+al, KD = matrices([(1, 2), (2, 6), (5, 2), (5, 3), (5, 4)])
+b = np.linalg.inv(al[:, 3:].T)                                             # (6.11)
+AD = np.linalg.inv(KD)
+g = lambda n, k: 3*(n - 2) + k                                             # columna de la fuerza k en el nudo n
+b0 = b[:, [g(2, 0), g(3, 1)]]
+bH = np.column_stack([b[:, g(4, k)] for k in range(3)]
+                     + [b[:, g(6, k)] - b[:, g(3, k)] for k in range(3)])
+F0 = np.array([30.0, -60.0])
+AHH = bH.T @ AD @ bH                                                       # (6.20)
+X = np.linalg.solve(AHH, -bH.T @ AD @ b0 @ F0)                             # (6.21)
+P = b0 @ F0 + bH @ X
+u0 = b0.T @ AD @ P
+
+print(f"Ecuaciones: {len(u)} por rigidez y {len(X)} por flexibilidad")
+print("Barra      N       M_I       M_J   (flexibilidad)")
+for e in range(5):
+    print("  " + "abcde"[e] + "".join(f"  {x:8.2f}" for x in P[3*e:3*e+3]))
+print("Mayor diferencia entre los dos métodos:", "menor que 1e-6" if abs(P - Pr).max() < 1e-6 else "¡revisar!")
+print(f"Reacciones en 4: {X[0]:.2f} kN, {X[1]:.2f} kN y {X[2]:.2f} kN·m")
+print(f"u2 = {1000*u[0]:.3f} mm (rigidez) y {1000*u0[0]:.3f} mm (flexibilidad)")
+print(f"Número de condición: {np.linalg.cond(K):.0f} (K) y {np.linalg.cond(AHH):.0f} (A)")
+```
+
+## Julia
+
+```julia
+{{< include julia/t6_02_portico.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t6_02_portico.txt >}}
+```
+
+## MATLAB / Octave
+
+```matlab
+{{< include octave/t6_02_portico.m >}}
+```
+
+```{.text .salida-julia}
+{{< include octave/salidas/t6_02_portico.txt >}}
+```
+:::
+
+El código del pilar y la viga, con las matrices $\boldsymbol\alpha$ y $\mathbf b$ del apartado 6.4, es más corto:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+h, L, EI, H = 3.0, 4.0, 12600.0, 30.0                        # m, kN·m², kN
+
+# Coordenadas generales: u2, θ2, v3, θ3. Elementales: pilar (1, 2) y viga (2, 3)
+al = np.array([[1/h, 0, 0, 0], [1/h, 1, 0, 0], [0, 1, -1/L, 0], [0, 0, -1/L, 1]])      # (6.7)
+b = np.array([[h, -1, -L, -1], [0, 1, L, 1], [0, 0, -L, -1], [0, 0, 0, 1]])            # (6.9)
+print("αᵀb = I:", np.allclose(al.T @ b, np.eye(4)))
+
+k = lambda L: EI/L*np.array([[4, 2], [2, 4]])                # (6.4)
+O = np.zeros((2, 2))
+KD = np.block([[k(h), O], [O, k(L)]])
+AD = np.linalg.inv(KD)
+
+def muestra(n, P, u, R):
+    print(f"{n:<12s} P = " + "  ".join(f"{x + 0:.2f}" for x in P.round(9)) + f" kN·m   u2 = {1000*u:.3f} mm   R3 = {R:.3f} kN")
+
+# 1. Método indirecto de la rigidez: v3 = 0
+K = al.T @ KD @ al                                           # (6.13)
+l = [0, 1, 3]
+u = np.zeros(4)
+u[l] = np.linalg.solve(K[np.ix_(l, l)], [H, 0, 0])
+muestra("Rigidez", KD @ al @ u, u[0], K[2] @ u)
+
+# 2. Método indirecto de la flexibilidad: la hiperestática es la reacción en 3
+b0, bH = b[:, 0], b[:, 2]
+AHH, AH0 = bH @ AD @ bH, bH @ AD @ b0                        # (6.20)
+X = -AH0*H/AHH                                               # (6.21)
+P = b0*H + bH*X
+muestra("Flexibilidad", P, b0 @ AD @ P, X)
+```
+
+## Julia
+
+```julia
+{{< include julia/t6_01_pilar_viga.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t6_01_pilar_viga.txt >}}
+```
+
+## MATLAB / Octave
+
+```matlab
+{{< include octave/t6_01_pilar_viga.m >}}
+```
+
+```{.text .salida-julia}
+{{< include octave/salidas/t6_01_pilar_viga.txt >}}
+```
+:::
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. ¿Qué matriz se usa en cada método, la estática o la cinemática?**
+
+::: {.callout-note collapse="true"}
+## Solución
+En el de la rigidez, la **cinemática**: $\mathbf K = \boldsymbol\alpha^T\mathbf K_D\,\boldsymbol\alpha$. En el de la flexibilidad, la **estática**: $\mathbf A = \mathbf b^T\mathbf A_D\,\mathbf b$. Es fácil confundirlas, porque el método de la rigidez se llama también de equilibrio. El equilibrio aparece en él a través de la traspuesta, $\mathbf F = \boldsymbol\alpha^T\mathbf P$.
+:::
+
+**2. Un momento aplicado en la esquina del pilar y la viga en voladizo, ¿qué barras hace trabajar?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Solo el pilar, de arriba abajo, con un flector constante. La viga está libre en su extremo y no puede llevar ese momento a ningún apoyo. Por eso la segunda columna de $\mathbf b$ es $\{-1\ \ 1\ \ 0\ \ 0\}^T$: el pilar recibe el momento en la cabeza y la base lo equilibra.
+:::
+
+**3. ¿Por qué la matriz desacoplada $\mathbf K_D$ se puede invertir y la $\mathbf K'$ del Tema 2 no?**
+
+::: {.callout-note collapse="true"}
+## Solución
+$\mathbf K'$ incluye los movimientos de sólido rígido de la barra, que no producen fuerzas, y por eso es singular. En $\mathbf K_D$ solo están los movimientos que la deforman. Cada uno necesita una fuerza, y existe la flexibilidad.
+:::
+
+**4. Un compañero obtiene un producto $\boldsymbol\alpha^T\mathbf b$ que no es la unidad. ¿Qué puede haber ocurrido?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Hay un error en una de las dos, casi siempre de signo o de sentido de una coordenada, o las dos matrices no usan **las mismas coordenadas** generales y elementales. La posición del término equivocado orienta: la fila es la coordenada general de $\boldsymbol\alpha$ y la columna, la de $\mathbf b$.
+:::
+
+**5. En el ejemplo del pilar y la viga, ¿se puede elegir como hiperestática la reacción vertical de la base?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Sí, aunque es poco natural. Sin ella, la base conserva el momento y la fuerza horizontal, y el rodillo sujeta el conjunto en vertical: la estructura base es isostática y estable. La reacción de la base y la del rodillo suman siempre la carga vertical, así que conocer una es conocer la otra. La que **no** se puede suprimir es la reacción **horizontal** de la base, porque es la única que equilibra las fuerzas horizontales y quedaría un mecanismo.
+:::
+
+**6. Un pórtico de un vano y diez plantas, con las bases empotradas, ¿qué sistema da con cada método?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Con el de la rigidez hay 20 nudos libres y 60 movimientos, o 30 si no se consideran los alargamientos: 20 giros y 10 desplazamientos horizontales. Con el de la flexibilidad, cada planta forma un contorno cerrado con tres hiperestáticas: 30. Con programas de uso general se elige el primero, porque no obliga a decidir nada.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulsas el botón cambian los datos. Resuelve el ejercicio y despliega la solución para comprobarlo.
+
+### Ejercicio A · Matriz estática
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nA = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eA = { nA; return ejercicioEstatica(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>El pilar y la viga en voladizo de la figura 6.1 miden <b>h = ${eA.h} m</b> y <b>L = ${eA.L} m</b>. Escribe la matriz estática y calcula los momentos en los extremos de las barras con <b>${eA.H} kN</b> horizontales en la esquina, hacia la derecha, y <b>${eA.V} kN</b> verticales en el extremo de la viga, hacia abajo.</p>
+${plegable("Ver la solución",
+  html`<p>Con (6.9):</p>`,
+  tex.block`\mathbf b = \begin{bmatrix} ${eA.h} & -1 & -${eA.L} & -1\\ 0 & 1 & ${eA.L} & 1\\ 0 & 0 & -${eA.L} & -1\\ 0 & 0 & 0 & 1 \end{bmatrix} \qquad \mathbf F = \begin{Bmatrix} ${eA.H}\\ 0\\ -${eA.V}\\ 0 \end{Bmatrix}`,
+  html`<p>Producto P = b F, en kN·m:</p>`,
+  tex.block`P_1 = ${eA.h}\cdot ${eA.H} + ${eA.L}\cdot ${eA.V} = ${tx(eA.P[0], 0)}`,
+  tex.block`P_2 = -${eA.L}\cdot ${eA.V} = ${tx(eA.P[1], 0)} \qquad P_3 = ${tx(eA.P[2], 0)} \qquad P_4 = 0`,
+  html`<p>Comprobación con (6.10): αᵀP devuelve las fuerzas aplicadas ${eA.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio B · Método de la rigidez
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nB = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eB = { nB; return ejercicioRigidez(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>El pilar y la viga con rodillo del apartado 6.5 miden <b>h = ${eB.h} m</b> y <b>L = ${eB.L} m</b>, con EI = <b>${fmt(eB.EI, 0)} kN·m²</b>. En la esquina actúan <b>${eB.H} kN</b> horizontales. Calcula los movimientos, los momentos en los extremos y la reacción del rodillo.</p>
+${plegable("Ver la solución",
+  html`<p>En el rodillo no hay momento, y la última ecuación da θ₃ = −θ₂/2. Quedan dos:</p>`,
+  tex.block`\begin{bmatrix} \dfrac{12}{h^3} & \dfrac{6}{h^2}\\[4mm] \dfrac{6}{h^2} & \dfrac4h + \dfrac3L \end{bmatrix} \begin{Bmatrix} u_2\\ \theta_2 \end{Bmatrix} = \begin{Bmatrix} ${eB.H}/EI\\ 0 \end{Bmatrix}`,
+  tex.block`u_2 = ${tx(1000 * eB.u, 3)}\ \text{mm} \qquad \theta_2 = ${tx(1000 * eB.t, 3)}\cdot 10^{-3}\ \text{rad} \qquad \theta_3 = ${tx(1000 * eB.t3, 3)}\cdot 10^{-3}\ \text{rad}`,
+  html`<p>Con (6.14), en kN·m:</p>`,
+  tex.block`P_1 = ${tx(eB.P[0], 2)} \qquad P_2 = ${tx(eB.P[1], 2)} \qquad P_3 = ${tx(eB.P[2], 2)} \qquad P_4 = 0`,
+  tex.block`R = -\frac{P_3}{L} = ${tx(eB.R, 2)}\ \text{kN}`,
+  html`<p>Comprobación: P₁ + P₂ = ${fmt(eB.H * eB.h, 0)} kN·m, que es H·h, y el método de la flexibilidad da la misma reacción ${eB.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio C · Método de la flexibilidad
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nC = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eC = { nC; return ejercicioFlexibilidad(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>La misma estructura, con <b>h = ${eC.h} m</b>, <b>L = ${eC.L} m</b> y EI = <b>${fmt(eC.EI, 0)} kN·m²</b>, lleva <b>${eC.q} kN/m</b> hacia abajo en la viga${eC.s ? html`, y el rodillo desciende <b>${fmt(1000 * eC.s, 0)} mm</b>` : ""}. Calcula la reacción del rodillo y el momento en la esquina.</p>
+${plegable("Ver la solución",
+  html`<p>Se toma como hiperestática la reacción. Flexibilidad del vínculo suprimido, con la tercera columna de (6.9):</p>`,
+  tex.block`A^{HH} = \frac{L^2}{EI}\left(h + \frac L3\right) = ${tx(1000 * eC.a, 4)}\ \text{mm/kN}`,
+  html`<p>La carga equivale a qL/2 en el extremo, hacia abajo, más el giro de la viga biapoyada, que levanta el extremo:</p>`,
+  tex.block`L\cdot\frac{qL^3}{24EI} = ${tx(1000 * eC.d, 3)}\ \text{mm}`,
+  html`<p>Con (6.22):</p>`,
+  tex.block`X = \frac{qL}{2} - \frac{${tx(1000 * eC.d, 3)}${eC.s ? ` + ${fmt(1000 * eC.s, 0)}` : ""}}{${tx(1000 * eC.a, 4)}} = ${tx(eC.X, 2)}\ \text{kN}`,
+  tex.block`M_2 = \frac{qL^2}{2} - X\,L = ${tx(eC.M2, 2)}\ \text{kN}\cdot\text{m}`,
+  html`<p>Comprobación: el método de la rigidez da la misma reacción y el mismo momento ${eC.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "La matriz cinemática relaciona…", ["las fuerzas en las barras con las de la estructura", "los movimientos de las barras con los de la estructura", "las fuerzas con los movimientos de cada barra", "las reacciones con las cargas"], 1, "δ = α u. Es una matriz de compatibilidad y solo depende de la geometría.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El término b_ij de la matriz estática es…", ["el movimiento en i al mover j una unidad", "la rigidez entre i y j", "la fuerza en la coordenada elemental i cuando actúa una fuerza unidad en la general j", "la reacción en j por una carga en i"], 2, "P = b F, con todas las demás fuerzas nulas.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Las relaciones de contragradiencia se deducen de…", ["el principio de los trabajos virtuales", "la ley de Hooke", "la simetría de K", "el teorema de los tres momentos"], 0, "δᵀP = uᵀF se cumple para cualquier material, y por eso αᵀb = I no depende de las secciones.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "En el método indirecto de la rigidez, K es igual a…", ["bᵀ K_D b", "α K_D αᵀ", "αᵀ K_D b", "αᵀ K_D α"], 3, "La matriz cinemática aparece dos veces: en la compatibilidad y, traspuesta, en el equilibrio.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "El tamaño del sistema que se resuelve en el método de la flexibilidad es…", ["el número de nudos", "el número de barras", "el número de hiperestáticas", "el número de grados de libertad"], 2, "Las demás coordenadas generales no son incógnitas: sus fuerzas se conocen.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "La condición uᴴ = 0 significa que…", ["las hiperestáticas son nulas", "el vínculo suprimido existe en la estructura real y no se mueve", "la estructura base no se deforma", "no hay cargas en las barras"], 1, "Si el vínculo tiene un movimiento conocido, como un asiento, se sustituye el cero por ese valor.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "Una viga continua de 5 vanos, con los extremos apoyados, tiene… hiperestáticas de flexión", ["4", "5", "6", "10"], 0, "Una por cada apoyo intermedio. Con sus momentos como incógnitas, la matriz tiene tres diagonales.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "Con carga en una barra, en el estado (b1) del método de la flexibilidad…", ["los nudos están bloqueados", "las barras están biapoyadas y sus extremos giran", "las barras no se deforman", "las hiperestáticas valen uno"], 1, "No hay momentos en los extremos, P* = 0, pero sí giros δ*. Bloquear los nudos es lo que se hace en el método de la rigidez.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

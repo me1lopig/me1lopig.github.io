@@ -14,6 +14,7 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MR](../../M
 | `ojs/estructuras.js` | Método directo de la rigidez para estructuras planas: ensamblaje, apoyos, reacciones, esfuerzos y numeración (tema 3) |
 | `ojs/cargas.js` | Fuerzas de empotramiento, movimientos de los apoyos, temperatura y leyes de esfuerzos (tema 4) |
 | `ojs/tecnicas.js` | Apoyos inclinados y elásticos, condensación, rótulas, subestructuras y ligaduras (tema 5) |
+| `ojs/indirectos.js` | Matrices estática y cinemática, y métodos indirectos de la rigidez y de la flexibilidad (tema 6) |
 | `ojs/dibujos.js`, `ojs/dibujos2.js`… `ojs/dibujos5.js` | Gráficos SVG de los interactivos de cada tema |
 | `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables (iguales que en MR) |
 | `julia/*.jl`, `octave/*.m` y sus `salidas/` | Scripts y su salida real. Los `.m` sirven para MATLAB y Octave |

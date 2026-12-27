@@ -79,10 +79,21 @@ Se han añadido los valores de las fuerzas de empotramiento con carga repartida 
 
 Se han añadido la relación con el módulo de balasto, la matriz de la barra con deslizadera, los multiplicadores de Lagrange, el reparto de una fuerza horizontal entre pilares y el pórtico de cinco nudos resuelto por subestructuras, con un apoyo elástico y con una ligadura.
 
-## Detectadas en los demás temas (se aplicarán al hacer cada uno)
+## Tema 6 · Métodos indirectos
 
-| Tema y página | En las diapositivas | Corrección | Tipo |
+| PDF y página | En las diapositivas | En la web | Tipo |
 |---|---|---|---|
-| 6 (II), p. 5 | Matriz estática del ejemplo | No cumple el equilibrio con los sentidos del dibujo: un momento en la esquina debe llegar al empotramiento | Error |
-| 6 (II), p. 6 | La matriz estática se usa en el método de la rigidez y la cinemática en el de la flexibilidad | Es al revés, según las propias fórmulas de las páginas 15 y 19 | Error |
-| 6 (II), p. 8 y 9 | «Multiplicando por la derecha por F⁻¹» y por u⁻¹ | Un vector no tiene inversa. La igualdad se cumple para cualquier F y cualquier u | Error |
+| I, p. 14 | Con los giros en los extremos, el método de la rigidez solo sirve si no hay desplazamiento transversal | Eso ocurre con giros absolutos. Con los de la página 13, medidos respecto a la cuerda, sirve para cualquier barra | Precisión |
+| II, p. 3 a 9 | Título «Matrices estática y **dinámica**», y «estática y dinámica» en el texto de la p. 7 | Estática y **cinemática** | Errata |
+| II, p. 5 | Matriz estática del ejemplo: tercera columna (0, 0, 1, −1) | (−1, 1, 0, 0). Un momento en la esquina baja por el pilar hasta el empotramiento y no pasa por la viga | Error |
+| II, p. 5 | Segunda columna (1, −1, 1, −1) | (−1, 1, −1, 1), con todos los momentos antihorarios, como en el dibujo de la p. 4 | Error |
+| II, p. 6 | La matriz estática se usa en el método de la rigidez y la cinemática en el de la flexibilidad | Al revés, según las fórmulas de las páginas 15 y 19 | Error |
+| II, p. 5 y 6 | La estática se escribe con giros en los dos extremos del pilar y la cinemática, con el desplazamiento de la base y un giro. Las coordenadas generales también cambian | Las mismas coordenadas en las dos, para que se cumpla αᵀb = I | Coherencia |
+| II, p. 8 y 9 | «Multiplicando por la derecha por F⁻¹» y por u⁻¹ | Un vector no tiene inversa. La igualdad se cumple para cualquier F y cualquier u | Error |
+| II, p. 10 | «Contragradencia» | Contragradiencia, como en el índice | Errata |
+| II, p. 14 | θ₃ y θ₄ con el superíndice de la barra a | Son de la barra b | Errata |
+| II, p. 16 | P* son «las fuerzas equivalentes en los nudos» | Son las **fuerzas de empotramiento**, con el signo del tema 4. Además, faltan las reacciones de la barra biapoyada, que no están en las coordenadas elementales | Precisión |
+
+La primera columna de la matriz de la página 5 y las matrices elementales de la parte I son correctas y se han comprobado.
+
+Se han añadido la comprobación αᵀb = I, el pilar y la viga resueltos por los dos métodos, el asiento de un vínculo, la comparación entre hiperestáticas y su número de condición, la matriz cinemática de una barra con alargamiento y el pórtico de cinco nudos resuelto por los dos métodos.

@@ -450,6 +450,84 @@ def fig56():
     s += t(350, 216, sub("v", "s") + '<tspan dy="-4"> = </tspan>' + sub("v", "m") + '<tspan dy="-4"> + d </tspan>' + sub("θ", "m"), "middle", font_weight=700) + t(350, 238, sub("u", "s") + '<tspan dy="-4"> = </tspan>' + sub("u", "m") + '<tspan dy="-4">,   </tspan>' + sub("θ", "s") + '<tspan dy="-4"> = </tspan>' + sub("θ", "m"), "middle", font_weight=700)
     svg("t5/fig-5-6-ligaduras.svg", 460, 252, s, "Tres pilares unidos por un forjado rígido, con el mismo desplazamiento horizontal, y dos pilares sobre una zapata rígida, con los movimientos de uno en función de los del otro")
 
+# ---------- Tema 6 ----------
+def horario(x, y, r=15, c=RO):
+    a, b = math.radians(230), math.radians(-20)
+    return p(f"M{x+r*math.cos(a):.1f},{y-r*math.sin(a):.1f} A{r},{r} 0 1 1 {x+r*math.cos(b):.1f},{y-r*math.sin(b):.1f}", c=c, g=2, m=f'marker-end="url(#{IDS[c]})"')
+def herm(s, l, v1, t1, v2, t2): return v1 * (1 - 3*s*s + 2*s**3) + t1 * l * (s - 2*s*s + s**3) + v2 * (3*s*s - 2*s**3) + t2 * l * (s**3 - s*s)
+def marco6(x, y, h, l, c=AZ, g=3.2): return linea((x, y), (x, y - h), (x + l, y - h), c=c, g=g)
+R40 = [k / 30 for k in range(31)]
+def deforma6(x, y, h, l, u, t2, v, t3): return linea(*[(x - herm(r, h, 0, 0, -u, t2), y - h * r) for r in R40]) + linea(*[(x + u + l * r, y - h - herm(r, l, 0, t2, v, t3)) for r in R40])
+def flector6(x, y, h, l, P, k, q=0):
+    f = lambda z: p("M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in z) + " z", CL, AZ, 1.2)
+    return f([(x, y)] + [(x + k * (-P[0] + (P[0] + P[1]) * r), y - h * r) for r in R40] + [(x, y - h)]) + f([(x, y - h)] + [(x + l * r, y - h + k * (-P[2] + (P[2] + P[3]) * r + q * r * (1 - r))) for r in R40] + [(x + l, y - h)])
+
+def fig61():
+    s = t(105, 22, "Coordenadas generales", "middle", font_weight=700) + t(345, 22, "Coordenadas elementales", "middle", font_weight=700)
+    x, y, h, l = 62, 206, 112, 118; s += marco6(x, y, h, l, g=4) + suelo(x, y) + nudo(x, y - h, 5) + nudo(x + l, y - h, 5)
+    s += fl(x - 58, y - h, x - 27, y - h) + t(x - 46, y - h - 11, "1", "middle", fill=RO, font_weight=700) + giro(x, y - h, 19) + t(x + 24, y - h - 20, "2", fill=RO, font_weight=700)
+    s += fl(x + l, y - h + 58, x + l, y - h + 9) + t(x + l + 10, y - h + 50, "3", fill=RO, font_weight=700) + giro(x + l, y - h, 22) + t(x + l + 24, y - h - 20, "4", fill=RO, font_weight=700) + t(x + 10, y - 46, "h") + t(x + l / 2 - 4, y - h + 20, "L", "middle")
+    x = 276; s += linea((x, y - 6), (x, y - h + 26), g=4) + linea((x + 34, y - h - 6), (x + 34 + l, y - h - 6), g=4) + giro(x, y - 6, 17, OC) + giro(x, y - h + 26, 17, OC) + giro(x + 34, y - h - 6, 17, OC) + giro(x + 34 + l, y - h - 6, 17, OC)
+    for n, a, b in ((1, x + 26, y + 4), (2, x + 26, y - h + 24), (3, x + 34, y - h - 32), (4, x + 34 + l, y - h - 32)): s += t(a, b, n, "middle", fill=OC, font_weight=700)
+    s += t(x + 12, y - 44, "pilar", fill=AZ) + t(x + 34 + l / 2, y - h + 18, "viga", "middle", fill=AZ)
+    svg("t6/fig-6-1-coordenadas.svg", 460, 236, s, "A la izquierda, las cuatro coordenadas generales de un pilar con una viga: desplazamiento horizontal y giro de la esquina, y desplazamiento vertical y giro del extremo. A la derecha, los giros en los extremos de cada barra por separado")
+
+def fig62():
+    s = ""; x, l = 60, 200
+    s += t(16, 26, "Alargamiento", font_weight=700) + linea((x, 62), (x + l, 62), g=4) + nudo(x, 62, 5) + p(f"M{x+l},{56} v12", c=GR, g=1.4) + fl(x + l + 4, 62, x + l + 44, 62) + t(x + l + 56, 67, "N, e", fill=RO, font_weight=700)
+    y = 150; s += t(16, y - 40, "Giros respecto a la cuerda", font_weight=700) + p(f"M{x},{y} H{x+l}", c=GR, g=1.4, m='stroke-dasharray="5 4"') + linea(*[(x + l * r, y - herm(r, l, 0, .32, 0, .2)) for r in R40], g=4) + articulado(x, y) + articulado(x + l, y, True) + giro(x, y, 20) + giro(x + l, y, 20)
+    s += t(x - 24, y - 12, sub("M", "I"), "end", fill=RO, font_weight=700) + t(x + l + 28, y - 8, sub("M", "J") + '<tspan dy="-4">,  θ* = θ − v/L</tspan>', fill=RO, font_weight=700)
+    y = 278; s += t(16, y - 62, "Desplazamiento y giro del extremo J", font_weight=700) + pared(x, y, 46) + p(f"M{x},{y} H{x+l}", c=GR, g=1.4, m='stroke-dasharray="5 4"') + linea(*[(x + l * r, y - herm(r, l, 0, 0, 26, .22)) for r in R40], g=4) + fl(x + l, y + 34, x + l, y - 18) + giro(x + l, y - 26, 18)
+    s += t(x + l + 28, y - 24, "Q y M;  v y θ", fill=RO, font_weight=700)
+    svg("t6/fig-6-2-elementales.svg", 460, 324, s, "Tres formas de elegir las coordenadas de una barra: su alargamiento, los giros de sus extremos respecto a la cuerda, o el desplazamiento y el giro de un extremo respecto al otro")
+
+def fig63():
+    s = ""; h, l = 72, 72; est = ((30, 0, 0, 0), (0, .5, 0, 0), (0, 0, 24, 0), (0, 0, 0, .6)); b = ((3, 0, 0, 0), (-1, 1, 0, 0), (-4, 4, -4, 0), (-1, 1, -1, 1)); nom = ("1", "2", "3", "4")
+    s += t(10, 20, "Movimiento unidad: columnas de α", font_weight=700, font_size=14) + t(10, 172, "Fuerza unidad: columnas de b", font_weight=700, font_size=14)
+    for k in range(4):
+        x, y = 24 + 114 * k, 138; s += p(f"M{x},{y} V{y-h} H{x+l}", c=GR, g=1.3, m='stroke-dasharray="4 3"') + suelo(x, y, 24) + deforma6(x, y, h, l, *est[k]) + nudo(x + est[k][0], y - h, 3.6, TI) + nudo(x + est[k][0] + l, y - h - est[k][2], 3.6, TI)
+        y = 300; m = max(abs(v) for v in b[k]); s += flector6(x, y, h, l, b[k], 20 / m) + marco6(x, y, h, l, TI, 2.2) + suelo(x, y, 24)
+        if k == 0: s += fl(x - 22, y - h, x - 3, y - h, g=2)
+        if k == 1: s += giro(x, y - h, 11)
+        if k == 2: s += fl(x + l, y - h + 34, x + l, y - h + 5, g=2)
+        if k == 3: s += giro(x + l, y - h, 11)
+        s += t(x + 48, 126, nom[k], "middle", font_weight=700, fill=RO) + t(x + 48, 292, nom[k], "middle", font_weight=700, fill=RO)
+    svg("t6/fig-6-3-unidad.svg", 476, 316, s, "Arriba, las cuatro deformadas con un solo movimiento unidad. Abajo, los momentos flectores con una sola fuerza unidad")
+
+def fig64():
+    s = ""; h, l = 76, 96
+    def rotu(x, y): return nudo(x, y, 5, "#fff", RO)
+    for k, tit in enumerate(("Estructura real", "X: reacción del rodillo", "X: momento en la base", "X: momento en la esquina")):
+        x, y = 60 + 226 * (k % 2), 134 + 158 * (k // 2); s += t(x + 48, y - h - 32, tit, "middle", font_weight=700, font_size=14)
+        s += marco6(x, y, h, l, g=3.6) + suelo(x, y) + nudo(x, y - h, 4.6) + nudo(x + l, y - h, 4.6)
+        if k != 1: s += articulado(x + l, y - h + 4, True)
+        if k == 1: s += fl(x + l, y - h + 46, x + l, y - h + 7) + t(x + l + 10, y - h + 38, "X", fill=RO, font_weight=700)
+        if k == 2: s += rotu(x, y - 6) + giro(x, y - 8, 17) + t(x + 28, y - 16, "X", fill=RO, font_weight=700)
+        if k == 3: s += rotu(x, y - h + 9) + giro(x - 2, y - h + 34, 12) + horario(x + 26, y - h, 12) + t(x + 20, y - h + 38, "X", fill=RO, font_weight=700)
+    svg("t6/fig-6-4-hiperestaticas.svg", 460, 312, s, "Pilar y viga con un rodillo, y tres estructuras isostáticas que se obtienen al suprimir la reacción del rodillo, el momento en la base o el momento en la esquina")
+
+def fig65():
+    s = ""; h, l = 84, 96
+    for k, tit in enumerate(("Carga real", "(b1) Biapoyadas", "(b2) En los nudos")):
+        x, y = (30, 172, 332)[k], 150; s += t(x + (44, 58, 58)[k], 22, tit, "middle", font_weight=700, font_size=13.5)
+        if k != 1: s += marco6(x, y, h, l, g=3.4) + suelo(x, y, 28) + nudo(x, y - h, 4.4) + nudo(x + l, y - h, 4.4)
+        else: s += linea((x, y - 6), (x, y - h + 6), g=3.4) + linea((x + 8, y - h), (x + l, y - h), g=3.4) + "".join(nudo(a, b, 4, "#fff", RO) for a, b in ((x, y - 4), (x, y - h + 6), (x + 10, y - h), (x + l, y - h))) + p("M" + " L".join(f"{x+10+(l-10)*r:.1f},{y-h+44*r*(1-r):.1f}" for r in R40), c=AZ, g=1.6, m='stroke-dasharray="4 3"') + suelo(x, y, 28)
+        if k < 2: s += reparto(x + (4 if k == 0 else 12), x + l - 2, y - h - 4, 22, 5)
+        if k == 1: s += fl(x + l, y - h + 40, x + l, y - h + 7, OC, 2.2) + t(x + l + 6, y - h + 34, "qL/2", fill=OC, font_weight=700, font_size=14)
+        if k == 2: s += fl(x + l, y - h - 40, x + l, y - h - 7) + t(x + l - 8, y - h - 24, "qL/2", "end", fill=RO, font_weight=700, font_size=14)
+    s += t(151, 104, "=", "middle", font_size=20, font_weight=700) + t(308, 134, "+", "middle", font_size=20, font_weight=700) + t(220, 186, "P* = 0,  δ* ≠ 0", "middle", font_size=14) + t(380, 186, "P = b F", "middle", font_size=14)
+    svg("t6/fig-6-5-cargas.svg", 460, 200, s, "La estructura con carga en la viga es la suma de un estado con las barras biapoyadas, que no tiene momentos en los extremos, y de otro con las reacciones cambiadas de signo aplicadas en los nudos")
+
+def fig66():
+    s = ""; N = punto5(64, 306, 42)
+    for a, b in ((1, 2), (5, 2), (5, 3), (5, 4)): s += linea(N[a], N[b], g=4)
+    q = (N[3][0] - 26, N[3][1] + 19.5); s += linea(N[2], q, g=4) + suelo(*N[1]) + "".join(nudo(*N[n], 5) for n in (2, 3, 4, 5)) + nudo(*q, 5, "#fff", RO)
+    s += num_nudo(38, 306, 1) + num_nudo(42, N[2][1], 2) + num_nudo(N[3][0] + 24, N[3][1] - 8, 3) + num_nudo(N[4][0] - 32, 326, 4) + num_nudo(N[5][0] + 24, N[5][1] + 4, 5)
+    X4, Y4 = N[4]; s += fl(X4 + 9, Y4, X4 + 50, Y4) + t(X4 + 58, Y4 + 5, sub("X", "1"), fill=RO, font_weight=700) + fl(X4, Y4 + 50, X4, Y4 + 9) + t(X4 + 10, Y4 + 46, sub("X", "2"), fill=RO, font_weight=700) + giro(X4, Y4, 24) + t(X4 + 28, Y4 - 22, sub("X", "3"), fill=RO, font_weight=700)
+    s += t(q[0] - 14, q[1] - 14, sub("X", "4") + '<tspan dy="-4">, </tspan>' + sub("X", "5") + '<tspan dy="-4">, </tspan>' + sub("X", "6"), "end", fill=RO, font_weight=700)
+    for k, x in enumerate(("Se suprime el", "apoyo 4 y se corta", "la barra b junto", "al nudo 3.")): s += t(312, 110 + 21 * k, x, font_size=14)
+    svg("t6/fig-6-6-portico.svg", 460, 366, s, "Pórtico de cinco nudos sin el apoyo 4 y con la barra b cortada junto al nudo 3. Queda una estructura en árbol empotrada en 1, con seis incógnitas hiperestáticas")
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46, fig51, fig52, fig53, fig54, fig55, fig56): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46, fig51, fig52, fig53, fig54, fig55, fig56, fig61, fig62, fig63, fig64, fig65, fig66): f()
     print("Figuras dibujadas")
