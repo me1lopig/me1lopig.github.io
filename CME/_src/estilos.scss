@@ -232,3 +232,6 @@ main ol > li { margin-bottom: .45rem; }
   td { padding: .15rem .75rem; text-align: right; }
   td.col { background: #fdeccd; font-weight: 600; } }
 .fila-matriz { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+.matriz-ejes { border-left: 0; border-right: 0; }
+.matriz-ejes th { text-align: right; padding: .15rem .55rem; font-weight: 600; font-size: .85em; opacity: .75; }
+@media (max-width: 575px) { .matriz-6 { font-size: .74rem; } .matriz-6 td, .matriz-6 th { padding: .15rem .22rem; } }

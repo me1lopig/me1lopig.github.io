@@ -1,0 +1,10 @@
+Rígida en los dos extremos:
+   12     6   -12     6
+    6     4    -6     2
+  -12    -6    12    -6
+    6     2    -6     4
+Articulada en I:
+    3     0    -3     3
+    0     0     0     0
+   -3     0     3    -3
+    3     0    -3     3

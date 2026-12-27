@@ -5,6 +5,7 @@ project:
   render:
     - index.qmd
     - tema1.qmd
+    - tema2.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
@@ -33,12 +34,12 @@ website:
         menu:
           - href: tema1.qmd
             text: "1 · Conceptos básicos"
+          - href: tema2.qmd
+            text: "2 · Coordenadas y matrices elementales"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
-      - text: "Elasticidad"
-        href: https://me1lopig.github.io/ERM/
-      - text: "Cálculo de Estructuras"
+      - text: "Apuntes"
         href: https://me1lopig.github.io/calculo-estructuras/apuntes/
       - icon: github
         href: https://github.com/me1lopig/me1lopig.github.io/tree/main/CME
@@ -50,6 +51,7 @@ website:
       - section: "Temas"
         contents:
           - tema1.qmd
+          - tema2.qmd
       - bibliografia.qmd
   page-footer:
     left: "© German · Cálculo Matricial de Estructuras"

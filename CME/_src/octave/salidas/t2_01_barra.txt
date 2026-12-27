@@ -1,0 +1,8 @@
+Bloque JJ de K en ejes globales (kN, m):
+   215475.46    160699.39      1814.40
+   160699.39    121734.14     -2419.20
+     1814.40     -2419.20     10080.00
+Simetrica: si   rango: 3 de 6
+Movimientos locales en J: 1.0 mm, -2.0 mm, 1.0 mrad
+Fuerzas locales en I:  -336.000     5.443    11.088
+Fuerzas locales en J:   336.000    -5.443    16.128

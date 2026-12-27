@@ -20,12 +20,26 @@ Diferencias entre las diapositivas originales y la web. El número es el de la p
 
 Se han añadido el recuento de grados de libertad y de hiperestaticidad, el mismo ejemplo resuelto por los dos métodos, la explicación de por qué K es singular sin apoyos y un ejemplo numérico completo.
 
+## Tema 2 · Coordenadas y matrices elementales
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 2 | El índice anuncia el apartado 2.4, Transformación de coordenadas, que no tiene diapositivas | Se desarrolla completo | Omisión |
+| 13 | El pie dice «Articulado-Rígido» en la barra Rígido-Articulada | Se nombra cada barra por el extremo articulado | Errata |
+| 15 | «Fuerzas en el extremo i» también para el extremo j | Extremos I y J | Errata |
+| 17 | Las fuerzas se llaman H, V y M, y en otras páginas N, V y M | P′x, P′y y M para las fuerzas en los extremos. N, V y M se reservan para los esfuerzos | Coherencia |
+| 20 y 23 a 25 | «Locales» en matrices de barras horizontales y verticales escritas con símbolos globales | Se separan: locales en 2.3 y globales en 2.4 | Coherencia |
+| 21, 24 y 25 | Δ_IX repetido en el vector de movimientos | El segundo es Δ_IY | Errata |
+| 22 | En la matriz de la barra espacial, 12I/L³, 6I/L², 4I/L y 2I/L | Falta E en todos los términos de flexión | Error |
+
+Se han añadido la deducción de la matriz desde la flexibilidad del voladizo, la condición de extremo articulado, el efecto del cortante, la barra espacial inclinada y un ejemplo numérico completo.
+
+El símbolo α se usa en las diapositivas para el ángulo, el coeficiente térmico y la matriz cinemática. En la web queda solo para el ángulo.
+
 ## Detectadas en los demás temas (se aplicarán al hacer cada uno)
 
 | Tema y página | En las diapositivas | Corrección | Tipo |
 |---|---|---|---|
-| 2, p. 22 | En la matriz de la barra espacial, 12I/L³, 6I/L², 4I/L y 2I/L | Falta E en todos los términos de flexión | Error |
-| 2, p. 2 | El índice anuncia el apartado 2.4, Transformación de coordenadas | No tiene diapositivas. Se desarrollará | Omisión |
 | 4 (II), p. 7 | T = (Ts + Ti)/2 + y (Ts + Ti)/h | El gradiente es (Ts **−** Ti)/h | Error |
 | 5 (II), p. 7 | C_II de r × (n − 1) | De r × (n − **r**) | Errata |
 | 5 (II), p. 9 | Primer bloque de K: K_I,II | K_I,I | Errata |

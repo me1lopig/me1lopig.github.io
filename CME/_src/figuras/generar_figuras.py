@@ -152,6 +152,95 @@ def fig8():
     s += t(236, y + 40, "1", "middle", font_weight=700) + t(382, y + 40, "2", "middle", font_weight=700) + cota(50, 136, 240, 136) + cota(240, 136, 382, 136) + t(145, 156, "2,0 m", "middle") + t(311, 156, "1,5 m", "middle")
     svg("t1/fig-1-8-ejemplo.svg", 460, 168, s, "Barra de acero de dos tramos empotrada a la izquierda, con 35 kN en la unión y 70 kN en el extremo")
 
+# ---------- Tema 2 ----------
+def rot(x, y, a, r, d=0):          # punto a distancia r según el ángulo a (grados) y d en la perpendicular
+    q = math.radians(a); return x + r*math.cos(q) - d*math.sin(q), y - r*math.sin(q) - d*math.cos(q)
+def fr(x, y, a, r0, r1, c=RO, g=2.2):
+    (x1, y1), (x2, y2) = rot(x, y, a, r0), rot(x, y, a, r1); return fl(f"{x1:.1f}", f"{y1:.1f}", f"{x2:.1f}", f"{y2:.1f}", c, g)
+def rotulo(x, y, a, r, s, c=RO, d=0, an="middle", **k):
+    q, w = rot(x, y, a, r, d); return t(f"{q:.1f}", f"{w+5:.1f}", s, an, fill=c, font_weight=600, **k)
+def barra_ij(I, J, art=False, g=5):
+    s = linea(I, J, g=g)
+    return s + "".join(f'<circle cx="{x}" cy="{y}" r="6" fill="#fff" stroke="{AZ}" stroke-width="2.2"/>' if art else nudo(x, y, 6) for x, y in (I, J))
+
+def fig21():
+    s = ""; A = 28
+    def caso(x0, y0, art, global_, tit, sub1):
+        I = (x0, y0); J = rot(x0, y0, A, 112); q = t(x0 + 55, y0 - 142, tit, "middle", font_weight=700) + t(x0 + 55, y0 - 124, sub1, "middle", font_size=13.5, fill="#51606e")
+        q += barra_ij(I, (round(J[0], 1), round(J[1], 1)), art); a = 0 if global_ else A; c = RO if global_ else AZ; D = "Δ" if global_ else "δ"
+        for (x, y), n in ((I, "I"), (J, "J")):
+            q += fr(x, y, a, 8, 38, c) + fr(x, y, a + 90, 8, 38, c)
+            q += rotulo(x, y, a, 58 if n == "J" else 54, sub(D, n + "x"), c, 0 if n == "J" else -15) + (rotulo(x, y, 90, 52, sub(D, n + "y"), c) if global_ else rotulo(x, y, a + 90, 48, sub(D, n + "y"), c, 14 if n == "I" else 12))
+            if not art: q += giro(x, y, 17, OC) + rotulo(x, y, a - 90 if n == "J" else a - 125, 30, sub("θ", n), OC)
+        return q
+    s += caso(64, 172, True, False, "Biarticulada", "ejes locales") + caso(280, 172, True, True, "Biarticulada", "ejes globales")
+    s += caso(64, 372, False, False, "Rígida", "ejes locales") + caso(280, 372, False, True, "Rígida", "ejes globales")
+    svg("t2/fig-2-1-ejes.svg", 460, 412, s, "Movimientos de los extremos de una barra biarticulada y de una barra rígida, en ejes locales y en ejes globales")
+
+def fig22():
+    s = ""
+    def doble(x1, y1, x2, y2, c): return fl(x1, y1, x2, y2, c, 2) + fl(x1, y1, x1 + (x2-x1)*.8, y1 + (y2-y1)*.8, c, 2)
+    s += t(230, 22, "Emparrillado: plano x′y′ horizontal", "middle", font_weight=700)
+    I, J = (110, 96), (312, 128); s += barra_ij(I, J)
+    for (x, y), n in ((I, "I"), (J, "J")):
+        s += doble(x + 8, y + 1.3, x + 54, y + 8.5, OC) + t(x + (76 if n == "J" else 44), y + (18 if n == "J" else 28), sub("φ", n + "x"), "middle", fill=OC, font_weight=600)
+        s += doble(x + 6, y - 5, x + 36, y - 34, OC) + t(x + 52, y - 36, sub("φ", n + "y"), "middle", fill=OC, font_weight=600)
+        s += fl(x, y - 8, x, y - 48) + t(x - 12, y - 40, sub("δ", n + "z"), "end", fill=RO, font_weight=600)
+    s += p("M14,168 H446", c="#d6e2ee", g=1.2) + t(230, 194, "Barra espacial", "middle", font_weight=700)
+    I, J = (110, 290), (312, 322); s += barra_ij(I, J)
+    for (x, y), n in ((I, "I"), (J, "J")):
+        s += doble(x + 8, y + 1.3, x + 66, y + 10.5, OC) + fl(x + 8, y + 1.3, x + 38, y + 6) + t(x + 104 if n == "J" else x + 72, y + 16 if n == "J" else y + 34, f'<tspan fill="{RO}">{sub("δ", n+"x")}</tspan><tspan dy="-4">, </tspan><tspan fill="{OC}">{sub("φ", n+"x")}</tspan>', "middle", font_weight=600)
+        s += doble(x, y - 8, x, y - 66, OC) + fl(x, y - 8, x, y - 36) + t(x - 10, y - 52, f'<tspan fill="{RO}">{sub("δ", n+"y")}</tspan><tspan dy="-4">, </tspan><tspan fill="{OC}">{sub("φ", n+"y")}</tspan>', "end", font_weight=600)
+        s += doble(x - 6, y + 5, x - 46, y + 40, OC) + fl(x - 6, y + 5, x - 26, y + 22.5) + t(x - 44, y + 58, f'<tspan fill="{RO}">{sub("δ", n+"z")}</tspan><tspan dy="-4">, </tspan><tspan fill="{OC}">{sub("φ", n+"z")}</tspan>', "middle", font_weight=600)
+    s += t(230, 412, "Flecha doble: giro alrededor de ese eje", "middle", font_size=14, fill="#51606e")
+    svg("t2/fig-2-2-espacio.svg", 460, 424, s, "Barra de emparrillado con dos giros y un desplazamiento por extremo, y barra espacial con tres desplazamientos y tres giros por extremo")
+
+def viga(y, w, x0=70, x1=300, esc=1):   # deformada w(s) hacia arriba
+    return p("M" + " L".join(f"{x0+(x1-x0)*k/40:.1f},{y-esc*w(k/40):.1f}" for k in range(41)), c=AZ, g=3.2)
+def fig23():
+    s = ""
+    def caso(y, w, esc, carga, *txt):
+        q = pared(70, y, 50) + p(f"M70,{y} H300", c=GR, g=1.4, m='stroke-dasharray="5 4"') + viga(y, w, esc=esc) + carga
+        return q + "".join(t(330, y - 22 + 21 * i, x, font_size=14.5) for i, x in enumerate(txt))
+    s += t(12, 22, "1. Voladizo con una fuerza unidad en J", font_weight=700)
+    s += caso(82, lambda r: (3*r*r - r**3) / 2, 30, fl(300, 100, 300, 58), "v = L³/3EI", "θ = L²/2EI") + t(286, 116, "1", fill=RO, font_weight=700)
+    s += t(12, 146, "2. Voladizo con un momento unidad en J", font_weight=700)
+    s += caso(206, lambda r: r*r, 30, giro(300, 176, 17), "v = L²/2EI", "θ = L/EI") + t(272, 166, "1", fill=RO, font_weight=700)
+    s += t(12, 256, "3. Equilibrio: las fuerzas en I salen de las de J", font_weight=700) + barra_ij((90, 322), (300, 322))
+    for x, n in ((90, "I"), (300, "J")): s += fl(x, 314, x, 282) + fl(x + 7, 322, x + 42, 322) + giro(x, 322, 19) + t(x - 16 if n == "I" else x + 18, 288, sub("P′", n + "y"), "end" if n == "I" else "start", fill=RO, font_weight=600) + t(x + 48, 318 if n == "J" else 344, sub("P′", n + "x"), fill=RO, font_weight=600) + t(x - 26, 352, sub("M", n), "middle", fill=RO, font_weight=600)
+    s += cota(90, 372, 300, 372) + t(195, 390, "L", "middle")
+    svg("t2/fig-2-3-deduccion.svg", 460, 402, s, "Voladizo con una fuerza unidad y con un momento unidad en el extremo J, y equilibrio de la barra completa")
+
+def fig24():
+    s = t(12, 22, "Fuerzas en los extremos (positivas según los ejes)", font_weight=700) + barra_ij((120, 82), (320, 82))
+    for x, n in ((120, "I"), (320, "J")): s += fl(x, 74, x, 40) + fl(x + 7, 82, x + 44, 82) + giro(x, 82, 19)
+    s += t(110, 50, sub("P′", "Iy"), "end", fill=RO, font_weight=600) + t(330, 50, sub("P′", "Jy"), fill=RO, font_weight=600) + t(172, 76, sub("P′", "Ix"), fill=RO, font_weight=600) + t(370, 87, sub("P′", "Jx"), fill=RO, font_weight=600) + t(92, 114, sub("M", "I"), "end", fill=RO, font_weight=600) + t(292, 114, sub("M", "J"), "end", fill=RO, font_weight=600)
+    s += t(12, 154, "Esfuerzos positivos en una rebanada", font_weight=700) + rect(190, 184, 80, 54, CL, AZ, 1.8)
+    s += fl(188, 211, 146, 211, AZ) + fl(272, 211, 314, 211, AZ) + t(132, 216, "N", "end", fill=AZ, font_weight=700) + t(328, 216, "N", fill=AZ, font_weight=700)
+    s += fl(180, 236, 180, 186, AZ) + fl(280, 186, 280, 236, AZ) + t(180, 178, "V", "middle", fill=AZ, font_weight=700) + t(280, 256, "V", "middle", fill=AZ, font_weight=700)
+    s += p("M112,176 A44,44 0 0 0 112,246", c=OC, g=2.2, m='marker-start="url(#o)"') + p("M348,176 A44,44 0 0 1 348,246", c=OC, g=2.2, m='marker-start="url(#o)"') + t(76, 216, "M", "end", fill=OC, font_weight=700) + t(384, 216, "M", fill=OC, font_weight=700)
+    svg("t2/fig-2-4-convenios.svg", 460, 268, s, "Fuerzas en los extremos de una barra, positivas según los ejes, y esfuerzos positivos en una rebanada: axil de tracción, cortante y flector que tracciona la fibra inferior")
+
+def fig25():
+    O = (110, 250); A = 32; s = ""
+    s += fl(*O, 330, 250, RO, 2) + fl(*O, 110, 60, RO, 2) + t(338, 255, "x", fill=RO, font_weight=700) + t(110, 50, "y", "middle", fill=RO, font_weight=700)
+    X, Y = rot(*O, A, 235), rot(*O, A + 90, 175); s += fl(*O, f"{X[0]:.1f}", f"{X[1]:.1f}", AZ, 2) + fl(*O, f"{Y[0]:.1f}", f"{Y[1]:.1f}", AZ, 2) + t(X[0] + 8, X[1], "x′", fill=AZ, font_weight=700) + t(Y[0] - 4, Y[1] - 8, "y′", "middle", fill=AZ, font_weight=700)
+    a = rot(*O, A, 165); b = rot(*O, A, 165, 70)
+    s += p(f"M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f}", c=AZ, g=1.4, m='stroke-dasharray="5 4"') + p(f"M{b[0]:.1f},{b[1]:.1f} V250 M{b[0]:.1f},{b[1]:.1f} H110", c=RO, g=1.4, m='stroke-dasharray="5 4"')
+    s += fl(*O, f"{b[0]:.1f}", f"{b[1]:.1f}", TI, 3) + rotulo(*O, A, 95, sub("u′", "x"), AZ, -16) + t(a[0] + 2, (a[1] + b[1]) / 2 + 2, sub("u′", "y"), fill=AZ, font_weight=600) + t((110 + b[0]) / 2 + 12, 270, sub("u", "x"), "middle", fill=RO, font_weight=600) + t(98, (250 + b[1]) / 2 + 20, sub("u", "y"), "end", fill=RO, font_weight=600)
+    s += p(f"M{O[0]+46},{O[1]} A46,46 0 0 0 {rot(*O, A, 46)[0]:.1f},{rot(*O, A, 46)[1]:.1f}", g=1.4) + t(O[0] + 56, O[1] - 12, "α", font_weight=700)
+    s += t(300, 60, "el mismo vector,", font_size=14) + t(300, 78, "dos parejas de", font_size=14) + t(300, 96, "componentes", font_size=14)
+    svg("t2/fig-2-5-giro.svg", 460, 286, s, "Un mismo desplazamiento con sus componentes en ejes globales y en ejes locales girados un ángulo alfa")
+
+def fig26():
+    N = {1: (70, 290), 2: (70, 182), 3: (214, 74), 5: (214, 182), 4: (214, 290)}; s = ""
+    for a, b in ((1, 2), (2, 5), (5, 3), (4, 5)): s += linea(N[a], N[b], c="#a9bccf", g=3)
+    s += linea(N[2], N[3], g=5) + suelo(*N[1]) + suelo(*N[4]) + "".join(nudo(*N[n], 5) for n in (2, 3, 5))
+    for n, dx, dy in ((1, -24, -2), (2, -22, -6), (3, 20, -8), (5, 20, 6), (4, 24, -2)): x, y = N[n]; s += f'<circle cx="{x+dx}" cy="{y+dy-5}" r="11" fill="{CL}"/>' + t(x + dx, y + dy, n, "middle", font_weight=700)
+    s += cota(70, 322, 214, 322) + t(142, 340, "4 m", "middle") + cota(262, 74, 262, 182) + t(270, 133, "3 m") + cota(262, 182, 262, 290) + t(270, 241, "3 m") + t(126, 112, "L = 5 m", "end", fill=AZ, font_weight=700)
+    for i, x in enumerate(("Barra 2-3", "A = 80 cm²", "I = 6000 cm⁴", "E = 210 GPa", "cos α = 0,8", "sen α = 0,6")): s += t(330, 110 + 24 * i, x, font_weight=700 if i == 0 else 400)
+    svg("t2/fig-2-6-ejemplo.svg", 460, 352, s, "Pórtico de cinco nudos con la barra 2-3 resaltada, de 4 metros en horizontal y 3 en vertical")
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26): f()
     print("Figuras dibujadas")

@@ -15,4 +15,8 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 
 - Felippa, C. A. (2001). [*A historical outline of matrix structural analysis: a play in three acts*](https://scipedia.com/public/Felippa_2001a). *Computers & Structures*, 79, 1313–1324. Evolución histórica de los métodos matriciales.
 
+## Fuentes usadas en el Tema 2
+
+- Haukaas, T. [*Timoshenko Beam Elements*](https://civil-terje.sites.olt.ubc.ca/files/2022/02/Timoshenko-Beam-Elements.pdf). University of British Columbia. Para contrastar los coeficientes de la barra con deformación por cortante.
+
 Todas las figuras se han dibujado para esta web. Las fórmulas se comprueban con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.
