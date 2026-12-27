@@ -1,0 +1,818 @@
+---
+title: "Tema 5. Técnicas complementarias"
+subtitle: "Cálculo Matricial de Estructuras"
+description: "Apoyos inclinados y elásticos, condensación estática, rótulas y deslizaderas, subestructuras y ligaduras entre movimientos."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {calcularT, pilarViga, portal, portico5r, ROTULAS, forjado, ejercicioInclinado, ejercicioMuelle, ejercicioForjado} from "./ojs/tecnicas.js"
+import {fmt, tx, par, signo} from "./ojs/barras.js"
+import {AZ, OC} from "./ojs/dibujos.js"
+import {svgCurvas} from "./ojs/dibujos2.js"
+import {svgMarco, svgForjado} from "./ojs/dibujos5.js"
+import {panel, rango, opcion, casilla} from "./ojs/controles.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A resolver los casos que no encajan en el procedimiento básico: apoyos sobre **planos inclinados**, terrenos que **ceden**, barras con **rótulas** y piezas que obligan a varios nudos a moverse juntos. Y a **reducir el tamaño** del sistema de ecuaciones sin perder exactitud.
+:::
+
+## 5.1 Introducción
+
+El método directo de los temas anteriores resuelve la mayoría de las estructuras de barras. Quedan algunas situaciones frecuentes que necesitan un paso más. Ninguna cambia la idea de fondo, y todas consisten en **modificar la matriz de rigidez o el vector de cargas** antes de resolver:
+
+| Situación | Técnica |
+|---|---|
+| Un apoyo impide el movimiento en una dirección que no es la de los ejes | Girar los ejes de ese nudo (5.2) |
+| El terreno cede bajo la cimentación | Sumar la rigidez del apoyo (5.3) |
+| Interesa eliminar incógnitas | Condensación estática (5.4) |
+| Una barra tiene una rótula o una deslizadera | Condensar el movimiento liberado (5.5) |
+| La estructura es muy grande o se repite | Dividirla en subestructuras (5.6) |
+| Varios nudos se mueven juntos | Ligaduras (5.7) |
+
+## 5.2 Apoyos inclinados
+
+Un rodillo sobre un plano inclinado impide el movimiento **perpendicular al plano**. En ejes globales esa condición mezcla $u$ y $v$, y no se puede tachar una fila y una columna. La solución es usar en ese nudo unos ejes propios, $x^n$ e $y^n$, que siguen al plano (figura 5.1). Se llaman ejes **nodales** o no concordantes.
+
+![Figura 5.1. Ejes propios de un apoyo inclinado.](figuras/t5/fig-5-1-inclinado.svg){.figura-original fig-alt="Rodillo sobre un plano inclinado un ángulo alfa. El eje x n sigue el plano y el y n es perpendicular a él." fig-align="center" width="560px"}
+
+El cambio de ejes es el mismo del Tema 2, ahora aplicado a un nudo en lugar de a una barra:
+
+::: {.ec-clave}
+$$
+\mathbf u = \mathbf L_D^n\,\mathbf u^n \qquad\qquad
+\mathbf L_D^n = \begin{bmatrix} \cos\alpha & -\text{sen}\,\alpha & 0\\ \text{sen}\,\alpha & \cos\alpha & 0\\ 0 & 0 & 1 \end{bmatrix} \tag{5.1}
+$$
+:::
+
+$$
+\mathbf F = \mathbf L_D^n\,\mathbf F^n \qquad\qquad \mathbf F^n = \mathbf L_D^{nT}\,\mathbf F \tag{5.2}
+$$
+
+Se separan los nudos en dos grupos, $M$ los normales y $N$ el del apoyo inclinado. Al sustituir $\mathbf u_N$ y multiplicar la segunda ecuación por $\mathbf L_D^{nT}$ queda:
+
+::: {.ec-clave}
+$$
+\begin{Bmatrix} \mathbf F_M\\ \mathbf F_N^n \end{Bmatrix} =
+\begin{bmatrix} \mathbf K_{MM} & \mathbf K_{MN}\,\mathbf L_D^n\\ \mathbf L_D^{nT}\,\mathbf K_{NM} & \mathbf L_D^{nT}\,\mathbf K_{NN}\,\mathbf L_D^n \end{bmatrix}
+\begin{Bmatrix} \mathbf u_M\\ \mathbf u_N^n \end{Bmatrix} \tag{5.3}
+$$
+:::
+
+La matriz sigue siendo simétrica. Ahora sí se puede tachar la fila y la columna de $v^n$. Después de resolver, (5.1) devuelve el movimiento a los ejes globales, y se sigue como siempre. La reacción sale en la dirección $y^n$, **perpendicular al plano**.
+
+### Ejemplo
+
+La ménsula del Tema 3 tiene ahora su nudo 3 apoyado en un plano inclinado, con $\cos\alpha = 0{,}8$ y $\text{sen}\,\alpha = 0{,}6$ (figura 5.2).
+
+![Figura 5.2. Ménsula sobre un plano inclinado.](figuras/t5/fig-5-2-mensula.svg){.figura-original fig-alt="Barra 1 inclinada de 5 metros, barra 2 horizontal de 4 metros y, en el nudo 3, un rodillo sobre un plano inclinado y 30 kilonewtons hacia abajo." fig-align="center" width="560px"}
+
+El bloque del nudo 3 en ejes globales es el del Tema 3. Con (5.3), en los ejes del apoyo:
+
+$$
+\mathbf K_{33}^n = \mathbf L_D^{nT} \begin{bmatrix} 79\,380 & -20\,160\\ -20\,160 & 15\,120 \end{bmatrix} \mathbf L_D^n
+= \begin{bmatrix} 36\,893 & -36\,490\\ -36\,490 & 57\,607 \end{bmatrix}\ \text{kN/m}
+$$
+
+La carga en esos ejes es $F_x^n = -30\cdot 0{,}6 = -18$ kN y $F_y^n = -30\cdot 0{,}8 = -24$ kN. Solo queda una incógnita:
+
+$$
+u^n = \frac{-18}{36\,893} = -0{,}488\cdot 10^{-3}\ \text{m}
+$$
+
+$$
+R^n = -36\,490\cdot(-0{,}488\cdot 10^{-3}) + 24 = 41{,}8\ \text{kN}
+$$
+
+El nudo baja por el plano medio milímetro, en lugar de los 3 mm que bajaba sin apoyo. La reacción, de 41,8 kN, es **mayor que la carga**, porque también tiene que sujetar el empuje horizontal.
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+
+EA, P = 210e6*10e-4, 30.0                       # kN
+c, s = 0.8, 0.6                                 # plano inclinado
+
+# Bloque del nudo 3, con las dos barras (tema 3)
+e1, e2 = np.array([0.8, -0.6]), np.array([1.0, 0.0])
+K33 = EA/5*np.outer(e1, e1) + EA/4*np.outer(e2, e2)
+F3 = np.array([0.0, -P])
+
+LD = np.array([[c, -s], [s, c]])                # (5.1)
+Kn = LD.T @ K33 @ LD                            # (5.3)
+Fn = LD.T @ F3
+
+un = np.array([Fn[0]/Kn[0, 0], 0.0])            # yⁿ impedido
+u3 = LD @ un
+Rn = Kn @ un - Fn                               # reacción, en los ejes del apoyo
+
+print("K en los ejes del apoyo (kN/m):")
+for fila in Kn:
+    print("".join(f"{x:10.1f} " for x in fila))
+print(f"Movimiento según el plano: {1000*un[0]:.4f} mm   (u = {1000*u3[0]:.4f}, v = {1000*u3[1]:.4f})")
+print(f"Reacción perpendicular al plano: {Rn[1]:.2f} kN")
+print(f"Axiles: N1 = {EA/5*e1 @ u3:.2f} kN   N2 = {EA/4*e2 @ u3:.2f} kN")
+```
+
+## Julia
+
+```julia
+{{< include julia/t5_01_inclinado.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t5_01_inclinado.txt >}}
+```
+
+## MATLAB / Octave
+
+```matlab
+{{< include octave/t5_01_inclinado.m >}}
+```
+
+```{.text .salida-julia}
+{{< include octave/salidas/t5_01_inclinado.txt >}}
+```
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Rodillo sobre un plano inclinado
+:::
+
+```{ojs}
+//| echo: false
+viewof inc = panel("c5-inclinado", {
+  m: opcion(["Deformada", "Flector M"], {label: "Ver"}),
+  a: rango([0, 80], {step: 5, value: 30, label: "Ángulo del plano α (°)"}),
+  q: rango([0, 40], {step: 5, value: 20, label: "Carga en la viga (kN/m)"}),
+  H: rango([-40, 40], {step: 5, value: 0, label: "Fuerza horizontal en 2 (kN)"})
+}, {validar: (v) => v.q === 0 && v.H === 0 ? "Sin cargas no hay movimientos. Escribe alguna." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const e = pilarViga({a: inc.a, H: inc.H, q: inc.q}), r = calcularT(e), an = inc.a * Math.PI / 180, R = r.Rn[7], g = Math.sign(R) || 1;
+  const reac = (N) => { const [x, y] = N(2); return {x: x + 26 * Math.sin(an), y: y + 26 * Math.cos(an), fx: -Math.sin(an) * g, fy: Math.cos(an) * g, t: `${fmt(Math.abs(R), 1)} kN`}; };
+  return html`${svgDesdeTexto(svgMarco(e, r, inc.m, {ancho: 200, alto: 360, q: inc.q ? [[1, inc.q]] : [], reac: Math.abs(R) > 0.05 && R > 0 ? reac : null, titulo: `Pilar y viga con un rodillo sobre un plano a ${inc.a} grados`}))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Movimiento del apoyo, según el plano</td><td class="num">${fmt(1000 * r.un[6], 2)} mm</td></tr>
+    <tr><td>Reacción perpendicular al plano</td><td class="num">${fmt(R, 1)} kN</td></tr>
+    <tr><td>Sus componentes, horizontal y vertical</td><td class="num">${fmt(r.R[6], 1)} y ${fmt(r.R[7], 1)} kN</td></tr>
+    <tr><td>Momento en el empotramiento</td><td class="num">${fmt(r.R[2], 1)} kN·m</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Aumenta el ángulo sin fuerza horizontal: la componente horizontal de la reacción empuja la viga contra el pilar, y el momento en la base cambia de signo. Una reacción negativa significa que el rodillo tendría que tirar del nudo: si el apoyo es solo de contacto, se despegaría.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Pilar de 3 m empotrado y viga de 5 m, con EA = 1,68·10⁶ kN y EI = 12 600 kN·m².</li><li>El plano no tiene rozamiento, y el rodillo impide el movimiento en los dos sentidos.</li><li>Movimientos pequeños.</li></ul></details>
+```
+:::
+
+## 5.3 Apoyos elásticos
+
+Un apoyo rígido es una idealización. El terreno cede algo bajo cualquier zapata, y si su rigidez no es mucho mayor que la de la estructura, hay que tenerlo en cuenta. En ese caso no se conocen ni la fuerza ni el movimiento del apoyo, sino la **relación entre los dos** (figura 5.3).
+
+![Figura 5.3. Modelo de un apoyo elástico.](figuras/t5/fig-5-3-elastico.svg){.figura-original fig-alt="Zapata que desciende y gira, y su modelo: un muelle horizontal, uno vertical y uno de giro en la base del pilar." fig-align="center" width="560px"}
+
+En un pórtico plano, la reacción que ejerce el apoyo es opuesta al movimiento:
+
+$$
+\mathbf R_i = -\,\mathbf K_i^{ap}\,\mathbf u_i \qquad\qquad
+\mathbf K_i^{ap} = \begin{bmatrix} k_x & 0 & 0\\ 0 & k_y & 0\\ 0 & 0 & k_\theta \end{bmatrix} \tag{5.4}
+$$
+
+El nudo se trata como **libre**, y esa reacción entra en su equilibrio como una fuerza más. Al pasarla al otro lado, la rigidez del apoyo se **suma a la diagonal**:
+
+::: {.ec-clave}
+$$
+\mathbf F_i = \sum_j \mathbf K_{ij}\,\mathbf u_j + \mathbf K_i^{ap}\,\mathbf u_i
+\qquad\Rightarrow\qquad \mathbf K_{ii} \leftarrow \mathbf K_{ii} + \mathbf K_i^{ap} \tag{5.5}
+$$
+:::
+
+Es la técnica más sencilla del tema: tres sumas. Después de resolver, la reacción se obtiene con (5.4).
+
+Los dos extremos son casos conocidos. Con $k = 0$ el movimiento es libre, y con $k \to \infty$ queda impedido.
+
+::: {.callout-note collapse="true"}
+## De dónde sale la rigidez del terreno
+
+Con el modelo de Winkler, el terreno responde como una capa de muelles de **módulo de balasto** $k_s$, en kN/m³. Para una zapata rígida de área $A_z$ e inercia $I_z$ en planta:
+
+$$
+k_y = k_s\,A_z \qquad\qquad k_\theta = k_s\,I_z
+$$
+
+El módulo de balasto no es una propiedad del suelo: depende también del tamaño y de la forma de la zapata. Otra vía es calcular el asiento $s$ que produce la carga de servicio $Q$ y tomar $k_y = Q/s$. En los dos casos el valor es aproximado, y conviene repetir el cálculo con una rigidez mayor y otra menor para ver cuánto influye.
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · De la articulación al empotramiento
+:::
+
+```{ojs}
+//| echo: false
+viewof ela = panel("c5-elastico", {
+  m: opcion(["Deformada", "Flector M"], {value: "Flector M", label: "Ver"}),
+  e: rango([-2, 3], {step: 0.25, value: 0, label: "Rigidez de la base, 10 elevado a…"}),
+  H: rango([10, 60], {step: 5, value: 30, label: "Fuerza horizontal (kN)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const EI = 12600, h = 4, kr = 10 ** ela.e, k = (kr * EI) / h, est = portal({k, H: ela.H}), r = calcularT(est), rig = calcularT(portal({H: ela.H})), xs = d3.range(-2, 3.001, 0.125), c = xs.map((x) => { const t = calcularT(portal({k: (10 ** x * EI) / h, H: ela.H})); return [x, Math.abs(t.R[2]), Math.abs(t.B[0].MJ)]; });
+  const mx = d3.max(c.flatMap((p) => p.slice(1))), paso = [5, 10, 20, 25, 50].find((p) => mx / p <= 6), top = Math.ceil(mx / paso) * paso;
+  return html`${svgDesdeTexto(svgMarco(est, r, ela.m, {ancho: 220, alto: 310, titulo: "Pórtico con muelles de giro en las bases"}))}
+  ${svgDesdeTexto(svgCurvas({x: [-2, 3, 1, 0], y: [0, top, paso, 0], xt: "log₁₀ (kθ·h / EI)", yt: "flector (kN·m)", titulo: "Flectores en la base y en la cabeza del pilar según la rigidez del apoyo",
+    series: [{p: c.map((p) => [p[0], p[1]]), c: AZ, n: "en la base", en: [1.35, mx * 0.7]}, {p: c.map((p) => [p[0], p[2]]), c: OC, n: "en la cabeza", en: [-1.9, mx * 0.84]}], puntos: [{x: ela.e, y: Math.abs(r.R[2]), c: AZ}, {x: ela.e, y: Math.abs(r.B[0].MJ), c: OC}]}))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Rigidez de giro de cada base</td><td class="num">${fmt(k, 0)} kN·m/rad</td></tr>
+    <tr><td>La misma, en unidades de EI/h</td><td class="num">${fmt(kr, kr < 1 ? 2 : 1)}</td></tr>
+    <tr><td>Desplazamiento de la cabeza</td><td class="num">${fmt(1000 * r.u[3], 1)} mm</td></tr>
+    <tr><td>Respecto al de bases empotradas</td><td class="num">${fmt(r.u[3] / rig.u[3], 2)} veces</td></tr>
+    <tr><td>Flector en la base y en la cabeza</td><td class="num">${fmt(Math.abs(r.R[2]), 1)} y ${fmt(Math.abs(r.B[0].MJ), 1)} kN·m</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Casi todo el cambio ocurre cuando la rigidez de la base está entre 0,1 y 10 veces EI/h. Por debajo, la base se comporta como articulada, y por encima, como empotrada. Al ceder la base, el momento no desaparece: **se traslada** a la cabeza del pilar.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Pórtico de 6 m de luz y 4 m de altura, con EI = 12 600 kN·m² en todas las barras.</li><li>Las bases no se desplazan. Los dos muelles son iguales y lineales.</li></ul></details>
+```
+:::
+
+## 5.4 Condensación estática
+
+Condensar es **eliminar incógnitas del sistema sin despreciarlas**. Su efecto se conserva dentro de las que quedan. Se separan los movimientos en los que permanecen, $p$, y los que se condensan, $c$:
+
+$$
+\begin{Bmatrix} \mathbf F_p\\ \mathbf F_c \end{Bmatrix} =
+\begin{bmatrix} \mathbf K_{pp} & \mathbf K_{pc}\\ \mathbf K_{cp} & \mathbf K_{cc} \end{bmatrix}
+\begin{Bmatrix} \mathbf u_p\\ \mathbf u_c \end{Bmatrix} \tag{5.6}
+$$
+
+De la segunda fila se despeja $\mathbf u_c$ y se sustituye en la primera. Queda un sistema más pequeño:
+
+::: {.ec-clave}
+$$
+\mathbf F_p^* = \mathbf K_{pp}^*\,\mathbf u_p \tag{5.7}
+$$
+
+$$
+\mathbf u_c = \mathbf K_{cc}^{-1}\left(\mathbf F_c - \mathbf K_{cp}\,\mathbf u_p\right) \tag{5.8}
+$$
+
+$$
+\mathbf K_{pp}^* = \mathbf K_{pp} - \mathbf K_{pc}\,\mathbf K_{cc}^{-1}\,\mathbf K_{cp} \tag{5.9}
+$$
+
+$$
+\mathbf F_p^* = \mathbf F_p - \mathbf K_{pc}\,\mathbf K_{cc}^{-1}\,\mathbf F_c \tag{5.10}
+$$
+:::
+
+Primero se resuelve (5.7) y después, si interesa, se recuperan los movimientos condensados con (5.8). El resultado es **exacto**, no una aproximación. Lo que se resta en (5.9) es la rigidez que se pierde por dejar que los movimientos $c$ sean libres.
+
+**Un ejemplo ya resuelto.** En la viga de dos vanos del Tema 4 había dos incógnitas, $\theta_2$ y $\theta_3$, con $L_1 = 6$ m y $L_2 = 4$ m:
+
+$$
+EI\begin{bmatrix} \frac46 + \frac44 & \frac24\\ \frac24 & \frac44 \end{bmatrix} \begin{Bmatrix} \theta_2\\ \theta_3 \end{Bmatrix} = \begin{Bmatrix} 60\\ 0 \end{Bmatrix}
+$$
+
+Al condensar $\theta_3$ con (5.9):
+
+$$
+K^* = EI\left(\frac46 + \frac44 - \frac{(2/4)^2}{4/4}\right) = EI\left(\frac46 + \frac34\right)
+$$
+
+Es la misma rigidez que se obtuvo entonces con la matriz de barra articulada. No es casualidad: aquella matriz **es** una condensación.
+
+## 5.5 Libertades en las barras
+
+Una barra puede unirse al nudo sin transmitir todos los esfuerzos (figura 5.4). Una **rótula** no transmite el momento. Una **deslizadera** no transmite el cortante. En esos casos el extremo de la barra y el nudo tienen movimientos distintos, y hay una incógnita de más.
+
+![Figura 5.4. Dos libertades frecuentes.](figuras/t5/fig-5-4-libertades.svg){.figura-original fig-alt="A la izquierda, una barra con una rótula en J: el giro es libre y el momento es nulo. A la derecha, una barra con una deslizadera: el desplazamiento transversal es libre y el cortante es nulo." fig-align="center" width="560px"}
+
+La solución es **condensar el movimiento liberado en la propia barra**, antes de ensamblar. Se conoce la fuerza correspondiente, que es cero. Con una rótula en J se condensa $\theta_J$ y se obtiene (2.12). Con una deslizadera en J se condensa $v_J$, y la parte de flexión de la matriz queda reducida a los giros:
+
+$$
+\begin{Bmatrix} M_I\\ M_J \end{Bmatrix} = \frac{EI}{L}\begin{bmatrix} 1 & -1\\ -1 & 1 \end{bmatrix}\begin{Bmatrix} \theta_I\\ \theta_J \end{Bmatrix}
+$$
+
+Tiene sentido: sin cortante, el momento es constante a lo largo de la barra.
+
+Las **cargas** de la barra también se condensan. Con $I$ los movimientos que se conservan y $II$ los liberados, las fuerzas de empotramiento pasan a ser:
+
+::: {.ec-clave}
+$$
+\mathbf P_{I}^{*\,\text{equiv}} = \mathbf P_I^* - \mathbf K_{I\,II}\,\mathbf K_{II\,II}^{-1}\,\mathbf P_{II}^* \tag{5.11}
+$$
+:::
+
+De aquí salió la ecuación (4.3), con $qL^2/8$ en lugar de $qL^2/12$.
+
+::: {.callout-warning appearance="simple"}
+## No liberar demasiado
+
+En cada nudo tiene que quedar **al menos una barra** que se oponga a cada movimiento. Si todas las barras que llegan a un nudo tienen una rótula en él, nadie impide su giro, la matriz es singular y el programa falla. Se arregla dejando una de ellas sin rótula, que da el mismo resultado, o quitando ese giro de las incógnitas.
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Rótulas en el pórtico
+:::
+
+```{ojs}
+//| echo: false
+viewof lib = panel("c5-rotulas", {
+  m: opcion(["Flector M", "Deformada", "Axil N"], {label: "Ver"}),
+  a1: casilla({label: "Rótula en la base 1"}),
+  e4: casilla({label: "Rótula en la base 4"}),
+  b2: casilla({label: "Barra b, en el nudo 2", value: true}),
+  b3: casilla({label: "Barra b, en el nudo 3"}),
+  d3: casilla({label: "Barra d, en el nudo 3"}),
+  c2: casilla({label: "Viga c, en el nudo 2"}),
+  c5: casilla({label: "Viga c, en el nudo 5"}),
+  q: rango([0, 40], {step: 5, value: 20, label: "Carga en la viga (kN/m)"})
+}, {validar: (v) => { const r = calcularT(portico5r({rot: ROTULAS.filter((k) => v[k]), qc: v.q})); return !r.nulos ? null : r.nulas.length ? `Todas las barras que llegan al nudo ${Math.floor(r.nulas[0] / 3) + 1} tienen una rótula en él: nadie se opone a su giro y K es singular. Quita una.` : "La estructura es un mecanismo: hay demasiadas rótulas. Quita alguna."; }})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rs = ROTULAS.filter((k) => lib[k]), e = portico5r({rot: rs, qc: lib.q}), r = calcularT(e), it = rs.map((k) => ["abcde".indexOf(k[0]), +k[1] === r.B["abcde".indexOf(k[0])].j ? 1 : 0]);
+  return html`${svgDesdeTexto(svgMarco(e, r, lib.m, {ancho: 190, alto: 420, rotulas: it, q: lib.q ? [[2, lib.q]] : [], titulo: `Pórtico de cinco nudos con ${rs.length} rótulas`}))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Desplazamiento horizontal del nudo 2</td><td class="num">${fmt(1000 * r.u[3], 2)} mm</td></tr>
+    <tr><td>Momentos en las bases 1 y 4</td><td class="num">${fmt(r.R[2], 1)} y ${fmt(r.R[11], 1)} kN·m</td></tr>
+    <tr><td>Flectores de la viga en 5 y en 2</td><td class="num">${fmt(r.B[2].MI, 1)} y ${fmt(r.B[2].MJ, 1)} kN·m</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Pon rótulas en los dos extremos de la viga y mira su flector: es el de una viga apoyada, qL²/8. Después marca las dos casillas del nudo 3 y lee el aviso.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>El pórtico del Tema 3, con 30 kN horizontales en el nudo 2, 60 kN verticales en el 3 y la carga repartida que elijas en la viga.</li><li>Los círculos blancos indican qué barra tiene la rótula.</li><li>Las rótulas de las bases son las de los pilares: el apoyo sigue empotrado, pero la barra no le transmite momento.</li></ul></details>
+```
+:::
+
+## 5.6 Subestructuras
+
+Una estructura muy grande se puede dividir en partes, calcular cada una por separado y unirlas después. Interesa cuando hay partes que **se repiten**, cuando se combinan **módulos** o cuando trabajan **equipos distintos**.
+
+La herramienta es la condensación. Cada subestructura tiene nudos **interiores**, que solo pertenecen a ella, y nudos **comunes**, que comparte con las demás:
+
+1. Se ensambla la matriz de cada subestructura con todos sus nudos.
+2. Se condensan los nudos interiores, con (5.9) y (5.10). Lo que queda es un **macroelemento**: una pieza que se maneja como una barra más.
+3. Si se ha usado un sistema de ejes distinto, se pasa a los ejes comunes.
+4. Se ensamblan los macroelementos y se resuelve el sistema de los nudos comunes.
+5. En cada subestructura se recuperan los nudos interiores con (5.8), y después los esfuerzos.
+
+El resultado es idéntico al de calcular la estructura entera. Si una parte se repite diez veces, su matriz se condensa **una sola vez**.
+
+### El pórtico de cinco nudos, en dos partes
+
+Se divide el pórtico del Tema 3 como en la figura 5.5. El triángulo superior, S1, tiene un solo nudo interior, el 3.
+
+![Figura 5.5. División en dos subestructuras.](figuras/t5/fig-5-5-subestructuras.svg){.figura-original fig-alt="Arriba, S1, con las barras b y d y el nudo interior 3. Abajo, S2, con las barras a, c y e. Comparten los nudos 2 y 5." fig-align="center" width="560px"}
+
+**Condensación de S1.** Se elimina el nudo 3 y queda una matriz de $6 \times 6$ entre los nudos 2 y 5. En kN y m:
+
+$$
+\mathbf K_{S1}^* = \begin{bmatrix}
+2946 & 1034 & -1577 & -2946 & -1034 & 5712\\
+1034 & 1250 & 1886 & -1034 & -1250 & 3112\\
+-1577 & 1886 & 9129 & 1577 & -1886 & -1583\\
+-2946 & -1034 & 1577 & 2946 & 1034 & -5712\\
+-1034 & -1250 & -1886 & 1034 & 1250 & -3112\\
+5712 & 3112 & -1583 & -5712 & -3112 & 14\,033
+\end{bmatrix}
+$$
+
+Se parece a la matriz de una barra: es simétrica y su rango es 3, porque S1 no tiene apoyos y puede moverse como un sólido rígido.
+
+**Cargas.** Los 60 kN del nudo 3 se trasladan a los nudos comunes con (5.10). Casi todos, 59,87 kN, llegan al nudo 5, que está justo debajo.
+
+**Solución.** Se suma S2 y queda un sistema de 6 ecuaciones en lugar de 9. Los movimientos son los del Tema 3: $u_2 = 3{,}787$ mm y $u_5 = 3{,}745$ mm. Con (5.8) se recupera $u_3 = 3{,}992$ mm.
+
+## 5.7 Ligaduras entre movimientos
+
+A veces los movimientos de varios nudos **no son independientes**. Dos casos típicos son los de la figura 5.6. Un forjado es tan rígido en su plano que todos los pilares de la planta se desplazan lo mismo. Y dos pilares sobre una misma zapata rígida se mueven según las reglas del sólido rígido.
+
+![Figura 5.6. Dos ligaduras habituales.](figuras/t5/fig-5-6-ligaduras.svg){.figura-original fig-alt="Forjado rígido que iguala el desplazamiento horizontal de tres pilares, y zapata rígida que relaciona los movimientos de un nudo secundario s con los de uno principal m." fig-align="center" width="560px"}
+
+Cada ligadura es una ecuación lineal. Si hay $r$, se escriben juntas y se separan los movimientos en los que se eliminan, $\mathbf u_I$, tantos como ligaduras, y los que se conservan, $\mathbf u_{II}$:
+
+$$
+\mathbf C_I\,\mathbf u_I + \mathbf C_{II}\,\mathbf u_{II} = \mathbf h \tag{5.12}
+$$
+
+Con $n$ movimientos, $\mathbf C_I$ es de $r \times r$ y $\mathbf C_{II}$, de $r \times (n-r)$. Al despejar $\mathbf u_I$, todos los movimientos quedan en función de los que se conservan:
+
+::: {.ec-clave}
+$$
+\mathbf u = \begin{Bmatrix} \mathbf u_I\\ \mathbf u_{II} \end{Bmatrix} = \mathbf b + \mathbf T\,\mathbf u_{II}
+\qquad
+\mathbf b = \begin{Bmatrix} \mathbf C_I^{-1}\,\mathbf h\\ \mathbf 0 \end{Bmatrix}
+\qquad
+\mathbf T = \begin{bmatrix} -\mathbf C_I^{-1}\,\mathbf C_{II}\\ \mathbf I \end{bmatrix} \tag{5.13}
+$$
+:::
+
+Se sustituye en $\mathbf F = \mathbf K\,\mathbf u$ y se multiplica por $\mathbf T^T$ para que la matriz siga siendo simétrica:
+
+::: {.ec-clave}
+$$
+\mathbf F^{eq} = \mathbf K^{eq}\,\mathbf u_{II} \tag{5.14}
+$$
+
+$$
+\mathbf K^{eq} = \mathbf T^T\,\mathbf K\,\mathbf T \qquad\qquad \mathbf F^{eq} = \mathbf T^T\left(\mathbf F - \mathbf K\,\mathbf b\right) \tag{5.15}
+$$
+:::
+
+En casi todos los casos $\mathbf h = \mathbf 0$ y $\mathbf b$ desaparece. Si hay cargas en las barras, $\mathbf F$ es el vector con las fuerzas equivalentes ya incluidas.
+
+Multiplicar por $\mathbf T^T$ tiene un significado físico: **las fuerzas de los nudos ligados se suman**, trasladadas al nudo principal.
+
+### Las fuerzas de ligadura
+
+Para que los nudos cumplan la condición hacen falta unas fuerzas entre ellos, las que ejerce la pieza rígida. Se obtienen al final, con los movimientos ya calculados:
+
+$$
+\mathbf Q = \mathbf K\,\mathbf u - \mathbf F
+$$
+
+Están en equilibrio entre sí y no producen trabajo. En el caso del forjado son las que hay que comprobar para saber si resiste como diafragma.
+
+::: {.callout-note collapse="true"}
+## Otra forma: multiplicadores de Lagrange
+
+En lugar de eliminar incógnitas se pueden **añadir**. Se dejan todos los movimientos y se incluyen como nuevas incógnitas las fuerzas de ligadura $\boldsymbol\lambda$, una por ecuación:
+
+$$
+\begin{bmatrix} \mathbf K & \mathbf C^T\\ \mathbf C & \mathbf 0 \end{bmatrix}
+\begin{Bmatrix} \mathbf u\\ \boldsymbol\lambda \end{Bmatrix} =
+\begin{Bmatrix} \mathbf F\\ \mathbf h \end{Bmatrix}
+$$
+
+El sistema es mayor y su matriz ya no es definida positiva, pero no hay que elegir qué movimientos se eliminan. Hay una tercera vía, unir los nudos con una barra muy rígida. Es fácil, pero como en los apoyos del Tema 3, un valor exagerado hace perder precisión.
+:::
+
+### Reparto de una fuerza horizontal
+
+Tres pilares empotrados en su base están unidos por un forjado rígido, que se traslada sin girar. Cada uno, por separado, tiene una rigidez $k_i$ frente al desplazamiento de su cabeza. Con $u_1 = u_2 = u_3 = u$, la matriz $\mathbf T$ es una columna de unos y (5.15) da:
+
+$$
+K^{eq} = k_1 + k_2 + k_3 \qquad\qquad u = \frac{F}{k_1+k_2+k_3} \qquad\qquad V_i = \frac{k_i}{k_1+k_2+k_3}\,F
+$$
+
+La fuerza **se reparte en proporción a la rigidez**, con $k = 12EI/h^3$ si el pilar está empotrado en el forjado y $k = 3EI/h^3$ si está articulado en él.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · Quién se lleva la fuerza
+:::
+
+```{ojs}
+//| echo: false
+viewof fo = panel("c5-forjado", {
+  F: rango([20, 200], {step: 10, value: 90, label: "Fuerza horizontal (kN)"}),
+  h1: rango([2, 6], {step: 0.5, value: 5, label: "Altura del pilar 1 (m)"}),
+  h2: rango([2, 6], {step: 0.5, value: 5, label: "Altura del pilar 2 (m)"}),
+  h3: rango([2, 6], {step: 0.5, value: 3, label: "Altura del pilar 3 (m)"}),
+  r1: casilla({label: "Pilar 1 articulado arriba"}),
+  r2: casilla({label: "Pilar 2 articulado arriba"}),
+  r3: casilla({label: "Pilar 3 articulado arriba"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const p = [1, 2, 3].map((i) => ({h: fo["h" + i], EI: 12600, art: fo["r" + i]})), r = forjado(p, fo.F);
+  return html`${svgDesdeTexto(svgForjado(p, r, fo.F))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Rigidez de cada pilar</td><td class="num">${r.k.map((x) => fmt(x, 0)).join(", ")} kN/m</td></tr>
+    <tr><td>Rigidez total</td><td class="num">${fmt(r.kt, 0)} kN/m</td></tr>
+    <tr><td>Flector en la base de cada pilar</td><td class="num">${r.M.map((x) => fmt(x, 1)).join(", ")} kN·m</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>El pilar corto se lleva la mayor parte de la fuerza, porque la rigidez depende del cubo de la altura. Es el problema del **pilar corto**, que causa muchos daños en los terremotos. Artículalo arriba y observa cómo se descarga.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>EI = 12 600 kN·m² en los tres pilares, empotrados en la base.</li><li>El forjado es infinitamente rígido y no gira. No se considera la torsión en planta.</li><li>No se consideran los alargamientos ni el cortante, que en un pilar muy corto sí influye (apartado 2.3).</li></ul></details>
+```
+:::
+
+## 5.8 Ejemplo completo
+
+El pórtico del Tema 3, con 30 kN horizontales en el nudo 2 y 60 kN verticales en el 3, se resuelve de tres formas:
+
+1. **Por subestructuras**, como en el apartado 5.6. Debe dar lo mismo que en el Tema 3.
+2. Con un **muelle de giro** en el apoyo 4 en lugar del empotramiento, con $k_\theta = 10\,000$ kN·m/rad.
+3. Con la **ligadura** $u_5 = u_2$, que equivale a suponer que la viga no se alarga.
+
+| | $u_2$ (mm) | $u_5$ (mm) | $\theta_2$ (10⁻³ rad) | $M_1$ (kN·m) | $M_4$ (kN·m) |
+|---|--:|--:|--:|--:|--:|
+| Original y subestructuras | 3,787 | 3,745 | −0,770 | 25,34 | 25,75 |
+| Muelle en el apoyo 4 | 4,936 | 4,906 | −1,030 | 32,81 | 13,45 |
+| Ligadura $u_5 = u_2$ | 3,762 | 3,762 | −0,767 | 25,16 | 25,91 |
+
+**Lectura del resultado.**
+
+- El **muelle** reduce a la mitad el momento en la base que cede, pero la otra base recibe un 29 % más y el pórtico se desplaza un 30 % más. Suponer un empotramiento perfecto no siempre está del lado de la seguridad.
+- La **ligadura** cambia muy poco, menos de un 1 %. Despreciar los alargamientos en un pórtico como este es razonable. La fuerza de ligadura, 17,78 kN, es casi igual al axil real de la viga, 17,55 kN.
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+nudos = np.array([[0, 0], [0, 3], [4, 6], [4, 0], [4, 3]], float)       # x, y (m)
+barras = [(1, 2), (2, 3), (5, 2), (5, 3), (5, 4)]                       # a, b, c, d, e
+EA, EI = 210e6*80e-4, 210e6*6000e-8                                     # kN, kN·m²
+filas = lambda n: [3*n-3, 3*n-2, 3*n-1]
+
+def global_barra(p, q):
+    dx, dy = q - p
+    L = np.hypot(dx, dy)
+    c, s = dx/L, dy/L
+    n, a, b, r = EA/L, 12*EI/L**3, 6*EI/L**2, EI/L
+    Kl = np.array([[ n,  0,   0, -n,  0,   0], [0,  a,  b, 0, -a,  b], [0, b, 4*r, 0, -b, 2*r],
+                   [-n,  0,   0,  n,  0,   0], [0, -a, -b, 0,  a, -b], [0, b, 2*r, 0, -b, 4*r]])
+    Lb = np.kron(np.eye(2), np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]))
+    return Lb @ Kl @ Lb.T
+
+def ensambla(lista):
+    K = np.zeros((15, 15))
+    for k in lista:
+        i, j = barras[k]
+        g = filas(i) + filas(j)
+        K[np.ix_(g, g)] += global_barra(nudos[i-1], nudos[j-1])
+    return K
+
+F = np.zeros(15)
+F[3], F[7] = 30, -60
+def muestra(n, u):
+    print(f"{n:<22s} u2 = {1000*u[3]:.3f} mm   u5 = {1000*u[12]:.3f} mm   θ2 = {1000*u[5]:.3f} mrad")
+
+# 1. Subestructuras: S1 (barras b y d) se condensa en los nudos 2 y 5
+K1, K2 = ensambla([1, 3]), ensambla([0, 2, 4])
+p, c = filas(2) + filas(5), filas(3)
+Kpc, Kcc = K1[np.ix_(p, c)], K1[np.ix_(c, c)]
+Ks = K1[np.ix_(p, p)] - Kpc @ np.linalg.solve(Kcc, Kpc.T)               # (5.9)
+Fs = -Kpc @ np.linalg.solve(Kcc, F[c])                                  # (5.10)
+u = np.zeros(15)
+u[p] = np.linalg.solve(Ks + K2[np.ix_(p, p)], F[p] + Fs)
+u[c] = np.linalg.solve(Kcc, F[c] - Kpc.T @ u[p])                        # (5.8)
+print("Fuerzas que S1 transmite a los nudos 2 y 5:")
+print("  nudo 2:" + "".join(f"{x:9.2f}" for x in Fs[:3]))
+print("  nudo 5:" + "".join(f"{x:9.2f}" for x in Fs[3:]))
+print(f"Rango de la matriz condensada de S1: {np.linalg.matrix_rank(Ks, tol=1e-3)} de 6")
+muestra("Subestructuras", u)
+
+# 2. Apoyo 4 con un muelle de giro en lugar del empotramiento
+K, kt = K1 + K2, 10000.0
+Ke = K.copy()
+Ke[11, 11] += kt                                                        # (5.5)
+l = [k for k in range(15) if k not in (0, 1, 2, 9, 10)]
+u = np.zeros(15)
+u[l] = np.linalg.solve(Ke[np.ix_(l, l)], F[l])
+muestra("Muelle en 4", u)
+print(f"  M1 = {K[2] @ u:.2f} kN·m   M4 = -kθ·θ4 = {-kt*u[11]:.2f} kN·m")
+
+# 3. Ligadura u5 = u2 (viga sin alargamiento)
+l = [3, 4, 5, 6, 7, 8, 12, 13, 14]
+T = np.delete(np.eye(9), 6, axis=1)                                     # se elimina u5, el séptimo de la lista
+T[6, 0] = 1                                                             # (5.13)
+Kl, Fl = K[np.ix_(l, l)], F[l]
+u = np.zeros(15)
+u[l] = T @ np.linalg.solve(T.T @ Kl @ T, T.T @ Fl)                      # (5.15)
+Q = Kl @ u[l] - Fl
+muestra("Ligadura u5 = u2", u)
+print(f"  Fuerzas de ligadura: {Q[0]:.2f} kN en 2 y {Q[6]:.2f} kN en 5")
+```
+
+## Julia
+
+```julia
+{{< include julia/t5_02_tecnicas.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t5_02_tecnicas.txt >}}
+```
+
+## MATLAB / Octave
+
+```matlab
+{{< include octave/t5_02_tecnicas.m >}}
+```
+
+```{.text .salida-julia}
+{{< include octave/salidas/t5_02_tecnicas.txt >}}
+```
+:::
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. ¿Por qué no basta con girar todos los ejes globales cuando un apoyo está inclinado?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Con un solo apoyo inclinado y el resto empotrados o articulados fijos sí bastaría, porque esos apoyos impiden los dos desplazamientos en cualquier dirección. Pero si hay otro rodillo con una dirección distinta, no existe un giro común que sirva para los dos. Girar solo los ejes de cada nudo es más general y no obliga a cambiar los datos de la estructura.
+:::
+
+**2. Un apoyo elástico tiene $k_y = 50\,000$ kN/m y la estructura le transmite 200 kN. ¿Cuánto asienta? ¿Es lo mismo que imponer ese asiento con el método del Tema 4?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Asienta $200/50\,000 = 4$ mm. Una vez conocido, imponerlo da los mismos esfuerzos. La diferencia es que en el Tema 4 el asiento es un dato, y aquí **depende de la carga**: si la estructura cambia el reparto de fuerzas, cambia también el asiento.
+:::
+
+**3. Al condensar un movimiento, ¿la rigidez de los que quedan aumenta o disminuye?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Disminuye o queda igual. En la matriz original, cada término de la diagonal supone que los demás movimientos están impedidos. Al condensar uno se le deja libre, y la estructura se resiste menos. En (5.9) se ve en el signo menos: por ejemplo, $4EI/L$ pasa a $3EI/L$.
+:::
+
+**4. Dos barras llegan a un nudo y se quiere poner una rótula entre ellas. ¿Hay que liberar el giro en las dos?**
+
+::: {.callout-note collapse="true"}
+## Solución
+No, en una sola. El giro del nudo queda entonces asociado a la otra barra. Como al nudo no llega más momento que el de esa barra, el equilibrio obliga a que también sea nulo, salvo que haya un momento exterior aplicado. Si se liberan las dos, el giro del nudo no tiene rigidez y la matriz es singular.
+:::
+
+**5. Una nave tiene 20 pórticos iguales. ¿Qué ventaja tiene tratarlos como subestructuras?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Se condensa la matriz de un solo pórtico en los nudos por los que se une a los demás, y se usa 20 veces. El sistema final solo tiene los movimientos de esos nudos. Si se cambia algo en un pórtico, solo hay que volver a condensar ese.
+:::
+
+**6. ¿Qué ocurre con el axil de una viga si se impone que sus dos extremos se desplacen lo mismo?**
+
+::: {.callout-note collapse="true"}
+## Solución
+En el modelo sale nulo, porque la viga no se alarga: $N = EA\,\Delta L/L = 0$. No significa que en la realidad no exista. La fuerza que debería llevar aparece como **fuerza de ligadura**. En el ejemplo son 17,78 kN, que hay que añadir al comprobar la viga.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulsas el botón cambian los datos. Resuelve el ejercicio y despliega la solución para comprobarlo.
+
+### Ejercicio A · Ménsula sobre un plano inclinado
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nA = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eA = { nA; return ejercicioInclinado(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Una ménsula como la de la figura 5.2 tiene los nudos 1 (0, ${eA.h}), 2 (0, 0) y 3 (${eA.a}, 0), en metros. La barra 1-3 tiene <b>${eA.A1} cm²</b> y la 2-3, <b>${eA.A2} cm²</b>, de acero (E = 210 GPa). El plano del apoyo 3 tiene cos α = <b>${fmt(eA.cp, 1)}</b> y sen α = <b>${fmt(eA.sp, 1)}</b>. En el nudo 3 cuelgan <b>${eA.P} kN</b>. Calcula su movimiento y la reacción.</p>
+${plegable("Ver la solución",
+  html`<p>Bloque del nudo 3 en ejes globales, como en el Tema 3:</p>`,
+  tex.block`\mathbf K_{33} = \begin{bmatrix} ${tx(eA.K[0][0], 0)} & ${tx(eA.K[0][1], 0)}\\ ${tx(eA.K[1][0], 0)} & ${tx(eA.K[1][1], 0)} \end{bmatrix}\ \text{kN/m}`,
+  html`<p>Rigidez y carga según el plano:</p>`,
+  tex.block`k^n = K_{xx}\cos^2\alpha + 2K_{xy}\cos\alpha\,\text{sen}\,\alpha + K_{yy}\,\text{sen}^2\alpha = ${tx(eA.kn, 0)}\ \text{kN/m}`,
+  tex.block`F^n = -${eA.P}\cdot ${tx(eA.sp, 1)} = ${tx(eA.Fn, 1)}\ \text{kN} \qquad u^n = \frac{F^n}{k^n} = ${tx(1000 * eA.un, 3)}\ \text{mm}`,
+  tex.block`u_3 = ${tx(1000 * eA.u[0], 3)}\ \text{mm} \qquad v_3 = ${tx(1000 * eA.u[1], 3)}\ \text{mm}`,
+  tex.block`N_1 = ${tx(eA.N1, 2)}\ \text{kN} \qquad N_2 = ${tx(eA.N2, 2)}\ \text{kN} \qquad R = ${tx(eA.R, 2)}\ \text{kN}`,
+  html`<p>Comprobación: las dos barras, la carga y la reacción están en equilibrio en el nudo 3 ${eA.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio B · Voladizo con un muelle en el extremo
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nB = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eB = { nB; return ejercicioMuelle(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Un voladizo de <b>${eB.L} m</b> y EI = <b>${fmt(eB.EI, 0)} kN·m²</b> se apoya en su extremo sobre un muelle vertical de <b>${fmt(eB.k, 0)} kN/m</b>. En ese mismo punto actúan <b>${eB.P} kN</b> hacia abajo. Condensa el giro del extremo y calcula su descenso, la fuerza del muelle y el momento en el empotramiento.</p>
+${plegable("Ver la solución",
+  html`<p>Matriz del extremo libre, con (2.6), y condensación del giro:</p>`,
+  tex.block`k^* = \frac{12EI}{L^3} - \frac{(6EI/L^2)^2}{4EI/L} = \frac{3EI}{L^3} = ${tx(eB.kb, 1)}\ \text{kN/m}`,
+  html`<p>Se suma el muelle:</p>`,
+  tex.block`v = \frac{-${eB.P}}{${tx(eB.kb, 1)} + ${tx(eB.k, 0)}} = ${tx(1000 * eB.v, 3)}\ \text{mm}`,
+  tex.block`R = -k\,v = ${tx(eB.Rm, 2)}\ \text{kN} \qquad M = (${eB.P} - ${tx(eB.Rm, 2)})\cdot ${eB.L} = ${tx(eB.M, 2)}\ \text{kN}\cdot\text{m}`,
+  html`<p>El giro se recupera con (5.8):</p>`,
+  tex.block`\theta = \frac{6EI/L^2}{4EI/L}\,v = \frac{3\,v}{2L} = ${tx(1000 * eB.t, 3)}\cdot 10^{-3}\ \text{rad}`,
+  html`<p>El voladizo se lleva ${fmt(100 * eB.kb / (eB.kb + eB.k), 0)} % de la carga y el muelle, el resto ${eB.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio C · Forjado rígido sobre tres pilares
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nC = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eC = { nC; return ejercicioForjado(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Tres pilares con EI = <b>${fmt(eC.EI, 0)} kN·m²</b>, empotrados en su base, sostienen un forjado rígido que solo se traslada. ${eC.p.map((q, i) => `El ${i + 1} mide ${q.h} m y está ${q.art ? "articulado" : "empotrado"} en el forjado`).join(". ")}. Sobre el forjado actúan <b>${eC.F} kN</b> horizontales. Calcula el desplazamiento y la fuerza de cada pilar.</p>
+${plegable("Ver la solución",
+  html`<p>Rigidez de cada pilar, 12EI/h³ si está empotrado en el forjado y 3EI/h³ si está articulado:</p>`,
+  tex.block`k_1 = ${tx(eC.k[0], 1)} \qquad k_2 = ${tx(eC.k[1], 1)} \qquad k_3 = ${tx(eC.k[2], 1)}\ \text{kN/m}`,
+  tex.block`u = \frac{${eC.F}}{${tx(eC.kt, 1)}} = ${tx(1000 * eC.u, 3)}\ \text{mm}`,
+  tex.block`V_1 = ${tx(eC.V[0], 2)} \qquad V_2 = ${tx(eC.V[1], 2)} \qquad V_3 = ${tx(eC.V[2], 2)}\ \text{kN}`,
+  html`<p>Comprobación: las tres fuerzas suman ${eC.F} kN ${eC.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "La reacción de un rodillo sobre un plano inclinado sin rozamiento es…", ["vertical", "horizontal", "paralela al plano", "perpendicular al plano"], 3, "El rodillo solo impide el movimiento perpendicular al plano, y en esa dirección reacciona.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Para incluir un apoyo elástico en el cálculo…", ["se tachan su fila y su columna", "se suma su rigidez a la diagonal", "se resta su rigidez de la diagonal", "se añade una carga en el nudo"], 1, "El nudo es libre, y el muelle añade rigidez a su propio movimiento.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Los movimientos condensados…", ["se desprecian", "se suponen nulos", "se tienen en cuenta de forma indirecta y se pueden recuperar", "se añaden como cargas"], 2, "La condensación es exacta. Se recuperan con u_c = K_cc⁻¹ (F_c − K_cp u_p).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "La matriz de una barra con una rótula en J se obtiene al…", ["condensar θ_J en la matriz de la barra rígida", "tachar la fila y la columna de θ_J", "multiplicar por dos la fila de θ_J", "sumar un muelle en θ_J"], 0, "Tachar equivale a impedir el giro, que es lo contrario de una rótula.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Si todas las barras que llegan a un nudo tienen una rótula en él…", ["el nudo es más rígido", "la matriz de la estructura es singular", "el nudo no se mueve", "hay que duplicar las cargas"], 1, "Nadie se opone al giro del nudo. Basta con quitar una de las rótulas.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Una estructura se calcula entera y también por subestructuras. Los movimientos de los nudos comunes…", ["son iguales", "son menores por subestructuras", "son mayores por subestructuras", "solo coinciden si no hay cargas interiores"], 0, "La condensación no es una aproximación, y las cargas interiores se trasladan con (5.10).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "Una estructura con 30 movimientos libres tiene 4 ligaduras. El sistema que se resuelve al eliminar movimientos es de…", ["34 ecuaciones", "30 ecuaciones", "26 ecuaciones", "4 ecuaciones"], 2, "Cada ligadura elimina una incógnita: 30 − 4 = 26.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "Dos pilares iguales, salvo en la altura, están unidos por un forjado rígido. El corto mide la mitad. ¿Qué fuerza se lleva respecto al largo?", ["La misma", "El doble", "Cuatro veces más", "Ocho veces más"], 3, "La rigidez depende de 1/h³, y 2³ = 8.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

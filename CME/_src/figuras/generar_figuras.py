@@ -393,6 +393,63 @@ def fig46():
         s += t(x0 + 50, 232, "base 1: " + es(res["a"]["MI"]), "middle", font_size=13.5, fill=AZ, font_weight=600) + t(x0 + 50, 251, "base 4: " + es(res["e"]["MJ"]), "middle", font_size=13.5, fill=AZ, font_weight=600) + t(x0 + 50, 270, "viga: " + es(mc), "middle", font_size=13.5, fill=AZ, font_weight=600)
     svg("t4/fig-4-6-resultados.svg", 460, 284, s, "Momentos flectores del pórtico en cada una de las tres hipótesis, dibujados en el lado traccionado")
 
+# ---------- Tema 5 ----------
+def resorte(x1, y1, x2, y2, c=OC, n=5, a=6):
+    L = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / L, (y2 - y1) / L; q = [(x1, y1), (x1 + ux * L * .15, y1 + uy * L * .15)]
+    for k in range(2 * n): r = .15 + .7 * (k + .5) / (2 * n); z = a if k % 2 else -a; q.append((x1 + ux * L * r - uy * z, y1 + uy * L * r + ux * z))
+    return p("M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in q + [(x1 + ux * L * .85, y1 + uy * L * .85), (x2, y2)]), c=c, g=2)
+def espiral(x, y, r=15, c=OC): return p("M" + " L".join(f"{x+(3+(r-3)*k/40)*math.cos(k/40*4.5*math.pi):.1f},{y+(3+(r-3)*k/40)*math.sin(k/40*4.5*math.pi):.1f}" for k in range(41)), c=c, g=1.9)
+
+def fig51():
+    O, A = (210, 176), 30; s = linea((40, 66), (112, 66), O) + nudo(112, 66, 5) + articulado(*O, True, -A) + nudo(*O, 5.5)
+    s += fr(*O, 0, 0, 120, RO, 2) + fr(*O, 90, 0, 110, RO, 2) + fr(*O, A, 0, 150, AZ, 2.4) + fr(*O, A + 90, 0, 100, AZ, 2.4)
+    s += rotulo(*O, 0, 134, "x", RO) + rotulo(*O, 90, 122, "y", RO) + rotulo(*O, A, 170, sup("x", "n"), AZ) + rotulo(*O, A + 90, 112, sup("y", "n"), AZ)
+    e = rot(*O, A, 56); s += p(f"M{O[0]+56},{O[1]} A56,56 0 0 0 {e[0]:.1f},{e[1]:.1f}", g=1.4) + rotulo(*O, A / 2, 70, "α", TI)
+    s += t(262, 250, "se mueve según", fill=AZ, font_size=14) + t(378, 250, sup("x", "n"), fill=AZ, font_weight=700, font_size=14) + t(262, 270, "reacción según", fill=AZ, font_size=14) + t(372, 270, sup("y", "n"), fill=AZ, font_weight=700, font_size=14)
+    svg("t5/fig-5-1-inclinado.svg", 460, 284, s, "Apoyo de rodillo sobre un plano inclinado un ángulo alfa, con los ejes globales x e y, y los ejes del apoyo, paralelo y perpendicular al plano")
+def sup(a, b): return f'{a}<tspan dy="-6" font-size="11">{b}</tspan>'
+
+def fig52():
+    A, B, C = (80, 56), (80, 206), (280, 206); s = pared(80, 56) + pared(80, 206) + linea(A, C) + linea(B, C) + articulado(*C, True, -36.87)
+    for v in (A, B, C): s += nudo(*v, 5.5, "#fff", AZ)
+    s += num_nudo(104, 48, 1) + num_nudo(100, 196, 2) + num_nudo(262, 182 - 12, 3) + fl(280, 140, 280, 196) + t(290, 160, "30 kN", fill=RO, font_weight=700)
+    s += fr(*C, 36.87, 14, 104, AZ, 2) + rotulo(*C, 36.87, 122, sup("x", "n"), AZ) + cota(80, 286, 280, 286) + t(180, 304, "4 m", "middle") + cota(38, 56, 38, 206) + t(30, 136, "3 m", "end")
+    s += t(168, 110, "1", fill=AZ, font_weight=700, font_style="italic") + t(170, 228, "2", "middle", fill=AZ, font_weight=700, font_style="italic")
+    for k, x in enumerate(("A = 10 cm²", "E = 210 GPa", "cos α = 0,8", "sen α = 0,6")): s += t(350, 230 + 21 * k, x, font_size=14)
+    svg("t5/fig-5-2-mensula.svg", 460, 318, s, "La ménsula de dos barras del tema 3, con el nudo 3 apoyado en un rodillo sobre un plano inclinado con coseno 0,8 y seno 0,6")
+
+def fig53():
+    s = t(105, 24, "Cimentación real", "middle", font_weight=700, font_size=14) + t(335, 24, "Modelo", "middle", font_weight=700, font_size=14)
+    s += p("M16,150 H78 M132,150 H196", g=1.8) + "".join(p(f"M{x},150 l-6,8", c=GR, g=1.1) for x in list(range(24, 80, 12)) + list(range(140, 198, 12))) + rect(92, 50, 26, 120, CL, AZ, 1.8) + rect(56, 170, 98, 26, CL, AZ, 1.8)
+    s += '<g transform="rotate(5 105 196) translate(0 10)">' + rect(56, 170, 98, 26, "none", RO, 1.6, 'stroke-dasharray="5 4"') + rect(92, 50, 26, 120, "none", RO, 1.6, 'stroke-dasharray="5 4"') + "</g>"
+    O = (335, 150); s += linea((335, 50), O, g=5) + resorte(335, 156, 335, 214) + suelo(335, 214) + resorte(329, 150, 262, 150) + suelo(262, 150, 34, 90) + espiral(*O) + nudo(*O, 4.5)
+    s += t(350, 192, sub("k", "y"), fill=OC, font_weight=700) + t(292, 136, sub("k", "x"), "middle", fill=OC, font_weight=700) + t(358, 142, sub("k", "θ"), fill=OC, font_weight=700)
+    svg("t5/fig-5-3-elastico.svg", 460, 240, s, "Una zapata que se asienta, se desplaza y gira se modeliza con dos muelles de desplazamiento y uno de giro en la base del pilar")
+
+def fig54():
+    s = t(115, 24, "Rótula", "middle", font_weight=700) + t(345, 24, "Deslizadera", "middle", font_weight=700)
+    for x0 in (30, 260): s += pared(x0, 100, 48)
+    s += linea((30, 100), (178, 100), g=5) + linea((192, 60), (192, 140), g=5, c="#a9bccf") + nudo(185, 100, 6, "#fff", RO) + giro(150, 100, 17) + t(150, 70, sub("θ", "J") + '<tspan dy="-4"> libre</tspan>', "middle", fill=RO, font_weight=700, font_size=14) + t(110, 172, sub("M", "J") + '<tspan dy="-4"> = 0</tspan>', "middle", font_weight=700)
+    s += linea((260, 100), (402, 100), g=5) + p("M404,78 V122", c=AZ, g=3) + p("M414,78 V122", c="#a9bccf", g=3) + "".join(f'<circle cx="409" cy="{y}" r="3.4" fill="#fff" stroke="{RO}" stroke-width="1.8"/>' for y in (84, 100, 116)) + linea((414, 100), (440, 100), g=5, c="#a9bccf") + fl(386, 92, 386, 60) + t(376, 72, sub("v", "J") + '<tspan dy="-4"> libre</tspan>', "end", fill=RO, font_weight=700, font_size=14) + t(340, 172, "V = 0", "middle", font_weight=700)
+    svg("t5/fig-5-4-libertades.svg", 460, 190, s, "Barra con una rótula en el extremo J, que libera el giro, y barra con una deslizadera, que libera el desplazamiento transversal")
+
+def fig55():
+    N = punto5(40, 306, 36); up = 62; M = {n: (x, y - up) for n, (x, y) in N.items()}; s = ""
+    for a, b in ((2, 3), (5, 3)): s += linea(M[a], M[b], c=OC, g=4)
+    for a, b in ((1, 2), (5, 2), (5, 4)): s += linea(N[a], N[b], g=4)
+    s += suelo(*N[1]) + suelo(*N[4]) + "".join(p(f"M{N[n][0]},{N[n][1]-7} V{M[n][1]+7}", c=GR, g=1.4, m='stroke-dasharray="4 4"') + nudo(*N[n], 5) + nudo(*M[n], 5, OC) for n in (2, 5)) + nudo(*M[3], 5, OC)
+    s += num_nudo(M[3][0] + 22, M[3][1], 3) + num_nudo(18, N[2][1] + 8, 2) + num_nudo(18, M[2][1] + 4, 2) + num_nudo(208, N[5][1] + 8, 5) + num_nudo(208, M[5][1] + 6, 5) + num_nudo(16, 306, 1) + num_nudo(212, 306, 4)
+    s += t(248, 58, "S1: barras b y d", fill=OC, font_weight=700) + t(248, 82, "El nudo 3 es interior:", font_size=14) + t(248, 102, "se condensa.", font_size=14) + t(248, 232, "S2: barras a, c y e", fill=AZ, font_weight=700) + t(248, 256, "Los nudos 2 y 5 son", font_size=14) + t(248, 276, "comunes a las dos.", font_size=14)
+    svg("t5/fig-5-5-subestructuras.svg", 460, 330, s, "El pórtico de cinco nudos separado en dos partes: arriba las barras b y d, con el nudo 3, y abajo las barras a, c y e")
+
+def fig56():
+    s = t(110, 24, "Forjado rígido en su plano", "middle", font_weight=700, font_size=14) + t(350, 24, "Zapata rígida", "middle", font_weight=700, font_size=14)
+    for x in (40, 110, 180): s += linea((x, 90), (x, 190), g=4) + suelo(x, 190, 28) + nudo(x, 78, 5, "#fff", AZ)
+    s += rect(22, 72, 176, 13, TI, TI, 1) + "".join(nudo(x, 78.5, 4.5, "#fff", AZ) + fl(x, 58, x + 26, 58, RO, 2) for x in (40, 110, 180)) + t(110, 228, sub("u", "1") + '<tspan dy="-4"> = </tspan>' + sub("u", "2") + '<tspan dy="-4"> = </tspan>' + sub("u", "3"), "middle", font_weight=700)
+    s += rect(262, 160, 176, 30, CL, AZ, 1.8) + linea((290, 80), (290, 160), g=4) + linea((410, 80), (410, 160), g=4) + nudo(290, 160, 5.5, RO) + nudo(410, 160, 5.5) + t(278, 150, "m", "end", fill=RO, font_weight=700) + t(424, 150, "s", fill=AZ, font_weight=700) + cota(290, 128, 410, 128) + t(350, 120, "d", "middle")
+    s += t(350, 216, sub("v", "s") + '<tspan dy="-4"> = </tspan>' + sub("v", "m") + '<tspan dy="-4"> + d </tspan>' + sub("θ", "m"), "middle", font_weight=700) + t(350, 238, sub("u", "s") + '<tspan dy="-4"> = </tspan>' + sub("u", "m") + '<tspan dy="-4">,   </tspan>' + sub("θ", "s") + '<tspan dy="-4"> = </tspan>' + sub("θ", "m"), "middle", font_weight=700)
+    svg("t5/fig-5-6-ligaduras.svg", 460, 252, s, "Tres pilares unidos por un forjado rígido, con el mismo desplazamiento horizontal, y dos pilares sobre una zapata rígida, con los movimientos de uno en función de los del otro")
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46, fig51, fig52, fig53, fig54, fig55, fig56): f()
     print("Figuras dibujadas")
