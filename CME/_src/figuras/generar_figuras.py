@@ -241,6 +241,81 @@ def fig26():
     for i, x in enumerate(("Barra 2-3", "A = 80 cm²", "I = 6000 cm⁴", "E = 210 GPa", "cos α = 0,8", "sen α = 0,6")): s += t(330, 110 + 24 * i, x, font_weight=700 if i == 0 else 400)
     svg("t2/fig-2-6-ejemplo.svg", 460, 352, s, "Pórtico de cinco nudos con la barra 2-3 resaltada, de 4 metros en horizontal y 3 en vertical")
 
+# ---------- Tema 3 ----------
+def punto5(x0, y0, e): return {n: (x0 + e * x, y0 - e * y) for n, (x, y) in {1: (0, 0), 2: (0, 3), 3: (4, 6), 4: (4, 0), 5: (4, 3)}.items()}
+BARRAS5 = ((1, 2, "a"), (2, 3, "b"), (5, 2, "c"), (5, 3, "d"), (5, 4, "e"))
+def num_nudo(x, y, n): return f'<circle cx="{x:.1f}" cy="{y - 5:.1f}" r="11" fill="{CL}"/>' + t(f"{x:.1f}", f"{y:.1f}", n, "middle", font_weight=700)
+
+def fig31():
+    N = punto5(70, 262, 40); s = suelo(*N[1]) + suelo(*N[4])
+    for i, j, n in BARRAS5:
+        (a, b), (c, d) = N[i], N[j]; mx, my = a + 0.62 * (c - a), b + 0.62 * (d - b); s += linea(N[i], N[j]) + fl(f"{a+.5*(c-a):.1f}", f"{b+.5*(d-b):.1f}", f"{mx:.1f}", f"{my:.1f}", AZ, 2.2)
+        dx, dy = {"a": (-17, 9), "b": (-12, -10), "c": (0, 23), "d": (17, 9), "e": (17, 9)}[n]; s += t((a + c) / 2 + dx, (b + d) / 2 + dy, n, "middle", fill=AZ, font_weight=700, font_style="italic")
+    s += "".join(nudo(*N[n], 5) for n in (2, 3, 5)) + num_nudo(44, 262, 1) + num_nudo(46, 138, 2) + num_nudo(252, 24, 3) + num_nudo(258, 262, 4) + num_nudo(253, 150, 5)
+    s += fl(292, 262, 330, 262, RO, 2) + fl(292, 262, 292, 224, RO, 2) + t(336, 267, "x", fill=RO, font_weight=700) + t(292, 216, "y", "middle", fill=RO, font_weight=700)
+    for k, (x, g) in enumerate((("5 nudos", 700), ("3 movimientos por nudo", 400), ("5 barras", 700), ("la flecha va de I a J", 400))): s += t(292, 40 + 24 * k + (8 if k > 1 else 0), x, font_weight=g, font_size=14)
+    svg("t3/fig-3-1-modelo.svg", 460, 292, s, "Pórtico de cinco nudos numerados y cinco barras, a, b, c, d y e, con una flecha que indica su sentido")
+
+def fig32():
+    s = t(16, 24, "Barras separadas del nudo 2", font_weight=700); O = (190, 158)
+    s += nudo(*O, 9) + num_nudo(O[0] - 20, O[1] - 12, 2) + fl(O[0] - 92, O[1], O[0] - 14, O[1], TI, 3) + t(O[0] - 98, O[1] + 5, sub("F", "2"), "end", font_weight=700)
+    for a, n, dx, dy, bx, by in ((-90, "a", 14, 6, 16, 6), (36.87, "b", -6, -13, -14, -10), (0, "c", 0, 24, 0, 22)):
+        p1, p2, p3 = rot(*O, a, 34), rot(*O, a, 74), rot(*O, a, 150); s += linea(p2, p3, g=5) + fr(*p2, a, 0, -34, RO, 2.4)
+        m, q = rot(*O, a, 52), rot(*O, a, 118); s += t(f"{m[0]+dx:.1f}", f"{m[1]+dy:.1f}", f'P<tspan dy="4" font-size="11">2</tspan><tspan dy="-11" font-size="11">{n}</tspan>', "start" if n == "a" else "middle", fill=RO, font_weight=700) + t(f"{q[0]+bx:.1f}", f"{q[1]+by:.1f}", n, "middle", fill=AZ, font_weight=700, font_style="italic")
+    s += t(24, 282, "Nudo 2:", font_weight=700) + t(24, 306, f'F<tspan dy="4" font-size="11">2</tspan><tspan dy="-4"> es la suma de</tspan>') + t(24, 330, "las tres fuerzas P")
+    svg("t3/fig-3-2-nudo.svg", 460, 344, s, "Nudo 2 con la fuerza exterior y los extremos de las barras a, b y c, cada uno con la fuerza que recibe del nudo")
+
+def fig33():
+    A, B, C = (80, 60), (80, 210), (280, 210); s = pared(80, 60) + pared(80, 210) + linea(A, C) + linea(B, C)
+    s += nudo(*A, 5.5, "#fff", AZ) + nudo(*B, 5.5, "#fff", AZ) + nudo(*C, 5.5, "#fff", AZ) + num_nudo(104, 52, 1) + num_nudo(100, 200, 2) + num_nudo(300, 206, 3)
+    s += fl(280, 220, 280, 262) + t(290, 252, "30 kN", fill=RO, font_weight=700) + cota(80, 288, 280, 288) + t(180, 306, "4 m", "middle") + cota(38, 60, 38, 210) + t(30, 140, "3 m", "end")
+    s += t(196, 128, "1", fill=AZ, font_weight=700, font_style="italic") + t(180, 232, "2", "middle", fill=AZ, font_weight=700, font_style="italic")
+    for k, x in enumerate(("A = 10 cm²", "E = 210 GPa", "en las dos barras")): s += t(330, 70 + 24 * k, x)
+    svg("t3/fig-3-3-mensula.svg", 460, 318, s, "Ménsula de dos barras articuladas, una inclinada de 5 metros y otra horizontal de 4, con 30 kilonewtons hacia abajo en su extremo")
+
+def fig34():
+    N = punto5(110, 300, 40); s = suelo(*N[1]) + suelo(*N[4]) + "".join(linea(N[i], N[j]) for i, j, _ in BARRAS5) + "".join(nudo(*N[n], 5) for n in (2, 3, 5))
+    s += num_nudo(84, 300, 1) + num_nudo(96, 206, 2) + num_nudo(296, 64, 3) + num_nudo(298, 300, 4) + num_nudo(293, 188, 5) + fl(44, 180, 100, 180) + t(66, 170, "30 kN", "middle", fill=RO, font_weight=700) + fl(270, 8, 270, 50) + t(262, 26, "60 kN", "end", fill=RO, font_weight=700)
+    s += cota(110, 330, 270, 330) + t(190, 348, "4 m", "middle") + cota(326, 60, 326, 180) + t(334, 125, "3 m") + cota(326, 180, 326, 300) + t(334, 245, "3 m")
+    for k, x in enumerate(("Todas:", "A = 80 cm²", "I = 6000 cm⁴", "E = 210 GPa")): s += t(368, 150 + 24 * k, x, font_size=14, font_weight=700 if k == 0 else 400)
+    svg("t3/fig-3-4-ejemplo.svg", 460, 360, s, "Pórtico empotrado en 1 y en 4, con 30 kilonewtons horizontales en el nudo 2 y 60 verticales hacia abajo en el 3")
+
+def resuelve5(EA=1.68e6, EI=12600.0):   # cálculo propio, independiente del motor de la web (sin numpy)
+    X = {1: (0, 0), 2: (0, 3), 3: (4, 6), 4: (4, 0), 5: (4, 3)}; lib = [(n, k) for n in (2, 3, 5) for k in range(3)]; pos = {g: i for i, g in enumerate(lib)}
+    A = [[0.0] * 10 for _ in lib]; A[pos[2, 0]][9] = 30.0; A[pos[3, 1]][9] = -60.0; datos = []
+    for i, j, n in BARRAS5:       # deformaciones de la barra: alargamiento y giros respecto a la cuerda
+        dx, dy = X[j][0] - X[i][0], X[j][1] - X[i][1]; L = math.hypot(dx, dy); c, z = dx / L, dy / L
+        g = [(i, 0), (i, 1), (i, 2), (j, 0), (j, 1), (j, 2)]; B = [[-c, -z, 0, c, z, 0], [-z / L, c / L, 1, z / L, -c / L, 0], [-z / L, c / L, 0, z / L, -c / L, 1]]; D = [[EA / L, 0, 0], [0, 4 * EI / L, 2 * EI / L], [0, 2 * EI / L, 4 * EI / L]]
+        DB = [[sum(D[r][q] * B[q][m] for q in range(3)) for m in range(6)] for r in range(3)]; datos.append((n, i, j, L, c, z, g, DB))
+        for r in range(6):
+            for m in range(6):
+                if g[r] in pos and g[m] in pos: A[pos[g[r]]][pos[g[m]]] += sum(B[q][r] * DB[q][m] for q in range(3))
+    for k in range(9):
+        for r in range(9):
+            if r != k: f = A[r][k] / A[k][k]; A[r] = [a - f * b for a, b in zip(A[r], A[k])]
+    u = {g: A[i][9] / A[i][i] for g, i in pos.items()}; res = {}
+    for n, i, j, L, c, z, g, DB in datos: q = [sum(DB[r][m] * u.get(g[m], 0.0) for m in range(6)) for r in range(3)]; res[n] = dict(i=i, j=j, L=L, c=c, s=z, N=q[0], MI=-q[1], MJ=q[2], V=(q[1] + q[2]) / L)
+    return X, u, res
+
+def fig35():
+    X, u, res = resuelve5(); s = t(92, 20, "Deformada (×100)", "middle", font_weight=700) + t(330, 20, "Flectores (kN·m)", "middle", font_weight=700); E1, E2 = 27, 44
+    P = lambda x0, x, y: (x0 + (E2 if x0 > 100 else E1) * x, 316 - (E2 if x0 > 100 else E1) * y)
+    for n, b in res.items(): s += p("M%.1f,%.1f L%.1f,%.1f" % (*P(28, *X[b["i"]]), *P(28, *X[b["j"]])), c=GR, g=1.5, m='stroke-dasharray="5 4"')
+    for n, b in res.items():
+        d = [u.get((b[k], q), 0.0) for k in "ij" for q in range(3)]; c, z, L = b["c"], b["s"], b["L"]; a1, v1, a2, v2 = c * d[0] + z * d[1], -z * d[0] + c * d[1], c * d[3] + z * d[4], -z * d[3] + c * d[4]; q = []
+        for k in range(25): r = k / 24; v = v1 * (1 - 3*r*r + 2*r**3) + d[2] * L * (r - 2*r*r + r**3) + v2 * (3*r*r - 2*r**3) + d[5] * L * (r**3 - r*r); a = a1 + (a2 - a1) * r; x, y = X[b["i"]]; q.append(P(28, x + c * (L * r + 100 * a) - z * 100 * v, y + z * (L * r + 100 * a) + c * 100 * v))
+        s += linea(*q, g=3.4)
+    s += "".join(nudo(*P(28, X[n][0] + 100 * u[n, 0], X[n][1] + 100 * u[n, 1]), 4.5) for n in (2, 3, 5)) + suelo(*P(28, 0, 0)) + suelo(*P(28, 4, 0)); x0 = 226; rot_ = ""
+    for n, b in res.items():
+        (xi, yi), (xj, yj) = P(x0, *X[b["i"]]), P(x0, *X[b["j"]]); nx, ny = b["s"], b["c"]; f = 1.0   # lado traccionado: −y′
+        Q = lambda r, m: (xi + (xj - xi) * r + nx * m * f, yi + (yj - yi) * r + ny * m * f); m1, m2 = b["MI"], b["MJ"]; r0 = m1 / (m1 - m2) if m1 * m2 < 0 else None
+        for r1, a, r2, c in ([(0, m1, r0, 0), (r0, 0, 1, m2)] if r0 else [(0, m1, 1, m2)]): s += p("M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f z" % (*Q(r1, 0), *Q(r1, a), *Q(r2, c), *Q(r2, 0)), CL, AZ, 1.2)
+        s += linea((xi, yi), (xj, yj), c=TI, g=2.6)
+        for r, m in ((0, m1), (1, m2)):
+            if abs(m) > 1: g = 1 if m > 0 else -1; r_ = {("b", 0): 0.3, ("c", 1): 0.76, ("c", 0): 0.1, ("d", 0): 0.14, ("e", 0): 0.12, ("a", 1): 0.66}.get((n, r), r); x, y = Q(r_, m + g * (15 if abs(nx) > 0.5 else 11)); rot_ += t(f"{x:.1f}", f"{y + 5:.1f}", f"{abs(m):.1f}".replace(".", ","), "middle", font_size=13, fill=AZ, font_weight=700, paint_order="stroke", stroke="#fff", stroke_width=4)
+    s += "".join(nudo(*P(x0, *X[n]), 4, TI) for n in (2, 3, 5)) + suelo(*P(x0, 0, 0)) + suelo(*P(x0, 4, 0)) + rot_
+    svg("t3/fig-3-5-resultados.svg", 460, 336, s, "A la izquierda, el pórtico deformado hacia la derecha. A la derecha, los momentos flectores dibujados en el lado traccionado")
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35): f()
     print("Figuras dibujadas")

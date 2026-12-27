@@ -36,6 +36,21 @@ Se han añadido la deducción de la matriz desde la flexibilidad del voladizo, l
 
 El símbolo α se usa en las diapositivas para el ángulo, el coeficiente térmico y la matriz cinemática. En la web queda solo para el ángulo.
 
+## Tema 3 · El método directo de la rigidez
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 4 | «matriz de rigidea» | Rigidez | Errata |
+| 5 | k_jj en minúscula en la ecuación de la barra | K_jj | Errata |
+| 9 y 10 | El superíndice i es la barra en la página 9, y el subíndice i es un nudo en la 10 | La barra es siempre e, y los nudos, i y j | Coherencia |
+| 18 | Se explica cómo agrupar las ecuaciones, pero falta el sistema partido en bloques | Se añade, con las cargas aplicadas sobre los apoyos | Omisión |
+| 21 | «El conjunto de la estructura es indeformable» como significado de definida positiva | La estructura sí se deforma: lo que no puede es moverse **sin deformarse** | Precisión |
+| 21 | Diagonal dominante como propiedad, aunque avisa de que no siempre se cumple | Se explica aparte: en pórticos no se cumple en general, y en el ejemplo se ve | Precisión |
+| 21 | La singularidad se enuncia sin distinguir antes y después de poner los apoyos | Singular sin apoyos, definida positiva con ellos | Precisión |
+| 22 | Faltan las ecuaciones de las reacciones y de los esfuerzos | Se añaden | Omisión |
+
+Se han añadido la fórmula del semiancho de banda, una ménsula resuelta a mano, el pórtico de cinco nudos resuelto entero, las comprobaciones de un resultado y las formas de introducir los apoyos en un programa.
+
 ## Detectadas en los demás temas (se aplicarán al hacer cada uno)
 
 | Tema y página | En las diapositivas | Corrección | Tipo |
