@@ -86,3 +86,6 @@ main :not(pre) > code { color: #f0a3a3; }
 .matriz td.col { background: #4a3a1c; }
 .si-pasa { color: #7fd19b; }
 .no-pasa { color: #f39a90; }
+.nav-page-previous .nav-page-text, .nav-page-next .nav-page-text, .nav-page a, details.code-fold > summary { color: #9fb2c4; }
+.callout-title-container code { background: rgba(50, 56, 63, .65); }
+.blockquote, blockquote.blockquote, main blockquote { color: #b9c6d3; }

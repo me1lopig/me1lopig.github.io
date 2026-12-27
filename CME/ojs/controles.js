@@ -120,7 +120,7 @@ export function panel(id, campos, { validar, sinGrafico = false, ejemplos } = {}
       const d = c.desliza ? el("input", { type: "range", min: c.min, max: c.max, step: c.step }) : null;
       t.oninput = () => { const x = leerNumero(t.value); if (d && Number.isFinite(x)) d.value = x; cambia(t.value); };
       if (d) d.oninput = () => { t.value = num(+(+d.value).toPrecision(10)); cambia(t.value); };
-      poner = (x) => { t.value = x; if (d) d.value = leerNumero(x); }; rot = el("label", { htmlFor: eid });
+      poner = (x) => { t.value = x; if (d) d.value = leerNumero(x); }; rot = el("label", { htmlFor: eid, id: eid + "-l" }); d?.setAttribute("aria-labelledby", eid + "-l");
       fila.append(rot, el("span", { className: "entrada" }, t, ...(d ? [d] : [])), err); vista[k] = { fila, err, rot, poner, marca: (m) => t.setAttribute("aria-invalid", m), d };
     } else if (c.tipo === "opcion") {
       const rs = c.lista.map((o, i) => { const q = el("input", { type: "radio", name: eid, id: `${eid}-${i}` }); q.onchange = () => cambia(o); return q; });

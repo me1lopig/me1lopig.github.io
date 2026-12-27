@@ -1,4 +1,12 @@
 <script>
+// Plegables de Quarto: se abren también con el teclado y los lectores de pantalla leen su título
+document.addEventListener("DOMContentLoaded", () => {
+  for (const c of document.querySelectorAll(".callout-header[data-bs-toggle]")) {
+    c.setAttribute("role", "button"); c.tabIndex = 0; c.removeAttribute("aria-label");
+    c.addEventListener("keydown", (e) => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); c.click(); } });
+  }
+});
+
 // Figuras ampliables: botón en el pie y pulsación sobre la imagen. Se abre a tamaño legible, con desplazamiento.
 document.addEventListener("DOMContentLoaded", () => {
   const figuras = document.querySelectorAll("main figure img");
