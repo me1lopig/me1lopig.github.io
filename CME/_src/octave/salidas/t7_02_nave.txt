@@ -1,0 +1,9 @@
+Sin tirante
+  Descenso de la cumbrera: 16.8 mm   Desplome en 4: 26.7 mm
+  Reacciones en 1: -4.50 y 33.78 kN   En 5: -15.50 y 42.11 kN
+  Flector maximo: 77.5 kN*m
+Con tirante
+  Descenso de la cumbrera: 6.7 mm   Desplome en 4: 23.2 mm
+  Reacciones en 1: -9.45 y 33.78 kN   En 5: -10.55 y 42.11 kN
+  Flector maximo: 52.8 kN*m
+  Axil del tirante: 33.4 kN

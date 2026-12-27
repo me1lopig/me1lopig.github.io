@@ -14,7 +14,7 @@ Apuntes para aprender a calcular estructuras de barras con matrices, desde la ri
 <a class="tema activo" href="tema4.html"><span class="num">Tema 4</span><h3>Cargas y apoyos particulares</h3><p>Cargas en las barras, movimientos de los apoyos y efectos térmicos.</p></a>
 <a class="tema activo" href="tema5.html"><span class="num">Tema 5</span><h3>Técnicas complementarias</h3><p>Apoyos inclinados y elásticos, condensación estática, subestructuras y ligaduras.</p></a>
 <a class="tema activo" href="tema6.html"><span class="num">Tema 6</span><h3>Métodos indirectos</h3><p>Matrices estática y cinemática, y métodos indirectos de la rigidez y de la flexibilidad.</p></a>
-<div class="tema pendiente"><span class="num">Tema 7 · en preparación</span><h3>Programación del método</h3><p>Un programa corto y comentado para calcular celosías y pórticos planos.</p></div>
+<a class="tema activo" href="tema7.html"><span class="num">Tema 7</span><h3>Programación del método</h3><p>Un programa corto y comentado para celosías y pórticos planos, y una calculadora en la propia página.</p></a>
 </div>
 ```
 

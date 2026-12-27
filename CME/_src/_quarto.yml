@@ -10,11 +10,15 @@ project:
     - tema4.qmd
     - tema5.qmd
     - tema6.qmd
+    - tema7.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
+    - python/cme.py
     - julia/*.jl
+    - julia/programa/*.jl
     - octave/*.m
+    - octave/programa/*.m
 
 lang: es
 
@@ -48,6 +52,8 @@ website:
             text: "5 · Técnicas complementarias"
           - href: tema6.qmd
             text: "6 · Métodos indirectos"
+          - href: tema7.qmd
+            text: "7 · Programación del método"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
@@ -68,6 +74,7 @@ website:
           - tema4.qmd
           - tema5.qmd
           - tema6.qmd
+          - tema7.qmd
       - bibliografia.qmd
   page-footer:
     left: "© German · Cálculo Matricial de Estructuras"

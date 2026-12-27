@@ -528,6 +528,46 @@ def fig66():
     for k, x in enumerate(("Se suprime el", "apoyo 4 y se corta", "la barra b junto", "al nudo 3.")): s += t(312, 110 + 21 * k, x, font_size=14)
     svg("t6/fig-6-6-portico.svg", 460, 366, s, "Pórtico de cinco nudos sin el apoyo 4 y con la barra b cortada junto al nudo 3. Queda una estructura en árbol empotrada en 1, con seis incógnitas hiperestáticas")
 
+# ---------- Tema 7 ----------
+def fig71():
+    s = ""; pasos = (("Datos", "nudos, barras, apoyos y cargas", "7.2"), ("Cada barra", "K′, P′*, rótulas y giro a globales", "7.3 y 7.4"), ("Ensamblaje", "se suman en K y en F", "7.5"), ("Apoyos y solución", "se quitan filas y columnas, y sale u", "7.5"), ("Barras otra vez", "P′ = K′ Lᵀ u + P′*, y leyes", "7.6"), ("Comprobación", "equilibrio y casos conocidos", "7.7"))
+    for k, (a, b, c) in enumerate(pasos):
+        y = 12 + 68 * k; f = "#f6efe2" if k in (0, 5) else CL
+        s += rect(74, y, 330, 46, f, OC if k in (0, 5) else AZ, 1.5, 'rx="8"') + t(90, y + 20, a, font_weight=700) + t(90, y + 38, b, font_size=14) + t(392, y + 20, c, "end", font_size=13, fill="#51606e")
+        if k < 5: s += fl(239, y + 47, 239, y + 66, TI, 1.8)
+    s += p("M74,103 H44 V307 H70", c=RO, g=1.8, m='stroke-dasharray="6 4" marker-end="url(#r)"') + f'<text transform="translate(34,205) rotate(-90)" text-anchor="middle" fill="{RO}" font-size="14">se guarda cada barra</text>'
+    svg("t7/fig-7-1-programa.svg", 460, 408, s, "Pasos del programa: datos, cálculo de cada barra, ensamblaje, apoyos y solución, vuelta a las barras y comprobación")
+
+def fig72():
+    e = 25; P = lambda x, y: (82 + e * x, 236 - e * y); N = {1: P(0, 0), 2: P(0, 5), 3: P(6, 7), 4: P(12, 5), 5: P(12, 0)}; s = ""
+    for a, b in ((1, 2), (2, 3), (3, 4), (5, 4)): s += linea(N[a], N[b], g=4)
+    s += linea(N[2], N[4], c=OC, g=2.4) + articulado(*N[1]) + articulado(*N[5]) + nudo(N[2][0] + 14, N[2][1], 4.2, "#fff", RO) + nudo(N[4][0] - 14, N[4][1], 4.2, "#fff", RO)
+    for a, b in ((2, 3), (3, 4)):
+        q = [(N[a][0] + (N[b][0] - N[a][0]) * k / 6, N[a][1] + (N[b][1] - N[a][1]) * k / 6 - 5) for k in range(7)]; s += p("M" + " L".join(f"{x:.1f},{y-24:.1f}" for x, y in (q[0], q[-1])), c=RO, g=1.6) + "".join(fl(round(x, 1), round(y - 24, 1), round(x, 1), round(y, 1), g=1.6) for x, y in q)
+    s += "".join(fl(48, y, 74, y, g=1.6) for y in (116, 146, 176, 206, 230)) + p("M48,116 V230", c=RO, g=1.6) + t(232, 18, "6 kN/m, por metro de barra", "middle", fill=RO, font_weight=700, font_size=14) + t(6, 252, "4 kN/m", fill=RO, font_weight=700, font_size=14)
+    for n, (dx, dy) in {1: (24, -8), 2: (-20, -10), 3: (0, 26), 4: (22, -8), 5: (24, -8)}.items(): s += num_nudo(N[n][0] + dx, N[n][1] + dy, n)
+    for k, (x, y) in enumerate(((97, 178), (163, 106), (301, 106), (366, 178), (232, 128)), 1): s += t(x, y, k, "middle", fill=OC if k == 5 else AZ, font_weight=700, font_style="italic")
+    s += cota(82, 286, 382, 286) + t(232, 304, "12 m", "middle") + cota(428, 111, 428, 236) + t(436, 178, "5 m") + p("M390,111 H440 M240,61 H440", c=GR, g=1) + cota(428, 61, 428, 111) + t(436, 91, "2 m")
+    s += t(20, 332, "Barras 1 a 4: IPE 330", font_size=14, fill=AZ, font_weight=700) + t(214, 332, "Barra 5: tirante, redondo de 25 mm", font_size=14, fill=OC, font_weight=700)
+    svg("t7/fig-7-2-nave.svg", 472, 344, s, "Pórtico a dos aguas de 12 metros de luz, con pilares de 5 metros y cumbrera a 7, bases articuladas, carga de 6 kilonewtons por metro en la cubierta, viento de 4 en el pilar izquierdo y un tirante entre las cabezas de los pilares")
+
+def fig73():
+    v, pl = 2, 5; c = v + 1; n = c * pl; ce = 9.0; s = ""; un = set()
+    for k in range(pl):
+        for i in range(c):
+            a = k * c + i; un.add((a, a))
+            if i < v: un |= {(a, a + 1), (a + 1, a)}
+            if k < pl - 1: un |= {(a, a + c), (a + c, a)}
+    b = c
+    for q, (x0, tit, pie) in enumerate(((14, "Completa", f"{(3*n)**2} números"), (168, "En banda", f"{3*n*3*(b+1)} números"), (322, "Dispersa", f"{9*len(un)} números"))):
+        s += t(x0 + n * ce / 2, 20, tit, "middle", font_weight=700, font_size=14) + t(x0 + n * ce / 2, 188, pie, "middle", font_size=14)
+        for i in range(n):
+            for j in range(n):
+                on = (i, j) in un; g = q == 0 or (q == 1 and i <= j <= i + b) or (q == 2 and on)
+                if g: s += rect(round(x0 + j * ce, 1), round(32 + i * ce, 1), ce, ce, AZ if on else "#dbe7f3", "#fff", 0.5)
+        s += rect(x0, 32, n * ce, n * ce, "none", GR, 1)
+    svg("t7/fig-7-4-guardar.svg", 472, 202, s, "Tres formas de guardar la matriz de rigidez de un pórtico de dos vanos y cinco plantas: completa, en banda aprovechando la simetría, y dispersa")
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46, fig51, fig52, fig53, fig54, fig55, fig56, fig61, fig62, fig63, fig64, fig65, fig66): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46, fig51, fig52, fig53, fig54, fig55, fig56, fig61, fig62, fig63, fig64, fig65, fig66, fig71, fig72, fig73): f()
     print("Figuras dibujadas")
