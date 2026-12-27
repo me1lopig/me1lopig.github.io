@@ -74,7 +74,7 @@ website:
           - tema7.qmd
       - bibliografia.qmd
   page-footer:
-    left: "© German · Mecánica de Suelos"
+    left: "© Germán López Pineda · Mecánica de Suelos"
     right: "Hecho con [Quarto](https://quarto.org)"
 
 format:
