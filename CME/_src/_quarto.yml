@@ -13,7 +13,9 @@ project:
     - tema7.qmd
     - tema8.qmd
     - bibliografia.qmd
+    - licencia.qmd
   resources:
+    - LICENSE.txt
     - ojs/*
     - python/*.py
     - julia/*.jl
@@ -59,6 +61,8 @@ website:
             text: "8 · Problemas resueltos"
       - href: bibliografia.qmd
         text: Bibliografía
+      - href: licencia.qmd
+        text: Licencia
     right:
       - text: "Apuntes"
         href: https://me1lopig.github.io/calculo-estructuras/apuntes/
@@ -80,8 +84,9 @@ website:
           - tema7.qmd
           - tema8.qmd
       - bibliografia.qmd
+      - licencia.qmd
   page-footer:
-    left: "© German · Cálculo Matricial de Estructuras"
+    left: "© 2026 Germán López Pineda · [Licencia y cómo citar](licencia.qmd)"
     right: "Hecho con [Quarto](https://quarto.org)"
 
 format:
@@ -101,3 +106,4 @@ format:
     smooth-scroll: true
     link-external-newwindow: true
     include-after-body: ampliar.html
+    author-meta: "Germán López Pineda"

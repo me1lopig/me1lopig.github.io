@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Germán López Pineda">
 <meta name="description" content="Cómo se ensambla la matriz de la estructura a partir de sus barras, cómo se introducen los apoyos y cómo se obtienen movimientos, reacciones y esfuerzos.">
 
 <title>Tema 3. El método directo de la rigidez – Cálculo Matricial de Estructuras</title>
@@ -86,9 +87,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-84bb22c5422a9a6a7c25020a94f7ae66.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e0e3c36fbe542b8cdeca60814fc21b04.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-84bb22c5422a9a6a7c25020a94f7ae66.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1120ace58596550b904e83a327d1a448.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-866f870aa1b7bb5e2fed7b8664cff9af.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-1120ace58596550b904e83a327d1a448.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -384,6 +385,10 @@ window.Quarto = {
     <a class="nav-link" href="./bibliografia.html"> 
 <span class="menu-text">Bibliografía</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./licencia.html"> 
+<span class="menu-text">Licencia</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -491,6 +496,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Bibliografía</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./licencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Licencia y cómo citar</span></a>
   </div>
 </li>
     </ul>
@@ -1943,6 +1954,14 @@ Barra      N        V       M_I      M_J
 
 </main> <!-- /main -->
 <script>
+// Plegables de Quarto: se abren también con el teclado y los lectores de pantalla leen su título
+document.addEventListener("DOMContentLoaded", () => {
+  for (const c of document.querySelectorAll(".callout-header[data-bs-toggle]")) {
+    c.setAttribute("role", "button"); c.tabIndex = 0; c.removeAttribute("aria-label");
+    c.addEventListener("keydown", (e) => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); c.click(); } });
+  }
+});
+
 // Figuras ampliables: botón en el pie y pulsación sobre la imagen. Se abre a tamaño legible, con desplazamiento.
 document.addEventListener("DOMContentLoaded", () => {
   const figuras = document.querySelectorAll("main figure img");
@@ -2542,7 +2561,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© German · Cálculo Matricial de Estructuras</p>
+<p>© 2026 Germán López Pineda · <a href="./licencia.html">Licencia y cómo citar</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

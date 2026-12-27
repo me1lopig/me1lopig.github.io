@@ -7,7 +7,9 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MR](../../M
 | Ruta | Qué es |
 |---|---|
 | `_quarto.yml` | Menú, barra lateral y tema. **Cada tema nuevo se añade aquí en tres sitios**: `render`, `navbar` y `sidebar` |
-| `index.qmd`, `bibliografia.qmd`, `temaN.qmd` | Portada, fuentes y temas |
+| `index.qmd`, `bibliografia.qmd`, `licencia.qmd`, `temaN.qmd` | Portada, fuentes, licencia y temas |
+| `LICENSE.txt` | Licencia MIT del código. Los apuntes llevan CC BY-SA 4.0 (`licencia.qmd`) |
+| `ampliar.html` | Se añade al final de cada página: figuras ampliables y plegables que funcionan con el teclado |
 | `estilos.scss`, `estilos-oscuro.scss` | Los de MR más un bloque final, «Ajustes propios de CME» |
 | `ojs/barras.js` | Motor de cálculo del tema 1 y formato de números, con pruebas en `tests/` |
 | `ojs/matrices.js` | Matrices elementales, giros y esfuerzos de una barra (tema 2). Lo usarán los temas siguientes |

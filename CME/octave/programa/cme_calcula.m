@@ -8,6 +8,7 @@ function r = cme_calcula(e)
 % e.termicas   [barra Tm Tg]               e.asientos   [nudo du dv dgiro]
 % e.muelles    [nudo kx ky kgiro]
 % https://me1lopig.github.io/CME/tema7.html
+% Licencia MIT. (c) 2026 German Lopez Pineda
   alfa = 1.2e-5;                                          % dilatacion del acero, 1/C
   for f = {'cargas', 'repartidas', 'termicas', 'asientos', 'muelles'}
     if ~isfield(e, f{1}), e.(f{1}) = []; end

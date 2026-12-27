@@ -255,3 +255,5 @@ main ol > li { margin-bottom: .45rem; }
   td:nth-child(n), th { white-space: normal; min-width: 0; padding: .35rem .25rem; overflow-wrap: anywhere; } code { font-size: .92em; } } }
 /* Órdenes y rutas largas dentro del texto: se parten en lugar de salirse de la pantalla */
 main :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.callout-header[role="button"] { cursor: pointer; &:focus-visible { outline: 3px solid $primary; outline-offset: 2px; } }
+.blockquote, blockquote.blockquote, main blockquote { color: #4a5764; }

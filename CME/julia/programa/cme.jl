@@ -1,6 +1,7 @@
 # Cálculo de celosías y pórticos planos por el método directo de la rigidez.
 # Unidades: kN, m, rad y °C. Los nudos y las barras se numeran desde 1.
 # https://me1lopig.github.io/CME/tema7.html
+# Licencia MIT. © 2026 Germán López Pineda
 using LinearAlgebra
 
 const ALFA = 1.2e-5                                     # dilatación del acero, 1/°C
