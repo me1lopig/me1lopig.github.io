@@ -75,7 +75,7 @@ website:
           - tema7.qmd
       - bibliografia.qmd
   page-footer:
-    left: "© German · Mecánica de Rocas"
+    left: "© Germán López Pineda · Mecánica de Rocas"
     right: "Hecho con [Quarto](https://quarto.org)"
 
 format:

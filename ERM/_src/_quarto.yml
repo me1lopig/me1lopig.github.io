@@ -69,7 +69,7 @@ website:
           - tema6.qmd
           - tema7.qmd
   page-footer:
-    left: "© German · Elasticidad y Resistencia de Materiales"
+    left: "© Germán López Pineda · Elasticidad y Resistencia de Materiales"
     right: "Hecho con [Quarto](https://quarto.org)"
 
 format:
