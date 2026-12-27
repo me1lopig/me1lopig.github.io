@@ -37,7 +37,7 @@ test("problemas propuestos", () => {
   r = calc(PROBLEMAS.p5); cerca(R(r, 1, 2), 51.71); cerca(-N(r, 4), 55.38); cerca(u(r, 4, 0), 21.26); r = calc(PROBLEMAS.p6); cerca(u(r, 6, 0), 18.82); cerca(u(r, 4, 0), 15.2, 0.05);
 });
 test("tema8.qmd muestra el código de python/ y sus enlaces abren cada problema en la calculadora", () => {
-  const fs = readdirSync(new URL("../python/", import.meta.url)).filter((f) => /^(t8_\d\d_\w+|cme_calfem)\.py$/.test(f)); assert.equal(fs.length, 14);
+  const fs = readdirSync(new URL("../python/", import.meta.url)).filter((f) => /^(t8_\d\d_\w+|cme_calfem)\.py$/.test(f)); assert.equal(fs.length, 17);
   for (const f of fs) for (const p of lee("../python/" + f).split(/^# %% \w+\n/m).slice(1)) assert.ok(q.includes(p.trim()), f);
   for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]) assert.ok(q.includes(enlace(n)), `enlace del problema ${n}`);
 });

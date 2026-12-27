@@ -1190,7 +1190,131 @@ Los datos y los resultados publicados son del [manual de CALFEM](https://calfem-
 
 **Descargas.** Los problemas, para ejecutarlos o cambiarlos: [1](python/t8_01_voladizo.py), [2](python/t8_02_asiento.py), [3](python/t8_03_rotula.py), [4](python/t8_04_celosia.py), [5](python/t8_05_nudos.py), [6](python/t8_06_repartidas.py), [7](python/t8_07_escalera.py), [8](python/t8_08_termico.py), [9](python/t8_09_apoyos.py), [10](python/t8_10_inclinado.py), [11](python/t8_11_cimentacion.py), [12](python/t8_12_combinaciones.py) y el [contraste](python/t8_13_contraste.py). Todos necesitan [cme_calfem.py](python/cme_calfem.py) en la misma carpeta.
 
-## 8.9 Problemas propuestos
+## 8.9 El mismo pórtico con otras bibliotecas {#otras}
+
+CALFEM no es la única opción en Python. Este es el pórtico del [problema 6](#p6), con las dos cargas, en tres bibliotecas:
+
+::: {.panel-tabset}
+## CALFEM
+
+```{python}
+from cme_calfem import *
+
+pilar = [210e6, 91.0e-4, 8091e-8]           # E, A, I
+viga = [210e6, 84.5e-4, 23130e-8]
+ep = [pilar, viga, pilar]
+edof, ex, ey = modelo([(0, 0), (0, 5), (8, 5), (8, 0)], [(1, 2), (2, 3), (4, 3)])
+eq = [[0, -4], [0, -18], [0, 0]]            # en ejes locales de cada barra
+
+K, f = np.zeros((12, 12)), np.zeros((12, 1))
+for el, x, y, e, q in zip(edof, ex, ey, ep, eq):
+    Ke, fe = cfc.beam2e(x, y, e, q)
+    K, f = cfc.assem(el, K, Ke, f, fe)
+a, r = cfc.solveq(K, f, np.array([1, 2, 10, 11]))
+ed = cfc.extract_ed(edof, a)
+M = esfuerzos(ex[1], ey[1], viga, ed[1], eq[1])["M"]
+
+print(f"Desplazamiento de 2: {1000*a[3, 0]:.2f} mm")
+print(f"Reacciones en 4: {r[9, 0]:.2f} y {r[10, 0]:.2f} kN")
+print(f"Flector en la viga: {M[0]:.2f}, {M.max():.2f} y {M[-1]:.2f} kN·m")
+```
+
+## PyNite
+
+```{python}
+from Pynite import FEModel3D
+
+m = FEModel3D()
+m.add_material("Acero", E=210e6, G=81e6, nu=0.3, rho=78.5)
+m.add_section("HEB 220", A=91.0e-4, Iy=2843e-8, Iz=8091e-8, J=76.6e-8)
+m.add_section("IPE 400", A=84.5e-4, Iy=1318e-8, Iz=23130e-8, J=51.1e-8)
+
+# El modelo es 3D: se impide a todos los nudos salir del plano
+for n, x, y in (("1", 0, 0), ("2", 0, 5), ("3", 8, 5), ("4", 8, 0)):
+    m.add_node(n, x, y, 0)
+    base = y == 0
+    m.def_support(n, base, base, True, True, True, False)
+m.add_member("P1", "1", "2", "Acero", "HEB 220")
+m.add_member("V", "2", "3", "Acero", "IPE 400")
+m.add_member("P2", "4", "3", "Acero", "HEB 220")
+
+m.add_member_dist_load("V", "FY", -18, -18)  # en ejes globales
+m.add_member_dist_load("P1", "FX", 4, 4)
+m.analyze()
+
+C, V, N4 = "Combo 1", m.members["V"], m.nodes["4"]
+print(f"Desplazamiento de 2: {1000*m.nodes['2'].DX[C]:.2f} mm")
+print(f"Reacciones en 4: {N4.RxnFX[C]:.2f} y {N4.RxnFY[C]:.2f} kN")
+# El flector sale con el signo contrario al de los apuntes
+M = [-V.moment("Mz", 0), -V.min_moment("Mz"), -V.moment("Mz", 8)]
+print(f"Flector en la viga: {M[0]:.2f}, {M[1]:.2f} y {M[2]:.2f} kN·m")
+```
+
+## anaStruct
+
+```{python}
+from anastruct import SystemElements
+
+E = 210e6
+s = SystemElements()
+s.add_element([[0, 0], [0, 5]], EA=E*91.0e-4, EI=E*8091e-8)
+s.add_element([[0, 5], [8, 5]], EA=E*84.5e-4, EI=E*23130e-8)
+s.add_element([[8, 5], [8, 0]], EA=E*91.0e-4, EI=E*8091e-8)
+s.add_support_hinged([1, 4])                # los nudos se numeran solos
+s.q_load(q=-18, element_id=2, direction="y")
+s.q_load(q=4, element_id=1, direction="x")
+s.solve()
+
+# Reacciones y flector salen con el signo contrario al de los apuntes
+R = s.get_node_results_system(4)
+M = -s.get_element_results(2, verbose=True)["M"]
+print(f"Desplazamiento de 2: {1000*s.get_node_displacements(2)['ux']:.2f} mm")
+print(f"Reacciones en 4: {-R['Fx']:.2f} y {-R['Fy']:.2f} kN")
+print(f"Flector en la viga: {M[0]:.2f}, {M.max():.2f} y {M[-1]:.2f} kN·m")
+```
+:::
+
+Las tres dan lo mismo. El flector del vano cambia en la segunda cifra decimal porque CALFEM y anaStruct lo buscan en un número limitado de puntos, y PyNite calcula el máximo exacto.
+
+anaStruct dibuja los diagramas con una sola orden:
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "El flector del problema 6, dibujado por anaStruct. Los números llevan el signo contrario al de estos apuntes."
+#| fig-alt: "Pórtico con el flector en el lado traccionado: 22,17 en la esquina izquierda, 97,9 en el vano y 72,17 en la esquina derecha."
+import matplotlib.pyplot as plt
+
+fig = s.show_bending_moment(show=False, figsize=(6, 4.2))
+plt.show()
+```
+
+La diferencia está en **lo que se ve**. En CALFEM se escriben la numeración, el ensamblaje y la solución. En las otras dos se describe la estructura, y el método queda dentro. Para aprenderlo conviene CALFEM. Para calcular, cualquiera de las tres, siempre que se sepa qué comprobar.
+
+::: {.comparativa}
+| | CALFEM | PyNite | anaStruct |
+|---|---|---|---|
+| Estructuras | Barras 2D y 3D, y elementos finitos en general | Barras y placas, en 3D | Barras en 2D |
+| Rótulas | Un movimiento más (problema 3) | Sí | Sí |
+| Asiento de un apoyo | En `solveq` | `def_node_disp` | No tiene función propia |
+| Temperatura | A mano (problema 8) | No tiene función propia | No tiene función propia |
+| Apoyo no concordante | Girando la matriz (problema 10) | Con una biela rígida | Con el ángulo, en `add_support_roll` |
+| Licencia | MIT | MIT | GPL-3.0 |
+:::
+
+La tabla corresponde a PyNite 3.4.0 y anaStruct 1.7.1.
+
+::: {.callout-important appearance="simple"}
+## Antes de fiarse de los signos
+
+Cada biblioteca tiene los suyos. PyNite y anaStruct dan el flector al revés que estos apuntes, y anaStruct también las reacciones, porque devuelve la fuerza de la estructura sobre el apoyo. Lo más seguro es calcular primero una viga conocida.
+:::
+
+Para cálculos sísmicos o no lineales está [OpenSeesPy](https://openseespydoc.readthedocs.io/), mucho más potente y más difícil de aprender. Su [licencia](https://github.com/OpenSeesPy-pip/openseespy-pip) limita el uso comercial, y conviene leerla antes de usarla en un proyecto.
+
+**Descargas.** El pórtico con [CALFEM](python/t8_14_calfem.py), que necesita [cme_calfem.py](python/cme_calfem.py), con [PyNite](python/t8_15_pynite.py) y con [anaStruct](python/t8_16_anastruct.py). Las bibliotecas se instalan con `pip install PyNiteFEA` y `pip install anastruct`.
+
+## 8.10 Problemas propuestos
 
 Resuélvelos a mano o cambiando los datos de los anteriores.
 

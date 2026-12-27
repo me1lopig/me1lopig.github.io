@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-12639a604e585ef8d51125a60a24c39f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-123987b8939d8457cb6671f5d529e237.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-12639a604e585ef8d51125a60a24c39f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-84bb22c5422a9a6a7c25020a94f7ae66.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e0e3c36fbe542b8cdeca60814fc21b04.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-84bb22c5422a9a6a7c25020a94f7ae66.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -539,7 +539,8 @@ window.Quarto = {
   <li><a href="#p12" id="toc-p12" class="nav-link" data-scroll-target="#p12">Problema 12 · Pórtico con combinaciones</a></li>
   </ul></li>
   <li><a href="#son-correctos-estos-resultados" id="toc-son-correctos-estos-resultados" class="nav-link" data-scroll-target="#son-correctos-estos-resultados">8.8 ¿Son correctos estos resultados?</a></li>
-  <li><a href="#problemas-propuestos" id="toc-problemas-propuestos" class="nav-link" data-scroll-target="#problemas-propuestos">8.9 Problemas propuestos</a></li>
+  <li><a href="#otras" id="toc-otras" class="nav-link" data-scroll-target="#otras">8.9 El mismo pórtico con otras bibliotecas</a></li>
+  <li><a href="#problemas-propuestos" id="toc-problemas-propuestos" class="nav-link" data-scroll-target="#problemas-propuestos">8.10 Problemas propuestos</a></li>
   <li><a href="#test-de-autoevaluación" id="toc-test-de-autoevaluación" class="nav-link" data-scroll-target="#test-de-autoevaluación">Test de autoevaluación</a></li>
   </ul>
 </nav>
@@ -863,7 +864,7 @@ EI \begin{bmatrix} \frac46 + \frac45 &amp; \frac25\\[1mm] \frac25 &amp; \frac45 
 M_1 = 72 + \frac{2EI}{6}\,\theta_2 = 72 + 9{,}47 = 81{,}47\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> Este es el esquema que se repite en todo el tema: ensamblar, resolver y volver a las barras.</p>
-<div id="86dd4258" class="cell" data-execution_count="2">
+<div id="2af22ea7" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">84.5e-4</span>, <span class="fl">23130e-8</span>]             <span class="co"># IPE 400, en kPa, m² y m⁴</span></span>
@@ -901,7 +902,7 @@ Flectores:  en 2, -53.05   en 3, -78.00 kN·m
 Suma: 327.00 kN   Cargas: 327.00 kN</code></pre>
 </div>
 </div>
-<div id="a4e31de1" class="cell" data-execution_count="3">
+<div id="df2048ce" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -945,7 +946,7 @@ Suma: 327.00 kN   Cargas: 327.00 kN</code></pre>
 \theta_3 = \frac{3\delta}{0{,}875}\left(\frac{1}{6^2} - \frac{1}{8^2}\right) = 0{,}417\ \text{mrad} \qquad M_3 = \frac{3EI}{8}\,\theta_3 + \frac{3EI\,\delta}{8^2} = 44{,}3\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> La carga puntual se resuelve con un nudo en su punto de aplicación. El asiento se escribe en el último argumento de <code>solveq</code>.</p>
-<div id="4b9eddbe" class="cell" data-execution_count="4">
+<div id="71138df5" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">98.8e-4</span>, <span class="fl">33740e-8</span>]             <span class="co"># IPE 450</span></span>
@@ -978,7 +979,7 @@ Asiento       5.54   -12.92     7.38         22.14    44.28
 Las dos      33.35   100.52    36.13        133.39   -53.22</code></pre>
 </div>
 </div>
-<div id="7c56a43e" class="cell" data-execution_count="5">
+<div id="e61a3091" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">5.4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1017,7 +1018,7 @@ Las dos      33.35   100.52    36.13        133.39   -53.22</code></pre>
 M_1 = 45\cdot 4 + \frac{15\cdot 4^2}{2} = 300\ \text{kN}\cdot\text{m} \qquad\qquad \delta_2 = \frac{45\cdot 4^3}{3EI} + \frac{15\cdot 4^4}{8EI} = 42{,}1\ \text{mm}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> En la rótula las dos barras comparten <span class="math inline">\(u\)</span> y <span class="math inline">\(v\)</span>, pero <strong>no el giro</strong>. No hace falta una matriz especial. Basta con añadir un movimiento, el 10, y dárselo a la segunda barra. El Tema 5 llega al mismo sitio condensando ese giro.</p>
-<div id="98d8ea25" class="cell" data-execution_count="6">
+<div id="11a95615" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">72.7e-4</span>, <span class="fl">16270e-8</span>]             <span class="co"># IPE 360</span></span>
@@ -1053,7 +1054,7 @@ Flector en la rótula: 0.00 kN·m
 Flector máximo en la barra 2: 67.50 kN·m</code></pre>
 </div>
 </div>
-<div id="f2d769ef" class="cell" data-execution_count="7">
+<div id="2b510d34" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.7</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1132,7 +1133,7 @@ Flector máximo en la barra 2: 67.50 kN·m</code></pre>
 X = -\frac{EA\,\alpha\,T\,L_5}{\sum n^2 L} = -\frac{120{,}96\cdot 5}{16{,}2} = -37{,}33\ \text{kN}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> En una celosía cada nudo tiene dos movimientos y la barra es <code>bar2e</code>. La temperatura entra como dos fuerzas opuestas en los extremos de la barra, y después se resta del axil.</p>
-<div id="25c705ba" class="cell" data-execution_count="8">
+<div id="1810fbfa" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>E, A <span class="op">=</span> <span class="fl">210e6</span>, <span class="fl">12e-4</span></span>
@@ -1171,7 +1172,7 @@ Descenso del nudo 3 con la carga: 1.778 mm
 Descenso del nudo 3 con el calor: 2.133 mm</code></pre>
 </div>
 </div>
-<div id="5e2aad1f" class="cell" data-execution_count="9">
+<div id="ee6929bd" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">2.9</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1230,7 +1231,7 @@ Descenso del nudo 3 con el calor: 2.133 mm</code></pre>
 M_{base} = \frac{6EI_p}{h^2}\,u + \frac{2EI_p}{h}\,\theta = 33{,}2\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> Las barras no llevan carga, y <code>beam2e</code> devuelve solo la matriz. Las fuerzas se escriben directamente en <code>f</code>.</p>
-<div id="8fb1e217" class="cell" data-execution_count="10">
+<div id="24c13992" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">78.1e-4</span>, <span class="fl">5696e-8</span>]           <span class="co"># HEB 200</span></span>
@@ -1266,7 +1267,7 @@ Base   Rx (kN)  Ry (kN)  M (kN·m)
 Flector en la viga: 26.81 y -26.68 kN·m</code></pre>
 </div>
 </div>
-<div id="91f7d57a" class="cell" data-execution_count="11">
+<div id="db544351" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.1</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1310,7 +1311,7 @@ M_2 = \frac{3EI_p}{h}\,|\theta_2| = 43{,}8\ \text{kN}\cdot\text{m} \qquad\qquad 
 \]</span></p>
 <p>Con el viento, las reacciones verticales salen por equilibrio: <span class="math inline">\(\pm 4\cdot 5\cdot 2{,}5/8 = \pm 6{,}25\)</span> kN.</p>
 <p><strong>Con CALFEM.</strong> <code>a_locales</code> pasa cada carga a los ejes de su barra. En el pilar, el eje local <span class="math inline">\(x'\)</span> sube y el <span class="math inline">\(y'\)</span> apunta a la izquierda, así que un viento hacia la derecha es negativo.</p>
-<div id="b8656341" class="cell" data-execution_count="12">
+<div id="c6c055b5" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">91.0e-4</span>, <span class="fl">8091e-8</span>]           <span class="co"># HEB 220</span></span>
@@ -1347,7 +1348,7 @@ Las dos      -5.57    65.75   -14.43    78.25   -22.17   -72.17    18.81
 Flector máximo en la viga, con las dos: 97.90 kN·m</code></pre>
 </div>
 </div>
-<div id="779b95fc" class="cell" data-execution_count="13">
+<div id="791ea0e6" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="fl">7.6</span>, <span class="fl">2.7</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1397,7 +1398,7 @@ R_3 = \frac{40\cdot 2 + 20\cdot 5{,}25}{6{,}5} = 28{,}5\ \text{kN} \qquad\qquad 
 M_2 = -20 + \frac{3EI}{5}\,\theta_2 = -15{,}4\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong></p>
-<div id="0a4b7a68" class="cell" data-execution_count="14">
+<div id="dc80ef82" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">30e6</span>, <span class="fl">0.18</span>, <span class="dv">1</span><span class="op">*</span><span class="fl">0.18</span><span class="op">**</span><span class="dv">3</span><span class="op">/</span><span class="dv">12</span>]             <span class="co"># losa de 1 m × 0,18 m</span></span>
@@ -1441,7 +1442,7 @@ Apoyo fijo en 3
   Descenso del nudo 2: 0.13 mm</code></pre>
 </div>
 </div>
-<div id="b98da5be" class="cell" data-execution_count="15">
+<div id="3a8e2a33" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.4</span>, <span class="fl">2.7</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1495,7 +1496,7 @@ M_{base} = 15{,}96 - \frac{2EI_p}{h}\,\theta_2 = 11{,}0\ \text{kN}\cdot\text{m}
 \theta_2 = \frac{37{,}8}{k} = 0{,}999\ \text{mrad} \qquad M_{viga} = 37{,}8 - \frac{2EI_v}{L}\,\theta_2 = 23{,}6\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> <code>carga_termica</code> añade las fuerzas equivalentes, y <code>esfuerzos</code> recibe la temperatura para corregir el axil y el flector de la viga.</p>
-<div id="28d786be" class="cell" data-execution_count="16">
+<div id="418ddc08" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">106e-4</span>, <span class="fl">11260e-8</span>]           <span class="co"># HEB 240</span></span>
@@ -1530,7 +1531,7 @@ Las dos               -0.78    17.61     4.60   1.81       3.56
 Media, bases art.      0.00    -3.54    -0.89   1.80       0.62</code></pre>
 </div>
 </div>
-<div id="5e32d8e1" class="cell" data-execution_count="17">
+<div id="6f2c6004" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.4</span>, <span class="fl">4.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1574,7 +1575,7 @@ Media, bases art.      0.00    -3.54    -0.89   1.80       0.62</code></pre>
 M = \frac{EI_p}{h}\,|\theta| = 5{,}33\ \text{kN}\cdot\text{m}\ \text{, constante en los pilares}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> No hay ninguna carga: <code>f</code> es un vector de ceros, y toda la acción está en los valores impuestos. La matriz se ensambla una sola vez.</p>
-<div id="2ca85074" class="cell" data-execution_count="18">
+<div id="e00e4a95" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">78.1e-4</span>, <span class="fl">5696e-8</span>]           <span class="co"># HEB 200</span></span>
@@ -1617,7 +1618,7 @@ Rigidez del apoyo 4 (kN, m):
  [-1574.3  -444.3  6416.9]]</code></pre>
 </div>
 </div>
-<div id="b2d95450" class="cell" data-execution_count="19">
+<div id="90acca83" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="fl">7.6</span>, <span class="fl">4.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1664,7 +1665,7 @@ Rigidez del apoyo 4 (kN, m):
 <p><span class="math inline">\(\mathbf G\)</span> es la matriz unidad, salvo el bloque del nudo 4, que lleva los cosenos y senos de 20°. Después se impide el movimiento 11, que ahora es perpendicular al plano.</p>
 <p>La reacción <span class="math inline">\(R\)</span> es perpendicular al plano, así que sus componentes son <span class="math inline">\(-R\,\text{sen}\,20°\)</span> y <span class="math inline">\(R\cos 20°\)</span>. Eso basta para <strong>comprobar</strong> el resultado por equilibrio.</p>
 <p><strong>Con CALFEM.</strong> <code>solveq</code> resuelve el sistema girado sin ningún cambio. La segunda parte lo comprueba de otra manera: en lugar del apoyo, una <strong>biela</strong> muy rígida, perpendicular al plano.</p>
-<div id="f2650c06" class="cell" data-execution_count="20">
+<div id="79ce41f8" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">106e-4</span>, <span class="fl">11260e-8</span>]           <span class="co"># HEB 240</span></span>
@@ -1714,7 +1715,7 @@ Flector en la viga: -23.46, 37.28 y -66.86 kN·m
 Con una biela: -8.971 mm y 65.16 kN</code></pre>
 </div>
 </div>
-<div id="1845d65a" class="cell" data-execution_count="21">
+<div id="d5e48647" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1763,7 +1764,7 @@ Con una biela: -8.971 mm y 65.16 kN</code></pre>
 M_{centro} = 130\cdot\frac{5^2}{2} - 350\cdot 4{,}5 = 50\ \text{kN}\cdot\text{m} \qquad\qquad M_{vano} = -296\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> <code>beam2we</code> es la barra con el terreno incluido en su matriz. A diferencia de las demás de este tema, <strong>no es exacta</strong>: supone que la deformada es un polinomio de tercer grado, y hay que dividir la viga hasta que el resultado se estabilice.</p>
-<div id="23138dd6" class="cell" data-execution_count="22">
+<div id="7e1c1174" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>b, h <span class="op">=</span> <span class="fl">1.2</span>, <span class="fl">0.6</span>                             <span class="co"># sección de la viga (m)</span></span>
@@ -1808,7 +1809,7 @@ Presión: de 94.8 a 147.0 kPa   Media: 108.3 kPa
 Resultante: 1300.0 kN   Cargas: 1300 kN</code></pre>
 </div>
 </div>
-<div id="6021a932" class="cell" data-execution_count="23">
+<div id="e4b87bb4" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>, sharex<span class="op">=</span><span class="va">True</span>)</span>
@@ -1902,7 +1903,7 @@ Resultante: 1300.0 kN   Cargas: 1300 kN</code></pre>
 </table>
 <p>En un proyecto hay más: el viento en el otro sentido y todas las acciones a la vez, entre otras.</p>
 <p><strong>Con CALFEM.</strong> Una matriz, cuatro vectores de cargas y cuatro sumas.</p>
-<div id="3df219f2" class="cell" data-execution_count="24">
+<div id="08ebf6c1" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">106e-4</span>, <span class="fl">11260e-8</span>]           <span class="co"># HEB 240</span></span>
@@ -1958,7 +1959,7 @@ C3: 0,8 G + 1,5 V            -79.7      40.5       53.7        -121.6     9.07
 C4: 1,35 G + 1,05 Q + 1,5 T -112.8      96.6       93.7        -253.8     1.26</code></pre>
 </div>
 </div>
-<div id="64e089c2" class="cell" data-execution_count="25">
+<div id="189c3b3d" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>Mmax, Mmin <span class="op">=</span> (g([c[<span class="st">"M"</span>] <span class="cf">for</span> c <span class="kw">in</span> C.values()], axis<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> g <span class="kw">in</span> (np.<span class="bu">max</span>, np.<span class="bu">min</span>))</span>
@@ -2002,7 +2003,7 @@ C4: 1,35 G + 1,05 Q + 1,5 T -112.8      96.6       93.7        -253.8     1.26</
 <li><strong>Con otro programa.</strong> El del Tema 7, escrito aparte y en otro lenguaje, da lo mismo en los doce problemas. En el 11, con 201 muelles en lugar de <code>beam2we</code>.</li>
 <li><strong>Con resultados publicados</strong> por otros autores. El mismo código, con los datos de cada uno, los reproduce:</li>
 </ol>
-<div id="192565cd" class="cell" data-execution_count="26">
+<div id="53fe627c" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Código del contraste</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
@@ -2084,27 +2085,201 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 <p>Los datos y los resultados publicados son del <a href="https://calfem-matlab-manual.readthedocs.io/en/latest/exs_beam2.html">manual de CALFEM</a>, de los <a href="https://ocw.ehu.eus/mod/resource/view.php?id=31703">problemas resueltos</a> y <a href="https://ocw.ehu.eus/mod/resource/view.php?id=31704">propuestos</a> de la UPV/EHU y del <a href="https://ingmec.ual.es/~jlblanco/papers/blanco2012calculo_matricial_estructuras.pdf">libro de Blanco, González y García</a>, de la Universidad de Málaga. Son buenas colecciones para seguir practicando.</p>
 <p><strong>Descargas.</strong> Los problemas, para ejecutarlos o cambiarlos: <a href="python/t8_01_voladizo.py">1</a>, <a href="python/t8_02_asiento.py">2</a>, <a href="python/t8_03_rotula.py">3</a>, <a href="python/t8_04_celosia.py">4</a>, <a href="python/t8_05_nudos.py">5</a>, <a href="python/t8_06_repartidas.py">6</a>, <a href="python/t8_07_escalera.py">7</a>, <a href="python/t8_08_termico.py">8</a>, <a href="python/t8_09_apoyos.py">9</a>, <a href="python/t8_10_inclinado.py">10</a>, <a href="python/t8_11_cimentacion.py">11</a>, <a href="python/t8_12_combinaciones.py">12</a> y el <a href="python/t8_13_contraste.py">contraste</a>. Todos necesitan <a href="python/cme_calfem.py">cme_calfem.py</a> en la misma carpeta.</p>
 </section>
-<section id="problemas-propuestos" class="level2">
-<h2 class="anchored" data-anchor-id="problemas-propuestos">8.9 Problemas propuestos</h2>
-<p>Resuélvelos a mano o cambiando los datos de los anteriores.</p>
-<p><strong>1. Viga de dos vanos iguales de 6 m, con los tres apoyos simples, 20 kN/m y <span class="math inline">\(EI = 20\,000\)</span> kN·m². ¿Cuánto cambia el flector del apoyo central si este baja 15 mm?</strong></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<section id="otras" class="level2">
+<h2 class="anchored" data-anchor-id="otras">8.9 El mismo pórtico con otras bibliotecas</h2>
+<p>CALFEM no es la única opción en Python. Este es el pórtico del <a href="#p6">problema 6</a>, con las dos cargas, en tres bibliotecas:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">CALFEM</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">PyNite</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">anaStruct</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="8f2baa24" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">91.0e-4</span>, <span class="fl">8091e-8</span>]           <span class="co"># E, A, I</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>viga <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">84.5e-4</span>, <span class="fl">23130e-8</span>]</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [pilar, viga, pilar]</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>edof, ex, ey <span class="op">=</span> modelo([(<span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">0</span>, <span class="dv">5</span>), (<span class="dv">8</span>, <span class="dv">5</span>), (<span class="dv">8</span>, <span class="dv">0</span>)], [(<span class="dv">1</span>, <span class="dv">2</span>), (<span class="dv">2</span>, <span class="dv">3</span>), (<span class="dv">4</span>, <span class="dv">3</span>)])</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>eq <span class="op">=</span> [[<span class="dv">0</span>, <span class="op">-</span><span class="dv">4</span>], [<span class="dv">0</span>, <span class="op">-</span><span class="dv">18</span>], [<span class="dv">0</span>, <span class="dv">0</span>]]            <span class="co"># en ejes locales de cada barra</span></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>K, f <span class="op">=</span> np.zeros((<span class="dv">12</span>, <span class="dv">12</span>)), np.zeros((<span class="dv">12</span>, <span class="dv">1</span>))</span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> el, x, y, e, q <span class="kw">in</span> <span class="bu">zip</span>(edof, ex, ey, ep, eq):</span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>    Ke, fe <span class="op">=</span> cfc.beam2e(x, y, e, q)</span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>    K, f <span class="op">=</span> cfc.assem(el, K, Ke, f, fe)</span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a>a, r <span class="op">=</span> cfc.solveq(K, f, np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">10</span>, <span class="dv">11</span>]))</span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a>ed <span class="op">=</span> cfc.extract_ed(edof, a)</span>
+<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> esfuerzos(ex[<span class="dv">1</span>], ey[<span class="dv">1</span>], viga, ed[<span class="dv">1</span>], eq[<span class="dv">1</span>])[<span class="st">"M"</span>]</span>
+<span id="cb44-16"><a href="#cb44-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-17"><a href="#cb44-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Desplazamiento de 2: </span><span class="sc">{</span><span class="dv">1000</span><span class="op">*</span>a[<span class="dv">3</span>, <span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss"> mm"</span>)</span>
+<span id="cb44-18"><a href="#cb44-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Reacciones en 4: </span><span class="sc">{</span>r[<span class="dv">9</span>, <span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss"> y </span><span class="sc">{</span>r[<span class="dv">10</span>, <span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss"> kN"</span>)</span>
+<span id="cb44-19"><a href="#cb44-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flector en la viga: </span><span class="sc">{</span>M[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>M<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss"> y </span><span class="sc">{</span>M[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss"> kN·m"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Desplazamiento de 2: 18.81 mm
+Reacciones en 4: -14.43 y 78.25 kN
+Flector en la viga: -22.17, 97.90 y -72.17 kN·m</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="723c18dd" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> Pynite <span class="im">import</span> FEModel3D</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> FEModel3D()</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>m.add_material(<span class="st">"Acero"</span>, E<span class="op">=</span><span class="fl">210e6</span>, G<span class="op">=</span><span class="fl">81e6</span>, nu<span class="op">=</span><span class="fl">0.3</span>, rho<span class="op">=</span><span class="fl">78.5</span>)</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>m.add_section(<span class="st">"HEB 220"</span>, A<span class="op">=</span><span class="fl">91.0e-4</span>, Iy<span class="op">=</span><span class="fl">2843e-8</span>, Iz<span class="op">=</span><span class="fl">8091e-8</span>, J<span class="op">=</span><span class="fl">76.6e-8</span>)</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>m.add_section(<span class="st">"IPE 400"</span>, A<span class="op">=</span><span class="fl">84.5e-4</span>, Iy<span class="op">=</span><span class="fl">1318e-8</span>, Iz<span class="op">=</span><span class="fl">23130e-8</span>, J<span class="op">=</span><span class="fl">51.1e-8</span>)</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="co"># El modelo es 3D: se impide a todos los nudos salir del plano</span></span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n, x, y <span class="kw">in</span> ((<span class="st">"1"</span>, <span class="dv">0</span>, <span class="dv">0</span>), (<span class="st">"2"</span>, <span class="dv">0</span>, <span class="dv">5</span>), (<span class="st">"3"</span>, <span class="dv">8</span>, <span class="dv">5</span>), (<span class="st">"4"</span>, <span class="dv">8</span>, <span class="dv">0</span>)):</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    m.add_node(n, x, y, <span class="dv">0</span>)</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> y <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>    m.def_support(n, base, base, <span class="va">True</span>, <span class="va">True</span>, <span class="va">True</span>, <span class="va">False</span>)</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>m.add_member(<span class="st">"P1"</span>, <span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"Acero"</span>, <span class="st">"HEB 220"</span>)</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>m.add_member(<span class="st">"V"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"Acero"</span>, <span class="st">"IPE 400"</span>)</span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>m.add_member(<span class="st">"P2"</span>, <span class="st">"4"</span>, <span class="st">"3"</span>, <span class="st">"Acero"</span>, <span class="st">"HEB 220"</span>)</span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>m.add_member_dist_load(<span class="st">"V"</span>, <span class="st">"FY"</span>, <span class="op">-</span><span class="dv">18</span>, <span class="op">-</span><span class="dv">18</span>)  <span class="co"># en ejes globales</span></span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a>m.add_member_dist_load(<span class="st">"P1"</span>, <span class="st">"FX"</span>, <span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>m.analyze()</span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>C, V, N4 <span class="op">=</span> <span class="st">"Combo 1"</span>, m.members[<span class="st">"V"</span>], m.nodes[<span class="st">"4"</span>]</span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Desplazamiento de 2: </span><span class="sc">{</span><span class="dv">1000</span><span class="op">*</span>m<span class="sc">.</span>nodes[<span class="st">'2'</span>]<span class="sc">.</span>DX[C]<span class="sc">:.2f}</span><span class="ss"> mm"</span>)</span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Reacciones en 4: </span><span class="sc">{</span>N4<span class="sc">.</span>RxnFX[C]<span class="sc">:.2f}</span><span class="ss"> y </span><span class="sc">{</span>N4<span class="sc">.</span>RxnFY[C]<span class="sc">:.2f}</span><span class="ss"> kN"</span>)</span>
+<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a><span class="co"># El flector sale con el signo contrario al de los apuntes</span></span>
+<span id="cb46-25"><a href="#cb46-25" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> [<span class="op">-</span>V.moment(<span class="st">"Mz"</span>, <span class="dv">0</span>), <span class="op">-</span>V.min_moment(<span class="st">"Mz"</span>), <span class="op">-</span>V.moment(<span class="st">"Mz"</span>, <span class="dv">8</span>)]</span>
+<span id="cb46-26"><a href="#cb46-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flector en la viga: </span><span class="sc">{</span>M[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>M[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss"> y </span><span class="sc">{</span>M[<span class="dv">2</span>]<span class="sc">:.2f}</span><span class="ss"> kN·m"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Desplazamiento de 2: 18.81 mm
+Reacciones en 4: -14.43 y 78.25 kN
+Flector en la viga: -22.17, 97.91 y -72.17 kN·m</code></pre>
+</div>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="72054802" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> anastruct <span class="im">import</span> SystemElements</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="fl">210e6</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> SystemElements()</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>s.add_element([[<span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">5</span>]], EA<span class="op">=</span>E<span class="op">*</span><span class="fl">91.0e-4</span>, EI<span class="op">=</span>E<span class="op">*</span><span class="fl">8091e-8</span>)</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>s.add_element([[<span class="dv">0</span>, <span class="dv">5</span>], [<span class="dv">8</span>, <span class="dv">5</span>]], EA<span class="op">=</span>E<span class="op">*</span><span class="fl">84.5e-4</span>, EI<span class="op">=</span>E<span class="op">*</span><span class="fl">23130e-8</span>)</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>s.add_element([[<span class="dv">8</span>, <span class="dv">5</span>], [<span class="dv">8</span>, <span class="dv">0</span>]], EA<span class="op">=</span>E<span class="op">*</span><span class="fl">91.0e-4</span>, EI<span class="op">=</span>E<span class="op">*</span><span class="fl">8091e-8</span>)</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>s.add_support_hinged([<span class="dv">1</span>, <span class="dv">4</span>])                <span class="co"># los nudos se numeran solos</span></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>s.q_load(q<span class="op">=-</span><span class="dv">18</span>, element_id<span class="op">=</span><span class="dv">2</span>, direction<span class="op">=</span><span class="st">"y"</span>)</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>s.q_load(q<span class="op">=</span><span class="dv">4</span>, element_id<span class="op">=</span><span class="dv">1</span>, direction<span class="op">=</span><span class="st">"x"</span>)</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>s.solve()</span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Reacciones y flector salen con el signo contrario al de los apuntes</span></span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> s.get_node_results_system(<span class="dv">4</span>)</span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> <span class="op">-</span>s.get_element_results(<span class="dv">2</span>, verbose<span class="op">=</span><span class="va">True</span>)[<span class="st">"M"</span>]</span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Desplazamiento de 2: </span><span class="sc">{</span><span class="dv">1000</span><span class="op">*</span>s<span class="sc">.</span>get_node_displacements(<span class="dv">2</span>)[<span class="st">'ux'</span>]<span class="sc">:.2f}</span><span class="ss"> mm"</span>)</span>
+<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Reacciones en 4: </span><span class="sc">{</span><span class="op">-</span>R[<span class="st">'Fx'</span>]<span class="sc">:.2f}</span><span class="ss"> y </span><span class="sc">{</span><span class="op">-</span>R[<span class="st">'Fy'</span>]<span class="sc">:.2f}</span><span class="ss"> kN"</span>)</span>
+<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flector en la viga: </span><span class="sc">{</span>M[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>M<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss"> y </span><span class="sc">{</span>M[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss"> kN·m"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Desplazamiento de 2: 18.81 mm
+Reacciones en 4: -14.43 y 78.25 kN
+Flector en la viga: -22.17, 97.88 y -72.17 kN·m</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Las tres dan lo mismo. El flector del vano cambia en la segunda cifra decimal porque CALFEM y anaStruct lo buscan en un número limitado de puntos, y PyNite calcula el máximo exacto.</p>
+<p>anaStruct dibuja los diagramas con una sola orden:</p>
+<div id="643ccd35" class="cell" data-execution_count="30">
+<details class="code-fold">
+<summary>Código del dibujo</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> s.show_bending_moment(show<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">4.2</span>))</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="tema8_files/figure-html/cell-31-output-1.svg" class="img-fluid figure-img" alt="Pórtico con el flector en el lado traccionado: 22,17 en la esquina izquierda, 97,9 en el vano y 72,17 en la esquina derecha."></p>
+<figcaption>El flector del problema 6, dibujado por anaStruct. Los números llevan el signo contrario al de estos apuntes.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La diferencia está en <strong>lo que se ve</strong>. En CALFEM se escriben la numeración, el ensamblaje y la solución. En las otras dos se describe la estructura, y el método queda dentro. Para aprenderlo conviene CALFEM. Para calcular, cualquiera de las tres, siempre que se sepa qué comprobar.</p>
+<div class="comparativa">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>CALFEM</th>
+<th>PyNite</th>
+<th>anaStruct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estructuras</td>
+<td>Barras 2D y 3D, y elementos finitos en general</td>
+<td>Barras y placas, en 3D</td>
+<td>Barras en 2D</td>
+</tr>
+<tr class="even">
+<td>Rótulas</td>
+<td>Un movimiento más (problema 3)</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr class="odd">
+<td>Asiento de un apoyo</td>
+<td>En <code>solveq</code></td>
+<td><code>def_node_disp</code></td>
+<td>No tiene función propia</td>
+</tr>
+<tr class="even">
+<td>Temperatura</td>
+<td>A mano (problema 8)</td>
+<td>No tiene función propia</td>
+<td>No tiene función propia</td>
+</tr>
+<tr class="odd">
+<td>Apoyo no concordante</td>
+<td>Girando la matriz (problema 10)</td>
+<td>Con una biela rígida</td>
+<td>Con el ángulo, en <code>add_support_roll</code></td>
+</tr>
+<tr class="even">
+<td>Licencia</td>
+<td>MIT</td>
+<td>MIT</td>
+<td>GPL-3.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La tabla corresponde a PyNite 3.4.0 y anaStruct 1.7.1.</p>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Solución
+<span class="screen-reader-only">Importante</span>Antes de fiarse de los signos
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Sin asiento, <span class="math inline">\(qL^2/8 = 90\)</span> kN·m, en la cara superior. El asiento da <span class="math inline">\(3EI\delta/L^2 = 25\)</span> kN·m, en la inferior. Quedan <strong>65 kN·m</strong>, y el apoyo central pasa de 150 a 141,7 kN.</p>
+<p>Cada biblioteca tiene los suyos. PyNite y anaStruct dan el flector al revés que estos apuntes, y anaStruct también las reacciones, porque devuelve la fuerza de la estructura sobre el apoyo. Lo más seguro es calcular primero una viga conocida.</p>
 </div>
 </div>
-</div>
-<p><strong>2. Viga biempotrada de 8 m con una rótula en el centro, 10 kN/m y perfil IPE 360. Calcula el momento en los empotramientos y el descenso de la rótula.</strong></p>
+<p>Para cálculos sísmicos o no lineales está <a href="https://openseespydoc.readthedocs.io/">OpenSeesPy</a>, mucho más potente y más difícil de aprender. Su <a href="https://github.com/OpenSeesPy-pip/openseespy-pip">licencia</a> limita el uso comercial, y conviene leerla antes de usarla en un proyecto.</p>
+<p><strong>Descargas.</strong> El pórtico con <a href="python/t8_14_calfem.py">CALFEM</a>, que necesita <a href="python/cme_calfem.py">cme_calfem.py</a>, con <a href="python/t8_15_pynite.py">PyNite</a> y con <a href="python/t8_16_anastruct.py">anaStruct</a>. Las bibliotecas se instalan con <code>pip install PyNiteFEA</code> y <code>pip install anastruct</code>.</p>
+</section>
+<section id="problemas-propuestos" class="level2">
+<h2 class="anchored" data-anchor-id="problemas-propuestos">8.10 Problemas propuestos</h2>
+<p>Resuélvelos a mano o cambiando los datos de los anteriores.</p>
+<p><strong>1. Viga de dos vanos iguales de 6 m, con los tres apoyos simples, 20 kN/m y <span class="math inline">\(EI = 20\,000\)</span> kN·m². ¿Cuánto cambia el flector del apoyo central si este baja 15 mm?</strong></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2117,11 +2292,11 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Por simetría, por la rótula no pasa cortante. Son dos voladizos de 4 m: <span class="math inline">\(M = 10\cdot 4^2/2 = 80\)</span> kN·m, y el descenso es <span class="math inline">\(qa^4/8EI\)</span> con <span class="math inline">\(a = 4\)</span> m, <strong>9,37 mm</strong>. Sin la rótula, el momento sería <span class="math inline">\(qL^2/12 = 53{,}3\)</span> kN·m.</p>
+<p>Sin asiento, <span class="math inline">\(qL^2/8 = 90\)</span> kN·m, en la cara superior. El asiento da <span class="math inline">\(3EI\delta/L^2 = 25\)</span> kN·m, en la inferior. Quedan <strong>65 kN·m</strong>, y el apoyo central pasa de 150 a 141,7 kN.</p>
 </div>
 </div>
 </div>
-<p><strong>3. El pórtico del problema 5, con las bases articuladas y solo la fuerza de 30 kN. ¿Cuánto aumenta el desplazamiento?</strong></p>
+<p><strong>2. Viga biempotrada de 8 m con una rótula en el centro, 10 kN/m y perfil IPE 360. Calcula el momento en los empotramientos y el descenso de la rótula.</strong></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2134,11 +2309,11 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Cada base recibe 15 kN, y los flectores de las esquinas son <span class="math inline">\(15\cdot 4 = 60\)</span> kN·m. El desplazamiento es de <strong>36,6 mm</strong>, más de cuatro veces los 8,9 mm del pórtico empotrado. En las esquinas, el flector pasa de 26,8 a 60 kN·m.</p>
+<p>Por simetría, por la rótula no pasa cortante. Son dos voladizos de 4 m: <span class="math inline">\(M = 10\cdot 4^2/2 = 80\)</span> kN·m, y el descenso es <span class="math inline">\(qa^4/8EI\)</span> con <span class="math inline">\(a = 4\)</span> m, <strong>9,37 mm</strong>. Sin la rótula, el momento sería <span class="math inline">\(qL^2/12 = 53{,}3\)</span> kN·m.</p>
 </div>
 </div>
 </div>
-<p><strong>4. En el pórtico del problema 8 se calientan 30 °C las tres barras, sin gradiente. ¿Cambian los flectores respecto a calentar solo la viga?</strong></p>
+<p><strong>3. El pórtico del problema 5, con las bases articuladas y solo la fuerza de 30 kN. ¿Cuánto aumenta el desplazamiento?</strong></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2151,11 +2326,11 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>No: <strong>10,91</strong> en las bases y <strong>5,95</strong> en las esquinas, como antes. Los dos pilares se alargan lo mismo, 1,44 mm, y la viga sube sin deformarse. Solo habría flectores nuevos si se calentara un pilar más que el otro.</p>
+<p>Cada base recibe 15 kN, y los flectores de las esquinas son <span class="math inline">\(15\cdot 4 = 60\)</span> kN·m. El desplazamiento es de <strong>36,6 mm</strong>, más de cuatro veces los 8,9 mm del pórtico empotrado. En las esquinas, el flector pasa de 26,8 a 60 kN·m.</p>
 </div>
 </div>
 </div>
-<p><strong>5. El pórtico del problema 10, con el rodillo sobre un plano horizontal. ¿Qué ocurre con el momento del empotramiento?</strong></p>
+<p><strong>4. En el pórtico del problema 8 se calientan 30 °C las tres barras, sin gradiente. ¿Cambian los flectores respecto a calentar solo la viga?</strong></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2168,11 +2343,11 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La reacción es vertical, de 55,4 kN, y el apoyo se desplaza 21,3 mm hacia la derecha. El pilar derecho queda sin flexión, y toda la fuerza horizontal va al empotramiento, cuyo momento pasa de −5,68 a <strong>51,7 kN·m</strong>. Una pendiente de 20° cambia por completo el reparto.</p>
+<p>No: <strong>10,91</strong> en las bases y <strong>5,95</strong> en las esquinas, como antes. Los dos pilares se alargan lo mismo, 1,44 mm, y la viga sube sin deformarse. Solo habría flectores nuevos si se calentara un pilar más que el otro.</p>
 </div>
 </div>
 </div>
-<p><strong>6. El pórtico del problema 12, con las bases articuladas y solo el viento. ¿Cuánto vale el desplazamiento del nudo 6?</strong></p>
+<p><strong>5. El pórtico del problema 10, con el rodillo sobre un plano horizontal. ¿Qué ocurre con el momento del empotramiento?</strong></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2185,6 +2360,23 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>La reacción es vertical, de 55,4 kN, y el apoyo se desplaza 21,3 mm hacia la derecha. El pilar derecho queda sin flexión, y toda la fuerza horizontal va al empotramiento, cuyo momento pasa de −5,68 a <strong>51,7 kN·m</strong>. Una pendiente de 20° cambia por completo el reparto.</p>
+</div>
+</div>
+</div>
+<p><strong>6. El pórtico del problema 12, con las bases articuladas y solo el viento. ¿Cuánto vale el desplazamiento del nudo 6?</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>18,8 mm</strong>, frente a 6,1 con las bases empotradas. La primera planta se lleva casi todo: el nudo 4 se desplaza ya 15,2 mm.</p>
 </div>
 </div>
@@ -2193,7 +2385,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 <section id="test-de-autoevaluación" class="level2">
 <h2 class="anchored" data-anchor-id="test-de-autoevaluación">Test de autoevaluación</h2>
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb44" data-startfrom="1243" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1242;"><span id="cb44-1243"><a href="#cb44-1243" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb51" data-startfrom="1367" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1366;"><span id="cb51-1367"><a href="#cb51-1367" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display hidden">
 <div id="ojs-cell-2" data-nodetype="declaration">
 
@@ -2201,7 +2393,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb45" data-startfrom="1248" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1247;"><span id="cb45-1248"><a href="#cb45-1248" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"En una viga con una rótula interior, las dos barras que llegan a ella comparten…"</span><span class="op">,</span> [<span class="st">"u, v y θ"</span><span class="op">,</span> <span class="st">"solo θ"</span><span class="op">,</span> <span class="st">"u y v, pero no θ"</span><span class="op">,</span> <span class="st">"solo v"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"Cada barra gira por su cuenta. En el código, la segunda recibe un número de movimiento nuevo para su giro."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb52" data-startfrom="1372" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1371;"><span id="cb52-1372"><a href="#cb52-1372" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"En una viga con una rótula interior, las dos barras que llegan a ella comparten…"</span><span class="op">,</span> [<span class="st">"u, v y θ"</span><span class="op">,</span> <span class="st">"solo θ"</span><span class="op">,</span> <span class="st">"u y v, pero no θ"</span><span class="op">,</span> <span class="st">"solo v"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"Cada barra gira por su cuenta. En el código, la segunda recibe un número de movimiento nuevo para su giro."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -2209,7 +2401,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb46" data-startfrom="1253" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1252;"><span id="cb46-1253"><a href="#cb46-1253" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"Un asiento de apoyo se introduce en CALFEM…"</span><span class="op">,</span> [<span class="st">"como una fuerza en el vector f"</span><span class="op">,</span> <span class="st">"en los valores impuestos de solveq"</span><span class="op">,</span> <span class="st">"cambiando la coordenada del nudo"</span><span class="op">,</span> <span class="st">"con un muelle"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Es un movimiento conocido. solveq pasa su efecto al segundo miembro y calcula la reacción."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb53" data-startfrom="1377" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1376;"><span id="cb53-1377"><a href="#cb53-1377" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"Un asiento de apoyo se introduce en CALFEM…"</span><span class="op">,</span> [<span class="st">"como una fuerza en el vector f"</span><span class="op">,</span> <span class="st">"en los valores impuestos de solveq"</span><span class="op">,</span> <span class="st">"cambiando la coordenada del nudo"</span><span class="op">,</span> <span class="st">"con un muelle"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Es un movimiento conocido. solveq pasa su efecto al segundo miembro y calcula la reacción."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="expression">
 
@@ -2217,7 +2409,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb47" data-startfrom="1258" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1257;"><span id="cb47-1258"><a href="#cb47-1258" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"Se duplica la inercia de todas las barras de un pórtico hiperestático. Los flectores de un asiento…"</span><span class="op">,</span> [<span class="st">"no cambian"</span><span class="op">,</span> <span class="st">"se reducen a la mitad"</span><span class="op">,</span> <span class="st">"se duplican, si la deformación por axil es despreciable"</span><span class="op">,</span> <span class="st">"se multiplican por cuatro"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"Con movimientos impuestos, los esfuerzos son proporcionales a la rigidez. Con cargas, dependen solo de la relación entre rigideces."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb54" data-startfrom="1382" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1381;"><span id="cb54-1382"><a href="#cb54-1382" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"Se duplica la inercia de todas las barras de un pórtico hiperestático. Los flectores de un asiento…"</span><span class="op">,</span> [<span class="st">"no cambian"</span><span class="op">,</span> <span class="st">"se reducen a la mitad"</span><span class="op">,</span> <span class="st">"se duplican, si la deformación por axil es despreciable"</span><span class="op">,</span> <span class="st">"se multiplican por cuatro"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"Con movimientos impuestos, los esfuerzos son proporcionales a la rigidez. Con cargas, dependen solo de la relación entre rigideces."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-5" data-nodetype="expression">
 
@@ -2225,7 +2417,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb48" data-startfrom="1263" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1262;"><span id="cb48-1263"><a href="#cb48-1263" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"Una barra de una celosía isostática se calienta. ¿Qué axiles aparecen?"</span><span class="op">,</span> [<span class="st">"Compresión en esa barra"</span><span class="op">,</span> <span class="st">"Ninguno"</span><span class="op">,</span> <span class="st">"Tracción en esa barra"</span><span class="op">,</span> <span class="st">"Compresión en todas"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Nada impide que se alargue. Los axiles del problema 4 existen porque sobra una barra."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb55" data-startfrom="1387" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1386;"><span id="cb55-1387"><a href="#cb55-1387" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"Una barra de una celosía isostática se calienta. ¿Qué axiles aparecen?"</span><span class="op">,</span> [<span class="st">"Compresión en esa barra"</span><span class="op">,</span> <span class="st">"Ninguno"</span><span class="op">,</span> <span class="st">"Tracción en esa barra"</span><span class="op">,</span> <span class="st">"Compresión en todas"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Nada impide que se alargue. Los axiles del problema 4 existen porque sobra una barra."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-6" data-nodetype="expression">
 
@@ -2233,7 +2425,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb49" data-startfrom="1268" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1267;"><span id="cb49-1268"><a href="#cb49-1268" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"La carga de 10 kN/m en planta sobre una barra con cos α = 0,8 equivale, por metro de barra, a…"</span><span class="op">,</span> [<span class="st">"12,5 kN/m"</span><span class="op">,</span> <span class="st">"10 kN/m"</span><span class="op">,</span> <span class="st">"6 kN/m"</span><span class="op">,</span> <span class="st">"8 kN/m"</span>]<span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="st">"La misma carga total se reparte en una longitud mayor: 10 · 0,8."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb56" data-startfrom="1392" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1391;"><span id="cb56-1392"><a href="#cb56-1392" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"La carga de 10 kN/m en planta sobre una barra con cos α = 0,8 equivale, por metro de barra, a…"</span><span class="op">,</span> [<span class="st">"12,5 kN/m"</span><span class="op">,</span> <span class="st">"10 kN/m"</span><span class="op">,</span> <span class="st">"6 kN/m"</span><span class="op">,</span> <span class="st">"8 kN/m"</span>]<span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="st">"La misma carga total se reparte en una longitud mayor: 10 · 0,8."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-7" data-nodetype="expression">
 
@@ -2241,7 +2433,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb50" data-startfrom="1273" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1272;"><span id="cb50-1273"><a href="#cb50-1273" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"En un apoyo no concordante, la reacción es…"</span><span class="op">,</span> [<span class="st">"vertical"</span><span class="op">,</span> <span class="st">"perpendicular al plano de deslizamiento"</span><span class="op">,</span> <span class="st">"paralela al plano de deslizamiento"</span><span class="op">,</span> <span class="st">"horizontal"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Sin rozamiento, el plano solo puede empujar en su perpendicular."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb57" data-startfrom="1397" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1396;"><span id="cb57-1397"><a href="#cb57-1397" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"En un apoyo no concordante, la reacción es…"</span><span class="op">,</span> [<span class="st">"vertical"</span><span class="op">,</span> <span class="st">"perpendicular al plano de deslizamiento"</span><span class="op">,</span> <span class="st">"paralela al plano de deslizamiento"</span><span class="op">,</span> <span class="st">"horizontal"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="st">"Sin rozamiento, el plano solo puede empujar en su perpendicular."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-8" data-nodetype="expression">
 
@@ -2249,7 +2441,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb51" data-startfrom="1278" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1277;"><span id="cb51-1278"><a href="#cb51-1278" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">7</span><span class="op">,</span> <span class="st">"¿Con qué elemento hay que refinar la malla para mejorar el resultado?"</span><span class="op">,</span> [<span class="st">"beam2e con carga repartida"</span><span class="op">,</span> <span class="st">"bar2e con temperatura"</span><span class="op">,</span> <span class="st">"beam2we, sobre terreno elástico"</span><span class="op">,</span> <span class="st">"Con los tres"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"En los dos primeros los esfuerzos son exactos con cualquier número de barras. beam2we usa una deformada aproximada."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb58" data-startfrom="1402" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1401;"><span id="cb58-1402"><a href="#cb58-1402" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">7</span><span class="op">,</span> <span class="st">"¿Con qué elemento hay que refinar la malla para mejorar el resultado?"</span><span class="op">,</span> [<span class="st">"beam2e con carga repartida"</span><span class="op">,</span> <span class="st">"bar2e con temperatura"</span><span class="op">,</span> <span class="st">"beam2we, sobre terreno elástico"</span><span class="op">,</span> <span class="st">"Con los tres"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"En los dos primeros los esfuerzos son exactos con cualquier número de barras. beam2we usa una deformada aproximada."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-9" data-nodetype="expression">
 
@@ -2257,7 +2449,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb52" data-startfrom="1283" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1282;"><span id="cb52-1283"><a href="#cb52-1283" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">8</span><span class="op">,</span> <span class="st">"Para obtener los esfuerzos de diez combinaciones de cuatro acciones en una estructura lineal hay que resolver el sistema…"</span><span class="op">,</span> [<span class="st">"diez veces"</span><span class="op">,</span> <span class="st">"cuarenta veces"</span><span class="op">,</span> <span class="st">"cuatro veces"</span><span class="op">,</span> <span class="st">"una vez"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"Una por acción. Las combinaciones son sumas de resultados, y la matriz es siempre la misma."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb59" data-startfrom="1407" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1406;"><span id="cb59-1407"><a href="#cb59-1407" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">8</span><span class="op">,</span> <span class="st">"Para obtener los esfuerzos de diez combinaciones de cuatro acciones en una estructura lineal hay que resolver el sistema…"</span><span class="op">,</span> [<span class="st">"diez veces"</span><span class="op">,</span> <span class="st">"cuarenta veces"</span><span class="op">,</span> <span class="st">"cuatro veces"</span><span class="op">,</span> <span class="st">"una vez"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="st">"Una por acción. Las combinaciones son sumas de resultados, y la matriz es siempre la misma."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-10" data-nodetype="expression">
 
@@ -2265,7 +2457,7 @@ Málaga 5.2: momento M4 (kN·m)              3.467      3.467</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb53" data-startfrom="1288" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1287;"><span id="cb53-1288"><a href="#cb53-1288" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb60" data-startfrom="1412" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 1411;"><span id="cb60-1412"><a href="#cb60-1412" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-11" data-nodetype="expression">
 

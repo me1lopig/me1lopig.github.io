@@ -44,7 +44,7 @@ python3 generar.py --comprobar && python3 -m pytest -q tests
 5. Técnicas complementarias (hecho).
 6. Métodos matriciales indirectos (hecho).
 7. Programación del método, que no está en las diapositivas (hecho).
-8. Problemas resueltos con CALFEM, que no está en las diapositivas (hecho). Para volver a ejecutarlo hace falta `pip install calfem-python`.
+8. Problemas resueltos con CALFEM, que no está en las diapositivas (hecho). Para volver a ejecutarlo hacen falta `calfem-python`, `PyNiteFEA` y `anastruct` (con `pip install`).
 
 ## Convenciones
 
