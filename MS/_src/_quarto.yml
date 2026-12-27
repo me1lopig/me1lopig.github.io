@@ -13,7 +13,9 @@ project:
     - tema6.qmd
     - tema7.qmd
     - bibliografia.qmd
+    - licencia.qmd
   resources:
+    - LICENSE.txt
     - ojs/*
     - julia/*.jl
 
@@ -53,6 +55,8 @@ website:
             text: "7 · Resistencia al corte"
       - href: bibliografia.qmd
         text: Bibliografía
+      - href: licencia.qmd
+        text: Licencia
     right:
       - text: "Cálculo de Estructuras"
         href: https://me1lopig.github.io/calculo-estructuras/apuntes/
@@ -73,12 +77,14 @@ website:
           - tema6.qmd
           - tema7.qmd
       - bibliografia.qmd
+      - licencia.qmd
   page-footer:
-    left: "© Germán López Pineda · Mecánica de Suelos"
+    left: "© 2026 Germán López Pineda · [Licencia y cómo citar](licencia.qmd)"
     right: "Hecho con [Quarto](https://quarto.org)"
 
 format:
   html:
+    author-meta: "Germán López Pineda"
     theme:
       light: [cosmo, estilos.scss]
       dark: [darkly, estilos.scss, estilos-oscuro.scss]

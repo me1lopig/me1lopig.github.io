@@ -1,0 +1,41 @@
+---
+title: "Licencia y cómo citar"
+subtitle: "Elasticidad y Resistencia de Materiales"
+description: "Autor, licencia de los apuntes y del código, y forma de citarlos."
+---
+
+**Autor:** Germán López Pineda.
+
+Los textos y las figuras parten de los apuntes originales del autor. La adaptación a la web, los interactivos y el código se han elaborado con ayuda de Claude, una inteligencia artificial de Anthropic.
+
+## Qué puedes hacer
+
+| Parte | Licencia | En pocas palabras |
+|---|---|---|
+| Textos, figuras, ejercicios y problemas | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | Puedes copiarlos, adaptarlos y usarlos en clase, también con fines comerciales, si citas al autor, indicas los cambios y compartes lo que adaptes con la misma licencia |
+| Código en Python, Julia y JavaScript | [MIT](LICENSE.txt) | Puedes usarlo, cambiarlo y distribuirlo, también en programas comerciales, si conservas el aviso de la licencia |
+
+La licencia no cubre el material de otros autores. Las bibliotecas que usan la web y el código tienen su propia licencia.
+
+El código y los resultados se ofrecen con fines docentes y sin garantía. No sustituyen la comprobación de un proyecto por un técnico competente.
+
+## Cómo citar
+
+Los apuntes completos:
+
+> López Pineda, G. (2026). *Elasticidad y Resistencia de Materiales: apuntes interactivos*. <https://me1lopig.github.io/ERM/>
+
+Un tema suelto:
+
+> López Pineda, G. (2026). «Tema 7. Criterios de agotamiento». En *Elasticidad y Resistencia de Materiales: apuntes interactivos*. <https://me1lopig.github.io/ERM/tema7.html>
+
+Añade la fecha de consulta, porque los apuntes se corrigen y se amplían. En BibTeX:
+
+```bibtex
+@misc{lopezpineda2026elasticidad,
+  author       = {L{\'o}pez Pineda, Germ{\'a}n},
+  title        = {Elasticidad y Resistencia de Materiales: apuntes interactivos},
+  year         = {2026},
+  howpublished = {\url{https://me1lopig.github.io/ERM/}}
+}
+```

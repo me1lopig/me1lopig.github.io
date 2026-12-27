@@ -222,3 +222,4 @@ main ol > li { margin-bottom: .45rem; }
 }
 /* Tablas de datos con un número fijo de filas: sin botones que no se pueden usar */
 .campo-tabla .btn:disabled, .tabla-datos .quitar:disabled { display: none; }
+.blockquote, blockquote.blockquote, main blockquote { color: #4a5764; }

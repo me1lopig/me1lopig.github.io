@@ -192,3 +192,4 @@ main span.math.display mjx-container { margin: .55rem 0 .35rem !important; }
 .interactivo { scroll-margin-top: 5.5rem; }
 .interactivo .panel-controles .btn { background: #fff; color: $primary; border: 1px solid #8fa3b7; border-radius: 6px;
   &:hover { background: #e8f0f8; color: $primary; } &:disabled { opacity: .45; } }
+.blockquote, blockquote.blockquote, main blockquote { color: #4a5764; }
