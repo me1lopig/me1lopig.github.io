@@ -1,0 +1,9 @@
+Fuerzas que S1 transmite a los nudos 2 y 5:
+  nudo 2:    -0.11    -0.13    -0.20
+  nudo 5:     0.11   -59.87    -0.33
+Rango de la matriz condensada de S1: 3 de 6
+Subestructuras         u2 = 3.787 mm   u5 = 3.745 mm   θ2 = -0.770 mrad
+Muelle en 4            u2 = 4.936 mm   u5 = 4.906 mm   θ2 = -1.030 mrad
+  M1 = 32.81 kN·m   M4 = -kθ·θ4 = 13.45 kN·m
+Ligadura u5 = u2       u2 = 3.762 mm   u5 = 3.762 mm   θ2 = -0.767 mrad
+  Fuerzas de ligadura: -17.78 kN en 2 y 17.78 kN en 5

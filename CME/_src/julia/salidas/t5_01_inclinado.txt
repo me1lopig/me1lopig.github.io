@@ -1,0 +1,6 @@
+K en los ejes del apoyo (kN/m):
+   36892.8   -36489.6
+  -36489.6    57607.2
+Movimiento según el plano: -0.4879 mm   (u = -0.3903, v = -0.2927)
+Reacción perpendicular al plano: 41.80 kN
+Axiles: N1 = -5.74 kN   N2 = -20.49 kN

@@ -66,12 +66,23 @@ Los vectores térmicos de la página 8 del segundo PDF son correctos y se han co
 
 Se han añadido los valores de las fuerzas de empotramiento con carga repartida y puntual, que las diapositivas dejan a la Resistencia de Materiales, las barras articuladas con carga, las cargas sobre barras inclinadas, una viga resuelta a mano y el pórtico con tres hipótesis.
 
+## Tema 5 · Técnicas complementarias
+
+| PDF y página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| I, p. 13 | En el sistema partido en bloques hay un signo «=» entre K y u | Es un producto | Errata |
+| I, p. 16 | Nudos con «un mismo grado de libertad», y «coincidas nudos con barras» | El mismo **número** de grados de libertad. Se redacta de nuevo | Errata |
+| I, p. 17 | «en los extremos de los nudos existen rótulas» | En los extremos de las **barras** | Errata |
+| II, p. 7 | C_II de r × (n − 1) | De r × (n − **r**) | Errata |
+| II, p. 8 | «Suponiendo C_I⁻¹ h = h_I y T_I,II obtenemos» | Falta la definición: T_I,II = −C_I⁻¹ C_II | Omisión |
+| II, p. 9 | Primer bloque de K: K_I,II | K_I,I | Errata |
+
+Se han añadido la relación con el módulo de balasto, la matriz de la barra con deslizadera, los multiplicadores de Lagrange, el reparto de una fuerza horizontal entre pilares y el pórtico de cinco nudos resuelto por subestructuras, con un apoyo elástico y con una ligadura.
+
 ## Detectadas en los demás temas (se aplicarán al hacer cada uno)
 
 | Tema y página | En las diapositivas | Corrección | Tipo |
 |---|---|---|---|
-| 5 (II), p. 7 | C_II de r × (n − 1) | De r × (n − **r**) | Errata |
-| 5 (II), p. 9 | Primer bloque de K: K_I,II | K_I,I | Errata |
 | 6 (II), p. 5 | Matriz estática del ejemplo | No cumple el equilibrio con los sentidos del dibujo: un momento en la esquina debe llegar al empotramiento | Error |
 | 6 (II), p. 6 | La matriz estática se usa en el método de la rigidez y la cinemática en el de la flexibilidad | Es al revés, según las propias fórmulas de las páginas 15 y 19 | Error |
 | 6 (II), p. 8 y 9 | «Multiplicando por la derecha por F⁻¹» y por u⁻¹ | Un vector no tiene inversa. La igualdad se cumple para cualquier F y cualquier u | Error |
