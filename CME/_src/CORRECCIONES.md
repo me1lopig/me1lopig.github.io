@@ -34,7 +34,7 @@ Se han añadido el recuento de grados de libertad y de hiperestaticidad, el mism
 
 Se han añadido la deducción de la matriz desde la flexibilidad del voladizo, la condición de extremo articulado, el efecto del cortante, la barra espacial inclinada y un ejemplo numérico completo.
 
-El símbolo α se usa en las diapositivas para el ángulo, el coeficiente térmico y la matriz cinemática. En la web queda solo para el ángulo.
+El símbolo α se usa en las diapositivas para el ángulo, el coeficiente térmico y la matriz cinemática. En la web es el ángulo, y en el tema 4, avisándolo, el coeficiente de dilatación.
 
 ## Tema 3 · El método directo de la rigidez
 
@@ -51,11 +51,25 @@ El símbolo α se usa en las diapositivas para el ángulo, el coeficiente térmi
 
 Se han añadido la fórmula del semiancho de banda, una ménsula resuelta a mano, el pórtico de cinco nudos resuelto entero, las comprobaciones de un resultado y las formas de introducir los apoyos en un programa.
 
+## Tema 4 · Cargas y apoyos particulares
+
+| PDF y página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| I, p. 4 | «colocación de un nodo en el punto donde se sitúa el nudo» | Donde se sitúa la **carga** | Errata |
+| I, p. 10 | P′ y P se describen como «fuerzas que actúan en las barras» | Son las **fuerzas de empotramiento**, en locales y en globales | Precisión |
+| I, p. 12 | «En este estado sólo actúan los movimientos en los nudos» | En los **apoyos** | Errata |
+| I, p. 14 | Título «Cargas aplicadas en apoyos» | Movimientos de los apoyos | Errata |
+| II, p. 3 | No hay esfuerzos si la temperatura varía linealmente «a lo largo del elemento» | La variación tiene que ser lineal **en el canto** | Precisión |
+| II, p. 7 | T = (Ts + Ti)/2 + y (Ts + Ti)/h | El gradiente es (Ts **−** Ti)/h | Error |
+
+Los vectores térmicos de la página 8 del segundo PDF son correctos y se han comprobado con el motor de cálculo.
+
+Se han añadido los valores de las fuerzas de empotramiento con carga repartida y puntual, que las diapositivas dejan a la Resistencia de Materiales, las barras articuladas con carga, las cargas sobre barras inclinadas, una viga resuelta a mano y el pórtico con tres hipótesis.
+
 ## Detectadas en los demás temas (se aplicarán al hacer cada uno)
 
 | Tema y página | En las diapositivas | Corrección | Tipo |
 |---|---|---|---|
-| 4 (II), p. 7 | T = (Ts + Ti)/2 + y (Ts + Ti)/h | El gradiente es (Ts **−** Ti)/h | Error |
 | 5 (II), p. 7 | C_II de r × (n − 1) | De r × (n − **r**) | Errata |
 | 5 (II), p. 9 | Primer bloque de K: K_I,II | K_I,I | Errata |
 | 6 (II), p. 5 | Matriz estática del ejemplo | No cumple el equilibrio con los sentidos del dibujo: un momento en la esquina debe llegar al empotramiento | Error |

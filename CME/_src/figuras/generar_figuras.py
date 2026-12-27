@@ -280,13 +280,17 @@ def fig34():
     for k, x in enumerate(("Todas:", "A = 80 cm²", "I = 6000 cm⁴", "E = 210 GPa")): s += t(368, 150 + 24 * k, x, font_size=14, font_weight=700 if k == 0 else 400)
     svg("t3/fig-3-4-ejemplo.svg", 460, 360, s, "Pórtico empotrado en 1 y en 4, con 30 kilonewtons horizontales en el nudo 2 y 60 verticales hacia abajo en el 3")
 
-def resuelve5(EA=1.68e6, EI=12600.0):   # cálculo propio, independiente del motor de la web (sin numpy)
+def resuelve5(EA=1.68e6, EI=12600.0, F={(2, 0): 30.0, (3, 1): -60.0}, ini={}, imp={}):   # cálculo propio, independiente del motor de la web (sin numpy)
     X = {1: (0, 0), 2: (0, 3), 3: (4, 6), 4: (4, 0), 5: (4, 3)}; lib = [(n, k) for n in (2, 3, 5) for k in range(3)]; pos = {g: i for i, g in enumerate(lib)}
-    A = [[0.0] * 10 for _ in lib]; A[pos[2, 0]][9] = 30.0; A[pos[3, 1]][9] = -60.0; datos = []
+    A = [[0.0] * 10 for _ in lib]; datos = []
+    for g_, v_ in F.items(): A[pos[g_]][9] += v_
+    # ini[barra] = (N0, M10, M20, V0): axil y momentos con los nudos bloqueados, y cortante de viga apoyada en cada extremo (según y′)
     for i, j, n in BARRAS5:       # deformaciones de la barra: alargamiento y giros respecto a la cuerda
         dx, dy = X[j][0] - X[i][0], X[j][1] - X[i][1]; L = math.hypot(dx, dy); c, z = dx / L, dy / L
         g = [(i, 0), (i, 1), (i, 2), (j, 0), (j, 1), (j, 2)]; B = [[-c, -z, 0, c, z, 0], [-z / L, c / L, 1, z / L, -c / L, 0], [-z / L, c / L, 0, z / L, -c / L, 1]]; D = [[EA / L, 0, 0], [0, 4 * EI / L, 2 * EI / L], [0, 2 * EI / L, 4 * EI / L]]
-        DB = [[sum(D[r][q] * B[q][m] for q in range(3)) for m in range(6)] for r in range(3)]; datos.append((n, i, j, L, c, z, g, DB))
+        DB = [[sum(D[r][q] * B[q][m] for q in range(3)) for m in range(6)] for r in range(3)]; q0 = list(ini.get(n, (0, 0, 0, 0))); q0[:3] = [q0[r] + sum(DB[r][m] * imp.get(g[m], 0.0) for m in range(6)) for r in range(3)]; datos.append((n, i, j, L, c, z, g, DB, q0)); v0 = [-z * q0[3], c * q0[3], 0] * 2
+        for m in range(6):
+            if g[m] in pos: A[pos[g[m]]][9] -= sum(B[q][m] * q0[q] for q in range(3)) + v0[m]
         for r in range(6):
             for m in range(6):
                 if g[r] in pos and g[m] in pos: A[pos[g[r]]][pos[g[m]]] += sum(B[q][r] * DB[q][m] for q in range(3))
@@ -294,7 +298,7 @@ def resuelve5(EA=1.68e6, EI=12600.0):   # cálculo propio, independiente del mot
         for r in range(9):
             if r != k: f = A[r][k] / A[k][k]; A[r] = [a - f * b for a, b in zip(A[r], A[k])]
     u = {g: A[i][9] / A[i][i] for g, i in pos.items()}; res = {}
-    for n, i, j, L, c, z, g, DB in datos: q = [sum(DB[r][m] * u.get(g[m], 0.0) for m in range(6)) for r in range(3)]; res[n] = dict(i=i, j=j, L=L, c=c, s=z, N=q[0], MI=-q[1], MJ=q[2], V=(q[1] + q[2]) / L)
+    for n, i, j, L, c, z, g, DB, q0 in datos: q = [q0[r] + sum(DB[r][m] * u.get(g[m], 0.0) for m in range(6)) for r in range(3)]; res[n] = dict(i=i, j=j, L=L, c=c, s=z, N=q[0], MI=-q[1], MJ=q[2], V=(q[1] + q[2]) / L)
     return X, u, res
 
 def fig35():
@@ -316,6 +320,79 @@ def fig35():
     s += "".join(nudo(*P(x0, *X[n]), 4, TI) for n in (2, 3, 5)) + suelo(*P(x0, 0, 0)) + suelo(*P(x0, 4, 0)) + rot_
     svg("t3/fig-3-5-resultados.svg", 460, 336, s, "A la izquierda, el pórtico deformado hacia la derecha. A la derecha, los momentos flectores dibujados en el lado traccionado")
 
+# ---------- Tema 4 ----------
+def reparto(x1, x2, y, alto=26, n=6, c=RO): return p(f"M{x1},{y-alto} H{x2}", c=c, g=1.6) + "".join(fl(f"{x1+(x2-x1)*k/n:.1f}", y - alto, f"{x1+(x2-x1)*k/n:.1f}", y - 4, c, 1.6) for k in range(n + 1))
+def arco(x, y, s=1, r=14, c=OC):    # momento antihorario (s = 1) u horario (s = -1)
+    a, b = (math.radians(-50), math.radians(200)) if s > 0 else (math.radians(230), math.radians(-20))
+    return p(f"M{x+r*math.cos(a):.1f},{y-r*math.sin(a):.1f} A{r},{r} 0 1 {0 if s > 0 else 1} {x+r*math.cos(b):.1f},{y-r*math.sin(b):.1f}", c=c, g=2, m=f'marker-end="url(#{IDS[c]})"')
+
+def fig41():
+    s = ""
+    def base(x, y, tit, bloq=False):
+        A, B, C, E_ = (x + 50, y + 150), (x + 50, y + 66), (x + 160, y + 66), (x + 160, y + 150); q = t(x + 105, y + 18, tit, "middle", font_weight=700, font_size=14) + linea(A, B, C, E_) + suelo(*A, 28) + suelo(*E_, 28)
+        return q + "".join(rect(v[0] - 7, v[1] - 7, 14, 14, TI) if bloq else nudo(*v, 5) for v in (B, C)), B, C
+    b, B, C = base(0, 0, "Estructura real"); s += b + reparto(B[0] + 4, C[0] - 4, B[1] - 3) + fl(B[0] - 40, B[1], B[0] - 8, B[1])
+    b, B, C = base(230, 0, "(a) Cargas en los nudos"); s += b + fl(B[0] - 40, B[1], B[0] - 8, B[1])
+    b, B, C = base(0, 186, "(b1) Nudos bloqueados", True); s += b + reparto(B[0] + 10, C[0] - 10, B[1] - 3)
+    s += fl(B[0] - 24, B[1] + 34, B[0] - 24, B[1] - 2, OC, 2.2) + fl(C[0] + 24, C[1] + 34, C[0] + 24, C[1] - 2, OC, 2.2) + arco(B[0] - 24, B[1] - 20, 1, 11) + arco(C[0] + 24, C[1] - 20, -1, 11)
+    b, B, C = base(230, 186, "(b2) Fuerzas equivalentes"); s += b + fl(B[0], B[1] - 42, B[0], B[1] - 8) + fl(C[0], C[1] - 42, C[0], C[1] - 8) + arco(B[0] - 24, B[1] - 14, -1, 11, RO) + arco(C[0] + 24, C[1] - 14, 1, 11, RO)
+    s += t(228, 96, "=", "middle", font_size=20, font_weight=700) + t(446, 96, "+", "middle", font_size=20, font_weight=700) + t(228, 282, "+", "middle", font_size=20, font_weight=700)
+    svg("t4/fig-4-1-superposicion.svg", 460, 360, s, "Un pórtico con carga en la viga y en un nudo se descompone en tres estados: cargas en los nudos, nudos bloqueados y fuerzas equivalentes")
+
+def fig42():
+    s = ""; X0, X1 = 90, 330
+    def viga(y, tit, art=False): return t(16, y - 62, tit, font_weight=700) + pared(X0, y, 44) + linea((X0, y), (X1, y), g=4) + (nudo(X1 - 5, y, 5.5, "#fff", AZ) if art else "") + pared(X1, y, 44, False)
+    def reac(y, vi, mi, vj, mj, d=26):
+        q = fl(X0 - 30, y + 46, X0 - 30, y + 10, OC, 2.2) + t(X0 - 30, y + 62, vi, "middle", fill=OC, font_weight=600, font_size=14) + arco(X0 - 30, y - 12, 1, 12) + t(X0 - 30, y - 32, mi, "middle", fill=OC, font_weight=600, font_size=14)
+        q += fl(X1 + 30, y + 46, X1 + 30, y + 10, OC, 2.2) + t(X1 + 30, y + 62, vj, "middle", fill=OC, font_weight=600, font_size=14)
+        return q + (arco(X1 + 30, y - 12, -1, 12) + t(X1 + 30, y - 32, mj, "middle", fill=OC, font_weight=600, font_size=14) if mj else "")
+    s += viga(84, "Carga repartida") + reparto(X0 + 4, X1 - 4, 82, 24, 8) + t(X1 - 90, 50, "q", "end", fill=RO, font_weight=700) + reac(84, "qL/2", "qL²/12", "qL/2", "qL²/12")
+    s += viga(230, "Carga en el centro") + fl(210, 182, 210, 226) + t(218, 200, "P", fill=RO, font_weight=700) + reac(230, "P/2", "PL/8", "P/2", "PL/8")
+    s += viga(376, "Extremo J articulado", True) + reparto(X0 + 4, X1 - 4, 374, 24, 8) + t(X1 - 90, 342, "q", "end", fill=RO, font_weight=700) + reac(376, "5qL/8", "qL²/8", "3qL/8", "")
+    svg("t4/fig-4-2-empotramiento.svg", 460, 452, s, "Fuerzas de empotramiento de una barra con carga repartida, con carga en el centro y con un extremo articulado")
+
+def fig43():
+    x1, x2, x3, y = 40, 268, 420, 84; s = pared(x1, y, 48) + linea((x1, y), (x3, y), g=4) + reparto(x1 + 4, x2, y - 2, 28, 9) + articulado(x2, y + 3, True) + articulado(x3, y + 3) + nudo(x2, y, 5) + nudo(x3, y, 5.5, "#fff", AZ)
+    s += t((x1 + x2) / 2, 40, "20 kN/m", "middle", fill=RO, font_weight=700) + num_nudo(58, y + 27, 1) + num_nudo(x2 - 26, y + 27, 2) + num_nudo(x3 - 26, y + 27, 3) + cota(x1, 150, x2, 150) + t((x1 + x2) / 2, 168, "6 m", "middle") + cota(x2, 150, x3, 150) + t((x2 + x3) / 2, 168, "4 m", "middle") + t(230, 200, "EI = 12 600 kN·m² en toda la viga", "middle", font_size=14)
+    svg("t4/fig-4-4-viga.svg", 460, 212, s, "Viga empotrada en el nudo 1, con un rodillo en el 2 y articulada en el 3, con vanos de 6 y 4 metros y 20 kilonewtons por metro en el primero")
+
+def fig44():
+    s = ""; y1, y2, ym = 52, 152, 102
+    def perf(x, a, b, tit, la, lb, c=RO, f="#f6dcd8"):
+        q = t(x + 30, 28, tit, "middle", font_weight=700, font_size=14)
+        if a * b < 0: q += p(f"M{x},{y1} L{x+a},{y1} L{x},{ym} z", f, c, 1.5) + p(f"M{x},{ym} L{x},{y2} L{x+b},{y2} z", "#cfe0f1", AZ, 1.5)
+        else: q += p(f"M{x},{y1} L{x+a},{y1} L{x+b},{y2} L{x},{y2} z", f, c, 1.5)
+        return q + p(f"M{x},{y1-6} V{y2+6}", g=2) + (t(x + a + 6, y1 + 8, la, fill=c, font_weight=700, font_size=14) if la else "") + (t(x + b + (6 if b > 0 else -6), y2 + 2, lb, "start" if b > 0 else "end", fill=c if b > 0 else AZ, font_weight=700, font_size=14) if lb else "")
+    s += rect(22, y1, 16, y2 - y1, CL, AZ, 1.6) + cota(12, y1, 12, y2) + t(12, 172, "h", "middle") + perf(66, 62, 22, "Temperatura", sub("T", "s"), sub("T", "i")) + t(166, 108, "=", "middle", font_size=20, font_weight=700) + perf(196, 42, 42, "Media", sub("T", "m"), "") + t(286, 108, "+", "middle", font_size=20, font_weight=700) + perf(352, 24, -24, "Gradiente", sub("hT", "g") + '<tspan dy="-4">/2</tspan>', "")
+    # efectos en una barra libre
+    s += t(16, 212, "La media alarga la barra:", font_weight=700, font_size=14) + rect(70, 226, 220, 20, CL, AZ, 1.6) + p("M290,226 h26 v20 h-26", "#f6dcd8", RO, 1.5) + t(326, 242, sub("α T", "m") + '<tspan dy="-4"> L</tspan>', fill=RO, font_weight=700)
+    s += t(16, 284, "El gradiente la curva:", font_weight=700, font_size=14); top, bot = [], []
+    for k in range(25): r = k / 24; x = 70 + 220 * r; v = 26 * 4 * r * (1 - r); top.append(f"{x:.1f},{324-v:.1f}"); bot.append(f"{x:.1f},{344-v:.1f}")
+    s += p("M70,334 H290", c=GR, g=1.3, m='stroke-dasharray="5 4"') + p("M" + " L".join(top) + " L" + " L".join(bot[::-1]) + " z", CL, AZ, 1.6) + t(326, 324, "curvatura", fill=RO, font_weight=700, font_size=14) + t(326, 343, sub("α T", "g"), fill=RO, font_weight=700)
+    svg("t4/fig-4-3-temperatura.svg", 460, 360, s, "Una temperatura lineal en el canto es la suma de una media, que alarga la barra, y de un gradiente, que la curva hacia la cara caliente")
+
+def fig45():
+    N = punto5(110, 296, 40); s = suelo(*N[1]) + "".join(linea(N[i], N[j]) for i, j, _ in BARRAS5) + "".join(nudo(*N[n], 5) for n in (2, 3, 5)) + reparto(N[2][0] + 6, N[5][0] - 6, N[2][1] - 3, 22, 6)
+    s += num_nudo(84, 296, 1) + num_nudo(88, 178, 2) + num_nudo(292, 58, 3) + num_nudo(298, 296, 4) + num_nudo(293, 184, 5)
+    s += t(182, 100, "H3: +30 °C", "end", fill=OC, font_weight=700) + t(190, 198, "H1: 20 kN/m", "middle", fill=RO, font_weight=700) + suelo(270, 330) + p("M270,296 V328", c=GR, g=1.3, m='stroke-dasharray="4 3"') + fl(286, 300, 286, 330, OC, 2.2) + t(296, 324, "H2: 10 mm", fill=OC, font_weight=700)
+    for k, x in enumerate(("Todas las barras:", "A = 80 cm²", "I = 6000 cm⁴", "E = 210 GPa", "α = 1,2·10⁻⁵ °C⁻¹")): s += t(326, 92 + 23 * k, x, font_size=14, font_weight=700 if k == 0 else 400)
+    svg("t4/fig-4-5-ejemplo.svg", 460, 350, s, "Pórtico con tres hipótesis: carga repartida en la viga 2-5, descenso de 10 milímetros del apoyo 4 y calentamiento de 30 grados en la barra 2-3")
+
+ACC = {"H1": dict(F={}, ini={"c": (0, -20 * 16 / 12, 20 * 16 / 12, -40)}), "H2": dict(F={}, imp={(4, 1): -0.01}), "H3": dict(F={}, ini={"b": (-1.68e6 * 1.2e-5 * 30, 0, 0, 0)})}
+# En c (de 5 a 2) el eje y′ apunta hacia abajo: con la carga hacia +y′, P′y = −qL/2, M_I = −qL²/12 y M_J = +qL²/12
+def fig46():
+    s = ""; e = 25
+    for k, (h, tit) in enumerate((("H1", "H1 · carga"), ("H2", "H2 · asiento"), ("H3", "H3 · calor"))):
+        X, u, res = resuelve5(**ACC[h]); x0 = 28 + 152 * k; P = lambda x, y: (x0 + e * x, 196 - e * y); s += t(x0 + 50, 18, tit, "middle", font_weight=700, font_size=14); mx = max(max(abs(b["MI"]), abs(b["MJ"])) for b in res.values()); f = 17 / mx; rot_ = ""
+        for n, b in res.items():
+            (xi, yi), (xj, yj) = P(*X[b["i"]]), P(*X[b["j"]]); q = 20 if (h, n) == ("H1", "c") else 0; L = b["L"]
+            m = [b["MI"] + (b["MJ"] - b["MI"]) * r - q * L * L / 2 * r * (1 - r) for r in [i / 40 for i in range(41)]]; pt = [(xi + (xj - xi) * i / 40 + b["s"] * v * f, yi + (yj - yi) * i / 40 + b["c"] * v * f) for i, v in enumerate(m)]
+            s += p(f"M{xi:.1f},{yi:.1f} L" + " L".join(f"{a:.1f},{c:.1f}" for a, c in pt) + f" L{xj:.1f},{yj:.1f} z", CL, AZ, 1.1) + linea((xi, yi), (xj, yj), c=TI, g=2.2)
+        s += "".join(nudo(*P(*X[n]), 3.4, TI) for n in (2, 3, 5)) + suelo(*P(0, 0), 24) + suelo(*P(4, 0), 24)
+        c = res["c"]; mc = max((c["MI"], c["MJ"]), key=abs); es = lambda v: f"{abs(v):.1f}".replace(".", ",")
+        s += t(x0 + 50, 232, "base 1: " + es(res["a"]["MI"]), "middle", font_size=13.5, fill=AZ, font_weight=600) + t(x0 + 50, 251, "base 4: " + es(res["e"]["MJ"]), "middle", font_size=13.5, fill=AZ, font_weight=600) + t(x0 + 50, 270, "viga: " + es(mc), "middle", font_size=13.5, fill=AZ, font_weight=600)
+    svg("t4/fig-4-6-resultados.svg", 460, 284, s, "Momentos flectores del pórtico en cada una de las tres hipótesis, dibujados en el lado traccionado")
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35): f()
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig21, fig22, fig23, fig24, fig25, fig26, fig31, fig32, fig33, fig34, fig35, fig41, fig42, fig43, fig44, fig45, fig46): f()
     print("Figuras dibujadas")

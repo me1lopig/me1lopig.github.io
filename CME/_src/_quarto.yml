@@ -7,6 +7,7 @@ project:
     - tema1.qmd
     - tema2.qmd
     - tema3.qmd
+    - tema4.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
@@ -39,6 +40,8 @@ website:
             text: "2 · Coordenadas y matrices elementales"
           - href: tema3.qmd
             text: "3 · El método directo de la rigidez"
+          - href: tema4.qmd
+            text: "4 · Cargas y apoyos particulares"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
@@ -56,6 +59,7 @@ website:
           - tema1.qmd
           - tema2.qmd
           - tema3.qmd
+          - tema4.qmd
       - bibliografia.qmd
   page-footer:
     left: "© German · Cálculo Matricial de Estructuras"

@@ -1,0 +1,4 @@
+Giros (mrad): θ2 = 3.361   θ3 = -1.681
+Barra 1-2: V_I = 67.06  M_I = 74.12  V_J = 52.94  M_J = -31.76
+Barra 2-3: V_I = 7.94  M_I = 31.76  V_J = -7.94  M_J = 0.00
+Reacciones: R1 = 67.06 kN  M1 = 74.12 kN·m  R2 = 60.88 kN  R3 = -7.94 kN
