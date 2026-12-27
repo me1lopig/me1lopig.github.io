@@ -250,3 +250,8 @@ main ol > li { margin-bottom: .45rem; }
   @media (min-width: 577px) { .rejilla-controles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem 2rem; } .campo:not(.campo-tabla) { flex: 0 0 100%; } }
   @media (max-width: 575px) { .tabla-datos { th, td { padding: .1rem .08rem; } thead th { font-size: .72rem; } input[type="text"] { width: 2.62rem; padding: .2rem .15rem; font-size: .8rem; } .quitar { padding: .15rem .2rem; } } }
 }
+/* Tema 8: tabla de cuatro columnas de texto que tiene que caber en el móvil */
+@media (max-width: 576px) { main .comparativa table.caption-top { font-size: .78rem; table-layout: fixed; width: 100%;
+  td:nth-child(n), th { white-space: normal; min-width: 0; padding: .35rem .25rem; overflow-wrap: anywhere; } code { font-size: .92em; } } }
+/* Órdenes y rutas largas dentro del texto: se parten en lugar de salirse de la pantalla */
+main :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
