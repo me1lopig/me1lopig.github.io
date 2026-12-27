@@ -6,6 +6,8 @@ description: "Autor, licencia de los apuntes y del código, y forma de citarlos.
 
 **Autor:** Germán López Pineda.
 
+Los apuntes parten de las transparencias del autor. Los textos, las figuras, los interactivos y el código se han elaborado con ayuda de Claude, una inteligencia artificial de Anthropic.
+
 ## Qué puedes hacer
 
 | Parte | Licencia | En pocas palabras |
