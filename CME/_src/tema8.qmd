@@ -118,7 +118,7 @@ def z(x, n=2):                              # texto con n decimales, sin −0,00
 ## Dos cosas que hay que saber de `beam2s`
 
 - **El cortante sale con el signo contrario** al de estos apuntes. El axil y el flector coinciden.
-- **El número de puntos importa.** En las versiones 3.6.15 y 3.6.16, `beam2s` se detiene con un error (*cannot reshape array*) para algunas combinaciones de longitud y puntos, como 6 m y 41 puntos. Es un problema de redondeo. Con 33 y con 65 puntos no ha fallado con ninguna de las longitudes probadas.
+- **El número de puntos importa si se instala con `pip install calfem-python`.** En las versiones 3.6.15 y 3.6.16, `beam2s` se detiene con un error (*cannot reshape array*) para algunas combinaciones de longitud y puntos, como 6 m y 41 puntos. Con 33 y con 65 puntos no ha fallado con ninguna de las longitudes probadas. El [repositorio enlazado arriba](https://github.com/me1lopig/calfem-python_ITQ) ya lo tiene corregido, y se instala con `pip install git+https://github.com/me1lopig/calfem-python_ITQ`.
 :::
 
 ::: {.callout-note collapse="true"}

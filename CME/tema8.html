@@ -775,7 +775,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>El cortante sale con el signo contrario</strong> al de estos apuntes. El axil y el flector coinciden.</li>
-<li><strong>El número de puntos importa.</strong> En las versiones 3.6.15 y 3.6.16, <code>beam2s</code> se detiene con un error (<em>cannot reshape array</em>) para algunas combinaciones de longitud y puntos, como 6 m y 41 puntos. Es un problema de redondeo. Con 33 y con 65 puntos no ha fallado con ninguna de las longitudes probadas.</li>
+<li><strong>El número de puntos importa si se instala con <code>pip install calfem-python</code>.</strong> En las versiones 3.6.15 y 3.6.16, <code>beam2s</code> se detiene con un error (<em>cannot reshape array</em>) para algunas combinaciones de longitud y puntos, como 6 m y 41 puntos. Con 33 y con 65 puntos no ha fallado con ninguna de las longitudes probadas. El <a href="https://github.com/me1lopig/calfem-python_ITQ">repositorio enlazado arriba</a> ya lo tiene corregido, y se instala con <code>pip install git+https://github.com/me1lopig/calfem-python_ITQ</code>.</li>
 </ul>
 </div>
 </div>
@@ -863,7 +863,7 @@ EI \begin{bmatrix} \frac46 + \frac45 &amp; \frac25\\[1mm] \frac25 &amp; \frac45 
 M_1 = 72 + \frac{2EI}{6}\,\theta_2 = 72 + 9{,}47 = 81{,}47\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> Este es el esquema que se repite en todo el tema: ensamblar, resolver y volver a las barras.</p>
-<div id="e2d7ccc4" class="cell" data-execution_count="2">
+<div id="86dd4258" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">84.5e-4</span>, <span class="fl">23130e-8</span>]             <span class="co"># IPE 400, en kPa, m² y m⁴</span></span>
@@ -901,7 +901,7 @@ Flectores:  en 2, -53.05   en 3, -78.00 kN·m
 Suma: 327.00 kN   Cargas: 327.00 kN</code></pre>
 </div>
 </div>
-<div id="42e1e78e" class="cell" data-execution_count="3">
+<div id="a4e31de1" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -945,7 +945,7 @@ Suma: 327.00 kN   Cargas: 327.00 kN</code></pre>
 \theta_3 = \frac{3\delta}{0{,}875}\left(\frac{1}{6^2} - \frac{1}{8^2}\right) = 0{,}417\ \text{mrad} \qquad M_3 = \frac{3EI}{8}\,\theta_3 + \frac{3EI\,\delta}{8^2} = 44{,}3\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> La carga puntual se resuelve con un nudo en su punto de aplicación. El asiento se escribe en el último argumento de <code>solveq</code>.</p>
-<div id="e60b2bb0" class="cell" data-execution_count="4">
+<div id="4b9eddbe" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">98.8e-4</span>, <span class="fl">33740e-8</span>]             <span class="co"># IPE 450</span></span>
@@ -978,7 +978,7 @@ Asiento       5.54   -12.92     7.38         22.14    44.28
 Las dos      33.35   100.52    36.13        133.39   -53.22</code></pre>
 </div>
 </div>
-<div id="0476d4c8" class="cell" data-execution_count="5">
+<div id="7c56a43e" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">5.4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1017,7 +1017,7 @@ Las dos      33.35   100.52    36.13        133.39   -53.22</code></pre>
 M_1 = 45\cdot 4 + \frac{15\cdot 4^2}{2} = 300\ \text{kN}\cdot\text{m} \qquad\qquad \delta_2 = \frac{45\cdot 4^3}{3EI} + \frac{15\cdot 4^4}{8EI} = 42{,}1\ \text{mm}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> En la rótula las dos barras comparten <span class="math inline">\(u\)</span> y <span class="math inline">\(v\)</span>, pero <strong>no el giro</strong>. No hace falta una matriz especial. Basta con añadir un movimiento, el 10, y dárselo a la segunda barra. El Tema 5 llega al mismo sitio condensando ese giro.</p>
-<div id="3eaa344a" class="cell" data-execution_count="6">
+<div id="98d8ea25" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">72.7e-4</span>, <span class="fl">16270e-8</span>]             <span class="co"># IPE 360</span></span>
@@ -1053,7 +1053,7 @@ Flector en la rótula: 0.00 kN·m
 Flector máximo en la barra 2: 67.50 kN·m</code></pre>
 </div>
 </div>
-<div id="c1a68d9a" class="cell" data-execution_count="7">
+<div id="f2d769ef" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.7</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1132,7 +1132,7 @@ Flector máximo en la barra 2: 67.50 kN·m</code></pre>
 X = -\frac{EA\,\alpha\,T\,L_5}{\sum n^2 L} = -\frac{120{,}96\cdot 5}{16{,}2} = -37{,}33\ \text{kN}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> En una celosía cada nudo tiene dos movimientos y la barra es <code>bar2e</code>. La temperatura entra como dos fuerzas opuestas en los extremos de la barra, y después se resta del axil.</p>
-<div id="586f33f6" class="cell" data-execution_count="8">
+<div id="25c705ba" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>E, A <span class="op">=</span> <span class="fl">210e6</span>, <span class="fl">12e-4</span></span>
@@ -1171,7 +1171,7 @@ Descenso del nudo 3 con la carga: 1.778 mm
 Descenso del nudo 3 con el calor: 2.133 mm</code></pre>
 </div>
 </div>
-<div id="74a19d43" class="cell" data-execution_count="9">
+<div id="5e2aad1f" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">2.9</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1230,7 +1230,7 @@ Descenso del nudo 3 con el calor: 2.133 mm</code></pre>
 M_{base} = \frac{6EI_p}{h^2}\,u + \frac{2EI_p}{h}\,\theta = 33{,}2\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> Las barras no llevan carga, y <code>beam2e</code> devuelve solo la matriz. Las fuerzas se escriben directamente en <code>f</code>.</p>
-<div id="826bec2d" class="cell" data-execution_count="10">
+<div id="8fb1e217" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">78.1e-4</span>, <span class="fl">5696e-8</span>]           <span class="co"># HEB 200</span></span>
@@ -1266,7 +1266,7 @@ Base   Rx (kN)  Ry (kN)  M (kN·m)
 Flector en la viga: 26.81 y -26.68 kN·m</code></pre>
 </div>
 </div>
-<div id="a07b4b38" class="cell" data-execution_count="11">
+<div id="91f7d57a" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.1</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1310,7 +1310,7 @@ M_2 = \frac{3EI_p}{h}\,|\theta_2| = 43{,}8\ \text{kN}\cdot\text{m} \qquad\qquad 
 \]</span></p>
 <p>Con el viento, las reacciones verticales salen por equilibrio: <span class="math inline">\(\pm 4\cdot 5\cdot 2{,}5/8 = \pm 6{,}25\)</span> kN.</p>
 <p><strong>Con CALFEM.</strong> <code>a_locales</code> pasa cada carga a los ejes de su barra. En el pilar, el eje local <span class="math inline">\(x'\)</span> sube y el <span class="math inline">\(y'\)</span> apunta a la izquierda, así que un viento hacia la derecha es negativo.</p>
-<div id="9848e724" class="cell" data-execution_count="12">
+<div id="b8656341" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">91.0e-4</span>, <span class="fl">8091e-8</span>]           <span class="co"># HEB 220</span></span>
@@ -1347,7 +1347,7 @@ Las dos      -5.57    65.75   -14.43    78.25   -22.17   -72.17    18.81
 Flector máximo en la viga, con las dos: 97.90 kN·m</code></pre>
 </div>
 </div>
-<div id="d7a60a19" class="cell" data-execution_count="13">
+<div id="779b95fc" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="fl">7.6</span>, <span class="fl">2.7</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1397,7 +1397,7 @@ R_3 = \frac{40\cdot 2 + 20\cdot 5{,}25}{6{,}5} = 28{,}5\ \text{kN} \qquad\qquad 
 M_2 = -20 + \frac{3EI}{5}\,\theta_2 = -15{,}4\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong></p>
-<div id="6ce03508" class="cell" data-execution_count="14">
+<div id="0a4b7a68" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>ep <span class="op">=</span> [<span class="fl">30e6</span>, <span class="fl">0.18</span>, <span class="dv">1</span><span class="op">*</span><span class="fl">0.18</span><span class="op">**</span><span class="dv">3</span><span class="op">/</span><span class="dv">12</span>]             <span class="co"># losa de 1 m × 0,18 m</span></span>
@@ -1441,7 +1441,7 @@ Apoyo fijo en 3
   Descenso del nudo 2: 0.13 mm</code></pre>
 </div>
 </div>
-<div id="e07f4add" class="cell" data-execution_count="15">
+<div id="b98da5be" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.4</span>, <span class="fl">2.7</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1495,7 +1495,7 @@ M_{base} = 15{,}96 - \frac{2EI_p}{h}\,\theta_2 = 11{,}0\ \text{kN}\cdot\text{m}
 \theta_2 = \frac{37{,}8}{k} = 0{,}999\ \text{mrad} \qquad M_{viga} = 37{,}8 - \frac{2EI_v}{L}\,\theta_2 = 23{,}6\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> <code>carga_termica</code> añade las fuerzas equivalentes, y <code>esfuerzos</code> recibe la temperatura para corregir el axil y el flector de la viga.</p>
-<div id="8f9eb030" class="cell" data-execution_count="16">
+<div id="28d786be" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">106e-4</span>, <span class="fl">11260e-8</span>]           <span class="co"># HEB 240</span></span>
@@ -1530,7 +1530,7 @@ Las dos               -0.78    17.61     4.60   1.81       3.56
 Media, bases art.      0.00    -3.54    -0.89   1.80       0.62</code></pre>
 </div>
 </div>
-<div id="690d8d3f" class="cell" data-execution_count="17">
+<div id="5e32d8e1" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.4</span>, <span class="fl">4.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1574,7 +1574,7 @@ Media, bases art.      0.00    -3.54    -0.89   1.80       0.62</code></pre>
 M = \frac{EI_p}{h}\,|\theta| = 5{,}33\ \text{kN}\cdot\text{m}\ \text{, constante en los pilares}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> No hay ninguna carga: <code>f</code> es un vector de ceros, y toda la acción está en los valores impuestos. La matriz se ensambla una sola vez.</p>
-<div id="a2da06b2" class="cell" data-execution_count="18">
+<div id="2ca85074" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">78.1e-4</span>, <span class="fl">5696e-8</span>]           <span class="co"># HEB 200</span></span>
@@ -1617,7 +1617,7 @@ Rigidez del apoyo 4 (kN, m):
  [-1574.3  -444.3  6416.9]]</code></pre>
 </div>
 </div>
-<div id="c0c7b0cc" class="cell" data-execution_count="19">
+<div id="b2d95450" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="fl">7.6</span>, <span class="fl">4.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1664,7 +1664,7 @@ Rigidez del apoyo 4 (kN, m):
 <p><span class="math inline">\(\mathbf G\)</span> es la matriz unidad, salvo el bloque del nudo 4, que lleva los cosenos y senos de 20°. Después se impide el movimiento 11, que ahora es perpendicular al plano.</p>
 <p>La reacción <span class="math inline">\(R\)</span> es perpendicular al plano, así que sus componentes son <span class="math inline">\(-R\,\text{sen}\,20°\)</span> y <span class="math inline">\(R\cos 20°\)</span>. Eso basta para <strong>comprobar</strong> el resultado por equilibrio.</p>
 <p><strong>Con CALFEM.</strong> <code>solveq</code> resuelve el sistema girado sin ningún cambio. La segunda parte lo comprueba de otra manera: en lugar del apoyo, una <strong>biela</strong> muy rígida, perpendicular al plano.</p>
-<div id="8f001a40" class="cell" data-execution_count="20">
+<div id="f2650c06" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">106e-4</span>, <span class="fl">11260e-8</span>]           <span class="co"># HEB 240</span></span>
@@ -1714,7 +1714,7 @@ Flector en la viga: -23.46, 37.28 y -66.86 kN·m
 Con una biela: -8.971 mm y 65.16 kN</code></pre>
 </div>
 </div>
-<div id="a11a0beb" class="cell" data-execution_count="21">
+<div id="1845d65a" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">3.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
@@ -1763,7 +1763,7 @@ Con una biela: -8.971 mm y 65.16 kN</code></pre>
 M_{centro} = 130\cdot\frac{5^2}{2} - 350\cdot 4{,}5 = 50\ \text{kN}\cdot\text{m} \qquad\qquad M_{vano} = -296\ \text{kN}\cdot\text{m}
 \]</span></p>
 <p><strong>Con CALFEM.</strong> <code>beam2we</code> es la barra con el terreno incluido en su matriz. A diferencia de las demás de este tema, <strong>no es exacta</strong>: supone que la deformada es un polinomio de tercer grado, y hay que dividir la viga hasta que el resultado se estabilice.</p>
-<div id="78d32223" class="cell" data-execution_count="22">
+<div id="23138dd6" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>b, h <span class="op">=</span> <span class="fl">1.2</span>, <span class="fl">0.6</span>                             <span class="co"># sección de la viga (m)</span></span>
@@ -1808,7 +1808,7 @@ Presión: de 94.8 a 147.0 kPa   Media: 108.3 kPa
 Resultante: 1300.0 kN   Cargas: 1300 kN</code></pre>
 </div>
 </div>
-<div id="af7d1bcb" class="cell" data-execution_count="23">
+<div id="6021a932" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.0</span>), layout<span class="op">=</span><span class="st">"constrained"</span>, sharex<span class="op">=</span><span class="va">True</span>)</span>
@@ -1902,7 +1902,7 @@ Resultante: 1300.0 kN   Cargas: 1300 kN</code></pre>
 </table>
 <p>En un proyecto hay más: el viento en el otro sentido y todas las acciones a la vez, entre otras.</p>
 <p><strong>Con CALFEM.</strong> Una matriz, cuatro vectores de cargas y cuatro sumas.</p>
-<div id="701cc378" class="cell" data-execution_count="24">
+<div id="3df219f2" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>pilar <span class="op">=</span> [<span class="fl">210e6</span>, <span class="fl">106e-4</span>, <span class="fl">11260e-8</span>]           <span class="co"># HEB 240</span></span>
@@ -1958,7 +1958,7 @@ C3: 0,8 G + 1,5 V            -79.7      40.5       53.7        -121.6     9.07
 C4: 1,35 G + 1,05 Q + 1,5 T -112.8      96.6       93.7        -253.8     1.26</code></pre>
 </div>
 </div>
-<div id="75e543b5" class="cell" data-execution_count="25">
+<div id="64e089c2" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Código del dibujo</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>Mmax, Mmin <span class="op">=</span> (g([c[<span class="st">"M"</span>] <span class="cf">for</span> c <span class="kw">in</span> C.values()], axis<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> g <span class="kw">in</span> (np.<span class="bu">max</span>, np.<span class="bu">min</span>))</span>
@@ -2002,7 +2002,7 @@ C4: 1,35 G + 1,05 Q + 1,5 T -112.8      96.6       93.7        -253.8     1.26</
 <li><strong>Con otro programa.</strong> El del Tema 7, escrito aparte y en otro lenguaje, da lo mismo en los doce problemas. En el 11, con 201 muelles en lugar de <code>beam2we</code>.</li>
 <li><strong>Con resultados publicados</strong> por otros autores. El mismo código, con los datos de cada uno, los reproduce:</li>
 </ol>
-<div id="2dc27789" class="cell" data-execution_count="26">
+<div id="192565cd" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Código del contraste</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cme_calfem <span class="im">import</span> <span class="op">*</span></span>
