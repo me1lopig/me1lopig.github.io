@@ -12,6 +12,7 @@ Esta carpeta contiene las **fuentes** de la web, hechas con [Quarto](https://qua
 | `estilos.scss` | Estilos propios (colores, tarjetas, cajas de interactivos) |
 | `estilos-oscuro.scss` | Colores del modo oscuro (se aplica encima de `estilos.scss`) |
 | `index.qmd` | Portada con los siete temas |
+| `licencia.qmd`, `LICENSE.txt` | Licencia (apuntes CC BY-SA 4.0, código MIT) y cómo citar |
 | `tema1.qmd` | Tema 1 completo: teoría, interactivos (OJS), código Python ejecutado y cuestionarios |
 | `ojs/erm.js` | Funciones JavaScript de los interactivos y de los ejercicios con datos aleatorios (autovalores por Jacobi, componentes intrínsecas, generadores…) |
 | `julia/*.jl` | Scripts de Julia que se muestran en la pestaña «Julia» |

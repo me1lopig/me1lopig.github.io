@@ -13,8 +13,8 @@ cd "$SRC"
 node --test tests/*.test.mjs
 quarto render
 
-# Borra en CME/ solo lo que genera Quarto (nunca toca _src/) y copia la versión nueva
-find "$DESTINO" -mindepth 1 -maxdepth 1 ! -name "_src" -exec rm -rf {} +
+# Borra en CME/ solo lo que genera Quarto (nunca toca _src/ ni README.md) y copia la versión nueva
+find "$DESTINO" -mindepth 1 -maxdepth 1 ! -name "_src" ! -name "README.md" -exec rm -rf {} +
 cp -r "$SRC/.site/." "$DESTINO/"
 # Quarto genera un sitemap y un robots.txt propios; la web principal ya tiene los suyos
 rm -f "$DESTINO/sitemap.xml" "$DESTINO/robots.txt"

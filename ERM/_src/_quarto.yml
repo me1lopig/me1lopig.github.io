@@ -12,7 +12,9 @@ project:
     - tema5.qmd
     - tema6.qmd
     - tema7.qmd
+    - licencia.qmd
   resources:
+    - LICENSE.txt
     - figuras/*
     - ojs/*
     - julia/*.jl
@@ -51,6 +53,8 @@ website:
             text: "6 · Teoremas energéticos"
           - href: tema7.qmd
             text: "7 · Criterios de agotamiento"
+      - href: licencia.qmd
+        text: Licencia
     right:
       - icon: github
         href: https://github.com/me1lopig/me1lopig.github.io/tree/main/ERM
@@ -68,12 +72,14 @@ website:
           - tema5.qmd
           - tema6.qmd
           - tema7.qmd
+      - licencia.qmd
   page-footer:
-    left: "© Germán López Pineda · Elasticidad y Resistencia de Materiales"
+    left: "© 2026 Germán López Pineda · [Licencia y cómo citar](licencia.qmd)"
     right: "Hecho con [Quarto](https://quarto.org)"
 
 format:
   html:
+    author-meta: "Germán López Pineda"
     theme:
       light: [cosmo, estilos.scss]
       dark: [darkly, estilos.scss, estilos-oscuro.scss]

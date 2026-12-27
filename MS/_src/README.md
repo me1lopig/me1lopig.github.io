@@ -8,6 +8,7 @@ Fuentes de la web, hechas con [Quarto](https://quarto.org). La web renderizada v
 |---|---|
 | `_quarto.yml` | Configuración del sitio: menú, barra lateral, tema |
 | `index.qmd`, `bibliografia.qmd` | Portada y fuentes usadas |
+| `licencia.qmd`, `LICENSE.txt` | Licencia (apuntes CC BY-SA 4.0, código MIT) y cómo citar |
 | `temaN.qmd` | Un tema completo: teoría, interactivos (OJS), código, cuestionario, ejercicios y test |
 | `ojs/suelos.js` | Motor de cálculo y generadores de ejercicios, con pruebas en `tests/` |
 | `ojs/dibujos.js` | Dibujos SVG de los interactivos |

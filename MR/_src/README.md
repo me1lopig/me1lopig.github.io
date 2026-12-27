@@ -8,6 +8,7 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MS](../../M
 |---|---|
 | `_quarto.yml` | Menú, barra lateral y tema. **Cada tema nuevo se añade aquí en tres sitios**: `render`, `navbar` y `sidebar` |
 | `index.qmd`, `bibliografia.qmd`, `temaN.qmd` | Portada, fuentes y temas |
+| `licencia.qmd`, `LICENSE.txt` | Licencia (apuntes CC BY-SA 4.0, código MIT) y cómo citar |
 | `estilos.scss`, `estilos-oscuro.scss` | Los de MS más un bloque final, «Ajustes propios de MR» |
 | `ojs/rocas.js` | Motor de cálculo del tema 1 y formato de números, con pruebas en `tests/` |
 | `ojs/discontinuidades.js` | Motor del tema 2: orientación, espaciado y tamaño de bloque |
