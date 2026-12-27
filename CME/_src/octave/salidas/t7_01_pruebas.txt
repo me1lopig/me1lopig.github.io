@@ -1,0 +1,9 @@
+Caso                        programa   apuntes   equilibrio
+T3 Mensula, v3 (mm)           -3.000     -3.00   si
+T3 Portico, u2 (mm)            3.787      3.79   si
+T3 Portico, M4 (kN*m)         25.751     25.75   si
+T4 Viga, M1 (kN*m)            74.118     74.12   si
+T4 Portico, M4 (kN*m)         14.842     14.84   si
+T4 Rotula, qL2/8 (kN*m)       90.000     90.00   si
+T5 Muelle, M4 (kN*m)          13.450     13.45   si
+T6 Pilar y viga, R3 (kN)       7.788      7.79   si

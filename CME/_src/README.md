@@ -15,9 +15,11 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MR](../../M
 | `ojs/cargas.js` | Fuerzas de empotramiento, movimientos de los apoyos, temperatura y leyes de esfuerzos (tema 4) |
 | `ojs/tecnicas.js` | Apoyos inclinados y elásticos, condensación, rótulas, subestructuras y ligaduras (tema 5) |
 | `ojs/indirectos.js` | Matrices estática y cinemática, y métodos indirectos de la rigidez y de la flexibilidad (tema 6) |
-| `ojs/dibujos.js`, `ojs/dibujos2.js`… `ojs/dibujos5.js` | Gráficos SVG de los interactivos de cada tema |
-| `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables (iguales que en MR) |
+| `ojs/programa.js` | El programa del tema 7 en JavaScript: calculadora, errores del interactivo 1 y coste de la solución |
+| `ojs/dibujos.js`, `ojs/dibujos2.js`… `ojs/dibujos7.js` | Gráficos SVG de los interactivos de cada tema |
+| `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables. Como en MR, más la opción `ejemplos` de los paneles, que usa la calculadora |
 | `julia/*.jl`, `octave/*.m` y sus `salidas/` | Scripts y su salida real. Los `.m` sirven para MATLAB y Octave |
+| `python/cme.py`, `julia/programa/`, `octave/programa/` | El programa del tema 7 en los tres lenguajes. `tema7.qmd` contiene el código de `cme.py` por partes: si cambia uno, hay que cambiar el otro (lo comprueba `tests/programa.test.mjs`) |
 | `figuras/generar_figuras.py` | Dibuja las figuras. Lienzo de 460 de ancho y letra de 15, para que se lean en el móvil |
 | `CORRECCIONES.md` | Cambios respecto a las diapositivas (ninguna página lo enlaza) |
 
@@ -38,8 +40,8 @@ python3 generar.py --comprobar && python3 -m pytest -q tests
 3. El método directo de la rigidez (hecho).
 4. Problemas particulares de carga y apoyo (hecho).
 5. Técnicas complementarias (hecho).
-6. Métodos matriciales indirectos.
-7. Programación del método (no está en las diapositivas).
+6. Métodos matriciales indirectos (hecho).
+7. Programación del método, que no está en las diapositivas (hecho).
 
 ## Convenciones
 

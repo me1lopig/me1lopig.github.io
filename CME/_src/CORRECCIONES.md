@@ -97,3 +97,7 @@ Se han añadido la relación con el módulo de balasto, la matriz de la barra co
 La primera columna de la matriz de la página 5 y las matrices elementales de la parte I son correctas y se han comprobado.
 
 Se han añadido la comprobación αᵀb = I, el pilar y la viga resueltos por los dos métodos, el asiento de un vínculo, la comparación entre hiperestáticas y su número de condición, la matriz cinemática de una barra con alargamiento y el pórtico de cinco nudos resuelto por los dos métodos.
+
+## Tema 7 · Programación del método
+
+No está en las diapositivas, y todo su contenido es nuevo. El programa se ha comprobado con ocho casos de los temas 3 a 6.

@@ -1,0 +1,770 @@
+---
+title: "Tema 7. Programación del método"
+subtitle: "Cálculo Matricial de Estructuras"
+description: "Un programa corto para calcular celosías y pórticos planos, en Python, Julia y MATLAB/Octave, cómo comprobarlo y una calculadora en la propia página."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {calcula, comprueba, curva, desdePanel, errorDatos, EJEMPLOS, FALLOS, PRUEBAS, revisa, coste, ejercicioFilas, ejercicioRevisar, ejercicioInclinada} from "./ojs/programa.js"
+import {fmt, tx} from "./ojs/barras.js"
+import {AZ, OC} from "./ojs/dibujos.js"
+import {svgCurvas} from "./ojs/dibujos2.js"
+import {svgEstructura} from "./ojs/dibujos7.js"
+import {panel, rango, numero, opcion, lista, casilla, tabla} from "./ojs/controles.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A escribir un **programa propio** que calcula celosías y pórticos planos con todo lo visto en los temas anteriores, y sobre todo a **comprobar que funciona**. Si solo quieres usarlo, la [calculadora](#calculadora) del apartado 7.8 hace lo mismo sin instalar nada.
+:::
+
+## 7.1 El plan
+
+Todos los programas de cálculo de barras, también los comerciales, siguen el orden de la figura 7.1. Cambian la cantidad de tipos de barra, la forma de introducir los datos y la manera de resolver el sistema.
+
+![Figura 7.1. Los pasos del programa, con el apartado en el que se escribe cada uno.](figuras/t7/fig-7-1-programa.svg){.figura-original fig-alt="Datos, cálculo de cada barra, ensamblaje, apoyos y solución, vuelta a las barras y comprobación." fig-align="center" width="520px"}
+
+El programa de este tema admite:
+
+- barras rígidas, articuladas en un extremo o en los dos;
+- cargas en los nudos y cargas repartidas en las barras;
+- temperatura uniforme y gradiente;
+- apoyos fijos, con asiento y elásticos.
+
+Ocupa poco más de cien líneas. Aquí se explica en **Python**, por partes. Las versiones en **Julia** y **MATLAB/Octave** hacen lo mismo con las mismas tablas, y están completas en el apartado 7.10.
+
+## 7.2 Los datos
+
+Antes de escribir una fórmula hay que decidir **cómo se describe la estructura**. Lo más sencillo son tablas en las que cada fila es una cosa:
+
+| Tabla | Cada fila | Obligatoria |
+|---|---|:-:|
+| `nudos` | $x$, $y$ | Sí |
+| `barras` | nudo I, nudo J, $EA$, $EI$, rótula en I, rótula en J | Sí |
+| `apoyos` | nudo, y un 1 en cada movimiento impedido: $u$, $v$, $\theta$ | Sí |
+| `cargas` | nudo, $F_x$, $F_y$, $M$ | |
+| `repartidas` | barra, $q_x$, $q_y$, en ejes globales y por metro de barra | |
+| `termicas` | barra, $T_m$, $T_g$ | |
+| `asientos` | nudo, $\Delta x$, $\Delta y$, $\Delta\theta$ | |
+| `muelles` | nudo, $k_x$, $k_y$, $k_\theta$ | |
+
+Los nudos y las barras se numeran desde 1, en el orden en que aparecen. Las unidades son **kN, m, radianes y °C** en todas las tablas, y los resultados salen en las mismas.
+
+::: {.callout-important appearance="simple"}
+## Las unidades, siempre las mismas
+
+El programa no sabe en qué unidades están los datos. Si se mezclan, no avisa: da un resultado, y está mal. Conviene convertirlo todo **al escribir los datos** y no tocar las unidades en ningún otro sitio. Con kN y m, el módulo del acero es $210\cdot 10^6$ kN/m².
+:::
+
+## 7.3 La matriz de cada barra
+
+Primero, la matriz en ejes locales (2.9) y el giro a los globales. Las dos son copias literales de las fórmulas del Tema 2:
+
+```{python}
+import numpy as np
+
+ALFA = 1.2e-5                                           # dilatación del acero, 1/°C
+
+def matriz_local(EA, EI, L):                            # (2.9)
+    n, a, b, r = EA/L, 12*EI/L**3, 6*EI/L**2, EI/L
+    return np.array([[ n,  0,   0, -n,  0,   0],
+                     [ 0,  a,   b,  0, -a,   b],
+                     [ 0,  b, 4*r,  0, -b, 2*r],
+                     [-n,  0,   0,  n,  0,   0],
+                     [ 0, -a,  -b,  0,  a,  -b],
+                     [ 0,  b, 2*r,  0, -b, 4*r]])
+
+def matriz_giro(c, s):                                  # de ejes locales a globales
+    return np.kron(np.eye(2), [[c, -s, 0], [s, c, 0], [0, 0, 1]])
+```
+
+No hace falta escribir una matriz para cada tipo de barra. Las **rótulas** se obtienen condensando el giro liberado, como en el Tema 5, y las fuerzas de empotramiento se condensan a la vez:
+
+```{python}
+def empotramiento(EA, EI, L, px, py, Tm, Tg):           # (4.1) y (4.8)
+    N, M = EA*ALFA*Tm, EI*ALFA*Tg
+    return np.array([-px*L/2 + N, -py*L/2, -py*L**2/12 - M,
+                     -px*L/2 - N, -py*L/2,  py*L**2/12 + M])
+
+def libera(K, P, r):                                    # rótula (5.9) y (5.11)
+    if K[r, r] > 0:
+        P = P - K[:, r]*P[r]/K[r, r]
+        K = K - np.outer(K[:, r], K[r])/K[r, r]
+    K[r], K[:, r], P[r] = 0, 0, 0                       # ceros exactos
+    return K, P
+```
+
+La línea de los ceros exactos no es un adorno. Si todas las barras que llegan a un nudo tienen rótula, su giro no tiene rigidez, y el programa lo reconoce porque el término de la diagonal es **exactamente** cero.
+
+## 7.4 Las cargas de las barras
+
+La función `empotramiento` da $\mathbf P'^*$ para una carga repartida y para la temperatura, con (4.1) y (4.8). Recibe la carga en ejes **locales**, y los datos están en globales. Se pasa de unos a otros con la traspuesta del giro:
+
+$$
+p_x' = q_x\cos\alpha + q_y\,\text{sen}\,\alpha \qquad\qquad p_y' = -q_x\,\text{sen}\,\alpha + q_y\cos\alpha \tag{7.1}
+$$
+
+Una carga puntual en mitad de una barra no está prevista. Se resuelve poniendo un nudo en ese punto.
+
+## 7.5 Ensamblaje y solución
+
+Es la función principal. Está dividida en los cuatro bloques de la figura 7.1:
+
+```{python}
+def calcula(nudos, barras, apoyos, cargas=(), repartidas=(), termicas=(),
+            asientos=(), muelles=()):
+    nudos = np.array(nudos, float)
+    n = 3*len(nudos)
+    gdl = lambda k: 3*(int(k) - 1) + np.arange(3)       # filas del nudo k (3.7)
+
+    # 1. Matriz y fuerzas de empotramiento de cada barra, y ensamblaje
+    K, F, B = np.zeros((n, n)), np.zeros(n), []
+    for m, (i, j, EA, EI, rI, rJ) in enumerate(barras, 1):
+        dx, dy = nudos[int(j) - 1] - nudos[int(i) - 1]
+        L = np.hypot(dx, dy)
+        c, s = dx/L, dy/L
+        q = sum((np.array(f[1:]) for f in repartidas if f[0] == m), np.zeros(2))
+        T = sum((np.array(f[1:]) for f in termicas if f[0] == m), np.zeros(2))
+        px, py = c*q[0] + s*q[1], -s*q[0] + c*q[1]      # carga en ejes locales
+        Kl, Pe = matriz_local(EA, EI, L), empotramiento(EA, EI, L, px, py, *T)
+        if rI: Kl, Pe = libera(Kl, Pe, 2)
+        if rJ: Kl, Pe = libera(Kl, Pe, 5)
+        G, g = matriz_giro(c, s), np.concatenate([gdl(i), gdl(j)])
+        K[np.ix_(g, g)] += G @ Kl @ G.T                 # (3.6)
+        F[g] -= G @ Pe                                  # (4.10)
+        B.append(dict(X=nudos[int(i) - 1], L=L, c=c, s=s, EA=EA, EI=EI, px=px, py=py,
+                      T=T, Kl=Kl, Pe=Pe, G=G, g=g))
+    for k, *f in cargas: F[gdl(k)] += f
+
+    # 2. Apoyos: fijos, con asiento y elásticos
+    u, fijo, Ks = np.zeros(n), np.zeros(n, bool), K.copy()
+    for k, *f in apoyos: fijo[gdl(k)] = np.array(f) == 1
+    for k, *d in asientos: u[gdl(k)] = d
+    for k, *r in muelles: Ks[gdl(k), gdl(k)] += r       # (5.5)
+    if np.any(u[~fijo]):
+        raise ValueError("Hay un asiento en un movimiento no impedido")
+
+    # 3. Solución. Los giros sin rigidez (nudos de celosía) no se resuelven
+    suelto = ~fijo & (np.diag(Ks) == 0)
+    if np.any(F[suelto]):
+        raise ValueError("Hay una carga en un movimiento sin rigidez")
+    l = np.flatnonzero(~fijo & ~suelto)
+    s = np.flatnonzero(fijo)
+    if len(l):
+        Kll = Ks[np.ix_(l, l)]
+        if np.linalg.cond(Kll) > 1e14:
+            raise ValueError("La estructura es un mecanismo")
+        u[l] = np.linalg.solve(Kll, F[l] - Ks[np.ix_(l, s)] @ u[s])      # (4.5)
+
+    # 4. Reacciones y fuerzas en los extremos de las barras
+    R = K @ u - F                                       # (4.12)
+    for b in B:
+        b["d"] = b["G"].T @ u[b["g"]]
+        b["P"] = b["Kl"] @ b["d"] + b["Pe"]             # (4.13)
+    tabla = lambda v: v.reshape(-1, 3)
+    return dict(nudos=nudos, u=tabla(u), R=tabla(R), F=tabla(F), B=B, K=K)
+```
+
+Hay cuatro decisiones que merece la pena entender:
+
+- **Ensamblar es sumar en unas filas.** El vector `g` guarda las seis filas de la estructura que corresponden a la barra. Con él, el ensamblaje son dos líneas, una para $\mathbf K$ y otra para $\mathbf F$.
+- **Celosías y pórticos con el mismo código.** Cada nudo tiene siempre tres movimientos. En una celosía los giros no tienen rigidez y se dejan fuera del sistema.
+- **La matriz no se invierte.** `solve` resuelve el sistema directamente. Calcular $\mathbf K^{-1}$ cuesta más y es menos preciso.
+- **Las reacciones salen de una resta.** Con la matriz sin los muelles, $\mathbf K\,\mathbf u - \mathbf F$ es la fuerza que falta en cada nudo para que haya equilibrio: las reacciones en los apoyos, también en los elásticos, y **cero en todos los demás**.
+
+## 7.6 Esfuerzos y movimientos a lo largo de la barra
+
+Con las fuerzas $\mathbf P'$ del extremo I y la carga repartida, los esfuerzos en cualquier punto salen por equilibrio, igual que en (4.14). Aquí $M_I$ es el momento que recibe el extremo de la barra, positivo en sentido antihorario:
+
+$$
+\begin{gathered} N(x) = -P'_{Ix} - p_x'x \qquad\qquad V(x) = P'_{Iy} + p_y'x\\[1mm] M(x) = -M_I + P'_{Iy}\,x + \frac{p_y'x^2}{2} \end{gathered} \tag{7.2}
+$$
+
+La deformada se obtiene integrando dos veces la curvatura, $v'' = M/EI - \alpha\,T_g$, sin constantes de integración. Lo que falta es una recta, que se ajusta para que la curva pase por los dos extremos, cuyos movimientos se conocen:
+
+$$
+v(x) = v_I + \frac{v_J - v_I - w(L)}{L}\,x + w(x) \qquad\qquad w(x) = \iint v''\,dx\,dx \tag{7.3}
+$$
+
+Así no se usan los giros de los nudos, y la fórmula vale también para las barras con rótulas.
+
+```{python}
+def leyes(b, x):
+    """Axil, cortante, flector y movimientos locales a la distancia x del extremo I"""
+    P, L, px, py, EI = b["P"], b["L"], b["px"], b["py"], b["EI"]
+    N = -P[0] - px*x
+    V = P[1] + py*x
+    M = -P[2] + P[1]*x + py*x**2/2
+    u = b["d"][0] - (P[0]*x + px*x**2/2)/b["EA"] + ALFA*b["T"][0]*x
+    def w(x):                                           # doble integral de la curvatura
+        wM = (-P[2]*x**2/2 + P[1]*x**3/6 + py*x**4/24)/EI if EI else 0
+        return wM - ALFA*b["T"][1]*x**2/2
+    v = b["d"][1] + (b["d"][4] - b["d"][1] - w(L))*x/L + w(x)            # (7.3)
+    return N, V, M, u, v
+```
+
+## 7.7 ¿Funciona? {#comprobar}
+
+Un programa que da números no es un programa que funciona. Los errores que lo hacen fallar se arreglan enseguida. Los peligrosos son los que dan un resultado **creíble y equivocado**.
+
+La primera comprobación es barata y se puede hacer en cada cálculo: la resultante de las cargas y las reacciones tiene que ser nula.
+
+```{python}
+def comprueba(r):
+    """Resultante de las cargas y las reacciones: tiene que ser nula"""
+    Q = r["F"] + r["R"]
+    x, y = r["nudos"].T
+    M = Q[:, 2] + x*Q[:, 1] - y*Q[:, 0]
+    return np.array([Q[:, 0].sum(), Q[:, 1].sum(), M.sum()])
+```
+
+La segunda es comparar con **casos resueltos por otro camino**. Aquí se usan ocho de los temas anteriores, elegidos para que entre todos pasen por cada parte del código:
+
+```{python}
+EA, EI = 210e6*80e-4, 210e6*6000e-8                              # kN, kN·m²
+emp, rod = (1, 1, 1), (0, 1, 0)
+X5 = [(0, 0), (0, 3), (4, 6), (4, 0), (4, 3)]                    # pórtico de cinco nudos
+B5 = [(i, j, EA, EI, 0, 0) for i, j in ((1, 2), (2, 3), (5, 2), (5, 3), (5, 4))]
+A5 = [(1, *emp), (4, *emp)]
+F5 = [(2, 30, 0, 0), (3, 0, -60, 0)]
+
+casos = [
+    ("T3 Ménsula, v3 (mm)", calcula([(0, 3), (0, 0), (4, 0)], [(1, 3, 2.1e5, 0, 1, 1), (2, 3, 2.1e5, 0, 1, 1)],
+        [(1, 1, 1, 0), (2, 1, 1, 0)], cargas=[(3, 0, -30, 0)]), lambda r: 1000*r["u"][2, 1], -3.000),
+    ("T3 Pórtico, u2 (mm)", calcula(X5, B5, A5, cargas=F5), lambda r: 1000*r["u"][1, 0], 3.787),
+    ("T3 Pórtico, M4 (kN·m)", calcula(X5, B5, A5, cargas=F5), lambda r: r["R"][3, 2], 25.75),
+    ("T4 Viga, M1 (kN·m)", calcula([(0, 0), (6, 0), (10, 0)], [(1, 2, EA, EI, 0, 0), (2, 3, EA, EI, 0, 0)],
+        [(1, *emp), (2, *rod), (3, *rod)], repartidas=[(1, 0, -20)]), lambda r: r["R"][0, 2], 74.12),
+    ("T4 Pórtico, M4 (kN·m)", calcula(X5, B5, A5, repartidas=[(3, 0, -20)], termicas=[(2, 30, 0)],
+        asientos=[(4, 0, -0.010, 0)]), lambda r: r["R"][3, 2], 14.84),
+    ("T4 Rótula, qL²/8 (kN·m)", calcula([(0, 0), (6, 0)], [(1, 2, EA, EI, 0, 1)], [(1, *emp), (2, 1, 1, 0)],
+        repartidas=[(1, 0, -20)]), lambda r: r["R"][0, 2], 90.00),
+    ("T5 Muelle, M4 (kN·m)", calcula(X5, B5, [(1, *emp), (4, 1, 1, 0)], cargas=F5,
+        muelles=[(4, 0, 0, 1e4)]), lambda r: r["R"][3, 2], 13.45),
+    ("T6 Pilar y viga, R3 (kN)", calcula([(0, 0), (0, 3), (4, 3)], [(1, 2, 1e9, EI, 0, 0), (2, 3, 1e9, EI, 0, 0)],
+        [(1, *emp), (3, *rod)], cargas=[(2, 30, 0, 0)]), lambda r: r["R"][2, 1], 7.79)]
+
+print("Caso                        programa   apuntes   equilibrio")
+for n, r, f, ref in casos:
+    print(f"{n:<27s}{f(r):9.3f} {ref:9.2f}   {'sí' if abs(comprueba(r)).max() < 1e-6 else 'NO'}")
+```
+
+Ninguna comprobación basta por sí sola. En el interactivo siguiente se estropea el programa a propósito, y se ve **qué prueba lo descubre**.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Un programa con errores
+:::
+
+```{ojs}
+//| echo: false
+viewof fa = panel("c7-fallos", {
+  f: lista(FALLOS, {label: "Error en el código"})
+}, {sinGrafico: true})
+```
+
+```{ojs}
+//| echo: false
+{
+  const i = FALLOS.indexOf(fa.f), r = revisa(i), b = revisa(0);
+  return html`<table class="tabla-res"><tbody>
+    ${PRUEBAS.map((p, k) => html`<tr><td>${p}</td><td class="num"><b class="${r.pasa[k] ? "si-pasa" : "no-pasa"}">${r.pasa[k] ? "✓ pasa" : "✗ falla"}</b></td></tr>`)}
+  </tbody></table>
+  <table class="tabla-res"><tbody>
+    <tr><td>Desplazamiento del nudo 2 del pórtico (correcto: ${fmt(b.u2, 2)} mm)</td><td class="num">${fmt(r.u2, 2)} mm</td></tr>
+    <tr><td>Momento M₁ de la viga (correcto: 74,12 kN·m)</td><td class="num">${fmt(r.M1, 2)} kN·m</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>El intercambio de 4EI/L y 2EI/L supera todas las pruebas de equilibrio, y solo lo descubre un caso conocido. La traspuesta cambiada supera el caso conocido, porque esa viga es horizontal y su giro es la unidad. Y el error de unidades da esfuerzos perfectos: solo se nota en que los movimientos son absurdos.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Las cuatro primeras pruebas y la última se hacen con el pórtico de cinco nudos, con 30 kN en el nudo 2 y 20 kN/m en la viga.</li><li>El caso conocido es la viga de dos vanos del Tema 4.</li><li>El equilibrio se comprueba con las cargas de los datos, no con las que ha calculado el programa. Si se usan estas, el signo cambiado de P* pasa desapercibido.</li></ul></details>
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Una buena colección de pruebas
+
+- **Un caso por función**: una barra sola con cada carga, cada rótula y cada tipo de apoyo.
+- **Barras en las cuatro orientaciones**, y alguna inclinada. Muchos errores de signo desaparecen si la barra es horizontal.
+- **Simetrías**: una estructura y una carga simétricas tienen que dar un resultado simétrico.
+- **Girar o trasladar** toda la estructura no puede cambiar los esfuerzos.
+- **Partir una barra en dos** tampoco. Con carga repartida, el resultado es exacto con cualquier número de nudos.
+- **Casos límite**: una barra muy rígida, un muelle muy blando, un mecanismo que tiene que dar aviso.
+
+Las pruebas se guardan y se repiten cada vez que se cambia el programa.
+:::
+
+## 7.8 Calculadora {#calculadora}
+
+Es el programa de este tema, funcionando en el navegador. Carga un ejemplo o escribe tu estructura.
+
+::: {.interactivo .calculadora}
+::: {.interactivo-titulo}
+Interactivo 2 · Calcula tu estructura
+:::
+
+```{ojs}
+//| echo: false
+viewof ca = {
+  const ent = (k, label, max) => ({k, label, min: 1, max, entero: true}), sn = (k, label) => ({k, label, min: 0, max: 1, entero: true}), re = (k, label, m) => ({k, label, min: -m, max: m}), E0 = EJEMPLOS[0][1];
+  return panel("c7-calculadora", {
+    m: opcion(["Datos", "Deformada", "Axil N", "Cortante V", "Flector M"], {label: "Ver"}),
+    E: numero([0.1, 1000], {value: 210, label: "Módulo E (GPa)"}),
+    nudos: tabla([re("x", "x (m)", 500), re("y", "y (m)", 500)], E0.nudos, {min: 2, max: 14, label: "Nudos"}),
+    barras: tabla([ent("i", "I", 14), ent("j", "J", 14), {k: "A", label: "A (cm²)", min: 0.01, max: 100000}, {k: "I", label: "I (cm⁴)", min: 0, max: 1e9}, sn("ri", "rót. I"), sn("rj", "rót. J")], E0.barras, {min: 1, max: 20, label: "Barras: nudos I y J, sección y rótulas (1 = sí)"}),
+    apoyos: tabla([ent("n", "nudo", 14), sn("u", "u"), sn("v", "v"), sn("t", "θ")], E0.apoyos, {min: 1, max: 8, label: "Apoyos: 1 = movimiento impedido"}),
+    cargas: tabla([ent("n", "nudo", 14), re("fx", "Fx (kN)", 1e5), re("fy", "Fy (kN)", 1e5), re("m", "M (kN·m)", 1e5)], E0.cargas, {min: 0, max: 14, label: "Cargas en los nudos"}),
+    rep: tabla([ent("b", "barra", 20), re("qx", "qx (kN/m)", 1e4), re("qy", "qy (kN/m)", 1e4)], E0.rep, {min: 0, max: 20, label: "Cargas en las barras, en ejes globales"}),
+    mas: casilla({label: "Temperatura, asientos y muelles"}),
+    rep2: tabla([ent("b", "barra", 20), re("tm", "Tm (°C)", 200), re("tg", "Tg (°C/m)", 2000)], [], {min: 0, max: 20, label: "Temperatura: media y gradiente", si: (v) => v.mas}),
+    asi: tabla([ent("n", "nudo", 14), re("dx", "Δx (mm)", 500), re("dy", "Δy (mm)", 500)], [], {min: 0, max: 8, label: "Asientos, en apoyos impedidos", si: (v) => v.mas}),
+    mue: tabla([ent("n", "nudo", 14), {k: "kx", label: "kx (kN/m)", min: 0, max: 1e9}, {k: "ky", label: "ky (kN/m)", min: 0, max: 1e9}, {k: "kt", label: "kθ (kN·m)", min: 0, max: 1e9}], [], {min: 0, max: 8, label: "Apoyos elásticos", si: (v) => v.mas})
+  }, {validar: errorDatos, ejemplos: EJEMPLOS});
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const d = desdePanel(ca), r = calcula(d), z = (x, n) => fmt(Math.abs(x) < 0.5 * 10 ** -n ? 0 : x, n), eq = comprueba(r), F = Math.max(1, ...r.F.map(Math.abs)), bien = eq.every((x) => Math.abs(x) < 1e-6 * F);
+  const ap = [...new Set([...d.apoyos, ...d.muelles].map((f) => f[0]))].sort((a, b) => a - b), libre = (k) => !r.B.some((b) => (b.i === k && !b.rI) || (b.j === k && !b.rJ));
+  return html`${svgDesdeTexto(svgEstructura(d, r, ca.m))}
+  <div class="dos-tablas"><table class="tabla-res compacta"><thead><tr><th>Nudo</th><th>u (mm)</th><th>v (mm)</th><th>θ (mrad)</th></tr></thead><tbody>
+    ${d.nudos.map((_, k) => html`<tr><td>${k + 1}</td><td class="num">${z(1000 * r.u[3 * k], 2)}</td><td class="num">${z(1000 * r.u[3 * k + 1], 2)}</td><td class="num">${libre(k + 1) ? "—" : z(1000 * r.u[3 * k + 2], 2)}</td></tr>`)}
+  </tbody></table>
+  <table class="tabla-res compacta"><thead><tr><th>Apoyo</th><th>Rx (kN)</th><th>Ry (kN)</th><th>M (kN·m)</th></tr></thead><tbody>
+    ${ap.map((k) => html`<tr><td>${k}</td>${[0, 1, 2].map((i) => html`<td class="num">${z(r.R[3 * k - 3 + i], 2)}</td>`)}</tr>`)}
+  </tbody></table></div>
+  <table class="tabla-res compacta"><thead><tr><th>Barra</th><th>N en I</th><th>N en J</th><th>M en I</th><th>M en J</th><th>M mayor</th></tr></thead><tbody>
+    ${r.B.map((b, k) => { const l = curva(b, 200), a = l[0], c = l.at(-1), x = l.reduce((p, q) => (Math.abs(q.M) > Math.abs(p.M) + 1e-9 ? q : p)); return html`<tr><td>${k + 1}</td><td class="num">${z(a.N, 1)}</td><td class="num">${z(c.N, 1)}</td><td class="num">${z(a.M, 1)}</td><td class="num">${z(c.M, 1)}</td><td class="num">${z(x.M, 1)}</td></tr>`; })}
+  </tbody></table>
+  <p>Equilibrio de cargas y reacciones: <b class="${bien ? "si-pasa" : "no-pasa"}">${bien ? "✓ se cumple" : "✗ no se cumple"}</b></p>`;
+}
+```
+
+<small>Axil en kN, positivo en tracción. Flector en kN·m, positivo si tracciona la cara de −y′. «Copiar enlace» guarda la estructura completa en la dirección, para compartirla o seguir otro día.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Estructuras planas de barras rectas y sección constante, material elástico y lineal, y movimientos pequeños. No se considera el alargamiento por cortante.</li><li>Coeficiente de dilatación de 1,2·10⁻⁵ °C⁻¹. El gradiente es la temperatura de la cara de +y′ menos la de −y′, dividida entre el canto.</li><li>Una barra con inercia nula necesita rótula en sus dos extremos. No distingue tirantes: puede dar compresión en una barra que no la resiste.</li><li>No comprueba resistencia, pandeo ni flechas admisibles. Es una herramienta para aprender, y no sustituye a un programa de cálculo profesional.</li></ul></details>
+```
+:::
+
+## 7.9 Ejemplo completo: una nave
+
+El pórtico de la figura 7.2 cubre una nave de 12 m de luz. Las bases están articuladas. Se quiere saber **para qué sirve el tirante** que une las cabezas de los pilares.
+
+![Figura 7.2. Pórtico de la nave, con la numeración de los datos.](figuras/t7/fig-7-2-nave.svg){.figura-original fig-alt="Pórtico a dos aguas de 12 metros de luz, pilares de 5 metros y cumbrera a 7. Carga de 6 kilonewtons por metro en la cubierta y viento de 4 en el pilar izquierdo. Un tirante une los nudos 2 y 4." fig-align="center" width="560px"}
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+E = 210e6                                                        # kPa
+A, I, At = 62.6e-4, 11770e-8, 4.91e-4                            # IPE 330 y redondo de 25 mm (m², m⁴)
+nudos = [(0, 0), (0, 5), (6, 7), (12, 5), (12, 0)]
+marco = [(i, j, E*A, E*I, 0, 0) for i, j in ((1, 2), (2, 3), (3, 4), (5, 4))]
+tirante = [(2, 4, E*At, 0, 1, 1)]
+apoyos = [(1, 1, 1, 0), (5, 1, 1, 0)]
+q = [(1, 4, 0), (2, 0, -6), (3, 0, -6)]                          # viento y carga en la cubierta (kN/m)
+
+res = {}
+for n, barras in (("Sin tirante", marco), ("Con tirante", marco + tirante)):
+    r = res[n] = calcula(nudos, barras, apoyos, repartidas=q)
+    Mmax = max(abs(leyes(b, np.linspace(0, b["L"], 101))[2]).max() for b in r["B"])
+    print(n)
+    print(f"  Descenso de la cumbrera: {-1000*r['u'][2, 1]:.1f} mm   Desplome en 4: {1000*r['u'][3, 0]:.1f} mm")
+    print("  Reacciones en 1: {:.2f} y {:.2f} kN   En 5: {:.2f} y {:.2f} kN".format(*r["R"][0, :2], *r["R"][4, :2]))
+    print(f"  Flector máximo: {Mmax:.1f} kN·m")
+    if len(barras) > 4: print(f"  Axil del tirante: {leyes(r['B'][4], 0)[0]:.1f} kN")
+```
+
+## Julia
+
+```julia
+{{< include julia/t7_02_nave.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t7_02_nave.txt >}}
+```
+
+## MATLAB / Octave
+
+```matlab
+{{< include octave/t7_02_nave.m >}}
+```
+
+```{.text .salida-julia}
+{{< include octave/salidas/t7_02_nave.txt >}}
+```
+:::
+
+Para dibujar los resultados basta recorrer las barras y llevar cada valor sobre la perpendicular. En Python, con `matplotlib`:
+
+```{python}
+def dibuja(r, que, escala, ax):
+    """que: "N", "V", "M" o "deformada". escala: metros de dibujo por unidad"""
+    for b in r["B"]:
+        x = np.linspace(0, b["L"], 41)
+        N, V, M, u, v = leyes(b, x)
+        eje, nor = np.array([b["c"], b["s"]]), np.array([-b["s"], b["c"]])
+        recta = b["X"] + np.outer(x, eje)
+        if que == "deformada":
+            curva = recta + escala*(np.outer(u, eje) + np.outer(v, nor))
+            ax.plot(*recta.T, "--", color="0.6", lw=1)
+            ax.plot(*curva.T, color="#1f4e79", lw=2.2)
+        else:
+            valor = {"N": N, "V": V, "M": -M}[que]      # M, en el lado traccionado
+            curva = recta + escala*np.outer(valor, nor)
+            borde = np.vstack([recta, curva[::-1]])
+            ax.fill(*borde.T, fc="#cfe0f1", ec="#1f4e79", lw=0.9)
+            ax.plot(*recta.T, color="#22303c", lw=2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+```
+
+```{python}
+#| fig-cap: "Figura 7.3. Flectores (kN·m) y deformada, ampliada 40 veces, sin tirante y con él."
+#| fig-alt: "Cuatro dibujos. Arriba, los flectores sin tirante y con tirante, mucho menores en el segundo. Abajo, las deformadas: con tirante la cumbrera baja menos y el desplazamiento lateral es parecido."
+#| fig-format: svg
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(2, 2, figsize=(7.2, 4.9), layout="constrained")
+for k, (n, r) in enumerate(res.items()):
+    dibuja(r, "M", 0.025, ax[0, k])
+    dibuja(r, "deformada", 40, ax[1, k])
+    ax[0, k].set_title(n, fontsize=12)
+    for a in ax[:, k]: a.set(xlim=(-2.5, 17), ylim=(-0.4, 8.2))
+    b = r["B"][3]
+    M4 = abs(leyes(b, b["L"])[2])
+    ax[0, k].text(12.3 + 0.025*M4, 4.3, f"{M4:.1f}".replace(".", ","), fontsize=11, color="#1f4e79")
+plt.show()
+```
+
+| | Sin tirante | Con tirante |
+|---|--:|--:|
+| Flector máximo, en el nudo 4 (kN·m) | 77,5 | 52,8 |
+| Descenso de la cumbrera (mm) | 16,8 | 6,7 |
+| Desplazamiento horizontal del nudo 4 (mm) | 26,7 | 23,2 |
+| Axil del tirante (kN) | — | 33,4 |
+
+**Lectura del resultado.**
+
+- La cubierta tiende a **abrir los pilares**, y el tirante lo impide. El descenso de la cumbrera se reduce un 60 % y el flector máximo, un 32 %.
+- Frente al **viento** apenas ayuda. Los dos pilares se mueven en el mismo sentido, la distancia entre sus cabezas casi no cambia, y el tirante no trabaja. Para reducir ese desplazamiento hay que empotrar las bases o aumentar la inercia.
+- El tirante soporta $33{,}4/4{,}91 = 6{,}8$ kN/cm², unos 68 MPa, a **tracción**. Eso hay que comprobarlo en todas las hipótesis. Con una succión de viento que levante la cubierta saldría comprimido, y un redondo tan esbelto pandea. El programa no lo sabe: calcularía igual, como si resistiera.
+
+## 7.10 El programa completo
+
+::: {.panel-tabset}
+## Julia
+
+```julia
+{{< include julia/programa/cme.jl >}}
+```
+
+Pruebas, con los mismos ocho casos:
+
+```{.text .salida-julia}
+{{< include julia/salidas/t7_01_pruebas.txt >}}
+```
+
+## MATLAB / Octave
+
+`cme_calcula.m`:
+
+```matlab
+{{< include octave/programa/cme_calcula.m >}}
+```
+
+`cme_leyes.m`:
+
+```matlab
+{{< include octave/programa/cme_leyes.m >}}
+```
+
+`cme_comprueba.m`:
+
+```matlab
+{{< include octave/programa/cme_comprueba.m >}}
+```
+
+Pruebas, con los mismos ocho casos:
+
+```{.text .salida-julia}
+{{< include octave/salidas/t7_01_pruebas.txt >}}
+```
+:::
+
+**Descargas.**
+
+- Python: [cme.py](python/cme.py), que es el código de los apartados anteriores en un solo archivo. Necesita `numpy`, y `matplotlib` para dibujar.
+- Julia: [cme.jl](julia/programa/cme.jl), las [pruebas](julia/t7_01_pruebas.jl) y la [nave](julia/t7_02_nave.jl).
+- MATLAB y Octave: [cme_calcula.m](octave/programa/cme_calcula.m), [cme_leyes.m](octave/programa/cme_leyes.m), [cme_comprueba.m](octave/programa/cme_comprueba.m), las [pruebas](octave/t7_01_pruebas.m) y la [nave](octave/t7_02_nave.m).
+
+Las pruebas y la nave buscan el programa en una carpeta llamada `programa`, junto a ellas.
+
+## 7.11 Estructuras grandes
+
+El programa guarda $\mathbf K$ entera. Con el pórtico de cinco nudos da igual. Con miles de nudos no, y los programas comerciales aprovechan dos propiedades del Tema 3: la matriz es **simétrica** y casi todos sus términos son **nulos** (figura 7.4).
+
+![Figura 7.4. Tres formas de guardar la matriz de un pórtico de 2 vanos y 5 plantas. Cada cuadro es un bloque de 3 × 3.](figuras/t7/fig-7-4-guardar.svg){.figura-original fig-alt="Completa, con 2025 números. En banda, aprovechando la simetría, con 540. Dispersa, solo con los bloques no nulos, con 531." fig-align="center" width="560px"}
+
+- **En banda.** Se guarda solo media banda. Los ceros de dentro se rellenan durante el cálculo, y los de fuera siguen siendo ceros.
+- **Dispersa.** Se guardan los términos no nulos y su posición. El programa **reordena las ecuaciones** por su cuenta para que se rellenen pocos. Es lo habitual hoy.
+
+Al ser simétrica y definida positiva, el sistema se resuelve con la factorización de **Cholesky**, $\mathbf K = \mathbf U^T\mathbf U$, que cuesta la mitad que la eliminación de Gauss. En número de operaciones:
+
+::: {.ec-clave}
+$$
+\text{matriz completa: } \frac{n^3}{3} \qquad\qquad \text{matriz en banda: } n\,b^2 \tag{7.4}
+$$
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Lo que cuesta resolver
+:::
+
+```{ojs}
+//| echo: false
+viewof co = panel("c7-coste", {
+  v: rango([1, 20], {step: 1, value: 4, label: "Vanos"}),
+  p: rango([2, 100], {step: 1, value: 30, label: "Plantas"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const r = coste(co.v, co.p), ps = d3.range(2, 101, 2), L = Math.log10, serie = (k) => ps.map((p) => [p, L(coste(co.v, p)[k])]), ops = (x) => x < 1e6 ? `${fmt(x / 1000, 0)} mil` : x < 1e9 ? `${fmt(x / 1e6, 1)} millones` : `${fmt(x / 1e6, 0)} millones`, t = (x) => { const s = x / 1e9; return s < 1e-3 ? `${fmt(s * 1e6, 0)} µs` : s < 1 ? `${fmt(s * 1000, 1)} ms` : `${fmt(s, 1)} s`; };
+  const mx = Math.ceil(L(coste(co.v, 100).completa)), pasoY = mx > 9 ? 2 : 1, top = Math.ceil(mx / pasoY) * pasoY;
+  return html`${svgDesdeTexto(svgCurvas({x: [0, 100, 20, 0], y: [2, top + (top % 2), 2, 0], xt: "plantas", yt: "log₁₀ (operaciones)", titulo: "Operaciones para resolver el sistema según el número de plantas",
+    series: [{p: serie("completa"), c: OC, n: "completa", en: [30, L(coste(co.v, 30).completa) + 0.7]}, {p: serie("banda"), c: AZ, n: "en banda", en: [55, L(coste(co.v, 55).banda) - 1]}], puntos: [{x: co.p, y: L(r.completa), c: OC}, {x: co.p, y: L(r.banda), c: AZ}]}))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Ecuaciones y semiancho de banda</td><td class="num">${fmt(r.n, 0)} y ${r.b}</td></tr>
+    <tr><td>Términos no nulos de K</td><td class="num">${fmt(100 * r.lleno, r.lleno < 0.1 ? 2 : 0)} %</td></tr>
+    <tr><td>Operaciones con la matriz completa</td><td class="num">${ops(r.completa)}</td></tr>
+    <tr><td>Operaciones en banda</td><td class="num">${ops(r.banda)}</td></tr>
+    <tr><td>Tiempo a mil millones por segundo</td><td class="num">${t(r.completa)} y ${t(r.banda)}</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Pasa de 30 plantas a 60: con la matriz completa, el coste se multiplica por ocho. En banda, solo por dos, porque el semiancho no cambia. Un cálculo real lo repite además en muchas combinaciones de carga, aunque la matriz se factoriza una sola vez.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Pórtico plano con las bases empotradas, numerado siguiendo el lado más corto.</li><li>Se cuenta solo la factorización, con (7.4). El tiempo es orientativo: depende del ordenador y del programa.</li></ul></details>
+```
+:::
+
+Para pasar el programa a matrices dispersas hay que cambiar poco. En Python se ensambla en una matriz de `scipy.sparse` y se resuelve con `spsolve`. En Julia y en MATLAB basta con `sparse` y el mismo operador `\`, que elige el método. En los tres hay que quitar el cálculo del número de condición, que con matrices grandes cuesta más que resolver el sistema.
+
+## 7.12 Por dónde seguir
+
+El programa es un punto de partida. Estas ampliaciones usan solo lo que ya se ha visto, de menor a mayor dificultad:
+
+| Ampliación | Qué hay que cambiar | Tema |
+|---|---|---|
+| Carga puntual en la barra | `empotramiento`, con (4.2), y las leyes | 4 |
+| Peso propio | Una carga repartida por barra, a partir de $A$ y del peso específico | 4 |
+| Combinaciones de hipótesis | Resolver con varias columnas de $\mathbf F$ a la vez | 4 |
+| Deformación por cortante | `matriz_local`, con (2.16), y $\mathbf P'^*$ si hay rótulas o gradiente | 2 |
+| Apoyos inclinados | Girar las filas y columnas del nudo, con (5.3) | 5 |
+| Forjado rígido | Ligaduras, con (5.15) | 5 |
+| Emparrillados | Matriz local (2.13) y otro giro | 2 |
+| Pórticos espaciales | Matriz (2.14), seis movimientos por nudo y un dato más, la orientación de la sección | 2 |
+
+El mismo esquema sirve para el **método de los elementos finitos**. Cambian la matriz de cada elemento y sus fuerzas equivalentes. El ensamblaje, los apoyos y la solución son los de este tema.
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. ¿Por qué el programa guarda la matriz y el giro de cada barra, en lugar de calcularlos otra vez al final?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Para calcular los esfuerzos se necesitan $\mathbf K'$, $\mathbf L$ y $\mathbf P'^*$, y tienen que ser **los mismos** que se usaron al ensamblar, con sus rótulas incluidas. Guardarlos evita repetir el cálculo y, sobre todo, que las dos copias dejen de coincidir cuando se cambie una y se olvide la otra.
+:::
+
+**2. Un programa da las reacciones correctas y los movimientos correctos, pero los flectores no están en equilibrio en los nudos. ¿Dónde hay que mirar?**
+
+::: {.callout-note collapse="true"}
+## Solución
+En el último paso. Si $\mathbf u$ y las reacciones están bien, la matriz, las cargas y la solución también lo están. Lo más probable es que falte sumar $\mathbf P'^*$ en las barras cargadas. Es el tercer error del interactivo 1.
+:::
+
+**3. ¿Qué ocurre si a un nudo de una celosía se le aplica un momento?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Ninguna barra puede recibirlo, y no hay solución. El programa lo detecta: el giro de ese nudo tiene rigidez nula y su carga no es cero. Sin ese aviso, un programa que quitara el giro sin mirar **perdería la carga** y daría un resultado sin ella.
+:::
+
+**4. Una estructura mal apoyada se calcula y no salta ningún error, pero los movimientos son de $10^{12}$ metros. ¿Por qué?**
+
+::: {.callout-note collapse="true"}
+## Solución
+La matriz es singular en teoría, pero al redondear queda un pivote muy pequeño en lugar de un cero, y el programa divide entre él. Por eso no conviene comprobar si el determinante es cero, sino si el **número de condición** es enorme. Con unas 16 cifras de precisión, por encima de $10^{14}$ no queda casi ninguna fiable.
+:::
+
+**5. ¿Se puede calcular un cable o un tirante con este programa?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Como barra biarticulada, sí, mientras el resultado sea de **tracción**. Si sale comprimido, hay que quitarlo y volver a calcular. Con varios tirantes puede que haya que repetirlo, porque al quitar uno cambian los demás. La estructura deja de ser lineal, y ya no se pueden sumar los resultados de varias hipótesis.
+:::
+
+**6. Se parte por la mitad cada barra de un pórtico con carga repartida. ¿Mejora la precisión?**
+
+::: {.callout-note collapse="true"}
+## Solución
+No. Con barras rectas de sección constante, la matriz y las fuerzas de empotramiento son **exactas**, y los resultados no cambian. Es una diferencia importante con los elementos finitos en general, donde refinar la malla sí acerca a la solución. Más nudos solo hacen falta si cambia la sección, si hay una carga puntual o si se quiere aproximar una barra curva.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulsas el botón cambian los datos. Resuelve el ejercicio y despliega la solución para comprobarlo.
+
+### Ejercicio A · Dónde va cada término
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nA = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eA = { nA; return ejercicioFilas(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Un pórtico plano tiene <b>${eA.v} ${eA.v > 1 ? "vanos" : "vano"}</b> y <b>${eA.p} plantas</b>, con las bases ${eA.emp ? "empotradas" : "articuladas"}. Una barra va del nudo <b>${eA.i}</b> al <b>${eA.j}</b>. ¿Cuántas ecuaciones hay que resolver? ¿En qué fila y columna de K se suma el término (${eA.a + 1}, ${eA.b + 1}) de la matriz global de esa barra?</p>
+${plegable("Ver la solución",
+  html`<p>Nudos, incluidos los de la base, y movimientos:</p>`,
+  tex.block`(${eA.v}+1)\cdot(${eA.p}+1) = ${eA.n}\ \text{nudos} \qquad 3\cdot ${eA.n} = ${eA.total}\ \text{movimientos}`,
+  tex.block`${eA.total} - ${eA.emp ? 3 : 2}\cdot ${eA.v + 1} = ${eA.libres}\ \text{ecuaciones}`,
+  html`<p>Filas del nudo k: 3k − 2, 3k − 1 y 3k. Las de la barra son:</p>`,
+  tex.block`g = (${eA.g.join(",\\ ")})`,
+  html`<p>El término (${eA.a + 1}, ${eA.b + 1}) va a la fila <b>${eA.fila}</b> y a la columna <b>${eA.col}</b> ${eA.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio B · ¿Te fías de este resultado?
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nB = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eB = { nB; return ejercicioRevisar(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Un pórtico empotrado de <b>${eB.L} m</b> de luz y <b>${eB.h} m</b> de altura lleva <b>${eB.H} kN</b> horizontales, hacia la derecha, en la cabeza del pilar izquierdo y <b>${eB.q} kN/m</b> hacia abajo en la viga. Un programa da estas reacciones, con los momentos positivos en sentido antihorario:</p>
+<table class="tabla-res"><thead><tr><th>Base</th><th>Rx (kN)</th><th>Ry (kN)</th><th>M (kN·m)</th></tr></thead><tbody><tr><td>izquierda</td>${eB.R.slice(0, 3).map((x) => html`<td class="num">${fmt(x, 2)}</td>`)}</tr><tr><td>derecha</td>${eB.R.slice(3).map((x) => html`<td class="num">${fmt(x, 2)}</td>`)}</tr></tbody></table>
+<p>¿Hay algo mal?</p>
+${plegable("Ver la solución",
+  html`<p>Se comprueban las tres ecuaciones de equilibrio, con los momentos respecto a la base izquierda:</p>`,
+  tex.block`\sum F_x = ${tx(eB.R[0], 2)} + (${tx(eB.R[3], 2)}) + ${eB.H} = ${tx(eB.S[0], 2)}`,
+  tex.block`\sum F_y = ${tx(eB.R[1], 2)} + (${tx(eB.R[4], 2)}) - ${eB.q}\cdot ${eB.L} = ${tx(eB.S[1], 2)}`,
+  tex.block`\sum M = M_i + M_d + R_{yd}\,L - H\,h - \frac{qL^2}{2} = ${tx(eB.S[2], 2)}`,
+  html`<p>${eB.cual ? html`No se cumplen. Hay un error en <b>${eB.cual}</b>${eB.cual === "una fuerza vertical" && Math.abs(eB.S[2]) > 0.1 ? ", y como también falla el momento, es la de la base derecha" : eB.cual === "una fuerza vertical" ? ", y como el momento sí se cumple, es la de la base izquierda" : ""}.` : html`Se cumplen las tres, salvo el redondeo. Las reacciones <b>están en equilibrio</b>. Eso no demuestra que sean correctas: también lo estarían con una rigidez equivocada.`} ${eB.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio C · Carga vertical en una barra inclinada
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nC = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eC = { nC; return ejercicioInclinada(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Una barra va del punto (0, 0) al (${eC.dx}, ${fmt(eC.dy, 0)}), en metros. Lleva una carga vertical hacia abajo de <b>${eC.q} kN por metro de ${eC.nieve ? "proyección horizontal" : "barra"}</b>. ¿Qué valor de q<sub>y</sub> hay que dar al programa? Calcula la carga en ejes locales y las fuerzas equivalentes en los nudos.</p>
+${plegable("Ver la solución",
+  tex.block`L = ${eC.L}\ \text{m} \qquad \cos\alpha = ${tx(eC.c, 1)} \qquad \text{sen}\,\alpha = ${tx(eC.s, 1)}`,
+  eC.nieve ? html`<p>El programa la pide por metro de barra. La misma carga se reparte en una longitud mayor:</p>` : html`<p>Ya está por metro de barra:</p>`,
+  eC.nieve ? tex.block`q_y = -${eC.q}\cdot ${tx(eC.c, 1)} = ${tx(-eC.qb, 1)}\ \text{kN/m}` : tex.block`q_y = -${eC.q}\ \text{kN/m}`,
+  html`<p>Con (7.1):</p>`,
+  tex.block`p_x' = ${tx(eC.px, 2)}\ \text{kN/m} \qquad p_y' = ${tx(eC.py, 2)}\ \text{kN/m}`,
+  html`<p>Fuerzas equivalentes, en ejes globales. En cada nudo, la mitad de la carga total y el momento:</p>`,
+  tex.block`F_y = \frac{q_y L}{2} = ${tx(eC.Fy, 2)}\ \text{kN} \qquad M = \pm\frac{p_y' L^2}{12} = \pm ${tx(Math.abs(eC.M), 2)}\ \text{kN}\cdot\text{m}`,
+  html`<p>El momento es horario en el primer nudo y antihorario en el segundo ${eC.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En el ensamblaje, el vector g de una barra contiene…", ["sus fuerzas de empotramiento", "las seis filas de la estructura que le corresponden", "los cosenos directores", "las longitudes de las barras vecinas"], 1, "Con g, ensamblar son dos sumas: K[g,g] y F[g].")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El término de la diagonal de un giro es exactamente cero. Significa que…", ["el nudo está empotrado", "hay un error de redondeo", "ninguna barra se opone a ese giro", "la estructura es siempre un mecanismo"], 2, "Es lo que ocurre en los nudos de una celosía. Ese giro se deja fuera del sistema, salvo que tenga una carga.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Para obtener u conviene…", ["resolver el sistema sin invertir K", "calcular K⁻¹ y multiplicar", "invertir solo los bloques de la diagonal", "usar el determinante"], 0, "Invertir cuesta más operaciones y pierde precisión.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "¿Qué error superan todas las pruebas de equilibrio y de simetría?", ["Usar LᵀK′L en lugar de LK′Lᵀ", "Olvidar P′* en los esfuerzos", "Cambiar el signo de P*", "Intercambiar 4EI/L y 2EI/L"], 3, "El equilibrio no depende de que la rigidez sea la correcta. Hace falta comparar con un caso conocido.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Una estructura elástica solo tiene cargas en los nudos, y E se escribe mil veces menor. Entonces…", ["los esfuerzos salen mil veces menores", "los movimientos salen mil veces mayores y los esfuerzos no cambian", "todo sale mil veces mayor", "el programa da un aviso"], 1, "Todas las rigideces cambian en la misma proporción. Por eso hay que mirar siempre el orden de magnitud de los movimientos.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Si se duplica el número de ecuaciones y el ancho de banda no cambia, resolver en banda cuesta…", ["lo mismo", "el doble", "cuatro veces más", "ocho veces más"], 1, "El coste es n·b². Con la matriz completa, n³/3, sería ocho veces más.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "La expresión K u − F, con u ya calculado, da…", ["los esfuerzos de las barras", "las fuerzas de empotramiento", "las reacciones, y cero en los movimientos libres", "siempre cero"], 2, "Que sea cero en los movimientos libres es, además, una comprobación de la solución.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "El tirante de la nave apenas reduce el desplazamiento horizontal porque…", ["los dos pilares se mueven en el mismo sentido y el tirante no se alarga", "es demasiado delgado", "está articulado en sus extremos", "el viento actúa en un solo pilar"], 0, "Solo trabaja cuando cambia la distancia entre los nudos que une, como ocurre con la carga de la cubierta.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

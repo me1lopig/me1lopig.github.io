@@ -237,3 +237,16 @@ main ol > li { margin-bottom: .45rem; }
 @media (max-width: 575px) { .matriz-6 { font-size: .74rem; } .matriz-6 td, .matriz-6 th { padding: .15rem .22rem; } }
 @media (max-width: 575px) { .compacta { font-size: .8rem; } .compacta td, .compacta th { padding: .25rem .3rem; white-space: nowrap; } .compacta th { white-space: normal; } }
 .tabla-res td.num { white-space: nowrap; }
+/* Tema 7: resultado de las comprobaciones y calculadora */
+.si-pasa { color: #1e6b3a; }
+.no-pasa { color: #a3221a; }
+.dos-tablas { display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: flex-start; }
+.compacta th { text-align: right; &:first-child { text-align: left; } }
+.calculadora {
+  .campo-tabla > span:first-child { font-weight: 600; margin-top: .3rem; }
+  .campo-tabla { max-width: 100%; overflow-x: auto; }
+  .tabla-datos input[type="text"] { width: 4.3rem; }
+  .tabla-datos:has(tbody:empty) { display: none; }
+  @media (min-width: 577px) { .rejilla-controles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem 2rem; } .campo:not(.campo-tabla) { flex: 0 0 100%; } }
+  @media (max-width: 575px) { .tabla-datos { th, td { padding: .1rem .08rem; } thead th { font-size: .72rem; } input[type="text"] { width: 2.62rem; padding: .2rem .15rem; font-size: .8rem; } .quitar { padding: .15rem .2rem; } } }
+}

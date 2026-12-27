@@ -42,6 +42,8 @@ export function leerTabla(textos, campo) {
 }
 const inicial = (c) => c.tipo === "numero" ? num(c.value) : c.tipo === "tabla" ? c.value.map((f) => f.map(num)) : c.value;
 export const iniciales = (campos) => Object.fromEntries(Object.entries(campos).map(([k, c]) => [k, inicial(c)]));
+// Los mismos textos, con otros valores: { campo: valor }. Es lo que carga cada ejemplo (solo en CME)
+export const conValores = (campos, valores) => Object.fromEntries(Object.entries(campos).map(([k, c]) => [k, inicial(k in valores ? { ...c, value: valores[k] } : c)]));
 // textos: lo escrito en cada campo → { v, errores, visibles }
 export function evaluar(campos, textos, validar) {
   const v = {}, errores = {}, visibles = new Set();
@@ -104,7 +106,7 @@ function descargarDatos(caja, raiz, id, campos, v, visibles) {
 }
 const rotulo = (c, v) => typeof c.label === "function" ? c.label(v) : c.label ?? "";
 
-export function panel(id, campos, { validar, sinGrafico = false } = {}) {
+export function panel(id, campos, { validar, sinGrafico = false, ejemplos } = {}) {
   const raiz = el("div", { className: "panel-controles", id: "i-" + id }), rejilla = el("div", { className: "rejilla-controles" }), aviso = el("p", { className: "aviso-panel" });
   aviso.setAttribute("role", "status"); raiz.append(rejilla);
   const enlace = typeof location === "undefined" ? null : decodificar(id, campos, location.search);
@@ -166,6 +168,11 @@ export function panel(id, campos, { validar, sinGrafico = false } = {}) {
     ...(sinGrafico ? [] : [boton("Descargar gráfico", () => descargarGrafico(caja(), id).catch(() => di("No se ha podido crear la imagen.")))]),
     boton("Descargar datos", () => descargarDatos(caja(), raiz, id, campos, r.v, r.visibles))
   ];
+  if (ejemplos) {                                     // [[nombre, { campo: valor }]…]: rellenan el panel
+    const s = el("select", { id: `i-${id}-ej` }, el("option", { value: "", textContent: "Elige uno…" }), ...ejemplos.map(([n], i) => el("option", { value: String(i), textContent: n })));
+    s.onchange = () => { if (s.value === "") return; textos = conValores(campos, ejemplos[+s.value][1]); poner(); revisar(); };
+    rejilla.prepend(el("div", { className: "campo campo-lista" }, el("label", { htmlFor: s.id, textContent: "Cargar un ejemplo" }), el("span", { className: "entrada" }, s)));
+  }
   raiz.append(el("div", { className: "botones-panel" }, ...botones), aviso);
   // los eventos internos no salen: fuera solo se ve el «input» del panel, con datos válidos
   rejilla.addEventListener("input", (e) => e.stopPropagation()); rejilla.addEventListener("change", (e) => e.stopPropagation());
