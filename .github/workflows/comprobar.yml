@@ -33,3 +33,5 @@ jobs:
         run: node --test MS/_src/tests/*.test.mjs
       - name: Pruebas del motor de cálculo de Mecánica de Rocas
         run: node --test MR/_src/tests/*.test.mjs
+      - name: Pruebas del motor de cálculo de Cálculo Matricial
+        run: node --test CME/_src/tests/*.test.mjs
