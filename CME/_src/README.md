@@ -12,7 +12,8 @@ Hecha con [Quarto](https://quarto.org), con la misma estructura que [MR](../../M
 | `ojs/barras.js` | Motor de cálculo del tema 1 y formato de números, con pruebas en `tests/` |
 | `ojs/matrices.js` | Matrices elementales, giros y esfuerzos de una barra (tema 2). Lo usarán los temas siguientes |
 | `ojs/estructuras.js` | Método directo de la rigidez para estructuras planas: ensamblaje, apoyos, reacciones, esfuerzos y numeración (tema 3) |
-| `ojs/dibujos.js`, `ojs/dibujos2.js`, `ojs/dibujos3.js` | Gráficos SVG de los interactivos de los temas 1, 2 y 3 |
+| `ojs/cargas.js` | Fuerzas de empotramiento, movimientos de los apoyos, temperatura y leyes de esfuerzos (tema 4) |
+| `ojs/dibujos.js`, `ojs/dibujos2.js`… `ojs/dibujos4.js` | Gráficos SVG de los interactivos de cada tema |
 | `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables (iguales que en MR) |
 | `julia/*.jl`, `octave/*.m` y sus `salidas/` | Scripts y su salida real. Los `.m` sirven para MATLAB y Octave |
 | `figuras/generar_figuras.py` | Dibuja las figuras. Lienzo de 460 de ancho y letra de 15, para que se lean en el móvil |
@@ -33,7 +34,7 @@ python3 generar.py --comprobar && python3 -m pytest -q tests
 1. Conceptos básicos (hecho).
 2. Coordenadas y matrices elementales, con la transformación de coordenadas (hecho).
 3. El método directo de la rigidez (hecho).
-4. Problemas particulares de carga y apoyo.
+4. Problemas particulares de carga y apoyo (hecho).
 5. Técnicas complementarias.
 6. Métodos matriciales indirectos.
 7. Programación del método (no está en las diapositivas).

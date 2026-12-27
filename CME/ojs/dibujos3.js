@@ -5,9 +5,9 @@ import { flecha as deformada } from "./matrices.js";
 import { NUDOS5, BARRAS5 } from "./estructuras.js";
 
 const f1 = (x) => x.toFixed(1);
-const bola = (x, y, r = 5.5, c = AZ) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.4"/>`;
-const rayas = (x, y, w = 34) => { let s = traza(`M${f1(x - w / 2)},${f1(y)} h${w}`, TI, 1.9); for (let k = 0; k < 4; k++) s += traza(`M${f1(x - w / 2 + 7 + 8 * k)},${f1(y)} l-5,7`, GR, 1.1); return s; };
-function apoyo(x, y, [ux, uy, g]) {
+export const bola = (x, y, r = 5.5, c = AZ) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.4"/>`;
+export const rayas = (x, y, w = 34) => { let s = traza(`M${f1(x - w / 2)},${f1(y)} h${w}`, TI, 1.9); for (let k = 0; k < 4; k++) s += traza(`M${f1(x - w / 2 + 7 + 8 * k)},${f1(y)} l-5,7`, GR, 1.1); return s; };
+export function apoyo(x, y, [ux, uy, g]) {
   if (g) return rayas(x, y); if (!uy) return ""; const r = ux ? 0 : 8;
   return `<path d="M${f1(x)},${f1(y)} l-10,16 h20 z" fill="#fff" stroke="${TI}" stroke-width="1.6"/>` + (r ? [-6, 6].map((d) => `<circle cx="${f1(x + d)}" cy="${f1(y + 20)}" r="3.6" fill="#fff" stroke="${TI}" stroke-width="1.3"/>`).join("") : "") + rayas(x, y + 16 + r);
 }

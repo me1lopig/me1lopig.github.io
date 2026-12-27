@@ -7,7 +7,7 @@ const pol = (x, y, a, r, d = 0) => [x + r * Math.cos(a) - d * Math.sin(a), y - r
 const f1 = (x) => x.toFixed(1);
 const nudo = (x, y, art) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="${art ? "#fff" : AZ}" stroke="${art ? AZ : "#fff"}" stroke-width="${art ? 2.2 : 1.4}"/>`;
 // Arco con punta para un momento; s > 0 antihorario
-const momento = (x, y, s, c = RO, r = 20) => { const a = (g) => [x + r * Math.cos(g), y - r * Math.sin(g)], [p, q] = s > 0 ? [-0.6, 3.5] : [3.74, -0.36], [x0, y0] = a(p), [x1, y1] = a(q), t = s > 0 ? q + Math.PI / 2 : q - Math.PI / 2, u = [Math.cos(t), -Math.sin(t)];
+export const momento = (x, y, s, c = RO, r = 20) => { const a = (g) => [x + r * Math.cos(g), y - r * Math.sin(g)], [p, q] = s > 0 ? [-0.6, 3.5] : [3.74, -0.36], [x0, y0] = a(p), [x1, y1] = a(q), t = s > 0 ? q + Math.PI / 2 : q - Math.PI / 2, u = [Math.cos(t), -Math.sin(t)];
   return traza(`M${f1(x0)},${f1(y0)} A${r},${r} 0 1 ${s > 0 ? 0 : 1} ${f1(x1)},${f1(y1)}`, c, 2.2) + `<path d="M${f1(x1 + 6 * u[0])},${f1(y1 + 6 * u[1])} L${f1(x1 - 5 * u[0] - 5 * u[1])},${f1(y1 - 5 * u[1] + 5 * u[0])} L${f1(x1 - 5 * u[0] + 5 * u[1])},${f1(y1 - 5 * u[1] - 5 * u[0])} z" fill="${c}"/>`; };
 
 // Barra deformada con las fuerzas de sus extremos en ejes locales. dl y P en ejes locales; ang en radianes
