@@ -1,0 +1,11 @@
+Ecuaciones: 9 por rigidez y 6 por flexibilidad
+Barra      N       M_I       M_J   (flexibilidad)
+  a      9.73     25.34     18.87
+  b      3.76     -5.55     -0.45
+  c    -17.55    -12.74    -13.32
+  d    -63.21     -7.30      0.45
+  e    -69.73     20.04     25.75
+Mayor diferencia entre los dos metodos: 1 (1 = menor que 1e-6)
+Reacciones en 4: -15.26 kN, 69.73 kN y 25.75 kN*m
+u2 = 3.787 mm (rigidez) y 3.787 mm (flexibilidad)
+Numero de condicion: 598 (K) y 143 (A)
