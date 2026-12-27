@@ -19,4 +19,11 @@ description: "Textos de referencia y fuentes usadas para completar los apuntes."
 
 - Haukaas, T. [*Timoshenko Beam Elements*](https://civil-terje.sites.olt.ubc.ca/files/2022/02/Timoshenko-Beam-Elements.pdf). University of British Columbia. Para contrastar los coeficientes de la barra con deformación por cortante.
 
+## Fuentes usadas en el Tema 8
+
+- [*CALFEM for Python*](https://github.com/me1lopig/calfem-python_ITQ). Universidad de Lund. Biblioteca con la que se resuelven los problemas, con licencia MIT. El pórtico del contraste es el ejemplo [exs_beam2](https://calfem-matlab-manual.readthedocs.io/en/latest/exs_beam2.html) de su manual.
+- *Teoría de Estructuras*. ETSI de Bilbao, UPV/EHU, OpenCourseWare. Problemas [resueltos](https://ocw.ehu.eus/mod/resource/view.php?id=31703) y [propuestos](https://ocw.ehu.eus/mod/resource/view.php?id=31704) del método matricial de la rigidez. Para contrastar una viga con rótula, un asiento y un efecto térmico.
+- Blanco Claraco, J. L., González Herrera, A. y García Manrique, J. M. (2012), citado arriba. Problema 5.2, para contrastar un pórtico con rótula.
+- [Documento Básico SE](https://www.codigotecnico.org/DocumentosCTE/SeguridadEstructural.html), Código Técnico de la Edificación. Coeficientes del problema 12 (tablas 4.1 y 4.2).
+
 Todas las figuras se han dibujado para esta web. Las fórmulas se comprueban con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.

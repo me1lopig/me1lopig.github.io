@@ -1,0 +1,1290 @@
+---
+title: "Tema 8. Problemas resueltos"
+subtitle: "Cálculo Matricial de Estructuras"
+description: "Doce problemas de vigas, celosías y pórticos, planteados a mano y resueltos con CALFEM para Python: cargas en nudos y barras, temperatura, asientos, apoyos no concordantes y terreno elástico."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {crearTest} from "./ojs/comun.js"
+```
+
+```{python}
+#| echo: false
+import sys
+sys.path.insert(0, "python")
+from matplotlib_inline.backend_inline import set_matplotlib_formats
+set_matplotlib_formats("svg")
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a encontrar en este tema
+
+Doce problemas, de menor a mayor dificultad. Cada uno tiene el enunciado, un **planteamiento a mano** que permite anticipar el resultado, el **código** con CALFEM y una lectura de lo que sale. Intenta el planteamiento antes de seguir leyendo.
+:::
+
+| Problema | Estructura | Qué se practica |
+|:-:|---|---|
+| [1](#p1) | Viga continua con voladizo | Cargas repartidas en las barras |
+| [2](#p2) | Viga de dos vanos | Carga puntual en el vano y asiento de un apoyo |
+| [3](#p3) | Viga con una rótula | Un giro distinto para cada barra |
+| [4](#p4) | Celosía hiperestática | Barras articuladas y calentamiento de una barra |
+| [5](#p5) | Pórtico empotrado | Cargas en los nudos |
+| [6](#p6) | Pórtico de bases articuladas | Cargas repartidas en la viga y en un pilar |
+| [7](#p7) | Zanca de escalera | Carga vertical en una barra inclinada |
+| [8](#p8) | Pórtico empotrado | Temperatura media y gradiente |
+| [9](#p9) | Pórtico empotrado | Asiento, desplazamiento y giro de una base |
+| [10](#p10) | Pórtico sobre un plano inclinado | Apoyo no concordante |
+| [11](#p11) | Viga de cimentación | Terreno elástico |
+| [12](#p12) | Pórtico de dos plantas | Hipótesis, combinaciones y envolvente |
+
+## 8.1 Cómo están resueltos
+
+### CALFEM
+
+[CALFEM](https://github.com/me1lopig/calfem-python_ITQ) es una biblioteca de la Universidad de Lund para aprender elementos finitos. Tiene una función para cada paso del método, así que el código se lee **en el mismo orden que la teoría**. Se instala con `pip install calfem-python`, y la original, para MATLAB, usa los mismos nombres. En este tema el código está solo en Python, para que todos los problemas sigan el mismo esquema:
+
+| Paso | Función | En estos apuntes |
+|---|---|---|
+| Matriz y cargas de una barra, en globales | `beam2e`, `bar2e` | (2.9), (3.6) y (4.10) |
+| Ensamblaje | `assem` | Tema 3 |
+| Apoyos, solución y reacciones | `solveq` | (4.5) y (4.12) |
+| Movimientos de los extremos de cada barra | `extract_ed` | |
+| Esfuerzos a lo largo de la barra | `beam2s`, `bar2s` | (4.13) |
+| Barra sobre terreno elástico | `beam2we`, `beam2ws` | |
+
+Los movimientos se numeran desde 1. En un pórtico, los del nudo $k$ son $3k-2$, $3k-1$ y $3k$, es decir, $u$, $v$ y $\theta$. La carga repartida se da en **ejes locales** de la barra. Las unidades son kN, m, radianes y °C, y $E = 210$ GPa salvo que se diga otra cosa.
+
+### Lo que CALFEM no trae
+
+Las funciones siguientes están en [cme_calfem.py](python/cme_calfem.py), que tiene que estar en la misma carpeta que los problemas. La primera prepara la numeración y las coordenadas:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+import calfem.core as cfc
+
+ALFA = 1.2e-5                               # dilatación del acero, 1/°C
+
+def modelo(nudos, barras):
+    """Movimientos (u, v, θ) y coordenadas de los extremos de cada barra"""
+    nudos = np.array(nudos, float)
+    gdl = np.arange(1, 3*len(nudos) + 1).reshape(-1, 3)
+    edof = np.array([np.r_[gdl[i - 1], gdl[j - 1]] for i, j in barras])
+    ex, ey = cfc.coordxtr(edof, nudos, gdl)
+    return edof, ex, ey
+
+def direccion(x, y):                        # longitud, coseno y seno
+    L = np.hypot(x[1] - x[0], y[1] - y[0])
+    return L, (x[1] - x[0])/L, (y[1] - y[0])/L
+```
+
+Las dos siguientes son para las cargas. `beam2e` no admite temperatura, y se le suman las fuerzas equivalentes del Tema 4:
+
+```python
+def a_locales(x, y, qx, qy):                # (7.1)
+    """Carga repartida en ejes globales, por metro de barra, pasada a locales"""
+    L, c, s = direccion(x, y)
+    return [c*qx + s*qy, -s*qx + c*qy]
+
+def carga_termica(x, y, ep, Tm, Tg=0):      # (4.8), con el signo cambiado
+    """Fuerzas equivalentes, en globales, de una temperatura media y un gradiente"""
+    E, A, I = ep
+    L, c, s = direccion(x, y)
+    N, M = E*A*ALFA*Tm, E*I*ALFA*Tg
+    return np.array([[-N*c, -N*s, M, N*c, N*s, -M]]).T
+```
+
+La última da los esfuerzos. Si hay temperatura, `beam2s` solo conoce la parte de los movimientos, y hay que añadir la de la barra bloqueada:
+
+```python
+def esfuerzos(x, y, ep, d, q=(0, 0), T=(0, 0), n=65):
+    """Leyes de N, V y M, con los signos de los apuntes, y movimientos locales"""
+    es, mov, s = cfc.beam2s(x, y, ep, d, q, n)
+    E, A, I = ep
+    return dict(x=x, y=y, s=s[:, 0], u=mov[:, 0], v=mov[:, 1],
+                N=es[:, 0] - E*A*ALFA*T[0],
+                V=-es[:, 1],                # CALFEM: signo contrario
+                M=es[:, 2] + E*I*ALFA*T[1])
+
+
+def z(x, n=2):                              # texto con n decimales, sin −0,00
+    return f"{round(float(x), n) + 0:.{n}f}"
+```
+
+::: {.callout-important appearance="simple"}
+## Dos cosas que hay que saber de `beam2s`
+
+- **El cortante sale con el signo contrario** al de estos apuntes. El axil y el flector coinciden.
+- **El número de puntos importa.** En las versiones 3.6.15 y 3.6.16, `beam2s` se detiene con un error (*cannot reshape array*) para algunas combinaciones de longitud y puntos, como 6 m y 41 puntos. Es un problema de redondeo. Con 33 y con 65 puntos no ha fallado con ninguna de las longitudes probadas.
+:::
+
+::: {.callout-note collapse="true"}
+## El dibujo de los diagramas
+
+```python
+AZUL, CLARO, GRIS, NEGRO = "#1f4e79", "#cfe0f1", "#8d949b", "#22303c"
+
+def dibuja(ax, B, que, escala, titulo="", dec=1, rotulos=True):
+    """que: "N", "V", "M" o "deformada". escala: metros de dibujo por unidad"""
+    tope = max([abs(b[que]).max() for b in B] if que != "deformada" else [0])
+    puestos = []
+    for b in B:
+        L, c, s = direccion(b["x"], b["y"])
+        eje, nor = np.array([c, s]), np.array([-s, c])
+        recta = np.array([b["x"][0], b["y"][0]]) + np.outer(b["s"], eje)
+        if que == "deformada":
+            curva = recta + escala*(np.outer(b["u"], eje) + np.outer(b["v"], nor))
+            ax.plot(*recta.T, "--", color=GRIS, lw=1)
+            ax.plot(*curva.T, color=AZUL, lw=2.2)
+            continue
+        val = -b["M"] if que == "M" else b[que]  # M, en el lado traccionado
+        curva = recta + escala*np.outer(val, nor)
+        ax.fill(*np.vstack([recta, curva[::-1]]).T, fc=CLARO, ec=AZUL, lw=0.9)
+        ax.plot(*recta.T, color=NEGRO, lw=2)
+        n = len(val) - 1                    # rótulos: extremos, y máximo del vano
+        sube = np.diff(val)
+        vano = [k for k in range(3, n - 2)
+                if sube[k - 1]*sube[k] <= 0 and np.ptp(val) > 1e-6*tope]
+        for k in [0, n] + vano[:1]:
+            m = abs(val[k])
+            igual = any(np.hypot(*(recta[k] - r)) < 0.1 and abs(m - v) < 0.01*tope
+                        for r, v in puestos)
+            if rotulos and not igual and m > 0.03*tope:
+                puestos.append((recta[k], m))
+                t = f"{m if que == 'M' else val[k]:.{dec}f}"
+                t = t.replace(".", ",").replace("-", "−")
+                dentro = eje*(6 if k == 0 else -6 if k == n else 0)
+                sitio = (10 + 6*abs(s))*nor*np.sign(val[k]) + dentro
+                ax.annotate(t, curva[k], xytext=sitio, textcoords="offset points",
+                            ha="center", va="center", fontsize=10, color=AZUL, zorder=5,
+                            bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.8))
+    ax.set_aspect("equal")
+    ax.margins(0.12)
+    ax.axis("off")
+    ax.set_title(titulo, fontsize=11)
+```
+:::
+
+## 8.2 Vigas
+
+### Problema 1 · Viga continua con voladizo {#p1}
+
+La viga de la figura 8.1 lleva 24 kN/m en toda su longitud y 15 kN en el extremo del voladizo. Calcula los giros en los apoyos, las reacciones y los flectores.
+
+![Figura 8.1. Problema 1.](figuras/t8/fig-8-1.svg){.figura-original fig-alt="Viga empotrada en 1, con rodillos en 2 y 3 y un voladizo hasta 4. Tramos de 6, 5 y 2 metros, 24 kilonewtons por metro y 15 kilonewtons en el extremo." fig-align="center" width="560px"}
+
+**A mano.** El voladizo es isostático, y solo transmite al nudo 3 un momento conocido:
+
+$$
+M_3 = \frac{24\cdot 2^2}{2} + 15\cdot 2 = 78\ \text{kN}\cdot\text{m}
+$$
+
+Quedan dos incógnitas, $\theta_2$ y $\theta_3$. Los momentos de empotramiento son $24\cdot 6^2/12 = 72$ y $24\cdot 5^2/12 = 50$ kN·m, y los equivalentes en los nudos, $72 - 50 = 22$ y $50 - 78 = -28$:
+
+$$
+EI \begin{bmatrix} \frac46 + \frac45 & \frac25\\[1mm] \frac25 & \frac45 \end{bmatrix}
+\begin{Bmatrix} \theta_2\\ \theta_3 \end{Bmatrix} = \begin{Bmatrix} 22\\ -28 \end{Bmatrix}
+\quad\Rightarrow\quad
+\begin{Bmatrix} \theta_2\\ \theta_3 \end{Bmatrix} = \frac{1}{EI}\begin{Bmatrix} 28{,}42\\ -49{,}21 \end{Bmatrix}
+$$
+
+Con $EI = 48\,573$ kN·m² son 0,585 y −1,013 mrad. El momento del empotramiento es el de la barra bloqueada más el que produce $\theta_2$:
+
+$$
+M_1 = 72 + \frac{2EI}{6}\,\theta_2 = 72 + 9{,}47 = 81{,}47\ \text{kN}\cdot\text{m}
+$$
+
+**Con CALFEM.** Este es el esquema que se repite en todo el tema: ensamblar, resolver y volver a las barras.
+
+```{python}
+from cme_calfem import *
+
+ep = [210e6, 84.5e-4, 23130e-8]             # IPE 400, en kPa, m² y m⁴
+nudos = [(0, 0), (6, 0), (11, 0), (13, 0)]
+edof, ex, ey = modelo(nudos, [(1, 2), (2, 3), (3, 4)])
+q = [0, -24]                                # kN/m, en ejes locales
+
+# 1. Matriz y cargas de cada barra, y ensamblaje
+K, f = np.zeros((12, 12)), np.zeros((12, 1))
+for el, x, y in zip(edof, ex, ey):
+    Ke, fe = cfc.beam2e(x, y, ep, q)
+    K, f = cfc.assem(el, K, Ke, f, fe)
+f[11 - 1] += -15                            # 15 kN en el extremo (v4)
+
+# 2. Apoyos y solución
+fijos = np.array([1, 2, 3, 5, 8])           # empotramiento en 1, v2 y v3
+a, r = cfc.solveq(K, f, fijos)
+
+# 3. Esfuerzos
+ed = cfc.extract_ed(edof, a)
+B = [esfuerzos(x, y, ep, d, q) for x, y, d in zip(ex, ey, ed)]
+
+print(f"Giros:      θ2 = {1000*a[5, 0]:.3f} mrad   θ3 = {1000*a[8, 0]:.3f} mrad")
+print(f"Flecha en el extremo: {-1000*a[10, 0]:.2f} mm")
+print(f"Reacciones: R1 = {r[1, 0]:.2f}   R2 = {r[4, 0]:.2f}   R3 = {r[7, 0]:.2f} kN")
+print(f"            M1 = {r[2, 0]:.2f} kN·m")
+print(f"Flectores:  en 2, {B[0]['M'][-1]:.2f}   en 3, {B[1]['M'][-1]:.2f} kN·m")
+print(f"Suma: {r[[1, 4, 7], 0].sum():.2f} kN   Cargas: {24*13 + 15:.2f} kN")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 1. Flectores y deformada."
+#| fig-alt: "Flectores de 81,5 en el empotramiento, 41,2 en el primer vano, 53,1 en el apoyo 2, 10,0 en el segundo vano y 78,0 en el apoyo 3. La deformada baja en el primer vano y en el voladizo."
+fig, ax = plt.subplots(2, 1, figsize=(7.2, 3.4), layout="constrained")
+dibuja(ax[0], B, "M", 0.018, "Flector (kN·m), en el lado traccionado")
+dibuja(ax[1], B, "deformada", 120, "Deformada, ampliada 120 veces")
+ax[0].set(xlim=(-0.7, 13.7), ylim=(-1.4, 2.2))
+ax[1].set(xlim=(-0.7, 13.7), ylim=(-1.1, 0.8))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- El flector en 3 **no depende de la rigidez**: lo fija el voladizo. Es un buen control del programa.
+- El voladizo descarga el segundo vano, donde el flector positivo es de solo 10,0 kN·m. En el primero es de 41,2.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_6x0_11x0_13x0&_barras=1x2x84.5x23130x0x0_2x3x84.5x23130x0x0_3x4x84.5x23130x0x0&_apoyos=1x1x1x1_2x0x1x0_3x0x1x0&_cargas=4x0x-15x0&_rep=1x0x-24_2x0x-24_3x0x-24&_mas=0#i-c7-calculadora) para cambiar los datos.
+
+### Problema 2 · Carga puntual y asiento de un apoyo {#p2}
+
+El apoyo central de la viga de la figura 8.2 baja 10 mm. Calcula los flectores que producen las cargas, los que produce el asiento y los totales.
+
+![Figura 8.2. Problema 2.](figuras/t8/fig-8-2.svg){.figura-original fig-alt="Viga de dos vanos de 8 y 6 metros. 80 kilonewtons en el centro del primero, 15 kilonewtons por metro en el segundo y un asiento de 10 milímetros en el apoyo central." fig-align="center" width="560px"}
+
+**A mano.** Con los extremos articulados condensados, la única incógnita es $\theta_3$. La rigidez del nudo es $3EI/8 + 3EI/6 = 0{,}875\,EI$. Los momentos de empotramiento son $3PL/16 = 120$ y $qL^2/8 = 67{,}5$ kN·m:
+
+$$
+\theta_3 = \frac{120 - 67{,}5}{0{,}875\,EI} = \frac{60}{EI} \qquad\qquad M_3 = -120 + \frac{3EI}{8}\,\theta_3 = -97{,}5\ \text{kN}\cdot\text{m}
+$$
+
+El asiento $\delta$ produce momentos $3EI\delta/L^2$ en cada barra bloqueada, de sentido contrario. Con el mismo procedimiento:
+
+$$
+\theta_3 = \frac{3\delta}{0{,}875}\left(\frac{1}{6^2} - \frac{1}{8^2}\right) = 0{,}417\ \text{mrad} \qquad M_3 = \frac{3EI}{8}\,\theta_3 + \frac{3EI\,\delta}{8^2} = 44{,}3\ \text{kN}\cdot\text{m}
+$$
+
+**Con CALFEM.** La carga puntual se resuelve con un nudo en su punto de aplicación. El asiento se escribe en el último argumento de `solveq`.
+
+```{python}
+from cme_calfem import *
+
+ep = [210e6, 98.8e-4, 33740e-8]             # IPE 450
+nudos = [(0, 0), (4, 0), (8, 0), (14, 0)]   # el 2, bajo la carga puntual
+edof, ex, ey = modelo(nudos, [(1, 2), (2, 3), (3, 4)])
+fijos = np.array([1, 2, 8, 11])             # u1, v1, v3 y v4
+
+def viga(P, q, asiento):
+    eq = [[0, 0], [0, 0], [0, -q]]
+    K, f = np.zeros((12, 12)), np.zeros((12, 1))
+    for el, x, y, qe in zip(edof, ex, ey, eq):
+        Ke, fe = cfc.beam2e(x, y, ep, qe)
+        K, f = cfc.assem(el, K, Ke, f, fe)
+    f[5 - 1] += -P                          # carga en el nudo 2
+    a, r = cfc.solveq(K, f, fijos, np.array([0, 0, -asiento, 0]))
+    ed = cfc.extract_ed(edof, a)
+    B = [esfuerzos(x, y, ep, d, qe) for x, y, d, qe in zip(ex, ey, ed, eq)]
+    return a, r, B
+
+casos = {"Cargas": viga(80, 15, 0), "Asiento": viga(0, 0, 0.010),
+         "Las dos": viga(80, 15, 0.010)}
+print("               R1       R3       R4 (kN)   M en 2   M en 3 (kN·m)")
+for n, (a, r, B) in casos.items():
+    v = [r[1, 0], r[7, 0], r[10, 0], B[0]["M"][-1], B[1]["M"][-1]]
+    print(f"{n:<9s}{v[0]:9.2f}{v[1]:9.2f}{v[2]:9.2f}{v[3]:14.2f}{v[4]:9.2f}")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 2. Flectores de cada hipótesis y de la suma."
+#| fig-alt: "Con las cargas, 111,3 bajo la carga puntual y 97,5 en el apoyo central, en la cara superior. El asiento añade 44,3 en ese apoyo, en la cara inferior. La suma da 133,4 y 53,2."
+fig, ax = plt.subplots(3, 1, figsize=(7.2, 5.4), layout="constrained")
+for e, (n, (a, r, B)) in zip(ax, casos.items()):
+    dibuja(e, B, "M", 0.012, f"{n}: flector (kN·m)")
+    e.set(xlim=(-0.6, 14.6), ylim=(-1.9, 1.6))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- Un asiento de 10 mm reduce casi a la mitad el flector del apoyo, de 97,5 a 53,2 kN·m, pero **aumenta un 20 %** el del vano, de 111,3 a 133,4.
+- Los flectores del asiento son proporcionales a $EI$. Con una viga más rígida serían mayores, al contrario de lo que ocurre con los movimientos debidos a las cargas.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_4x0_8x0_14x0&_barras=1x2x98.8x33740x0x0_2x3x98.8x33740x0x0_3x4x98.8x33740x0x0&_apoyos=1x1x1x0_3x0x1x0_4x0x1x0&_cargas=2x0x-80x0&_rep=3x0x-15&_mas=1&_rep2=&_asi=3x0x-10&_mue=#i-c7-calculadora) para cambiar los datos.
+
+### Problema 3 · Viga con una rótula {#p3}
+
+Calcula las reacciones, el descenso de la rótula y el giro a cada lado (figura 8.3).
+
+![Figura 8.3. Problema 3.](figuras/t8/fig-8-3.svg){.figura-original fig-alt="Viga empotrada en 1, con una rótula a 4 metros y un rodillo en 3, 6 metros más allá. Lleva 15 kilonewtons por metro en toda su longitud." fig-align="center" width="560px"}
+
+**A mano.** Es isostática. El tramo de 6 m se comporta como una viga biapoyada: $R_3 = 15\cdot 6/2 = 45$ kN, y otros 45 kN pasan por la rótula al voladizo de 4 m:
+
+$$
+M_1 = 45\cdot 4 + \frac{15\cdot 4^2}{2} = 300\ \text{kN}\cdot\text{m} \qquad\qquad \delta_2 = \frac{45\cdot 4^3}{3EI} + \frac{15\cdot 4^4}{8EI} = 42{,}1\ \text{mm}
+$$
+
+**Con CALFEM.** En la rótula las dos barras comparten $u$ y $v$, pero **no el giro**. No hace falta una matriz especial. Basta con añadir un movimiento, el 10, y dárselo a la segunda barra. El Tema 5 llega al mismo sitio condensando ese giro.
+
+```{python}
+from cme_calfem import *
+
+ep = [210e6, 72.7e-4, 16270e-8]             # IPE 360
+edof, ex, ey = modelo([(0, 0), (4, 0), (10, 0)], [(1, 2), (2, 3)])
+edof[1, 2] = 10                             # giro propio de la barra 2
+q = [0, -15]
+
+K, f = np.zeros((10, 10)), np.zeros((10, 1))  # 10 movimientos, no 9
+for el, x, y in zip(edof, ex, ey):
+    Ke, fe = cfc.beam2e(x, y, ep, q)
+    K, f = cfc.assem(el, K, Ke, f, fe)
+a, r = cfc.solveq(K, f, np.array([1, 2, 3, 8]))  # empotramiento en 1 y v3
+ed = cfc.extract_ed(edof, a)
+B = [esfuerzos(x, y, ep, d, q) for x, y, d in zip(ex, ey, ed)]
+
+print("Movimientos de cada barra:")
+print(edof)
+print(f"Descenso de la rótula: {-1000*a[4, 0]:.2f} mm")
+print(f"Giros en la rótula: {1000*a[5, 0]:.2f} y {1000*a[9, 0]:.2f} mrad")
+print(f"Reacciones: R1 = {r[1, 0]:.2f}   R3 = {r[7, 0]:.2f} kN")
+print(f"            M1 = {r[2, 0]:.2f} kN·m")
+print(f"Flector en la rótula: {z(B[0]['M'][-1])} kN·m")
+print(f"Flector máximo en la barra 2: {B[1]['M'].max():.2f} kN·m")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 3. Flectores y deformada."
+#| fig-alt: "Flector de 300 en el empotramiento, nulo en la rótula y de 67,5 en el centro de la segunda barra. La deformada tiene un quiebro en la rótula."
+fig, ax = plt.subplots(2, 1, figsize=(7.2, 3.7), layout="constrained")
+dibuja(ax[0], B, "M", 0.005, "Flector (kN·m)")
+dibuja(ax[1], B, "deformada", 30, "Deformada, ampliada 30 veces")
+plt.show()
+```
+
+**Lectura del resultado.** El flector se anula en la rótula, y la deformada tiene ahí un **quiebro** de $15{,}22 + 3{,}07 = 18{,}3$ mrad. Al ser isostática, las reacciones no cambian con la sección. Los movimientos, sí.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_4x0_10x0&_barras=1x2x72.7x16270x0x0_2x3x72.7x16270x1x0&_apoyos=1x1x1x1_3x0x1x0&_cargas=&_rep=1x0x-15_2x0x-15&_mas=0#i-c7-calculadora) para cambiar los datos.
+
+## 8.3 Celosías
+
+### Problema 4 · Celosía con una barra caliente {#p4}
+
+La celosía de la figura 8.4 lleva 40 kN en el nudo 3. Además, el sol calienta 40 °C la diagonal 2–3. Calcula los axiles de cada acción por separado.
+
+![Figura 8.4. Problema 4.](figuras/t8/fig-8-4.svg){.figura-original fig-alt="Celosía de un recuadro de 4 por 3 metros con dos diagonales, sujeta en los nudos 1 y 2. 40 kilonewtons hacia abajo en el nudo 3, y la diagonal de 2 a 3 calentada 40 grados." fig-align="center" width="560px"}
+
+**A mano.** Tiene cinco barras y cuatro movimientos libres: es hiperestática de **grado uno**. Con el método de la flexibilidad se quita la barra 5 y se calculan los axiles de la carga, $N_0$, y los de un axil unidad en la barra 5, $n$:
+
+| Barra | 1–3 | 2–4 | 3–4 | 1–4 | 2–3 |
+|---|--:|--:|--:|--:|--:|
+| $L$ (m) | 4 | 4 | 3 | 5 | 5 |
+| $N_0$ (kN) | 0 | 53,33 | 40 | −66,67 | 0 |
+| $n$ | −0,8 | −0,8 | −0,6 | 1 | 1 |
+
+$$
+\sum n^2L = 16{,}2 \qquad \sum N_0\,n\,L = -576 \qquad\Rightarrow\qquad X = \frac{576}{16{,}2} = 35{,}56\ \text{kN}
+$$
+
+El calor alargaría la barra 5 en $\alpha TL$. Como las demás se lo impiden en parte, queda **comprimida**:
+
+$$
+X = -\frac{EA\,\alpha\,T\,L_5}{\sum n^2 L} = -\frac{120{,}96\cdot 5}{16{,}2} = -37{,}33\ \text{kN}
+$$
+
+**Con CALFEM.** En una celosía cada nudo tiene dos movimientos y la barra es `bar2e`. La temperatura entra como dos fuerzas opuestas en los extremos de la barra, y después se resta del axil.
+
+```{python}
+from cme_calfem import *
+
+E, A = 210e6, 12e-4
+nudos = np.array([(0, 0), (0, 3), (4, 0), (4, 3)], float)
+barras = [(1, 3), (2, 4), (3, 4), (1, 4), (2, 3)]
+gdl = np.arange(1, 9).reshape(-1, 2)        # solo u y v en cada nudo
+edof = np.array([np.r_[gdl[i - 1], gdl[j - 1]] for i, j in barras])
+ex, ey = cfc.coordxtr(edof, nudos, gdl)
+
+def celosia(P, T5):
+    T = [0, 0, 0, 0, T5]                    # solo se calienta la barra 5
+    K, f = np.zeros((8, 8)), np.zeros((8, 1))
+    for el, x, y, t in zip(edof, ex, ey, T):
+        L, c, s = direccion(x, y)
+        fe = E*A*ALFA*t*np.array([[-c, -s, c, s]]).T  # empuja a los dos nudos
+        K, f = cfc.assem(el, K, cfc.bar2e(x, y, [E, A]), f, fe)
+    f[6 - 1] += -P                          # carga en el nudo 3
+    a, r = cfc.solveq(K, f, np.array([1, 2, 3, 4]))
+    ed = cfc.extract_ed(edof, a)
+    N = [cfc.bar2s(x, y, [E, A], d)[0, 0] - E*A*ALFA*t
+         for x, y, d, t in zip(ex, ey, ed, T)]
+    return a, np.array(N)
+
+(a1, N1), (a2, N2) = celosia(40, 0), celosia(0, 40)
+print("Axiles (kN)    1–3      2–4      3–4      1–4      2–3")
+for n, N in (("Carga", N1), ("Calor", N2), ("Las dos", N1 + N2)):
+    print(f"{n:<9s}" + "".join(f"{v:9.2f}" for v in N))
+print(f"Descenso del nudo 3 con la carga: {-1000*a1[5, 0]:.3f} mm")
+print(f"Descenso del nudo 3 con el calor: {-1000*a2[5, 0]:.3f} mm")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 4. Axiles (kN): tracción en azul y compresión en ocre."
+#| fig-alt: "Con la carga, la diagonal 2–3 trabaja a tracción con 35,6 y la 1–4 a compresión con 31,1. Con el calor, las dos diagonales quedan comprimidas con 37,3 y las otras tres barras, traccionadas."
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.9), layout="constrained")
+for e, N, n in zip(ax, (N1, N2), ("Carga de 40 kN", "Barra 2–3, +40 °C")):
+    for k, (x, y, v) in enumerate(zip(ex, ey, N)):
+        color = "#1f4e79" if v > 0 else "#a8641f"
+        e.plot(x, y, color=color, lw=1.5 + abs(v)/9, solid_capstyle="round")
+        p = 0.5 if k < 3 else 0.28          # rótulo fuera del cruce
+        t = f"{v:.1f}".replace(".", ",").replace("-", "−")
+        e.text(x[0] + p*(x[1] - x[0]), y[0] + p*(y[1] - y[0]), t, ha="center",
+               va="center", fontsize=10, color=color,
+               bbox=dict(fc="white", ec="none", pad=1.5))
+    e.plot(*nudos.T, "o", ms=6, mfc="white", mec="#22303c")
+    e.set(aspect="equal", xlim=(-0.5, 4.7), ylim=(-0.4, 3.4))
+    e.set_title(n, fontsize=11)
+    e.axis("off")
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- Los axiles del calor son **37,33 veces la fila de $n$**, con el signo cambiado. Forman un sistema en equilibrio consigo mismo.
+- Las reacciones que produce el calor no son nulas, porque los dos apoyos son fijos, pero su resultante sí lo es.
+- Con las dos acciones, la diagonal 2–3 se queda casi sin axil, y la 1–4 **más que duplica** el suyo: 68,4 kN de compresión, que habría que comprobar a pandeo.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_0x3_4x0_4x3&_barras=1x3x12x0x1x1_2x4x12x0x1x1_3x4x12x0x1x1_1x4x12x0x1x1_2x3x12x0x1x1&_apoyos=1x1x1x0_2x1x1x0&_cargas=3x0x-40x0&_rep=&_mas=1&_rep2=5x40x0&_asi=&_mue=#i-c7-calculadora) para cambiar los datos.
+
+## 8.4 Pórticos con cargas
+
+### Problema 5 · Cargas en los nudos {#p5}
+
+El pórtico de la figura 8.5 tiene todas sus cargas en los nudos. Calcula los movimientos, las reacciones y los flectores.
+
+![Figura 8.5. Problema 5.](figuras/t8/fig-8-5.svg){.figura-original fig-alt="Pórtico empotrado de 6 metros de luz y 4 de altura, con 30 kilonewtons horizontales en el nudo 2 y 120 hacia abajo en los nudos 2 y 3." fig-align="center" width="560px"}
+
+**A mano.** Si se desprecia el alargamiento de las barras, las fuerzas verticales bajan por los pilares **sin producir flexión**. Con la horizontal, los dos nudos se mueven y giran lo mismo, y quedan dos incógnitas, $u$ y $\theta$. Con $EI_p = 11\,962$ y $EI_v = 24\,717$ kN·m²:
+
+$$
+\begin{bmatrix} \dfrac{24EI_p}{h^3} & \dfrac{12EI_p}{h^2}\\[3mm] \dfrac{6EI_p}{h^2} & \dfrac{4EI_p}{h} + \dfrac{6EI_v}{L} \end{bmatrix}
+\begin{Bmatrix} u\\ \theta \end{Bmatrix} = \begin{Bmatrix} 30\\ 0 \end{Bmatrix}
+\quad\Rightarrow\quad
+\begin{aligned} u &= 8{,}85\ \text{mm}\\ \theta &= -1{,}08\ \text{mrad} \end{aligned}
+$$
+
+$$
+M_{base} = \frac{6EI_p}{h^2}\,u + \frac{2EI_p}{h}\,\theta = 33{,}2\ \text{kN}\cdot\text{m}
+$$
+
+**Con CALFEM.** Las barras no llevan carga, y `beam2e` devuelve solo la matriz. Las fuerzas se escriben directamente en `f`.
+
+```{python}
+from cme_calfem import *
+
+pilar = [210e6, 78.1e-4, 5696e-8]           # HEB 200
+viga = [210e6, 62.6e-4, 11770e-8]           # IPE 330
+ep = [pilar, viga, pilar]
+nudos = [(0, 0), (0, 4), (6, 4), (6, 0)]
+edof, ex, ey = modelo(nudos, [(1, 2), (2, 3), (4, 3)])  # pilares, hacia arriba
+
+K, f = np.zeros((12, 12)), np.zeros((12, 1))
+for el, x, y, e in zip(edof, ex, ey, ep):
+    K = cfc.assem(el, K, cfc.beam2e(x, y, e))  # sin cargas en las barras
+f[4 - 1] = 30                               # H en el nudo 2
+f[5 - 1] = f[8 - 1] = -120                  # V en los nudos 2 y 3
+
+a, r = cfc.solveq(K, f, np.array([1, 2, 3, 10, 11, 12]))
+ed = cfc.extract_ed(edof, a)
+B = [esfuerzos(x, y, e, d) for x, y, e, d in zip(ex, ey, ep, ed)]
+
+print("Nudo    u (mm)   v (mm)   θ (mrad)")
+for k in (2, 3):
+    print(f"{k:3d}" + "".join(f"{1000*x:10.3f}" for x in a[3*k - 3:3*k, 0]))
+print("Base   Rx (kN)  Ry (kN)  M (kN·m)")
+for k in (1, 4):
+    print(f"{k:3d}" + "".join(f"{x:10.2f}" for x in r[3*k - 3:3*k, 0]))
+print(f"Flector en la viga: {B[1]['M'][0]:.2f} y {B[1]['M'][-1]:.2f} kN·m")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 5. Flectores y deformada."
+#| fig-alt: "Flectores de 33,4 y 33,1 en las bases y de 26,8 y 26,7 en los extremos de la viga, con el signo cambiado de un lado a otro. El pórtico se desplaza hacia la derecha."
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1), layout="constrained")
+dibuja(ax[0], B, "M", 0.022, "Flector (kN·m)")
+dibuja(ax[1], B, "deformada", 60, "Deformada, ampliada 60 veces")
+for e in ax: e.set(xlim=(-1.4, 7.4), ylim=(-0.4, 5.2))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- La solución a mano, con barras inextensibles, da un 0,5 % menos de desplazamiento. En pórticos bajos el axil influye muy poco.
+- Al no haber cargas en las barras, **todos los flectores son rectas**. Basta conocerlos en los extremos.
+- Comprobación con momentos respecto a la base 1: $33{,}36 + 33{,}15 + 128{,}91\cdot 6 - 120\cdot 6 - 30\cdot 4 = 0$, salvo el redondeo.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_0x4_6x4_6x0&_barras=1x2x78.1x5696x0x0_2x3x62.6x11770x0x0_4x3x78.1x5696x0x0&_apoyos=1x1x1x1_4x1x1x1&_cargas=2x30x-120x0_3x0x-120x0&_rep=&_mas=0#i-c7-calculadora) para cambiar los datos.
+
+### Problema 6 · Cargas repartidas {#p6}
+
+El pórtico de la figura 8.6 tiene las bases articuladas. Calcula los flectores de la carga de cubierta, los del viento y los de las dos juntas.
+
+![Figura 8.6. Problema 6.](figuras/t8/fig-8-6.svg){.figura-original fig-alt="Pórtico de bases articuladas, de 8 metros de luz y 5 de altura, con 18 kilonewtons por metro en la viga y viento de 4 en el pilar izquierdo." fig-align="center" width="560px"}
+
+**A mano.** Con la carga de cubierta hay simetría: los nudos no se desplazan y giran lo mismo en sentidos opuestos. Queda una incógnita. Con $EI_p = 16\,991$ y $EI_v = 48\,573$ kN·m²:
+
+$$
+\left(\frac{3EI_p}{h} + \frac{2EI_v}{L}\right)\theta_2 = -\frac{qL^2}{12} = -96 \qquad\Rightarrow\qquad \theta_2 = -4{,}30\ \text{mrad}
+$$
+
+$$
+M_2 = \frac{3EI_p}{h}\,|\theta_2| = 43{,}8\ \text{kN}\cdot\text{m} \qquad\qquad M_{vano} = \frac{18\cdot 8^2}{8} - 43{,}8 = 100{,}2\ \text{kN}\cdot\text{m}
+$$
+
+Con el viento, las reacciones verticales salen por equilibrio: $\pm 4\cdot 5\cdot 2{,}5/8 = \pm 6{,}25$ kN.
+
+**Con CALFEM.** `a_locales` pasa cada carga a los ejes de su barra. En el pilar, el eje local $x'$ sube y el $y'$ apunta a la izquierda, así que un viento hacia la derecha es negativo.
+
+```{python}
+from cme_calfem import *
+
+pilar = [210e6, 91.0e-4, 8091e-8]           # HEB 220
+viga = [210e6, 84.5e-4, 23130e-8]           # IPE 400
+ep = [pilar, viga, pilar]
+nudos = [(0, 0), (0, 5), (8, 5), (8, 0)]
+edof, ex, ey = modelo(nudos, [(1, 2), (2, 3), (4, 3)])
+
+def portico(cubierta, viento):
+    global_ = [(viento, 0), (0, -cubierta), (0, 0)]  # cargas en ejes globales
+    eq = [a_locales(x, y, *g) for x, y, g in zip(ex, ey, global_)]
+    K, f = np.zeros((12, 12)), np.zeros((12, 1))
+    for el, x, y, e, q in zip(edof, ex, ey, ep, eq):
+        Ke, fe = cfc.beam2e(x, y, e, q)
+        K, f = cfc.assem(el, K, Ke, f, fe)
+    a, r = cfc.solveq(K, f, np.array([1, 2, 10, 11]))  # bases articuladas
+    ed = cfc.extract_ed(edof, a)
+    B = [esfuerzos(x, y, e, d, q) for x, y, e, d, q in zip(ex, ey, ep, ed, eq)]
+    return a, r, B
+
+casos = {"Cubierta": portico(18, 0), "Viento": portico(0, 4),
+         "Las dos": portico(18, 4)}
+print("              Rx1      Ry1      Rx4      Ry4      M2       M3    u2 (mm)")
+for n, (a, r, B) in casos.items():
+    print(f"{n:<9s}" + "".join(f"{r[k, 0]:9.2f}" for k in (0, 1, 9, 10))
+          + f"{B[1]['M'][0]:9.2f}{B[1]['M'][-1]:9.2f}{1000*a[3, 0]:9.2f}")
+viga2 = casos["Las dos"][2][1]
+print(f"Flector máximo en la viga, con las dos: {viga2['M'].max():.2f} kN·m")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 6. Flectores de cada hipótesis y de la suma."
+#| fig-alt: "Con la cubierta, 44 en las esquinas y 100 en el centro. Con el viento, 22 y 28 en las esquinas. Con las dos, 22 a la izquierda, 72 a la derecha y 98 en el vano."
+fig, ax = plt.subplots(1, 3, figsize=(7.6, 2.7), layout="constrained")
+for e, (n, (a, r, B)) in zip(ax, casos.items()):
+    dibuja(e, B, "M", 0.018, f"{n} (kN·m)", dec=0)
+    e.set(xlim=(-2.4, 10.4), ylim=(-0.3, 7.2))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- El viento **descarga** la esquina izquierda, de 43,8 a 22,2 kN·m, y carga la derecha hasta 72,2. Como puede soplar en los dos sentidos, las dos esquinas se dimensionan con 72,2.
+- El desplazamiento horizontal, de 18,8 mm, se debe casi por completo al viento. Es $h/266$, mucho para una construcción con cerramientos frágiles. Con las bases empotradas sería bastante menor.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_0x5_8x5_8x0&_barras=1x2x91x8091x0x0_2x3x84.5x23130x0x0_4x3x91x8091x0x0&_apoyos=1x1x1x0_4x1x1x0&_cargas=&_rep=2x0x-18_1x4x0&_mas=0#i-c7-calculadora) para cambiar los datos.
+
+### Problema 7 · Zanca de escalera {#p7}
+
+La zanca de la figura 8.7 sube 3 m en 4 m de planta y sigue en un rellano de 2,5 m. La carga de la zanca se da **por metro en planta**. Compara dos apoyos en el nudo 3: un rodillo y un apoyo fijo.
+
+![Figura 8.7. Problema 7, con apoyo fijo en el nudo 3.](figuras/t8/fig-8-7.svg){.figura-original fig-alt="Zanca de escalera que sube 3 metros en 4 de planta, seguida de un rellano de 2,5 metros. 10 kilonewtons por metro en planta en la zanca y 8 en el rellano, con apoyos en los dos extremos." fig-align="center" width="560px"}
+
+**A mano.** Primero, la carga. La zanca mide 5 m, con $\cos\alpha = 0{,}8$ y $\text{sen}\,\alpha = 0{,}6$. Por metro de barra son $10\cdot 0{,}8 = 8$ kN/m, y en ejes locales, con (7.1):
+
+$$
+p_x' = -8\cdot 0{,}6 = -4{,}8\ \text{kN/m} \qquad\qquad p_y' = -8\cdot 0{,}8 = -6{,}4\ \text{kN/m}
+$$
+
+Con el **rodillo** es isostática, y los flectores son los de una viga de 6,5 m en planta:
+
+$$
+R_3 = \frac{40\cdot 2 + 20\cdot 5{,}25}{6{,}5} = 28{,}5\ \text{kN} \qquad\qquad M_2 = 28{,}5\cdot 2{,}5 - \frac{8\cdot 2{,}5^2}{2} = 46{,}2\ \text{kN}\cdot\text{m}
+$$
+
+Con el **apoyo fijo**, si las barras no se alargan, el nudo 2 no se puede mover, y solo gira:
+
+$$
+\left(\frac{3EI}{5} + \frac{3EI}{2{,}5}\right)\theta_2 = \frac{6{,}4\cdot 5^2}{8} - \frac{8\cdot 2{,}5^2}{8} = 13{,}75
+$$
+
+$$
+M_2 = -20 + \frac{3EI}{5}\,\theta_2 = -15{,}4\ \text{kN}\cdot\text{m}
+$$
+
+**Con CALFEM.**
+
+```{python}
+from cme_calfem import *
+
+ep = [30e6, 0.18, 1*0.18**3/12]             # losa de 1 m × 0,18 m
+edof, ex, ey = modelo([(0, 0), (4, 3), (6.5, 3)], [(1, 2), (2, 3)])
+cos = 4/5
+eq = [a_locales(ex[0], ey[0], 0, -10*cos),  # 10 kN por metro en planta
+      a_locales(ex[1], ey[1], 0, -8)]
+print("Carga en la zanca, en ejes locales:", np.round(eq[0], 2), "kN/m")
+
+def escalera(fijos):
+    K, f = np.zeros((9, 9)), np.zeros((9, 1))
+    for el, x, y, q in zip(edof, ex, ey, eq):
+        Ke, fe = cfc.beam2e(x, y, ep, q)
+        K, f = cfc.assem(el, K, Ke, f, fe)
+    a, r = cfc.solveq(K, f, np.array(fijos))
+    ed = cfc.extract_ed(edof, a)
+    B = [esfuerzos(x, y, ep, d, q) for x, y, d, q in zip(ex, ey, ed, eq)]
+    return a, r, B
+
+casos = {"Rodillo en 3": escalera([1, 2, 8]),
+         "Apoyo fijo en 3": escalera([1, 2, 7, 8])}
+for n, (a, r, B) in casos.items():
+    print(n)
+    R = [z(r[k, 0]) for k in (0, 1, 6, 7)]
+    print(f"  Reacciones en 1: {R[0]} y {R[1]} kN   En 3: {R[2]} y {R[3]} kN")
+    M1, M2 = B[0]["M"], B[1]["M"]
+    print(f"  Flector: {M1.max():.2f} en la zanca y {M2[0]:.2f} en el quiebro, kN·m")
+    print(f"  Axil de la zanca: de {B[0]['N'][0]:.2f} a {B[0]['N'][-1]:.2f} kN")
+    print(f"  Descenso del nudo 2: {-1000*a[4, 0]:.2f} mm")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 7. Flectores con cada apoyo, a la misma escala."
+#| fig-alt: "Con rodillo, 49,7 en la zanca y 46,2 en el quiebro, en la cara inferior. Con apoyo fijo, 13,2 en la zanca y 15,0 en el quiebro, en la cara superior."
+fig, ax = plt.subplots(1, 2, figsize=(7.4, 2.7), layout="constrained")
+for e, (n, (a, r, B)) in zip(ax, casos.items()):
+    dibuja(e, B, "M", 0.025, f"{n}: flector (kN·m)")
+    e.set(xlim=(-0.6, 7.2), ylim=(-0.4, 3.9))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- El apoyo fijo reduce el flector máximo a **menos de un tercio** y casi elimina el descenso. A cambio aparece un empuje horizontal de 53 kN por metro de ancho, casi tan grande como la carga vertical.
+- El flector del quiebro **cambia de cara**. Si se arma la losa para un caso y en la obra ocurre el otro, la armadura queda en el lado equivocado.
+- La realidad está entre los dos: depende de si el forjado puede resistir ese empuje. Ante la duda, se comprueban ambos.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=30&_nudos=0x0_4x3_6.5x3&_barras=1x2x1800x48600x0x0_2x3x1800x48600x0x0&_apoyos=1x1x1x0_3x1x1x0&_cargas=&_rep=1x0x-8_2x0x-8&_mas=0#i-c7-calculadora) para cambiar los datos.
+
+## 8.5 Temperatura y movimientos de los apoyos
+
+### Problema 8 · Efectos térmicos en un pórtico {#p8}
+
+La viga de la cubierta de la figura 8.8 se calienta 30 °C de media, y su cara superior está 20 °C más caliente que la inferior. Calcula el efecto de cada parte, y compara el de la media con el que tendría el mismo pórtico con las bases articuladas.
+
+![Figura 8.8. Problema 8.](figuras/t8/fig-8-8.svg){.figura-original fig-alt="Pórtico empotrado de 10 metros de luz y 4 de altura con la viga calentada 30 grados de media y con la cara superior 20 grados más caliente que la inferior." fig-align="center" width="560px"}
+
+**A mano.** Hay simetría, y si se desprecia el acortamiento por axil, la viga crece libremente $\alpha T_m L = 3{,}6$ mm, 1,8 a cada lado. Solo falta el giro. Con $EI_p = 23\,646$ y $EI_v = 70\,854$ kN·m², la rigidez del nudo es:
+
+$$
+k = \frac{4EI_p}{h} + \frac{2EI_v}{L} = 37\,817\ \text{kN}\cdot\text{m}
+$$
+
+**Media.** El desplazamiento de 1,8 mm hace de asiento impuesto en la cabeza de los pilares:
+
+$$
+\theta_2 = \frac{1}{k}\,\frac{6EI_p}{h^2}\cdot 0{,}0018 = \frac{15{,}96}{k} = 0{,}422\ \text{mrad}
+$$
+
+$$
+M_{base} = 15{,}96 - \frac{2EI_p}{h}\,\theta_2 = 11{,}0\ \text{kN}\cdot\text{m}
+$$
+
+**Gradiente.** $T_g = 20/0{,}45 = 44{,}4$ °C/m. La viga bloqueada tendría un momento constante $EI_v\,\alpha\,T_g = 37{,}8$ kN·m, y al soltar los nudos:
+
+$$
+\theta_2 = \frac{37{,}8}{k} = 0{,}999\ \text{mrad} \qquad M_{viga} = 37{,}8 - \frac{2EI_v}{L}\,\theta_2 = 23{,}6\ \text{kN}\cdot\text{m}
+$$
+
+**Con CALFEM.** `carga_termica` añade las fuerzas equivalentes, y `esfuerzos` recibe la temperatura para corregir el axil y el flector de la viga.
+
+```{python}
+from cme_calfem import *
+
+pilar = [210e6, 106e-4, 11260e-8]           # HEB 240
+viga = [210e6, 98.8e-4, 33740e-8]           # IPE 450
+ep = [pilar, viga, pilar]
+nudos = [(0, 0), (0, 4), (10, 4), (10, 0)]
+edof, ex, ey = modelo(nudos, [(1, 2), (2, 3), (4, 3)])
+
+def portico(Tm, Tg, fijos=(1, 2, 3, 10, 11, 12)):
+    T = [(0, 0), (Tm, Tg), (0, 0)]          # temperatura solo en la viga
+    K, f = np.zeros((12, 12)), np.zeros((12, 1))
+    for el, x, y, e, t in zip(edof, ex, ey, ep, T):
+        K, f = cfc.assem(el, K, cfc.beam2e(x, y, e), f, carga_termica(x, y, e, *t))
+    a, r = cfc.solveq(K, f, np.array(fijos))
+    ed = cfc.extract_ed(edof, a)
+    B = [esfuerzos(x, y, e, d, T=t) for x, y, e, d, t in zip(ex, ey, ep, ed, T)]
+    return a, r, B
+
+art = (1, 2, 10, 11)                        # las mismas bases, articuladas
+casos = {"Media": portico(30, 0), "Gradiente": portico(0, 20/0.45),
+         "Las dos": portico(30, 20/0.45), "Media, bases art.": portico(30, 0, art)}
+print("                     M base   M viga   N viga     u3   v centro   (kN, m; mm)")
+for n, (a, r, B) in casos.items():
+    p, v = B[0], B[1]
+    print(f"{n:<18s}{z(p['M'][0]):>9s}{v['M'][0]:9.2f}{v['N'][0]:9.2f}"
+          f"{1000*a[6, 0]:7.2f}{1000*v['v'][32]:11.2f}")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 8. Flectores y deformadas de la temperatura media y del gradiente."
+#| fig-alt: "Con la media, 10,9 en las bases y 5,9 en las esquinas. Con el gradiente, 23,6 constante en la viga y 11,7 en las bases. En los dos casos la viga se arquea hacia arriba."
+fig, ax = plt.subplots(2, 2, figsize=(7.4, 4.0), layout="constrained")
+for k, n in enumerate(("Media", "Gradiente")):
+    dibuja(ax[0, k], casos[n][2], "M", 0.022, f"{n}: flector (kN·m)")
+    dibuja(ax[1, k], casos[n][2], "deformada", 150, "Deformada, ampliada 150 veces")
+for e in ax.flat: e.set(xlim=(-2.4, 12.4), ylim=(-0.4, 6))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- El gradiente **tracciona la cara fría**, la inferior, aunque la viga se arquee hacia arriba. Con las cargas ocurre lo contrario: la cara traccionada es la convexa.
+- En las bases los dos efectos **se compensan casi por completo**, 10,91 y −11,68. En la viga, no. Es una casualidad de estos datos, y no conviene contar con ella: las dos temperaturas no llegan a la vez.
+- Con las bases articuladas, los flectores de la media bajan de 10,9 a 3,5. Una estructura que puede moverse apenas nota la temperatura.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_0x4_10x4_10x0&_barras=1x2x106x11260x0x0_2x3x98.8x33740x0x0_4x3x106x11260x0x0&_apoyos=1x1x1x1_4x1x1x1&_cargas=&_rep=&_mas=1&_rep2=2x30x44.444444&_asi=&_mue=#i-c7-calculadora) para cambiar los datos.
+
+### Problema 9 · Movimientos de un apoyo {#p9}
+
+El terreno cede bajo la base 4 del pórtico del problema 5 (figura 8.9). Baja 12 mm, se desplaza 5 mm hacia fuera y gira 2 mrad en sentido horario. Calcula los flectores de cada movimiento.
+
+![Figura 8.9. Problema 9.](figuras/t8/fig-8-9.svg){.figura-original fig-alt="El pórtico del problema 5, sin cargas. La base 4 baja 12 milímetros, se desplaza 5 hacia fuera y gira 2 milirradianes en sentido horario." fig-align="center" width="560px"}
+
+**A mano.** Se hace el asiento, que es el más habitual. Es un caso **antisimétrico**: los dos nudos giran lo mismo. La fuerza horizontal total es nula, y de ahí sale $u = -h\,\theta/2$. Al sustituir en el equilibrio del nudo:
+
+$$
+\left(\frac{EI_p}{h} + \frac{6EI_v}{L}\right)\theta = -\frac{6EI_v}{L^2}\,\delta = -49{,}4 \qquad\Rightarrow\qquad \theta = -1{,}78\ \text{mrad}
+$$
+
+$$
+M = \frac{EI_p}{h}\,|\theta| = 5{,}33\ \text{kN}\cdot\text{m}\ \text{, constante en los pilares}
+$$
+
+**Con CALFEM.** No hay ninguna carga: `f` es un vector de ceros, y toda la acción está en los valores impuestos. La matriz se ensambla una sola vez.
+
+```{python}
+from cme_calfem import *
+
+pilar = [210e6, 78.1e-4, 5696e-8]           # HEB 200
+viga = [210e6, 62.6e-4, 11770e-8]           # IPE 330
+ep = [pilar, viga, pilar]
+edof, ex, ey = modelo([(0, 0), (0, 4), (6, 4), (6, 0)], [(1, 2), (2, 3), (4, 3)])
+fijos = np.array([1, 2, 3, 10, 11, 12])
+
+K = np.zeros((12, 12))
+for el, x, y, e in zip(edof, ex, ey, ep):
+    K = cfc.assem(el, K, cfc.beam2e(x, y, e))
+
+def mueve(dx=0, dy=0, giro=0):              # movimiento de la base 4
+    a, r = cfc.solveq(K, np.zeros((12, 1)), fijos, np.array([0, 0, 0, dx, dy, giro]))
+    ed = cfc.extract_ed(edof, a)
+    return a, r, [esfuerzos(x, y, e, d) for x, y, e, d in zip(ex, ey, ep, ed)]
+
+casos = {"Asiento, 12 mm": mueve(dy=-0.012), "Desplaz., 5 mm": mueve(dx=0.005),
+         "Giro, −2 mrad": mueve(giro=-0.002),
+         "Los tres": mueve(0.005, -0.012, -0.002)}
+print("                    Rx4      Ry4 (kN)  M1       M2       M3       M4 (kN·m)")
+for n, (a, r, B) in casos.items():
+    M = [B[0]["M"][0], B[1]["M"][0], B[1]["M"][-1], B[2]["M"][0]]
+    print(f"{n:<15s}{z(r[9, 0]):>9s}{z(r[10, 0]):>9s}"
+          + "".join(f"{v:9.2f}" for v in M))
+
+# Reacciones de la base 4 para movimientos unidad: la matriz es simétrica
+R = np.column_stack([mueve(*u)[1][9:, 0] for u in np.eye(3)])
+print("Rigidez del apoyo 4 (kN, m):")
+print(np.round(R, 1) + 0)
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 9. Flectores y deformadas de cada movimiento."
+#| fig-alt: "Con el asiento, 5,3 en todas las esquinas y bases. Con el desplazamiento, 7,9 en las bases y 4,6 en la viga. Con el giro, 12,8 en la base que gira y 7,5 en la otra."
+fig, ax = plt.subplots(2, 3, figsize=(7.6, 4.0), layout="constrained")
+for k, (n, (a, r, B)) in enumerate(list(casos.items())[:3]):
+    dibuja(ax[0, k], B, "M", 0.045, f"{n} (kN·m)")
+    dibuja(ax[1, k], B, "deformada", 80)
+for e in ax.flat: e.set(xlim=(-1.7, 7.7), ylim=(-1.2, 5.2))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- Un giro de solo 2 mrad, 2 mm por metro, produce el flector **mayor** de los tres. En una zapata con carga excéntrica es tan importante como el asiento.
+- La última matriz contiene las reacciones de la base 4 cuando se mueve una unidad en cada dirección. Es **simétrica**: la fuerza vertical que aparece al girar es igual al momento que aparece al bajar (Betti). También es la rigidez con la que el pórtico se resiste al terreno, útil para combinarla con la del suelo.
+- Todo es proporcional a $EI$. En hormigón, la fluencia reduce la rigidez con el tiempo, y los esfuerzos de un asiento lento son menores que los calculados.
+
+El enlace siguiente incluye el asiento y el desplazamiento. La calculadora no admite un giro impuesto.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_0x4_6x4_6x0&_barras=1x2x78.1x5696x0x0_2x3x62.6x11770x0x0_4x3x78.1x5696x0x0&_apoyos=1x1x1x1_4x1x1x1&_cargas=&_rep=&_mas=1&_rep2=&_asi=4x5x-12&_mue=#i-c7-calculadora) para cambiar los datos.
+
+## 8.6 Apoyos especiales
+
+### Problema 10 · Apoyo no concordante {#p10}
+
+El pilar derecho del pórtico de la figura 8.10 descansa en un rodillo sobre un plano inclinado 20°. Calcula la reacción, el deslizamiento del apoyo y los flectores.
+
+![Figura 8.10. Problema 10.](figuras/t8/fig-8-10.svg){.figura-original fig-alt="Pórtico empotrado en 1, con pilares de 4 y 3 metros. El pie del segundo descansa en un rodillo sobre un plano inclinado 20 grados. 18 kilonewtons por metro en la viga y 15 horizontales en el nudo 2." fig-align="center" width="560px"}
+
+**A mano.** El apoyo impide moverse en una dirección que no es la de los ejes globales. Con (5.1) se giran **solo los movimientos del nudo 4**, y con (5.3) toda la matriz:
+
+$$
+\mathbf K^n = \mathbf G^T\,\mathbf K\,\mathbf G \qquad\qquad \mathbf F^n = \mathbf G^T\,\mathbf F
+$$
+
+$\mathbf G$ es la matriz unidad, salvo el bloque del nudo 4, que lleva los cosenos y senos de 20°. Después se impide el movimiento 11, que ahora es perpendicular al plano.
+
+La reacción $R$ es perpendicular al plano, así que sus componentes son $-R\,\text{sen}\,20°$ y $R\cos 20°$. Eso basta para **comprobar** el resultado por equilibrio.
+
+**Con CALFEM.** `solveq` resuelve el sistema girado sin ningún cambio. La segunda parte lo comprueba de otra manera: en lugar del apoyo, una **biela** muy rígida, perpendicular al plano.
+
+```{python}
+from cme_calfem import *
+
+pilar = [210e6, 106e-4, 11260e-8]           # HEB 240
+viga = [210e6, 84.5e-4, 23130e-8]           # IPE 400
+ep = [pilar, viga, pilar]
+nudos = [(0, 0), (0, 4), (6, 4), (6, 1)]
+edof, ex, ey = modelo(nudos, [(1, 2), (2, 3), (4, 3)])
+eq = [[0, 0], [0, -18], [0, 0]]
+alfa = np.radians(20)                       # inclinación del plano
+c, s = np.cos(alfa), np.sin(alfa)
+
+K, f = np.zeros((12, 12)), np.zeros((12, 1))
+for el, x, y, e, q in zip(edof, ex, ey, ep, eq):
+    Ke, fe = cfc.beam2e(x, y, e, q)
+    K, f = cfc.assem(el, K, Ke, f, fe)
+f[4 - 1] += 15                              # H en el nudo 2
+
+# A. Ejes propios en el nudo 4: el 10 sigue el plano y el 11 es perpendicular
+G = np.eye(12)
+G[9:11, 9:11] = [[c, -s], [s, c]]           # (5.1)
+an, rn = cfc.solveq(G.T @ K @ G, G.T @ f, np.array([1, 2, 3, 11]))
+a = G @ an                                  # vuelta a los ejes globales
+ed = cfc.extract_ed(edof, a)
+B = [esfuerzos(x, y, e, d, q) for x, y, e, d, q in zip(ex, ey, ep, ed, eq)]
+
+print(f"Movimiento del apoyo según el plano: {1000*an[9, 0]:.3f} mm")
+Rn, M = rn[10, 0], B[1]["M"]
+print(f"Reacción perpendicular al plano: {Rn:.2f} kN")
+print(f"  En ejes globales: {-s*Rn:.2f} y {c*Rn:.2f} kN")
+print(f"Empotramiento: {rn[0, 0]:.2f} y {rn[1, 0]:.2f} kN   M = {rn[2, 0]:.2f} kN·m")
+print(f"Flector en la viga: {M[0]:.2f}, {M.max():.2f} y {M[-1]:.2f} kN·m")
+
+# B. Comprobación: una biela muy rígida, perpendicular al plano, en lugar del apoyo
+K2, f2 = np.zeros((14, 14)), np.vstack([f, [[0], [0]]])
+K2[:12, :12] = K
+Kb = cfc.bar2e([6 + s, 6], [1 - c, 1], [1e10, 1])  # de 1 m, desde un punto fijo
+K2 = cfc.assem(np.array([13, 14, 10, 11]), K2, Kb)
+a2, r2 = cfc.solveq(K2, f2, np.array([1, 2, 3, 13, 14]))
+desliza = 1000*(c*a2[9, 0] + s*a2[10, 0])
+print(f"Con una biela: {desliza:.3f} mm y {np.hypot(*r2[12:, 0]):.2f} kN")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 10. Flectores y deformada, con el plano en ocre."
+#| fig-alt: "Flectores de 5,7 en el empotramiento, 23,5 en el nudo 2, 37,3 en el vano, 66,9 en el nudo 3 y nulo en el rodillo. El apoyo desliza cuesta abajo."
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.0), layout="constrained")
+dibuja(ax[0], B, "M", 0.018, "Flector (kN·m)")
+dibuja(ax[1], B, "deformada", 40, "Deformada, ampliada 40 veces")
+for e in ax:
+    e.plot([6 - 1.1*c, 6 + 1.1*c], [1 - 1.1*s, 1 + 1.1*s], color="#a8641f", lw=1.5)
+plt.show()
+```
+
+**Lectura del resultado.** El rodillo desliza 9 mm cuesta abajo. La reacción es de 65,16 kN, y con ella se comprueba el equilibrio:
+
+$$
+\begin{aligned}
+\sum F_x &= 7{,}29 + 15 - 22{,}29 = 0\\
+\sum F_y &= 46{,}77 + 61{,}23 - 18\cdot 6 = 0\\
+\sum M_1 &= -5{,}68 + 61{,}23\cdot 6 + 22{,}29\cdot 1 - 108\cdot 3 - 15\cdot 4 = 0
+\end{aligned}
+$$
+
+El último resultado sale 0,01, por el redondeo. Además, el flector en el nudo 3 es la componente horizontal por la altura del pilar: $22{,}29\cdot 3 = 66{,}9$ kN·m.
+
+La biela da los mismos números y es el recurso habitual en programas que no admiten apoyos inclinados. No conviene exagerar su rigidez, porque una matriz con números de tamaños muy distintos pierde precisión.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_0x4_6x4_6x1_6.34202x0.060307&_barras=1x2x106x11260x0x0_2x3x84.5x23130x0x0_4x3x106x11260x0x0_5x4x100000x0x1x1&_apoyos=1x1x1x1_5x1x1x0&_cargas=2x15x0x0&_rep=2x0x-18&_mas=0#i-c7-calculadora) para cambiar los datos.
+
+### Problema 11 · Viga de cimentación {#p11}
+
+La viga de la figura 8.11 recibe tres pilares y descansa en un terreno con un módulo de balasto de 30 000 kN/m³. Calcula los asientos, la presión sobre el terreno y los flectores. ¿Es válido suponer que la viga es rígida?
+
+![Figura 8.11. Problema 11.](figuras/t8/fig-8-11.svg){.figura-original fig-alt="Viga de cimentación de 10 metros con tres pilares que bajan 350, 600 y 350 kilonewtons, a medio metro de los extremos y en el centro, sobre un terreno representado por muelles." fig-align="center" width="560px"}
+
+**A mano.** El terreno empuja con $k = k_s\,b = 36\,000$ kN/m por metro de viga y por metro de asiento. La relación entre las dos rigideces la da la **longitud elástica**. Con $EI = 648\,000$ kN·m²:
+
+$$
+\lambda = \sqrt[4]{\frac{k}{4EI}} = 0{,}343\ \text{m}^{-1} \qquad\qquad \lambda L = 3{,}43
+$$
+
+Como orientación, una viga se toma como rígida si $\lambda L < \pi/4$ y como flexible si $\lambda L > \pi$. Aquí no se puede suponer rígida. Si se hiciera, la presión sería uniforme, $1300/(1{,}2\cdot 10) = 108{,}3$ kPa, y los flectores:
+
+$$
+M_{centro} = 130\cdot\frac{5^2}{2} - 350\cdot 4{,}5 = 50\ \text{kN}\cdot\text{m} \qquad\qquad M_{vano} = -296\ \text{kN}\cdot\text{m}
+$$
+
+**Con CALFEM.** `beam2we` es la barra con el terreno incluido en su matriz. A diferencia de las demás de este tema, **no es exacta**: supone que la deformada es un polinomio de tercer grado, y hay que dividir la viga hasta que el resultado se estabilice.
+
+```{python}
+from cme_calfem import *
+
+b, h = 1.2, 0.6                             # sección de la viga (m)
+ks = 30e3                                   # módulo de balasto (kN/m³)
+ep = [30e6, b*h, b*h**3/12, 0, ks*b]        # E, A, I, kX y kY
+P = {0.5: 350, 5: 600, 9.5: 350}            # posición y carga, m y kN
+
+def cimentacion(n):                         # n: barras en cada tramo
+    tramos = [0, 0.5, 5, 9.5, 10]
+    X = np.unique(np.concatenate([np.linspace(i, j, n + 1)
+                                  for i, j in zip(tramos, tramos[1:])]))
+    edof, ex, ey = modelo([(x, 0) for x in X], [(k, k + 1) for k in range(1, len(X))])
+    N = 3*len(X)
+    K, f = np.zeros((N, N)), np.zeros((N, 1))
+    for el, x, y in zip(edof, ex, ey):
+        K = cfc.assem(el, K, cfc.beam2we(x, y, ep))
+    for x, p in P.items():
+        f[3*np.argmin(abs(X - x)) + 1] += -p
+    a, r = cfc.solveq(K, f, np.array([1]))  # solo se impide el deslizamiento
+    ed = cfc.extract_ed(edof, a)
+    es = [cfc.beam2ws(x, y, ep, d, nep=33) for x, y, d in zip(ex, ey, ed)]
+    s = np.concatenate([x[0] + e[2][:, 0] for x, e in zip(ex, es)])
+    v = np.concatenate([e[1][:, 1] for e in es])
+    M = np.concatenate([e[0][:, 2] for e in es])
+    return s, v, M
+
+print("Barras   Asiento central (mm)   M en el centro   M entre pilares (kN·m)")
+for n in (1, 2, 4, 8, 16):
+    s, v, M = cimentacion(n)
+    print(f"{4*n:4d}{-1000*np.interp(5, s, v):20.3f}{M.max():18.2f}{M.min():15.2f}")
+p = -ks*v                                   # presión sobre el terreno (kPa)
+print(f"Presión: de {p.min():.1f} a {p.max():.1f} kPa   Media: {1300/(b*10):.1f} kPa")
+print(f"Resultante: {b*np.trapezoid(p, s):.1f} kN   Cargas: {sum(P.values())} kN")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 11. Flector y presión sobre el terreno. En ocre, la presión media."
+#| fig-alt: "El flector vale 172 bajo el pilar central, en la cara inferior, y 218 entre pilares, en la superior. La presión va de 95 kilopascales en la parte central a 147 en los extremos."
+fig, ax = plt.subplots(2, 1, figsize=(7.2, 4.0), layout="constrained", sharex=True)
+for e, y, t in ((ax[0], M, "Flector (kN·m)"), (ax[1], p, "Presión (kPa)")):
+    e.fill_between(s, y, color=CLARO)
+    e.plot(s, y, color=AZUL, lw=2)
+    e.axhline(0, color=NEGRO, lw=1.5)
+    e.invert_yaxis()                        # M, en el lado traccionado
+    e.set_ylabel(t)
+    e.grid(alpha=0.3)
+ax[1].axhline(1300/(b*10), color="#a8641f", ls="--", lw=1.3)
+ax[1].set_xlabel("x (m)")
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- Con una barra por tramo el error ya es de un 2 % en el flector. Con cuatro por tramo no cambian las cifras que interesan.
+- Suponer la viga rígida da **50 kN·m bajo el pilar central, cuando son 172**. Queda muy del lado de la inseguridad. Entre pilares ocurre lo contrario, 296 frente a 218.
+- La presión máxima, en los extremos, es un 36 % mayor que la media.
+- Si en algún punto saliera una presión negativa, el modelo no valdría: el terreno no tira de la viga. Habría que quitar los muelles de esa zona y repetir.
+
+El balasto es una simplificación del terreno, y su valor depende del tamaño de la cimentación. Conviene repetir el cálculo con la mitad y con el doble.
+
+## 8.7 Un caso completo
+
+### Problema 12 · Pórtico con combinaciones {#p12}
+
+El pórtico de la figura 8.12 está sometido a cuatro acciones: carga permanente $G$, sobrecarga de uso $Q$, viento $V$ y temperatura $T$. Obtén los esfuerzos de cálculo con las combinaciones del CTE DB-SE.
+
+![Figura 8.12. Problema 12.](figuras/t8/fig-8-12.svg){.figura-original fig-alt="Pórtico empotrado de una crujía de 6 metros y dos plantas de 4 y 3,5 metros, con carga permanente, sobrecarga y temperatura en las vigas, y viento de 14 y 8 kilonewtons en los nudos de la izquierda." fig-align="center" width="560px"}
+
+**A mano.** Como la estructura es lineal, no hace falta resolver cada combinación. Se calcula **una vez cada acción** y se suman los resultados con sus coeficientes: 1,35 para la permanente desfavorable y 0,80 para la favorable, 1,50 para la variable principal y $1{,}50\,\psi_0$ para las que la acompañan. $\psi_0$ vale 0,7 para la sobrecarga en viviendas y 0,6 para el viento y la temperatura.
+
+| Combinación | $G$ | $Q$ | $V$ | $T$ | Qué busca |
+|---|--:|--:|--:|--:|---|
+| C1 | 1,35 | 1,50 | 0,90 | | Flector en las vigas |
+| C2 | 1,35 | 1,05 | 1,50 | | Flector en los pilares |
+| C3 | 0,80 | | 1,50 | | Tracción en un pilar |
+| C4 | 1,35 | 1,05 | | 1,50 | Efecto de la temperatura |
+
+En un proyecto hay más: el viento en el otro sentido y todas las acciones a la vez, entre otras.
+
+**Con CALFEM.** Una matriz, cuatro vectores de cargas y cuatro sumas.
+
+```{python}
+from cme_calfem import *
+
+pilar = [210e6, 106e-4, 11260e-8]           # HEB 240
+viga = [210e6, 72.7e-4, 16270e-8]           # IPE 360
+nudos = [(0, 0), (6, 0), (0, 4), (6, 4), (0, 7.5), (6, 7.5)]
+barras = [(1, 3), (2, 4), (3, 5), (4, 6), (3, 4), (5, 6)]
+ep = [pilar]*4 + [viga]*2
+edof, ex, ey = modelo(nudos, barras)
+fijos = np.array([1, 2, 3, 4, 5, 6])
+
+K = np.zeros((18, 18))                      # una sola matriz para todo
+for el, x, y, e in zip(edof, ex, ey, ep):
+    K = cfc.assem(el, K, cfc.beam2e(x, y, e))
+
+def hipotesis(q=0, H=(0, 0), T=0):
+    eq = [[0, 0]]*4 + [[0, -q]]*2           # carga en las vigas
+    Tb = [(0, 0)]*4 + [(T, 0)]*2            # temperatura en las vigas
+    f = np.zeros((18, 1))
+    for el, x, y, e, w, t in zip(edof, ex, ey, ep, eq, Tb):
+        f[el - 1] += cfc.beam2e(x, y, e, w)[1] + carga_termica(x, y, e, *t)
+    f[7 - 1] += H[0]                        # viento en los nudos 3 y 5
+    f[13 - 1] += H[1]
+    a, r = cfc.solveq(K, f, fijos)
+    ed = cfc.extract_ed(edof, a)
+    B = [esfuerzos(*b) for b in zip(ex, ey, ep, ed, eq, Tb)]
+    return dict(a=a[:, 0], **{k: np.array([b[k] for b in B]) for k in ("M", "N")})
+
+H = dict(G=hipotesis(q=22), Q=hipotesis(q=12),
+         V=hipotesis(H=(14, 8)), T=hipotesis(T=25))
+comb = {"C1: 1,35 G + 1,5 Q + 0,9 V": dict(G=1.35, Q=1.5, V=0.9),
+        "C2: 1,35 G + 1,05 Q + 1,5 V": dict(G=1.35, Q=1.05, V=1.5),
+        "C3: 0,8 G + 1,5 V": dict(G=0.8, V=1.5),
+        "C4: 1,35 G + 1,05 Q + 1,5 T": dict(G=1.35, Q=1.05, T=1.5)}
+C = {n: {k: sum(g*H[h][k] for h, g in c.items()) for k in ("a", "M", "N")}
+     for n, c in comb.items()}
+
+print("                               M en vigas      M en pilares   N en 2–4     u6")
+print("                             mín.      máx.      |máx.|          (kN)     (mm)")
+for n, c in {**H, **C}.items():
+    Mv, Mp = c["M"][4:], abs(c["M"][:4])
+    print(f"{n:<28s}{Mv.min():6.1f}{Mv.max():10.1f}{Mp.max():11.1f}"
+          f"{c['N'][1, 0]:14.1f}{1000*c['a'][15]:9.2f}")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del dibujo"
+#| fig-cap: "Problema 12. Flectores de la combinación C2 y envolvente de las cuatro."
+#| fig-alt: "En C2, el mayor flector es de 144, en el extremo derecho de la viga de la primera planta. La envolvente muestra, para cada sección, el valor mayor y el menor."
+Mmax, Mmin = (g([c["M"] for c in C.values()], axis=0) for g in (np.max, np.min))
+fig, ax = plt.subplots(1, 2, figsize=(7.4, 4.1), layout="constrained")
+s = np.linspace(0, 1, 65)
+def leyes(M):
+    return [dict(x=x, y=y, s=s*direccion(x, y)[0], M=m) for x, y, m in zip(ex, ey, M)]
+C2 = list(C.values())[1]
+dibuja(ax[0], leyes(C2["M"]), "M", 0.008, "C2: flector (kN·m)", dec=0)
+for M in (Mmax, Mmin):
+    dibuja(ax[1], leyes(M), "M", 0.008, "Envolvente de C1 a C4 (kN·m)", rotulos=False)
+for e in ax: e.set(xlim=(-2, 8), ylim=(-0.3, 9))
+plt.show()
+```
+
+**Lectura del resultado.**
+
+- El flector mayor de las vigas es de 144,8 kN·m, en C1, y C2 da casi lo mismo, 144,2. No se podía saber de antemano cuál mandaba, y por eso se calculan todas.
+- En los pilares también manda C1, con 115,2 kN·m. La tabla decía que C2 buscaba ese máximo, y no lo encuentra: aquí pesa más la sobrecarga que el viento.
+- En C3, el pilar 1–3 conserva una compresión de $0{,}8\cdot 132 - 1{,}5\cdot 10{,}7 = 89{,}5$ kN. No se levanta.
+- La temperatura apenas influye, porque con solo dos pilares la viga se dilata casi libre. En un edificio largo se acumula, y por eso se ponen juntas de dilatación.
+- El desplome se comprueba en servicio, sin mayorar. El viento da 6,1 mm, $H/1230$.
+
+El enlace abre la combinación C2, con las cargas ya mayoradas.
+
+[Abrir este problema en la calculadora](tema7.html?i=c7-calculadora&_m=0&_E=210&_nudos=0x0_6x0_0x4_6x4_0x7.5_6x7.5&_barras=1x3x106x11260x0x0_2x4x106x11260x0x0_3x5x106x11260x0x0_4x6x106x11260x0x0_3x4x72.7x16270x0x0_5x6x72.7x16270x0x0&_apoyos=1x1x1x1_2x1x1x1&_cargas=3x21x0x0_5x12x0x0&_rep=5x0x-42.3_6x0x-42.3&_mas=0#i-c7-calculadora) para cambiar los datos.
+
+## 8.8 ¿Son correctos estos resultados?
+
+Se han comprobado de tres maneras:
+
+1. **A mano**, con los planteamientos anteriores.
+2. **Con otro programa.** El del Tema 7, escrito aparte y en otro lenguaje, da lo mismo en los doce problemas. En el 11, con 201 muelles en lugar de `beam2we`.
+3. **Con resultados publicados** por otros autores. El mismo código, con los datos de cada uno, los reproduce:
+
+```{python}
+#| code-fold: true
+#| code-summary: "Código del contraste"
+from cme_calfem import *
+
+def resuelve(nudos, barras, ep, fijos, eq=None, cargas=(), T=None, valores=None,
+             rotulas=()):
+    """Los pasos de los problemas anteriores, reunidos en una función"""
+    edof, ex, ey = modelo(nudos, barras)
+    n = 3*len(nudos)
+    for barra, giro in rotulas:             # giro propio (2 = I, 5 = J)
+        n += 1
+        edof[barra - 1, giro] = n
+    eq = eq or [[0, 0]]*len(barras)
+    T = T or [0]*len(barras)
+    K, f = np.zeros((n, n)), np.zeros((n, 1))
+    for el, x, y, e, q, t in zip(edof, ex, ey, ep, eq, T):
+        Ke, fe = cfc.beam2e(x, y, e, q)
+        K, f = cfc.assem(el, K, Ke, f, fe + carga_termica(x, y, e, t))
+    for i, F in cargas:
+        f[i - 1] += F
+    a, r = cfc.solveq(K, f, np.array(fijos), valores)
+    ed = cfc.extract_ed(edof, a)
+    B = [esfuerzos(x, y, e, d, q, (t, 0))
+         for x, y, e, d, q, t in zip(ex, ey, ep, ed, eq, T)]
+    return a[:, 0], r[:, 0], B
+
+filas = []
+# 1. Manual de CALFEM, exs_beam2: pórtico de 6 × 4 m
+p, v = [200e6, 2e-3, 1.6e-5], [200e6, 6e-3, 5.4e-5]
+a, r, B = resuelve([(0, 0), (0, 4), (6, 4), (6, 0)], [(2, 1), (3, 4), (2, 3)],
+                   [p, p, v],
+                   [1, 2, 3, 10, 11], eq=[[0, 0], [0, 0], [0, -10]], cargas=[(4, 2)])
+filas += [("CALFEM: desplazamiento u2 (mm)", 1000*a[3], 7.5357),
+          ("CALFEM: reacción Ry4 (kN)", r[10], 31.259),
+          ("CALFEM: flector en el nudo 3 (kN·m)", B[2]["M"][-1], -15.707)]
+# 2. UPV/EHU, resuelto 5.4: viga biempotrada, 2 + 3 m, con 700 kN en una rótula
+e = [210e6, 1, 96000e-8]
+a, r, B = resuelve([(0, 0), (2, 0), (5, 0)], [(1, 2), (2, 3)], [e, e],
+                   [1, 2, 3, 7, 8, 9], cargas=[(5, -700)], rotulas=[(2, 2)])
+filas += [("UPV/EHU 5.4: flecha en la rótula (mm)", -1000*a[4], 7.143)]
+# 3. UPV/EHU, resuelto 5.5: viga de 10 + 10 m, con un asiento central de 30 mm
+e = [200e6, 1, 2e5*1e-8]
+a, r, B = resuelve([(0, 0), (10, 0), (20, 0)], [(1, 2), (2, 3)], [e, e],
+                   [1, 2, 3, 5, 8], valores=np.array([0, 0, 0, -0.030, 0]))
+filas += [("UPV/EHU 5.5: momento en A (kN·m)", r[2], 617.12),
+          ("UPV/EHU 5.5: reacción en B (kN)", r[4], -164.54)]
+# 4. UPV/EHU, propuesto 5.1: calentamiento con el que B recorre 1 mm (α = 2,5·10⁻⁵)
+e = [70e6, 1e-4, 7.1429e-10]
+a, r, B = resuelve([(0, 0), (1, 0), (1, -1)], [(1, 2), (2, 3)], [e, e],
+                   [1, 2, 3, 7, 8, 9], T=[1, 0])
+filas += [("UPV/EHU 5.1: incremento térmico (°C)", 0.001/a[3]*1.2/2.5, 40)]
+# 5. Universidad de Málaga, 5.2: tres barras de 1 m con una rótula
+e = [210e6, 28.5e-4, 1940e-8]
+a, r, B = resuelve([(0, 0), (1, 0), (2, 0), (2, 1)], [(1, 2), (2, 3), (3, 4)],
+                   [e]*3, [1, 2, 3, 10, 11, 12], eq=[[0, -19.6], [0, -19.6], [0, 0]],
+                   cargas=[(7, -9.8)], rotulas=[(2, 2)])
+filas += [("Málaga 5.2: reacción Ry1 (kN)", r[1], 22.41199),
+          ("Málaga 5.2: momento M1 (kN·m)", r[2], 12.61199),
+          ("Málaga 5.2: momento M4 (kN·m)", r[11], 3.46724)]
+
+print("Caso                                       aquí   publicado")
+for n, x, y in filas:
+    print(f"{n:<39s}{x:9.3f}{y:11.3f}")
+```
+
+Los datos y los resultados publicados son del [manual de CALFEM](https://calfem-matlab-manual.readthedocs.io/en/latest/exs_beam2.html), de los [problemas resueltos](https://ocw.ehu.eus/mod/resource/view.php?id=31703) y [propuestos](https://ocw.ehu.eus/mod/resource/view.php?id=31704) de la UPV/EHU y del [libro de Blanco, González y García](https://ingmec.ual.es/~jlblanco/papers/blanco2012calculo_matricial_estructuras.pdf), de la Universidad de Málaga. Son buenas colecciones para seguir practicando.
+
+**Descargas.** Los problemas, para ejecutarlos o cambiarlos: [1](python/t8_01_voladizo.py), [2](python/t8_02_asiento.py), [3](python/t8_03_rotula.py), [4](python/t8_04_celosia.py), [5](python/t8_05_nudos.py), [6](python/t8_06_repartidas.py), [7](python/t8_07_escalera.py), [8](python/t8_08_termico.py), [9](python/t8_09_apoyos.py), [10](python/t8_10_inclinado.py), [11](python/t8_11_cimentacion.py), [12](python/t8_12_combinaciones.py) y el [contraste](python/t8_13_contraste.py). Todos necesitan [cme_calfem.py](python/cme_calfem.py) en la misma carpeta.
+
+## 8.9 Problemas propuestos
+
+Resuélvelos a mano o cambiando los datos de los anteriores.
+
+**1. Viga de dos vanos iguales de 6 m, con los tres apoyos simples, 20 kN/m y $EI = 20\,000$ kN·m². ¿Cuánto cambia el flector del apoyo central si este baja 15 mm?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Sin asiento, $qL^2/8 = 90$ kN·m, en la cara superior. El asiento da $3EI\delta/L^2 = 25$ kN·m, en la inferior. Quedan **65 kN·m**, y el apoyo central pasa de 150 a 141,7 kN.
+:::
+
+**2. Viga biempotrada de 8 m con una rótula en el centro, 10 kN/m y perfil IPE 360. Calcula el momento en los empotramientos y el descenso de la rótula.**
+
+::: {.callout-note collapse="true"}
+## Solución
+Por simetría, por la rótula no pasa cortante. Son dos voladizos de 4 m: $M = 10\cdot 4^2/2 = 80$ kN·m, y el descenso es $qa^4/8EI$ con $a = 4$ m, **9,37 mm**. Sin la rótula, el momento sería $qL^2/12 = 53{,}3$ kN·m.
+:::
+
+**3. El pórtico del problema 5, con las bases articuladas y solo la fuerza de 30 kN. ¿Cuánto aumenta el desplazamiento?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Cada base recibe 15 kN, y los flectores de las esquinas son $15\cdot 4 = 60$ kN·m. El desplazamiento es de **36,6 mm**, más de cuatro veces los 8,9 mm del pórtico empotrado. En las esquinas, el flector pasa de 26,8 a 60 kN·m.
+:::
+
+**4. En el pórtico del problema 8 se calientan 30 °C las tres barras, sin gradiente. ¿Cambian los flectores respecto a calentar solo la viga?**
+
+::: {.callout-note collapse="true"}
+## Solución
+No: **10,91** en las bases y **5,95** en las esquinas, como antes. Los dos pilares se alargan lo mismo, 1,44 mm, y la viga sube sin deformarse. Solo habría flectores nuevos si se calentara un pilar más que el otro.
+:::
+
+**5. El pórtico del problema 10, con el rodillo sobre un plano horizontal. ¿Qué ocurre con el momento del empotramiento?**
+
+::: {.callout-note collapse="true"}
+## Solución
+La reacción es vertical, de 55,4 kN, y el apoyo se desplaza 21,3 mm hacia la derecha. El pilar derecho queda sin flexión, y toda la fuerza horizontal va al empotramiento, cuyo momento pasa de −5,68 a **51,7 kN·m**. Una pendiente de 20° cambia por completo el reparto.
+:::
+
+**6. El pórtico del problema 12, con las bases articuladas y solo el viento. ¿Cuánto vale el desplazamiento del nudo 6?**
+
+::: {.callout-note collapse="true"}
+## Solución
+**18,8 mm**, frente a 6,1 con las bases empotradas. La primera planta se lleva casi todo: el nudo 4 se desplaza ya 15,2 mm.
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En una viga con una rótula interior, las dos barras que llegan a ella comparten…", ["u, v y θ", "solo θ", "u y v, pero no θ", "solo v"], 2, "Cada barra gira por su cuenta. En el código, la segunda recibe un número de movimiento nuevo para su giro.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Un asiento de apoyo se introduce en CALFEM…", ["como una fuerza en el vector f", "en los valores impuestos de solveq", "cambiando la coordenada del nudo", "con un muelle"], 1, "Es un movimiento conocido. solveq pasa su efecto al segundo miembro y calcula la reacción.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Se duplica la inercia de todas las barras de un pórtico hiperestático. Los flectores de un asiento…", ["no cambian", "se reducen a la mitad", "se duplican, si la deformación por axil es despreciable", "se multiplican por cuatro"], 2, "Con movimientos impuestos, los esfuerzos son proporcionales a la rigidez. Con cargas, dependen solo de la relación entre rigideces.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Una barra de una celosía isostática se calienta. ¿Qué axiles aparecen?", ["Compresión en esa barra", "Ninguno", "Tracción en esa barra", "Compresión en todas"], 1, "Nada impide que se alargue. Los axiles del problema 4 existen porque sobra una barra.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "La carga de 10 kN/m en planta sobre una barra con cos α = 0,8 equivale, por metro de barra, a…", ["12,5 kN/m", "10 kN/m", "6 kN/m", "8 kN/m"], 3, "La misma carga total se reparte en una longitud mayor: 10 · 0,8.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "En un apoyo no concordante, la reacción es…", ["vertical", "perpendicular al plano de deslizamiento", "paralela al plano de deslizamiento", "horizontal"], 1, "Sin rozamiento, el plano solo puede empujar en su perpendicular.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "¿Con qué elemento hay que refinar la malla para mejorar el resultado?", ["beam2e con carga repartida", "bar2e con temperatura", "beam2we, sobre terreno elástico", "Con los tres"], 2, "En los dos primeros los esfuerzos son exactos con cualquier número de barras. beam2we usa una deformada aproximada.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "Para obtener los esfuerzos de diez combinaciones de cuatro acciones en una estructura lineal hay que resolver el sistema…", ["diez veces", "cuarenta veces", "cuatro veces", "una vez"], 2, "Una por acción. Las combinaciones son sumas de resultados, y la matriz es siempre la misma.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
