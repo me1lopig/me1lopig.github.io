@@ -12,7 +12,7 @@ import {calcula, comprueba, curva, desdePanel, errorDatos, EJEMPLOS, FALLOS, PRU
 import {fmt, tx} from "./ojs/barras.js"
 import {AZ, OC} from "./ojs/dibujos.js"
 import {svgCurvas} from "./ojs/dibujos2.js"
-import {svgEstructura} from "./ojs/dibujos7.js"
+import {svgCalculadora} from "./ojs/dibujos7.js"
 import {panel, rango, numero, opcion, lista, casilla, tabla} from "./ojs/controles.js"
 import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
 ```
@@ -336,7 +336,7 @@ viewof ca = {
 {
   const d = desdePanel(ca), r = calcula(d), z = (x, n) => fmt(Math.abs(x) < 0.5 * 10 ** -n ? 0 : x, n), eq = comprueba(r), F = Math.max(1, ...r.F.map(Math.abs)), bien = eq.every((x) => Math.abs(x) < 1e-6 * F);
   const ap = [...new Set([...d.apoyos, ...d.muelles].map((f) => f[0]))].sort((a, b) => a - b), libre = (k) => !r.B.some((b) => (b.i === k && !b.rI) || (b.j === k && !b.rJ));
-  return html`${svgDesdeTexto(svgEstructura(d, r, ca.m))}
+  return html`${svgDesdeTexto(svgCalculadora(d, r, ca.m))}
   <div class="dos-tablas"><table class="tabla-res compacta"><thead><tr><th>Nudo</th><th>u (mm)</th><th>v (mm)</th><th>θ (mrad)</th></tr></thead><tbody>
     ${d.nudos.map((_, k) => html`<tr><td>${k + 1}</td><td class="num">${z(1000 * r.u[3 * k], 2)}</td><td class="num">${z(1000 * r.u[3 * k + 1], 2)}</td><td class="num">${libre(k + 1) ? "—" : z(1000 * r.u[3 * k + 2], 2)}</td></tr>`)}
   </tbody></table>

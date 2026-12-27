@@ -19,7 +19,7 @@ function apoyo([u, v, t], a) {
 }
 
 // d: tablas del programa; r: su resultado; modo: Datos, Deformada, Axil N, Cortante V o Flector M
-export function svgEstructura(d, r, modo) {
+export function svgCalculadora(d, r, modo) {
   const xs = d.nudos.map((p) => p[0]), ys = d.nudos.map((p) => p[1]), W = Math.max(...xs) - Math.min(...xs), H = Math.max(...ys) - Math.min(...ys), w = 440, mg = 62, es = Math.min((w - 2 * mg) / Math.max(W, 1e-9), 250 / Math.max(H, 1e-9)), h = Math.round(H * es + 2 * mg + 34);
   const x0 = (w - W * es) / 2 - Math.min(...xs) * es, y0 = h - 34 - mg + Math.min(...ys) * es, X = (x) => x0 + x * es, Y = (y) => y0 - y * es, ls = r.B.map((b) => curva(b, 40)), LL = Math.max(W, H);
   const pto = (b, x, n) => [X(b.X[0]) + x * b.c * es - n * b.s, Y(b.X[1]) - x * b.s * es - n * b.c];     // n: píxeles hacia +y′
