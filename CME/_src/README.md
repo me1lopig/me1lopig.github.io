@@ -1,0 +1,43 @@
+# Fuentes de la web CME (Cálculo Matricial de Estructuras)
+
+Web: <https://me1lopig.github.io/CME/>
+
+Hecha con [Quarto](https://quarto.org), con la misma estructura que [MR](../../MR/_src/README.md). La web renderizada vive en `CME/`. No edites a mano sus `.html`: se sobrescriben al publicar.
+
+| Ruta | Qué es |
+|---|---|
+| `_quarto.yml` | Menú, barra lateral y tema. **Cada tema nuevo se añade aquí en tres sitios**: `render`, `navbar` y `sidebar` |
+| `index.qmd`, `bibliografia.qmd`, `temaN.qmd` | Portada, fuentes y temas |
+| `estilos.scss`, `estilos-oscuro.scss` | Los de MR más un bloque final, «Ajustes propios de CME» |
+| `ojs/barras.js` | Motor de cálculo del tema 1 y formato de números, con pruebas en `tests/` |
+| `ojs/dibujos.js` | Gráficos SVG de los interactivos |
+| `ojs/controles.js`, `ojs/comun.js` | Paneles, test y plegables (iguales que en MR) |
+| `julia/*.jl`, `octave/*.m` y sus `salidas/` | Scripts y su salida real. Los `.m` sirven para MATLAB y Octave |
+| `figuras/generar_figuras.py` | Dibuja las figuras. Lienzo de 460 de ancho y letra de 15, para que se lean en el móvil |
+| `CORRECCIONES.md` | Cambios respecto a las diapositivas (ninguna página lo enlaza) |
+
+## Publicar cambios
+
+```bash
+python3 CME/_src/figuras/generar_figuras.py   # si cambian las figuras
+CME/_src/julia/ejecutar.sh                    # si cambian los scripts de Julia
+CME/_src/octave/ejecutar.sh                   # si cambian los de MATLAB / Octave
+CME/_src/publicar.sh                          # pruebas, render y copia a CME/
+python3 generar.py --comprobar && python3 -m pytest -q tests
+```
+
+## Plan de temas
+
+1. Conceptos básicos (hecho).
+2. Coordenadas y matrices elementales, con la transformación de coordenadas.
+3. El método directo de la rigidez.
+4. Problemas particulares de carga y apoyo.
+5. Técnicas complementarias.
+6. Métodos matriciales indirectos.
+7. Programación del método (no está en las diapositivas).
+
+## Convenciones
+
+- Notación de las diapositivas: **F**, **u**, **K** y **A** para la estructura, y la prima (′) para los ejes locales de la barra. Axil positivo en tracción.
+- Azul para lo relativo a la rigidez (equilibrio) y ocre para la flexibilidad (compatibilidad).
+- El pórtico de cinco nudos de la figura 1.5 es el ejemplo común a varios temas.

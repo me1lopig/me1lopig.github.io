@@ -1,0 +1,74 @@
+project:
+  type: website
+  # Se renderiza en una carpeta oculta y publicar.sh copia el resultado a CME/.
+  output-dir: .site
+  render:
+    - index.qmd
+    - tema1.qmd
+    - bibliografia.qmd
+  resources:
+    - ojs/*
+    - julia/*.jl
+    - octave/*.m
+
+lang: es
+
+execute:
+  freeze: auto        # el código Python solo se vuelve a ejecutar si cambia el .qmd
+
+website:
+  title: "Cálculo Matricial de Estructuras"
+  site-url: https://me1lopig.github.io/CME/
+  description: "Apuntes interactivos de cálculo matricial de estructuras de barras: desarrollos, gráficos interactivos, código en Python, Julia y MATLAB/Octave y cuestionarios resueltos."
+  page-navigation: true
+  reader-mode: true
+  search:
+    location: navbar
+    type: textbox
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - text: "Temas"
+        menu:
+          - href: tema1.qmd
+            text: "1 · Conceptos básicos"
+      - href: bibliografia.qmd
+        text: Bibliografía
+    right:
+      - text: "Elasticidad"
+        href: https://me1lopig.github.io/ERM/
+      - text: "Cálculo de Estructuras"
+        href: https://me1lopig.github.io/calculo-estructuras/apuntes/
+      - icon: github
+        href: https://github.com/me1lopig/me1lopig.github.io/tree/main/CME
+        aria-label: Código fuente
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - section: "Temas"
+        contents:
+          - tema1.qmd
+      - bibliografia.qmd
+  page-footer:
+    left: "© German · Cálculo Matricial de Estructuras"
+    right: "Hecho con [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilos.scss]
+      dark: [darkly, estilos.scss, estilos-oscuro.scss]
+    toc: true
+    toc-depth: 3
+    toc-title: "En este tema"
+    number-sections: false
+    code-copy: true
+    code-tools: false
+    code-fold: false
+    html-math-method: mathjax
+    fig-cap-location: bottom
+    smooth-scroll: true
+    link-external-newwindow: true
+    include-after-body: ampliar.html

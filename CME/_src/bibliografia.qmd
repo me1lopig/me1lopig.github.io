@@ -1,0 +1,18 @@
+---
+title: "Bibliografía"
+subtitle: "Cálculo Matricial de Estructuras"
+description: "Textos de referencia y fuentes usadas para completar los apuntes."
+---
+
+## Textos de referencia
+
+- Alarcón, E., Álvarez Cabal, R. y Gómez Lera, M. S. *Cálculo matricial de estructuras*. Reverté, Barcelona.
+- Ávila, F., Puertas, E., Martínez-Castro, A. y Gallego, R. (2021). [*Cálculo Matricial de Estructuras*](http://hdl.handle.net/10481/67070). Universidad de Granada. De acceso libre.
+- Blanco Claraco, J. L., González Herrera, A. y García Manrique, J. M. (2012). [*Análisis estático de estructuras por el método matricial*](https://ingmec.ual.es/~jlblanco/papers/blanco2012calculo_matricial_estructuras.pdf). Universidad de Málaga. De acceso libre.
+- McGuire, W., Gallagher, R. H. y Ziemian, R. D. (2000). [*Matrix Structural Analysis*](https://digitalcommons.bucknell.edu/books/7/), 2.ª ed. Wiley, Nueva York.
+
+## Fuentes usadas en el Tema 1
+
+- Felippa, C. A. (2001). [*A historical outline of matrix structural analysis: a play in three acts*](https://scipedia.com/public/Felippa_2001a). *Computers & Structures*, 79, 1313–1324. Evolución histórica de los métodos matriciales.
+
+Todas las figuras se han dibujado para esta web. Las fórmulas se comprueban con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.

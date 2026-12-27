@@ -1,0 +1,2 @@
+Rigidez:       u = 0.100 mm    N1 = 21.0 kN   N2 = -14.0 kN
+Flexibilidad:  X = -14.0 kN    N1 = 21.0 kN   N2 = -14.0 kN

@@ -1,0 +1,4 @@
+k = 210 y 140 kN/mm
+u = 0.500 y 1.000 mm   (con A: 0.500 y 1.000)
+N = 105 y 70 kN
+K*A = I: si   rango de la matriz completa: 2 de 3

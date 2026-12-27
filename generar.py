@@ -469,7 +469,7 @@ def generar_sitemap(rutas: list[tuple[str, str]]) -> str:
 
 
 # Webs de apuntes cuyas páginas interiores también van en el sitemap
-APUNTES_CON_TEMAS = ("MS", "MR")
+APUNTES_CON_TEMAS = ("MS", "MR", "CME")
 
 
 def rutas_sitemap(raiz: Path = RAIZ) -> list[tuple[str, str]]:
