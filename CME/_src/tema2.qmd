@@ -1,0 +1,917 @@
+---
+title: "Tema 2. Coordenadas y matrices elementales"
+subtitle: "Cálculo Matricial de Estructuras"
+description: "Ejes locales y globales, matriz de rigidez de cada tipo de barra, deducida paso a paso, y cambio de ejes para poder unir barras de distinta dirección."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {biarticulada, rigida, articuladaRigida, rigidaArticulada, TIPOS, barraPlana, aGlobales, bloques, giro2, giro3, rad, phiRectangular, ejercicioCelosia, ejercicioPilar, ejercicioGiro} from "./ojs/matrices.js"
+import {fmt, tx, par, signo} from "./ojs/barras.js"
+import {AZ, RO, OC} from "./ojs/dibujos.js"
+import {svgBarraDef, svgEjes, svgCurvas} from "./ojs/dibujos2.js"
+import {panel, rango, numero, opcion, lista} from "./ojs/controles.js"
+import {crearTest, plegable, botonContador, svgDesdeTexto} from "./ojs/comun.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+A escribir la **matriz de rigidez** de cualquier barra en sus propios ejes y a saber de dónde sale cada término. A pasarla a los **ejes globales**, que es lo que permite unir barras de distinta dirección. Y a hacer el camino contrario: obtener los **esfuerzos** de una barra a partir de los movimientos de sus extremos.
+:::
+
+## 2.1 La ecuación de la barra
+
+El Tema 1 mostró que, si se conocen los movimientos de los nudos, se puede calcular lo que ocurre en toda la estructura. La pieza que hace posible ese paso es la **ecuación matricial de la barra**, que relaciona las fuerzas y los movimientos de sus dos extremos:
+
+::: {.ec-clave}
+$$
+\mathbf P' = \mathbf K'\,\boldsymbol\delta' \tag{2.1}
+$$
+:::
+
+La prima indica que todo está en los **ejes locales** de la barra. Si se separan los dos extremos, I y J, la matriz queda dividida en cuatro bloques:
+
+$$
+\begin{Bmatrix} \mathbf P'_I\\ \mathbf P'_J \end{Bmatrix} =
+\begin{bmatrix} \mathbf K'_{II} & \mathbf K'_{IJ}\\ \mathbf K'_{JI} & \mathbf K'_{JJ} \end{bmatrix}
+\begin{Bmatrix} \boldsymbol\delta'_I\\ \boldsymbol\delta'_J \end{Bmatrix} \tag{2.2}
+$$
+
+Cada bloque dice qué fuerzas aparecen en un extremo cuando se mueve uno de los dos. Por ejemplo, $\mathbf K'_{IJ}$ da las fuerzas en I debidas a los movimientos de J.
+
+El plan del tema tiene tres pasos: definir los ejes (2.2), obtener $\mathbf K'$ para cada tipo de barra (2.3) y pasarla a ejes globales (2.4).
+
+## 2.2 Sistemas de coordenadas
+
+El eje local $x'$ va **del extremo I al J**. En el plano, el eje $y'$ se obtiene girando $x'$ noventa grados en sentido antihorario. Los giros y los momentos son positivos en sentido antihorario. En los ejes globales, los movimientos se escriben con $\Delta$ y las fuerzas con $F$ (figura 2.1).
+
+![Figura 2.1. Movimientos de los extremos en ejes locales y globales.](figuras/t2/fig-2-1-ejes.svg){.figura-original fig-alt="Barra biarticulada con dos desplazamientos por extremo y barra rígida con dos desplazamientos y un giro, primero según los ejes de la barra y después según los ejes horizontal y vertical." fig-align="center" width="560px"}
+
+El **giro es el mismo en los dos sistemas**, porque los dos comparten el eje perpendicular al plano.
+
+En un **emparrillado** cada extremo tiene dos giros y un desplazamiento vertical, y en una **barra espacial**, tres desplazamientos y tres giros (figura 2.2). Los ejes locales forman siempre un triedro a derechas.
+
+![Figura 2.2. Movimientos en un emparrillado y en una barra espacial.](figuras/t2/fig-2-2-espacio.svg){.figura-original fig-alt="Arriba, barra horizontal con los giros alrededor de los ejes x prima e y prima y el desplazamiento vertical. Abajo, barra con tres desplazamientos y tres giros en cada extremo." fig-align="center" width="560px"}
+
+El orden de los componentes importa, porque es el de las filas y las columnas de la matriz:
+
+| Barra | Movimientos de cada extremo | Tamaño de $\mathbf K'$ |
+|---|---|---|
+| Biarticulada plana | $\delta_x,\ \delta_y$ | 4 × 4 |
+| Biarticulada espacial | $\delta_x,\ \delta_y,\ \delta_z$ | 6 × 6 |
+| Pórtico plano | $\delta_x,\ \delta_y,\ \theta$ | 6 × 6 |
+| Emparrillado | $\varphi_x,\ \varphi_y,\ \delta_z$ | 6 × 6 |
+| Barra espacial | $\delta_x,\ \delta_y,\ \delta_z,\ \varphi_x,\ \varphi_y,\ \varphi_z$ | 12 × 12 |
+
+### Fuerzas en los extremos y esfuerzos
+
+Las fuerzas $\mathbf P'$ **no son lo mismo que los esfuerzos** $N$, $V$ y $M$. Las primeras son positivas según los ejes, y los segundos, según la deformación que producen (figura 2.3).
+
+![Figura 2.3. Dos convenios de signos.](figuras/t2/fig-2-4-convenios.svg){.figura-original fig-alt="Arriba, las fuerzas y los momentos de los dos extremos, todos positivos según los ejes. Abajo, una rebanada con axil de tracción, cortante que la gira en sentido horario y flector que tracciona la fibra inferior." fig-align="center" width="560px"}
+
+Con $N$ positivo en tracción, $V$ positivo si hace girar la rebanada en sentido horario y $M$ positivo si tracciona la fibra inferior:
+
+| | En el extremo I | En el extremo J |
+|---|---|---|
+| Axil | $N = -P'_{Ix}$ | $N = P'_{Jx}$ |
+| Cortante | $V = P'_{Iy}$ | $V = -P'_{Jy}$ |
+| Flector | $M = -M_I$ | $M = M_J$ |
+
+Confundir los dos convenios es uno de los errores más habituales al dibujar los diagramas.
+
+## 2.3 Matrices de rigidez en ejes locales
+
+### Barra biarticulada
+
+Solo trabaja a axil, así que basta con (1.3). Si el extremo J se aleja $\delta_{Jx}-\delta_{Ix}$ del I, aparece una fuerza $EA/L$ veces mayor en cada extremo, de sentidos opuestos. Los desplazamientos perpendiculares no alargan la barra y sus filas y columnas son nulas:
+
+::: {.ec-clave}
+$$
+\begin{Bmatrix} P'_{Ix}\\ P'_{Iy}\\ P'_{Jx}\\ P'_{Jy} \end{Bmatrix} =
+\frac{EA}{L}
+\begin{bmatrix} 1 & 0 & -1 & 0\\ 0 & 0 & 0 & 0\\ -1 & 0 & 1 & 0\\ 0 & 0 & 0 & 0 \end{bmatrix}
+\begin{Bmatrix} \delta_{Ix}\\ \delta_{Iy}\\ \delta_{Jx}\\ \delta_{Jy} \end{Bmatrix} \tag{2.3}
+$$
+:::
+
+En el espacio se añaden dos filas y dos columnas de ceros, las de $z'$.
+
+Un **muelle** entre dos nudos tiene la misma matriz, con su constante $K$ en lugar de $EA/L$. Un muelle de giro solo relaciona los giros de los dos nudos:
+
+$$
+\begin{Bmatrix} M_1\\ M_2 \end{Bmatrix} = \begin{bmatrix} K & -K\\ -K & K \end{bmatrix} \begin{Bmatrix} \theta_1\\ \theta_2 \end{Bmatrix} \tag{2.4}
+$$
+
+### Barra rígida en los dos extremos
+
+Es la barra de los pórticos planos. El axil funciona como en la barra anterior y no influye en la flexión, mientras los movimientos sean pequeños. Queda por obtener la parte de flexión, y se puede hacer en tres pasos (figura 2.4).
+
+![Figura 2.4. Deducción de la matriz de la barra.](figuras/t2/fig-2-3-deduccion.svg){.figura-original fig-alt="Voladizo empotrado en I con una fuerza unidad en J, el mismo voladizo con un momento unidad y la barra completa con las fuerzas de sus dos extremos en equilibrio." fig-align="center" width="560px"}
+
+**1. Flexibilidad del voladizo.** Se empotra I. Las flechas y los giros de J con una fuerza unidad y con un momento unidad son fórmulas conocidas de la Resistencia de Materiales, y forman las columnas de la matriz de flexibilidad:
+
+$$
+\begin{Bmatrix} \delta_{Jy}\\ \theta_J \end{Bmatrix} =
+\begin{bmatrix} \dfrac{L^3}{3EI} & \dfrac{L^2}{2EI}\\[2ex] \dfrac{L^2}{2EI} & \dfrac{L}{EI} \end{bmatrix}
+\begin{Bmatrix} P'_{Jy}\\ M_J \end{Bmatrix} \tag{2.5}
+$$
+
+**2. Rigidez en J.** Se invierte la matriz anterior. Al añadir el axil queda el bloque $\mathbf K'_{JJ}$:
+
+$$
+\mathbf K'_{JJ} = \begin{bmatrix} \dfrac{EA}{L} & 0 & 0\\[1.5ex] 0 & \dfrac{12EI}{L^3} & -\dfrac{6EI}{L^2}\\[1.5ex] 0 & -\dfrac{6EI}{L^2} & \dfrac{4EI}{L} \end{bmatrix} \tag{2.6}
+$$
+
+**3. Equilibrio.** Las fuerzas en I tienen que equilibrar a las de J. Al tomar momentos en I se obtiene:
+
+$$
+\mathbf P'_I = -\mathbf H\,\mathbf P'_J \qquad\qquad \mathbf H = \begin{bmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & L & 1 \end{bmatrix} \tag{2.7}
+$$
+
+Con eso salen los otros tres bloques, sin calcular ninguna deformada más:
+
+$$
+\mathbf K'_{IJ} = -\mathbf H\,\mathbf K'_{JJ} \qquad \mathbf K'_{JI} = \mathbf K'^{\,T}_{IJ} \qquad \mathbf K'_{II} = \mathbf H\,\mathbf K'_{JJ}\,\mathbf H^T \tag{2.8}
+$$
+
+El resultado es la matriz más usada del cálculo de estructuras:
+
+::: {.ec-clave}
+$$
+\mathbf K' =
+\begin{bmatrix}
+\frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0\\
+0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2}\\
+0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L}\\
+-\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0\\
+0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2}\\
+0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L}
+\end{bmatrix} \tag{2.9}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo: la inversa de (2.6) y el bloque II
+
+El determinante de la matriz de (2.5) es
+
+$$
+\frac{L^3}{3EI}\cdot\frac{L}{EI} - \left(\frac{L^2}{2EI}\right)^2 = \frac{L^4}{12\,(EI)^2}
+$$
+
+y su inversa:
+
+$$
+\frac{12\,(EI)^2}{L^4}\begin{bmatrix} \dfrac{L}{EI} & -\dfrac{L^2}{2EI}\\[2ex] -\dfrac{L^2}{2EI} & \dfrac{L^3}{3EI} \end{bmatrix}
+= \begin{bmatrix} \dfrac{12EI}{L^3} & -\dfrac{6EI}{L^2}\\[2ex] -\dfrac{6EI}{L^2} & \dfrac{4EI}{L} \end{bmatrix}
+$$
+
+El término de giro del bloque II, con (2.8), es:
+
+$$
+L^2\cdot\frac{12EI}{L^3} - 2L\cdot\frac{6EI}{L^2} + \frac{4EI}{L} = \frac{4EI}{L}
+$$
+
+Es el mismo que en J, como debe ser: la barra es simétrica.
+:::
+
+::: {.callout-important appearance="simple"}
+## Cómo leer la matriz
+
+El 4 y el 2 de la última columna son un resultado clásico: al girar un extremo, el momento en el otro es **la mitad**. Y la suma de los momentos dividida entre $L$ da el cortante: $(4+2)EI/L$ entre $L$ es $6EI/L^2$. Con estas dos comprobaciones se recuerda la matriz entera.
+:::
+
+Las propiedades del Tema 1 se cumplen en cada barra. $\mathbf K'$ es **simétrica** y no tiene términos negativos en la diagonal. También es **singular**, porque una barra suelta puede moverse como sólido rígido: su rango es 3, no 6.
+
+### Barras con un extremo articulado
+
+Si la barra está **articulada en I**, el momento $M_I$ es nulo y el giro $\theta_I$ deja de ser independiente. Se despeja al igualar a cero la tercera fila de (2.9):
+
+$$
+\theta_I = -\frac{3}{2L}\,\delta_{Iy} + \frac{3}{2L}\,\delta_{Jy} - \frac12\,\theta_J \tag{2.10}
+$$
+
+Al sustituirlo en las demás filas, los 12, 6 y 4 se convierten en treses:
+
+::: {.ec-clave}
+$$
+\mathbf K'_{\text{art. I}} =
+\begin{bmatrix}
+\frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0\\
+0 & \frac{3EI}{L^3} & 0 & 0 & -\frac{3EI}{L^3} & \frac{3EI}{L^2}\\
+0 & 0 & 0 & 0 & 0 & 0\\
+-\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0\\
+0 & -\frac{3EI}{L^3} & 0 & 0 & \frac{3EI}{L^3} & -\frac{3EI}{L^2}\\
+0 & \frac{3EI}{L^2} & 0 & 0 & -\frac{3EI}{L^2} & \frac{3EI}{L}
+\end{bmatrix} \tag{2.11}
+$$
+
+$$
+\mathbf K'_{\text{art. J}} =
+\begin{bmatrix}
+\frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0\\
+0 & \frac{3EI}{L^3} & \frac{3EI}{L^2} & 0 & -\frac{3EI}{L^3} & 0\\
+0 & \frac{3EI}{L^2} & \frac{3EI}{L} & 0 & -\frac{3EI}{L^2} & 0\\
+-\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0\\
+0 & -\frac{3EI}{L^3} & -\frac{3EI}{L^2} & 0 & \frac{3EI}{L^3} & 0\\
+0 & 0 & 0 & 0 & 0 & 0
+\end{bmatrix} \tag{2.12}
+$$
+:::
+
+La articulación reduce la rigidez al giro del otro extremo de $4EI/L$ a $3EI/L$, y la rigidez al desplazamiento, de 12 a 3, es decir, a la cuarta parte. Este procedimiento es un caso de **condensación estática**, que se estudia en el Tema 5.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Una columna de la matriz es una deformada
+:::
+
+```{ojs}
+//| echo: false
+viewof un = panel("c2-columna", {
+  t: lista(Object.keys(TIPOS), {label: "Tipo de barra"}),
+  j: lista(["δx en I", "δy en I", "θ en I", "δx en J", "δy en J", "θ en J"], {value: "θ en J", label: "Movimiento unidad"}),
+  L: rango([1, 12], {step: 0.5, value: 5, label: "Longitud L (m)"}),
+  A: rango([10, 200], {step: 5, value: 80, label: "Área A (cm²)"}),
+  I: rango([500, 40000], {step: 500, value: 6000, label: "Inercia I (cm⁴)"})
+}, {validar: (v) => (v.t === "Articulada en I" && v.j === "θ en I") || (v.t === "Articulada en J" && v.j === "θ en J") ? "Ese giro no produce fuerzas: el extremo está articulado. Elige otro movimiento." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const f = TIPOS[un.t], q = ["δx en I", "δy en I", "θ en I", "δx en J", "δy en J", "θ en J"].indexOf(un.j), K = f(21000 * un.A, 2.1 * un.I, un.L), dl = [0, 0, 0, 0, 0, 0].map((_, i) => (i === q ? 0.001 : 0)), P = K.map((r) => r[q] / 1000);
+  return html`${svgDesdeTexto(svgBarraDef({tipo: f, dl, L: un.L, P, titulo: `Deformada y fuerzas con un movimiento unidad: ${un.j}`}))}
+  <div style="overflow-x:auto"><table class="matriz matriz-6"><tbody>${K.map((r) => html`<tr>${r.map((x, c) => html`<td class="${c === q ? "col" : ""}">${fmt(x / 1000, 2)}</td>`)}</tr>`)}</tbody></table></div>
+  <p>La columna resaltada son las fuerzas del dibujo, en kN y kN·m, por cada ${q % 3 === 2 ? "milésima de radián" : "milímetro"} de ese movimiento.</p>`;
+}
+```
+
+<small>Empieza con «θ en J» y compara los dos momentos: el del extremo opuesto es la mitad. Cambia después a «Articulada en I» y verás que desaparece.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Acero, con E = 210 GPa.</li><li>No se considera la deformación por cortante.</li><li>La deformada se dibuja con una escala que cambia en cada caso.</li></ul></details>
+```
+:::
+
+### Barra de emparrillado
+
+Trabaja a flexión vertical, con $EI_y$, y a **torsión**, con $GJ/L$. La torsión se comporta como el axil: un giro relativo entre extremos produce dos momentos opuestos. En el orden $m_x,\ m_y,\ P_z$:
+
+::: {.ec-clave}
+$$
+\begin{Bmatrix} m_{Ix}\\ m_{Iy}\\ P'_{Iz}\\ m_{Jx}\\ m_{Jy}\\ P'_{Jz} \end{Bmatrix} =
+\begin{bmatrix}
+\frac{GJ}{L} & 0 & 0 & -\frac{GJ}{L} & 0 & 0\\
+0 & \frac{4EI_y}{L} & -\frac{6EI_y}{L^2} & 0 & \frac{2EI_y}{L} & \frac{6EI_y}{L^2}\\
+0 & -\frac{6EI_y}{L^2} & \frac{12EI_y}{L^3} & 0 & -\frac{6EI_y}{L^2} & -\frac{12EI_y}{L^3}\\
+-\frac{GJ}{L} & 0 & 0 & \frac{GJ}{L} & 0 & 0\\
+0 & \frac{2EI_y}{L} & -\frac{6EI_y}{L^2} & 0 & \frac{4EI_y}{L} & \frac{6EI_y}{L^2}\\
+0 & \frac{6EI_y}{L^2} & -\frac{12EI_y}{L^3} & 0 & \frac{6EI_y}{L^2} & \frac{12EI_y}{L^3}
+\end{bmatrix}
+\begin{Bmatrix} \varphi_{Ix}\\ \varphi_{Iy}\\ \delta_{Iz}\\ \varphi_{Jx}\\ \varphi_{Jy}\\ \delta_{Jz} \end{Bmatrix} \tag{2.13}
+$$
+:::
+
+Los signos de los términos en $6EI_y/L^2$ son los contrarios que en (2.9). No es un error: con un triedro a derechas, un giro positivo alrededor de $y'$ hace **bajar** el extremo J, mientras que uno positivo alrededor de $z'$ lo hace subir.
+
+### Barra espacial
+
+Reúne cuatro problemas independientes: axil, torsión y flexión en los planos $x'y'$ y $x'z'$. La matriz completa es de 12 × 12, pero se escribe con cuatro bloques ya conocidos:
+
+| Problema | Movimientos de cada extremo | Matriz |
+|---|---|---|
+| Axil | $\delta_x$ | La de (2.3), con $EA/L$ |
+| Torsión | $\varphi_x$ | La de (2.3), con $GJ/L$ |
+| Flexión en $x'y'$ | $\delta_y,\ \varphi_z$ | La de (2.9), con $EI_z$ |
+| Flexión en $x'z'$ | $\delta_z,\ \varphi_y$ | La de (2.13), con $EI_y$ |
+
+Por ejemplo, el bloque $\mathbf K'_{II}$, en el orden $P_x, P_y, P_z, m_x, m_y, m_z$, es:
+
+$$
+\mathbf K'_{II} = \begin{bmatrix}
+\frac{EA}{L} & 0 & 0 & 0 & 0 & 0\\
+0 & \frac{12EI_z}{L^3} & 0 & 0 & 0 & \frac{6EI_z}{L^2}\\
+0 & 0 & \frac{12EI_y}{L^3} & 0 & -\frac{6EI_y}{L^2} & 0\\
+0 & 0 & 0 & \frac{GJ}{L} & 0 & 0\\
+0 & 0 & -\frac{6EI_y}{L^2} & 0 & \frac{4EI_y}{L} & 0\\
+0 & \frac{6EI_z}{L^2} & 0 & 0 & 0 & \frac{4EI_z}{L}
+\end{bmatrix} \tag{2.14}
+$$
+
+::: {.callout-note collapse="true"}
+## La matriz completa de 12 × 12
+
+Con $a = EA/L$, $t = GJ/L$, y para cada eje $k = y, z$: $\ p_k = 12EI_k/L^3$, $\ q_k = 6EI_k/L^2$, $\ r_k = 4EI_k/L$, $\ s_k = 2EI_k/L$:
+
+$$
+\left[\begin{array}{cccccc|cccccc}
+a&0&0&0&0&0&-a&0&0&0&0&0\\
+0&p_z&0&0&0&q_z&0&-p_z&0&0&0&q_z\\
+0&0&p_y&0&-q_y&0&0&0&-p_y&0&-q_y&0\\
+0&0&0&t&0&0&0&0&0&-t&0&0\\
+0&0&-q_y&0&r_y&0&0&0&q_y&0&s_y&0\\
+0&q_z&0&0&0&r_z&0&-q_z&0&0&0&s_z\\
+\hline
+-a&0&0&0&0&0&a&0&0&0&0&0\\
+0&-p_z&0&0&0&-q_z&0&p_z&0&0&0&-q_z\\
+0&0&-p_y&0&q_y&0&0&0&p_y&0&q_y&0\\
+0&0&0&-t&0&0&0&0&0&t&0&0\\
+0&0&-q_y&0&s_y&0&0&0&q_y&0&r_y&0\\
+0&q_z&0&0&0&s_z&0&-q_z&0&0&0&r_z
+\end{array}\right]
+$$
+:::
+
+### Cuando el cortante deforma
+
+En (2.5) solo se ha contado la flexión. En una barra **corta** respecto a su canto, el cortante añade una flecha apreciable. Con $A_c$ el área que resiste el cortante, la flecha del voladizo con una fuerza unidad pasa a ser $L^3/3EI + L/GA_c$. Al repetir la deducción aparece un solo parámetro nuevo:
+
+$$
+\phi = \frac{12EI}{G A_c L^2} \tag{2.15}
+$$
+
+y los coeficientes de flexión cambian así:
+
+$$
+\begin{aligned}
+&\frac{12EI}{L^3}\cdot\frac{1}{1+\phi} & \qquad &\frac{6EI}{L^2}\cdot\frac{1}{1+\phi}\\[1ex]
+&\frac{4EI}{L}\cdot\frac{4+\phi}{4\,(1+\phi)} & \qquad &\frac{2EI}{L}\cdot\frac{2-\phi}{2\,(1+\phi)}
+\end{aligned} \tag{2.16}
+$$
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Cuándo importa el cortante
+:::
+
+```{ojs}
+//| echo: false
+viewof co = panel("c2-cortante", {
+  h: rango([0.02, 1], {step: 0.01, value: 0.1, label: "Relación canto/longitud"}),
+  n: rango([0, 0.45], {step: 0.05, value: 0.2, label: "Coeficiente de Poisson ν"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const xs = d3.range(0, 1.001, 0.01), k1 = (x) => 1 / (1 + phiRectangular(x, co.n)), k2 = (x) => { const q = phiRectangular(x, co.n); return (4 + q) / (4 * (1 + q)); }, q = phiRectangular(co.h, co.n);
+  return html`${svgDesdeTexto(svgCurvas({x: [0, 1, 0.2, 1], y: [0, 1, 0.2, 1], xt: "canto / longitud", yt: "rigidez con cortante / sin él", titulo: "Reducción de la rigidez por la deformación de cortante",
+    series: [{p: xs.map((x) => [x, k1(x)]), c: AZ, n: "desplazamiento", en: [0.08, 0.3]}, {p: xs.map((x) => [x, k2(x)]), c: OC, n: "giro", en: [0.62, 0.72]}], puntos: [{x: co.h, y: k1(co.h), c: AZ}, {x: co.h, y: k2(co.h), c: OC}]}))}
+  <p>φ = <b>${fmt(q, 3)}</b>. Sin contar el cortante, la rigidez al desplazamiento se sobrestima un <b>${fmt(100 * q, 1)} %</b>, y la rigidez al giro, un <b>${fmt(100 * (1 / k2(co.h) - 1), 1)} %</b>.</p>`;
+}
+```
+
+<small>Con un canto de 1/10 de la longitud, habitual en vigas, el error es pequeño. Con 1/3, propio de una ménsula o de un muro corto, ya no se puede despreciar.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Sección rectangular maciza, con A<sub>c</sub> = A/1,2. En un perfil en doble T el área de cortante es, aproximadamente, la del alma, y el efecto es mayor.</li><li>Barra rígida en los dos extremos.</li></ul></details>
+```
+:::
+
+En el resto de los apuntes no se considera la deformación por cortante, salvo que se indique.
+
+## 2.4 Transformación de coordenadas
+
+Cada barra tiene sus propios ejes. Para plantear el equilibrio de un nudo hay que sumar fuerzas de barras distintas, y eso solo se puede hacer si todas están en **los mismos ejes**, los globales.
+
+### La matriz de giro
+
+Un vector no cambia al girar los ejes: cambian sus componentes (figura 2.5). Si $x'$ forma un ángulo $\alpha$ con $x$, medido en sentido antihorario, las componentes globales se obtienen al proyectar las locales:
+
+$$
+u_x = u'_x\cos\alpha - u'_y\,\text{sen}\,\alpha \qquad\qquad u_y = u'_x\,\text{sen}\,\alpha + u'_y\cos\alpha \tag{2.17}
+$$
+
+![Figura 2.5. Un vector y sus componentes en dos sistemas de ejes.](figuras/t2/fig-2-5-giro.svg){.figura-original fig-alt="Vector con sus proyecciones sobre los ejes globales x e y, y sobre los ejes locales x prima e y prima, girados un ángulo alfa." fig-align="center" width="560px"}
+
+En un extremo de un pórtico plano se añade el giro, que no cambia. Con $c = \cos\alpha$ y $s = \text{sen}\,\alpha$:
+
+::: {.ec-clave}
+$$
+\boldsymbol\delta_I = \mathbf L_D\,\boldsymbol\delta'_I \qquad\qquad
+\mathbf L_D = \begin{bmatrix} c & -s & 0\\ s & c & 0\\ 0 & 0 & 1 \end{bmatrix} \tag{2.18}
+$$
+:::
+
+Las columnas de $\mathbf L_D$ son los ejes locales escritos en globales. Por eso la matriz es **ortogonal**: su inversa es su traspuesta, y para pasar de globales a locales basta con $\mathbf L_D^T$.
+
+El mismo giro se aplica a los dos extremos, y también a las fuerzas:
+
+::: {.ec-clave}
+$$
+\mathbf L = \begin{bmatrix} \mathbf L_D & \mathbf 0\\ \mathbf 0 & \mathbf L_D \end{bmatrix} \qquad\qquad
+\boldsymbol\delta = \mathbf L\,\boldsymbol\delta' \qquad\qquad \mathbf P = \mathbf L\,\mathbf P' \tag{2.19}
+$$
+:::
+
+### La matriz de rigidez en ejes globales
+
+Se encadenan las tres relaciones, de derecha a izquierda: los movimientos globales se pasan a locales, se multiplican por $\mathbf K'$ y las fuerzas se devuelven a globales:
+
+$$
+\mathbf P = \mathbf L\,\mathbf P' = \mathbf L\,\mathbf K'\,\boldsymbol\delta' = \mathbf L\,\mathbf K'\,\mathbf L^T\,\boldsymbol\delta \tag{2.20}
+$$
+
+::: {.ec-clave}
+$$
+\mathbf K = \mathbf L\,\mathbf K'\,\mathbf L^T \tag{2.21}
+$$
+:::
+
+En una **barra biarticulada** el producto es corto y conviene recordarlo:
+
+::: {.ec-clave}
+$$
+\mathbf K = \frac{EA}{L}
+\begin{bmatrix}
+c^2 & cs & -c^2 & -cs\\
+cs & s^2 & -cs & -s^2\\
+-c^2 & -cs & c^2 & cs\\
+-cs & -s^2 & cs & s^2
+\end{bmatrix} \tag{2.22}
+$$
+:::
+
+En una **barra rígida**, con $n = EA/L$, $a = 12EI/L^3$, $b = 6EI/L^2$ y $d = EI/L$:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+\mathbf K_{II} &= \begin{bmatrix} c^2n+s^2a & cs(n-a) & -sb\\ cs(n-a) & s^2n+c^2a & cb\\ -sb & cb & 4d \end{bmatrix}\\[1ex]
+\mathbf K_{JJ} &= \begin{bmatrix} c^2n+s^2a & cs(n-a) & sb\\ cs(n-a) & s^2n+c^2a & -cb\\ sb & -cb & 4d \end{bmatrix}
+\end{aligned} \tag{2.23}
+$$
+
+$$
+\mathbf K_{IJ} = \mathbf K_{JI}^T = \begin{bmatrix} -(c^2n+s^2a) & -cs(n-a) & -sb\\ -cs(n-a) & -(s^2n+c^2a) & cb\\ sb & -cb & 2d \end{bmatrix} \tag{2.24}
+$$
+:::
+
+### Dos casos que se repiten
+
+- **Barra horizontal** con J a la derecha, $\alpha = 0$: $\mathbf L$ es la identidad y $\mathbf K = \mathbf K'$.
+- **Barra vertical** con J arriba, $\alpha = 90°$: el axil pasa a la dirección $y$ y la flexión a la $x$. Con $c=0$ y $s=1$:
+
+$$
+\mathbf K = \begin{bmatrix}
+a & 0 & -b & -a & 0 & -b\\
+0 & n & 0 & 0 & -n & 0\\
+-b & 0 & 4d & b & 0 & 2d\\
+-a & 0 & b & a & 0 & b\\
+0 & -n & 0 & 0 & n & 0\\
+-b & 0 & 2d & b & 0 & 4d
+\end{bmatrix} \tag{2.25}
+$$
+
+::: {.callout-warning appearance="simple"}
+El **sentido** de la barra importa. Si un pilar se define de arriba abajo, $\alpha = -90°$ y cambian los signos de los términos en $b$. El resultado final de la estructura es el mismo, pero hay que ser coherente en todo el cálculo.
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · La matriz al girar la barra
+:::
+
+```{ojs}
+//| echo: false
+viewof gi = panel("c2-giro", {
+  t: lista(["Biarticulada", ...Object.keys(TIPOS)], {value: "Rígida en los dos extremos", label: "Tipo de barra"}),
+  a: rango([0, 360], {step: 5, value: 35, label: "Ángulo α (°)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const EA = 1.68e6, EI = 12600, L = 5, bi = gi.t === "Biarticulada", al = rad(gi.a);
+  const K = bi ? aGlobales(biarticulada(EA, L), bloques(giro2(al))) : aGlobales(TIPOS[gi.t](EA, EI, L), bloques(giro3(al)));
+  const et = bi ? ["Ix", "Iy", "Jx", "Jy"] : ["Ix", "Iy", "θI", "Jx", "Jy", "θJ"];
+  return html`${svgDesdeTexto(svgEjes({ang: al, artI: bi || gi.t === "Articulada en I", artJ: bi || gi.t === "Articulada en J"}))}
+  <div style="overflow-x:auto"><table class="matriz matriz-ejes matriz-6"><thead><tr>${et.map((e) => html`<th>${e}</th>`)}</tr></thead><tbody>${K.map((r) => html`<tr>${r.map((x) => html`<td>${fmt(x / 1000, 2)}</td>`)}</tr>`)}</tbody></table></div>
+  <p>Coeficientes en kN y kN·m por cada milímetro o milésima de radián.</p>`;
+}
+```
+
+<small>Compara 0°, 90° y 180°. Con 180° la matriz biarticulada es la misma que con 0°, pero en la rígida cambian de signo los términos que relacionan giros y desplazamientos.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>Barra del ejemplo del apartado 2.5: L = 5 m, A = 80 cm², I = 6000 cm⁴ y E = 210 GPa.</li></ul></details>
+```
+:::
+
+### Emparrillados y barras espaciales
+
+En un **emparrillado** situado en el plano $xy$ sirve la misma $\mathbf L_D$ de (2.18): los dos momentos giran como un vector del plano y la fuerza vertical no cambia.
+
+En una **barra espacial**, $\mathbf L_D$ se forma con los **cosenos directores** de los tres ejes locales, uno por columna:
+
+$$
+\mathbf L_D = \begin{bmatrix} l_{x'} & l_{y'} & l_{z'}\\ m_{x'} & m_{y'} & m_{z'}\\ n_{x'} & n_{y'} & n_{z'} \end{bmatrix} \tag{2.26}
+$$
+
+y $\mathbf L$ tiene cuatro bloques iguales en la diagonal: desplazamientos y giros de I, y desplazamientos y giros de J.
+
+El eje $x'$ queda definido por los dos extremos, pero $y'$ y $z'$ no: la barra puede girar sobre sí misma. Hace falta un dato más, la **orientación de la sección**.
+
+::: {.callout-note collapse="true"}
+## Una forma habitual de fijar la orientación
+
+Se toma vertical el eje global $Y$ y se coloca $y'$ en el plano vertical que contiene a la barra. Con $(c_x, c_y, c_z)$ los cosenos directores de $x'$ y $h = \sqrt{c_x^2 + c_z^2}$:
+
+$$
+\mathbf L_D = \begin{bmatrix}
+c_x & -\dfrac{c_x c_y}{h} & -\dfrac{c_z}{h}\\[1.5ex]
+c_y & h & 0\\[0.5ex]
+c_z & -\dfrac{c_y c_z}{h} & \dfrac{c_x}{h}
+\end{bmatrix}
+$$
+
+Si la sección está girada un ángulo respecto a esa posición, se añade un giro alrededor de $x'$. Si la barra es vertical, $h = 0$ y la fórmula no sirve: hay que elegir directamente los ejes, por ejemplo con $z'$ paralelo a $Z$.
+:::
+
+### Volver a los esfuerzos
+
+Cuando se conocen los movimientos globales de los nudos, el camino se recorre al revés, barra a barra:
+
+::: {.ec-clave}
+$$
+\boldsymbol\delta' = \mathbf L^T\,\boldsymbol\delta \qquad\qquad \mathbf P' = \mathbf K'\,\boldsymbol\delta' \tag{2.27}
+$$
+:::
+
+y con la tabla del apartado 2.2 se pasa de $\mathbf P'$ a $N$, $V$ y $M$.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 4 · De los movimientos de un nudo a los esfuerzos
+:::
+
+```{ojs}
+//| echo: false
+viewof es = panel("c2-esfuerzos", {
+  t: lista(Object.keys(TIPOS), {label: "Tipo de barra"}),
+  a: numero([-180, 360], {value: 36.87, label: "Ángulo α (°)"}),
+  L: rango([1, 12], {step: 0.5, value: 5, label: "Longitud L (m)"}),
+  A: rango([10, 200], {step: 5, value: 80, label: "Área A (cm²)"}),
+  I: rango([500, 40000], {step: 500, value: 6000, label: "Inercia I (cm⁴)"}),
+  u: rango([-10, 10], {step: 0.5, value: 2, label: "ΔJx (mm)"}),
+  v: rango([-10, 10], {step: 0.5, value: -1, label: "ΔJy (mm)"}),
+  g: rango([-10, 10], {step: 0.5, value: 1, label: "θJ (milésimas de rad)"})
+}, {validar: (v) => v.u === 0 && v.v === 0 && v.g === 0 ? "Sin movimientos no hay fuerzas. Escribe algún valor." : null})
+```
+
+```{ojs}
+//| echo: false
+{
+  const f = TIPOS[es.t], r = barraPlana({EA: 21000 * es.A, EI: 2.1 * es.I, L: es.L, a: rad(es.a), tipo: f}, [0, 0, 0, es.u / 1000, es.v / 1000, es.g / 1000]);
+  return html`${svgDesdeTexto(svgBarraDef({ang: rad(es.a), tipo: f, dl: r.dl, L: es.L, P: r.Pl, uf: 1, titulo: "Deformada de la barra y fuerzas en sus extremos, en ejes locales"}))}
+  <table class="tabla-res"><tbody>
+    <tr><td>Movimientos locales de J</td><td class="num">${fmt(1000 * r.dl[3], 2)} mm, ${fmt(1000 * r.dl[4], 2)} mm, ${fmt(1000 * r.dl[5], 2)}·10⁻³ rad</td></tr>
+    <tr><td>Axil N</td><td class="num">${fmt(r.N, 1)} kN (${Math.abs(r.N) < 0.05 ? "nulo" : r.N > 0 ? "tracción" : "compresión"})</td></tr>
+    <tr><td>Cortante V</td><td class="num">${fmt(r.V, 2)} kN</td></tr>
+    <tr><td>Flector en I y en J</td><td class="num">${fmt(r.MI, 2)} y ${fmt(r.MJ, 2)} kN·m</td></tr>
+  </tbody></table>`;
+}
+```
+
+<small>Los datos iniciales son los del ejemplo siguiente. Mueve el nudo en la dirección de la barra y luego en perpendicular: la barra es cientos de veces más rígida en su dirección.</small>
+
+```{=html}
+<details class="hipotesis"><summary>Hipótesis y límites</summary><ul><li>El extremo I no se mueve. Acero, con E = 210 GPa.</li><li>La barra no tiene cargas entre sus extremos. Las cargas en las barras se estudian en el Tema 4.</li><li>Valen los movimientos pequeños. No se comprueba la resistencia ni el pandeo.</li></ul></details>
+```
+:::
+
+## 2.5 Ejemplo completo
+
+La barra 2-3 del pórtico del Tema 1 va del nudo 2 al 3 (figura 2.6). Se pide su matriz de rigidez en ejes globales y los esfuerzos que aparecen cuando el nudo 2 no se mueve y el 3 se desplaza $\Delta_x = 2$ mm, $\Delta_y = -1$ mm y gira $\theta = 0{,}001$ rad.
+
+![Figura 2.6. Barra del ejemplo.](figuras/t2/fig-2-6-ejemplo.svg){.figura-original fig-alt="Pórtico de 4 metros de luz con pilares de 3 metros. La barra inclinada 2-3 mide 5 metros, con coseno 0,8 y seno 0,6." fig-align="center" width="560px"}
+
+**Rigideces**, en kN y m, con $EA = 210\cdot10^6\cdot 80\cdot10^{-4} = 1{,}68\cdot10^6$ kN y $EI = 210\cdot10^6\cdot 6000\cdot10^{-8} = 12\,600$ kN·m²:
+
+$$
+\begin{aligned}
+n &= \frac{EA}{L} = 336\,000\ \text{kN/m} & a &= \frac{12EI}{L^3} = 1209{,}6\ \text{kN/m}\\
+b &= \frac{6EI}{L^2} = 3024\ \text{kN} & 4d &= \frac{4EI}{L} = 10\,080\ \text{kN·m}
+\end{aligned}
+$$
+
+**Matriz en ejes globales**, con (2.23), $c = 0{,}8$ y $s = 0{,}6$. El bloque del nudo 3 es:
+
+$$
+\mathbf K_{33} = \begin{bmatrix} 215\,475 & 160\,699 & 1814\\ 160\,699 & 121\,734 & -2419\\ 1814 & -2419 & 10\,080 \end{bmatrix}
+$$
+
+**Movimientos locales** del nudo 3, con $\mathbf L_D^T$:
+
+$$
+\begin{aligned}
+\delta'_x &= 0{,}8\cdot 2 + 0{,}6\cdot(-1) = 1{,}0\ \text{mm}\\
+\delta'_y &= -0{,}6\cdot 2 + 0{,}8\cdot(-1) = -2{,}0\ \text{mm}\\
+\theta &= 0{,}001\ \text{rad}
+\end{aligned}
+$$
+
+**Fuerzas en los extremos**, con (2.9):
+
+$$
+\begin{aligned}
+P'_{Jx} &= 336\,000\cdot 0{,}001 = 336\ \text{kN}\\
+P'_{Jy} &= 1209{,}6\cdot(-0{,}002) - 3024\cdot 0{,}001 = -5{,}44\ \text{kN}\\
+M_J &= -3024\cdot(-0{,}002) + 10\,080\cdot 0{,}001 = 16{,}13\ \text{kN·m}\\
+M_I &= -3024\cdot(-0{,}002) + 5040\cdot 0{,}001 = 11{,}09\ \text{kN·m}
+\end{aligned}
+$$
+
+**Esfuerzos.** El axil es $N = 336$ kN, de tracción. El cortante es $V = 5{,}44$ kN, y los flectores, $-11{,}09$ kN·m en el nudo 2 y $16{,}13$ kN·m en el 3.
+
+**Comprobación.** El cortante tiene que equilibrar los dos momentos: $5{,}443\cdot 5 = 27{,}2$ kN·m, que es $16{,}13 + 11{,}09$.
+
+Un solo milímetro de alargamiento produce 336 kN, mientras que dos milímetros en perpendicular apenas dan unos pocos. Por eso se podían despreciar los alargamientos en el cálculo a mano.
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+import numpy as np
+
+EA, EI, L = 210e6*80e-4, 210e6*6000e-8, 5.0     # kN, kN·m², m
+c, s = 0.8, 0.6                                 # cosenos de la barra 2-3
+
+n, a, b, d = EA/L, 12*EI/L**3, 6*EI/L**2, EI/L
+Kl = np.array([[ n,  0,   0,  -n,  0,   0 ],    # (2.9), en ejes locales
+               [ 0,  a,   b,   0, -a,   b ],
+               [ 0,  b, 4*d,   0, -b, 2*d ],
+               [-n,  0,   0,   n,  0,   0 ],
+               [ 0, -a,  -b,   0,  a,  -b ],
+               [ 0,  b, 2*d,   0, -b, 4*d ]])
+
+LD = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])          # (2.18)
+Lb = np.block([[LD, np.zeros((3, 3))], [np.zeros((3, 3)), LD]])
+K = Lb @ Kl @ Lb.T                                         # (2.21)
+
+delta = np.array([0, 0, 0, 0.002, -0.001, 0.001])          # movimientos globales (m, rad)
+delta_l = Lb.T @ delta
+P_l = Kl @ delta_l
+
+print("Bloque JJ de K en ejes globales (kN, m):")
+for fila in K[3:, 3:]:
+    print("".join(f"{x:13.2f}" for x in fila))
+print(f"Simétrica: {'sí' if np.allclose(K, K.T) else 'no'}   rango: {np.linalg.matrix_rank(K, tol=1e-3)} de 6")
+print("δ' en J: {:.1f} mm, {:.1f} mm, {:.1f} mrad".format(*1000*delta_l[3:]))
+print("P' en I:" + "".join(f"{x:10.3f}" for x in P_l[:3]))
+print("P' en J:" + "".join(f"{x:10.3f}" for x in P_l[3:]))
+```
+
+## Julia
+
+```julia
+{{< include julia/t2_01_barra.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t2_01_barra.txt >}}
+```
+
+## MATLAB / Octave
+
+```matlab
+{{< include octave/t2_01_barra.m >}}
+```
+
+```{.text .salida-julia}
+{{< include octave/salidas/t2_01_barra.txt >}}
+```
+:::
+
+El segundo programa repite la **deducción** del apartado 2.3: invierte la flexibilidad del voladizo, aplica el equilibrio y, para la barra articulada, anula un momento:
+
+::: {.panel-tabset}
+## Python
+
+```{python}
+# Con EI = 1 y L = 1 salen los números que multiplican a EI/L³, EI/L² y EI/L
+EI1, L1 = 1.0, 1.0
+
+A = np.array([[L1**3/(3*EI1), L1**2/(2*EI1)],              # (2.5): v y θ en J
+              [L1**2/(2*EI1), L1/EI1]])
+Kjj = np.linalg.inv(A)
+H = np.array([[1, 0], [L1, 1]])                            # (2.7): P_I = -H·P_J
+Kij = -H @ Kjj
+Kr = np.block([[H @ Kjj @ H.T, Kij], [Kij.T, Kjj]])        # orden: v_I, θ_I, v_J, θ_J
+
+# Articulación en I: se anula el momento M_I (segunda fila) y se elimina θ_I
+Ka = Kr - np.outer(Kr[:, 1], Kr[1, :])/Kr[1, 1]
+
+for nombre, M in (("Rígida en los dos extremos:", Kr), ("Articulada en I:", Ka)):
+    print(nombre)
+    for fila in M:
+        print("".join(f"{round(x) + 0:6.0f}" for x in fila))
+```
+
+## Julia
+
+```julia
+{{< include julia/t2_02_deduccion.jl >}}
+```
+
+```{.text .salida-julia}
+{{< include julia/salidas/t2_02_deduccion.txt >}}
+```
+
+## MATLAB / Octave
+
+```matlab
+{{< include octave/t2_02_deduccion.m >}}
+```
+
+```{.text .salida-julia}
+{{< include octave/salidas/t2_02_deduccion.txt >}}
+```
+:::
+
+## Cuestionario resuelto
+
+Intenta responder cada pregunta antes de desplegar la solución.
+
+**1. ¿Por qué las matrices elementales se deducen en ejes locales, si después hay que pasarlas a globales?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Porque en los ejes de la barra el axil y la flexión están separados, y la matriz es siempre la misma para cualquier barra. En ejes globales se mezclan y dependen del ángulo. Es más sencillo deducir una sola matriz y girarla que deducir una para cada dirección.
+:::
+
+**2. En una barra rígida se gira el extremo J un ángulo $\theta$ y se mantienen fijos los demás movimientos. ¿Qué momentos aparecen en los extremos, y qué cortante?**
+
+::: {.callout-note collapse="true"}
+## Solución
+$M_J = 4EI\theta/L$ y $M_I = 2EI\theta/L$, la mitad y del mismo signo. Las fuerzas transversales son $P'_{Iy} = 6EI\theta/L^2$ y $P'_{Jy} = -6EI\theta/L^2$, que equilibran la suma de los dos momentos.
+:::
+
+**3. ¿Por qué la matriz de una barra es singular, aunque la barra esté bien definida?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Porque todavía no tiene apoyos. Puede trasladarse en dos direcciones y girar sin deformarse, y esos tres movimientos no producen fuerzas. Una matriz de 6 × 6 con tres movimientos de sólido rígido tiene rango 3. Una biarticulada, que solo se resiste al alargamiento, tiene rango 1.
+:::
+
+**4. Se cambia el sentido de una barra biarticulada, de I-J a J-I. ¿Cambia su matriz en ejes globales?**
+
+::: {.callout-note collapse="true"}
+## Solución
+No. El ángulo pasa de $\alpha$ a $\alpha + 180°$, y $c$ y $s$ cambian de signo a la vez. Los productos $c^2$, $s^2$ y $cs$ de (2.22) no varían. En una barra rígida sí cambian de signo los términos $sb$ y $cb$, que son de primer grado, y se intercambian los papeles de I y J.
+:::
+
+**5. Un pilar empotrado en su base se articula en la cabeza, en lugar de unirse rígidamente a una viga que no gira. ¿Cuánto cambia su rigidez frente a un desplazamiento horizontal de la cabeza?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Pasa de $12EI/L^3$ a $3EI/L^3$: se reduce a la cuarta parte. Con la misma fuerza horizontal, el desplazamiento es cuatro veces mayor.
+:::
+
+**6. En el ejemplo del apartado 2.5, ¿qué ocurriría si al introducir los datos se escribiera la inercia en mm⁴ creyendo que está en cm⁴?**
+
+::: {.callout-note collapse="true"}
+## Solución
+Un cm⁴ son 10 000 mm⁴, así que la inercia, y con ella toda la parte de flexión, saldría 10 000 veces mayor. El axil no cambiaría. Es un error difícil de ver en la matriz, pero fácil de detectar si se comparan los órdenes de magnitud: $EA/L$ suele ser cientos de veces mayor que $12EI/L^3$.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulsas el botón cambian los datos. Resuelve el ejercicio y despliega la solución para comprobarlo.
+
+### Ejercicio A · Barra de una celosía
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nA = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eA = { nA; return ejercicioCelosia(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Una barra de acero (E = 210 GPa) de una celosía plana une los nudos I (${eA.xi}, ${eA.yi}) y J (${eA.xj}, ${eA.yj}), con las coordenadas en metros. Su área es de <b>${eA.A} cm²</b>. El nudo I no se mueve y el J se desplaza <b>${fmt(eA.u, 0)} mm</b> en x y <b>${fmt(eA.v, 0)} mm</b> en y. Escribe el bloque K<sub>JJ</sub> en ejes globales y calcula el axil.</p>
+${plegable("Ver la solución",
+  tex.block`L = \sqrt{${par(eA.dx, 0)}^2 + ${par(eA.dy, 0)}^2} = ${tx(eA.L, 0)}\ \text{m} \qquad c = ${tx(eA.c, 1)} \qquad s = ${tx(eA.s, 1)}`,
+  tex.block`\frac{EA}{L} = \frac{${tx(eA.EA, 0)}}{${tx(eA.L, 0)}} = ${tx(eA.k, 0)}\ \text{kN/m}`,
+  tex.block`\mathbf K_{JJ} = ${tx(eA.k, 0)}\begin{bmatrix} ${tx(eA.c * eA.c)} & ${tx(eA.c * eA.s)}\\ ${tx(eA.c * eA.s)} & ${tx(eA.s * eA.s)} \end{bmatrix}\ \text{kN/m}`,
+  tex.block`\Delta L = c\,\Delta_{Jx} + s\,\Delta_{Jy} = ${tx(eA.c, 1)}\cdot ${par(eA.u, 0)} ${signo(eA.s, 1)}\cdot ${par(eA.v, 0)} = ${tx(eA.dL, 1)}\ \text{mm}`,
+  tex.block`N = \frac{EA}{L}\,\Delta L = ${tx(eA.k, 0)}\cdot ${par(eA.dL / 1000, 4)} = ${tx(eA.N, 1)}\ \text{kN}`,
+  html`<p>${Math.abs(eA.N) < 1e-9 ? "El nudo se mueve en perpendicular a la barra y no hay axil." : eA.N > 0 ? "La barra está traccionada." : "La barra está comprimida."} Al multiplicar K<sub>JJ</sub> por el desplazamiento se obtiene la misma fuerza ${eA.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio B · Pilar con la cabeza desplazada
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nB = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eB = { nB; return ejercicioPilar(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>Un pilar vertical de <b>${eB.L} m</b>, con EI = <b>${fmt(eB.EI, 0)} kN·m²</b>, está empotrado en su base I y unido rígidamente a una viga en su cabeza J. La cabeza se desplaza <b>${eB.u} mm</b> hacia la derecha y gira <b>${fmt(eB.t, 0)}·10⁻³ rad</b> (positivo en sentido antihorario). Calcula la fuerza horizontal en la cabeza y los momentos en los dos extremos.</p>
+${plegable("Ver la solución",
+  tex.block`\frac{12EI}{L^3} = ${tx(eB.p[0], 1)}\ \text{kN/m} \qquad \frac{6EI}{L^2} = ${tx(eB.p[1], 1)}\ \text{kN}`,
+  tex.block`\frac{4EI}{L} = ${tx(eB.p[2], 1)}\ \text{kN}\cdot\text{m} \qquad \frac{2EI}{L} = ${tx(eB.p[3], 1)}\ \text{kN}\cdot\text{m}`,
+  html`<p>Con las filas de J y de I de la matriz del pilar (2.25):</p>`,
+  tex.block`F_{Jx} = ${tx(eB.p[0], 1)}\cdot ${tx(eB.u / 1000, 3)} + ${tx(eB.p[1], 1)}\cdot ${par(eB.t / 1000, 3)} = ${tx(eB.FJ, 2)}\ \text{kN}`,
+  tex.block`M_J = ${tx(eB.p[1], 1)}\cdot ${tx(eB.u / 1000, 3)} + ${tx(eB.p[2], 1)}\cdot ${par(eB.t / 1000, 3)} = ${tx(eB.MJ, 2)}\ \text{kN}\cdot\text{m}`,
+  tex.block`M_I = ${tx(eB.p[1], 1)}\cdot ${tx(eB.u / 1000, 3)} + ${tx(eB.p[3], 1)}\cdot ${par(eB.t / 1000, 3)} = ${tx(eB.MI, 2)}\ \text{kN}\cdot\text{m}`,
+  html`<p>Comprobación: F<sub>Jx</sub>·L = ${fmt(eB.FJ * eB.L, 2)} kN·m, igual a la suma de los dos momentos ${eB.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+### Ejercicio C · Giro de una viga, con y sin articulación
+
+::: {.ejercicio}
+```{ojs}
+//| echo: false
+viewof nC = botonContador("Datos nuevos")
+```
+
+```{ojs}
+//| echo: false
+eC = { nC; return ejercicioGiro(); }
+```
+
+```{ojs}
+//| echo: false
+html`<p>En el extremo J de una viga horizontal de <b>${eC.L} m</b> y EI = <b>${fmt(eC.EI, 0)} kN·m²</b> se aplica un momento de <b>${eC.M} kN·m</b>. Ninguno de los dos extremos se desplaza. Calcula el giro de J y el momento en I si el extremo I está (a) empotrado y (b) articulado.</p>
+${plegable("Ver la solución",
+  html`<p><b>(a)</b> Con I empotrado se usa la última columna de (2.9):</p>`,
+  tex.block`\theta_J = \frac{M\,L}{4EI} = \frac{${eC.M}\cdot ${eC.L}}{4\cdot ${tx(eC.EI, 0)}} = ${tx(1000 * eC.t1, 3)}\cdot 10^{-3}\ \text{rad} \qquad M_I = \frac{M}{2} = ${tx(eC.MI, 1)}\ \text{kN}\cdot\text{m}`,
+  html`<p><b>(b)</b> Con I articulado se usa la última columna de (2.11):</p>`,
+  tex.block`\theta_J = \frac{M\,L}{3EI} = \frac{${eC.M}\cdot ${eC.L}}{3\cdot ${tx(eC.EI, 0)}} = ${tx(1000 * eC.t2, 3)}\cdot 10^{-3}\ \text{rad} \qquad M_I = 0`,
+  html`<p>La articulación aumenta el giro un tercio. Las fuerzas transversales en I son ${fmt(eC.V1, 2)} y ${fmt(eC.V2, 2)} kN, que equilibran los momentos de cada caso ${eC.ok ? "✓" : "✗"}</p>`)}`
+```
+:::
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(8)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "El eje local x′ de una barra va…", ["siempre hacia la derecha", "del extremo I al J", "del extremo J al I", "según el eje global x"], 1, "Por eso el sentido con que se define la barra cambia su ángulo α.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El término 4EI/L de la matriz de una barra es…", ["la fuerza al desplazar un extremo una unidad", "el momento en un extremo al girarlo una unidad, con todo lo demás fijo", "el momento en el extremo opuesto al girar uno", "el giro que produce un momento unidad"], 1, "En el extremo opuesto aparece la mitad, 2EI/L.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Se duplica la longitud de una barra. Su rigidez 12EI/L³ pasa a ser…", ["la mitad", "la cuarta parte", "la sexta parte", "la octava parte"], 3, "Depende del cubo de la longitud: 1/2³ = 1/8.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Una barra rígida en J y articulada en I tiene una rigidez al giro en J de…", ["2EI/L", "3EI/L", "4EI/L", "6EI/L"], 1, "La articulación la reduce de 4EI/L a 3EI/L.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Para pasar la matriz de una barra a ejes globales se calcula…", ["L K′ Lᵀ", "Lᵀ K′ L", "L K′", "K′ Lᵀ"], 0, "Con el convenio de estos apuntes, L pasa de ejes locales a globales.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "La inversa de la matriz de giro es su traspuesta porque…", ["es simétrica", "es ortogonal", "es singular", "es diagonal"], 1, "Sus columnas son vectores unitarios y perpendiculares entre sí.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(7, "Una fuerza en el extremo P′Jx = −50 kN significa que la barra está…", ["traccionada con 50 kN", "comprimida con 50 kN", "flectada", "sin axil"], 1, "N = P′Jx: la fuerza empuja el extremo J hacia el I.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(8, "En una barra biarticulada, un desplazamiento perpendicular a su eje produce…", ["un axil", "un cortante", "un momento", "ninguna fuerza"], 3, "Con movimientos pequeños no la alarga, y no puede resistir flexión.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```

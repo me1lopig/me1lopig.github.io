@@ -4,15 +4,15 @@ export const TI = "#22303c", AZ = "#1f4e79", RO = "#b23a2b", OC = "#a8641f", CL 
 const FU = `font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="${TI}"`;
 let serieId = 0;
 // Cada dibujo lleva sus propias puntas de flecha, con identificadores que no se repiten en la página
-function caja(w, h, dibuja, titulo) {
+export function caja(w, h, dibuja, titulo) {
   const id = "d" + ++serieId, punta = (n, c) => `<marker id="${id}${n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
   const color = { [RO]: "r", [AZ]: "a", [OC]: "o", [TI]: "t" };
   const flecha = (x1, y1, x2, y2, c = RO, g = 2.6) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="${c}" stroke-width="${g}" fill="none" marker-end="url(#${id}${color[c]})"/>`;
   return `<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w * 1.15)}" style="max-width:100%;height:auto" role="img" aria-label="${titulo}" ${FU}><defs>${punta("r", RO)}${punta("a", AZ)}${punta("o", OC)}${punta("t", TI)}</defs><rect width="${w}" height="${h}" fill="#fff"/>${dibuja(flecha)}</svg>`;
 }
-const texto = (x, y, s, a = "middle", ex = "") => `<text x="${x}" y="${y}" text-anchor="${a}" ${ex}>${s}</text>`;
-const HALO = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
-const traza = (d, c = TI, g = 1.3, ex = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${g}" stroke-linecap="round" ${ex}/>`;
+export const texto = (x, y, s, a = "middle", ex = "") => `<text x="${x}" y="${y}" text-anchor="${a}" ${ex}>${s}</text>`;
+export const HALO = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
+export const traza = (d, c = TI, g = 1.3, ex = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${g}" stroke-linecap="round" ${ex}/>`;
 const pared = (x, y, h, izq = true) => { let s = traza(`M${x},${y - h / 2} V${y + h / 2}`, TI, 2.2); for (let k = 0; k < Math.floor(h / 9); k++) s += traza(`M${x},${y - h / 2 + 4 + 9 * k} l${izq ? -8 : 8},8`, GR, 1.1); return s; };
 const SUB = ["₀", "₁", "₂", "₃", "₄"];
 
