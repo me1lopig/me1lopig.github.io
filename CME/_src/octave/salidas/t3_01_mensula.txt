@@ -1,0 +1,4 @@
+Movimientos del nudo 3 (mm): -0.762  -3.000
+Reacciones (kN): -40.0  30.0  40.0  0.0
+Barra 1: N = 50.0 kN
+Barra 2: N = -40.0 kN

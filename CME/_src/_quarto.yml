@@ -6,6 +6,7 @@ project:
     - index.qmd
     - tema1.qmd
     - tema2.qmd
+    - tema3.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
@@ -36,6 +37,8 @@ website:
             text: "1 · Conceptos básicos"
           - href: tema2.qmd
             text: "2 · Coordenadas y matrices elementales"
+          - href: tema3.qmd
+            text: "3 · El método directo de la rigidez"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
@@ -52,6 +55,7 @@ website:
         contents:
           - tema1.qmd
           - tema2.qmd
+          - tema3.qmd
       - bibliografia.qmd
   page-footer:
     left: "© German · Cálculo Matricial de Estructuras"
