@@ -108,7 +108,7 @@ Los granos finos son los que mandan, porque rellenan los huecos. Un pequeño aum
 
 ### En el laboratorio
 
-Se hace pasar agua por una muestra saturada (UNE-EN ISO 17892-11; antes, UNE 103403). Hay dos montajes (figura 6.2).
+Se hace pasar agua por una muestra saturada (UNE-EN ISO 17892-11; antes, UNE 103403). Hay dos formas de aplicar la carga (figura 6.2) y, para arcillas, una célula de pared flexible.
 
 ![Figura 6.2. Permeámetros de carga constante y de carga variable.](figuras/t6/fig-6-2-permeametros.svg){.figura-original fig-alt="Carga constante: el nivel se mantiene y se recoge un volumen V en un tiempo t. Carga variable: el nivel de un tubo fino baja de h1 a h2." fig-align="center" width="96%"}
 
@@ -141,6 +141,8 @@ $$
 \ln\frac{h_1}{h_2} = \frac{k\,A}{a\,L}\,t
 $$
 :::
+
+**Pared flexible.** En una arcilla pasa tan poca agua que una rendija de unas micras entre el suelo y el molde basta para falsear $k$. Por eso la probeta se envuelve en una membrana y se ensaya dentro de una célula a presión, como la del triaxial ([Tema 7](tema7.qmd)). Antes de medir se satura con **contrapresión**, que disuelve el aire, hasta que el parámetro $B = \Delta u/\Delta\sigma_3$ se acerca a 1; suele pedirse 0,95 o más. Después se consolida a la tensión efectiva del terreno: cuanto mayor es, menos huecos quedan y menor es $k$.
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
