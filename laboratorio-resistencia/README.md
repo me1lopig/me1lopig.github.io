@@ -35,7 +35,7 @@ Pruebas: `node --test laboratorio-resistencia/tests/corte.test.cjs`
 
 ## 🔄 Al cambiar `lab.css`, `lab.js` o `corte.js`
 
-Sube el número de versión (ahora `?v=3`) en **todas** las páginas HTML. Así los navegadores no mezclan páginas nuevas con archivos antiguos guardados en caché.
+Sube el número de versión (ahora `?v=4`) en **todas** las páginas HTML. Así los navegadores no mezclan páginas nuevas con archivos antiguos guardados en caché.
 
 ## ➕ Añadir un ensayo
 

@@ -36,6 +36,7 @@ svg text{font-family:"Fira Sans",system-ui,sans-serif}
 #labnav a[aria-current]{color:#fff;border-color:#7fdccb}
 #labnav .casa{color:#fff;font:600 17px var(--titular);margin-right:auto}
 #labnav svg{width:15px;height:24px}
+#labnav .otro{padding-left:22px;border-left:1px solid var(--petroleo-2)}   /* el otro laboratorio */
 .cinta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .cinta>div{display:flex;flex-wrap:wrap;border:1px solid #4d7c89;border-radius:5px;overflow:hidden}
 .cinta button{background:none;color:#fff;border:0;border-radius:0;margin:0;min-width:92px}
@@ -124,6 +125,7 @@ dialog p{margin-bottom:16px;white-space:pre-line}
 @media(max-width:600px){
   #labnav{gap:0 16px;margin-bottom:16px}
   #labnav .casa{width:100%;padding-bottom:0}
+  #labnav .otro{padding:0 0 12px;border-left:0}
   h2{font-size:21px}
   .plot text{font-size:21px}
   #cell text{font-size:19px}
