@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Índice CBR · Compactación</title>
+<meta name="description" content="Simulador didáctico del índice CBR, UNE 103502: tres moldes con 15, 30 y 60 golpes, inmersión de cuatro días con sobrecarga, hinchamiento, penetración del pistón, corrección del origen y CBR para la densidad exigida en obra.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
+<style>
+main{display:block;margin-top:14px}
+.lab .cinta{align-items:end}.lab .cinta label{margin:0;color:var(--claro)}
+.lab .cinta select{margin-top:4px;min-width:min(270px,100%);color:var(--tinta)}
+.lab .cinta>button{border:1px solid #4d7c89;border-radius:5px}
+.fases button .ok{color:var(--accion);margin-left:6px}
+#acciones{display:flex;flex-wrap:wrap;gap:6px}
+#ritmo{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;white-space:nowrap}#ritmo select{margin:0;width:auto}
+#ajustes{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:end;margin-bottom:10px}#ajustes label{margin:0;min-width:190px}#ajustes .barra{flex:1 1 240px}#ajustes .barra b{float:right;font-variant-numeric:tabular-nums}
+#meters{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lesson{min-height:76px;margin:0 0 12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cuaderno .scroll{max-height:none}.cuaderno th{background:none}.cuaderno td button{min-height:36px;padding:4px 10px;margin:0;font-size:14px}
+.cuaderno .mal td{color:var(--aviso)}
+.resumen .real{color:var(--gris);display:block}
+@media(max-width:1100px){#meters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#meters{grid-template-columns:repeat(2,minmax(0,1fr))}.bench #cell{max-height:270px}.lab .cinta label,.lab .cinta select{width:100%}#acciones{display:contents}#acciones button{padding:7px 10px;font-size:14.5px}#ritmo{font-size:0;gap:0;margin:0}#ritmo select{font-size:14.5px;padding:7px 6px}#lesson{min-height:124px;padding:10px 14px}main{margin-top:8px}#ajustes label{flex:1 1 140px;min-width:0}#ajustes .barra{flex-basis:100%}.cuaderno table{font-size:13.5px}.cuaderno td,.cuaderno th{padding:6px 7px}}
+@media(max-width:600px){.fases button{font-size:14px;padding-left:2px;padding-right:2px;min-width:0}.fases button .ok{margin-left:3px}}
+</style>
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="fila"><div><h1>Índice CBR</h1><p>Capacidad de soporte de un suelo compactado</p></div>
+<div class="cinta"><div id="mode" role="group" aria-label="Proctor de referencia"></div><label>Muestra<select id="suelo"></select></label><button id="nueva">Empezar de nuevo</button></div></div></div></header>
+<div class="wrap">
+<div id="controls"><div id="modes" class="fases"></div>
+<div class="mando"><div id="acciones"></div><label id="ritmo">Ritmo<select id="speed"><option value="1">× 1</option><option value="2" selected>× 2</option><option value="5">× 5</option></select></label></div></div>
+<main>
+<div id="experiment"><section>
+<div id="ajustes">
+<label id="aMolde">Molde<select id="molde"></select></label>
+<label id="aKg">Sobrecarga<select id="kg"></select></label>
+<label id="aSum">Inmersión<select id="sum"><option value="1">Cuatro días en agua</option><option value="0">Sin sumergir</option></select></label>
+<label id="aExi">Densidad exigida<select id="exige"><option value="95">95 %, núcleo y cimiento</option><option value="100">100 %, coronación</option></select></label>
+</div>
+<div id="lesson" class="nota" aria-live="polite"></div>
+<div class="bench"><div><svg id="cell" viewBox="0 0 300 268" role="img" aria-label="Equipo de ensayo"></svg><p id="sampleText"></p></div>
+<div><svg id="plot" class="plot" viewBox="0 0 600 322" role="img" aria-label="Gráfica del ensayo"></svg><p id="guide"></p></div></div>
+<div id="meters"></div></section>
+<section class="cuaderno"><h2 id="tituloC"></h2><div id="cuaderno"></div><div id="math" class="calculo"></div>
+<button id="ejemplo">Ver un ejemplo resuelto</button><button id="download">Cuaderno CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section id="quiz"><h2>Comprueba lo aprendido</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p><b>Los moldes.</b> Se compactan con la humedad óptima del Proctor elegido, con tres décimas de desviación como mucho. Al bajar de 60 a 15 golpes se pierden entre 7 y 12 puntos de compactación, según el suelo. La masa de cada capa se ajusta sola. Ese paso se practica en el <a href="proctor.html">ensayo Proctor</a>.</p>
+<p><b>La inmersión.</b> El suelo hincha más cuanto más denso y más seco se compacta, y menos con más sobrecarga. Al final queda casi saturado.</p>
+<p><b>La penetración.</b> El CBR crece de forma exponencial con la densidad. En uno o dos moldes el pistón apoya mal al principio y la curva empieza con curvatura hacia arriba. El método de la tangente devuelve casi todo lo que se pierde, pero no todo.</p>
+<p><b>Los valores.</b> El CBR, el hinchamiento y los efectos de sumergir y de la sobrecarga son verosímiles para cada suelo, no medidos. Un ensayo real se dispersa más: en un <a href="https://www.ietcc.csic.es/wp-content/uploads/2023/10/Eila2018/c01_informe_materiales_suelos_y_viales.pdf" target="_blank" rel="noopener">ejercicio entre laboratorios de 2018</a> la variación fue de alrededor del 40 %.</p>
+<p>No se simulan la sustitución del material retenido en el tamiz de 20 mm ni la rotura de granos.</p></details>
+<details><summary>Referencias y alcance</summary>
+<p><a href="https://en.tienda.aenor.com/norma-une-103502-1995-n0007852" target="_blank" rel="noopener">UNE 103502:1995</a>, índice CBR. De ella se toman el molde y el disco espaciador, los 15, 30 y 60 golpes, la sobrecarga mínima de 4,5 kg, las 96 horas de inmersión con lecturas cada 24, las penetraciones a las que se lee, las fuerzas patrón y la corrección del origen.</p>
+<p>La velocidad del pistón es de 1,27 mm por minuto, como en los <a href="https://me1lopig.github.io/MS/tema3.html">apuntes de compactación</a>. La norma pide 1,2 con una décima de margen.</p>
+<p>El CBR mínimo de 3 en núcleo y cimiento y de 5 en coronación es el del artículo 330 del PG-3 para terraplenes. Ese artículo pide más cosas: finos, plasticidad, sales, hinchamiento libre y asiento de colapso.</p></details>
+<p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sustituye un ensayo real.</p></div>
+<script src="../assets/lab.js?v=1"></script><script src="../deformabilidad/assets/deform.js?v=1"></script><script src="assets/compact.js?v=2"></script><script src="assets/proctor.js?v=1"></script><script src="assets/cbr.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id),{fmt}=LAB,{ejes}=DEF,A=CBR,r=Math.random
+const FASES=['Moldes','Inmersión','Penetración','Resultado'],COL=['var(--p3)','var(--accion)','var(--carga)'],T3=[0,1,2]
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
+let S,raf=0,av=0,quizK=-1
+const C=()=>S.set[S.tipo],M=()=>C().m[S.i],otro=()=>S.tipo==='PN'?'PM':'PN',nom=()=>PRO.TIPOS[S.tipo].nombre,ref=(t=S.tipo)=>A.referencia(S.s,t),pct=(rd,t=S.tipo)=>100*rd/ref(t).rd
+
+/* Estado: todo lo que hace falta para reanudar el ensayo. m: los tres moldes, prep: preparados y aún sin compactar. t: horas de inmersión */
+const vacio=(s,t)=>({prep:A.tres(s,t,r),m:[null,null,null],kg:4.5,sum:1,t:0})
+function nuevo(k){parar();let s=k==='incognita'?A.incognita(r):A.suelo(k);S={k,s,tipo:S?.tipo||'PM',fase:0,i:0,exige:95,set:{PN:vacio(s,'PN'),PM:vacio(s,'PM')}};quizK=-1;pinta()}
+const hechos=(c=C())=>c.m.every(Boolean),remojados=(c=C())=>hechos(c)&&(!c.sum||c.t>=96),penetrados=(c=C())=>c.m.every(m=>m?.corr!=null)
+const cbr=m=>A.calcular(m.lect,m.corr),hinch=(m,t=C().t)=>C().sum?A.hinchamiento(S.s,m,t,C().kg):0
+const ajuste=(c=C())=>penetrados(c)?A.recta(c.m.map(m=>[m.rd,cbr(m).CBR])):null
+const hecho=k=>[hechos,remojados,penetrados,penetrados][k]()
+
+/* Acciones. av: avance de la animación, de 0 a 1 */
+function parar(){cancelAnimationFrame(raf);raf=0;av=0}
+function animar(seg,fin){
+ if(raf)return;if(quieto)return fin()
+ let ant=0;av=0;raf=requestAnimationFrame(function paso(ms){let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;av+=dt*$('speed').value/seg;if(av>=1){parar();return fin()}dibujo();if(S.fase)plot();raf=requestAnimationFrame(paso)});pinta()
+}
+const pon=i=>{C().m[i]??={...C().prep[i]}}
+function compactar(){let i=S.i;animar(5+2*i,()=>{pon(i);pinta()})}
+function tresM(){parar();T3.forEach(pon);S.i=2;pinta()}
+const libre=f=>{let j=C().m.findIndex(f);return j<0?S.i:j}
+function siguiente(){S.i=libre(m=>!m);pinta()}
+function dia(){animar(1.6,()=>{C().t+=24;pinta()})}
+function cuatro(){animar(6,()=>{C().t=96;pinta()})}
+const op=()=>({kg:C().kg,sum:!!C().sum})
+function leer(m){m.lect=A.penetrar(S.s,m,op(),r);m.corr=null}
+function penetra(){let m=M();if(!m._l)m._l=A.penetrar(S.s,m,op(),r);animar(6,()=>{m.lect=m._l;delete m._l;pinta()})}
+function rapido(){let m=M();parar();if(m._l){m.lect=m._l;delete m._l}else leer(m);pinta()}
+function decide(v){M().corr=v;pinta()}
+function otroMolde(){S.i=libre(m=>m.corr==null);pinta()}
+function repetir(){parar();S.set[S.tipo]=vacio(S.s,S.tipo);S.fase=0;S.i=0;pinta()}
+function ir(k){parar();S.fase=k;if(k===0&&!hechos())S.i=libre(m=>!m);if(k===2&&remojados()&&!penetrados())S.i=libre(m=>m.corr==null);pinta()}
+function tipo(t){parar();S.tipo=t;let c=C();if(!hechos(c)&&S.fase){S.fase=0;S.i=libre(m=>!m)}pinta()}
+
+/* Mandos */
+function mandos(){
+ $('modes').innerHTML=FASES.map((f,k)=>'<button data-ir="'+k+'" class="'+(k===S.fase?'on':'')+'" aria-pressed="'+(k===S.fase)+'">'+f+(hecho(k)?'<span class="ok" aria-label="completado">✓</span>':'')+'</button>').join('')
+ $('mode').innerHTML=['PN','PM'].map(t=>'<button data-tipo="'+t+'" class="'+(t===S.tipo?'on':'')+'" aria-pressed="'+(t===S.tipo)+'">'+PRO.TIPOS[t].corto+'</button>').join('')
+ let b=[],B=(id,t,on,off)=>b.push('<button data-a="'+id+'"'+(on?' class="on"':'')+(off?' disabled':'')+'>'+t+'</button>'),c=C(),m=M(),corre=!!raf
+ if(S.fase===0){if(!hechos()){if(!m)B('compactar','Dar '+A.GOLPES[S.i]+' golpes por capa',1,corre);else B('siguiente','Siguiente molde',1);B('tresM','Hacer los tres')}else B('ir1','Pasar a la inmersión',1)}
+ else if(!hechos())B('ir0','Compactar los moldes',1)
+ else if(S.fase===1){if(remojados())B('ir2','Pasar a la penetración',1);else{B('dia','Dejar 24 horas',1,corre);B('cuatro','Los cuatro días',0,corre)}}
+ else if(!remojados())B('ir1','Terminar la inmersión',1)
+ else if(S.fase===2){if(!m.lect){B('penetra','Bajar el pistón',1,corre);B('rapido','Ir al final')}else{B('si','Corregir el origen'+(m.corr?' ✓':''),m.corr==null);B('no','Sin corrección'+(m.corr===false?' ✓':''));if(m.corr!=null)penetrados()?B('ir3','Ver el resultado',1):B('otroMolde','Siguiente molde',1)}}
+ else if(!penetrados())B('ir2','Completar la penetración',1)
+ else{B('otroTipo','Hacerlo con el '+PRO.TIPOS[otro()].corto.toLowerCase(),!S.set[otro()].m[0]);B('repetir','Repetir con otros moldes')}
+ let foco=document.activeElement?.dataset?.a;$('acciones').innerHTML=b.join('')
+ if(foco)($('acciones').querySelector('[data-a="'+foco+'"]:not(:disabled)')||$('acciones').querySelector('.on:not(:disabled)'))?.focus({preventScroll:true})
+ $('ritmo').hidden=!(S.fase===0&&!hechos()||S.fase===1&&hechos()&&!remojados()||S.fase===2&&remojados()&&!m?.lect)
+ let ver={aMolde:S.fase===0||S.fase<3&&hechos(),aKg:S.fase===1&&hechos(),aSum:S.fase===1&&hechos(),aExi:S.fase===3&&penetrados()}
+ for(let k in ver)$(k).hidden=!ver[k];$('ajustes').hidden=!Object.values(ver).some(Boolean)
+ $('molde').innerHTML=T3.map(i=>'<option value="'+i+'"'+(i===S.i?' selected':'')+'>'+A.GOLPES[i]+' golpes'+(c.m[i]?', '+fmt(pct(c.m[i].rd),0)+' % del Proctor':'')+'</option>').join('')
+ let fijo=c.t>0||corre||c.m.some(m=>m?.lect);$('kg').innerHTML=A.KG.map(v=>'<option value="'+v+'"'+(v===c.kg?' selected':'')+'>'+fmt(v,v%1?v===4.5||v===13.5?1:2:0)+' kg'+(v===4.5?', la mínima':', como '+fmt(v/2*7,0)+' cm de firme')+'</option>').join('')
+ $('sum').value=c.sum;$('kg').disabled=$('sum').disabled=fijo;$('molde').disabled=corre;$('exige').value=S.exige
+}
+const HACER={compactar,tresM,siguiente,dia,cuatro,penetra,rapido,si:()=>decide(true),no:()=>decide(false),otroMolde,repetir,ir0:()=>ir(0),ir1:()=>ir(1),ir2:()=>ir(2),ir3:()=>ir(3),otroTipo:()=>{S.fase=0;S.i=0;tipo(otro());S.i=libre(m=>!m);pinta()}}
+
+/* Dibujos: están en compact.js */
+const horas=()=>C().t+(raf&&S.fase===1?av*(tresDias?96-C().t:24):0);let tresDias=false
+function dibujo(){
+ let c=C(),m=M(),n=A.TIPOS[S.tipo].capas,mo=.55,an=c.kg/2.25,h=''
+ if(S.fase===0||!hechos()){
+  if(raf&&S.fase===0){let tot=n*A.GOLPES[S.i],g=av*tot,k=Math.min(n-1,Math.floor(av*n)),f=av*n*9%1,a=av*n-k,hc=134/n;h=COM.moldeCBR({modo:'compactar',alturas:Array(k).fill(hc),suelta:hc*(1.5-.5*Math.min(1,a)**.5),maza:f<.7?f/.7:1-((f-.7)/.3)**2,lado:Math.sin(Math.floor(av*n*9)*2.4),mojado:mo,texto:'Capa '+(k+1)+' de '+n+' · golpe '+Math.min(A.GOLPES[S.i],Math.floor(g-k*A.GOLPES[S.i])+1)+' de '+A.GOLPES[S.i]})}
+  else h=COM.moldeCBR({modo:'compactar',alturas:m?Array(n).fill(127/n):[],mojado:mo,texto:m?'Enrasado: '+fmt(m.rd,3)+' g/cm³':'Molde vacío, con el disco puesto'})
+ }else if(S.fase===1){let t=horas(),H=hinch(m,t);h=c.sum?COM.moldeCBR({modo:'agua',hincha:H*1.27,anillos:an,nivel:1,mojado:mo+.35*Math.min(1,t/60),lectura:fmt(H*1.27,2)+' mm',texto:fmt(t,0)+' horas en agua'}):COM.moldeCBR({modo:'quieto',anillos:an,mojado:mo,texto:'Con la humedad de compactación'})}
+ else{let H=hinch(m,96),p=m.lect?12.5:raf?12.5*av:0,L=m.lect||m._l,F=L?A.suave(L)(p):0;h=COM.moldeCBR({modo:'piston',hincha:H*1.27,pen:p,anillos:an,mojado:mo+(c.sum?.35:0),lectura:fmt(F,2)+' kN',texto:'Penetración: '+fmt(p,1)+' mm'})}
+ $('cell').innerHTML=h
+}
+
+/* Lecturas */
+function datos(){
+ let c=C(),m=M(),v,R=ref()
+ if(S.fase===0)v=[['Golpes por capa',A.GOLPES[S.i]],['Energía · J/cm³',fmt(A.energia(S.tipo,A.GOLPES[S.i]),2)],['Densidad seca · g/cm³',m?fmt(m.rd,3):'—'],['Del Proctor · %',m?fmt(pct(m.rd),1):'—']]
+ else if(S.fase===1){let H=m?hinch(m):0,w=m&&c.sum&&c.t?A.absorbida(S.s,m,H):null;v=[['Tiempo · h',c.sum?c.t:'—'],['Hinchamiento · %',m&&c.sum?fmt(H,2):'—'],['Humedad inicial · %',m?fmt(m.w,1):'—'],['Humedad final · %',c.t>=96&&w?fmt(w,1):'—']]}
+ else if(S.fase===2){let q=m?.lect?A.calcular(m.lect,!!m.corr):null;v=[['A 2,5 mm · kN',q?fmt(q.F25,2):'—'],['A 5 mm · kN',q?fmt(q.F5,2):'—'],['Nuevo origen · mm',q&&m.corr!=null?fmt(q.o,2):'—'],['CBR',q&&m.corr!=null?fmt(q.CBR,1):'—']]}
+ else{let f=ajuste(),x=R.rd*S.exige/100;v=[['CBR de proyecto',f?fmt(f.f(x),1):'—'],['Densidad de obra · g/cm³',fmt(x,3)],['CBR mínimo',A.EXIGE[S.exige].min],['Hinchamiento máx. · %',c.sum&&hechos()?fmt(Math.max(...c.m.map(m=>hinch(m))),1):'—']]}
+ $('meters').innerHTML=v.map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('')
+}
+function textos(){
+ let c=C(),m=M(),R=ref(),x,t=''
+ if(S.fase===0){t=raf?'La maza cae '+A.TIPOS[S.tipo].caida+' mm':m?'Molde de '+A.GOLPES[S.i]+' golpes':'El disco ocupa 50,8 mm y se quita al terminar'
+  x=raf?['Compactando con '+A.GOLPES[S.i]+' golpes','Es el '+[25,50,100][S.i]+' % de la energía del '+nom()+'.']:hechos()?['Los tres moldes están listos','Tienen el mismo suelo y la misma humedad, pero distinta densidad: '+c.m.map(m=>fmt(pct(m.rd),0)).join(', ')+' % de la máxima.']:m?['Molde de '+A.GOLPES[S.i]+' golpes: '+fmt(m.rd,3)+' g/cm³','Es el '+fmt(pct(m.rd),1)+' % de la densidad máxima. Falta compactar los demás.']:['Tres moldes, tres densidades','Del '+nom()+' se conocen la humedad óptima, '+fmt(R.w,1)+' %, y la densidad máxima, '+fmt(R.rd,3)+' g/cm³. Todos los moldes se hacen con esa humedad.']}
+ else if(!hechos())x=['Faltan los moldes','Compacta antes los tres moldes.']
+ else if(S.fase===1){let H=Math.max(...c.m.map(m=>hinch(m)));t=c.sum?'Molde de '+A.GOLPES[S.i]+' golpes, invertido y sin el disco':'Molde de '+A.GOLPES[S.i]+' golpes'
+  x=!c.sum?['Sin sumergir','El CBR saldrá más alto, sobre todo en arcillas. Solo sirve si el suelo no se va a mojar.']:raf?['En agua','El suelo se satura y, si es arcilloso, levanta la sobrecarga.']:c.t===0?['Elige la sobrecarga y sumerge','Los anillos representan el peso del firme. El reloj mide cuánto sube el suelo.']:c.t<96?[c.t+' horas en agua','El molde que más ha hinchado lleva un '+fmt(H,2)+' %. La norma pide leer cada 24 horas, hasta 96.']:['Hinchamiento máximo: '+fmt(H,1)+' %',(H<.5?'Este suelo casi no hincha.':H<3?'Hincha algo, y más donde está más denso.':'Es un suelo expansivo: compactarlo más lo hace hinchar más.')+' Se deja escurrir 15 minutos antes de ensayar.']}
+ else if(!remojados())x=['Falta la inmersión','Completa los cuatro días o elige ensayar sin sumergir.']
+ else if(S.fase===2){t='Molde de '+A.GOLPES[S.i]+' golpes, al '+fmt(pct(m.rd),0)+' % del Proctor'
+  if(!m.lect)x=raf?['El pistón baja a 1,27 mm por minuto','Se anota la fuerza a trece penetraciones, hasta 12,5 mm.']:['Molde de '+A.GOLPES[S.i]+' golpes en la prensa','El pistón mide 19,35 cm². Se apoya con 50 N y se ponen los relojes a cero.']
+  else{let g=A.tangente(m.lect),a=A.calcular(m.lect,true),z=A.calcular(m.lect,false);x=m.corr==null?['¿Hay que corregir el origen?','Mira el arranque. Si empieza curvado hacia arriba, el pistón no apoyaba bien y la penetración está mal medida.']:m.corr&&g.hace?['Bien corregido: CBR = '+fmt(a.CBR,1),'La tangente corta el eje en '+fmt(g.o,2)+' mm, y desde ahí se miden 2,5 y 5 mm. Sin corregir saldría '+fmt(z.CBR,1)+'.']:m.corr?['No hacía falta: CBR = '+fmt(a.CBR,1),'La curva no empieza curvada hacia arriba y la tangente ya pasa por el origen.']:g.hace?['Falta la corrección: CBR = '+fmt(z.CBR,1),'La curva empieza curvada hacia arriba. Con el origen corregido sería '+fmt(a.CBR,1)+'.']:['Bien: CBR = '+fmt(z.CBR,1),'La curva no empieza curvada hacia arriba: no hay nada que corregir.']}}
+ else{let f=ajuste();if(!f)x=['Faltan moldes por penetrar','El CBR de proyecto se lee entre los tres moldes.'];else{let d=R.rd*S.exige/100,v=f.f(d),e=A.EXIGE[S.exige],n=c.m.filter(m=>m.corr===false&&A.tangente(m.lect).hace).length;t='Molde de '+A.GOLPES[S.i]+' golpes'
+  x=[(v>=e.min?'Cumple: ':'No cumple: ')+'CBR = '+fmt(v,1),'Al '+S.exige+' % del '+nom()+'. El PG-3 pide al menos '+e.min+' en '+e.zona+'.'+(c.sum?'':' Ojo: sin sumergir, el valor es demasiado optimista para un relleno que se pueda mojar.')+(n?' Hay '+(n===1?'un molde':n+' moldes')+' sin corregir.':'')+(v<e.min?S.exige===100?' Prueba a exigir el modificado o busca otro suelo.':' Exige más densidad o usa otro suelo.':'')]}}
+ $('sampleText').textContent=t;$('lesson').innerHTML='<strong>'+x[0]+'</strong>'+x[1]
+}
+
+/* Gráficas */
+const Tx=(x,y,s,a='start',c='var(--tinta)')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:'+c+';paint-order:stroke;stroke:#fff;stroke-width:4px">'+s+'</text>'
+const O=(x,y,c,rr=6,f=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+f+'" stroke="'+(f===c?'#fff':c)+'" stroke-width="'+(f===c?1.5:2.5)+'"/>'
+const bonito=v=>{let e=10**Math.floor(Math.log10(v)),k=v/e;return (k<=1?1:k<=1.5?1.5:k<=2?2:k<=3?3:k<=4?4:k<=5?5:k<=8?8:10)*e}
+function plot(){
+ let c=C(),R=ref(),g='',s='',P0='',mk=(a,b,o={})=>{let e=ejes({x:a,y:b,...o});P0=e;return '<clipPath id="marco"><rect x="74" y="24" width="496" height="248"/></clipPath>'+e.svg}
+ let L=(f,a,b,col,w=3,x='')=>'<polyline clip-path="url(#marco)" fill="none" points="'+Array.from({length:81},(_,i)=>{let v=a+(b-a)*i/80;return P0.px(v)+','+P0.py(f(v))}).join(' ')+'" stroke="'+col+'" stroke-width="'+w+'" '+x+'/>'
+ if(S.fase===0||!hechos()){
+  let w=R.w,X=[Math.max(0,Math.floor(w-5)),Math.ceil(w+5)],q=c.m.filter(Boolean).map(m=>m.rd),Y=[Math.floor(R.rd*.84*20)/20,Math.ceil(R.rd*1.05*20)/20];s=mk(X,Y,{xt:'Humedad w (%)',yt:'Densidad seca (g/cm³)'})
+  s+=L(x=>PRO.densidad(S.s,x,PRO.energia(PRO.TIPOS[S.tipo])),X[0],X[1],'var(--gris)',2.5,'opacity=".75"')+L(x=>PRO.saturada(x,S.s.G),Math.max(.1,X[0]),X[1],'var(--celda)',2)
+  s+='<path d="M'+P0.px(w)+' 24V272" stroke="var(--tinta)" stroke-width="1.5" stroke-dasharray="6 5"/>'+Tx(P0.px(w)+8,262,'Humedad óptima')
+  c.m.forEach((m,i)=>{if(m)s+=O(P0.px(m.w),P0.py(m.rd),COL[i],7)+Tx(P0.px(m.w)-14,P0.py(m.rd)+6,A.GOLPES[i]+' golpes','end',COL[i])})
+  g='En gris, la curva del '+nom()+' de este suelo. En azul, la saturación.'
+ }else if(S.fase===1){
+  let t=horas(),mx=Math.max(...c.m.map(m=>A.hinchamiento(S.s,m,96,c.kg)));s=mk([0,96],[0,bonito(Math.max(.2,mx*1.1))],{xt:'Tiempo (h)',yt:'Hinchamiento (%)'})
+  if(c.sum)c.m.forEach((m,i)=>{let f=v=>hinch(m,v);if(t)s+=L(f,0,t,COL[i],i===S.i?3.5:2);A.HORAS.filter(v=>v<=t).forEach(v=>s+=O(P0.px(v),P0.py(f(v)),COL[i],5));if(t>=24)s+=Tx(P0.px(Math.min(t,90)),P0.py(f(t))-10,A.GOLPES[i],'end',COL[i])})
+  else s+=Tx(322,150,'Sin inmersión no hay hinchamiento','middle')
+  g=c.sum?'Cada línea es un molde. El número indica los golpes por capa.':'El suelo conserva la humedad con la que se compactó.'
+ }else if(S.fase===2){
+  let m=M(),q=m.lect||(raf?m._l:null),Fm=Math.max(...c.m.flatMap(m=>(m.lect||m._l||[]).map(l=>l[1])),.4);s=mk([0,12.5],[0,bonito(Fm*1.05)],{xt:'Penetración (mm)',yt:'Fuerza (kN)'})
+  c.m.forEach((n,i)=>{if(i!==S.i&&n.lect)s+=L(A.suave(n.lect),0,12.5,COL[i],2,'opacity=".45"')+Tx(566,P0.py(n.lect.at(-1)[1])-8,A.GOLPES[i],'end',COL[i])})
+  if(q){let p=m.lect?12.5:12.5*av,f=A.suave(q);s+=L(f,0,p,COL[S.i],3.5)+q.filter(l=>l[0]<=p).map(l=>O(P0.px(l[0]),P0.py(l[1]),COL[S.i],5)).join('')
+   if(m.lect){s+=Tx(566,P0.py(q.at(-1)[1])-8,A.GOLPES[S.i],'end',COL[S.i]);if(m.corr!=null){let k=A.calcular(q,m.corr),t=A.tangente(q);if(k.o)s+='<path clip-path="url(#marco)" d="M'+P0.px(k.o)+' '+P0.py(0)+'L'+P0.px(k.o+3)+' '+P0.py(3*t.m)+'" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="7 5"/>'+'<path d="M'+P0.px(k.o)+' 272l-7 12h14z" fill="var(--tinta)"/>'
+    for(let [d,F] of [[2.5,k.F25],[5,k.F5]])s+='<path d="M'+P0.px(d+k.o)+' 272V'+P0.py(F)+'H74" fill="none" stroke="var(--tinta)" stroke-width="1.5" stroke-dasharray="4 4"/>'+O(P0.px(d+k.o),P0.py(F),'var(--tinta)',5)}}}
+  g=!q?'Aquí se dibujará la fuerza del pistón. La patrón es de 13,2 kN a 2,5 mm y 20 kN a 5 mm.':m.corr==null?'Fíjate en los primeros 2 mm.':'Las líneas de trazos finos marcan las fuerzas que se comparan con la patrón.'+(m.corr&&A.tangente(q).hace?' El triángulo es el nuevo origen.':'')
+ }else{
+  let f=ajuste(),h=ajuste(S.set[otro()]),todos=[...(f?c.m:[]),...(h?S.set[otro()].m:[])];if(!f)s=mk([1.6,2.2],[0,20],{xt:'Densidad seca (g/cm³)',yt:'CBR'})
+  else{let D=todos.map(m=>m.rd).concat(R.rd),X=[Math.floor((Math.min(...D)-.02)*20)/20,Math.ceil((Math.max(...D)+.02)*20)/20],V=todos.map(m=>cbr(m).CBR),e=A.EXIGE[S.exige],d=R.rd*S.exige/100,v=f.f(d);s=mk(X,[0,bonito(Math.max(...V,e.min*1.4)*1.08)],{xt:'Densidad seca (g/cm³)',yt:'CBR'})
+   if(h){let H=S.set[otro()].m;s+=L(h.f,h.a,h.b,'var(--gris)',2)+H.map(m=>O(P0.px(m.rd),P0.py(cbr(m).CBR),'var(--gris)',4.5)).join('')+Tx(P0.px(h.b)-6,P0.py(h.f(h.b))-12,PRO.TIPOS[otro()].corto,'end','var(--gris)')}
+   s+=L(f.f,Math.min(f.a,d),Math.max(f.b,d),'var(--accion)',3.2)+c.m.map((m,i)=>O(P0.px(m.rd),P0.py(cbr(m).CBR),COL[i],7)).join('')
+   s+='<path d="M74 '+P0.py(e.min)+'H570" stroke="var(--carga)" stroke-width="2" stroke-dasharray="7 5"/>'+Tx(566,P0.py(e.min)-7,'Mínimo '+e.min,'end','var(--carga)')+'<path d="M'+P0.px(d)+' 272V'+P0.py(v)+'H74" fill="none" stroke="var(--tinta)" stroke-width="1.8" stroke-dasharray="4 4"/>'+O(P0.px(d),P0.py(v),'var(--tinta)',7)}
+  g=f?'Se entra con la densidad exigida en obra y se lee el CBR en la curva. El punto negro es el de proyecto.':'Aquí se dibujará el CBR frente a la densidad seca.'
+ }
+ $('plot').innerHTML=s;$('guide').textContent=g
+}
+
+/* Cuaderno */
+const tab=(cab,filas,et)=>'<div class="scroll" tabindex="0" role="region" aria-label="'+et+'"><table><thead><tr>'+cab.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+filas.map(f=>'<tr>'+f.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function cuaderno(){
+ let c=C(),m=M(),h='',x='',V=A.MOLDE
+ $('tituloC').textContent=['Moldes compactados','Lecturas del hinchamiento','Lecturas del pistón, molde de '+A.GOLPES[S.i]+' golpes','CBR de los tres moldes'][S.fase]
+ if(S.fase===0){h=c.m.some(Boolean)?tab(['Golpes','w (%)','Densidad seca (g/cm³)','Del Proctor (%)','Molde + suelo (g)'],c.m.flatMap((m,i)=>m?[[A.GOLPES[i],fmt(m.w,1),fmt(m.rd,3),fmt(pct(m.rd),1),fmt(m.total,0)]]:[]),'Moldes'):'<p class="sub">Aquí se anotarán los moldes. El molde vacío pesa '+fmt(V.tara,0)+' g y, sin el disco, tiene '+fmt(V.V,0)+' cm³.</p>'
+  if(m)x='<p>Densidad húmeda = ('+fmt(m.total,0)+' − '+fmt(V.tara,0)+') / '+fmt(V.V,0)+' = '+fmt(m.rho,3)+' g/cm³</p><p>Densidad seca = '+fmt(m.rho,3)+' / (1 + '+fmt(m.w/100,3)+') = '+fmt(m.rd,3)+' g/cm³</p>'}
+ else if(!hechos())h='<p class="sub">Compacta antes los tres moldes.</p>'
+ else if(S.fase===1){if(!c.sum)h='<p class="sub">Sin inmersión no hay lecturas.</p>';else{h=tab(['Tiempo (h)',...A.GOLPES.map(g=>g+' golpes (mm)')],A.HORAS.filter(t=>t<=c.t).map(t=>[t,...c.m.map(m=>fmt(hinch(m,t)*1.27,2))]),'Hinchamiento');if(c.t){let H=hinch(m);x='<p>Hinchamiento del molde de '+A.GOLPES[S.i]+' golpes = 100 · '+fmt(H*1.27,2)+' / 127 = '+fmt(H,2)+' %</p>'+(c.t>=96?'<p>Agua absorbida = '+fmt(A.absorbida(S.s,m,H),1)+' − '+fmt(m.w,1)+' = '+fmt(A.absorbida(S.s,m,H)-m.w,1)+' %</p>':'')}}}
+ else if(S.fase===2){if(!m.lect)h='<p class="sub">Aquí se anotará la fuerza en cada penetración.</p>';else{let q=A.calcular(m.lect,!!m.corr);h=tab(['Penetración (mm)','Fuerza (kN)','Presión (MPa)'],m.lect.slice(1).map(([p,F])=>[fmt(p,2),fmt(F,2),fmt(F/1.935,2)]),'Lecturas');if(m.corr!=null)x=(q.o?'<p>Nuevo origen: '+fmt(q.o,2)+' mm. Se lee la curva a '+fmt(2.5+q.o,2)+' y '+fmt(5+q.o,2)+' mm.</p>':'')+'<p>A 2,5 mm: 100 · '+fmt(q.F25,2)+' / 13,2 = '+fmt(q.i25,1)+'</p><p>A 5 mm: 100 · '+fmt(q.F5,2)+' / 20 = '+fmt(q.i5,1)+'</p><p>Se toma el mayor: CBR = '+fmt(q.CBR,1)+'</p>'}}
+ else{let f=ajuste(),R=ref();if(!f)h='<p class="sub">Aquí se reunirán los tres moldes.</p>';else{let v=g=>[f.f(R.rd*g/100),A.soporte(S.s,R.rd*g/100,op())];h='<div class="resumen">'+[95,100].map(g=>{let [a,b]=v(g);return '<div>CBR al '+g+' %<strong>'+fmt(a,1)+'</strong><span class="real">Del suelo: '+fmt(b,1)+'</span></div>'}).join('')+'<div>Hinchamiento máximo<strong>'+(c.sum?fmt(Math.max(...c.m.map(m=>hinch(m))),1)+' %':'—')+'</strong><span class="real">'+(c.sum?'Con '+fmt(c.kg,2).replace(/,?0+$/,'')+' kg de sobrecarga':'Sin sumergir')+'</span></div></div>'+tab(['Golpes','Densidad seca (g/cm³)','Del Proctor (%)','CBR','Hinchamiento (%)','A 2,5 mm','A 5 mm','Origen (mm)'],c.m.map((m,i)=>{let q=cbr(m);return [A.GOLPES[i],fmt(m.rd,3),fmt(pct(m.rd),1),fmt(q.CBR,1),c.sum?fmt(hinch(m),2):'—',fmt(q.i25,1),fmt(q.i5,1),fmt(q.o,2)]}),'Resultados')
+  x='<p>Densidad de obra = '+S.exige+' / 100 · '+fmt(R.rd,3)+' = '+fmt(R.rd*S.exige/100,3)+' g/cm³</p><p>En la curva ajustada, CBR = '+fmt(v(S.exige)[0],1)+'</p>'}}
+ $('cuaderno').innerHTML=h;$('math').innerHTML=x
+}
+const QUIZ=[
+ [['¿Por qué se compactan tres moldes con distintos golpes?','Para saber el CBR a la densidad que se exija en obra','Para descartar el peor y promediar los otros dos','El CBR cambia mucho con la densidad, y la de obra no tiene por qué ser la máxima.'],0],
+ [['¿Para qué se sumergen los moldes cuatro días?','Para ensayar el suelo en su situación más desfavorable','Para que el suelo gane densidad antes de penetrarlo','Un relleno se puede mojar, y con agua el suelo pierde resistencia y puede hinchar.'],1],
+ [['La curva empieza curvada hacia arriba. ¿Qué haces?','Prolongar el tramo recto y tomar un nuevo origen','Quitar las primeras lecturas y mantener el origen','La tangente en el punto de inflexión corta el eje en el origen corregido.'],2],
+ [['El índice es 7 a 2,5 mm y 9 a 5 mm. ¿Cuál es el CBR?','El mayor de los dos, 9','La media de los dos, 8','La norma toma siempre el mayor de los dos.'],3]]
+function pinta(){mandos();dibujo();datos();textos();plot();if(!raf)cuaderno();if(quizK!==S.fase){quizK=S.fase;LAB.pregunta(QUIZ[quizK][0],QUIZ[quizK][1])}}
+
+/* Eventos */
+COM.navegar('cbr')
+$('suelo').innerHTML=Object.entries(PRO.SUELOS).map(([k,s])=>'<option value="'+k+'">'+s.nombre+'</option>').join('')+'<option value="incognita">Muestra incógnita</option>'
+const empezado=()=>S&&['PN','PM'].some(t=>S.set[t].m.some(Boolean))
+$('suelo').onchange=async e=>{let k=e.target.value;if(empezado()&&!await LAB.confirmar('Se borrarán los moldes de esta muestra.','Cambiar de muestra')){e.target.value=S.k;return}nuevo(k)}
+$('nueva').onclick=async()=>{if(!empezado()||await LAB.confirmar('Se borrarán todos los moldes y empezará un ensayo nuevo.','Empezar de nuevo'))nuevo($('suelo').value)}
+$('mode').onclick=e=>{let b=e.target.closest('[data-tipo]');if(b&&b.dataset.tipo!==S.tipo)tipo(b.dataset.tipo)}
+$('modes').onclick=e=>{let b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir)}
+$('acciones').onclick=async e=>{let b=e.target.closest('[data-a]');if(!b||b.disabled)return;let a=b.dataset.a;if(a==='repetir'&&!await LAB.confirmar('Se borrarán los tres moldes del '+nom()+'.','Repetir con otros moldes'))return;tresDias=a==='cuatro';HACER[a]()}
+$('molde').onchange=()=>{parar();S.i=+$('molde').value;pinta()}
+$('kg').onchange=()=>{C().kg=+$('kg').value;pinta()}
+$('sum').onchange=()=>{C().sum=+$('sum').value;pinta()}
+$('exige').onchange=()=>{S.exige=+$('exige').value;pinta()}
+$('ejemplo').onclick=async()=>{if(empezado()&&!await LAB.confirmar('Los moldes actuales se cambiarán por los del ejemplo, con los dos Proctor.','Ver el ejemplo'))return
+ parar();for(let t of ['PN','PM']){let c=S.set[t]=vacio(S.s,t);c.t=96;c.m=c.prep.map(m=>{let n={...m};n.lect=A.penetrar(S.s,n,{kg:4.5,sum:true},r);n.corr=A.tangente(n.lect).hace;return n})}S.i=0;S.fase=3;pinta()}
+$('download').onclick=()=>{
+ let n=v=>typeof v==='number'?(Number.isInteger(v)?v:fmt(v,3)):v,f=[['tipo','simulación didáctica, índice CBR'],['muestra',S.s.nombre],['G',S.s.G]],T0=S.tipo
+ for(let t of ['PN','PM']){S.tipo=t;let c=C(),R=ref(),a=ajuste();if(!c.m.some(Boolean))continue
+  f.push([],['referencia',PRO.TIPOS[t].nombre],['densidad_seca_max_g_cm3',R.rd],['humedad_optima_pct',R.w],['sobrecarga_kg',c.kg],['horas_en_agua',c.sum?c.t:'sin sumergir'],['cbr_95',a?a.f(.95*R.rd):'pendiente'],['cbr_100',a?a.f(R.rd):'pendiente'],['golpes','humedad_pct','densidad_seca_g_cm3','compactacion_pct','hinchamiento_pct','origen_mm','cbr_2_5','cbr_5','cbr'],...c.m.flatMap((m,i)=>{if(!m)return [];let q=m.corr!=null?cbr(m):null;return [[A.GOLPES[i],m.w,m.rd,pct(m.rd),c.sum?hinch(m):'',q?q.o:'',q?q.i25:'',q?q.i5:'',q?q.CBR:'']]}))
+  if(c.m.every(m=>m?.lect))f.push(['penetracion_mm',...A.GOLPES.map(g=>'fuerza_kN_'+g+'_golpes')],...A.LECTURAS.map((p,j)=>[p,...c.m.map(m=>m.lect[j][1])]))}
+ S.tipo=T0;LAB.descargar('cbr.csv','\ufeff'+f.map(a=>a.map(n).join(';')).join('\r\n'))
+}
+/* Al actualizarse la página publicada se conserva el ensayo en curso */
+function empezar(d){if(d?.S?.s){S=d.S;$('suelo').value=S.k;quizK=-1;pinta()}else nuevo('media')}
+$('suelo').value='media'
+window.claude?.hot?.snapshot?.(()=>({S}))
+if(window.claude?.hot?.ready)window.claude.hot.ready(empezar);else empezar(window.claude?.hot?.data)
+}
+</script></body></html>
