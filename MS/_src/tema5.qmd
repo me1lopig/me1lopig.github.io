@@ -50,6 +50,11 @@ Se carga por **escalones**, y en cada uno se suele duplicar la presión anterior
 
 ![Figura 5.2. Célula edométrica y curva edométrica, con la construcción de Casagrande para hallar σ′p.](figuras/t5/fig-5-2-edometro.svg){.figura-original fig-alt="Célula edométrica, con la muestra entre piedras porosas dentro de un anillo rígido. Al lado, curva de e frente al logaritmo de la tensión, con la rama virgen, la descarga y la construcción que da σ′p." fig-align="center" width="98%"}
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Haz tu propio [ensayo edométrico](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/edometrico.html): elige el suelo y los escalones, observa cómo se disipa la presión de poros y construye la curva edométrica, con $C_c$, $C_s$ y $\sigma_p'$.
+:::
+
 Como los sólidos no cambian de volumen y no hay deformación lateral, la deformación vertical es:
 
 ::: {.ec-clave}
@@ -346,6 +351,11 @@ $$
 :::
 
 En el edómetro, $H_d$ es la **mitad** de la altura de la muestra, porque drena por las dos caras. Los valores típicos en arcillas están entre 0,1 y 10 m²/año.
+
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+En el simulador del [ensayo edométrico](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/edometrico.html) puedes ver las construcciones de Taylor y de Casagrande en cada escalón y comparar los dos valores de $c_v$.
+:::
 
 La estimación del **tiempo** es mucho menos fiable que la del asiento. Una capa fina de arena que no se detectó en el sondeo reduce $H_d$ y puede acortar el plazo varias veces.
 
