@@ -17,6 +17,13 @@ const ENSAYOS = [
     mide: 'La subida de la probeta', carga: 'Constante, 10 kPa', agua: 'Entra en el suelo al inundar',
     probetas: '2, y se hace la media', duracion: 'De 2 a 4 días', norma: 'UNE 103601',
     simulador: 'Tres suelos, efecto de la humedad y la densidad, y comparación con el PG-3'
+  }, {
+    id: 'presion', href: 'presion-hinchamiento.html', menu: 'Presión de hinchamiento', nombre: 'Presión de hinchamiento',
+    resumen: 'La probeta se inunda y se añade carga para que no suba. Dice con qué fuerza empuja el suelo y cuánto subiría bajo una cimentación.',
+    obtienes: 'Presión de hinchamiento y curva hinchamiento – presión',
+    mide: 'La carga que impide subir', carga: 'Creciente hasta el equilibrio, y descarga a 10\u00a0kPa', agua: 'Entra en el suelo al inundar',
+    probetas: '1 en el simulador', duracion: 'De 2 a 6 días, más un día por escalón de descarga', norma: 'UNE 103602',
+    simulador: 'Los mismos suelos que el hinchamiento libre, efecto de la tolerancia y lectura bajo una cimentación'
   }
 ];
 const {fmt} = LAB, menos = t => String(t).replace('-', '−');
