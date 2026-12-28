@@ -64,12 +64,13 @@
   {
    "ruta": "Laboratorio_Virtual",
    "titulo": "Laboratorio Virtual",
-   "desc": "Simuladores interactivos de ensayos de mecánica de suelos, organizados en cuatro grupos: identificación, compactación, resistencia, y deformabilidad y expansividad.",
+   "desc": "Simuladores interactivos de ensayos de mecánica de suelos, organizados en cinco grupos: identificación, compactación, agua en el suelo, resistencia, y deformabilidad y expansividad.",
    "secciones": [
     "Granulometría",
     "Límites de Atterberg",
     "Proctor",
     "CBR",
+    "Permeabilidad",
     "Compresión simple y confinada",
     "Triaxial",
     "Corte directo",

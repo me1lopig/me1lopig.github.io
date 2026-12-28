@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio Virtual de Mecánica de Suelos</title>
-<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (granulometría y límites de Atterberg), compactación (Proctor normal y modificado, y CBR), resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
+<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (granulometría y límites de Atterberg), compactación (Proctor normal y modificado, y CBR), permeabilidad con carga constante y variable, resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/lab.css?v=1">
 <link rel="stylesheet" href="deformabilidad/assets/deform.css?v=1">
@@ -36,14 +36,14 @@
 </style></head><body>
 <header class="lab"><div class="wrap"><nav id="labnav" aria-label="Laboratorios">
 <a class="casa" href="./" aria-current="page"><svg viewBox="0 0 15 24" aria-hidden="true"><path d="M5 2h5M6 2v7L1.5 19.500q-.8 2.500 2 2.500h8q2.800 0 2-2.500L9 9V2" fill="none" stroke="#a9b8be" stroke-width="2"/><path d="M4 15.500h7l2 4.700q.2 1-1 1H3q-1.200 0-1-1z" fill="#d79a63"/></svg>Laboratorio Virtual</a>
-<a href="identificacion/">Identificación</a><a href="compactacion/">Compactación</a><a href="resistencia/">Resistencia</a><a href="deformabilidad/">Deformabilidad y expansividad</a><a class="otro" href="https://me1lopig.github.io/MS/">Apuntes de Mecánica de Suelos</a></nav>
+<a href="identificacion/">Identificación</a><a href="compactacion/">Compactación</a><a href="agua/">Agua en el suelo</a><a href="resistencia/">Resistencia</a><a href="deformabilidad/">Deformabilidad y expansividad</a><a class="otro" href="https://me1lopig.github.io/MS/">Apuntes de Mecánica de Suelos</a></nav>
 <div class="portada"><h1>Laboratorio Virtual</h1><p id="entrada"></p></div></div></header>
 <main id="grupos" style="display:block;border:0;margin:0"><div class="wrap" id="paneles"></div></main>
 <div class="wrap">
 <div class="bloque"><h2>Qué parámetro necesitas</h2><div id="parametros"></div></div>
 <p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
 </div>
-<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="identificacion/assets/ident.js?v=1"></script><script src="compactacion/assets/compact.js?v=2"></script><script src="assets/portal.js?v=4"></script>
+<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="identificacion/assets/ident.js?v=1"></script><script src="compactacion/assets/compact.js?v=2"></script><script src="agua/assets/agua.js?v=1"></script><script src="assets/portal.js?v=5"></script>
 <script>
 {
 const $ = id => document.getElementById(id), {RAIZ, GRUPOS, PARAMETROS, TEMAS} = PORTAL, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -58,6 +58,7 @@ const DIB = {
   atterberg: s => ['0 0 300 268', IDE.cuchara({avance: s, cierre: s <= .4 ? 0 : 13 * ((s - .4) / .6) ** 1.4, giro: s < 1 ? s * 5 % 1 : 0, texto: Math.round(25 * s) + ' golpes'})],
   proctor: s => { const g = Math.min(77.99, 78 * s), k = s < 1 ? Math.floor(g / 26) : 3, f = g % 1, a = (g % 26) / 26; return ['0 0 300 268', COM.molde({D: 102, H: 122.4, alturas: Array(k).fill(44), suelta: s < 1 ? 44 * (1.55 - .55 * a ** .5) : 0, maza: s < 1 ? (f < .7 ? f / .7 : 1 - ((f - .7) / .3) ** 2) : null, lado: Math.sin(Math.floor(g) * 2.4), mojado: .6, texto: s < 1 ? 'Capa ' + (k + 1) + ' de 3' : 'Molde lleno'})]; },
   cbr: s => ['0 0 300 268', COM.moldeCBR({modo: 'piston', pen: 12.5 * s, hincha: 2.5, mojado: .9, lectura: LAB.fmt(3.2 * 1.45 * s / (s + .45), 2) + ' kN', texto: 'Penetración: ' + LAB.fmt(12.5 * s, 1) + ' mm'})],
+  permeabilidad: s => ['0 0 300 268', AGU.constante({L: 120, dh: 9, vaso: .8 * s, t: s < 1 ? s * 8 % 1 : null, marca: LAB.fmt(800 * s, 0) + ' cm³', texto: 'Carga constante'})],
   simple: P({D: 38, H: 76, celda: false, S: 0}, 6), confinada: P({D: 50, H: 100, celda: true, S: 124, drenaje: 'cerrado'}, 8), triaxial: P({D: 50, H: 100, celda: true, S: 300, drenaje: 'cerrado'}, 9),
   corte: s => ['0 0 300 310', LAB.caja({L: 60, H: 20, d: 5 * s, corte: true, rota: s > .985})],
   edometrico: C(s => ({h: 20 - 3 * s, dh: 3 * s, sigma: 600, u: 1 - s})),
@@ -75,7 +76,7 @@ function elegir(g, e, anima = true) {
   $('txt-' + g.id).innerHTML = '<b>' + e.nombre + '</b>' + e.resumen;
   if (quieto || !anima) return pinta(g, e, 1);
   let t0 = 0; pinta(g, e, 0);
-  r.raf = requestAnimationFrame(function paso(ms) { t0 = t0 || ms; const s = Math.min(1, (ms - t0) / (e.id === 'proctor' ? 12000 : 2200)); pinta(g, e, s); if (s < 1) r.raf = requestAnimationFrame(paso); });
+  r.raf = requestAnimationFrame(function paso(ms) { t0 = t0 || ms; const s = Math.min(1, (ms - t0) / ({proctor: 12000, permeabilidad: 5000}[e.id] || 2200)); pinta(g, e, s); if (s < 1) r.raf = requestAnimationFrame(paso); });
 }
 $('paneles').innerHTML = GRUPOS.map(g => '<section class="grupo' + (g.catalogo().length < 3 ? ' corto' : '') + '" aria-labelledby="tit-' + g.id + '"><h2 id="tit-' + g.id + '">' + g.nombre + '</h2><p>' + g.pregunta + '</p><figure><svg id="dib-' + g.id + '" role="img" aria-label="Equipo del ensayo señalado en la lista"></svg><figcaption id="txt-' + g.id + '"></figcaption></figure><ul id="lista-' + g.id + '">' +
   g.catalogo().map(e => '<li><a data-id="' + e.id + '" href="' + RAIZ[g.id] + e.href + '"><b>' + e.nombre + '</b><span>' + e.obtienes + '</span></a></li>').join('') + '</ul><a class="boton" href="' + RAIZ[g.id] + '">' + g.abrir + '</a></section>').join('');
