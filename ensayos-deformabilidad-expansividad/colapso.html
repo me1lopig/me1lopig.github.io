@@ -4,7 +4,7 @@
 <meta name="description" content="Simulador didáctico del ensayo de colapso de un suelo en edómetro, NLT 254 y UNE 103406: carga en seco, inundación a presión constante, índice de colapso, potencial porcentual de colapso y límite del PG-3.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../laboratorio-resistencia/assets/lab.css?v=4">
-<link rel="stylesheet" href="assets/deform.css?v=3">
+<link rel="stylesheet" href="assets/deform.css?v=4">
 </head><body>
 <header class="lab"><div class="wrap"><nav id="labnav"></nav><div class="fila"><div><h1>Ensayo de colapso</h1><p>Inundación en edómetro a presión constante, según la NLT 254 y la UNE 103406</p></div><div class="cinta"><div id="mode" role="group" aria-label="Tipo de suelo"></div></div></div></div></header>
 <div class="wrap">
@@ -55,7 +55,7 @@
 <p>NLT 254/99 y UNE 103406:2006, ensayo de colapso en suelos. No se ha consultado su texto completo. Los cuatro escalones en seco y la inundación a la presión máxima se toman de <a href="https://www.zaragoza.es/contenidos/contratos/PARCELABOMBEROSEMPRESARIUM/Anejos/Anejo-2Geotecnico/EstudioGeotecnico-GTC-161443-15.pdf" target="_blank" rel="noopener">actas reales de un estudio geotécnico</a>, con las que también se han comprobado las fórmulas de I e I<sub>c</sub>.</p>
 <p>Límites del <a href="https://www.transportes.gob.es/recursos_mfom/pg3_parte_3_0.pdf" target="_blank" rel="noopener">PG-3, artículo 330</a>. Clasificación de la <a href="https://cdn.standards.iteh.ai/samples/25936/5fc368fa26b44bacaa5485e1409b3dd2/ASTM-D5333-03.pdf" target="_blank" rel="noopener">ASTM D5333-03</a>, norma hoy retirada pero muy citada. Efecto de la compactación en <a href="https://engineering.purdue.edu/JTRP/files/Identification-and-Behavior-of-Collapsible-Soils.pdf" target="_blank" rel="noopener">Identification and Behavior of Collapsible Soils</a>, Universidad de Purdue.</p></details>
 <p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="../laboratorio-resistencia/assets/lab.js?v=4"></script><script src="assets/deform.js?v=4"></script><script src="assets/colapso.js?v=1"></script>
+<script src="../laboratorio-resistencia/assets/lab.js?v=4"></script><script src="assets/deform.js?v=5"></script><script src="assets/colapso.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt}=LAB,{ejes,celula,botones,tabla,reloj}=DEF,{SUELOS,DIA,ASIENTO,REF,ensayo,potencial}=COL
 const claves=Object.keys(SUELOS),graphs=['e – log σ','Asiento – t','Compactación','Clasificación','Estructura'],phases=['Preparación','Montaje','Carga en seco','Inundación','Resultados']
