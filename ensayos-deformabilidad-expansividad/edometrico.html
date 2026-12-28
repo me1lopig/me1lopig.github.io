@@ -4,7 +4,7 @@
 <meta name="description" content="Simulador didáctico del ensayo edométrico de carga incremental, UNE-EN ISO 17892-5: escalones de carga y descarga, curva edométrica, presión de preconsolidación, módulo edométrico y coeficiente de consolidación.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../laboratorio-resistencia/assets/lab.css?v=4">
-<link rel="stylesheet" href="assets/deform.css?v=3">
+<link rel="stylesheet" href="assets/deform.css?v=4">
 </head><body>
 <header class="lab"><div class="wrap"><nav id="labnav"></nav><div class="fila"><div><h1>Ensayo edométrico</h1><p>Carga incremental sin deformación lateral, según la UNE-EN ISO 17892-5</p></div><div class="cinta"><div id="mode" role="group" aria-label="Tipo de suelo"></div></div></div></div></header>
 <div class="wrap">
@@ -52,7 +52,7 @@
 <p><a href="https://www.une.org/encuentra-tu-norma/busca-tu-norma/norma?c=N0061866" target="_blank" rel="noopener">UNE-EN ISO 17892-5:2019, ensayo edométrico de carga incremental</a>. Es la norma vigente y sustituyó a la UNE 103405:1994. De ella se toman las dimensiones mínimas del anillo: 35 mm de diámetro, 12 mm de altura y relación entre ambos de 2,5 o más.</p>
 <p>Solo se ha consultado la <a href="https://cdn.standards.iteh.ai/samples/55247/1251c19d45c14ab5a77cafbd791f53d1/ISO-17892-5-2017.pdf" target="_blank" rel="noopener">parte pública de la norma</a>, que no incluye la secuencia de carga ni los cálculos. Los escalones y los tiempos de lectura siguen una <a href="https://ocw.unican.es/pluginfile.php/2126/course/section/1932/2B%20Fundamento.pdf" target="_blank" rel="noopener">práctica de la Universidad de Cantabria</a>, y la interpretación, el <a href="https://me1lopig.github.io/MS/tema5.html" target="_blank" rel="noopener">tema 5 de Mecánica de Suelos</a>.</p></details>
 <p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="../laboratorio-resistencia/assets/lab.js?v=4"></script><script src="assets/deform.js?v=4"></script><script src="assets/edometro.js?v=1"></script>
+<script src="../laboratorio-resistencia/assets/lab.js?v=4"></script><script src="assets/deform.js?v=5"></script><script src="assets/edometro.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt}=LAB,{ejes,celula,menos}=DEF,{SUELOS,DIA,anual,limites,exceso,eCarga}=EDO
 const claves=Object.keys(SUELOS),graphs=['Curva edométrica','Asiento – √t','Asiento – log t','Isócronas'],phases=['Tallado','Montaje','Inundación','Carga','Descarga','Resultados']
