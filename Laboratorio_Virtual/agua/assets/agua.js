@@ -5,8 +5,8 @@
 const ENSAYOS = [
   {
     id: 'permeabilidad', href: 'permeabilidad.html', menu: 'Permeabilidad', nombre: 'Permeabilidad',
-    resumen: 'El agua atraviesa una probeta saturada. Se mide cuánta pasa, si el suelo es permeable, o cómo baja el nivel en un tubo fino, si no lo es.',
-    obtienes: 'Coeficiente de permeabilidad k, con carga constante y variable', norma: 'UNE-EN ISO 17892-11'
+    resumen: 'El agua atraviesa una probeta saturada. Se mide cuánta pasa, si el suelo es permeable, o cómo baja el nivel en un tubo fino, si no lo es. En arcillas conviene la pared flexible.',
+    obtienes: 'Coeficiente de permeabilidad k, con carga constante, variable y pared flexible', norma: 'UNE-EN ISO 17892-11'
   }
 ];
 const {fmt} = LAB;
@@ -44,15 +44,28 @@ function constante({L = 120, dh = 6, vaso = 0, t = null, tono = '#dcb987', aire 
   return grupo(s);
 }
 /* Carga variable. h en cm, de 100 a 0. d: diámetro del tubo, mm */
-function variable({L = 120, h = 100, d = 10, h1 = 100, tono = '#a5643f', aire = 0, grano = 1.2, texto = ''}) {
+function variable({L = 120, h = 100, d = 10, h1 = 100, tono = '#a5643f', aire = 0, grano = 1.2, fuga = false, texto = ''}) {
   const H = alto(L), x = 108, w = 84, yb = 220, ys = yb - H, yd = ys - 12, y0 = 20, Y = v => yd - (yd - y0) * v / 100, r = {4: 3, 10: 6, 25: 12}[d] || 6;
   let s = rect(44, yd, 212, yb + 12 - yd, AGUA, 'opacity=".65"') + linea('M42 ' + (yd - 16) + 'V' + (yb + 13) + 'H258V' + (yd - 16), '#6b7f88', 4);
   s += suelo(x, ys, w, H, tono, aire, grano) + rect(x - 8, ys - 16, w + 16, 11, '#4b606b', 'rx="2"') + rect(x - 8, yb + 5, w + 16, 5, '#4b606b') + [x - 7, x + w].map(v => rect(v, ys - 6, 7, H + 12, '#a9b8be', 'stroke="#4b606b"')).join('');
+  if (fuga) s += [x + 2, x + w - 2].map(v => linea('M' + v + ' ' + (ys - 4) + 'V' + (yb + 4), '#0b6fa4', 3, 'stroke-dasharray="7 4"')).join('');   // agua que se cuela por el borde
   s += rect(150 - r, y0 - 8, 2 * r, ys - 16 - y0 + 8, '#fff') + rect(150 - r, Y(h), 2 * r, ys - 16 - Y(h), '#4aa3c7') + linea('M' + (150 - r) + ' ' + (y0 - 10) + 'V' + (ys - 16) + 'M' + (150 + r) + ' ' + (y0 - 10) + 'V' + (ys - 16), '#4b606b', 2);
   s += [0, 20, 40, 60, 80, 100].map(v => linea('M' + (112 + (v % 100 ? 6 : 0)) + ' ' + Y(v) + 'H124', '#6b7f88', 1.5)).join('') + linea('M124 ' + Y(100) + 'V' + Y(0), '#6b7f88', 1.5) + txt(106, Y(100) + 5, '100 cm', 'end') + txt(106, Y(0) + 1, '0', 'end');
   s += linea('M' + (150 + r) + ' ' + Y(h) + 'h24', 'var(--tinta)', 1.2, 'stroke-dasharray="4 3"') + txt(150 + r + 28, Y(h) + 5, 'h = ' + fmt(h, 1) + ' cm', 'start') + (h < h1 - 3 ? linea('M' + (150 + r) + ' ' + Y(h1) + 'h10', 'var(--carga)', 2) : '');
   return grupo(s + txt(150, 258, texto));
 }
 
-window.AGU = {ENSAYOS, navegar, constante, variable, rect, txt, linea, grupo};
+/* Pared flexible: probeta con membrana en una célula con agua a presión, entre dos buretas. sale y entra: volúmenes, cm³. aprieta: de 0 a 1 */
+function flexible({L = 60, tono = '#a5643f', aire = 0, grano = 1.2, celula = '', abajo = '', arriba = '', entra = 0, sale = 0, tope = 10, aprieta = 0, montada = true, texto = ''}) {
+  const h = alto(L), w = 74, x = 150 - w / 2, yb = 196, ys = yb - h, cx = 96, cw = 108, yt = 62, a = Math.min(1, aprieta) * 3;
+  let s = rect(cx, yt, cw, yb + 18 - yt, montada ? '#d3e8f0' : '#f4f8f9') + suelo(x, ys, w, h, tono, aire, grano) + rect(x, ys - 15, w, 10, '#4b606b', 'rx="2"') + rect(x, yb + 5, w, 13, '#4b606b');
+  if (montada) s += [1, -1].map(q => { const X = 150 + q * (w / 2 + 1.5); return linea('M' + X + ' ' + (ys - 14) + 'Q' + (X - q * a) + ' ' + (ys + h / 2) + ' ' + X + ' ' + (yb + 14), '#c0392b', 3); }).join('');
+  s += rect(cx - 7, yt, 7, yb + 18 - yt, '#a9b8be', 'stroke="#4b606b"') + rect(cx + cw, yt, 7, yb + 18 - yt, '#a9b8be', 'stroke="#4b606b"') + rect(cx - 12, yt - 11, cw + 24, 11, '#2c4551', 'rx="2"') + rect(cx - 12, yb + 18, cw + 24, 11, '#2c4551', 'rx="2"');
+  s += linea('M56 206V' + (yb + 11) + 'H' + x, '#4aa3c7', 3) + linea('M244 206V' + (yb + 24) + 'H222V' + (yt - 22) + 'H150V' + (ys - 15), '#4aa3c7', 3);
+  const bur = (X, v, baja, t, p) => { const y0 = 84, y1 = 206, k = Math.min(1, v / tope), y = baja ? y0 + 8 + (y1 - y0 - 20) * k : y1 - 12 - (y1 - y0 - 20) * k; return rect(X - 9, y, 18, y1 - y, AGUA) + linea('M' + (X - 9) + ' ' + y0 + 'V' + y1 + 'H' + (X + 9) + 'V' + y0, '#6b7f88', 2.5) + [1, 2, 3, 4].map(i => linea('M' + (X - 9) + ' ' + (y0 + 8 + (y1 - y0 - 20) * i / 5) + 'h6', '#6b7f88', 1.2)).join('') + txt(X, 60, t) + txt(X, 77, p); };
+  s += bur(46, entra, true, 'Entra', abajo) + bur(254, sale, false, 'Sale', arriba);
+  return grupo(s + txt(150, 18, celula) + txt(150, 256, texto));
+}
+
+window.AGU = {ENSAYOS, navegar, constante, variable, flexible, rect, txt, linea, grupo};
 })();

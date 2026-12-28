@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio Virtual de Mecánica de Suelos</title>
-<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (granulometría y límites de Atterberg), compactación (Proctor normal y modificado, y CBR), permeabilidad con carga constante y variable, resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
+<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (granulometría y límites de Atterberg), compactación (Proctor normal y modificado, y CBR), permeabilidad con carga constante, variable y pared flexible, resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/lab.css?v=1">
 <link rel="stylesheet" href="deformabilidad/assets/deform.css?v=1">
@@ -43,7 +43,7 @@
 <div class="bloque"><h2>Qué parámetro necesitas</h2><div id="parametros"></div></div>
 <p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
 </div>
-<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="identificacion/assets/ident.js?v=1"></script><script src="compactacion/assets/compact.js?v=2"></script><script src="agua/assets/agua.js?v=1"></script><script src="assets/portal.js?v=5"></script>
+<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="identificacion/assets/ident.js?v=1"></script><script src="compactacion/assets/compact.js?v=2"></script><script src="agua/assets/agua.js?v=2"></script><script src="assets/portal.js?v=5"></script>
 <script>
 {
 const $ = id => document.getElementById(id), {RAIZ, GRUPOS, PARAMETROS, TEMAS} = PORTAL, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
