@@ -1,0 +1,60 @@
+/* Ensayos de deformabilidad y expansividad. Se carga después de ../laboratorio-resistencia/assets/lab.css,
+   que define colores, tipografía y componentes. Aquí solo va lo propio.
+   Un color, un significado: verde = acción, petróleo = vista elegida, ocre = carga, azul = descarga y agua. */
+:root{--carga:var(--libre);--descarga:var(--celda);--borde:#768c93}
+button,select,.boton,input,textarea{border-color:var(--borde)}
+:focus-visible{outline-color:#b3620a}
+sub{line-height:0;font-size:.72em;vertical-align:-.22em}
+.lab .fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px}
+.lab .cinta{margin:0}
+#labnav .otro{padding-left:22px;border-left:1px solid var(--petroleo-2)}
+
+/* Mandos: siempre visibles, para ver a la vez el equipo y la gráfica */
+#controls{position:sticky;top:0;z-index:5;background:var(--papel);padding:4px 0 8px;border-bottom:1px solid var(--linea)}
+.lab{margin-bottom:0}
+.fases{margin-bottom:4px}
+.mando{gap:6px 10px}.mando button,.mando select{margin:0}
+#speed{width:auto}
+.avance{flex:1 1 260px;min-width:0}
+.avance input{height:24px}
+main{border-top:0;grid-template-columns:290px minmax(0,1fr);margin-top:18px}
+#experiment>section:first-child{padding-top:0;border-top:0}
+
+/* Vistas y escalones */
+.vistas{display:flex;flex-wrap:wrap;gap:4px}
+.vistas button,.escalones button{margin:0;min-height:36px;padding:6px 11px}
+.vistas button.on{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+.vistas button.on:hover{background:var(--petroleo-2)}
+.escalones{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14.5px;color:var(--gris);margin:0 0 10px}
+.escalones span{margin-right:4px}.escalones span+button~span{margin-left:8px}
+.escalones button{min-width:46px;font-variant-numeric:tabular-nums;color:var(--c);border-color:var(--linea)}
+.escalones .hecho{border-color:var(--c)}
+.escalones button:hover{border-color:var(--c);color:var(--c)}
+.escalones button.on,.escalones button.on:hover{background:var(--c);border-color:var(--c);color:#fff}
+.bench{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start;margin:0 0 10px}
+.bench #cell{max-height:none}
+#sampleText{margin-top:4px}
+.plot{margin:4px 0 0;max-width:none}.plot text{font-size:16px}
+#guide{margin:2px 0 0;min-height:44px}
+#meters{grid-template-columns:repeat(6,minmax(0,1fr))}
+#meters article,#meters article:nth-child(n){border-radius:0}
+#meters article:first-child{border-radius:4px 0 0 4px}#meters article:last-child{border-radius:0 4px 4px 0}
+#meters article{padding:8px 12px}
+#lesson{min-height:76px}
+.resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:12px 0}
+.resumen div{background:var(--suave);padding:12px 16px;font-size:14.5px}
+.resumen strong{display:block;font:600 23px/1.25 var(--titular)}
+#records table,#interpret table{font-size:14px}#interpret td,#interpret th{padding:7px 8px}
+.scroll{background:linear-gradient(90deg,var(--papel) 30%,transparent) 0 0/40px 100% no-repeat local,linear-gradient(270deg,var(--papel) 30%,transparent) 100% 0/40px 100% no-repeat local,linear-gradient(90deg,#10262e38,transparent) 0 0/12px 100% no-repeat scroll,linear-gradient(270deg,#10262e38,transparent) 100% 0/12px 100% no-repeat scroll}
+#interpret th{background:none}#interpret .scroll{max-height:none}
+summary{padding:4px 0}
+@media(max-width:1100px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#meters{grid-template-columns:repeat(3,minmax(0,1fr))}#meters article:nth-child(n){border-radius:0}}
+@media(max-width:860px){main{margin-top:10px}#form{order:2}#labnav .otro{padding-left:0;border-left:0}}
+@media(max-width:600px){
+  .bench{grid-template-columns:minmax(0,1fr)}.bench #cell{max-height:185px}
+  #cell text{font-size:15px}.plot text{font-size:20px}
+  .fases{margin-bottom:2px}.mando button,.mando select{padding:8px 10px}
+  #speed{flex:1 1 80px;min-width:0}.avance{flex-basis:100%}
+  #guide{min-height:0}.resumen{grid-template-columns:minmax(0,1fr)}
+}
+@media print{#controls{position:static}#modes,.vistas,.escalones{display:none!important}}
