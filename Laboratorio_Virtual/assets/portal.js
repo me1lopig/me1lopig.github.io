@@ -1,0 +1,27 @@
+/* Laboratorio Virtual · contenido del portal. Los ensayos salen de los catálogos de cada laboratorio
+   (ENSAYOS en assets/lab.js y en deformabilidad/assets/deform.js): al añadir uno allí, aparece aquí sin tocar nada más. */
+(() => {
+'use strict';
+const RAIZ = {resistencia: 'resistencia/', deformabilidad: 'deformabilidad/'};
+const GRUPOS = [
+  {id: 'resistencia', nombre: 'Resistencia', pregunta: '¿Cuánta carga aguanta el suelo antes de romper?', abrir: 'Comparar los ensayos de resistencia', catalogo: () => LAB.ENSAYOS},
+  {id: 'deformabilidad', nombre: 'Deformabilidad y expansividad', pregunta: '¿Cuánto asienta, se hunde o se hincha?', abrir: 'Comparar los ensayos de deformabilidad', catalogo: () => DEF.ENSAYOS}
+];
+
+/* Parámetro, para qué sirve, ensayos que lo dan [grupo, id, texto, ancla] y tema de los apuntes */
+const PARAMETROS = [
+  ['Resistencia sin drenaje, s<sub>u</sub>', 'Estabilidad a corto plazo en arcilla saturada', [['resistencia', 'simple', 'Compresión simple'], ['resistencia', 'confinada', 'Compresión confinada'], ['resistencia', 'triaxial', 'Triaxial UU', '#uu']], 7],
+  ['Cohesión y rozamiento efectivos, c′ y φ′', 'Estabilidad a largo plazo, empujes y cimentaciones', [['resistencia', 'triaxial', 'Triaxial CU', '#cu'], ['resistencia', 'triaxial', 'Triaxial CD', '#cd'], ['resistencia', 'corte', 'Corte directo']], 7],
+  ['Índices C<sub>c</sub> y C<sub>s</sub>, y módulo E<sub>m</sub>', 'Cuánto asienta una arcilla', [['deformabilidad', 'edometrico', 'Edométrico']], 5],
+  ['Presión de preconsolidación, σ′<sub>p</sub>', 'La mayor carga que ha soportado el terreno', [['deformabilidad', 'edometrico', 'Edométrico']], 5],
+  ['Coeficiente de consolidación, c<sub>v</sub>', 'Cuánto tarda en asentar', [['deformabilidad', 'edometrico', 'Edométrico']], 5],
+  ['Potencial de colapso, I<sub>c</sub>', 'Si un suelo seco o un relleno se hunde al mojarse', [['deformabilidad', 'colapso', 'Colapso']], 3],
+  ['Hinchamiento libre', 'Si un suelo es expansivo y si vale para terraplén', [['deformabilidad', 'hinchamiento', 'Hinchamiento libre']], 3],
+  ['Presión de hinchamiento, p<sub>h</sub>', 'Si una cimentación ligera se puede levantar', [['deformabilidad', 'presion', 'Presión de hinchamiento']], 5],
+  ['Cambio potencial de volumen', 'Primera valoración de la expansividad', [['deformabilidad', 'lambe', 'Lambe']], 2]
+];
+const TEMAS = {2: 'Identificación y clasificación', 3: 'Compactación', 5: 'Consolidación y asientos', 7: 'Resistencia al corte'};
+
+const PORTAL = {RAIZ, GRUPOS, PARAMETROS, TEMAS};
+if (typeof module !== 'undefined') module.exports = PORTAL; else window.PORTAL = PORTAL;
+})();

@@ -1,6 +1,6 @@
-// node --test ensayos-deformabilidad-expansividad/tests/colapso.test.cjs
+// node --test Laboratorio_Virtual/tests/colapso.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict');
-const C = require('../assets/colapso.js');
+const C = require('../deformabilidad/assets/colapso.js');
 const cerca = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, a + ' frente a ' + b);
 const caso = (s, mas = {}) => ({D: 50, H: 20, p: 200, ...C.SUELOS[s], ...mas}), suelos = Object.keys(C.SUELOS);
 

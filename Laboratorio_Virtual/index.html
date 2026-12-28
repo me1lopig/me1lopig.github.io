@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio Virtual de Mecánica de Suelos</title>
+<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/lab.css?v=1">
+<link rel="stylesheet" href="deformabilidad/assets/deform.css?v=1">
+<style>
+.lab{padding-bottom:0}.lab h1{font-size:clamp(36px,5.4vw,66px);margin:0 0 10px}
+.portada{padding:10px 0 34px}.portada p{font-size:19px;max-width:56ch}
+#grupos{background:linear-gradient(var(--petroleo) 200px,var(--papel) 200px)}
+#grupos .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.grupo{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:22px 24px 24px;display:flex;flex-direction:column}
+.grupo h2{font-size:32px;margin:0}.grupo>p{margin:4px 0 0;font-size:17px}
+.grupo figure{margin:14px 0 6px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;min-height:226px}
+.grupo figure svg{height:220px}.grupo figcaption b{display:block;font:600 21px/1.2 var(--titular);margin-bottom:6px}
+.grupo ul{list-style:none;margin:0 0 20px;padding:0;border-bottom:1px solid var(--linea)}
+.grupo li a{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:2px 18px;padding:12px 12px;border-top:1px solid var(--linea);text-decoration:none;color:var(--tinta);box-shadow:inset 0 0 0 var(--accion)}
+.grupo li b{font-weight:600;color:var(--accion);text-decoration:underline;text-underline-offset:3px}.grupo li span{color:var(--gris);font-size:15px}
+.grupo li a.on{background:var(--suave);box-shadow:inset 4px 0 0 var(--accion)}
+.boton{display:inline-block;text-decoration:none;align-self:start;margin:auto 0 0;padding:11px 18px}
+.bloque{padding:30px 0 10px;margin-top:34px;border-top:1px solid var(--linea)}.bloque h2{font-size:30px}
+#parametros{margin:14px 0 26px}#parametros table{font-size:16px}
+#parametros td,#parametros th{white-space:normal;text-align:left;vertical-align:top;padding:12px 20px 12px 0}
+#parametros th{background:#fff;font:600 18px var(--titular)}
+#parametros td:first-child{width:44%}#parametros td:nth-child(2){width:28%}#parametros td a+a::before{content:none}#parametros td:nth-child(2) a{display:block;font-weight:600}
+#parametros b{font-weight:600;display:block}#parametros span{color:var(--gris)}
+@media(max-width:1000px){.grupo figure{grid-template-columns:minmax(0,1fr);gap:6px}.grupo figure svg{height:200px}.grupo li a{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#grupos .wrap{grid-template-columns:minmax(0,1fr)}.grupo{padding:18px 16px 20px}}
+@media(max-width:600px){
+  #parametros thead{display:none}#parametros tr{display:block;padding:12px 0;border-top:1px solid var(--linea)}
+  #parametros td,#parametros td:first-child,#parametros td:nth-child(2){display:block;width:auto;border:0;padding:3px 0}
+}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Laboratorios">
+<a class="casa" href="./" aria-current="page"><svg viewBox="0 0 15 24" aria-hidden="true"><path d="M5 2h5M6 2v7L1.5 19.500q-.8 2.500 2 2.500h8q2.800 0 2-2.500L9 9V2" fill="none" stroke="#a9b8be" stroke-width="2"/><path d="M4 15.500h7l2 4.700q.2 1-1 1H3q-1.200 0-1-1z" fill="#d79a63"/></svg>Laboratorio Virtual</a>
+<a href="resistencia/">Resistencia</a><a href="deformabilidad/">Deformabilidad y expansividad</a><a class="otro" href="https://me1lopig.github.io/MS/">Apuntes de Mecánica de Suelos</a></nav>
+<div class="portada"><h1>Laboratorio Virtual</h1><p id="entrada"></p></div></div></header>
+<main id="grupos" style="display:block;border:0;margin:0"><div class="wrap" id="paneles"></div></main>
+<div class="wrap">
+<div class="bloque"><h2>Qué parámetro necesitas</h2><div id="parametros"></div></div>
+<p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
+</div>
+<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="assets/portal.js?v=1"></script>
+<script>
+{
+const $ = id => document.getElementById(id), {RAIZ, GRUPOS, PARAMETROS, TEMAS} = PORTAL, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NUM = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince'], total = GRUPOS.reduce((a, g) => a + g.catalogo().length, 0);
+$('entrada').textContent = 'Haz ' + (NUM[total] || total) + ' ensayos de Mecánica de Suelos en el navegador: monta la probeta, cárgala, interpreta la curva y obtén los parámetros.';
+
+/* Dibujo de cada equipo. s va de 0 a 1, del inicio al final del ensayo */
+const P = (o, ep) => s => ['0 0 300 310', LAB.prensa({...o, h: o.H * (1 - ep * s / 100), A: Math.PI * o.D ** 2 / 4 / (1 - ep * s / 100), montada: true, plano: s > .985})];
+const C = f => s => ['0 0 300 246', DEF.celula({D: 50, H: 20, ...f(s)})];
+const DIB = {
+  simple: P({D: 38, H: 76, celda: false, S: 0}, 6), confinada: P({D: 50, H: 100, celda: true, S: 124, drenaje: 'cerrado'}, 8), triaxial: P({D: 50, H: 100, celda: true, S: 300, drenaje: 'cerrado'}, 9),
+  corte: s => ['0 0 300 310', LAB.caja({L: 60, H: 20, d: 5 * s, corte: true, rota: s > .985})],
+  edometrico: C(s => ({h: 20 - 3 * s, dh: 3 * s, sigma: 600, u: 1 - s})),
+  hinchamiento: C(s => ({h: 20 + 2.6 * s, dh: -2.6 * s, sigma: 10, u: 1 - s, sale: false, collar: 4, tinte: .55 * s})),
+  presion: C(s => ({h: 20, sigma: Math.round(3 + 425 * s), u: 1 - s, sale: false, collar: 4, tinte: .55 * s})),
+  colapso: C(s => ({h: 19.6 - 2.2 * Math.min(1, s * 1.6), dh: .4 + 2.2 * Math.min(1, s * 1.6), sigma: 200, u: 1 - s, sale: false, tinte: .55 * s})),
+  lambe: s => ['0 0 300 262', DEF.lambe({F: 40 + 1063 * s, dh: .106 * s, u: 1 - s, tinte: .55 * s})]
+};
+const reloj = {};
+function pinta(g, e, s) { const f = DIB[e.id]; if (!f) return; const [vb, svg] = f(s), el = $('dib-' + g.id); el.setAttribute('viewBox', vb); el.innerHTML = svg; }
+function elegir(g, e, anima = true) {
+  if (reloj[g.id]?.e === e) return;
+  cancelAnimationFrame(reloj[g.id]?.raf); const r = reloj[g.id] = {e};
+  document.querySelectorAll('#lista-' + g.id + ' a').forEach(a => a.classList.toggle('on', a.dataset.id === e.id));
+  $('txt-' + g.id).innerHTML = '<b>' + e.nombre + '</b>' + e.resumen;
+  if (quieto || !anima) return pinta(g, e, 1);
+  let t0 = 0; pinta(g, e, 0);
+  r.raf = requestAnimationFrame(function paso(ms) { t0 = t0 || ms; const s = Math.min(1, (ms - t0) / 2200); pinta(g, e, s); if (s < 1) r.raf = requestAnimationFrame(paso); });
+}
+$('paneles').innerHTML = GRUPOS.map(g => '<section class="grupo" aria-labelledby="tit-' + g.id + '"><h2 id="tit-' + g.id + '">' + g.nombre + '</h2><p>' + g.pregunta + '</p><figure><svg id="dib-' + g.id + '" role="img" aria-label="Equipo del ensayo señalado en la lista"></svg><figcaption id="txt-' + g.id + '"></figcaption></figure><ul id="lista-' + g.id + '">' +
+  g.catalogo().map(e => '<li><a data-id="' + e.id + '" href="' + RAIZ[g.id] + e.href + '"><b>' + e.nombre + '</b><span>' + e.obtienes + '</span></a></li>').join('') + '</ul><a class="boton" href="' + RAIZ[g.id] + '">' + g.abrir + '</a></section>').join('');
+for (const g of GRUPOS) {
+  $('lista-' + g.id).querySelectorAll('a').forEach(a => { const e = g.catalogo().find(x => x.id === a.dataset.id); a.onpointerenter = a.onfocus = () => elegir(g, e); });
+  elegir(g, g.catalogo()[0]);
+}
+const ruta = (g, id) => RAIZ[g] + GRUPOS.find(x => x.id === g).catalogo().find(e => e.id === id).href;
+$('parametros').innerHTML = '<table><thead><tr><th>Parámetro</th><th>Ensayo</th><th>En los apuntes</th></tr></thead><tbody>' + PARAMETROS.map(([p, para, ens, t]) => '<tr><td><b>' + p + '</b><span>' + para + '</span></td><td>' + ens.map(([g, id, n, ancla = '']) => '<a href="' + ruta(g, id) + ancla + '">' + n + '</a>').join('') + '</td><td><a href="https://me1lopig.github.io/MS/tema' + t + '.html">Tema ' + t + '. ' + TEMAS[t] + '</a></td></tr>').join('') + '</tbody></table>';
+}
+</script></body></html>

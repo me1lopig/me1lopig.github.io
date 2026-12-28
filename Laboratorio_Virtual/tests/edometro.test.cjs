@@ -1,6 +1,6 @@
-// node --test ensayos-deformabilidad-expansividad/tests/edometro.test.cjs
+// node --test Laboratorio_Virtual/tests/edometro.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict');
-const E = require('../assets/edometro.js');
+const E = require('../deformabilidad/assets/edometro.js');
 const cerca = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, a + ' frente a ' + b);
 const caso = (s, mas = {}) => ({D: 50, H: 20, s0: 10, calidad: 'buena', cargas: [20, 40, 80, 150, 300, 600, 1000], descargas: [300, 40, 10], ...E.SUELOS[s], ...mas});
 const suelos = Object.keys(E.SUELOS);

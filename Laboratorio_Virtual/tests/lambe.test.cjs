@@ -1,6 +1,6 @@
-// node --test ensayos-deformabilidad-expansividad/tests/lambe.test.cjs
+// node --test Laboratorio_Virtual/tests/lambe.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict');
-const L = require('../assets/lambe.js');
+const L = require('../deformabilidad/assets/lambe.js');
 const cerca = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, a + ' frente a ' + b);
 const caso = (s, mas = {}) => ({...L.SUELOS[s], estado: 'seco', ...mas}), suelos = Object.keys(L.SUELOS);
 

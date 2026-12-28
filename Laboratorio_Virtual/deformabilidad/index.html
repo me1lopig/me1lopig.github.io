@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensayos de deformabilidad y expansividad</title>
+<meta name="description" content="Laboratorio virtual de suelos: simuladores del ensayo edométrico, del hinchamiento libre, de la presión de hinchamiento y del colapso en edómetro, y del ensayo Lambe, con curvas de consolidación, preconsolidación y grado de expansividad.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="assets/deform.css?v=1">
+<style>
+.lab{padding-bottom:0}.lab h1{font-size:clamp(32px,4.4vw,54px);margin:0}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;padding:8px 0 28px}
+.portada h1{grid-column:1/-1}.portada p{font-size:18px;max-width:46ch}
+.paso label{margin:0;font-size:16px;color:#fff}.paso input{accent-color:#7fdccb;margin:6px 0;flex:1}
+.paso div{display:flex;align-items:center;gap:14px}.paso button{margin:0}
+#ensayos{background:linear-gradient(var(--petroleo) 170px,var(--papel) 170px)}
+#ensayos .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.elegir{background:var(--suave);border-radius:4px;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:10px}.elegir h2{font-size:26px}.elegir p{margin:0 0 6px}
+.ensayo{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:16px 20px 22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr auto;gap:0 12px;align-items:center}
+.ensayo>h2,.ensayo>p,.ensayo>a{grid-column:1/-1}.ensayo h2{font-size:26px;margin-top:10px}.ensayo p{margin:0;align-self:start}
+.obt{border-top:1px solid var(--linea);margin:14px 0!important;padding-top:10px;width:100%}.obt b{display:block;font-weight:600}
+.ensayo .grafica text{font-size:26px;fill:var(--gris)}
+.boton{display:inline-block;text-decoration:none;justify-self:start;margin:0;padding:11px 18px}
+.pie-graf{color:var(--gris);font-size:14.5px;padding:12px 0 20px}
+.bloque{padding:30px 0 10px;border-top:1px solid var(--linea)}.bloque h2{font-size:30px}
+#casos{list-style:none;margin:14px 0;padding:0}
+#casos li{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:4px 28px;padding:14px 0;border-top:1px solid var(--linea);align-items:center}
+#casos b{font-weight:600;display:block}#casos span{color:var(--gris)}#casos a{font-weight:600}
+#comparar{margin:14px 0 26px}#comparar table{font-size:15.5px}
+#comparar td,#comparar th{white-space:normal;text-align:left;vertical-align:top;padding:11px 14px 11px 0}
+#comparar th{background:#fff;font:600 18px var(--titular)}#comparar td:first-child{font-weight:600;width:13%}#comparar td{width:17.4%}
+[id^=cell-] text{font-size:22px}
+@media(max-width:1000px){#ensayos .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.portada{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#ensayos .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+  .ensayo{padding:12px 14px 18px;gap:0 10px}.ensayo .grafica text{font-size:26px}[id^=cell-] text{font-size:22px}
+  #casos li{grid-template-columns:minmax(0,1fr)}
+  #comparar thead{display:none}#comparar tr{display:block;padding:12px 0;border-top:1px solid var(--linea)}
+  #comparar td,#comparar td:first-child{display:block;width:auto;border:0;padding:2px 0}#comparar td:first-child{font:600 18px var(--titular)}
+  #comparar td+td::before{content:attr(data-l) ": ";color:var(--gris)}
+}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="portada"><h1>Ensayos de deformabilidad y expansividad</h1><p>Cinco ensayos para saber cuánto asienta un suelo al cargarlo, cuánto sube al mojarlo, con qué fuerza empuja y si se hunde.</p>
+<div class="paso"><label for="avance">Avance de los ensayos</label><div><input id="avance" type="range" min="0" max="100" value="100"><button id="repetir">Repetir</button></div></div></div></div></header>
+<div id="ensayos"><div class="wrap" id="tarjetas"></div></div>
+<div class="wrap">
+<p class="pie-graf">Dibujos y curvas con los valores iniciales de cada simulador. En el edométrico, el escalón de 300 a 600 kPa de la arcilla blanda durante 24 horas. En los dos de hinchamiento, la arcilla muy expansiva: todo el ensayo libre y la carga hasta el equilibrio. En el de colapso, la inundación del limo natural. En el Lambe, la misma arcilla muy expansiva, compactada en seco.</p>
+<div class="bloque" id="elegir"><h2>Qué ensayo abrir</h2><ul id="casos"></ul></div>
+<div class="bloque"><h2>En qué se diferencian</h2><div id="comparar"></div></div>
+<p class="pie">Material didáctico. Las curvas son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
+</div>
+<script src="../assets/lab.js?v=1"></script><script src="assets/deform.js?v=1"></script><script src="assets/edometro.js?v=1"></script><script src="assets/hinchamiento.js?v=1"></script><script src="assets/presion.js?v=1"></script><script src="assets/colapso.js?v=1"></script><script src="assets/lambe.js?v=1"></script>
+<script>
+{
+const $ = id => document.getElementById(id), {ENSAYOS, celula} = DEF, {fmt} = LAB;
+const CASOS = [
+  ['Quiero saber cuánto va a asentar una zapata sobre arcilla', 'Índices de compresión y módulo edométrico', 'edometrico.html', 'Edométrico'],
+  ['Necesito saber cuánto tardará en asentar un terraplén', 'Coeficiente de consolidación con Taylor y Casagrande', 'edometrico.html', 'Edométrico'],
+  ['Sospecho que el terreno estuvo más cargado que ahora', 'Presión de preconsolidación', 'edometrico.html', 'Edométrico'],
+  ['El terreno se agrieta en verano y se levanta con la lluvia', 'Grado de expansividad con muestra inalterada', 'hinchamiento-libre.html', 'Hinchamiento libre'],
+  ['Quiero usar un suelo arcilloso en un terraplén', 'Límites del PG-3 con muestra remoldeada', 'hinchamiento-libre.html', 'Hinchamiento libre'],
+  ['Quiero una primera idea de si un suelo es expansivo', 'Índice de hinchamiento con muestra remoldeada', 'lambe.html', 'Lambe'],
+  ['Voy a apoyar un edificio ligero sobre arcilla expansiva', 'Presión de hinchamiento y subida bajo la cimentación', 'presion-hinchamiento.html', 'Presión de hinchamiento'],
+  ['Un relleno o un suelo seco se ha hundido tras una fuga de agua', 'Índice de colapso y asiento de la capa', 'colapso.html', 'Colapso'],
+  ['Busco la resistencia del suelo, no su deformación', 'Compresión simple, triaxial y corte directo', '../resistencia/', 'Laboratorio de resistencia']
+];
+const s1 = EDO.SUELOS.blanda, E = EDO.ensayo({D: 50, H: 20, s0: 10, calidad: 'buena', cargas: [20, 40, 80, 150, 300, 600, 1000], descargas: [], ...s1}), f = E.filas[5];
+const s2 = HIN.SUELOS.alta, H = HIN.ensayo({D: 50, H: 20, LL: s2.LL, rhos: s2.rhos, c: s2.c, probetas: [s2.p1, s2.p2]}), P = H.probetas[0], Q = PRE.ensayo({D: 50, H: 20, LL: s2.LL, rhos: s2.rhos, c: s2.c, w: s2.p1[0], rhod: s2.p1[1]});
+const K = COL.ensayo({D: 50, H: 20, p: 200, ...COL.SUELOS.natural});
+const L = LAM.ensayo({...LAM.SUELOS.alta, estado: 'seco'});
+const DIB = {
+  edometrico: s => { const t = 1440 * s ** 4, h = f.Hi - f.s(t); return {cel: {D: 50, H: 20, h, sigma: 600, u: 1 - f.U(t), dh: 20 - h}, fin: 1440, max: f.total, y: x => f.s(x), col: '--libre', abajo: true, t, exp: 4, xt: '24 horas', yt: 'Asiento'}; },
+  hinchamiento: s => { const t = H.fin * s ** 3, dh = P.dh(t); return {cel: {D: 50, H: 20, h: 20 + dh, sigma: 10, u: 1 - HIN.grado(s2.c * 1e6 / 525600 * t / 100), sale: false, dh: -dh, collar: 4, tinte: HIN.avance(H.q, t) * .55}, fin: H.fin, max: P.dhf, y: x => P.dh(x), col: '--celda', t, exp: 3, xt: fmt(H.fin / 1440, 0) + ' días', yt: 'Subida'}; },
+  presion: s => { const t = Q.finCarga * s ** 3, p = Q.aplicada(t); return {cel: {D: 50, H: 20, h: 20, sigma: Math.round(p), u: 1 - HIN.grado(s2.c * 1e6 / 525600 * t / 100), sale: false, dh: 0, collar: 4, tinte: HIN.avance(Q.q, t) * .55}, fin: Q.finCarga, max: Q.medida, y: x => Q.aplicada(x), col: '--p3', t, exp: 3, xt: fmt(Q.finCarga / 1440, 0) + ' días', yt: 'Presión'}; },
+  colapso: s => { const t = 1440 * s ** 5, h = K.h(t), a = K.av(t); return {cel: {D: 50, H: 20, h, sigma: 200, u: 1 - a, sale: false, dh: 20 - h, tinte: a * .55}, fin: 1440, max: 20 - K.h2, y: x => 20 - K.h(x), col: '--celda', abajo: true, t, exp: 5, xt: '24 horas', yt: 'Asiento'}; },
+  lambe: s => { const t = 120 * s ** 2, a = (L.p(t) - LAM.P0) / (L.final - LAM.P0); return {svg: DEF.lambe({F: L.F(t), dh: L.anillo(t), u: 1 - a, tinte: a * .55}), fin: 120, max: L.I, y: x => L.p(x), col: '--libre', t, exp: 2, xt: '2 horas', yt: 'Presión'}; }
+};
+function curva(d) {
+  const x = t => 30 + 320 * Math.sqrt(t / d.fin), y = v => d.abajo ? 34 + 160 * v / d.max : 204 - 160 * v / d.max, n = 80;
+  const pts = Array.from({length: n + 1}, (_, i) => d.t * (i / n) ** 2).map(t => x(t) + ',' + y(d.y(t))).join(' ');
+  return '<path d="M30 24V212H356" fill="none" stroke="var(--gris)"/><text x="30" y="16">' + d.yt + '</text><text x="356" y="236" text-anchor="end">' + d.xt + ', en √t</text><polyline fill="none" points="' + pts + '" stroke="var(' + d.col + ')" stroke-width="4"/><circle cx="' + x(d.t) + '" cy="' + y(d.y(d.t)) + '" r="7" fill="var(' + d.col + ')"/>';
+}
+$('tarjetas').innerHTML = ENSAYOS.map(e => '<article class="ensayo"><svg id="cell-' + e.id + '" viewBox="0 0 300 240" role="img" aria-label="Célula del ensayo ' + e.nombre.toLowerCase() + '"></svg><svg class="grafica" id="gr-' + e.id + '" viewBox="0 -10 364 256" role="img" aria-label="Curva del ensayo ' + e.nombre.toLowerCase() + '"></svg><h2>' + e.nombre + '</h2><p>' + e.resumen + '</p><p class="obt"><b>Obtienes</b>' + e.obtienes + '</p><a class="boton" href="' + e.href + '">Abrir ' + (e.id === 'lambe' ? e.nombre : e.nombre.toLowerCase()) + '</a></article>').join('') + '<div class="elegir"><h2>¿Cuál necesitas?</h2><p>Busca tu caso en la lista y ve directo al ensayo.</p><a class="boton" href="#elegir">Ver los casos</a></div>';
+function dibujar(s) { for (const e of ENSAYOS) { const d = DIB[e.id]?.(s); if (!d) continue; $('cell-' + e.id).innerHTML = d.svg || celula(d.cel); $('gr-' + e.id).innerHTML = curva(d); } }
+$('casos').innerHTML = CASOS.map(([t, n, h, a]) => '<li><div><b>' + t + '</b><span>' + n + '</span></div><a href="' + h + '">' + a + '</a></li>').join('');
+$('comparar').innerHTML = '<table><thead><tr><th></th>' + ENSAYOS.map(e => '<th>' + e.nombre + '</th>').join('') + '</tr></thead><tbody>' +
+  [['Qué se mide', 'mide'], ['Carga', 'carga'], ['Agua', 'agua'], ['Probetas', 'probetas'], ['Duración', 'duracion'], ['El simulador', 'simulador'], ['Norma de referencia', 'norma']].map(([t, k]) => '<tr><td>' + t + '</td>' + ENSAYOS.map(e => '<td data-l="' + e.nombre + '">' + e[k] + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+let raf = 0;
+function animar() {
+  cancelAnimationFrame(raf); let t0 = 0;
+  raf = requestAnimationFrame(function paso(ms) { t0 = t0 || ms; const s = Math.min(1, (ms - t0) / 4000); $('avance').value = s * 100; dibujar(s); if (s < 1) raf = requestAnimationFrame(paso); });
+}
+$('avance').oninput = e => { cancelAnimationFrame(raf); dibujar(e.target.value / 100); };
+$('repetir').onclick = animar;
+DEF.navegar(''); dibujar(1);
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) animar();
+}
+</script></body></html>

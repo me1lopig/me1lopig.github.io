@@ -1,6 +1,6 @@
-// node --test ensayos-deformabilidad-expansividad/tests/hinchamiento.test.cjs
+// node --test Laboratorio_Virtual/tests/hinchamiento.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict');
-const H = require('../assets/hinchamiento.js');
+const H = require('../deformabilidad/assets/hinchamiento.js');
 const cerca = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, a + ' frente a ' + b);
 const caso = (s, mas = {}) => { const x = H.SUELOS[s]; return {D: 50, H: 20, LL: x.LL, rhos: x.rhos, c: x.c, probetas: [x.p1, x.p2], ...mas}; };
 const suelos = Object.keys(H.SUELOS);

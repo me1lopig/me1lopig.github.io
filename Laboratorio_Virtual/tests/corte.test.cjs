@@ -1,6 +1,6 @@
-// node --test laboratorio-resistencia/tests/corte.test.cjs
+// node --test Laboratorio_Virtual/tests/corte.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict');
-const C = require('../assets/corte.js');
+const C = require('../resistencia/assets/corte.js');
 const cerca = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, a + ' frente a ' + b);
 const caso = (suelo, mas = {}) => ({suelo, L: 60, H: 20, cargas: [100, 200, 300], dfin: 10, ...C.SUELOS[suelo], ...mas});
 const enRotura = p => C.ensayo(p).map(e => [e.filas[e.rot].s, e.filas[e.rot].t]);
