@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Permeabilidad · Agua en el suelo</title>
-<meta name="description" content="Simulador didáctico del ensayo de permeabilidad, UNE-EN ISO 17892-11: carga constante para gravas y arenas, carga variable para limos y arcillas, saturación, gradiente, ley de Darcy, corrección por temperatura y coeficiente k.">
+<meta name="description" content="Simulador didáctico del ensayo de permeabilidad, UNE-EN ISO 17892-11: carga constante para gravas y arenas, carga variable para limos, pared flexible para arcillas, con contrapresión y parámetro B, saturación, gradiente, ley de Darcy, corrección por temperatura y coeficiente k.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/lab.css?v=1">
 <link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
@@ -22,6 +22,7 @@ main{display:block;margin-top:14px}
 .resumen .real{color:var(--gris);display:block}
 @media(max-width:1100px){#meters{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){#meters{grid-template-columns:repeat(2,minmax(0,1fr))}.bench #cell{max-height:270px}.lab .cinta label,.lab .cinta select{width:100%}#acciones{display:contents}#acciones button{padding:7px 10px;font-size:14.5px}#ritmo{font-size:0;gap:0;margin:0}#ritmo select{font-size:14.5px;padding:7px 6px}#lesson{min-height:124px;padding:10px 14px}main{margin-top:8px}#ajustes label{flex:1 1 140px;min-width:0}#ajustes .barra{flex-basis:100%}.cuaderno table{font-size:13.5px}.cuaderno td,.cuaderno th{padding:6px 7px}}
+@media(max-width:600px){#mode{width:100%;display:flex}#mode button{flex:1;padding-left:4px;padding-right:4px;font-size:14px}}
 </style>
 </head><body>
 <header class="lab"><div class="wrap"><nav id="labnav"></nav>
@@ -35,6 +36,9 @@ main{display:block;margin-top:14px}
 <div id="ajustes">
 <label id="aL">Altura de la probeta<select id="L"></select></label>
 <label id="aSat">Saturación<select id="sat"></select></label>
+<label id="aSig">Tensión efectiva σ′<select id="sig"></select></label>
+<label id="aU">Contrapresión<select id="u0"></select></label>
+<label id="aDp">Diferencia de presión Δp<select id="dp"></select></label>
 <label id="aD">Tubo<select id="d"></select></label>
 <label id="aT" class="barra">Temperatura del agua <b id="vT"></b><input id="T" type="range" min="5" max="30" step="1"></label>
 <label id="aDh">Diferencia de carga Δh<select id="dh"></select></label>
@@ -51,23 +55,26 @@ main{display:block;margin-top:14px}
 <details><summary>Qué representa el simulador</summary>
 <p><b>El flujo.</b> Sigue la ley de Darcy. En la grava, al subir el gradiente, el agua deja de moverse en régimen laminar y la velocidad crece menos de lo que toca.</p>
 <p><b>La saturación.</b> El aire atrapado cierra el paso al agua. Sin saturar, k sale a menos de dos tercios de su valor. En arcillas hace falta contrapresión para disolver el aire.</p>
+<p><b>La pared rígida en arcillas.</b> Entre el suelo y el molde queda una rendija de unas 3 micras. El agua que se cuela se calcula con la ley cúbica del flujo entre dos placas. En arenas no se nota, y en una arcilla puede pesar más que el propio suelo. El ancho de la rendija es una elección de esta página.</p>
+<p><b>La pared flexible.</b> La presión de célula aprieta la membrana y cierra la rendija. La contrapresión disuelve el aire, y B se calcula con la compresibilidad del agua, del aire que queda y del suelo. Al subir la tensión efectiva se cierran huecos y k baja: cuánto baja es verosímil, no medido.</p>
 <p><b>El gradiente.</b> En los suelos finos, un gradiente muy alto consolida la probeta y baja k. Cuánto baja es una elección de esta página.</p>
 <p><b>La temperatura.</b> El agua fría es más viscosa. El resultado se corrige con la fórmula de Poiseuille: a 10 °C, k es casi una cuarta parte menor que a 20 °C.</p>
 <p><b>Los valores.</b> La k de cada suelo es verosímil, no medida. En carga variable, el tubo baja de 100 a 40 cm, y se espera una semana como máximo.</p>
 <p>Una probeta pequeña no recoge grietas ni capas finas. La k del terreno puede ser muy distinta.</p></details>
 <details><summary>Referencias y alcance</summary>
 <p><a href="https://www.iso.org/es/contents/data/standard/07/20/72016.html" target="_blank" rel="noopener">ISO 17892-11:2019</a>, ensayos de permeabilidad, adoptada como UNE-EN ISO 17892-11:2020. De la parte que se puede consultar en abierto se toman el gradiente máximo recomendado según k y el tamaño mínimo de la probeta, de seis veces el grano mayor.</p>
+<p>La contrapresión necesaria, 60 kPa por cada 1 % de saturación que falta, es la de la tabla 1 de la especificación anterior, <a href="https://www.iso.org/standard/38524.html" target="_blank" rel="noopener">ISO/TS 17892-11:2004</a>, ya retirada. Pedir B de 0,95 o más, y que entrada y salida difieran menos de un 25 %, son criterios habituales. No se ha comprobado cuáles fija la norma.</p>
 <p>No se ha podido leer cómo corrige la norma la temperatura ni cuántas lecturas pide. Aquí se da k a 20 °C y también a 10 °C. Comprueba cuál usa tu laboratorio.</p>
 <p>Las fórmulas, la estimación de Hazen y las bandas de la tabla D.28 del CTE DB SE-C son las de los <a href="https://me1lopig.github.io/MS/tema6.html">apuntes sobre el agua en el suelo</a>.</p></details>
 <p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sustituye un ensayo real.</p></div>
-<script src="../assets/lab.js?v=1"></script><script src="../deformabilidad/assets/deform.js?v=1"></script><script src="assets/agua.js?v=1"></script><script src="assets/permeabilidad.js?v=1"></script>
+<script src="../assets/lab.js?v=1"></script><script src="../deformabilidad/assets/deform.js?v=1"></script><script src="assets/agua.js?v=2"></script><script src="assets/permeabilidad.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id),{fmt}=LAB,{ejes}=DEF,A=PER,r=Math.random
-const FASES=['Montaje','Medidas','Resultado'],NOM={c:'Carga constante',v:'Carga variable'},COL={c:'var(--accion)',v:'var(--carga)'}
+const FASES=['Montaje','Medidas','Resultado'],NOM={c:'Carga constante',v:'Carga variable',f:'Pared flexible'},COL={c:'var(--accion)',v:'var(--carga)',f:'var(--p3)'},MS=['c','v','f']
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
 let S,raf=0,av=0,quizK='',pend=null
-const C=()=>S.set[S.m],otro=()=>S.m==='c'?'v':'c'
+const C=()=>S.set[S.m],otro=()=>S.m==='f'?'v':S.s.fino?(S.m==='v'?'f':'v'):S.m==='c'?'v':'c'
 
 /* Formatos: potencias de diez, tiempos y caudales */
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>(n<0?'⁻':'')+[...String(Math.abs(n))].map(c=>SUP[c]).join('')
@@ -75,21 +82,29 @@ const ci=(k,d=1)=>{if(!(k>0))return '—';if(k>=.1&&k<100)return fmt(k,2);let e=
 const dur=t=>t<120?fmt(t,0)+' s':t<7200?fmt(t/60,t%60?1:0)+' min':t<172800?fmt(t/3600,t%3600?1:0)+' h':fmt(t/86400,1).replace(',0','')+' días'
 
 /* Estado: todo lo que hace falta para reanudar el ensayo */
-const vacio=m=>({L:120,T:20,sat:'no',ok:false,...(m==='c'?{dh:4,t:120,med:[]}:{d:10,res:null})})
-function nuevo(k){parar();S={k,s:k==='incognita'?A.incognita(r):{...A.SUELOS[k]},m:S?.m||'c',fase:0,set:{c:vacio('c'),v:vacio('v')}};quizK='';pinta()}
-const kde=m=>{let c=S.set[m];if(m==='c')return A.constante(c.med)?.k;return c.res?.lect.length?A.variable(c.res.lect,c,c.d).k:null}
+const vacio=m=>({L:120,T:20,sat:'no',ok:false,...(m==='c'?{dh:4,t:120,med:[]}:m==='v'?{d:10,res:null}:{L:60,sig:50,u0:0,dp:10,mont:false,Bs:[],pts:[],res:null})})
+function nuevo(k){parar();S={k,s:k==='incognita'?A.incognita(r):{...A.SUELOS[k]},m:S?.m||'c',fase:0,set:{c:vacio('c'),v:vacio('v'),f:vacio('f')}};quizK='';pinta()}
+/* De la pared flexible se compara el punto con la tensión más parecida a la de referencia del suelo */
+const pto=()=>[...S.set.f.pts].sort((a,b)=>Math.abs(a.sig-A.REF)-Math.abs(b.sig-A.REF))[0]
+const kde=m=>{let c=S.set[m];if(m==='c')return A.constante(c.med)?.k;if(m==='f')return pto()?.k;return c.res?.lect.length?A.variable(c.res.lect,c,c.d).k:null}
 const k20=(m,ref=20)=>{let k=kde(m);return k>0?A.corregir(k,S.set[m].T,ref):null}
-const lleno=(m=S.m)=>m==='c'?!!A.constante(S.set.c.med)?.completa:!!S.set.v.res?.lect.length&&!S.set.v.res.lento
-const hecho=k=>k===0?C().ok:k===1?lleno():lleno('c')&&lleno('v')
+const lleno=(m=S.m)=>m==='f'?!!S.set.f.pts.length:m==='c'?!!A.constante(S.set.c.med)?.completa:!!S.set.v.res?.lect.length&&!S.set.v.res.lento
+const hecho=k=>k===0?C().ok:k===1?lleno():MS.filter(m=>lleno(m)).length>1
 
 /* Acciones. av: avance de la animación, de 0 a 1 */
 function parar(){cancelAnimationFrame(raf);raf=0;av=0;pend=null}
 function animar(seg,fin){
  if(raf)return;if(quieto)return fin()
- let ant=0;av=0;raf=requestAnimationFrame(function paso(ms){let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;av+=dt*$('speed').value/seg;if(av>=1)return fin();dibujo();if(S.m==='v')plot();raf=requestAnimationFrame(paso)});pinta()
+ let ant=0;av=0;raf=requestAnimationFrame(function paso(ms){let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;av+=dt*$('speed').value/seg;if(av>=1)return fin();dibujo();if(S.m!=='c')plot();raf=requestAnimationFrame(paso)});pinta()
 }
-function montar(){C().ok=true;S.fase=1;pinta()}
-function desmontar(){parar();let c=C();S.set[S.m]={...vacio(S.m),L:c.L,T:c.T,sat:c.sat,...(S.m==='v'?{d:c.d}:{})};S.fase=0;pinta()}
+function montar(){let c=C();if(S.m==='f'){c.mont=true;return pinta()}c.fuga=A.rendija(S.s,r);c.ok=true;S.fase=1;pinta()}
+const Bde=c=>Math.round(100*A.skempton(S.s,c.u0))/100,Bok=c=>c.Bs.at(-1)?.u===c.u0&&c.Bs.at(-1).B>=A.BMIN
+function mideB(){let c=C();c.Bs=c.Bs.filter(b=>b.u!==c.u0);c.Bs.push({u:c.u0,B:Bde(c)});pinta()}
+function consolida(){let c=C();c.ok=true;c.agua=A.expulsa(S.s,c);S.fase=1;pinta()}
+function pasaAgua(){if(raf)return;let c=C(),q=pend=A.flexible(S.s,c,c.dp,r);c.res=null;animar(6,()=>{parar();c.res=q;if(!q.rapido){c.pts=c.pts.filter(p=>p.sig!==c.sig);c.pts.push({sig:c.sig,k:q.k,i:q.i,suelta:q.suelta})}pinta()})}
+const mas=()=>A.SIG.find(v=>v>C().sig)
+function sube(){let c=C();c.sig=mas();c.res=null;c.agua=A.expulsa(S.s,c);pinta()}
+function desmontar(){parar();let c=C();S.set[S.m]={...vacio(S.m),L:c.L,T:c.T,sat:c.sat,...(S.m==='v'?{d:c.d}:S.m==='f'?{sig:c.sig}:{})};S.fase=0;pinta()}
 function medir(){if(raf)return;let c=C(),q=pend=A.recoger(S.s,c,c.dh,c.t,r);animar(4,()=>{parar();c.med.push(q);c.ult=q;pinta()})}
 function abrir(){if(raf)return;let c=C(),q=pend=A.bajar(S.s,c,c.d,r);c.res=null;animar(6,()=>{parar();c.res=q;pinta()})}
 function ir(k){parar();S.fase=k;pinta()}
@@ -98,65 +113,76 @@ function modo(m){parar();S.m=m;if(!C().ok&&S.fase===1)S.fase=0;pinta()}
 /* Mandos */
 const op=(id,a,v)=>$(id).innerHTML=a.map(([k,t])=>'<option value="'+k+'"'+(String(k)===String(v)?' selected':'')+'>'+t+'</option>').join('')
 function mandos(){
- let c=C(),corre=!!raf,b=[],B=(id,t,on,off)=>b.push('<button data-a="'+id+'"'+(on?' class="on"':'')+(off?' disabled':'')+'>'+t+'</button>'),usado=S.m==='c'?c.med.length:c.res
+ let c=C(),corre=!!raf,b=[],B=(id,t,on,off)=>b.push('<button data-a="'+id+'"'+(on?' class="on"':'')+(off?' disabled':'')+'>'+t+'</button>'),usado=S.m==='c'?c.med.length:S.m==='f'?c.pts.length||c.res:c.res
  $('modes').innerHTML=FASES.map((f,k)=>'<button data-ir="'+k+'" class="'+(k===S.fase?'on':'')+'" aria-pressed="'+(k===S.fase)+'">'+f+(hecho(k)?'<span class="ok" aria-label="completado">✓</span>':'')+'</button>').join('')
- $('mode').innerHTML=['c','v'].map(m=>'<button data-m="'+m+'" class="'+(m===S.m?'on':'')+'" aria-pressed="'+(m===S.m)+'">'+NOM[m]+'</button>').join('')
- if(S.fase===0){if(!c.ok)B('montar','Montar la probeta',1);else{B('ir1','Seguir midiendo',1);B('desmontar','Montar otra probeta')}}
+ $('mode').innerHTML=MS.map(m=>'<button data-m="'+m+'" class="'+(m===S.m?'on':'')+'" aria-pressed="'+(m===S.m)+'">'+NOM[m]+'</button>').join('')
+ if(S.fase===0){if(S.m==='f'&&!c.ok){if(!c.mont)B('montar','Montar con la membrana',1);else{B('mideB','Comprobar B',!Bok(c));B('consolida','Consolidar',Bok(c));B('desmontar','Desmontar')}}else if(!c.ok)B('montar','Montar la probeta',1);else{B('ir1','Seguir midiendo',1);B('desmontar','Montar otra probeta')}}
  else if(!c.ok)B('ir0','Montar la probeta',1)
  else if(S.fase===1){
-  if(S.m==='c')B('medir','Abrir y recoger agua',!lleno(),corre);else B('abrir',c.res?'Repetir la bajada':'Llenar el tubo y abrir',!lleno(),corre)
+  if(S.m==='c')B('medir','Abrir y recoger agua',!lleno(),corre);else if(S.m==='f'){B('pasaAgua',c.res?'Repetir la medida':'Abrir y medir',!c.res||c.res.rapido,corre);if(c.res&&!c.res.rapido&&mas())B('sube','Subir σ′ a '+mas()+' kPa')}else B('abrir',c.res?'Repetir la bajada':'Llenar el tubo y abrir',!lleno(),corre)
   if(lleno())B('ir2','Ver el resultado',1);if(usado&&!corre)B('desmontar','Montar otra probeta')
  }else{if(!lleno())B('ir1','Completar las medidas',1);if(!lleno(otro()))B('otroM','Hacerlo con '+NOM[otro()].toLowerCase(),lleno());else B('otroM','Ver la '+NOM[otro()].toLowerCase());if(usado)B('desmontar','Montar otra probeta')}
  let foco=document.activeElement?.dataset?.a;$('acciones').innerHTML=b.join('')
  if(foco)($('acciones').querySelector('[data-a="'+foco+'"]:not(:disabled)')||$('acciones').querySelector('.on:not(:disabled)'))?.focus({preventScroll:true})
  $('ritmo').hidden=!(S.fase===1&&c.ok)
- let mon=S.fase===0,med=S.fase===1&&c.ok&&S.m==='c';for(let id of ['aL','aSat','aT'])$(id).hidden=!mon;$('aD').hidden=!mon||S.m==='c';$('aDh').hidden=$('aTi').hidden=!med;$('ajustes').hidden=!mon&&!med
+ let mon=S.fase===0,med=S.fase===1&&c.ok&&S.m==='c';for(let id of ['aL','aT'])$(id).hidden=!mon;$('aSat').hidden=!mon||S.m==='f';$('aD').hidden=!mon||S.m!=='v';$('aSig').hidden=$('aU').hidden=!mon||S.m!=='f';let mf=S.fase===1&&c.ok&&S.m==='f';$('aDp').hidden=!mf;$('aDh').hidden=$('aTi').hidden=!med;$('ajustes').hidden=!mon&&!med&&!mf
+ if(S.m==='f'){op('sig',A.SIG.map(v=>[v,v+' kPa']),c.sig);op('u0',A.CONTRA.map(v=>[v,v?v+' kPa':'Ninguna']),c.u0);op('dp',A.DP.map(v=>[v,v+' kPa, i = '+fmt(v/9.79*1000/c.L,0)]),c.dp);$('sig').disabled=$('u0').disabled=c.ok;$('dp').disabled=corre}
  op('L',A.ALTURAS.map(v=>[v,v+' mm']),c.L);op('sat',Object.entries(A.SAT),c.sat);op('d',A.TUBOS.map(v=>[v,v+' mm de diámetro']),c.d);op('dh',A.CARGAS.map(v=>[v,v+' cm, i = '+fmt(v*10/c.L,v*10/c.L<1?2:1)]),c.dh);op('t',A.TIEMPOS.map(v=>[v,v===86400?'1 día':dur(v)]),c.t)
- for(let id of ['L','sat','d','T'])$(id).disabled=c.ok;for(let id of ['dh','t'])$(id).disabled=corre;$('T').value=c.T;$('vT').textContent=c.T+' °C'
+ for(let id of ['L','sat','d','T'])$(id).disabled=c.ok||!!c.mont;for(let id of ['dh','t'])$(id).disabled=corre;$('T').value=c.T;$('vT').textContent=c.T+' °C'
 }
-const HACER={montar,desmontar,medir,abrir,ir0:()=>ir(0),ir1:()=>ir(1),ir2:()=>ir(2),otroM:()=>{S.fase=lleno(otro())?2:S.set[otro()].ok?1:0;modo(otro())}}
+const HACER={mideB,consolida,pasaAgua,sube,montar,desmontar,medir,abrir,ir0:()=>ir(0),ir1:()=>ir(1),ir2:()=>ir(2),otroM:()=>{S.fase=lleno(otro())?2:S.set[otro()].ok?1:0;modo(otro())}}
 
 /* Dibujos: están en agua.js */
 function dibujo(){
- let c=C(),aire=(1-A.saturacion(S.s,c.sat))/.18,g={L:c.L,tono:S.s.tono,aire,grano:Math.max(1,Math.min(5,1.6+.9*Math.log10(S.s.dmax)))},h=''
+ let c=C(),aire=(1-(S.m==='f'?A.deSr(S.s,c.mont?c.u0:0):A.saturacion(S.s,c.sat)))/.18,g={L:c.L,tono:S.s.tono,aire,grano:Math.max(1,Math.min(5,1.6+.9*Math.log10(S.s.dmax)))},h=''
  if(S.m==='c'){let q=pend||c.ult,corre=!!raf,V=q?(q.desborda?A.PROBETA*Math.min(1,corre?av*q.t/q.lleno:1):q.V*(corre?av:1)):0,cap=q&&!q.desborda&&q.V<=100?100:A.PROBETA
   h=AGU.constante({...g,dh:corre?pend.dh:c.dh,vaso:V/cap,t:corre?av*6%1:null,marca:q?(q.desborda&&!corre?'¡Rebosa!':fmt(V,cap===100?1:0)+' cm³'):'0 cm³',texto:corre?dur(Math.round(pend.t*av)):c.ok?'Probeta montada':'Sin montar'})}
+ else if(S.m==='f'){let q=pend||c.res,corre=!!raf,t=q?(corre?av*q.fin:q.fin):0,en=j=>{if(!q)return 0;if(!q.lect.length)return 100*(corre?av:1);let i=1;while(i<q.lect.length-1&&q.lect[i][0]<t)i++;let a=q.lect[i-1],b=q.lect[i];return a[j]+(b[j]-a[j])*Math.min(1,(t-a[0])/(b[0]-a[0]))},dp=pend?.dp??c.dp,pa=c.ok?c.u0+dp:c.u0
+  h=AGU.flexible({...g,montada:c.mont,celula:c.mont?'Célula: '+(c.u0+c.sig)+' kPa':'Sin montar',abajo:(c.mont?pa:0)+' kPa',arriba:(c.mont?c.u0:0)+' kPa',entra:en(1),sale:en(2),tope:q?.lect.length?Math.max(4,q.lect.at(-1)[1]*1.15):q?100:10,aprieta:c.mont?.3+c.sig/300:0,texto:corre?dur(Math.round(t)):q?'Han pasado '+(q.rapido?fmt(q.fin,0)+' s':dur(Math.round(q.fin))):c.ok?'Consolidada a σ′ = '+c.sig+' kPa':c.mont?'Llaves cerradas':'Probeta y membrana'})}
  else{let q=pend||c.res,corre=!!raf,t=q?(corre?av*q.fin:q.fin):0,hh=A.H0;if(q){if(q.lect.length){let j=1;while(j<q.lect.length-1&&q.lect[j][0]<t)j++;let [a,x]=q.lect[j-1],[b,y]=q.lect[j];hh=x+(y-x)*Math.min(1,(t-a)/(b-a))}else hh=A.H0-(A.H0-A.H1)*(corre?av:1)}
-  h=AGU.variable({...g,d:c.d,h:hh,texto:corre?dur(Math.round(t)):q?'Han pasado '+(q.rapido?fmt(q.fin,1)+' s':dur(Math.round(q.fin))):c.ok?'Tubo lleno, llave cerrada':'Sin montar'})}
+  h=AGU.variable({...g,d:c.d,h:hh,fuga:S.s.fino&&c.ok,texto:corre?dur(Math.round(t)):q?'Han pasado '+(q.rapido?fmt(q.fin,1)+' s':dur(Math.round(q.fin))):c.ok?'Tubo lleno, llave cerrada':'Sin montar'})}
  $('cell').innerHTML=h
 }
 
 /* Lecturas */
 function datos(){
- let c=C(),v,q=S.m==='c'?A.constante(c.med):c.res?.lect.length?A.variable(c.res.lect,c,c.d):null
- if(S.fase===0)v=[['Área de la probeta · cm²',fmt(A.A,1)],['Altura L · cm',fmt(c.L/10,0)],[S.m==='c'?'Gradiente con 10 cm':'Gradiente inicial',fmt((S.m==='c'?100:1000)/c.L,2)],['Saturación · %',c.ok?fmt(100*A.saturacion(S.s,c.sat),0):'—']]
+ let c=C(),v,q=S.m==='c'?A.constante(c.med):S.m==='v'&&c.res?.lect.length?A.variable(c.res.lect,c,c.d):null
+ if(S.m==='f'&&S.fase===0)v=[['Presión de célula · kPa',c.mont?c.u0+c.sig:'—'],['Tensión efectiva · kPa',c.sig],['Contrapresión · kPa',c.u0],['Parámetro B',c.Bs.at(-1)?.u===c.u0?fmt(c.Bs.at(-1).B,2):'—']]
+ else if(S.m==='f'&&S.fase===1){let u=c.res;v=[['Diferencia de carga · cm',fmt(c.dp/9.79*100,0)],['Gradiente i',fmt(c.dp/9.79*1000/c.L,1)],['Sale / entra · %',u&&!u.rapido?fmt(100*u.razon,0):'—'],['k a σ′ = '+c.sig+' kPa · m/s',u&&!u.rapido?ci(u.k):'—']]}
+ else if(S.fase===0)v=[['Área de la probeta · cm²',fmt(A.A,1)],['Altura L · cm',fmt(c.L/10,0)],[S.m==='c'?'Gradiente con 10 cm':'Gradiente inicial',fmt((S.m==='c'?100:1000)/c.L,2)],['Saturación · %',c.ok?fmt(100*A.saturacion(S.s,c.sat),0):'—']]
  else if(S.fase===1&&S.m==='c'){let u=c.ult;v=[['Volumen · cm³',u?u.desborda?'> 1000':fmt(u.V,u.V<=100?1:0):'—'],['Caudal · cm³/s',u&&u.V>0?u.V/u.t<.01?ci(u.V/u.t):fmt(u.V/u.t,2):'—'],['Gradiente i',u?fmt(u.i,2):'—'],['k de la medida · m/s',u?.k>0?ci(u.k):'—']]}
  else if(S.fase===1){let u=c.res;v=[['Tiempo',u?u.rapido?fmt(u.fin,1)+' s':dur(Math.round(u.fin)):'—'],['Nivel final · cm',u?u.lect.length?fmt(u.lect.at(-1)[1],1):fmt(A.H1,0):'—'],['Gradiente inicial',fmt(1000/c.L,1)],['k del ensayo · m/s',q?ci(q.k):'—']]}
- else{let k=k20(S.m);v=[['k a 20 °C · m/s',ci(k,2)],['k a 10 °C · m/s',ci(k20(S.m,10),2)],['Temperatura · °C',c.T],['Saturación · %',c.ok?fmt(100*A.saturacion(S.s,c.sat),0):'—']]}
+ else{let k=k20(S.m);v=[['k a 20 °C · m/s',ci(k,2)],['k a 10 °C · m/s',ci(k20(S.m,10),2)],['Temperatura · °C',c.T],S.m==='f'?['Tensión efectiva · kPa',pto()?.sig??'—']:['Saturación · %',c.ok?fmt(100*A.saturacion(S.s,c.sat),0):'—']]}
  $('meters').innerHTML=v.map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('')
 }
 /* Avisos sobre la calidad del ensayo */
 function pegas(m){
+ if(m==='f'){let c=S.set.f,p=pto(),k=k20('f'),a=[];if(A.skempton(S.s,c.u0)<A.BMIN-.005)a.push('B no llega a 0,95: queda aire y k sale baja.');if(p.suelta)a.push('Δp ha igualado a la tensión efectiva: la membrana se despega y el agua pasa por el borde.');if(A.pasa(k,p.i))a.push('El gradiente llega a '+fmt(p.i,0)+' y para esta k se recomienda '+A.maximo(k)+' como máximo.');if(!S.s.fino)a.push('En un suelo tan permeable basta la pared rígida.');return a}
  let c=S.set[m],k=k20(m)||S.s.k,a=[],Sr=100*A.saturacion(S.s,c.sat),im=m==='c'?Math.max(0,...c.med.filter(q=>q.V).map(q=>q.i)):1000/c.L,q=m==='c'?A.constante(c.med):null
  if(Sr<97)a.push('Queda aire atrapado: la saturación es del '+fmt(Sr,0)+' % y k sale baja.')
  if(!A.cabe(S.s,c.L))a.push('La probeta es baja para un grano de '+fmt(S.s.dmax,S.s.dmax<1?1:0)+' mm: la norma pide al menos seis veces ese tamaño.')
  if(q?.cae>.1)a.push('Al subir el gradiente, k ha bajado un '+fmt(100*q.cae,0)+' %: el flujo deja de ser laminar.')
- if(A.pasa(k,im))a.push('El gradiente llega a '+fmt(im,im<10?1:0)+' y para esta k se recomienda '+A.maximo(k)+' como máximo.'+(S.s.fino?' La probeta se consolida y k baja.':''))
+ if(A.pasa(k,im))a.push('El gradiente llega a '+fmt(im,im<10?1:0)+' y para esta k se recomienda '+A.maximo(k)+' como máximo.'+(S.s.fino&&A.pasa(S.s.k,im)?' La probeta se consolida y k baja.':''))
+ if(S.s.fino&&k<2e-8)a.push('Con pared rígida, el agua se puede colar por el borde y k sale alta. Compruébalo con la pared flexible.')
  if(q?.pobres)a.push(q.pobres===1?'Una medida tiene muy poca agua para leerla bien.':q.pobres+' medidas tienen muy poca agua para leerla bien.')
  return a
 }
 function textos(){
  let c=C(),x,t='',u=c.ult,p
- if(S.fase===0){t=S.m==='c'?'El nivel de arriba no cambia: lo que sobra rebosa':'El agua baja por el tubo y atraviesa la probeta'
-  x=c.ok?['Probeta montada','Para cambiar algo hay que montar otra y volver a medir.']:S.m==='c'?['Prepara la probeta','La carga constante va bien en gravas y arenas, porque recoge agua suficiente. Elige cómo saturarla antes de montarla.']:['Prepara la probeta','La carga variable va bien en limos y arcillas. Un tubo más fino o una probeta más baja aceleran el ensayo.']
+ if(S.m==='f'&&S.fase===0){let b=c.Bs.at(-1);t=c.mont?'La membrana, en rojo, aprieta el suelo':'La probeta se envuelve en una membrana de goma'
+  x=c.ok?['Probeta consolidada','Al apretarla a '+c.sig+' kPa ha soltado '+fmt(c.agua,1)+' cm³ de agua. Ya se puede medir.']:!c.mont?['Prepara la probeta','Es el montaje indicado para arcillas: la membrana evita que el agua se cuele por el borde. Elige la altura y móntala.']:!b?['Hay que saturar','Sube la contrapresión para disolver el aire y comprueba B: se aumenta la presión de célula y se mira cuánto sube la del agua.']:b.u!==c.u0?['Contrapresión de '+c.u0+' kPa','La célula sube lo mismo, para que la tensión efectiva no cambie. Comprueba B otra vez.']:b.B>=A.BMIN?['B = '+fmt(b.B,2)+': saturada','Casi toda la presión de célula pasa al agua. Elige la tensión efectiva del terreno y consolida.']:['B = '+fmt(b.B,2)+': queda aire','El aire se comprime y no deja subir la presión del agua. Se busca B de 0,95 o más: aumenta la contrapresión.']}
+ else if(S.fase===0){t=S.m==='c'?'El nivel de arriba no cambia: lo que sobra rebosa':'El agua baja por el tubo y atraviesa la probeta'
+  x=c.ok?['Probeta montada','Para cambiar algo hay que montar otra y volver a medir.']:S.m==='c'?['Prepara la probeta','La carga constante va bien en gravas y arenas, porque recoge agua suficiente. Elige cómo saturarla antes de montarla.']:['Prepara la probeta','La carga variable va bien en limos y arcillas. Un tubo más fino o una probeta más baja aceleran el ensayo.'+(S.s.fino?' En arcillas, compáralo con la pared flexible.':'')]
   if(!c.ok&&!A.cabe(S.s,c.L))x[1]='Este suelo tiene granos de '+S.s.dmax+' mm. La norma pide una probeta al menos seis veces mayor: '+6*S.s.dmax+' mm.'}
  else if(S.fase===1&&!c.ok)x=['Falta la probeta','Móntala antes de medir.']
  else if(S.fase===1&&S.m==='c'){t='Cada medida: una carga y un tiempo'
   let n=A.constante(c.med)?.cargas||0
   x=raf?['Recogiendo agua','Se cronometra '+dur(pend.t)+' con el nivel de arriba fijo.']:!u?['Elige la carga y el tiempo','Haz al menos tres medidas con cargas distintas. Si Darcy se cumple, caen en una recta.']:u.desborda?['La probeta ha rebosado','El litro se llenó en '+dur(Math.max(1,Math.round(u.lleno)))+'. Usa menos tiempo o menos carga.']:u.V===0?['No se recoge nada','En '+dur(u.t)+' no llega a pasar medio centímetro cúbico. Espera más, o prueba con la carga variable.']:u.pobre?['Muy poca agua: '+fmt(u.V,1)+' cm³','La probeta se lee de '+fmt(u.res,1)+' en '+fmt(u.res,1)+' cm³, así que el error es grande. Espera más tiempo.']:lleno()?['k = '+ci(u.k)+' m/s','Ya tienes '+n+' cargas distintas.'+(A.constante(c.med).cae>.1?' La k baja al subir la carga: fíjate en la curva.':'')]:['k = '+ci(u.k)+' m/s',n===1?'Mide ahora con otra carga: faltan dos distintas.':'Falta otra carga distinta.']}
+ else if(S.fase===1&&S.m==='f'){let q=c.res,p=c.pts;t='Entra agua por abajo y sale por arriba'
+  x=raf?['Pasa el agua','Al principio entra más de la que sale, porque la probeta aún se acomoda.']:!q?['Consolidada a '+c.sig+' kPa','Ha soltado '+fmt(c.agua,1)+' cm³. Elige Δp: tiene que ser menor que la tensión efectiva, o la membrana se despega.']:q.rapido?['Demasiado rápido','La bureta de 100 cm³ se vacía en '+dur(Math.max(1,Math.round(q.fin)))+'.'+(S.s.fino&&!q.suelta?' Baja Δp o usa una probeta más alta.':q.suelta?' La membrana se ha despegado: baja Δp.':' Para este suelo va mejor la pared rígida con carga constante.')]:q.suelta?['La membrana se ha despegado','Δp llega a '+c.dp+' kPa y la tensión efectiva es de '+c.sig+'. El agua pasa por el borde y k = '+ci(q.k)+' m/s no vale.']:['k = '+ci(q.k)+' m/s',(q.estable?'Entra y sale casi la misma agua: el flujo es estable. ':'Entrada y salida no coinciden: hay que esperar más. ')+(mas()&&p.length<2?'Prueba a subir la tensión efectiva y mira cuánto baja k.':'')]}
  else if(S.fase===1){let q=c.res;t='El tubo baja de 100 a 40 cm'
   x=raf?['El nivel baja','Cada vez más despacio, porque la carga que empuja también disminuye.']:!q?['Tubo lleno hasta 100 cm','Al abrir la llave se anota el nivel cada cierto tiempo.']:q.rapido?['Demasiado rápido','Ha bajado en '+fmt(q.fin,1)+' s y no da tiempo a leer. Usa un tubo más ancho o la carga constante.']:q.lento?['Demasiado lento','En una semana solo ha bajado '+fmt(A.H0-q.lect.at(-1)[1],1)+' cm. Usa un tubo más fino o una probeta más baja.']:['k = '+ci(A.variable(q.lect,c,c.d).k)+' m/s','Los puntos caen en una recta si se dibuja el logaritmo de la carga. Su pendiente da k.']}
- else{let k=k20(S.m);t='Resultado corregido a 20 °C';if(!k||!lleno())x=['Faltan medidas',S.m==='c'?'Haz al menos tres medidas con cargas distintas.':'Completa una bajada del tubo que se pueda leer.'];else{p=pegas(S.m);x=['k = '+ci(k)+' m/s: '+A.BANDAS[A.banda(k)][0].toLowerCase(),p.length?p.join(' '):'El ensayo está bien hecho: probeta saturada, gradiente adecuado y lecturas claras.']}}
+ else{let k=k20(S.m);t='Resultado corregido a 20 °C';if(!k||!lleno())x=['Faltan medidas',S.m==='f'?'Satura, consolida y mide al menos una vez.':S.m==='c'?'Haz al menos tres medidas con cargas distintas.':'Completa una bajada del tubo que se pueda leer.'];else{p=pegas(S.m);let M=S.set.f.pts,z=M.length?M.reduce((a,b)=>b.sig>a.sig?b:a):null,mx=S.m==='f'&&M.length>1?' Con σ′ = '+z.sig+' kPa baja a '+ci(A.corregir(z.k,c.T))+' m/s.':'';x=['k = '+ci(k)+' m/s: '+A.BANDAS[A.banda(k)][0].toLowerCase(),p.length?p.join(' '):'El ensayo está bien hecho: probeta saturada, gradiente adecuado y '+(S.m==='f'?'membrana bien apretada.':'lecturas claras.')+mx]}}
  $('sampleText').textContent=t;$('lesson').innerHTML='<strong>'+x[0]+'</strong>'+x[1]
 }
 
@@ -170,15 +196,24 @@ function escala(marcas){
  A.BANDAS.forEach(([n,a,b],i)=>{let x=X(a),w=X(b)-x;s+='<rect x="'+x+'" y="118" width="'+w+'" height="58" fill="'+FON[i]+'"/>';let l=n==='Arena fina, limo y mezclas'?['Arena fina,','limo y mezclas']:n.split(' ').length>1&&w<150?n.split(' '):[n];l.forEach((t,j)=>s+='<text x="'+(x+w/2)+'" y="'+(152+(j-(l.length-1)/2)*20)+'" text-anchor="middle">'+t+'</text>')})
  for(let e=-11;e<=0;e+=1)s+='<path d="M'+X(10**e)+' 176v7" stroke="var(--gris)"/>'+(e%2?'<text x="'+X(10**e)+'" y="203" text-anchor="middle">10'+sup(e)+'</text>':'')
  s+='<text x="570" y="226" text-anchor="end">k (m/s), escala logarítmica</text>'
- for(let [k,t,c,f] of marcas){let x=Math.min(570,Math.max(40,X(k))),y=[28,56,84][f];s+='<path d="M'+x+' '+(y+6)+'V117m-5 -6l5 7l5 -7" fill="none" stroke="'+c+'" stroke-width="2.5"/>'+O(x,y+6,c,5)+Tx(x+(x>400?-10:10),y+11,t,x>400?'end':'start',c)}
+ for(let [k,t,c,f] of marcas){let x=Math.min(570,Math.max(40,X(k))),y=[2,28,54,80][f];s+='<path d="M'+x+' '+(y+6)+'V117m-5 -6l5 7l5 -7" fill="none" stroke="'+c+'" stroke-width="2.5"/>'+O(x,y+6,c,5)+Tx(x+(x>400?-10:10),y+11,t,x>400?'end':'start',c)}
  return s
 }
 function plot(){
  let c=C(),s='',g='',P0
  const L=(f,a,b,col,w=3,x='')=>'<polyline clip-path="url(#marco)" fill="none" points="'+Array.from({length:61},(_,i)=>{let v=a+(b-a)*i/60;return P0.px(v)+','+P0.py(f(v))}).join(' ')+'" stroke="'+col+'" stroke-width="'+w+'" '+x+'/>',marco='<clipPath id="marco"><rect x="74" y="24" width="496" height="248"/></clipPath>'
- if(S.fase===0||!c.ok&&S.fase===1){
-  let X=k=>40+530*(Math.log10(k)+11)/11,barra=(a,b,y,t,col,on)=>'<rect x="'+X(a)+'" y="'+y+'" width="'+(X(b)-X(a))+'" height="30" rx="3" fill="'+col+'" opacity="'+(on?1:.45)+'"/><text x="'+(X(a)+X(b))/2+'" y="'+(y+21)+'" text-anchor="middle" style="fill:#fff;font-weight:600">'+t+'</text>'
-  s=escala([])+barra(1e-6,.6,244,NOM.c,COL.c,S.m==='c')+barra(2e-11,2e-6,280,NOM.v,COL.v,S.m==='v');g='Bandas orientativas del CTE y el montaje que conviene en cada una. Entre la grava y la arcilla hay más de siete órdenes de magnitud.'
+ if(S.m==='f'&&S.fase<2&&c.mont&&!c.ok){
+  P0=ejes({x:[0,650],y:[0,1],xt:'Contrapresión (kPa)',yt:'Parámetro B'});let M=[...c.Bs].sort((a,b)=>a.u-b.u);s=marco+P0.svg+'<path d="M74 '+P0.py(.95)+'H570" stroke="var(--carga)" stroke-width="2" stroke-dasharray="6 5"/>'+Tx(82,P0.py(.95)+20,'0,95','start','var(--carga)')
+  if(M.length>1)s+='<polyline fill="none" points="'+M.map(b=>P0.px(b.u)+','+P0.py(b.B)).join(' ')+'" stroke="'+COL.f+'" stroke-width="2.5"/>'
+  s+=M.map(b=>O(P0.px(b.u),P0.py(b.B),COL.f,6)).join('');g='B es la parte de la presión de célula que pasa al agua. Con la probeta saturada se acerca a 1.'
+ }else if(S.m==='f'&&S.fase===1&&c.ok){
+  let q=raf?pend:c.res,l=q?.lect||[],fin=l.length?q.fin:3600,[u,n]=fin<300?[1,'s']:fin<7200?[60,'min']:fin<172800?[3600,'h']:[86400,'días'],T=raf?av*fin:fin
+  P0=ejes({x:[0,l.length?fin/u*1.04:60],y:[0,l.length?bonito(l.at(-1)[1]*1.05):5],xt:l.length?'Tiempo ('+n+')':'Tiempo',yt:'Volumen (cm³)'});s=marco+P0.svg
+  for(let [j,col,nom] of [[1,'var(--celda)','Entra'],[2,COL.f,'Sale']]){let M=l.filter(p=>p[0]<=T);if(M.length>1)s+='<polyline fill="none" points="'+M.map(p=>P0.px(p[0]/u)+','+P0.py(p[j])).join(' ')+'" stroke="'+col+'" stroke-width="2.5"/>';s+=M.map(p=>O(P0.px(p[0]/u),P0.py(p[j]),col,5)).join('');if(!raf&&l.length){let p=l.at(-3);s+=Tx(P0.px(p[0]/u)+(j===1?-8:8),P0.py(p[j])+(j===1?-10:22),nom,j===1?'end':'start',col)}}
+  g=l.length?'El flujo es estable cuando las dos líneas suben igual de deprisa. Su pendiente es el caudal.':q?'No hay lecturas que dibujar.':'Se dibujará el agua que entra y la que sale.'
+ }else if(S.fase===0||!c.ok&&S.fase===1){
+  let X=k=>40+530*(Math.log10(k)+11)/11,barra=(a,b,y,t,col,on)=>'<rect x="'+X(a)+'" y="'+y+'" width="'+(X(b)-X(a))+'" height="24" rx="3" fill="'+col+'" opacity="'+(on?1:.45)+'"/><text x="'+(X(a)+X(b))/2+'" y="'+(y+18)+'" text-anchor="middle" style="fill:#fff;font-weight:600">'+t+'</text>'
+  s=escala([])+barra(1e-6,.6,238,NOM.c,COL.c,S.m==='c')+barra(3e-9,2e-6,266,NOM.v,COL.v,S.m==='v')+barra(1.2e-11,1e-7,294,NOM.f,COL.f,S.m==='f');g='Bandas orientativas del CTE y el montaje que conviene en cada una. Entre la grava y la arcilla hay más de siete órdenes de magnitud.'
  }else if(S.fase===1&&S.m==='c'){
   let M=c.med.filter(q=>q.V>0),q=A.constante(c.med),im=Math.max(1/c.L*40,...M.map(q=>q.i)),vm=Math.max(...M.map(q=>q.v),0),e=vm?Math.floor(Math.log10(vm)):-4,u=10**e,lim=q?A.maximo(A.corregir(q.k,c.T)):null
   P0=ejes({x:[0,bonito(im*1.12)],y:[0,vm?bonito(vm/u*1.1):10],xt:'Gradiente hidráulico i',yt:'Velocidad v (10'+sup(e)+' m/s)'});s=marco+P0.svg
@@ -190,8 +225,11 @@ function plot(){
   P0=ejes({x:[0,l.length?fin/u*1.04:60],y:[0,1],xt:'Tiempo ('+n+')',yt:'ln (h₁ / h)'});s=marco+P0.svg;if(!l.length&&!q){P0=ejes({x:[0,60],y:[0,1],xt:'Tiempo',yt:'ln (h₁ / h)'});s=marco+P0.svg}
   if(l.length){let v=A.variable(l,c,c.d);if(!raf)s+=L(x=>v.c+v.b*x*u,0,fin/u,COL.v,3);s+=l.filter(p=>p[0]<=T).map(p=>O(P0.px(p[0]/u),P0.py(Math.log(A.H0/p[1])),COL.v,6)).join('')}
   g=l.length?'La pendiente de la recta, multiplicada por a · L / A, da k.':q?'No hay lecturas que dibujar.':'h₁ es la carga inicial, 100 cm. Aquí se dibujará cómo baja.'
+ }else if(S.m==='f'&&c.pts.length>1){
+  let M=[...c.pts].sort((a,b)=>a.sig-b.sig),K=M.map(p=>A.corregir(p.k,c.T)),e=Math.floor(Math.log10(Math.max(...K))),u=10**e;P0=ejes({x:[0,bonito(M.at(-1).sig*1.1)],y:[0,bonito(Math.max(...K)/u*1.1)],xt:'Tensión efectiva σ′ (kPa)',yt:'k a 20 °C (10'+sup(e)+' m/s)'})
+  s=marco+P0.svg+L(v=>A.conTension(S.s,v)/u,M[0].sig*.8,M.at(-1).sig*1.05,'var(--gris)',7,'opacity=".28"')+M.map((p,i)=>O(P0.px(p.sig),P0.py(K[i]/u),COL.f,7)).join('');g='Con más tensión hay menos huecos y pasa menos agua. La banda gris es la ley asignada al suelo.'
  }else{
-  let m=[];if(lleno('c'))m.push([k20('c'),NOM.c+': '+ci(k20('c')),COL.c,0]);if(lleno('v'))m.push([k20('v'),NOM.v+': '+ci(k20('v')),COL.v,1]);if(m.length)m.push([S.s.k,'Valor del suelo: '+ci(S.s.k),'var(--p3)',2])
+  let m=[];if(lleno('c'))m.push([k20('c'),NOM.c+': '+ci(k20('c')),COL.c,0]);if(lleno('v'))m.push([k20('v'),NOM.v+': '+ci(k20('v')),COL.v,1]);if(lleno('f'))m.push([k20('f'),NOM.f+': '+ci(k20('f')),COL.f,2]);if(m.length)m.push([S.s.k,'Valor del suelo: '+ci(S.s.k),'var(--tinta)',3])
   s=escala(m);g=m.length?'k a 20 °C de cada montaje y la asignada al suelo.':'Aquí se situará tu resultado entre las bandas del CTE.'
  }
  $('plot').innerHTML=s;$('guide').textContent=g
@@ -200,54 +238,61 @@ function plot(){
 /* Cuaderno */
 const tab=(cab,filas,et)=>'<div class="scroll" tabindex="0" role="region" aria-label="'+et+'"><table><thead><tr>'+cab.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+filas.map(f=>'<tr>'+f.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 function cuaderno(){
- let c=C(),h='',x='',q=S.m==='c'?A.constante(c.med):c.res?.lect.length?A.variable(c.res.lect,c,c.d):null,L=c.L/10
+ let c=C(),h='',x='',q=S.m==='c'?A.constante(c.med):S.m==='v'&&c.res?.lect.length?A.variable(c.res.lect,c,c.d):null,L=c.L/10
  $('tituloC').textContent=S.fase===2?'Resultado':'Cuaderno de '+NOM[S.m].toLowerCase()
  if(S.fase<2){
   if(S.m==='c'){h=c.med.length?tab(['Δh (cm)','i','V (cm³)','k (m/s)','<span class="oculto">Quitar</span>','Tiempo'],c.med.map((q,i)=>[q.dh,fmt(q.i,2),q.desborda?'rebosa':fmt(q.V,q.V<=100?1:0),q.k>0?ci(q.k):'—','<button data-i="'+i+'" aria-label="Quitar la medida '+(i+1)+'">Quitar</button>',q.t===86400?'1 día':dur(q.t)]),'Medidas'):'<p class="sub">Aquí se anotarán las medidas. La probeta tiene 100 mm de diámetro, '+fmt(A.A,2)+' cm² de sección.</p>'
    let u=c.ult;if(u?.V>0)x='<p>i = Δh / L = '+u.dh+' / '+fmt(L,0)+' = '+fmt(u.i,2)+'</p><p>k = V · L / (Δh · A · t) = '+fmt(u.V,u.V<=100?1:0)+' · '+fmt(L,0)+' / ('+u.dh+' · '+fmt(A.A,2)+' · '+u.t+') = '+ci(100*u.k,2)+' cm/s = '+ci(u.k,2)+' m/s</p>'}
+  else if(S.m==='f'){let u=c.res;if(S.fase===0||!c.ok)h=c.Bs.length?tab(['Contrapresión (kPa)','Célula (kPa)','B'],c.Bs.map(b=>[b.u,b.u+c.sig,fmt(b.B,2)]),'Comprobaciones de B'):'<p class="sub">Aquí se anotarán las comprobaciones de B. Presión de célula = contrapresión + tensión efectiva.</p>';else{h=u?.lect.length?tab(['Tiempo','Entra (cm³)','Sale (cm³)'],u.lect.map(([t,a,b])=>[t?dur(t):'0',fmt(a,2),fmt(b,2)]),'Lecturas de las buretas'):'<p class="sub">Aquí se anotarán las lecturas de las buretas.</p>'
+   if(u?.lect.length)x='<p>Δh = Δp / γ<sub>w</sub> = '+u.dp+' / 9,79 = '+fmt(u.dh/100,2)+' m, i = '+fmt(u.dh/100,2)+' / '+fmt(L/100,2)+' = '+fmt(u.i,1)+'</p><p>Caudal medio de las últimas lecturas: Q = '+ci(u.Q,2)+' cm³/s</p><p>k = Q / (i · A) = '+ci(u.Q,2)+' / ('+fmt(u.i,1)+' · '+fmt(A.A,2)+') = '+ci(100*u.k,2)+' cm/s = '+ci(u.k,2)+' m/s</p>'}}
   else{h=c.res?.lect.length?tab(['Tiempo','h (cm)','ln (h₁ / h)'],c.res.lect.map(([t,y])=>[t?dur(t):'0',fmt(y,1),fmt(Math.log(A.H0/y),3)]),'Lecturas del tubo'):'<p class="sub">Aquí se anotará cómo baja el nivel. La probeta tiene '+fmt(A.A,2)+' cm² de sección, y el tubo, '+fmt(A.area(c.d),3)+' cm².</p>'
    if(q){let z=c.res.lect.at(-1);x='<p>Con la primera y la última lectura:</p><p>k = a · L / (A · t) · ln (h₁ / h₂) = '+fmt(A.area(c.d),3)+' · '+fmt(L,0)+' / ('+fmt(A.A,2)+' · '+fmt(z[0],0)+') · ln (100 / '+fmt(z[1],1)+') = '+ci(q.dos,2)+' m/s</p><p>Con la recta por todas las lecturas: '+ci(q.k,2)+' m/s</p>'}}
  }else{
-  let F=['c','v'].filter(lleno);if(!F.length)h='<p class="sub">Aquí se comparará tu resultado con el valor del suelo.</p>';else{
-   h='<div class="resumen">'+F.map(m=>'<div>'+NOM[m]+'<strong>'+ci(k20(m),2)+' m/s</strong><span class="real">Ensayada a '+S.set[m].T+' °C, corregida a 20 °C</span></div>').join('')+'<div>Valor del suelo<strong>'+ci(S.s.k,2)+' m/s</strong><span class="real">'+(S.s.k>1e-4?'Hazen, con D₁₀ = '+fmt(S.s.D10,2)+' mm: '+ci(A.hazen(S.s.D10)):'Hazen no vale: no es una arena limpia')+'</span></div></div>'
-   if(lleno()){let k=kde(S.m),f=A.fluidez(20)/A.fluidez(c.T);x='<p>Corrección a 20 °C: factor '+fmt(f,3)+'</p><p>k₂₀ = '+ci(k,2)+' · '+fmt(f,3)+' = '+ci(k20(S.m),2)+' m/s</p>'}}}
+  let F=MS.filter(m=>lleno(m));if(!F.length)h='<p class="sub">Aquí se comparará tu resultado con el valor del suelo.</p>';else{
+   h='<div class="resumen">'+F.map(m=>'<div>'+NOM[m]+'<strong>'+ci(k20(m),2)+' m/s</strong><span class="real">Ensayada a '+S.set[m].T+' °C, corregida a 20 °C'+(m==='f'?', con σ′ = '+pto().sig+' kPa':'')+'</span></div>').join('')+'<div>Valor del suelo'+(S.s.fino?' a σ′ = 50 kPa':'')+'<strong>'+ci(S.s.k,2)+' m/s</strong><span class="real">'+(S.s.k>1e-4?'Hazen, con D₁₀ = '+fmt(S.s.D10,2)+' mm: '+ci(A.hazen(S.s.D10)):'Hazen no vale: no es una arena limpia')+'</span></div></div>'
+   if(lleno()){let k=kde(S.m),f=A.fluidez(20)/A.fluidez(c.T);x='<p>Corrección a 20 °C: factor '+fmt(f,3)+'</p><p>k₂₀ = '+ci(k,2)+' · '+fmt(f,3)+' = '+ci(k20(S.m),2)+' m/s</p>'}
+   if(S.m==='f'&&lleno())h+=tab(['σ′ (kPa)','k a 20 °C (m/s)','Del suelo (m/s)','i'],c.pts.map(p=>[p.sig,ci(A.corregir(p.k,c.T),2),ci(A.conTension(S.s,p.sig),2),fmt(p.i,1)]),'k según la tensión efectiva')}}
  $('cuaderno').innerHTML=h;$('math').innerHTML=x
 }
 const QUIZ=[
  [['¿Para qué hay que saturar la probeta?','El aire atrapado cierra el paso y k saldría baja','El aire atrapado empuja el agua y k saldría alta','Darcy se aplica a un suelo saturado. Las burbujas ocupan parte de los huecos.'],0],
  [['En una arcilla, ¿por qué se usa la carga variable?','Pasa tan poca agua que no se podría medir su volumen','Pasa tanta agua que no daría tiempo a recogerla','En un tubo fino, un volumen muy pequeño se nota como una bajada grande.'],1],
- [['El agua del ensayo estaba a 10 °C. ¿Cómo será k a 20 °C?','Mayor, porque el agua es menos viscosa','Menor, porque el agua es más densa','Por eso hay que decir siempre a qué temperatura se da k.'],2]]
-function pinta(){mandos();dibujo();datos();textos();plot();if(!raf)cuaderno();if(quizK!==S.fase){quizK=S.fase;LAB.pregunta(QUIZ[quizK][0],QUIZ[quizK][1])}}
+ [['El agua del ensayo estaba a 10 °C. ¿Cómo será k a 20 °C?','Mayor, porque el agua es menos viscosa','Menor, porque el agua es más densa','Por eso hay que decir siempre a qué temperatura se da k.'],2],
+ [['B sale 0,67. ¿Qué haces?','Subir la contrapresión, porque queda aire','Subir la tensión efectiva, porque falta carga','Con aire en los huecos, la presión de célula lo comprime en vez de pasar al agua.'],3],
+ [['¿Por qué Δp tiene que ser menor que la tensión efectiva?','Si no, la membrana se despega y el agua va por el borde','Si no, la membrana aprieta más y el agua no puede pasar','En la entrada, la presión del agua llegaría a igualar la de la célula.'],4],
+ [['En una arcilla, la pared rígida da una k cuatro veces mayor. ¿Por qué?','El agua se cuela entre el suelo y el molde','El agua atraviesa el suelo más deprisa','En un suelo tan poco permeable, una rendija de pocas micras deja pasar más agua que toda la probeta.'],5]]
+function pinta(){mandos();dibujo();datos();textos();plot();if(!raf)cuaderno();let z=S.m==='f'?S.fase+3:S.fase;if(quizK!==z){quizK=z;LAB.pregunta(QUIZ[z][0],QUIZ[z][1])}}
 
 /* Eventos */
 AGU.navegar('permeabilidad')
 $('suelo').innerHTML=Object.entries(A.SUELOS).map(([k,s])=>'<option value="'+k+'">'+s.nombre+'</option>').join('')+'<option value="incognita">Muestra incógnita</option>'
-const empezado=()=>S&&(S.set.c.med.length||S.set.v.res)
+const empezado=()=>S&&(S.set.c.med.length||S.set.v.res||S.set.f.mont)
 $('suelo').onchange=async e=>{let k=e.target.value;if(empezado()&&!await LAB.confirmar('Se borrarán las medidas de esta muestra.','Cambiar de muestra')){e.target.value=S.k;return}nuevo(k)}
 $('nueva').onclick=async()=>{if(!empezado()||await LAB.confirmar('Se borrarán todas las medidas y empezará un ensayo nuevo.','Empezar de nuevo'))nuevo($('suelo').value)}
 $('mode').onclick=e=>{let b=e.target.closest('[data-m]');if(b&&b.dataset.m!==S.m)modo(b.dataset.m)}
 $('modes').onclick=e=>{let b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir)}
-$('acciones').onclick=async e=>{let b=e.target.closest('[data-a]');if(!b||b.disabled)return;let a=b.dataset.a;if(a==='desmontar'&&(S.m==='c'?C().med.length:C().res)&&!await LAB.confirmar('Se borrarán las medidas de '+NOM[S.m].toLowerCase()+'.','Montar otra probeta'))return;HACER[a]()}
-for(let id of ['L','d','dh','t','T'])$(id).oninput=()=>{C()[id]=+$(id).value;pinta()}
+$('acciones').onclick=async e=>{let b=e.target.closest('[data-a]');if(!b||b.disabled)return;let a=b.dataset.a;if(a==='desmontar'&&(S.m==='c'?C().med.length:S.m==='f'?C().pts.length:C().res)&&!await LAB.confirmar('Se borrarán las medidas de '+NOM[S.m].toLowerCase()+'.','Montar otra probeta'))return;HACER[a]()}
+for(let id of ['L','d','dh','t','T','sig','u0','dp'])$(id).oninput=()=>{C()[id]=+$(id).value;pinta()}
 $('sat').onchange=()=>{C().sat=$('sat').value;pinta()}
 $('cuaderno').onclick=e=>{let b=e.target.closest('[data-i]');if(b){let c=C();c.med.splice(+b.dataset.i,1);c.ult=c.med.at(-1);pinta()}}
 /* Ejemplo: el montaje que conviene a ese suelo, bien hecho */
 $('ejemplo').onclick=async()=>{
  if(empezado()&&!await LAB.confirmar('Las medidas actuales se cambiarán por las del ejemplo.','Ver el ejemplo'))return
- parar();S.set={c:vacio('c'),v:vacio('v')};let s=S.s,base={T:15,sat:'contra',ok:true},sirve=(L,d)=>{let q=A.bajar(s,{...base,L},d,r);return !q.rapido&&!q.lento&&!A.pasa(s.k,q.i)&&q}
+ parar();S.set={c:vacio('c'),v:vacio('v'),f:vacio('f')};let s=S.s,base={T:15,sat:'contra',ok:true,fuga:A.rendija(S.s,r)},sirve=(L,d)=>{let q=A.bajar(s,{...base,L},d,r);return !q.rapido&&!q.lento&&!A.pasa(s.k,q.i)&&q}
  let L=A.ALTURAS.find(L=>A.cabe(s,L)),dh=A.CARGAS.filter(h=>!A.pasa(s.k,h*10/L)),med=dh.map(h=>A.TIEMPOS.map(t=>A.recoger(s,{...base,L},h,t,r)).filter(q=>!q.desborda&&!q.pobre).find(q=>q.V>=50)||null).filter(Boolean).slice(s.k>1e-3?0:-4,s.k>1e-3?4:undefined)
  if(med.length>=3&&med[0].t<=21600){S.m='c';S.set.c={...S.set.c,...base,L,med,ult:med.at(-1),dh:med.at(-1).dh,t:med.at(-1).t}}
- else{S.m='v';let b=null;for(let L of A.ALTURAS)for(let d of A.TUBOS){let q=sirve(L,d);if(q&&(!b||q.fin<b.q.fin))b={L,d,q}}if(b)S.set.v={...S.set.v,...base,L:b.L,d:b.d,res:b.q}}
+ else{S.m='v';let b=null;for(let L of A.ALTURAS)for(let d of A.TUBOS){let q=sirve(L,d);if(q&&(!b||q.fin<b.q.fin))b={L,d,q}}if(b)S.set.v={...S.set.v,...base,L:b.L,d:b.d,res:b.q}
+  if(s.fino){S.m='f';let c=S.set.f={...S.set.f,T:15,mont:true,ok:true,u0:400,Bs:[0,200,400].map(u=>({u,B:Math.round(100*A.skempton(s,u))/100}))};for(let g of [50,100,200]){c.sig=g;c.agua=A.expulsa(s,c);let q=A.DP.filter(d=>d<=g/4&&d/9.79*1000/c.L<=40&&!A.pasa(s.k,d/9.79*1000/c.L)).map(d=>A.flexible(s,c,d,r)).filter(q=>!q.rapido).at(-1);if(q){c.dp=q.dp;c.res=q;c.pts.push({sig:g,k:q.k,i:q.i,suelta:false})}}if(!c.pts.length)S.m='v'}}
  S.fase=2;pinta()}
 $('download').onclick=()=>{
  let n=v=>typeof v==='number'?(Number.isInteger(v)?v:Math.abs(v)<.001?v.toExponential(3).replace('.',','):fmt(v,3)):v,f=[['tipo','simulación didáctica, permeabilidad'],['muestra',S.s.nombre],['seccion_cm2',A.A]]
- for(let m of ['c','v']){let c=S.set[m];if(!(m==='c'?c.med.length:c.res))continue
-  f.push([],['montaje',NOM[m]],['altura_mm',c.L],['temperatura_C',c.T],['saturacion_pct',100*A.saturacion(S.s,c.sat)],['k_20C_m_s',k20(m)||'pendiente'],['k_10C_m_s',k20(m,10)||'pendiente'])
-  if(m==='c')f.push(['dh_cm','gradiente','tiempo_s','volumen_cm3','k_m_s'],...c.med.map(q=>[q.dh,q.i,q.t,q.desborda?'rebosa':q.V,q.k||'']));else f.push(['tubo_mm',c.d],['tiempo_s','carga_cm'],...c.res.lect)}
+ for(let m of MS){let c=S.set[m];if(!(m==='c'?c.med.length:m==='f'?c.pts.length:c.res))continue
+  f.push([],['montaje',NOM[m]],['altura_mm',c.L],['temperatura_C',c.T],['saturacion_pct',100*(m==='f'?A.deSr(S.s,c.u0):A.saturacion(S.s,c.sat))],['k_20C_m_s',k20(m)||'pendiente'],['k_10C_m_s',k20(m,10)||'pendiente'])
+  if(m==='c')f.push(['dh_cm','gradiente','tiempo_s','volumen_cm3','k_m_s'],...c.med.map(q=>[q.dh,q.i,q.t,q.desborda?'rebosa':q.V,q.k||'']));else if(m==='f')f.push(['contrapresion_kPa',c.u0],['B',A.skempton(S.s,c.u0)],['tension_efectiva_kPa','gradiente','k_20C_m_s'],...c.pts.map(p=>[p.sig,p.i,A.corregir(p.k,c.T)]),['tiempo_s','entra_cm3','sale_cm3'],...(c.res?.lect||[]));else f.push(['tubo_mm',c.d],['tiempo_s','carga_cm'],...c.res.lect)}
  LAB.descargar('permeabilidad.csv','\ufeff'+f.map(a=>a.map(n).join(';')).join('\r\n'))
 }
 /* Al actualizarse la página publicada se conserva el ensayo en curso */
-function empezar(d){if(d?.S?.s){S=d.S;$('suelo').value=S.k;quizK='';pinta()}else nuevo('arena')}
+function empezar(d){if(d?.S?.s){S=d.S;$('suelo').value=S.k;quizK='';pinta()}else{nuevo('arena');let h={'#variable':['limo','v'],'#flexible':['arcilla','f']}[location.hash];if(h){$('suelo').value=h[0];nuevo(h[0]);modo(h[1])}}}
 $('suelo').value='arena'
 window.claude?.hot?.snapshot?.(()=>({S}))
 if(window.claude?.hot?.ready)window.claude.hot.ready(empezar);else empezar(window.claude?.hot?.data)

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agua en el suelo: ensayos de permeabilidad</title>
-<meta name="description" content="Laboratorio virtual de suelos: simulador del ensayo de permeabilidad con carga constante y con carga variable, ley de Darcy, saturación, gradiente y corrección por temperatura.">
+<meta name="description" content="Laboratorio virtual de suelos: simulador del ensayo de permeabilidad con carga constante, con carga variable y con pared flexible, ley de Darcy, saturación, gradiente y corrección por temperatura.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/lab.css?v=1">
 <link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
@@ -24,7 +24,7 @@
 #casos b{font-weight:600;display:block}#casos span{color:var(--gris)}#casos a{font-weight:600}
 #comparar{margin:14px 0 26px}#comparar table{font-size:15.5px}
 #comparar td,#comparar th{white-space:normal;text-align:left;vertical-align:top;padding:11px 20px 11px 0}
-#comparar th{background:#fff;font:600 18px var(--titular)}#comparar td:first-child{font-weight:600;width:14%}#comparar td{width:43%}
+#comparar th{background:#fff;font:600 18px var(--titular)}#comparar td:first-child{font-weight:600;width:14%}#comparar td{width:28%}
 @media(max-width:860px){
   .portada{grid-template-columns:minmax(0,1fr)}.ensayo{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 14px 20px}.ensayo>div{grid-column:1/-1}
   #casos li{grid-template-columns:minmax(0,1fr)}
@@ -39,39 +39,46 @@
 <div id="ensayos"><div class="wrap"><article class="ensayo">
 <div><h2>Permeabilidad</h2><p>El agua atraviesa una probeta saturada. Si el suelo es permeable, se recoge y se mide cuánta pasa. Si no lo es, se mira cómo baja el nivel en un tubo fino.</p><p class="obt"><b>Obtienes</b>El coeficiente de permeabilidad k, corregido a 20 °C, y si se cumple la ley de Darcy</p><a class="boton" href="permeabilidad.html">Abrir permeabilidad</a></div>
 <figure><svg id="cell-c" viewBox="0 0 300 268" role="img" aria-label="Permeámetro de carga constante con una probeta de arena"></svg><figcaption><b>Carga constante</b>Para gravas y arenas</figcaption></figure>
-<figure><svg id="cell-v" viewBox="0 0 300 268" role="img" aria-label="Permeámetro de carga variable con una probeta de arcilla"></svg><figcaption><b>Carga variable</b>Para limos y arcillas</figcaption></figure>
+<figure><svg id="cell-v" viewBox="0 0 300 268" role="img" aria-label="Permeámetro de carga variable con una probeta de arcilla"></svg><figcaption><b>Carga variable</b>Para limos</figcaption></figure>
+</article><article class="ensayo">
+<div><h2>Pared flexible</h2><p>En una arcilla pasa tan poca agua que una rendija de pocas micras entre el suelo y el molde falsea el resultado. La membrana la cierra con la presión de la célula.</p><p class="obt"><b>Obtienes</b>k de una arcilla saturada, y cómo baja al aumentar la tensión efectiva</p><a class="boton" href="permeabilidad.html#flexible">Abrir pared flexible</a></div>
+<figure><svg id="cell-r" viewBox="0 0 300 268" role="img" aria-label="Arcilla en un molde rígido, con agua que se cuela por el borde"></svg><figcaption><b>Pared rígida</b>El agua, en azul, se cuela por el borde</figcaption></figure>
+<figure><svg id="cell-f" viewBox="0 0 300 268" role="img" aria-label="Arcilla envuelta en una membrana dentro de una célula a presión"></svg><figcaption><b>Pared flexible</b>La membrana, en rojo, cierra el paso</figcaption></figure>
 </article></div></div>
 <div class="wrap">
 <div class="bloque"><h2>Cuándo lo necesitas</h2><ul id="casos"></ul></div>
-<div class="bloque"><h2>En qué se diferencian los dos montajes</h2><div id="comparar"></div></div>
+<div class="bloque"><h2>En qué se diferencian los montajes</h2><div id="comparar"></div></div>
 <p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
 </div>
-<script src="../assets/lab.js?v=1"></script><script src="assets/agua.js?v=1"></script><script src="assets/permeabilidad.js?v=1"></script>
+<script src="../assets/lab.js?v=1"></script><script src="assets/agua.js?v=2"></script><script src="assets/permeabilidad.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const P = 'permeabilidad.html';
 const CASOS = [
   ['Necesito el caudal que entrará en una excavación bajo el nivel freático', 'k de la arena o la grava, para la ley de Darcy y la red de flujo', P, 'Carga constante'],
-  ['Quiero saber si una capa de arcilla sirve para impermeabilizar', 'k de una arcilla compactada', P, 'Carga variable'],
+  ['Quiero saber si una capa de arcilla sirve para impermeabilizar', 'k de una arcilla compactada y saturada', P + '#flexible', 'Pared flexible'],
+  ['Necesito k a la profundidad a la que está la arcilla', 'k con la tensión efectiva del terreno', P + '#flexible', 'Pared flexible'],
   ['Tengo que elegir el material de un filtro o de un dren', 'k del material y curva granulométrica', P, 'Carga constante'],
   ['Solo conozco la granulometría de una arena limpia', 'Estimación con D<sub>10</sub> y la fórmula de Hazen', '../identificacion/granulometria.html', 'Granulometría'],
   ['Quiero saber cuánto tarda en asentar una arcilla', 'Coeficiente de consolidación, del que también sale k', '../deformabilidad/edometrico.html', 'Edométrico']
 ];
-const CAB = ['Carga constante', 'Carga variable'];
+const CAB = ['Carga constante', 'Carga variable', 'Pared flexible'];
 const TABLA = [
-  ['Suelos', 'Gravas y arenas', 'Limos y arcillas'],
-  ['Qué se mantiene', 'La diferencia de niveles', 'Nada: el nivel baja solo'],
-  ['Qué se mide', 'El volumen que pasa en un tiempo', 'El nivel del tubo cada cierto tiempo'],
-  ['Fórmula', 'k = V · L / (Δh · A · t)', 'k = a · L / (A · t) · ln (h₁ / h₂)'],
-  ['Cuánto tarda', 'Segundos o minutos', 'De minutos a días'],
-  ['Dónde es fácil fallar', 'Al dejar aire en la probeta o usar un gradiente que rompe el régimen laminar', 'Al no saturar con contrapresión o elegir un tubo demasiado ancho']
+  ['Suelos', 'Gravas y arenas', 'Limos', 'Arcillas'],
+  ['Qué se mantiene', 'La diferencia de niveles', 'Nada: el nivel baja solo', 'La diferencia de presión'],
+  ['Qué se mide', 'El volumen que pasa en un tiempo', 'El nivel del tubo cada cierto tiempo', 'El agua que entra y la que sale'],
+  ['Fórmula', 'k = V · L / (Δh · A · t)', 'k = a · L / (A · t) · ln (h₁ / h₂)', 'k = Q · L / (Δh · A)'],
+  ['Cuánto tarda', 'Segundos o minutos', 'De minutos a días', 'Días, más la saturación y la consolidación'],
+  ['Dónde es fácil fallar', 'Al dejar aire en la probeta o usar un gradiente que rompe el régimen laminar', 'Al elegir un tubo demasiado ancho o usarla en una arcilla, donde el agua se cuela por el borde', 'Al medir con B bajo, o con una diferencia de presión mayor que la tensión efectiva']
 ];
 $('casos').innerHTML = CASOS.map(([t, n, h, a]) => '<li><div><b>' + t + '</b><span>' + n + '</span></div><a href="' + h + '">' + a + '</a></li>').join('');
 $('comparar').innerHTML = '<table><thead><tr><th></th>' + CAB.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' + TABLA.map(([t, ...v]) => '<tr><td>' + t + '</td>' + v.map((x, i) => '<td data-l="' + CAB[i] + '">' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
 function dibujar(s) {
   $('cell-c').innerHTML = AGU.constante({L: 120, dh: 9, vaso: .8 * s, t: s < 1 ? s * 14 % 1 : null, marca: LAB.fmt(800 * s, 0) + ' cm³', texto: LAB.fmt(6 * s, 1) + ' min'});
   $('cell-v').innerHTML = AGU.variable({L: 60, d: 10, h: 100 * .4 ** s, texto: LAB.fmt(48 * s, 0) + ' horas'});
+  $('cell-r').innerHTML = AGU.variable({L: 60, d: 4, h: 100 * .4 ** s, fuga: true, texto: 'Arcilla en molde rígido'});
+  $('cell-f').innerHTML = AGU.flexible({L: 60, celula: 'Célula: 450 kPa', abajo: '410 kPa', arriba: '400 kPa', entra: 4.2 * s, sale: 4 * s, tope: 5, aprieta: .5, texto: 'Arcilla con membrana'});
 }
 let raf = 0;
 function animar() {

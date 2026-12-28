@@ -6,13 +6,13 @@ Aplicación web con catorce simuladores de ensayos de Mecánica de Suelos: <http
 |---|---|---|
 | [`identificacion/`](identificacion/) | Granulometría por tamizado y sedimentación, con clasificación SUCS y AASHTO, y límites de Atterberg | UNE-EN ISO 17892-4 y 17892-12 |
 | [`compactacion/`](compactacion/) | Proctor normal y modificado, con grado de compactación en obra, e índice CBR | UNE 103500, UNE 103501 y UNE 103502 |
-| [`agua/`](agua/) | Permeabilidad con carga constante y con carga variable | UNE-EN ISO 17892-11 |
+| [`agua/`](agua/) | Permeabilidad con carga constante, con carga variable y con pared flexible | UNE-EN ISO 17892-11 |
 | [`resistencia/`](resistencia/) | Compresión simple, compresión confinada, triaxial UU, CU y CD, y corte directo | UNE-EN ISO 17892-7, 17892-8, 17892-9 y 17892-10 |
 | [`deformabilidad/`](deformabilidad/) | Edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe | UNE-EN ISO 17892-5, UNE 103601, UNE 103602, NLT 254 y UNE 103406, UNE 103600 |
 
 Es independiente: HTML, CSS y JavaScript sin dependencias ni compilación, y sin archivos de fuera de esta carpeta. Se puede copiar entera a otro servidor, o abrir `index.html` sin conexión.
 
-Enlaces directos a cada modalidad del triaxial: `resistencia/triaxial.html#uu`, `#cu` y `#cd`.
+Enlaces directos a cada modalidad del triaxial: `resistencia/triaxial.html#uu`, `#cu` y `#cd`. A la pared flexible en permeabilidad: `agua/permeabilidad.html#flexible`.
 
 ## Estructura
 
