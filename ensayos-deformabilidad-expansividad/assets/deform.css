@@ -7,7 +7,6 @@ button,select,.boton,input,textarea{border-color:var(--borde)}
 sub{line-height:0;font-size:.72em;vertical-align:-.22em}
 .lab .fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px}
 .lab .cinta{margin:0}
-#labnav .otro{padding-left:22px;border-left:1px solid var(--petroleo-2)}
 
 /* Mandos: siempre visibles, para ver a la vez el equipo y la gráfica */
 #controls{position:sticky;top:0;z-index:5;background:var(--papel);padding:4px 0 8px;border-bottom:1px solid var(--linea)}
@@ -27,6 +26,9 @@ main{border-top:0;grid-template-columns:290px minmax(0,1fr);margin-top:18px}
 .vistas button.on:hover{background:var(--petroleo-2)}
 .escalones{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:14.5px;color:var(--gris);margin:0 0 10px}
 .escalones span{margin-right:4px}.escalones span+button~span{margin-left:8px}
+/* Dos probetas en paralelo */
+.pareja button{color:var(--c);border-color:var(--c)}.pareja button.on,.pareja button.on:hover{background:var(--c);border-color:var(--c);color:#fff}
+#legend i{display:inline-block;width:22px;border-top:3px solid;margin-right:6px;vertical-align:middle}
 .escalones button{min-width:46px;font-variant-numeric:tabular-nums;color:var(--c);border-color:var(--linea)}
 .escalones .hecho{border-color:var(--c)}
 .escalones button:hover{border-color:var(--c);color:var(--c)}
@@ -49,7 +51,7 @@ main{border-top:0;grid-template-columns:290px minmax(0,1fr);margin-top:18px}
 #interpret th{background:none}#interpret .scroll{max-height:none}
 summary{padding:4px 0}
 @media(max-width:1100px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#meters{grid-template-columns:repeat(3,minmax(0,1fr))}#meters article:nth-child(n){border-radius:0}}
-@media(max-width:860px){main{margin-top:10px}#form{order:2}#labnav .otro{padding-left:0;border-left:0}}
+@media(max-width:860px){main{margin-top:10px}#form{order:2}}
 @media(max-width:600px){
   .bench{grid-template-columns:minmax(0,1fr)}.bench #cell{max-height:185px}
   #cell text{font-size:15px}.plot text{font-size:20px}

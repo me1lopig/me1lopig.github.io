@@ -4,27 +4,29 @@ Simuladores docentes de laboratorio de suelos, con el mismo estilo que el [labor
 
 | Página | Ensayo |
 |---|---|
-| `index.html` | Abre el edométrico. Será el portal cuando haya más ensayos |
+| `index.html` | Portal: compara los ensayos y ayuda a elegir |
 | `edometrico.html` | Edométrico de carga incremental, UNE-EN ISO 17892-5: curva edométrica, σ′p, Cc, Cs, Em, cv y k |
+| `hinchamiento-libre.html` | Hinchamiento libre en edómetro, UNE 103601: dos probetas, curva con el tiempo, grado de expansividad y límites del PG-3 |
 
 ## Estructura
 
 ```text
 ensayos-deformabilidad-expansividad/
-├── index.html, edometrico.html
-├── tests/              # Pruebas del motor
+├── index.html, edometrico.html, hinchamiento-libre.html
+├── tests/              # Pruebas de los motores
 └── assets/
     ├── deform.css      # Solo lo propio. La base es ../laboratorio-resistencia/assets/lab.css
-    ├── deform.js       # Navegación, ejes y dibujo de la célula
-    └── edometro.js     # Motor de cálculo, sin interfaz
+    ├── deform.js       # Catálogo de ensayos, navegación, ejes y dibujo de la célula
+    ├── edometro.js     # Motor del edométrico, sin interfaz
+    └── hinchamiento.js # Motor del hinchamiento libre, sin interfaz
 ```
 
 Sin dependencias ni compilación. Necesita la carpeta `laboratorio-resistencia/` al lado, de la que usa estilos, tipografías y utilidades.
 
-Pruebas: `node --test ensayos-deformabilidad-expansividad/tests/edometro.test.cjs`
+Pruebas: `node --test ensayos-deformabilidad-expansividad/tests/*.test.cjs`
 
 Al cambiar un archivo de `assets/`, sube su `?v=` en las páginas HTML.
 
 ## Alcance
 
-Material didáctico con modelos idealizados. No sustituye un ensayo real ni sirve para dimensionar. De la norma solo se ha consultado la parte pública: equipo, dimensiones y definiciones.
+Material didáctico con modelos idealizados. No sustituye un ensayo real ni sirve para dimensionar. De la UNE-EN ISO 17892-5 solo se ha consultado la parte pública, y de la UNE 103601, la definición y las condiciones que recogen otras fuentes.
