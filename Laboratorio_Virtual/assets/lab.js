@@ -44,7 +44,7 @@ function navegar(actual) {
   nav.setAttribute('aria-label', 'Ensayos');
   nav.innerHTML = '<a class="casa" href="index.html"' + (actual ? '' : ' aria-current="page"') + '><svg viewBox="0 0 15 24" aria-hidden="true"><path d="M0 1.5h15M0 22.5h15" stroke="#a9b8be" stroke-width="3"/><rect x="2.5" y="4" width="10" height="16" fill="#d79a63"/></svg>Laboratorio de resistencia</a>' +
     ENSAYOS.map(e => '<a href="' + e.href + '"' + (e.id === actual ? ' aria-current="page"' : '') + '>' + e.menu + '</a>').join('') +
-    '<a class="otro" href="../laboratorio-virtual/">Laboratorio Virtual</a>';
+    '<a class="otro" href="../">Laboratorio Virtual</a>';
 }
 
 /* Descarga de archivos, dentro y fuera del visor de artefactos */

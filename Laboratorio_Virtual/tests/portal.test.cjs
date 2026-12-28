@@ -1,8 +1,8 @@
-// node --test laboratorio-virtual/tests/portal.test.cjs
+// node --test Laboratorio_Virtual/tests/portal.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const AQUI = path.join(__dirname, '..'), lee = f => fs.readFileSync(path.join(AQUI, f), 'utf8');
 const ctx = {addEventListener() {}, document: {}}; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['../laboratorio-resistencia/assets/lab.js', '../ensayos-deformabilidad-expansividad/assets/deform.js', 'assets/portal.js']) vm.runInContext(lee(f), ctx);
+for (const f of ['assets/lab.js', 'deformabilidad/assets/deform.js', 'assets/portal.js']) vm.runInContext(lee(f), ctx);
 const {PORTAL} = ctx, cat = id => PORTAL.GRUPOS.find(g => g.id === id).catalogo();
 
 test('todos los ensayos de los catálogos tienen su página', () => {
@@ -16,5 +16,5 @@ test('la tabla solo enlaza ensayos y temas que existen', () => {
   for (const [, , ens, tema] of PORTAL.PARAMETROS) { assert.ok(PORTAL.TEMAS[tema]); assert.ok(fs.existsSync(path.join(AQUI, '../MS/tema' + tema + '.html'))); for (const [g, id] of ens) assert.ok(cat(g).some(e => e.id === id), id); }
 });
 test('los apuntes de cada tema enlazan ese ensayo', () => {
-  for (const [, , ens, tema] of PORTAL.PARAMETROS) for (const [g, id] of ens) assert.ok(lee('../MS/tema' + tema + '.html').includes(cat(g).find(e => e.id === id).href), id + ' en el tema ' + tema);
+  for (const [, , ens, tema] of PORTAL.PARAMETROS) for (const [g, id] of ens) assert.ok(lee('../MS/tema' + tema + '.html').includes('Laboratorio_Virtual/' + PORTAL.RAIZ[g] + cat(g).find(e => e.id === id).href), id + ' en el tema ' + tema);
 });

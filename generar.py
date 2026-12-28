@@ -441,8 +441,9 @@ def generar_404(datos: dict) -> str:
 # ---------------------------------------------------------------------------
 
 def paginas(raiz: Path = RAIZ) -> list[Path]:
-    """Todas las index.html publicables (la portada primero)."""
-    ps = [p for p in raiz.rglob("index.html") if not any(part.startswith(".") for part in p.relative_to(raiz).parts)]
+    """Todas las index.html publicables (la portada primero), sin las que solo redirigen."""
+    ps = [p for p in raiz.rglob("index.html") if not any(part.startswith(".") for part in p.relative_to(raiz).parts)
+          and 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")[:1500]]
     return sorted(ps, key=lambda p: (p.parent != raiz, str(p.relative_to(raiz))))
 
 

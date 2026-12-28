@@ -52,7 +52,7 @@ Se carga por **escalones**, y en cada uno se suele duplicar la presión anterior
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
-Haz tu propio [ensayo edométrico](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/edometrico.html): elige el suelo y los escalones, observa cómo se disipa la presión de poros y construye la curva edométrica, con $C_c$, $C_s$ y $\sigma_p'$.
+Haz tu propio [ensayo edométrico](https://me1lopig.github.io/Laboratorio_Virtual/deformabilidad/edometrico.html): elige el suelo y los escalones, observa cómo se disipa la presión de poros y construye la curva edométrica, con $C_c$, $C_s$ y $\sigma_p'$.
 :::
 
 Como los sólidos no cambian de volumen y no hay deformación lateral, la deformación vertical es:
@@ -116,7 +116,7 @@ Sirven para tantear y para detectar ensayos dudosos. Su validez es local:
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
-Una arcilla expansiva hace lo contrario: al mojarse **sube**, y empuja la cimentación si esta pesa poco. Con la misma célula edométrica se mide su [presión de hinchamiento](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/presion-hinchamiento.html) (UNE 103602), que es la carga necesaria para que no se mueva. Haz el ensayo y lee en la curva cuánto subiría bajo la presión de tu cimentación.
+Una arcilla expansiva hace lo contrario: al mojarse **sube**, y empuja la cimentación si esta pesa poco. Con la misma célula edométrica se mide su [presión de hinchamiento](https://me1lopig.github.io/Laboratorio_Virtual/deformabilidad/presion-hinchamiento.html) (UNE 103602), que es la carga necesaria para que no se mueva. Haz el ensayo y lee en la curva cuánto subiría bajo la presión de tu cimentación.
 :::
 
 ## 5.3 Cuánto asienta: cálculo del asiento
@@ -359,7 +359,7 @@ En el edómetro, $H_d$ es la **mitad** de la altura de la muestra, porque drena 
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
-En el simulador del [ensayo edométrico](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/edometrico.html) puedes ver las construcciones de Taylor y de Casagrande en cada escalón y comparar los dos valores de $c_v$.
+En el simulador del [ensayo edométrico](https://me1lopig.github.io/Laboratorio_Virtual/deformabilidad/edometrico.html) puedes ver las construcciones de Taylor y de Casagrande en cada escalón y comparar los dos valores de $c_v$.
 :::
 
 La estimación del **tiempo** es mucho menos fiable que la del asiento. Una capa fina de arena que no se detectó en el sondeo reduce $H_d$ y puede acortar el plazo varias veces.

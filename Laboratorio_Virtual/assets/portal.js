@@ -1,8 +1,8 @@
 /* Laboratorio Virtual · contenido del portal. Los ensayos salen de los catálogos de cada laboratorio
-   (ENSAYOS en lab.js y en deform.js): al añadir uno allí, aparece aquí sin tocar nada más. */
+   (ENSAYOS en assets/lab.js y en deformabilidad/assets/deform.js): al añadir uno allí, aparece aquí sin tocar nada más. */
 (() => {
 'use strict';
-const RAIZ = {resistencia: '../laboratorio-resistencia/', deformabilidad: '../ensayos-deformabilidad-expansividad/'};
+const RAIZ = {resistencia: 'resistencia/', deformabilidad: 'deformabilidad/'};
 const GRUPOS = [
   {id: 'resistencia', nombre: 'Resistencia', pregunta: '¿Cuánta carga aguanta el suelo antes de romper?', abrir: 'Comparar los ensayos de resistencia', catalogo: () => LAB.ENSAYOS},
   {id: 'deformabilidad', nombre: 'Deformabilidad y expansividad', pregunta: '¿Cuánto asienta, se hunde o se hincha?', abrir: 'Comparar los ensayos de deformabilidad', catalogo: () => DEF.ENSAYOS}

@@ -1,4 +1,4 @@
-/* Ensayos de deformabilidad y expansividad. Se carga después de ../laboratorio-resistencia/assets/lab.css,
+/* Ensayos de deformabilidad y expansividad. Se carga después de ../assets/lab.css,
    que define colores, tipografía y componentes. Aquí solo va lo propio.
    Un color, un significado: verde = acción, petróleo = vista elegida, ocre = carga, azul = descarga y agua. */
 :root{--carga:var(--libre);--descarga:var(--celda);--borde:#768c93}

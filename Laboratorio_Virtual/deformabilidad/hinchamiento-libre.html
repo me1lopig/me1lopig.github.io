@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hinchamiento libre en edómetro · Deformabilidad y expansividad</title>
+<meta name="description" content="Simulador didáctico del ensayo de hinchamiento libre de un suelo en edómetro, UNE 103601: dos probetas inundadas con 10 kPa, curva de hinchamiento con el tiempo, grado de expansividad y límites del PG-3.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="assets/deform.css?v=1">
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav><div class="fila"><div><h1>Hinchamiento libre</h1><p>Ensayo en edómetro con 10 kPa e inundación, según la UNE 103601</p></div><div class="cinta"><div id="mode" role="group" aria-label="Tipo de suelo"></div></div></div></div></header>
+<div class="wrap">
+<div id="controls"><div id="modes" class="fases"></div>
+<div class="mando"><button class="on" id="play">Iniciar</button><button id="advance">Siguiente</button><button id="restart">Inicio</button>
+<select id="speed" aria-label="Ritmo de reproducción"><option value=".5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option><option value="4">× 4</option></select>
+<div class="avance"><div id="line"><span id="status"></span><span id="counter"></span></div><input id="range" type="range" min="0" value="0" aria-label="Avance del ensayo"></div></div></div>
+<div id="warn" role="alert"></div>
+<main><div id="form">
+<section><h2>Probetas</h2>
+<p class="sub">Cambia cualquier valor de esta columna. Las gráficas y los resultados se actualizan al momento.</p>
+<div class="two"><label>Diámetro D (mm)<input id="D" type="number" min="35" max="150" step="any"></label><label>Altura H₀ (mm)<input id="H" type="number" min="12" max="40" step="any"></label></div>
+<p class="sub">Humedad inicial w₀ (%)</p>
+<div class="two"><label>Probeta 1<input id="w1" type="number" min="2" max="80" step="any" aria-label="Humedad inicial de la probeta 1"></label><label>Probeta 2<input id="w2" type="number" min="2" max="80" step="any" aria-label="Humedad inicial de la probeta 2"></label></div>
+<p class="sub">Densidad seca inicial ρ<sub>d</sub> (Mg/m³)</p>
+<div class="two"><label>Probeta 1<input id="d1" type="number" min="0.9" max="2.2" step="any" aria-label="Densidad seca de la probeta 1"></label><label>Probeta 2<input id="d2" type="number" min="0.9" max="2.2" step="any" aria-label="Densidad seca de la probeta 2"></label></div>
+<div id="fisico" class="nota derivado"></div>
+<label>Tipo de muestra<select id="tipo"><option>Inalterada</option><option>Remoldeada, Próctor normal</option></select></label></section>
+<section><h2>Suelo</h2>
+<p class="sub" id="suelo"></p>
+<label>Límite líquido LL (%)<input id="LL" type="number" min="20" max="120" step="any"></label>
+<label>Densidad de partículas (Mg/m³)<input id="rhos" type="number" min="2.4" max="3" step="any"></label>
+<label>Coeficiente de hinchamiento (m²/año)<input id="c" type="number" min="0.01" max="5" step="any"></label>
+<p class="sub">El límite líquido, la humedad y la densidad fijan cuánto hincha. El coeficiente, a qué velocidad entra el agua.</p>
+</section></div>
+<div id="experiment"><section>
+<div class="escalones pareja"><span>Ver la célula de la</span><div id="cual" role="group" aria-label="Probeta" class="vistas"></div></div>
+<div class="bench"><div><svg id="cell" viewBox="0 0 300 262" role="img" aria-label="Sección de la célula edométrica con la probeta"></svg><p id="sampleText"></p></div>
+<div><div id="graphTabs" class="vistas" role="group" aria-label="Gráfica"></div><svg id="plot" class="plot" viewBox="0 0 600 322" role="img" aria-label="Gráfica de resultados"></svg><div id="legend"></div><p id="guide"></p></div></div>
+<div id="meters"></div><div id="lesson" class="nota" aria-live="polite"></div><div id="math" class="calculo"></div></section>
+<section id="results"><h2>Resultados</h2><div id="interpret"></div><button id="jump">Ir al final</button><button id="download">Lecturas CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section id="quiz"><h2>Comprueba lo aprendido</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+<details id="records"><summary>Lecturas del comparador</summary><p class="sub">Tiempos en progresión creciente y después una lectura diaria. Son datos simulados.</p><div id="log" class="scroll"></div></details>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p><b>Cuánto hincha.</b> Se usan las dos correlaciones de Vijayvergiya y Ghazzaly (1973), basadas en 270 ensayos: log S = (0,44·LL − w₀ + 5,5)/12 y log S = (γ<sub>d</sub> + 0,65·LL − 130,5)/19,5, con S y w₀ en % y γ<sub>d</sub> en lb/ft³. Dan el hinchamiento con 0,1 ton/ft², unos 10 kPa. El simulador toma su media geométrica para que cuenten a la vez la humedad y la densidad. Las dos pueden dar valores muy distintos, y algunas fuentes citan la primera con 0,40·LL en lugar de 0,44·LL: sirven para ver tendencias, no para sustituir el ensayo.</p>
+<p><b>A qué velocidad.</b> El 88 % del hinchamiento sigue la entrada de agua por las dos caras, con la misma ecuación que la consolidación. El 12 % restante es una fase secundaria, más lenta. Ese reparto es una elección didáctica.</p>
+<p><b>Cuándo se para.</b> La simulación termina en la primera lectura diaria en la que ninguna probeta ha subido más de 0,02 mm. Es un criterio de esta página, no de la norma.</p>
+<p><b>Hipérbola.</b> El ajuste t/ε = a + b·t es un método habitual, propuesto por Dakshanamurthy (1978), para estimar el hinchamiento final sin esperar al final. No forma parte de la norma.</p>
+<p>La humedad durante el ensayo es un cálculo: en el laboratorio solo se mide al principio y al desmontar. No se simulan la fricción con el anillo ni el efecto de las sales. La fuerza con la que empuja el suelo se mide en otro ensayo, el de <a href="presion-hinchamiento.html">presión de hinchamiento</a>.</p></details>
+<details><summary>Referencias y alcance</summary>
+<p><a href="https://www.une.org/encuentra-tu-norma/comites-tecnicos-de-normalizacion/comite?n=3&amp;c=CTN+103" target="_blank" rel="noopener">UNE 103601:1996, ensayo del hinchamiento libre de un suelo en edómetro</a>. Sigue vigente. No se ha consultado su texto completo. La definición y la presión de 10 kPa se toman de la <a href="https://labic.ugr.es/laboratorio/ensayos/suelos" target="_blank" rel="noopener">ficha de la Universidad de Granada</a>, y la media de dos determinaciones, del <a href="https://www.ietcc.csic.es/wp-content/uploads/2024/12/INF_MATERIALES_EILA21.pdf" target="_blank" rel="noopener">ejercicio interlaboratorio EILA 2021</a>.</p>
+<p>Límites del <a href="https://documentacion.generadordeprecios.info/documentaciontecnica/cype/pg3.pdf" target="_blank" rel="noopener">PG-3, artículo 330</a>. Grados de expansividad <a href="https://geosuport.com/ensayos-laboratorio-suelos-expansivos/" target="_blank" rel="noopener">adaptados de González de Vallejo, <i>Ingeniería Geológica</i></a>. Correlaciones recogidas en la <a href="https://sites.utexas.edu/zornberg/files/2022/04/Plaisted_2009.pdf" target="_blank" rel="noopener">tesis de Plaisted (2009)</a> y en <a href="https://onlinepubs.trb.org/Onlinepubs/trr/1985/1032/1032-001.pdf" target="_blank" rel="noopener">Transportation Research Record 1032</a>.</p></details>
+<p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
+<script src="../assets/lab.js?v=1"></script><script src="assets/deform.js?v=1"></script><script src="assets/hinchamiento.js?v=1"></script>
+<script>
+const $=id=>document.getElementById(id),{fmt}=LAB,{ejes,celula,menos,botones,tabla,reloj}=DEF,{SUELOS,DIA,PRESION,hiperbola,ensayo}=HIN
+const claves=Object.keys(SUELOS),graphs=['Hinchamiento – t','Hinchamiento – log t','Hipérbola','Clasificación'],phases=['Preparación','Montaje','Carga de 10 kPa','Inundación','Hinchamiento','Resultados']
+const PRE=40,N=140,COL=['var(--p1)','var(--p3)'] // pasos de animación: 40 previos y 140 de hinchamiento
+let mode=1,chart=0,activa=0,t=0,raf=0,corriendo=false,R,starts=[0,10,20,30,PRE,PRE+N],fin=PRE+N,valid=false,prev=-1
+
+/* Datos */
+function falla(id,txt){$(id).setAttribute('aria-invalid',true);throw Error(txt)}
+function value(id){let a=$(id),mal=!a.value||!a.validity.valid;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+(a.ariaLabel||a.closest('label').textContent.trim())+' · intervalo '+a.min.replace('.',',')+' a '+a.max.replace('.',',')+'.');return +a.value}
+function compute(){ // al editar un dato se conserva el punto del ensayo que se está viendo
+ stop();valid=false;prev=-1;$('warn').textContent='';$('suelo').textContent=SUELOS[claves[mode]].nombre
+ try{
+  let q={};for(let k of ['D','H','LL','rhos','c'])q[k]=value(k)
+  q.probetas=[[value('w1'),value('d1')],[value('w2'),value('d2')]]
+  if(q.D/q.H<2.5)falla('H','La relación D/H₀ debe ser 2,5 como mínimo, como en el edométrico. Ahora es '+fmt(q.D/q.H)+'.')
+  q.probetas.forEach(([w,d],j)=>{let i=HIN.inicial(d,w,q.rhos);if(i.e<.15)falla('d'+(j+1),'La densidad seca de la probeta '+(j+1)+' es demasiado alta para esa densidad de partículas.');if(i.Sr>1.005)falla('w'+(j+1),'La probeta '+(j+1)+' tendría una saturación del '+fmt(i.Sr*100,0)+' %. Baja la humedad o la densidad seca.')})
+  R=ensayo(q)
+  if(R.HL>40)falla('LL','Con esos datos el hinchamiento saldría del '+fmt(R.HL,0)+' %, fuera del intervalo razonable de las correlaciones. Sube la humedad o baja el límite líquido.')
+  $('fisico').innerHTML='<strong>S<sub>r</sub> = '+R.probetas.map(p=>fmt(p.Sr*100,0)).join(' y ')+' %</strong>Saturación inicial. Índice de huecos '+R.probetas.map(p=>fmt(p.e)).join(' y ')
+  valid=true
+ }catch(e){$('warn').textContent=e.message}
+ document.body.classList.toggle('sin-datos',!valid)
+ for(let id of ['experiment','modes'])$(id).inert=!valid
+ for(let id of ['play','advance','range','restart'])$(id).disabled=!valid
+ $('range').max=fin
+ if(valid){stop();draw()}
+}
+
+/* Estado */
+function phaseIndex(j){return starts.filter(a=>j>=a).length-1}
+function minutos(){return t<=PRE?0:R.fin*((t-PRE)/N)**3} // el reloj avanza despacio al principio, donde más cambia la curva
+
+/* Dibujo */
+function draw(){
+ if(!valid)return
+ let k=phaseIndex(t),m=minutos(),x=R.probetas[activa],dh=x.dh(m),h=R.q.H+dh,av=HIN.avance(R.q,m),agua=t<30?0:Math.min(1,(t-30)/9)
+ $('range').value=t
+ if(prev!==k){
+  prev=k;botones('modes',phases,k,'jumpPhase');LAB.centrar('modes')
+  LAB.pregunta([['¿Cuántas determinaciones se hacen?','Dos, y se da la media','Una sola','Las arcillas son heterogéneas. Dos valores muy distintos avisan de que algo ha ido mal.'],['¿Por qué se usa el mismo anillo que en el edométrico?','Para que solo pueda hinchar en vertical','Para medir la presión lateral','Con la deformación lateral impedida, todo el hinchamiento se mide en altura.'],['¿Por qué no se ensaya sin ninguna carga?','Una carga pequeña asegura el contacto y fija una referencia común','Porque sin carga el suelo no hincha','«Libre» no significa sin carga: son 10 kPa en todos los laboratorios.'],['¿Qué pasa si el suelo ya está casi saturado antes de inundar?','Hincha menos','Hincha más','Cuanta menos agua le falta, menos absorbe. Un suelo seco es el caso más desfavorable.'],['¿Por qué hincha rápido al principio y después cada vez más despacio?','El agua tarda en llegar al centro de la probeta','La carga va aumentando','La carga es constante. El agua entra por las dos caras y avanza hacia el centro.'],['Un suelo con hinchamiento libre del 4 %, ¿es tolerable según el PG-3?','No, es marginal','Sí','El límite del suelo tolerable es el 3 %. Entre el 3 % y el 5 % es marginal.']][k],k,stop)
+  $('lesson').innerHTML='<strong>'+phases[k]+'</strong>'+['Prepara dos probetas iguales dentro de sus anillos y mide humedad y densidad. Para conocer el terreno se usan muestras inalteradas. Para un terraplén, remoldeadas con el Próctor normal.','Coloca cada probeta entre dos piedras porosas en la célula. Queda sitio en el anillo para que pueda subir.','Aplica una presión vertical de 10 kPa, espera a que asiente el conjunto y pon a cero el comparador.','Llena la célula de agua. Desde este momento la probeta puede absorberla por las dos caras.','El agua entra, las láminas de arcilla se separan y la probeta sube. Se anotan lecturas hasta que se estabiliza.','El hinchamiento libre es la subida dividida entre la altura inicial, en %. Al desmontar se mide la humedad final.'][k]
+ }
+ $('status').textContent=k===5?'Ensayo terminado':phases[k];$('counter').textContent=k<4?'':m>=DIA?fmt(m/DIA,Math.abs(m/DIA%1)<.02?0:1)+(m/DIA<1.02?' día':' días'):reloj(m)
+ $('advance').disabled=t>=fin
+ botones('cual',['Probeta 1','Probeta 2'],activa,'elegir',j=>'style="--c:'+COL[j]+'"')
+ let S=Math.max(...R.probetas.map(p=>p.S))
+ $('cell').innerHTML=celula({D:R.q.D,H:R.q.H,h,fase:k===0?0:k<3?1:2,sigma:k>1?PRESION:0,u:k>3?1-HIN.grado(R.q.c*1e6/525600*m/(R.q.H/2)**2):0,sale:false,dh:-dh,rotulos:k===1,collar:Math.max(2,S/100*R.q.H+1),agua,tinte:av*.55})
+ $('sampleText').textContent=['Probeta tallada, con sitio para subir','Drenaje por las dos caras','Comparador a cero, en seco','Llenado de la célula',av<.97?'El agua entra por las dos caras':'Hinchamiento casi estabilizado','Hinchamiento estabilizado'][k]
+ $('meters').innerHTML=[['Presión σ · kPa',k>1?fmt(PRESION,0):'0'],['Subida · mm',fmt(dh,3)],['Subida · %',fmt(x.eps(m))],['Altura · mm',fmt(h,3)],['Humedad w · %',fmt(x.wt(m),1)],['Pesas (1:10) · kg',k>1?fmt(PRESION*Math.PI*R.q.D**2/4/1000/9.81/10):'0,00']].map(([l,v])=>'<article>'+l+'<strong>'+v+'</strong></article>').join('')
+ let n='Probeta '+(activa+1)+': '
+ $('math').innerHTML=k<4?'<p>'+n+'e₀ = '+fmt(R.q.rhos)+' / '+fmt(x.rhod)+' − 1 = '+fmt(x.e,3)+'</p><p>S<sub>r</sub> = w₀ · ρ<sub>partículas</sub> / e₀ = '+fmt(x.w/100,3)+' × '+fmt(R.q.rhos)+' / '+fmt(x.e,3)+' = '+fmt(x.Sr*100,0)+' %</p>':'<p>'+n+'hinchamiento = 100 × '+fmt(dh,3)+' / '+fmt(R.q.H,R.q.H%1?1:0)+' = '+fmt(x.eps(m))+' %</p>'+(k===5?'<p>Hinchamiento libre = ('+fmt(R.probetas[0].HL)+' + '+fmt(R.probetas[1].HL)+') / 2 = '+fmt(R.HL)+' %</p>':'')
+ plot();resultados(k)
+ if($('records').open)log()
+}
+function resultados(k){
+ if(k<5){$('interpret').innerHTML='<p class=sub>Avanza hasta el final para ver el hinchamiento libre y su clasificación.</p>';return}
+ let rem=$('tipo').selectedIndex===1,P=R.probetas
+ $('interpret').innerHTML='<div class=resumen><div>Hinchamiento libre<strong>'+fmt(R.HL)+' %</strong>Media de '+fmt(P[0].HL)+' y '+fmt(P[1].HL)+' %</div><div>Expansividad<strong>'+R.grado+'</strong>Adaptado de González de Vallejo</div><div>PG-3, artículo 330<strong>'+(rem?R.pg3:'No aplicable')+'</strong>'+(rem?(R.HL<3?'Menor del 3 %':R.HL<5?'Entre el 3 y el 5 %':'5 % o más'):'Pide muestra remoldeada')+'</div></div>'+
+ (rem?'<p class=sub>Es la categoría que permite el hinchamiento. El suelo debe cumplir también los demás requisitos del artículo 330.</p>':'<p class=sub>Los límites del PG-3 valen para muestra remoldeada con el Próctor normal. Cambia el tipo de muestra para compararlos.</p>')+
+ (R.dif>20?'<p class=aviso>Las dos determinaciones difieren un '+fmt(R.dif,0)+' % de su media. En un ensayo real convendría revisar las probetas o repetirlo.</p>':'')+
+ (R.estable?'':'<p class=aviso>A los '+fmt(R.fin/DIA,0)+' días la probeta sigue subiendo. El resultado queda por debajo del real.</p>')+
+ '<div class=scroll tabindex=0 role=region aria-label="Resultados por probeta">'+tabla(['','w₀ (%)','w final (%)','ρ<sub>d</sub> inicial','ρ<sub>d</sub> final','S<sub>r</sub> inicial (%)','S<sub>r</sub> final (%)','Subida (mm)','Hinch. (%)'],P.map((p,j)=>['Probeta '+(j+1),fmt(p.w,1),fmt(p.wf,1),fmt(p.rhod),fmt(p.rhodf),fmt(p.Sr*100,0),fmt(p.Srf*100,0),fmt(p.dhf,3),fmt(p.HL)]))+'</div><p class=sub>Densidades secas en Mg/m³. El 90 % del hinchamiento se alcanza en '+reloj(R.t90)+' y el ensayo dura '+fmt(R.fin/DIA,0)+(R.fin>DIA?' días':' día')+'.</p>'
+}
+function plot(){
+ let m=minutos(),svg,px,py,g='',ley=R.probetas.map((_,j)=>'<span style="color:'+COL[j]+'"><i></i>Probeta '+(j+1)+'</span>').join(''),acabado=t>=fin
+ let P=(pts,c,w=3,x='')=>'<polyline fill="none" points="'+pts.map(([a,b])=>px(a)+','+py(b)).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" '+x+'/>'
+ let O=(a,b,c,r=4)=>'<circle cx="'+px(a)+'" cy="'+py(b)+'" r="'+r+'" fill="'+c+'" stroke="#fff"/>'
+ let T=(x,y,s,a='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:4px">'+s+'</text>'
+ let Y=Math.max(...R.probetas.map(p=>p.HL))*1.18,lec=HIN.lecturas(m),orden=[1-activa,activa]
+ if(chart<2){
+  let L=chart===1,a=L?.5:0;({svg,px,py}=ejes({x:L?[.5,R.fin]:[0,R.fin/60],y:[0,Y],lx:L,xt:L?'t (min), escala logarítmica':'t (horas)',yt:'Hinchamiento (%)'}))
+  let u=L?v=>v:v=>v/60
+  for(let j of orden){let p=R.probetas[j],n=160,pts=m>a?Array.from({length:n+1},(_,i)=>{let v=L?a*(m/a)**(i/n):m*(i/n)**2;return [u(v),p.eps(v)]}):[];if(pts.length)svg+=P(pts,COL[j],j===activa?3.6:2.2);svg+=lec.map(v=>O(u(v),p.eps(v),COL[j],j===activa?4:3)).join('');if(m>a&&!acabado)svg+=O(u(m),p.eps(m),COL[j],6)}
+  if(acabado){svg+='<path d="M74 '+py(R.HL)+'H570" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="7 5"/>'+T(L?80:566,py(R.HL)-9,'Media = '+fmt(R.HL)+' %',L?'start':'end')}
+  g=t<=PRE?'La curva empieza al inundar la probeta.':L?'En escala logarítmica se ven tres fases: un arranque lento, la fase primaria, que concentra casi todo, y la secundaria, que se va apagando.':'Sube deprisa al principio y se frena después. Pararlo antes de tiempo daría un hinchamiento menor que el real.'
+ }else if(chart===2){
+  let v=lec.map(q=>[q/60,q/60/R.probetas[activa].eps(q)]),p=R.probetas[activa],Yh=R.fin/60/p.HL*1.15;({svg,px,py}=ejes({x:[0,R.fin/60],y:[0,Yh],xt:'t (horas)',yt:'t / hinchamiento (h/%)'}))
+  let hz=hiperbola(lec.map(q=>[q,p.eps(q)]))
+  if(hz&&m>120){let f=q=>(hz.a+hz.b*q*60)/60,b=Math.min(R.fin/60,(Yh*60-hz.a)/hz.b/60);svg+=P([[0,f(0)],[b,f(b)]],'var(--tinta)',2,'stroke-dasharray="7 5"');g=hz.max<=p.eps(m)*1.005?'Todavía es pronto: la recta daría '+fmt(hz.max)+' %, y la probeta ya ha subido '+fmt(p.eps(m))+' %. Hacen falta lecturas posteriores a la fase rápida.':'El inverso de la pendiente estima el hinchamiento final: '+fmt(hz.max)+' %. '+(acabado?'El medido es '+fmt(p.HL)+' %.':'La probeta '+(activa+1)+' lleva '+fmt(p.eps(m))+' %.')+' La recta usa las cuatro últimas lecturas.'}
+  else g='Si se representa t dividido entre el hinchamiento, los puntos se alinean. Hacen falta unas horas de lecturas para trazar la recta.'
+  svg+=v.map(([a,b])=>O(a,b,COL[activa],5)).join('');ley='<span style="color:'+COL[activa]+'"><i></i>Probeta '+(activa+1)+'</span><span><i style="border-style:dashed"></i>Recta de ajuste</span>'
+ }else{
+  let rot='',X=Math.max(12,R.HL*1.25),x=v=>40+530*Math.min(v,X)/X,fila=(tab,y,cols)=>{let a=0,s='';tab.forEach(([lim,n],j)=>{let b=Math.min(lim,X);if(a>=X)return;let w=x(b)-x(a),dos=w<n.length*8.4;s+='<rect x="'+x(a)+'" y="'+y+'" width="'+w+'" height="46" fill="'+cols[j]+'" stroke="#fff" stroke-width="2"/>';rot+=(w>20?(dos?n.split(' ').length>1&&w>44?n.replace(' a ',' a|').split('|').map((q,i)=>'<text x="'+(x(a)+w/2)+'" y="'+(y+20+i*17)+'" text-anchor="middle" style="fill:var(--tinta);font-size:14px">'+q+'</text>').join(''):'<text x="'+(x(a)+w/2)+'" y="'+(y+28)+'" text-anchor="middle" style="fill:var(--tinta);font-size:14px">'+n+'</text>':'<text x="'+(x(a)+w/2)+'" y="'+(y+28)+'" text-anchor="middle" style="fill:var(--tinta)">'+n+'</text>'):'');a=b});return s}
+  let oc=['#f7ecdf','#f0d3b4','#e2ab7c','#cf8350']
+  svg='<text x="40" y="78">Grado de expansividad</text>'+fila(HIN.GRADOS,88,oc)+'<text x="40" y="178">PG-3, muestra remoldeada con Próctor normal</text>'+fila(HIN.PG3,188,['#f7ecdf','#e9bf97','#cf8350'])
+  svg+=[...new Set([0,1,3,4,5,10])].filter(v=>v<=X).map(v=>'<path d="M'+x(v)+' 234v8" stroke="var(--gris)"/><text x="'+x(v)+'" y="260" text-anchor="middle">'+v+'</text>').join('')+'<text x="570" y="286" text-anchor="end">Hinchamiento libre (%)</text>'
+  if(t>PRE){let v=(R.probetas[0].eps(m)+R.probetas[1].eps(m))/2;svg+='<path d="M'+x(v)+' 40V240" stroke="var(--tinta)" stroke-width="3"/><path d="M'+(x(v)-7)+' 34h14l-7 10z" fill="var(--tinta)"/>'+T(Math.min(500,Math.max(80,x(v))),24,(acabado?'Hinchamiento libre: ':'Media ahora: ')+fmt(v)+' %','middle')}
+  svg+='<g style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-opacity:.75">'+rot+'</g>';ley='';g=acabado?'La línea marca la media de las dos probetas. Los límites del PG-3 solo sirven para muestra remoldeada.':t>PRE?'La línea avanza con el hinchamiento medio. La clasificación solo vale con el ensayo terminado.':'La línea aparecerá al empezar a hinchar.'
+ }
+ $('plot').innerHTML=svg;$('legend').innerHTML=ley;$('guide').textContent=g
+}
+
+/* Mandos */
+function stop(){corriendo=false;cancelAnimationFrame(raf);$('play').textContent=valid&&t===fin?'Repetir':t?'Continuar':'Iniciar'}
+function go(j){t=Math.max(0,Math.min(fin,j));stop();draw()}
+function vista(k){if(k===5)graph(3);else if(k===4&&chart===3)graph(0)}
+function jumpPhase(k){go(starts[k]);vista(k)}
+function graph(n){chart=n;botones('graphTabs',graphs,n,'graph');if(valid)plot()}
+function elegir(n){activa=n;if(valid)draw()}
+function change(n){mode=n;let s=SUELOS[claves[n]];for(let k of ['LL','rhos','c'])$(k).value=s[k];[s.p1,s.p2].forEach(([w,d],j)=>{$('w'+(j+1)).value=w;$('d'+(j+1)).value=d});botones('mode',claves.map(k=>SUELOS[k].corto),n,'change');stop();t=0;compute();if(chart===3)graph(0)}
+$('play').onclick=()=>{
+ if(corriendo)return stop()
+ if(t===fin){go(0);if(chart===3)graph(0)}
+ corriendo=true;$('play').textContent='Pausa'
+ let pos=t,antes=0,espera=0
+ raf=requestAnimationFrame(function tick(ms){
+  if(!corriendo)return
+  let dt=antes?Math.min((ms-antes)/1000,.1):0;antes=ms
+  if(espera>0)espera-=dt
+  else{
+   pos+=dt*$('speed').value*(pos<PRE?12:26)
+   let j=Math.min(fin,Math.floor(pos))
+   if(j!==t){let k=phaseIndex(t);t=j;draw();let q=phaseIndex(t);if(q!==k){vista(q);if(q<5)espera=.4/$('speed').value}}
+   if(t===fin)return stop()
+  }
+  raf=requestAnimationFrame(tick)})
+}
+$('form').oninput=()=>compute()
+$('range').oninput=e=>{let k=phaseIndex(t);go(+e.target.value);if(phaseIndex(t)!==k&&(k===5||phaseIndex(t)===5))vista(phaseIndex(t)===5?5:4)}
+$('restart').onclick=()=>{go(0);if(chart===3)graph(0)}
+$('advance').onclick=()=>jumpPhase(Math.min(5,phaseIndex(t)+1))
+$('jump').onclick=()=>jumpPhase(5)
+function filasLect(){let m=minutos();return t<=PRE?[]:HIN.lecturas(m).map(v=>[v,...R.probetas.flatMap(p=>[p.dh(v),p.eps(v)])])}
+function log(){let f=filasLect();$('log').innerHTML=f.length?tabla(['Tiempo','P1 (mm)','P1 (%)','P2 (mm)','P2 (%)'],f.map(r=>[reloj(r[0]),fmt(r[1],3),fmt(r[2]),fmt(r[3],3),fmt(r[4])])):'<p class=sub>Las lecturas empiezan al inundar.</p>'}
+$('records').ontoggle=()=>{if(valid&&$('records').open)log()}
+$('download').onclick=()=>{
+ let P=R.probetas,ok=t===fin,f=[['tipo','simulación didáctica, hinchamiento libre en edómetro'],['suelo',SUELOS[claves[mode]].nombre],['muestra',$('tipo').value],['presion_kPa',PRESION],['diametro_mm',R.q.D],['altura_inicial_mm',R.q.H],['limite_liquido_pct',R.q.LL],['densidad_particulas_Mg_m3',R.q.rhos],[],['probeta','humedad_inicial_pct','densidad_seca_inicial_Mg_m3','humedad_final_pct','densidad_seca_final_Mg_m3','hinchamiento_pct'],...P.map((p,j)=>[j+1,p.w,p.rhod,...(ok?[p.wf,p.rhodf,p.HL]:['pendiente','pendiente','pendiente'])]),['media','','','','',ok?R.HL:'pendiente'],['expansividad',ok?R.grado:'pendiente'],[],['tiempo_min','subida_P1_mm','hinchamiento_P1_pct','subida_P2_mm','hinchamiento_P2_pct'],...filasLect()]
+ LAB.descargar('lecturas_hinchamiento_libre.csv','\ufeff'+f.map(r=>r.map(v=>typeof v==='number'?(Number.isInteger(v)?v:fmt(v,5)):v).join(';')).join('\r\n'))
+}
+$('D').value=50;$('H').value=20
+DEF.navegar('hinchamiento');change(1);graph(0)
+</script></body></html>

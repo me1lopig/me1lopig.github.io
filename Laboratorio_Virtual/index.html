@@ -3,8 +3,8 @@
 <title>Laboratorio Virtual de Mecánica de Suelos</title>
 <meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../laboratorio-resistencia/assets/lab.css?v=4">
-<link rel="stylesheet" href="../ensayos-deformabilidad-expansividad/assets/deform.css?v=4">
+<link rel="stylesheet" href="assets/lab.css?v=1">
+<link rel="stylesheet" href="deformabilidad/assets/deform.css?v=1">
 <style>
 .lab{padding-bottom:0}.lab h1{font-size:clamp(36px,5.4vw,66px);margin:0 0 10px}
 .portada{padding:10px 0 34px}.portada p{font-size:19px;max-width:56ch}
@@ -34,14 +34,14 @@
 </style></head><body>
 <header class="lab"><div class="wrap"><nav id="labnav" aria-label="Laboratorios">
 <a class="casa" href="./" aria-current="page"><svg viewBox="0 0 15 24" aria-hidden="true"><path d="M5 2h5M6 2v7L1.5 19.500q-.8 2.500 2 2.500h8q2.800 0 2-2.500L9 9V2" fill="none" stroke="#a9b8be" stroke-width="2"/><path d="M4 15.500h7l2 4.700q.2 1-1 1H3q-1.200 0-1-1z" fill="#d79a63"/></svg>Laboratorio Virtual</a>
-<a href="../laboratorio-resistencia/">Resistencia</a><a href="../ensayos-deformabilidad-expansividad/">Deformabilidad y expansividad</a><a class="otro" href="../MS/">Apuntes de Mecánica de Suelos</a></nav>
+<a href="resistencia/">Resistencia</a><a href="deformabilidad/">Deformabilidad y expansividad</a><a class="otro" href="https://me1lopig.github.io/MS/">Apuntes de Mecánica de Suelos</a></nav>
 <div class="portada"><h1>Laboratorio Virtual</h1><p id="entrada"></p></div></div></header>
 <main id="grupos" style="display:block;border:0;margin:0"><div class="wrap" id="paneles"></div></main>
 <div class="wrap">
 <div class="bloque"><h2>Qué parámetro necesitas</h2><div id="parametros"></div></div>
 <p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
 </div>
-<script src="../laboratorio-resistencia/assets/lab.js?v=5"></script><script src="../ensayos-deformabilidad-expansividad/assets/deform.js?v=6"></script><script src="assets/portal.js?v=1"></script>
+<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="assets/portal.js?v=1"></script>
 <script>
 {
 const $ = id => document.getElementById(id), {RAIZ, GRUPOS, PARAMETROS, TEMAS} = PORTAL, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -78,6 +78,6 @@ for (const g of GRUPOS) {
   elegir(g, g.catalogo()[0]);
 }
 const ruta = (g, id) => RAIZ[g] + GRUPOS.find(x => x.id === g).catalogo().find(e => e.id === id).href;
-$('parametros').innerHTML = '<table><thead><tr><th>Parámetro</th><th>Ensayo</th><th>En los apuntes</th></tr></thead><tbody>' + PARAMETROS.map(([p, para, ens, t]) => '<tr><td><b>' + p + '</b><span>' + para + '</span></td><td>' + ens.map(([g, id, n, ancla = '']) => '<a href="' + ruta(g, id) + ancla + '">' + n + '</a>').join('') + '</td><td><a href="../MS/tema' + t + '.html">Tema ' + t + '. ' + TEMAS[t] + '</a></td></tr>').join('') + '</tbody></table>';
+$('parametros').innerHTML = '<table><thead><tr><th>Parámetro</th><th>Ensayo</th><th>En los apuntes</th></tr></thead><tbody>' + PARAMETROS.map(([p, para, ens, t]) => '<tr><td><b>' + p + '</b><span>' + para + '</span></td><td>' + ens.map(([g, id, n, ancla = '']) => '<a href="' + ruta(g, id) + ancla + '">' + n + '</a>').join('') + '</td><td><a href="https://me1lopig.github.io/MS/tema' + t + '.html">Tema ' + t + '. ' + TEMAS[t] + '</a></td></tr>').join('') + '</tbody></table>';
 }
 </script></body></html>

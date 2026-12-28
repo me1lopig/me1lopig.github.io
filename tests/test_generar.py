@@ -118,7 +118,10 @@ def test_sitemap_incluye_todas_las_paginas():
     xml.dom.minidom.parseString(g.generar_sitemap(rutas))
     assert rutas[0][0] == ""
     interiores = [t for a in g.APUNTES_CON_TEMAS for t in (g.RAIZ / a).glob("*.html") if t.name != "index.html"]
-    assert len(rutas) == len(list(g.RAIZ.glob("**/index.html"))) + len(interiores)
+    redirecciones = {"laboratorio-resistencia/", "ensayos-deformabilidad-expansividad/"}
+    assert len(rutas) == len(list(g.RAIZ.glob("**/index.html"))) - len(redirecciones) + len(interiores)
+    assert not redirecciones & {r for r, _ in rutas}
+    assert "Laboratorio_Virtual/" in [r for r, _ in rutas]
     assert "MS/tema1.html" in [r for r, _ in rutas]
     assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", f) for _, f in rutas)
 

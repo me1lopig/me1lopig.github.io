@@ -1,0 +1,53 @@
+# Laboratorio Virtual
+
+Aplicación web con nueve simuladores de ensayos de Mecánica de Suelos: <https://me1lopig.github.io/Laboratorio_Virtual/>
+
+| Grupo | Ensayos | Normas |
+|---|---|---|
+| [`resistencia/`](resistencia/) | Compresión simple, compresión confinada, triaxial UU, CU y CD, y corte directo | UNE-EN ISO 17892-7, 17892-8, 17892-9 y 17892-10 |
+| [`deformabilidad/`](deformabilidad/) | Edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe | UNE-EN ISO 17892-5, UNE 103601, UNE 103602, NLT 254 y UNE 103406, UNE 103600 |
+
+Es independiente: HTML, CSS y JavaScript sin dependencias ni compilación, y sin archivos de fuera de esta carpeta. Se puede copiar entera a otro servidor, o abrir `index.html` sin conexión.
+
+Enlaces directos a cada modalidad del triaxial: `resistencia/triaxial.html#uu`, `#cu` y `#cd`.
+
+## Estructura
+
+```text
+Laboratorio_Virtual/
+├── index.html          # Portal: los dos grupos y la tabla de parámetros
+├── assets/
+│   ├── lab.css, fonts/ # Colores, tipografía (Fira Sans, licencia OFL) y componentes comunes
+│   ├── lab.js          # Catálogo de resistencia, navegación, prensa, ejes, diálogos y descargas
+│   └── portal.js       # Grupos, y qué ensayo da cada parámetro
+├── resistencia/        # Páginas de los ensayos. assets/corte.js: motor del corte directo
+├── deformabilidad/     # Páginas de los ensayos
+│   └── assets/         # deform.js: catálogo, ejes, célula y aparato Lambe. deform.css: estilo propio
+│                       # Motores sin interfaz: edometro, hinchamiento, presion, colapso y lambe
+└── tests/              # Motores, portal, enlaces, versiones y redirecciones
+```
+
+## Pruebas
+
+```bash
+node --test Laboratorio_Virtual/tests/*.test.cjs
+```
+
+Se ejecutan solas en GitHub en cada cambio. Compresión simple, compresión confinada y triaxial tienen el cálculo dentro de su página: de ellas solo se comprueban los enlaces y la sintaxis.
+
+## Añadir un ensayo
+
+1. Crea su página en la carpeta del grupo.
+2. Añade una entrada a `ENSAYOS`: `assets/lab.js` para resistencia, `deformabilidad/assets/deform.js` para deformabilidad. Aparece en el portal, en la navegación y en las tablas.
+3. Añade su parámetro en `PARAMETROS` (`assets/portal.js`). Las pruebas avisan si falta.
+4. Añade su dibujo en `DIB`, en el `index.html` del grupo y en el del portal.
+
+Al cambiar un archivo `.css` o `.js`, sube su `?v=` en todas las páginas. Las pruebas avisan si alguna se queda atrás.
+
+## Direcciones antiguas
+
+`laboratorio-resistencia/` y `ensayos-deformabilidad-expansividad/` solo contienen redirecciones a esta carpeta, para no romper enlaces ya compartidos.
+
+## Alcance
+
+Material didáctico con modelos idealizados. No sustituye un ensayo real, no certifica cumplimiento de norma y no sirve para dimensionar. Las normas UNE y NLT no se han consultado completas: cada página indica de dónde sale cada dato.

@@ -173,7 +173,7 @@ Se repite con al menos **tres tensiones normales**. Cada ensayo da un punto $(\s
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
-Haz tu propio [ensayo de corte directo](https://me1lopig.github.io/laboratorio-resistencia/corte-directo.html) en arcillas y limos: consolidación, velocidad máxima de corte, curvas de tres probetas y ajuste de $c'$ y $\varphi'$.
+Haz tu propio [ensayo de corte directo](https://me1lopig.github.io/Laboratorio_Virtual/resistencia/corte-directo.html) en arcillas y limos: consolidación, velocidad máxima de corte, curvas de tres probetas y ajuste de $c'$ y $\varphi'$.
 :::
 
 ### Resistencia de pico y residual
@@ -287,7 +287,7 @@ La alteración de la muestra y la falta de confinamiento hacen que $q_u$ suela d
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
-Rompe una probeta en el simulador de [compresión simple](https://me1lopig.github.io/laboratorio-resistencia/compresion-simple.html) y compárala con la misma probeta [confinada en la célula](https://me1lopig.github.io/laboratorio-resistencia/compresion-confinada.html). Allí la resistencia sin drenaje $c_u$ se llama $s_u$.
+Rompe una probeta en el simulador de [compresión simple](https://me1lopig.github.io/Laboratorio_Virtual/resistencia/compresion-simple.html) y compárala con la misma probeta [confinada en la célula](https://me1lopig.github.io/Laboratorio_Virtual/resistencia/compresion-confinada.html). Allí la resistencia sin drenaje $c_u$ se llama $s_u$.
 :::
 
 ## 7.5 Ampliación: ensayo triaxial
@@ -376,7 +376,7 @@ viewof tr = panel("t7-triaxial", {
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
-Recorre paso a paso los ensayos [UU](https://me1lopig.github.io/laboratorio-resistencia/triaxial.html#uu), [CU](https://me1lopig.github.io/laboratorio-resistencia/triaxial.html#cu) y [CD](https://me1lopig.github.io/laboratorio-resistencia/triaxial.html#cd) con tres probetas, o interpreta tus propias lecturas de laboratorio.
+Recorre paso a paso los ensayos [UU](https://me1lopig.github.io/Laboratorio_Virtual/resistencia/triaxial.html#uu), [CU](https://me1lopig.github.io/Laboratorio_Virtual/resistencia/triaxial.html#cu) y [CD](https://me1lopig.github.io/Laboratorio_Virtual/resistencia/triaxial.html#cd) con tres probetas, o interpreta tus propias lecturas de laboratorio.
 :::
 
 ### Obtención de $c'$ y $\varphi'$ con dos probetas
@@ -403,7 +403,7 @@ En la práctica se ensayan tres o más probetas y se ajusta la recta de $R$ fren
 | Corte directo | $c'$, $\varphi'$, $\varphi'_r$ | Arenas y resistencia residual |
 | Compresión simple | $c_u = q_u/2$ | Estimación rápida en arcillas. Valores bajos |
 
-En el [laboratorio virtual](https://me1lopig.github.io/laboratorio-resistencia/) puedes comparar los cuatro equipos y abrir el simulador de cada ensayo.
+En el [laboratorio virtual](https://me1lopig.github.io/Laboratorio_Virtual/resistencia/) puedes comparar los cuatro equipos y abrir el simulador de cada ensayo.
 
 ## 7.6 Ampliación: empujes activo y pasivo
 

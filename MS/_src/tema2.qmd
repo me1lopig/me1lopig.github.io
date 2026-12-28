@@ -219,7 +219,7 @@ Cuanto mayor es $A$, mayores son los cambios de volumen que pueden producir los 
 
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
-El **ensayo Lambe** (UNE 103600) da una primera valoración de esa expansividad: el suelo se compacta, se inunda y se mide con qué fuerza empuja a las dos horas. Prueba el simulador del [ensayo Lambe](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/lambe.html), cambia $LL$ y $LP$ y observa cómo crece el resultado con el índice de plasticidad.
+El **ensayo Lambe** (UNE 103600) da una primera valoración de esa expansividad: el suelo se compacta, se inunda y se mide con qué fuerza empuja a las dos horas. Prueba el simulador del [ensayo Lambe](https://me1lopig.github.io/Laboratorio_Virtual/deformabilidad/lambe.html), cambia $LL$ y $LP$ y observa cómo crece el resultado con el índice de plasticidad.
 :::
 
 **Susceptibilidad** (o sensitividad). Es la relación entre la resistencia sin drenaje en estado natural y la que queda tras amasar el suelo con la misma humedad. Se mide con la resistencia a compresión simple $q_u$, que se explica en el [Tema 7](tema7.qmd#ampliación-compresión-simple):

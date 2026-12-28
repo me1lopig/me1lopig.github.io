@@ -47,7 +47,7 @@ function navegar(actual) {
   nav.setAttribute('aria-label', 'Ensayos');
   nav.innerHTML = '<a class="casa" href="index.html"' + (actual ? '' : ' aria-current="page"') + '><svg viewBox="0 0 15 24" aria-hidden="true"><path d="M0 7.5h15M0 18.5h15" stroke="#a9b8be" stroke-width="3"/><rect x="2" y="9" width="11" height="8" fill="#d79a63"/><path d="M1 5v16M14 5v16" stroke="#a9b8be" stroke-width="2"/></svg>Deformabilidad y expansividad</a>' +
     ENSAYOS.map(e => '<a href="' + e.href + '"' + (e.id === actual ? ' aria-current="page"' : '') + '>' + e.menu + '</a>').join('') +
-    '<a class="otro" href="../laboratorio-virtual/">Laboratorio Virtual</a>';
+    '<a class="otro" href="../">Laboratorio Virtual</a>';
 }
 
 /* Ejes de 600 × 322. x e y son [mín, máx]; lx, abscisas logarítmicas; abajo, ordenadas hacia abajo */
