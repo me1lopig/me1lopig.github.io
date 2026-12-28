@@ -31,7 +31,7 @@ Sin dependencias ni compilación. Necesita la carpeta `laboratorio-resistencia/`
 
 Pruebas: `node --test ensayos-deformabilidad-expansividad/tests/*.test.cjs`
 
-Al cambiar un archivo de `assets/`, sube su `?v=` en las páginas HTML.
+Al cambiar un archivo de `assets/`, sube su `?v=` en las páginas HTML y en `laboratorio-virtual/index.html`.
 
 ## Alcance
 
