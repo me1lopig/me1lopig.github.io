@@ -185,7 +185,7 @@ function textos(){
   else t=P.fallos>=A.MINFALLOS&&P.aguas&&!P.previo&&!P.dets.length?['No hay forma','Has cambiado la humedad y el rollito nunca llega a 3 mm. Si no puede formarse, el suelo es no plástico.']:['Demasiado seco','Se rompe con '+fmt(q.d,1)+' mm y nunca ha llegado a 3 mm. Añade agua y vuelve a empezar.']
  }else{
   m='Estados según la humedad';let l=liq(),p=pla()
-  t=hecho(2)?S.P.np?['Suelo no plástico','No tiene límite plástico ni índice de plasticidad. En el informe se escribe NP.']:l.LL>p.LP?['Fracción fina: '+simbolo(),'Es '+({CL:'una ',CH:'una ',ML:'un ',MH:'un ','CL-ML':'una '})[simbolo()]+A.NOMBRES[simbolo()]+'. El símbolo vale para los finos: para clasificar el suelo completo falta la granulometría.']:['Suelo no plástico','El límite plástico no es menor que el líquido. En ese caso se informa como NP.']:['Faltan datos',(!hecho(0)?'Completa el límite líquido'+(!hecho(1)?' y el límite plástico':''):'Completa el límite plástico')+' para situar el suelo en la carta.']
+  t=hecho(2)?S.P.np?['Suelo no plástico','No tiene límite plástico ni índice de plasticidad. En el informe se escribe NP.']:l.LL>p.LP?['Fracción fina: '+simbolo(),'Es '+({CL:'una ',CH:'una ',ML:'un ',MH:'un ','CL-ML':'una '})[simbolo()]+A.NOMBRES[simbolo()]+'. El símbolo vale para los finos: para clasificar el suelo completo falta la <a href="granulometria.html">granulometría</a>.']:['Suelo no plástico','El límite plástico no es menor que el líquido. En ese caso se informa como NP.']:['Faltan datos',(!hecho(0)?'Completa el límite líquido'+(!hecho(1)?' y el límite plástico':''):'Completa el límite plástico')+' para situar el suelo en la carta.']
  }
  $('sampleText').textContent=m;$('lesson').innerHTML='<strong>'+t[0]+'</strong>'+t[1]
 }

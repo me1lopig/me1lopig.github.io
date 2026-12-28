@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio Virtual de Mecánica de Suelos</title>
-<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (límites de Atterberg), resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
+<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (granulometría y límites de Atterberg), resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/lab.css?v=1">
 <link rel="stylesheet" href="deformabilidad/assets/deform.css?v=1">
@@ -54,6 +54,7 @@ $('entrada').textContent = 'Haz ' + (NUM[total] || total) + ' ensayos de Mecáni
 const P = (o, ep) => s => ['0 0 300 310', LAB.prensa({...o, h: o.H * (1 - ep * s / 100), A: Math.PI * o.D ** 2 / 4 / (1 - ep * s / 100), montada: true, plano: s > .985})];
 const C = f => s => ['0 0 300 246', DEF.celula({D: 50, H: 20, ...f(s)})];
 const DIB = {
+  granulometria: s => { const D = [40, 20, 10, 5, 2, .4, .16, .08], fin = [.04, .18, .18, .16, .13, .17, .08, .03, .03]; return ['0 0 300 268', IDE.torre({D, parte: fin.map((v, i) => { const k = Math.min(1, Math.max(0, s * 9 - i)); return v * k + (i === Math.floor(s * 9) ? (1 - s) * .5 : 0); }), mueve: s < 1 ? 6 * Math.sin(s * 90) : 0, texto: 'Torre de tamices'})]; },
   atterberg: s => ['0 0 300 268', IDE.cuchara({avance: s, cierre: s <= .4 ? 0 : 13 * ((s - .4) / .6) ** 1.4, giro: s < 1 ? s * 5 % 1 : 0, texto: Math.round(25 * s) + ' golpes'})],
   simple: P({D: 38, H: 76, celda: false, S: 0}, 6), confinada: P({D: 50, H: 100, celda: true, S: 124, drenaje: 'cerrado'}, 8), triaxial: P({D: 50, H: 100, celda: true, S: 300, drenaje: 'cerrado'}, 9),
   corte: s => ['0 0 300 310', LAB.caja({L: 60, H: 20, d: 5 * s, corte: true, rota: s > .985})],

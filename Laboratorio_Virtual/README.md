@@ -1,10 +1,10 @@
 # Laboratorio Virtual
 
-Aplicación web con diez simuladores de ensayos de Mecánica de Suelos: <https://me1lopig.github.io/Laboratorio_Virtual/>
+Aplicación web con once simuladores de ensayos de Mecánica de Suelos: <https://me1lopig.github.io/Laboratorio_Virtual/>
 
 | Grupo | Ensayos | Normas |
 |---|---|---|
-| [`identificacion/`](identificacion/) | Límites de Atterberg: cuchara de Casagrande, rollitos y carta de plasticidad | UNE-EN ISO 17892-12 |
+| [`identificacion/`](identificacion/) | Granulometría por tamizado y sedimentación, con clasificación SUCS y AASHTO, y límites de Atterberg | UNE-EN ISO 17892-4 y 17892-12 |
 | [`resistencia/`](resistencia/) | Compresión simple, compresión confinada, triaxial UU, CU y CD, y corte directo | UNE-EN ISO 17892-7, 17892-8, 17892-9 y 17892-10 |
 | [`deformabilidad/`](deformabilidad/) | Edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe | UNE-EN ISO 17892-5, UNE 103601, UNE 103602, NLT 254 y UNE 103406, UNE 103600 |
 
@@ -22,7 +22,8 @@ Laboratorio_Virtual/
 │   ├── lab.js          # Catálogo de resistencia, navegación, prensa, ejes, diálogos y descargas
 │   └── portal.js       # Grupos, y qué ensayo da cada parámetro
 ├── identificacion/     # Páginas de los ensayos
-│   └── assets/         # ident.js: catálogo, navegación, cuchara y rollito. atterberg.js: motor sin interfaz
+│   └── assets/         # ident.js: catálogo, navegación y dibujos de los equipos
+│                       # Motores sin interfaz: granulometria y atterberg
 ├── resistencia/        # Páginas de los ensayos. assets/: motores simple, confinada, triaxial y corte
 ├── deformabilidad/     # Páginas de los ensayos
 │   └── assets/         # deform.js: catálogo, ejes, célula y aparato Lambe. deform.css: estilo propio
@@ -36,7 +37,7 @@ Laboratorio_Virtual/
 node --test Laboratorio_Virtual/tests/*.test.cjs
 ```
 
-Se ejecutan solas en GitHub en cada cambio. Los diez ensayos tienen el cálculo en un motor sin interfaz, con sus propias pruebas. El triaxial se contrasta además con fichas de laboratorio publicadas.
+Se ejecutan solas en GitHub en cada cambio. Los once ensayos tienen el cálculo en un motor sin interfaz, con sus propias pruebas. El triaxial se contrasta además con fichas de laboratorio publicadas.
 
 ## Añadir un ensayo
 

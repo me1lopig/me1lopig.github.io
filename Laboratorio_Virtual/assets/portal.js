@@ -11,6 +11,8 @@ const GRUPOS = [
 
 /* Parámetro, para qué sirve, ensayos que lo dan [grupo, id, texto, ancla] y tema de los apuntes */
 const PARAMETROS = [
+  ['Curva granulométrica, C<sub>u</sub> y C<sub>c</sub>', 'Qué parte hay de cada tamaño y si el suelo está bien graduado', [['identificacion', 'granulometria', 'Granulometría']], 2],
+  ['Símbolo SUCS y grupo AASHTO', 'Clasificar el suelo y prever cómo se comportará', [['identificacion', 'granulometria', 'Granulometría'], ['identificacion', 'atterberg', 'Límites de Atterberg']], 2],
   ['Límites líquido y plástico, LL y LP', 'Con qué humedad fluye un suelo fino y con cuál deja de ser plástico', [['identificacion', 'atterberg', 'Límites de Atterberg']], 2],
   ['Índice de plasticidad, IP', 'Clasificar los finos y prever la expansividad', [['identificacion', 'atterberg', 'Límites de Atterberg']], 2],
   ['Resistencia sin drenaje, s<sub>u</sub>', 'Estabilidad a corto plazo en arcilla saturada', [['resistencia', 'simple', 'Compresión simple'], ['resistencia', 'confinada', 'Compresión confinada'], ['resistencia', 'triaxial', 'Triaxial UU', '#uu']], 7],

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Granulometría · Identificación</title>
+<meta name="description" content="Simulador didáctico de la granulometría de un suelo, UNE-EN ISO 17892-4: lavado, tamizado, sedimentación con densímetro, curva granulométrica, coeficientes de uniformidad y curvatura, y clasificación SUCS y AASHTO.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
+<style>
+main{display:block;margin-top:14px}
+.lab .cinta{align-items:end;border:0}.lab .cinta label{margin:0;color:var(--claro)}
+.lab .cinta select{margin-top:4px;min-width:min(290px,100%);color:var(--tinta)}
+.lab .cinta>button{border:1px solid #4d7c89;border-radius:5px}
+.fases button .ok{color:var(--accion);margin-left:6px}
+#acciones{display:flex;flex-wrap:wrap;gap:6px}
+#ritmo{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;white-space:nowrap}#ritmo select{margin:0;width:auto}
+#ajustes{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:end;margin-bottom:10px}#ajustes label{margin:0;min-width:180px}
+#meters{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lesson{min-height:76px;margin:0 0 12px}
+.cuaderno .scroll{max-height:none}.cuaderno th{background:none}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.resumen{grid-template-columns:repeat(4,minmax(0,1fr))}.resumen .real{color:var(--gris);display:block}
+.limites{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:end;margin:10px 0}.limites label{margin:0;width:130px}.limites .np{width:auto;display:flex;align-items:center;gap:8px;min-height:42px}.limites .np input{width:20px;height:20px;margin:0}
+.pasos{margin:10px 0;padding-left:22px}.pasos li{margin:6px 0;max-width:78ch}
+@media(max-width:1100px){#meters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){.resumen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#meters{grid-template-columns:repeat(2,minmax(0,1fr))}.bench #cell{max-height:270px}.lab .cinta label,.lab .cinta select{width:100%}#acciones{display:contents}#acciones button{padding:7px 10px;font-size:14.5px}#ritmo{font-size:0;gap:0;margin:0}#ritmo select{font-size:14.5px;padding:7px 6px}#lesson{min-height:124px;padding:10px 14px}main{margin-top:8px}.fases button{padding-inline:7px}#ajustes label{flex:1 1 140px;min-width:0}.cuaderno table{font-size:13.5px}.cuaderno td,.cuaderno th{padding:6px 6px;white-space:normal}.resumen{grid-template-columns:repeat(2,minmax(0,1fr))}.resumen div{padding:10px 12px}}
+</style>
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="fila"><div><h1>Granulometría</h1><p>Tamizado, sedimentación y clasificación del suelo</p></div>
+<div class="cinta"><label>Muestra<select id="suelo"></select></label><button id="nueva">Empezar de nuevo</button></div></div></div></header>
+<div class="wrap">
+<div id="controls"><div id="modes" class="fases"></div>
+<div class="mando"><div id="acciones"></div><label id="ritmo">Ritmo<select id="speed"><option value="1">1 min/s</option><option value="2" selected>2 min/s</option><option value="5">5 min/s</option></select></label></div></div>
+<main>
+<div id="experiment"><section>
+<div id="ajustes"><label id="aMasa">Porción de suelo seco<select id="masa"></select></label><label id="aDisp">Agua de la probeta<select id="disp"><option value="1">Con dispersante</option><option value="0">Sin dispersante</option></select></label><label id="aTemp">Temperatura (°C)<select id="temp"><option>15</option><option selected>20</option><option>25</option><option>30</option></select></label></div>
+<div id="lesson" class="nota" aria-live="polite"></div>
+<div class="bench"><div><svg id="cell" viewBox="0 0 300 268" role="img" aria-label="Equipo de ensayo"></svg><p id="sampleText"></p></div>
+<div><svg id="plot" class="plot" viewBox="0 0 600 322" role="img" aria-label="Gráfica de resultados"></svg><p id="guide"></p></div></div>
+<div id="meters"></div></section>
+<section class="cuaderno"><h2 id="tituloC"></h2><div id="cuaderno"></div><div id="math" class="calculo"></div>
+<button id="ejemplo">Ver un ejemplo resuelto</button><button id="download">Cuaderno CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section id="quiz"><h2>Comprueba lo aprendido</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p><b>La porción.</b> Los granos gruesos se cuentan de uno en uno: su número sale al azar alrededor del que corresponde. En una porción pequeña caben muy pocos, y uno más o uno menos cambia la curva. Por eso la masa mínima crece con el tamaño.</p>
+<p><b>El lavado.</b> Al lavar se va casi todo lo menor de 0,08 mm. Sin lavar, un 35 % de los finos se queda pegado a los granos. Ese porcentaje es una elección de esta página.</p>
+<p><b>El agitado.</b> Lo que debería pasar por cada malla se reduce a la mitad cada 1,4 minutos, más despacio cuanto más se acerca el grano a la malla. También es una regla propia.</p>
+<p><b>La sedimentación.</b> Se aplica la ley de Stokes con la viscosidad del agua a la temperatura elegida y un densímetro 152H. Sin dispersante, las arcillas se agrupan en flóculos y caen como si fueran limo. No se simula la corrección por menisco.</p>
+<p><b>Los suelos.</b> Tienen valores verosímiles, no medidos.</p></details>
+<details><summary>Referencias y alcance</summary>
+<p><a href="https://www.une.org/encuentra-tu-norma/busca-tu-norma/norma?c=N0062597" target="_blank" rel="noopener">UNE-EN ISO 17892-4:2019</a>, determinación de la distribución granulométrica. Anula a las UNE 103101:1995 (tamizado) y UNE 103102:1995 (densímetro). Solo se ha consultado su <a href="https://cdn.standards.iteh.ai/samples/55246/6c5cf2d5a68e4f37a2615544bddafb9e/ISO-17892-4-2016.pdf" target="_blank" rel="noopener">parte inicial pública</a>, de la que sale cuándo hace falta sedimentar. Recomienda las mallas de 63, 20, 6,3, 2, 0,63, 0,2 y 0,063 mm. Aquí se usa la serie de los apuntes porque incluye las de 5 y 0,08 mm, que son las que pide la clasificación.</p>
+<p>La masa mínima según D<sub>90</sub> es la de la edición anterior, ISO/TS 17892-4:2004. No se ha podido comprobar en la vigente.</p>
+<p>ASTM D422, retirada pero muy usada en la docencia: de ella se toman los 50 g de suelo, el dispersante, los tiempos de lectura, las fórmulas del densímetro y el criterio para dejar de agitar.</p>
+<p>La clasificación sigue las reglas de los <a href="https://me1lopig.github.io/MS/tema2.html">apuntes de identificación y clasificación</a>. No incluye suelos orgánicos ni turbas.</p></details>
+<p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sustituye un ensayo real.</p></div>
+<script src="../assets/lab.js?v=1"></script><script src="../deformabilidad/assets/deform.js?v=1"></script><script src="assets/ident.js?v=1"></script><script src="assets/granulometria.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id),{fmt}=LAB,{ejes,reloj}=DEF,{mm}=IDE,A=GRA,r=Math.random
+const FASES=['Preparación','Tamizado','Sedimentación','Resultados'],N=A.TAMICES.length
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
+let S,raf=0,tAnim=0,quizK=-1
+const D90=()=>A.tamano(S.s.curva,90),dm=()=>S.P.masa>2000?0:1,kg=m=>m<1000?fmt(m,0)+' g':fmt(m/1000,m%1000?1:0)+' kg'
+
+/* Estado: todo lo que hace falta para reanudar el ensayo */
+const vacioT=()=>({t:0,pes:null,n:0}),vacioU=()=>({lect:[]})
+function nuevo(k){
+ parar();S={k,s:k==='incognita'?A.incognita(r):{...A.SUELOS[k]},fase:0,P:{masa:500,hecho:null,q:null},T:vacioT(),U:vacioU(),lim:{LL:'',LP:'',np:false}}
+ $('masa').value=500;$('disp').value='1';$('temp').value='20';quizK=-1;pinta()
+}
+function otraPorcion(){parar();S.P={masa:+$('masa').value,hecho:null,q:null};S.T=vacioT();S.U=vacioU();S.fase=0;pinta()}
+
+/* Avance de cada parte */
+const filas=()=>S.T.pes&&S.T.n>0?A.tabla(S.P.masa,A.TAMICES.slice(0,Math.min(N,S.T.n)),S.T.pes.ret.slice(0,Math.min(N,S.T.n))):[]
+const tamizado=()=>!!S.T.pes&&S.T.n>N,F=()=>filas().at(-1)?.pasa??null
+const hayQueSedimentar=()=>tamizado()&&F()>=A.MIN_FINOS,sedim=()=>tamizado()&&(!hayQueSedimentar()||S.U.lect.length===A.LECTURAS.length)
+function limite(){
+ let l=S.lim;if(l.np)return {np:true};if(!(+l.LL>0)||!(+l.LP>0))return null
+ return +l.LL>+l.LP?{LL:+l.LL,LP:+l.LP}:{np:true,raro:true}
+}
+const curvaMedida=()=>sedim()?A.curva(filas(),hayQueSedimentar()?S.U.lect:[]):null
+const clase=()=>{let c=curvaMedida();return c&&A.clasifica(c,limite())}
+const hecho=k=>k===0?!!S.P.hecho:k===1?tamizado():k===2?sedim():!!clase()&&!clase().falta
+
+/* Preparación */
+function preparar(lavar){S.P.masa=+$('masa').value;S.P.q=A.preparar(A.porcion(S.s,S.P.masa,r),lavar);S.P.hecho=lavar?'lavada':'seca';S.T=vacioT();S.U=vacioU();pinta()}
+
+/* Tamizado */
+function agitar(){
+ if(raf)return parar(),pinta()
+ if(quieto){S.T.t+=2;return pinta()}
+ let ant=0;raf=requestAnimationFrame(function paso(ms){
+  let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;S.T.t=Math.min(30,S.T.t+dt*$('speed').value);dibujo();datos()
+  if(S.T.t>=30)return parar(),pinta()
+  raf=requestAnimationFrame(paso)});pinta()
+}
+function pesar(n){parar();if(!S.T.pes)S.T.pes=A.pesadas(S.P.q,S.T.t,r);S.T.n=n?N+1:S.T.n+1;pinta()}
+function otraVez(){S.T.pes=null;S.T.n=0;S.U=vacioU();pinta()}
+
+/* Sedimentación */
+function leer(){
+ let U=S.U,t=A.LECTURAS[U.lect.length],antes=U.lect.at(-1)?.t||0,fin=()=>{parar();U.lect.push(A.lectura(S.s,{t,T:+$('temp').value,disp:$('disp').value==='1',corte:.08},r));U.T=+$('temp').value;U.disp=$('disp').value==='1';pinta()}
+ if(quieto)return fin()
+ let ant=0,x=0;tAnim=antes
+ raf=requestAnimationFrame(function paso(ms){let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;x+=dt/1.1;tAnim=antes+(t-antes)*Math.min(1,x)**2;dibujo();datos();if(x>=1)return fin();raf=requestAnimationFrame(paso)});pinta()
+}
+function leerTodo(){parar();let T=+$('temp').value,disp=$('disp').value==='1';S.U={lect:S.U.lect.concat(A.LECTURAS.slice(S.U.lect.length).map(t=>A.lectura(S.s,{t,T,disp,corte:.08},r))),T,disp};pinta()}
+function otraSuspension(){S.U=vacioU();pinta()}
+
+function parar(){cancelAnimationFrame(raf);raf=0}
+function ir(k){parar();S.fase=k;pinta()}
+
+/* Mandos */
+function mandos(){
+ $('modes').innerHTML=FASES.map((f,k)=>'<button data-ir="'+k+'" class="'+(k===S.fase?'on':'')+'" aria-pressed="'+(k===S.fase)+'">'+f+(hecho(k)?'<span class="ok" aria-label="completado">✓</span>':'')+'</button>').join('')
+ LAB.centrar('modes')
+ let b=[],B=(id,t,on,off)=>b.push('<button data-a="'+id+'"'+(on?' class="on"':'')+(off?' disabled':'')+'>'+t+'</button>'),corre=!!raf,T=S.T,U=S.U
+ if(S.fase===0){if(S.P.hecho){B('ir1','Pasar al tamizado',1);B('porcion','Tomar otra porción')}else{B('lavar','Lavar y secar',1);B('seco','Tamizar sin lavar')}}
+ else if(S.fase===1){
+  if(!S.P.hecho)B('ir0','Ir a la preparación',1)
+  else if(tamizado()){B(hayQueSedimentar()?'ir2':'ir3',hayQueSedimentar()?'Pasar a la sedimentación':'Ver los resultados',1);B('otraVez','Volver a agitar')}
+  else{let listo=T.t>0&&A.porMinuto(S.P.q,T.t)<=1;if(!T.n){B('agitar',corre?'Parar':T.t?'Seguir agitando':'Agitar',corre||!listo,T.t>=30)}B('pesar',T.n?'Pesar el siguiente':'Pesar el primero',!corre&&(listo||T.n),corre||!T.t);B('pesarTodo','Pesar todos',0,corre||!T.t)}
+ }else if(S.fase===2){
+  if(!tamizado())B(S.P.hecho?'ir1':'ir0','Completar el tamizado',1)
+  else if(!hayQueSedimentar()||sedim()){B('ir3','Ver los resultados',1);if(U.lect.length)B('suspension','Repetir con otra suspensión')}
+  else{B('leer',U.lect.length?'Siguiente lectura':'Agitar y empezar',1,corre);B('leerTodo','Todas las lecturas',0,corre);if(U.lect.length)B('suspension','Empezar otra vez',0,corre)}
+ }else{if(!sedim())B(tamizado()?'ir2':S.P.hecho?'ir1':'ir0','Completar el ensayo',1);else B('otra','Ensayar otra muestra',hecho(3))}
+ let foco=document.activeElement?.dataset?.a;$('acciones').innerHTML=b.join('')
+ if(foco)($('acciones').querySelector('[data-a="'+foco+'"]:not(:disabled)')||$('acciones').querySelector('.on:not(:disabled)'))?.focus({preventScroll:true})
+ $('ritmo').hidden=S.fase!==1||!S.P.hecho||!!T.n
+ $('ajustes').hidden=!(S.fase===0||S.fase===2&&hayQueSedimentar());$('aMasa').hidden=S.fase!==0;$('aDisp').hidden=$('aTemp').hidden=S.fase!==2
+ $('masa').disabled=!!S.P.hecho;$('disp').disabled=$('temp').disabled=!!U.lect.length||corre
+}
+const HACER={lavar:()=>preparar(true),seco:()=>preparar(false),porcion:otraPorcion,agitar,pesar:()=>pesar(),pesarTodo:()=>pesar(true),otraVez,leer,leerTodo,suspension:otraSuspension,ir0:()=>ir(0),ir1:()=>ir(1),ir2:()=>ir(2),ir3:()=>ir(3),otra:()=>nuevo(S.k)}
+
+/* Dibujos: están en ident.js */
+function dibujo(){
+ let f=S.fase,P=S.P,h=''
+ if(f===0){let g=Array.from({length:130},(_,i)=>A.tamano(S.s.curva,Math.max(S.s.curva[0][1]+.01,100-(i+.5)/1.3)*1)||.001).filter(d=>!P.hecho||P.hecho==='seca'||d>.08)
+  h=IDE.muestra({granos:g,limpio:P.hecho==='lavada',pantalla:fmt(P.hecho==='lavada'?P.masa-P.q.ido:+$('masa').value,P.hecho?dm():0)+' g',texto:P.hecho==='lavada'?'Lavada sobre 0,08 mm y seca':'Suelo seco, sin lavar'})}
+ else if(f===1){let q=P.q,a=q?A.agitar(q,S.T.t):null,m=S.T.pes?[...S.T.pes.ret,S.T.pes.fondo].slice(0,S.T.n).map(v=>fmt(v,dm())):[],tot=q?q.masa:1
+  h=IDE.torre({D:A.TAMICES,parte:a?[...a.ret,a.fondo].map(v=>v/tot):Array(N+1).fill(0),masas:m,mueve:raf?6*Math.sin(performance.now()/45):0,texto:!q?'Tamices vacíos':fmt(S.T.t,S.T.t%1>.05?1:0)+' min de agitado'+(m.length?' · masas en g':'')})}
+ else if(f===2){let U=S.U,l=U.lect.at(-1),t=raf?tAnim:l?l.t:0,x=t?Math.log10(1+t)/Math.log10(1441):0,hay=hayQueSedimentar(),L=raf?null:l?.L??null
+  h=IDE.probeta({turbio:hay?1-.8*x:0,poso:hay?x:0,L,R:l&&!raf?'R = '+fmt(l.R,1):'',texto:!hay?'Probeta sin usar':t?reloj(t)+' desde que se dejó de agitar':'Suspensión recién agitada'})}
+ else{let c=curvaMedida(),k=c&&A.clasifica(c,limite()),s='';if(k){let y=30,arc=hayQueSedimentar()?A.pasa(c,.002):null,p=[['Grava',k.grava,'#b9c4cd'],['Arena',k.arena,'#ecd08a'],...(arc!=null?[['Limo',k.p200-arc,'#dcc19a'],['Arcilla',arc,'#cfa48f']]:[['Finos',k.p200,'#cfa48f']])];for(let [n,v,col] of p){let a=2.06*v;s+=IDE.rect(96,y,74,a,col,'stroke="#fff"')+(a>13?IDE.txt(182,y+a/2+5,n+' '+fmt(v,0)+' %','start'):'');y+=a}s+=IDE.rect(96,30,74,206,'none','stroke="var(--gris)"')}else s=IDE.rect(96,30,74,206,'#f0f4f3','stroke="var(--gris)"');h=IDE.grupo(s+IDE.txt(133,262,'Partes en peso'))}
+ $('cell').innerHTML=h
+}
+
+/* Lecturas */
+function datos(){
+ let P=S.P,T=S.T,U=S.U,v,l=U.lect.at(-1),fi=filas()
+ if(S.fase===0){let M=+$('masa').value,q=P.q;v=[['Porción',kg(M)],['D₉₀, a ojo · mm',fmt(D90(),D90()<1?2:0)],['Mínimo recomendado',kg(A.masaMinima(D90()))],['Se va al lavar · g',P.hecho==='lavada'?fmt(q.ido,dm()):P.hecho?'Sin lavar':'—']]}
+ else if(S.fase===1)v=[['Agitado · min',fmt(T.t,1)],['Pesados',Math.min(T.n,N+1)+' de '+(N+1)],['Último tamiz · mm',T.n>N?'Fondo':T.n?mm(A.TAMICES[T.n-1]):'—'],['Pasa · %',fi.length?fmt(fi.at(-1).pasa,1):'—']]
+ else if(S.fase===2)v=[['Tiempo',raf?reloj(tAnim):l?reloj(l.t):'—'],['Lectura R',l?fmt(l.R,1):'—'],['Diámetro · mm',l?fmt(l.D,4):'—'],['Pasa · %',l&&F()?fmt(l.P*F()/100,1):'—']]
+ else{let c=clase();v=[['Grava · %',c?fmt(c.grava,0):'—'],['Arena · %',c?fmt(c.arena,0):'—'],['Finos · %',c?fmt(c.p200,0):'—'],['SUCS',c?.sucs||'—']]}
+ $('meters').innerHTML=v.map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('')
+}
+
+function textos(){
+ let P=S.P,T=S.T,U=S.U,m='',t,min=A.masaMinima(D90()),M=+$('masa').value
+ if(S.fase===0){
+  m=D90()>=20?'Se ven cantos de varios centímetros':D90()>=2?'Se ven granos de varios milímetros':D90()>=.1?'Granos finos, como azúcar':'Casi todo es polvo'
+  t=P.hecho==='lavada'?['Lavada y seca','El agua se ha llevado '+fmt(P.q.ido,dm())+' g de finos. Lo que queda va a los tamices.']:P.hecho?['Sin lavar','Los finos siguen en la muestra, y parte se queda pegada a los granos. El resultado dará menos finos de los que hay.']
+  :M<min?['Porción pequeña','Con granos de este tamaño se recomiendan al menos '+kg(min)+'. Con '+kg(M)+' entran muy pocos granos gruesos y el resultado depende de la suerte.']:['Porción suficiente','Lávala sobre el tamiz de 0,08 mm para separar los finos, sécala en estufa y pésala otra vez.']
+ }else if(S.fase===1){
+  let x=T.t&&P.q?A.porMinuto(P.q,T.t):0;m=raf?'La torre vibra y cada grano busca su malla':T.n?'Se pesa lo retenido, de arriba abajo':'De la malla más gruesa a la más fina'
+  if(!P.hecho)t=['Falta la muestra','Toma una porción y prepárala antes de tamizar.']
+  else if(raf)t=['Agitando','Para cuando creas que ya no pasa casi nada de un tamiz a otro.']
+  else if(tamizado()){let p=A.perdida(T.pes.tras,T.pes.ret,T.pes.fondo);t=['Tamizado completo','Lo pesado suma un '+fmt(Math.max(0,p),1)+' % menos de lo que entró. '+(hayQueSedimentar()?'Pasa el '+fmt(F(),0)+' % por 0,08 mm: para saber cuánto es limo y cuánto arcilla hace falta la sedimentación.':'Solo pasa el '+fmt(F(),1)+' % por 0,08 mm. Con menos del 10 % de finos no se suele sedimentar.')]}
+  else if(T.n)t=['Pesando','Retenido en '+mm(A.TAMICES[T.n-1])+' mm: '+fmt(T.pes.ret[T.n-1],dm())+' g. '+(A.porMinuto(P.q,T.t)>1?'Se agitó poco: algunos tamices llevan material que debía haber pasado.':'La curva se dibuja a medida que pesas.')]
+  else if(!T.t)t=['Torre montada','Vierte la muestra arriba y agita. La vibración tarda unos minutos en repartirla.']
+  else t=x>1?['Todavía pasa material','En un minuto más pasaría hasta el '+fmt(x,x<10?1:0)+' % de lo retenido en un tamiz. El criterio es parar cuando sea el 1 % o menos.']:['Suficiente','En un minuto más pasaría menos del 1 % de lo retenido en cualquier tamiz. Ya puedes pesar.']
+ }else if(S.fase===2){
+  let l=U.lect.at(-1);m=raf?'Los granos grandes caen antes':l?'El densímetro se hunde más cuanto más clara está el agua':'50 g de finos en un litro de agua'
+  if(!tamizado())t=['Falta el tamizado','La sedimentación se hace con lo que pasa por 0,08 mm.'];else if(!hayQueSedimentar())t=['No hace falta','Pasa menos del 10 % por 0,08 mm. La curva termina en el tamizado.']
+  else if(raf)t=['Sedimentando','Primero se posan los limos. Las arcillas siguen flotando horas después.']
+  else if(!l)t=$('disp').value==='1'?['Probeta preparada','El dispersante separa las partículas de arcilla. Agita la suspensión y pon en marcha el cronómetro.']:['Sin dispersante','Las arcillas tienden a pegarse entre sí. Prueba y compara el resultado.']
+  else if(sedim())t=U.disp?['Sedimentación completa','A las 24 horas solo quedan en suspensión partículas de menos de '+fmt(l.D*1000,1)+' micras. La curva ya está entera.']:['Sedimentación completa','Sin dispersante, los flóculos han caído como granos de limo: se mide mucha menos arcilla de la que hay. Repite con dispersante.']
+  else t=['Lectura a '+reloj(l.t),'A la profundidad del bulbo ya no quedan partículas mayores de '+fmt(l.D,3)+' mm. En suspensión sigue el '+fmt(l.P,0)+' % de los finos.']
+ }else{
+  let c=clase();m='Según la curva medida'
+  t=!c?['Faltan datos','Completa el tamizado'+(tamizado()?' y la sedimentación':'')+' para dibujar la curva entera.']:c.falta?['Faltan los límites','Pasa el '+fmt(c.p200,0)+' % por 0,08 mm. Con un 5 % o más de finos, el símbolo depende de LL y LP. Escríbelos abajo.']:[c.sucs+' · '+c.aashto.grupo+' ('+c.aashto.IG+')','Es una '.replace('una',/^M|^CL-ML/.test(c.sucs)&&c.sucs!=='CL-ML'?'un':'una')+A.nombre(c.sucs)+'.']
+ }
+ $('sampleText').textContent=m;$('lesson').innerHTML='<strong>'+t[0]+'</strong>'+t[1]
+}
+
+/* Gráficas */
+const Tx=(x,y,s,a='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:4px">'+s+'</text>'
+const O=(x,y,c,rr=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+c+'" stroke="#fff" stroke-width="1.5"/>'
+function plot(){
+ let s='',g=''
+ if(S.fase===0){
+  let e=ejes({x:[.1,100],y:[1.6,4.2],lx:true,xt:'D₉₀, tamaño por el que pasa el 90 % (mm)',yt:'Masa seca (g)'}),{px,py}=e,lm=Math.log10,M=+$('masa').value,ok=M>=A.masaMinima(D90()),I=A.MINIMOS
+  s=e.svg.replace(/<text x="67"[^>]*>[^<]*<\/text>/g,'').replace(/<path d="M74 [\d.]+H570" stroke="var\(--rejilla\)"\/>/g,'')+[100,1000,10000].map(v=>'<path d="M74 '+py(lm(v))+'H570" stroke="var(--rejilla)"/><text x="67" y="'+(py(lm(v))+5)+'" text-anchor="end">'+fmt(v,0)+'</text>').join('')
+  let d='M'+px(.1)+' '+py(lm(I[0][1])),a=.1;I.forEach(([x,m],i)=>{d+='V'+py(lm(m))+'H'+px(x)});d+='H570';s+='<path d="'+d+'" fill="none" stroke="var(--tinta)" stroke-width="2.6"/>'+Tx(px(.13),py(lm(240)),'Mínimo recomendado')+O(px(Math.max(.1,D90())),py(lm(M)),ok?'var(--accion)':'var(--carga)',9)+Tx(px(Math.max(.1,D90()))+(D90()>8?-14:14),py(lm(M))+(M>=5000?20:-10),'Tu porción',D90()>8?'end':'start')
+  g='Cuanto más grueso es el suelo, más masa hace falta para que haya granos de todos los tamaños.'
+ }else{
+  let e=ejes({x:[.0005,100],y:[0,114],lx:true,xt:'Tamaño (mm), escala logarítmica',yt:'Pasa (%)'}),{px,py}=e,f=filas(),c=curvaMedida()
+  s=[[.0005,.002,'Arcilla','#cfa48f'],[.002,.06,'Limo','#dcc19a'],[.06,2,'Arena','#ecd08a'],[2,100,'Grava','#b9c4cd']].map(([a,b,n,col])=>'<rect x="'+px(a)+'" y="24" width="'+(px(b)-px(a))+'" height="24" fill="'+col+'"/><text x="'+(px(a)+px(b))/2+'" y="42" text-anchor="middle" style="fill:var(--tinta)">'+n+'</text>').join('')+e.svg.replace(/(<path d="M[\d.]+) 24V272/g,'$1 48V272')
+  if(S.fase===3&&c)s+='<polyline fill="none" points="'+S.s.curva.map(([d,p])=>px(d)+','+py(p)).join(' ')+'" stroke="var(--celda)" stroke-width="6" opacity=".3"/>'
+  let F0=F(),sed=S.U.lect.map(l=>[l.D,l.P*F0/100]),tam=f.map(q=>[q.d,q.pasa]),L=(a,col)=>a.length>1?'<polyline fill="none" points="'+a.map(([d,p])=>px(d)+','+py(p)).join(' ')+'" stroke="'+col+'" stroke-width="3"/>':''
+  s+=L(tam,'var(--carga)')+(tamizado()&&sed.length?L([tam.at(-1),...sed],'var(--accion)'):'')+tam.map(([d,p])=>O(px(d),py(p),'var(--carga)',5.5)).join('')+(tamizado()?sed.map(([d,p])=>O(px(d),py(p),'var(--accion)',5.5)).join(''):'')
+  if(S.fase===3&&c){let k=A.coeficientes(c);for(let [n,d] of [[10,k.D10],[30,k.D30],[60,k.D60]])if(d&&k.D10&&A.pasa(c,.08)<50)s+='<path d="M74 '+py(n)+'H'+px(d)+'V272" fill="none" stroke="var(--tinta)" stroke-width="1.6" stroke-dasharray="6 5"/>'+Tx(px(d)+(n===10?-6:5),py(n)+(n===10?-7:18),'D'+String(n).replace(/\d/g,x=>'₀₁₂₃₄₅₆₇₈₉'[x]),n===10?'end':'start')
+   g='La banda azul es la curva asignada al suelo. En ocre, tu tamizado'+(sed.length?', y en verde, tu sedimentación.':'.')}
+  else g=S.fase===3?'La curva aparecerá al completar el ensayo.':S.fase===2?(sed.length?'En verde, los puntos de la sedimentación, que continúan la curva del tamizado.':'La sedimentación continúa la curva por la izquierda.'):f.length?'Cada tamiz da un punto. Un tramo vertical indica muchos granos de ese tamaño.':'Cada pesada añadirá un punto, empezando por la derecha.'
+ }
+ $('plot').innerHTML=s;$('guide').textContent=g
+}
+
+/* Cuaderno */
+const tab=(cab,f)=>'<div class="scroll" tabindex="0" role="region" aria-label="Lecturas"><table><thead><tr>'+cab.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+f.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function cuaderno(){
+ let P=S.P,T=S.T,U=S.U,h='',m='',fi=filas(),M=P.masa
+ $('tituloC').textContent=['Cuaderno de la preparación','Cuaderno del tamizado','Cuaderno de la sedimentación','Resultados'][S.fase]
+ if(S.fase===0){h='<p class="sub">'+(P.hecho?'Porción de '+fmt(M,0)+' g, '+(P.hecho==='lavada'?'lavada sobre el tamiz de 0,08 mm.':'sin lavar.'):'La masa seca inicial es el 100 % de la curva. Apúntala antes de lavar.')+'</p>';if(P.hecho==='lavada')m='<p>Perdido al lavar = '+fmt(M,dm())+' − '+fmt(M-P.q.ido,dm())+' = '+fmt(P.q.ido,dm())+' g, el '+fmt(100*P.q.ido/M,1)+' % de la muestra</p>'}
+ else if(S.fase===1){
+  h=fi.length?tab(['Tamiz (mm)','Retenido (g)','Acumulado (g)','Pasa (%)'],[...fi.map(f=>[mm(f.d),fmt(f.ret,dm()),fmt(f.acum,dm()),fmt(f.pasa,1)]),...(tamizado()?[['Fondo',fmt(T.pes.fondo,dm()),'','']]:[])]):'<p class="sub">Aquí se anotará lo retenido en cada tamiz.</p>'
+  if(fi.length){let f=fi.at(-1);m='<p>Pasa por '+mm(f.d)+' mm = 100 · ('+fmt(M,0)+' − '+fmt(f.acum,dm())+') / '+fmt(M,0)+' = '+fmt(f.pasa,1)+' %</p>'}
+ }else if(S.fase===2){
+  h=U.lect.length?tab(['Tiempo','R','L (cm)','D (mm)','De los finos (%)','Pasa (%)'],U.lect.map(l=>[reloj(l.t),fmt(l.R,1),fmt(l.L,1),fmt(l.D,4),fmt(l.P,1),F()?fmt(l.P*F()/100,1):'—'])):'<p class="sub">'+(tamizado()&&!hayQueSedimentar()?'En este suelo no se sedimenta.':'Se hacen siete lecturas, de los 2 minutos a las 24 horas.')+'</p>'
+  let l=U.lect.at(-1);if(l&&F())m='<p>D = K √(L/t) = '+fmt(A.K(S.s.G,U.T),5)+' · √('+fmt(l.L,1)+' / '+l.t+') = '+fmt(l.D,4)+' mm</p><p>Lectura corregida = '+fmt(l.R,1)+' − '+(l.R0<0?'('+fmt(l.R0,1).replace('-','−')+')':fmt(l.R0,1))+' = '+fmt(l.Rc,1)+'. La resta es la lectura en una probeta sin suelo.</p><p>De los finos: 100 · '+fmt(l.Rc,1)+' · '+fmt(A.alfa(S.s.G),2)+' / '+A.W+' = '+fmt(l.P,1)+' %. Del suelo: '+fmt(l.P,1)+' · '+fmt(F(),1)+' / 100 = '+fmt(l.P*F()/100,1)+' %</p>'
+ }else{
+  let c=clase()
+  if(!c)h='<p class="sub">Completa el ensayo para ver los coeficientes y la clasificación.</p>'
+  else{
+   let R=A.clasifica(S.s.curva,A.limites(S.s)),grueso=c.p200<=12,no=c.p200<50?'No se usa con más del 12 % de finos':'No se usa en suelos finos',k=(n,v,d)=>v==null?'—':fmt(v,d)
+   h='<div class="resumen"><div>Uniformidad<strong>C<sub>u</sub> = '+(grueso?k('',c.Cu,c.Cu>=20?0:1):'—')+'</strong><span class="real">'+(grueso&&R.Cu?'Del suelo: '+fmt(R.Cu,R.Cu>=20?0:1):grueso?'':no)+'</span></div><div>Curvatura<strong>C<sub>c</sub> = '+(grueso?k('',c.Cc,2):'—')+'</strong><span class="real">'+(grueso&&R.Cc?'Del suelo: '+fmt(R.Cc,2):grueso?'':no)+'</span></div><div>SUCS<strong>'+(c.sucs||'Pendiente')+'</strong><span class="real">'+(c.falta?'Faltan LL y LP':'Del suelo: '+R.sucs)+'</span></div><div>AASHTO<strong>'+(c.aashto?c.aashto.grupo+' ('+c.aashto.IG+')':'Pendiente')+'</strong><span class="real">'+(c.falta?'Faltan LL y LP':'Del suelo: '+R.aashto.grupo+' ('+R.aashto.IG+')')+'</span></div></div>'
+   if(c.p200>=5)h+='<h3>Límites de la fracción fina</h3><div class="limites"><label>LL (%)<input id="lLL" type="number" min="10" max="120" step="1" value="'+(+S.lim.LL||'')+'"'+(S.lim.np?' disabled':'')+'></label><label>LP (%)<input id="lLP" type="number" min="5" max="70" step="1" value="'+(+S.lim.LP||'')+'"'+(S.lim.np?' disabled':'')+'></label><label class="np"><input id="lNP" type="checkbox"'+(S.lim.np?' checked':'')+'>No plástico</label><button data-lim="1">Usar los de este suelo</button></div><p class="sub">Se obtienen con el simulador de los <a href="limites-atterberg.html">límites de Atterberg</a>.</p>'
+   if(limite()?.raro)h+='<p class="aviso">LP no es menor que LL. En ese caso el suelo se trata como no plástico.</p>'
+   h+='<div id="pasos">'+pasos(c)+'</div>'
+   if(grueso&&c.D10)m='<p>D₁₀ = '+fmt(c.D10,c.D10<.1?3:2)+' mm, D₃₀ = '+fmt(c.D30,2)+' mm, D₆₀ = '+fmt(c.D60,2)+' mm</p><p>C<sub>u</sub> = D₆₀ / D₁₀ = '+fmt(c.Cu,1)+' y C<sub>c</sub> = D₃₀² / (D₆₀ · D₁₀) = '+fmt(c.Cc,2)+'</p>'
+  }
+ }
+ $('cuaderno').innerHTML=h;$('math').innerHTML=m
+}
+/* El camino del SUCS, paso a paso */
+function pasos(c){
+ let p=[],n=v=>fmt(v,0)+' %',g=100-c.p4>(100-c.p200)/2
+ if(c.p200>=50)p.push('Pasa el '+n(c.p200)+' por 0,08 mm, el 50 % o más: es un <b>suelo fino</b>.',c.falta?'El símbolo se lee en la carta de Casagrande: faltan LL y LP.':c.np?'Es no plástico: va con los limos, <b>ML</b>.':'IP = '+c.LL+' − '+(c.LL-c.IP)+' = '+c.IP+', y la línea A vale '+fmt(.73*(c.LL-20),1)+'. En la carta es <b>'+c.sucs+'</b>.')
+ else{
+  p.push('Pasa el '+n(c.p200)+' por 0,08 mm, menos del 50 %: es un <b>suelo grueso</b>.','De la parte gruesa, '+(g?'más':'menos')+' de la mitad queda en el tamiz de 5 mm: es <b>'+(g?'grava, G':'arena, S')+'</b>.')
+  let w=c.Cu>=(g?4:6)&&c.Cc>=1&&c.Cc<=3,gr='C<sub>u</sub> = '+fmt(c.Cu,1)+' y C<sub>c</sub> = '+fmt(c.Cc,2)+'. Se pide C<sub>u</sub> ≥ '+(g?4:6)+' y C<sub>c</sub> entre 1 y 3: '+(w?'se cumple, bien graduada, <b>W</b>.':'no se cumple, mal graduada, <b>P</b>.'),fi=c.falta?'Los finos deciden la segunda letra: faltan LL y LP.':'Los finos son '+(c.np?'no plásticos':A.carta(c.LL,c.IP))+'. '
+  if(c.p200<5)p.push('Finos por debajo del 5 %: manda la forma de la curva. '+gr);else if(c.p200>12)p.push('Finos por encima del 12 %: manda su plasticidad. '+fi+(c.falta?'':'El símbolo es <b>'+c.sucs+'</b>.'));else p.push('Finos entre el 5 y el 12 %: símbolo doble. '+gr,fi+(c.falta?'':'El símbolo es <b>'+c.sucs+'</b>.'))
+ }
+ return '<h3>Cómo se llega al símbolo SUCS</h3><ol class="pasos">'+p.map(x=>'<li>'+x+'</li>').join('')+'</ol>'
+}
+const QUIZ=[
+ [['¿Por qué una grava necesita una porción mayor que una arena?','Para que haya bastantes granos de los más grandes','Porque pesa más y tarda más en secarse','En 500 g caben muy pocos cantos de 30 mm: uno más o menos cambia el resultado.'],1],
+ [['Sobre el tamiz de 0,4 mm quedan 90 g y encima había 210 g. La muestra era de 500 g. ¿Cuánto pasa por 0,4 mm?','El 40 %','El 82 %','Se resta todo lo retenido hasta ese tamiz: 100 · (500 − 300) / 500.'],0],
+ [['¿Para qué se añade dispersante al agua?','Para que las arcillas no se peguen entre sí','Para que los granos caigan más deprisa','Agrupadas en flóculos, las arcillas caen como limos y se mide menos arcilla.'],1],
+ [['Un suelo tiene Cu = 60 y Cc = 0,1. ¿Está bien graduado?','No, le faltan tamaños intermedios','Sí, porque Cu es muy alto','Hay que mirar los dos coeficientes: Cc debe estar entre 1 y 3.'],0]]
+function pinta(){
+ mandos();dibujo();datos();textos();if(!raf){plot();cuaderno()}
+ if(quizK!==S.fase){quizK=S.fase;LAB.pregunta(QUIZ[quizK][0],QUIZ[quizK][1])}
+}
+
+/* Eventos */
+IDE.navegar('granulometria')
+$('suelo').innerHTML=Object.entries(A.SUELOS).map(([k,s])=>'<option value="'+k+'">'+s.nombre+'</option>').join('')+'<option value="incognita">Muestra incógnita</option>'
+$('masa').innerHTML=A.MASAS.map(m=>'<option value="'+m+'">'+(m<1000?m+' g':m/1000+' kg')+'</option>').join('')
+const empezado=()=>S&&S.T.n>0
+$('suelo').onchange=async e=>{let k=e.target.value;if(empezado()&&!await LAB.confirmar('Se borrarán las pesadas y lecturas de esta muestra.','Cambiar de muestra')){e.target.value=S.k;return}nuevo(k)}
+$('nueva').onclick=async()=>{if(!empezado()||await LAB.confirmar('Se borrarán las pesadas y lecturas, y empezará un ensayo nuevo.','Empezar de nuevo'))nuevo($('suelo').value)}
+$('masa').onchange=()=>{S.P.masa=+$('masa').value;pinta()}
+$('disp').onchange=$('temp').onchange=()=>pinta()
+$('modes').onclick=e=>{let b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir)}
+$('acciones').onclick=e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)HACER[b.dataset.a]()}
+$('cuaderno').onclick=e=>{if(e.target.closest('[data-lim]')){let l=A.limites(S.s);S.lim=l.np?{LL:'',LP:'',np:true}:{LL:l.LL,LP:l.LP,np:false};pinta()}}
+$('cuaderno').onchange=e=>{let k={lLL:'LL',lLP:'LP'}[e.target.id];if(k)S.lim[k]=e.target.validity.valid?e.target.value:'';else if(e.target.id==='lNP')S.lim.np=e.target.checked;else return
+ let otro=e.target.id;setTimeout(()=>{let act=document.activeElement?.id;pinta();(act&&$(act)||$(otro))?.focus({preventScroll:true})})}
+$('ejemplo').onclick=async()=>{
+ if(empezado()&&!await LAB.confirmar('Las pesadas y lecturas actuales se cambiarán por las del ejemplo.','Ver el ejemplo'))return
+ parar();let f=S.fase,M=Math.max(500,A.masaMinima(D90()));$('masa').value=A.MASAS.find(m=>m>=M);$('disp').value='1';$('temp').value='20'
+ preparar(true);S.T.t=10;while(A.porMinuto(S.P.q,S.T.t)>1)S.T.t++;S.T.pes=A.pesadas(S.P.q,S.T.t,r);S.T.n=N+1;if(hayQueSedimentar())leerTodo()
+ let l=A.limites(S.s);S.lim=l.np?{LL:'',LP:'',np:true}:{LL:l.LL,LP:l.LP,np:false};S.fase=f===0?3:f;pinta()}
+$('download').onclick=()=>{
+ let n=v=>typeof v==='number'?(Number.isInteger(v)?v:fmt(v,Math.abs(v)<.1?4:2)):v,c=clase(),p='pendiente'
+ let f=[['tipo','simulación didáctica, granulometría'],['muestra',S.s.nombre],['masa_seca_g',S.P.masa],['preparacion',S.P.hecho||p],['agitado_min',S.T.t],['grava_pct',c?c.grava:p],['arena_pct',c?c.arena:p],['finos_pct',c?c.p200:p],['Cu',c?.Cu??p],['Cc',c?.Cc??p],['SUCS',c?.sucs||p],['AASHTO',c?.aashto?c.aashto.grupo+' ('+c.aashto.IG+')':p],[],['tamiz_mm','retenido_g','acumulado_g','pasa_pct'],...filas().map(x=>[x.d,x.ret,x.acum,x.pasa]),[],['tiempo_min','lectura_R','L_cm','D_mm','pasa_pct'],...(F()?S.U.lect.map(l=>[l.t,l.R,l.L,l.D,l.P*F()/100]):[])]
+ LAB.descargar('granulometria.csv','\ufeff'+f.map(a=>a.map(n).join(';')).join('\r\n'))
+}
+/* Al actualizarse la página publicada se conserva el ensayo en curso */
+function empezar(d){
+ if(d?.S?.s){S=d.S;$('suelo').value=S.k;$('masa').value=S.P.masa;if(S.U.T){$('temp').value=S.U.T;$('disp').value=S.U.disp?'1':'0'}quizK=-1;pinta()}else nuevo('grava')
+}
+window.claude?.hot?.snapshot?.(()=>({S}))
+if(window.claude?.hot?.ready)window.claude.hot.ready(empezar);else empezar(window.claude?.hot?.data)
+}
+</script></body></html>
