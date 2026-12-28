@@ -39,7 +39,7 @@
 <details><summary>Referencias y alcance</summary>
 <p>Criterios de ISO 17892-7:2017, 6.4. Sin otro límite especificado, el ensayo para al 15 % de deformación, a 5 puntos porcentuales tras el pico o con una caída del 20 % respecto al pico, lo que ocurra antes. La rotura se identifica por el pico de tensión o, sin pico, por el límite de deformación. El registro cada 0,025 puntos es una elección de esta simulación. <a href="https://www.iso.org/standard/70789.html" target="_blank" rel="noopener">Ficha de la norma en ISO</a>.</p></details>
 <p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sirve para dimensionar.</p></div>
-<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/lab.js?v=1"></script><script src="assets/simple.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id),{fmt,prensa,ejes}=LAB
 const perfiles=['Frágil','Intermedio','Dúctil'],claves=['rigido','medio','ductil'],graphs=['q – εₐ','Círculo de Mohr','Fuerza – ΔH','Área – εₐ']
@@ -47,21 +47,6 @@ const phases=['Preparación','Medición','Montaje','Compresión','Rotura','Resul
 const PRE=30 // pasos de animación previos a la carga
 let mode=1,chart=0,t=0,raf=0,corriendo=false,p,rows=[],starts=[],valid=false,prev=-1,memo={k:0,ini:true,t:0}
 
-/* Modelo */
-function record(e,c=p){
- let x=e/c.peak,q=c.profile==='ductil'?c.qu*(1-Math.exp(-3*e/15))/(1-Math.exp(-3)):c.qu*x*Math.exp(1-x)
- let A=c.A0/(1-e/100),d=c.height*e/100
- return {e,q,A,F:q*A/1000,time:e/c.rate,d,h:c.height-d}
-}
-function bisecar(f,lo,hi){for(let i=0;i<60;i++){let m=(lo+hi)/2;f(m)?hi=m:lo=m}return hi}
-function parada(c){ // ISO 17892-7, 6.4: lo que ocurra antes
- let e=15,por='deformación axial del 15 %'
- if(c.profile!=='ductil'){
-  if(record(15,c).q<=.8*c.qu){let x=bisecar(v=>record(v,c).q<=.8*c.qu,c.peak,15);if(x<e){e=x;por='descenso del 20 % respecto a la tensión de pico'}}
-  if(c.peak+5<e){e=c.peak+5;por='5 puntos porcentuales de deformación tras el pico'}
- }
- return {e,por}
-}
 function value(id){let a=$(id),mal=!a.value||!a.validity.valid&&!a.validity.stepMismatch;a.setAttribute('aria-invalid',mal);if(mal)throw Error('Revisa '+a.closest('label').textContent.trim()+' · intervalo '+a.min.replace('.',',')+' a '+a.max+'.');return +a.value}
 function compute(conservar){ // al editar un dato se conserva la fase que se está viendo
  stop();if(valid)memo={k:phaseIndex(t),ini:starts.includes(t),t}
@@ -72,15 +57,10 @@ function compute(conservar){ // al editar un dato se conserva la fase que se est
  $('warn').textContent=''
  try{
   let c={profile,diameter:value('diameter'),height:value('height'),qu:value('qu'),peak:ductil?5:value('peak'),rate:value('rate')}
-  c.A0=Math.PI*c.diameter**2/4;c.fin=parada(c);p=c
-  let H=c.height/c.diameter
-  $('geometry').textContent='A₀ = '+fmt(c.A0)+' mm² · H₀/D₀ = '+fmt(H)+(H<1.3||H>3.5?'. Esbeltez alejada de la habitual, próxima a 2. Los platos o el pandeo alterarían un ensayo real.':'')
-  rows=[];for(let k=0;k*.025<c.fin.e-1e-8;k++)rows.push(record(Math.round(k*25)/1000))
-  rows.push(record(c.fin.e))
-  p.rot=record(ductil?c.fin.e:Math.min(c.peak,c.fin.e))
-  p.E50=p.rot.q/2/(bisecar(v=>record(v).q>=p.rot.q/2,0,p.rot.e)/100)/1000
-  let ir=rows.findIndex(r=>r.e>=p.rot.e-1e-8)
-  starts=[0,10,20,PRE,PRE+ir,PRE+rows.length] // un paso final para los resultados
+  let r=SIM.ensayo(c);p=r.p;rows=r.rows
+  let H=p.height/p.diameter
+  $('geometry').textContent='A₀ = '+fmt(p.A0)+' mm² · H₀/D₀ = '+fmt(H)+(H<1.3||H>3.5?'. Esbeltez alejada de la habitual, próxima a 2. Los platos o el pandeo alterarían un ensayo real.':'')
+  starts=[0,10,20,PRE,PRE+r.rotura,PRE+rows.length] // un paso final para los resultados
   t=memo.ini?starts[memo.k]:Math.max(starts[memo.k],Math.min(memo.t,starts[memo.k+1]-1))
   valid=true
  }catch(e){$('warn').textContent=e.message}
