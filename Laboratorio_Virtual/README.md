@@ -1,10 +1,11 @@
 # Laboratorio Virtual
 
-Aplicación web con once simuladores de ensayos de Mecánica de Suelos: <https://me1lopig.github.io/Laboratorio_Virtual/>
+Aplicación web con doce simuladores de ensayos de Mecánica de Suelos: <https://me1lopig.github.io/Laboratorio_Virtual/>
 
 | Grupo | Ensayos | Normas |
 |---|---|---|
 | [`identificacion/`](identificacion/) | Granulometría por tamizado y sedimentación, con clasificación SUCS y AASHTO, y límites de Atterberg | UNE-EN ISO 17892-4 y 17892-12 |
+| [`compactacion/`](compactacion/) | Proctor normal y modificado, con grado de compactación en obra | UNE 103500 y UNE 103501 |
 | [`resistencia/`](resistencia/) | Compresión simple, compresión confinada, triaxial UU, CU y CD, y corte directo | UNE-EN ISO 17892-7, 17892-8, 17892-9 y 17892-10 |
 | [`deformabilidad/`](deformabilidad/) | Edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe | UNE-EN ISO 17892-5, UNE 103601, UNE 103602, NLT 254 y UNE 103406, UNE 103600 |
 
@@ -16,7 +17,7 @@ Enlaces directos a cada modalidad del triaxial: `resistencia/triaxial.html#uu`, 
 
 ```text
 Laboratorio_Virtual/
-├── index.html          # Portal: los tres grupos y la tabla de parámetros
+├── index.html          # Portal: los cuatro grupos y la tabla de parámetros
 ├── assets/
 │   ├── lab.css, fonts/ # Colores, tipografía (Fira Sans, licencia OFL) y componentes comunes
 │   ├── lab.js          # Catálogo de resistencia, navegación, prensa, ejes, diálogos y descargas
@@ -24,6 +25,7 @@ Laboratorio_Virtual/
 ├── identificacion/     # Páginas de los ensayos
 │   └── assets/         # ident.js: catálogo, navegación y dibujos de los equipos
 │                       # Motores sin interfaz: granulometria y atterberg
+├── compactacion/       # Página del Proctor. assets/: compact.js, con catálogo y dibujos, y el motor proctor
 ├── resistencia/        # Páginas de los ensayos. assets/: motores simple, confinada, triaxial y corte
 ├── deformabilidad/     # Páginas de los ensayos
 │   └── assets/         # deform.js: catálogo, ejes, célula y aparato Lambe. deform.css: estilo propio
@@ -37,12 +39,12 @@ Laboratorio_Virtual/
 node --test Laboratorio_Virtual/tests/*.test.cjs
 ```
 
-Se ejecutan solas en GitHub en cada cambio. Los once ensayos tienen el cálculo en un motor sin interfaz, con sus propias pruebas. El triaxial se contrasta además con fichas de laboratorio publicadas.
+Se ejecutan solas en GitHub en cada cambio. Los doce ensayos tienen el cálculo en un motor sin interfaz, con sus propias pruebas. El triaxial se contrasta además con fichas de laboratorio publicadas.
 
 ## Añadir un ensayo
 
 1. Crea su página en la carpeta del grupo.
-2. Añade una entrada a `ENSAYOS`: `identificacion/assets/ident.js` para identificación, `assets/lab.js` para resistencia, `deformabilidad/assets/deform.js` para deformabilidad. Aparece en el portal, en la navegación y en las tablas.
+2. Añade una entrada a `ENSAYOS`: `identificacion/assets/ident.js` para identificación, `compactacion/assets/compact.js` para compactación, `assets/lab.js` para resistencia, `deformabilidad/assets/deform.js` para deformabilidad. Aparece en el portal, en la navegación y en las tablas.
 3. Añade su parámetro en `PARAMETROS` (`assets/portal.js`). Las pruebas avisan si falta.
 4. Añade su dibujo en `DIB`, en el `index.html` del grupo y en el del portal.
 

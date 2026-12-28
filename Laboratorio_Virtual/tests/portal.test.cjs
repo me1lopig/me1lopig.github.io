@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const AQUI = path.join(__dirname, '..'), lee = f => fs.readFileSync(path.join(AQUI, f), 'utf8');
 const ctx = {addEventListener() {}, document: {}}; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['assets/lab.js', 'deformabilidad/assets/deform.js', 'identificacion/assets/ident.js', 'assets/portal.js']) vm.runInContext(lee(f), ctx);
+for (const f of ['assets/lab.js', 'deformabilidad/assets/deform.js', 'identificacion/assets/ident.js', 'compactacion/assets/compact.js', 'assets/portal.js']) vm.runInContext(lee(f), ctx);
 const {PORTAL} = ctx, cat = id => PORTAL.GRUPOS.find(g => g.id === id).catalogo();
 
 test('todos los ensayos de los catálogos tienen su página', () => {
