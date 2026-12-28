@@ -53,6 +53,7 @@ summary{padding:4px 0}
 @media(max-width:1100px){.bench{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}#meters{grid-template-columns:repeat(3,minmax(0,1fr))}#meters article:nth-child(n){border-radius:0}}
 @media(max-width:860px){main{margin-top:10px}#form{order:2}}
 @media(max-width:600px){
+  #labnav a:not(.casa){padding:6px 0 7px}#labnav .otro{padding-bottom:12px}
   .bench{grid-template-columns:minmax(0,1fr)}.bench #cell{max-height:185px}
   #cell text{font-size:15px}.plot text{font-size:20px}
   .fases{margin-bottom:2px}.mando button,.mando select{padding:8px 10px}

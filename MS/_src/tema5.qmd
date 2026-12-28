@@ -114,6 +114,11 @@ Sirven para tantear y para detectar ensayos dudosos. Su validez es local:
 | $C_c = 0{,}30\,(e_0 - 0{,}27)$ | Hough, suelos cohesivos inorgánicos |
 | $C_c = 0{,}0115\,w$ | Suelos orgánicos y turbas, con $w$ en % |
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Una arcilla expansiva hace lo contrario: al mojarse **sube**, y empuja la cimentación si esta pesa poco. Con la misma célula edométrica se mide su [presión de hinchamiento](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/presion-hinchamiento.html) (UNE 103602), que es la carga necesaria para que no se mueva. Haz el ensayo y lee en la curva cuánto subiría bajo la presión de tu cimentación.
+:::
+
 ## 5.3 Cuánto asienta: cálculo del asiento
 
 Para una capa de espesor $H$ con tensión efectiva inicial $\sigma_0'$ en su centro y un incremento $\Delta\sigma$, hay tres casos:
