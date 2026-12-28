@@ -1,13 +1,13 @@
 // node --test Laboratorio_Virtual/tests/paginas.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const APP = path.join(__dirname, '..'), WEB = path.join(APP, '..');
-const paginas = ['', 'identificacion', 'compactacion', 'resistencia', 'deformabilidad'].flatMap(d => fs.readdirSync(path.join(APP, d)).filter(f => f.endsWith('.html')).map(f => path.join(APP, d, f)));
+const paginas = ['', 'identificacion', 'compactacion', 'agua', 'resistencia', 'deformabilidad'].flatMap(d => fs.readdirSync(path.join(APP, d)).filter(f => f.endsWith('.html')).map(f => path.join(APP, d, f)));
 const corto = f => path.relative(APP, f), lee = f => fs.readFileSync(f, 'utf8');
 /* Rutas locales de src y href escritas en la página. Las que se montan con variables las cubre portal.test.cjs */
 const rutas = t => [...t.matchAll(/(?:src|href)="([^"'<>+]+)"/g)].map(m => m[1]).filter(u => !/^(https?:|data:|#|mailto:)/.test(u));
 const existe = (f, u) => { const p = path.join(path.dirname(f), u.split(/[?#]/)[0]); return fs.existsSync(p) && (!fs.statSync(p).isDirectory() || fs.existsSync(path.join(p, 'index.html'))); };
 
-test('están el portal, los cuatro grupos y los trece ensayos', () => assert.equal(paginas.length, 18));
+test('están el portal, los cinco grupos y los catorce ensayos', () => assert.equal(paginas.length, 20));
 test('ninguna página apunta a un archivo que no existe', () => { for (const f of paginas) for (const u of rutas(lee(f))) assert.ok(existe(f, u), corto(f) + ' → ' + u); });
 test('la aplicación no usa archivos de fuera de su carpeta', () => {
   for (const f of paginas) for (const u of rutas(lee(f))) { assert.ok(!u.startsWith('/'), corto(f) + ' → ' + u); assert.ok(!path.relative(APP, path.join(path.dirname(f), u.split(/[?#]/)[0])).startsWith('..'), corto(f) + ' → ' + u); }
