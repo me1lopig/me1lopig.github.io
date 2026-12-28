@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensayo Proctor · Compactación</title>
+<meta name="description" content="Simulador didáctico del ensayo Proctor normal y modificado, UNE 103500 y UNE 103501: amasado, compactación por capas, pesadas, curva de compactación, densidad seca máxima, humedad óptima y grado de compactación en obra.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
+<style>
+main{display:block;margin-top:14px}
+.lab .cinta{align-items:end}.lab .cinta label{margin:0;color:var(--claro)}
+.lab .cinta select{margin-top:4px;min-width:min(270px,100%);color:var(--tinta)}
+.lab .cinta>button{border:1px solid #4d7c89;border-radius:5px}
+.fases button .ok{color:var(--accion);margin-left:6px}
+#acciones{display:flex;flex-wrap:wrap;gap:6px}
+#ritmo{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;white-space:nowrap}#ritmo select{margin:0;width:auto}
+#ajustes{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:end;margin-bottom:10px}#ajustes label{margin:0;min-width:190px}#ajustes .barra{flex:1 1 240px}#ajustes .barra b{float:right;font-variant-numeric:tabular-nums}
+#meters{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lesson{min-height:76px;margin:0 0 12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cuaderno .scroll{max-height:none}.cuaderno th{background:none}.cuaderno td button{min-height:36px;padding:4px 10px;margin:0;font-size:14px}
+.cuaderno .mal td{color:var(--aviso)}
+.resumen .real{color:var(--gris);display:block}
+@media(max-width:1100px){#meters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#meters{grid-template-columns:repeat(2,minmax(0,1fr))}.bench #cell{max-height:270px}.lab .cinta label,.lab .cinta select{width:100%}#acciones{display:contents}#acciones button{padding:7px 10px;font-size:14.5px}#ritmo{font-size:0;gap:0;margin:0}#ritmo select{font-size:14.5px;padding:7px 6px}#lesson{min-height:124px;padding:10px 14px}main{margin-top:8px}#ajustes label{flex:1 1 140px;min-width:0}#ajustes .barra{flex-basis:100%}.cuaderno table{font-size:13.5px}.cuaderno td,.cuaderno th{padding:6px 7px}}
+</style>
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="fila"><div><h1>Ensayo Proctor</h1><p>Densidad seca máxima, humedad óptima y control en obra</p></div>
+<div class="cinta"><div id="mode" role="group" aria-label="Tipo de Proctor"></div><label>Muestra<select id="suelo"></select></label><button id="nueva">Empezar de nuevo</button></div></div></div></header>
+<div class="wrap">
+<div id="controls"><div id="modes" class="fases"></div>
+<div class="mando"><div id="acciones"></div><label id="ritmo">Ritmo<select id="speed"><option value="1">× 1</option><option value="2" selected>× 2</option><option value="5">× 5</option></select></label></div></div>
+<main>
+<div id="experiment"><section>
+<div id="ajustes">
+<label id="aCapa">Suelo por capa (g)<input id="capa" type="number" min="300" max="2000" step="25"></label>
+<label id="aGolpes">Golpes por capa<select id="golpes"></select></label>
+<label id="aHum" class="barra">Humedad de la tongada <b id="vHum"></b><input id="hum" type="range" min="2" max="40" step=".5"></label>
+<label id="aPas" class="barra">Pasadas del rodillo <b id="vPas"></b><input id="pas" type="range" min="1" max="20" step="1"></label>
+<label id="aExi">Se exige<select id="exige"><option value="95">95 %, núcleo y cimiento</option><option value="100">100 %, coronación</option></select></label>
+</div>
+<div id="lesson" class="nota" aria-live="polite"></div>
+<div class="bench"><div><svg id="cell" viewBox="0 0 300 268" role="img" aria-label="Equipo de ensayo"></svg><p id="sampleText"></p></div>
+<div><svg id="plot" class="plot" viewBox="0 0 600 322" role="img" aria-label="Curva de compactación"></svg><p id="guide"></p></div></div>
+<div id="meters"></div></section>
+<section class="cuaderno"><h2 id="tituloC"></h2><div id="cuaderno"></div><div id="math" class="calculo"></div>
+<button id="ejemplo">Ver un ejemplo resuelto</button><button id="download">Cuaderno CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section id="quiz"><h2>Comprueba lo aprendido</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p><b>La curva.</b> Cada suelo tiene su óptimo en los dos ensayos. Entre uno y otro, la densidad máxima y la humedad óptima cambian con el logaritmo de la energía. La rama húmeda se acerca a la curva de saturación sin pasar del 97 %. Con mucha agua, dar más energía ya no aumenta la densidad. Los tres primeros suelos siguen, a menos de 0,05 g/cm³, los puntos de ejemplo de los <a href="https://me1lopig.github.io/MS/tema3.html">apuntes de compactación</a>.</p>
+<p><b>El exceso.</b> La altura final sale de la masa y de la densidad. Si sobra mucho suelo, los golpes se reparten en más volumen: la energía baja y la probeta queda menos densa.</p>
+<p>Los puntos huecos de la gráfica son probetas con más de 20 mm de exceso.</p>
+<p><b>La dispersión.</b> La densidad varía unas milésimas de una probeta a otra y la humedad amasada se aparta unas décimas de la buscada. Son elecciones de esta página.</p>
+<p><b>La obra.</b> Se supone que cada pasada aporta 0,1 J/cm³. Es una regla propia, para ver que la humedad importa tanto como el rodillo. En obra se fija con un tramo de prueba.</p>
+<p>No se simulan el material retenido en el tamiz de 20 mm ni la rotura de granos al reutilizar el suelo.</p></details>
+<details><summary>Referencias y alcance</summary>
+<p><a href="https://www.une.org/encuentra-tu-norma/busca-tu-norma/norma?c=N0007851" target="_blank" rel="noopener">UNE 103501:1994</a>, Proctor modificado. De ella se toman el molde, la maza, las capas y los golpes, el centímetro de exceso sobre el borde, los aumentos de humedad del 1 al 3 % y el número habitual de puntos: dos en la rama seca y tres en la húmeda.</p>
+<p><a href="https://www.une.org/encuentra-tu-norma/busca-tu-norma/norma?c=N0007850" target="_blank" rel="noopener">UNE 103500:1994</a>, Proctor normal. No se ha consultado su texto. Sus datos son los de los apuntes, y se supone el mismo criterio de exceso y de puntos.</p>
+<p>Los valores exigidos en obra son los del artículo 330 del PG-3 para terraplenes, según los apuntes. Manda lo que fije el proyecto, también qué Proctor es la referencia.</p></details>
+<p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sustituye un ensayo real.</p></div>
+<script src="../assets/lab.js?v=1"></script><script src="../deformabilidad/assets/deform.js?v=1"></script><script src="assets/compact.js?v=1"></script><script src="assets/proctor.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id),{fmt}=LAB,{ejes}=DEF,A=PRO,r=Math.random,{entre}=A
+const FASES=['Probetas','Curva','En obra'],COL={PN:'var(--accion)',PM:'var(--carga)'}
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
+let S,raf=0,gol=0,quizK=-1
+const T=()=>A.TIPOS[S.tipo],C=()=>S.set[S.tipo],otro=()=>S.tipo==='PN'?'PM':'PN',signo=x=>fmt(x,1).replace('-','−')
+
+/* Estado: todo lo que hace falta para reanudar el ensayo */
+const vacio=(t,s)=>({pts:[],w:0,capa:A.masaInicial(s,t),golpes:A.TIPOS[t].golpes,estado:'mezcla',k:0,p:null})
+function nuevo(k){
+ parar();let s=k==='incognita'?A.incognita(r):{...A.SUELOS[k]},w0=Math.max(2,Math.round(.35*s.PM[1]))
+ S={k,s,w0,tipo:S?.tipo||'PN',fase:0,set:{PN:vacio('PN',s),PM:vacio('PM',s)},obra:{w:null,n:6,exige:95}}
+ S.set.PN.w=S.set.PM.w=w0;quizK=-1;pinta()
+}
+const curva=(t=S.tipo)=>A.curva(S.set[t].pts,S.s.G),hecho=k=>k===0?!!curva()?.completa:k===1?!!(curva('PN')?.completa&&curva('PM')?.completa):false
+const mojado=w=>w/(1.45*S.s.PN[1])
+
+/* Probetas */
+function agua(d){let c=C();c.w=Math.min(45,c.w+d);pinta()}
+function secoOtraVez(){let c=C();c.w=S.w0;pinta()}
+function empezar1(){let c=C();c.capa=Math.min(2000,Math.max(300,+$('capa').value||T().capa));c.golpes=+$('golpes').value;c.p=A.probeta(S.s,S.tipo,{w:Math.max(1,c.w+(c.w>S.w0?entre(r,-.35,.35):0)),masaCapa:c.capa,golpes:c.golpes},r);c.k=0;c.estado='capas'}
+function compactar(){
+ if(raf)return
+ let c=C();if(c.estado==='mezcla')empezar1()
+ let fin=()=>{parar();c.k++;if(c.k>=T().capas)c.estado='llena';pinta()}
+ if(quieto)return fin()
+ let ant=0;gol=0
+ raf=requestAnimationFrame(function paso(ms){let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;gol+=dt*$('speed').value*T().golpes/3.2;dibujo();if(gol>=c.golpes)return fin();raf=requestAnimationFrame(paso)});pinta()
+}
+function todas(){parar();let c=C();if(c.estado==='mezcla')empezar1();c.k=T().capas;c.estado='llena';pinta()}
+function pesar(){let c=C();c.pts.push({...A.pesar(c.p,S.tipo,r),capa:c.capa,golpes:c.golpes});c.estado='pesada';pinta()}
+function otraProbeta(){let c=C();c.estado='mezcla';c.k=0;c.p=null;pinta()}
+function parar(){cancelAnimationFrame(raf);raf=0;gol=0}
+function ir(k){parar();if(k===2&&S.obra.w==null){let c=curva();if(c)S.obra.w=Math.round(c.w*2)/2}S.fase=k;pinta()}
+function tipo(t){parar();S.tipo=t;if(S.fase===0||!S.set[t].pts.length)S.fase=0;pinta()}
+
+/* Mandos */
+function mandos(){
+ $('modes').innerHTML=FASES.map((f,k)=>'<button data-ir="'+k+'" class="'+(k===S.fase?'on':'')+'" aria-pressed="'+(k===S.fase)+'">'+f+(hecho(k)?'<span class="ok" aria-label="completado">✓</span>':'')+'</button>').join('')
+ $('mode').innerHTML=['PN','PM'].map(t=>'<button data-tipo="'+t+'" class="'+(t===S.tipo?'on':'')+'" aria-pressed="'+(t===S.tipo)+'">'+A.TIPOS[t].corto+'</button>').join('')
+ let b=[],B=(id,t,on,off)=>b.push('<button data-a="'+id+'"'+(on?' class="on"':'')+(off?' disabled':'')+'>'+t+'</button>'),c=C(),corre=!!raf,cu=curva()
+ if(S.fase===0){
+  if(c.estado==='mezcla'){B('agua2','+ 2 % de agua',c.w<=S.w0);B('agua1','+ 1 %');B('compactar','Compactar la capa 1',c.w>S.w0);B('todas','Todas las capas');if(c.w>S.w0)B('seco','Suelo seco')}
+  else if(c.estado==='capas'){B('compactar','Compactar la capa '+Math.min(c.k+1,T().capas),1,corre);B('todas','Todas las capas')}
+  else if(c.estado==='llena'){if(c.p.corta)B('otraProbeta','Repetir la probeta',1);else{B('pesar','Enrasar y pesar',!c.p.sobra);B('otraProbeta','Repetir la probeta',c.p.sobra)}}
+  else{B('otraProbeta','Otra probeta',!cu?.completa);if(c.pts.length>2)B('ir1','Ver la curva',cu?.completa)}
+ }else if(S.fase===1){B('ir0','Añadir una probeta',!cu?.completa);B('otroTipo','Hacer el '+A.TIPOS[otro()].corto.toLowerCase(),cu?.completa&&!S.set[otro()].pts.length);if(cu?.completa)B('ir2','Llevarlo a la obra',S.set[otro()].pts.length)}
+ else{if(!cu?.completa)B(c.pts.length>2?'ir1':'ir0','Completar el ensayo',1);else{B('pasada','Una pasada más',1,S.obra.n>=20);B('optimo','Humedad óptima')}}
+ let foco=document.activeElement?.dataset?.a;$('acciones').innerHTML=b.join('')
+ if(foco)($('acciones').querySelector('[data-a="'+foco+'"]:not(:disabled)')||$('acciones').querySelector('.on:not(:disabled)'))?.focus({preventScroll:true})
+ $('ritmo').hidden=S.fase!==0||c.estado==='llena'||c.estado==='pesada'
+ let mez=S.fase===0&&(c.estado==='mezcla'||c.estado==='capas'),ob=S.fase===2&&cu?.completa
+ $('ajustes').hidden=!mez&&!ob;$('aCapa').hidden=$('aGolpes').hidden=!mez;$('aHum').hidden=$('aPas').hidden=$('aExi').hidden=!ob
+ $('capa').disabled=$('golpes').disabled=c.estado!=='mezcla'
+ if(document.activeElement!==$('capa'))$('capa').value=c.capa
+ let g=T().golpes;$('golpes').innerHTML=[Math.round(g/2),g,2*g].map(v=>'<option value="'+v+'"'+(v===c.golpes?' selected':'')+'>'+v+(v===g?' (norma)':'')+'</option>').join('')
+ if(ob){$('hum').min=Math.max(2,Math.floor(cu.w-7));$('hum').max=Math.ceil(cu.w+7);$('hum').value=S.obra.w??cu.w;$('pas').value=S.obra.n;$('exige').value=S.obra.exige;$('vHum').textContent=fmt(S.obra.w??cu.w,1)+' %';$('vPas').textContent=S.obra.n}
+}
+const HACER={compactar,todas,pesar,otraProbeta,agua1:()=>agua(1),agua2:()=>agua(2),seco:secoOtraVez,ir0:()=>{let c=C();if(c.estado==='pesada')c.estado='mezcla';ir(0)},ir1:()=>ir(1),ir2:()=>ir(2),otroTipo:()=>{S.fase=0;tipo(otro())},pasada:()=>{S.obra.n++;pinta()},optimo:()=>{S.obra.w=Math.round(curva().w*2)/2;pinta()}}
+
+/* Obra */
+function tongada(){let c=curva();if(!c?.completa)return null;let w=S.obra.w??c.w,rd=A.obra(S.s,w,S.obra.n);return {w,rd,gc:A.grado(rd,c.rd),Sr:A.saturacion(w,rd,S.s.G),mejor:A.grado(A.obra(S.s,w,20),c.rd)}}
+
+/* Dibujos: están en compact.js */
+const aguaG=()=>{let c=C(),M=c.capa*T().capas;return M/(1+c.w/100)*(c.w-S.w0)/100}
+function dibujo(){
+ let c=C(),t=T(),H=A.alto(t),h=''
+ if(S.fase===2){let o=tongada();h=COM.rodillo({avance:((S.obra.n*.37)%1),grado:o?o.gc:80,mojado:o?mojado(o.w):.4,texto:o?S.obra.n+(S.obra.n===1?' pasada':' pasadas'):'Tongada extendida'})}
+ else if(S.fase===1||c.estado==='pesada'){let q=c.pts.at(-1);h=COM.balanza({D:t.D,H,mojado:q?mojado(q.w):.2,pantalla:q?fmt(q.total,0)+' g':fmt(t.tara,0)+' g',texto:q?'Molde con suelo, enrasado':'Molde vacío'})}
+ else if(c.estado==='mezcla')h=COM.amasado({agua:aguaG(),tope:S.tipo==='PN'?600:1300,mojado:mojado(c.w),texto:'Suelo y agua añadida'})
+ else{let hc=(H+c.p.exceso)/t.capas,corre=!!raf,g=corre?Math.min(c.golpes,Math.floor(gol)+1):0,f=corre?gol%1:0
+  h=COM.molde({D:t.D,H,alturas:Array(c.k).fill(hc),suelta:corre?hc*(1.55-.55*Math.min(1,gol/c.golpes)**.5):0,maza:corre?(f<.7?f/.7:1-((f-.7)/.3)**2):null,lado:corre?Math.sin(g*2.4):0,mojado:mojado(c.w),texto:corre?'Capa '+(c.k+1)+' de '+t.capas+' · golpe '+g+' de '+c.golpes:c.estado==='llena'?(c.p.corta?'Faltan ':'Sobran ')+fmt(Math.abs(c.p.exceso),0)+' mm':c.k+' de '+t.capas+' capas'})}
+ $('cell').innerHTML=h
+}
+
+/* Lecturas */
+function datos(){
+ let c=C(),cu=curva(),v
+ if(S.fase===0)v=[['Humedad buscada · %',fmt(c.w,0)],['Energía · J/cm³',fmt(c.estado==='llena'||c.estado==='pesada'?c.p.E:A.energia(T(),c.golpes),2)],['Sobre el borde · mm',c.estado==='llena'||c.estado==='pesada'?signo(c.p.exceso):'—'],['Probetas',c.pts.length]]
+ else if(S.fase===1)v=[['Densidad seca máx. · g/cm³',cu?.dentro?fmt(cu.rd,3):'—'],['Humedad óptima · %',cu?.dentro?fmt(cu.w,1):'—'],['Saturación · %',cu?.dentro?fmt(100*cu.Sr,0):'—'],['Seca / húmeda',cu?cu.secos+' / '+cu.humedos:c.pts.length+' probetas']]
+ else{let o=tongada();v=[['Grado de compactación · %',o?fmt(o.gc,1):'—'],['Densidad seca · g/cm³',o?fmt(o.rd,3):'—'],['Saturación · %',o?fmt(100*o.Sr,0):'—'],['Exigido · %',S.obra.exige]]}
+ $('meters').innerHTML=v.map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('')
+}
+/* Cambio de masa por capa para dejar cerca de 1 cm de exceso */
+const ajusta=p=>Math.max(25,Math.round(Math.abs(p.exceso-9)*A.area(T())/10*p.rd*(1+p.w/100)/T().capas/25)*25)
+function textos(){
+ let c=C(),t=T(),cu=curva(),x,m='',p=c.p,rel=c.w/S.s[S.tipo][1]
+ let falta=!cu?'Hacen falta al menos tres probetas para empezar a dibujar la curva.':!cu.dentro?(cu.f(cu.a)>cu.f(cu.b)?'La densidad solo baja: faltan probetas más secas.':'La densidad sigue subiendo: faltan probetas más húmedas.'):cu.completa?'Ya hay puntos en las dos ramas.':cu.secos<2?'Falta otra probeta en la rama seca.':cu.humedos<2?'Falta otra probeta en la rama húmeda.':'Añade una probeta más para tener cinco.'
+ if(S.fase===0){
+  if(c.estado==='mezcla'){m=rel<.7?'Se deshace al apretarlo en la mano':rel<.9?'Forma una bola que se rompe con facilidad':rel<1.12?'Forma una bola firme y apenas moja la mano':rel<1.3?'La bola se pega a los dedos':'Está blando y pegajoso'
+   x=c.w<=S.w0?[c.pts.length?'Porción nueva':'Suelo secado al aire','Tiene un '+S.w0+' % de humedad. Añade agua y amásalo. La norma empieza por la humedad más baja y sube del 1 al 3 % cada vez.']:['Suelo amasado al '+fmt(c.w,0)+' %','Hace falta un collar porque la última capa debe sobresalir cerca de 1 cm. Ajusta la masa por capa y compacta.']
+   if(c.golpes!==t.golpes)x[1]+=' Has elegido '+c.golpes+' golpes: no son los de la norma y el resultado no será comparable.'}
+  else if(c.estado==='capas'){m=raf?'La maza cae '+t.caida+' mm sobre toda la superficie':'Se añade la capa siguiente';x=raf?['Compactando','Cada golpe expulsa aire de los huecos. El agua se queda.']:['Capa '+c.k+' compactada','Quedan '+(t.capas-c.k)+'. Todas llevan la misma masa y los mismos golpes.']}
+  else if(c.estado==='llena'){m=p.corta?'La última capa no llega al borde':'La última capa entra en el collar';x=p.corta?['No llega al borde','Faltan '+fmt(-p.exceso,0)+' mm para llenar el molde: no se conoce el volumen. Repítela con unos '+ajusta(p)+' g más por capa.']:p.sobra?['Sobra demasiado','Sobresale '+fmt(p.exceso,0)+' mm y debería ser cerca de 10. La energía se ha repartido en más suelo: '+fmt(p.E,2)+' J/cm³ en lugar de '+fmt(A.energia(t,c.golpes),2)+'. Saldrá menos densa. Repítela con unos '+ajusta(p)+' g menos por capa.']:['Molde lleno','Sobresale '+fmt(p.exceso,0)+' mm. Quita el collar, enrasa y pesa.']}
+  else{let q=c.pts.at(-1);m='De la probeta se toman unos 100 g para la humedad';x=['Probeta '+c.pts.length+': w = '+fmt(q.w,1)+' % y '+fmt(q.rd,3)+' g/cm³',falta]}
+ }else if(S.fase===1){
+  m='Última probeta pesada'
+  x=cu?.completa?['Óptimo: '+fmt(cu.w,1)+' % y '+fmt(cu.rd,3)+' g/cm³','En peso específico, '+fmt(cu.rd*9.81,1)+' kN/m³. '+(S.set[otro()].pts.length>2&&curva(otro())?.dentro?compara():'Haz ahora el '+A.TIPOS[otro()].corto.toLowerCase()+' con el mismo suelo y compara las dos curvas.')]:['Curva incompleta',falta]
+ }else{let o=tongada();m=o?'Rodillo sobre una tongada del mismo suelo':''
+  if(!o)x=['Falta la referencia','El grado de compactación compara la obra con la densidad máxima del ensayo. Completa antes la curva.']
+  else{let ok=o.gc>=S.obra.exige;x=ok?['Cumple: '+fmt(o.gc,1)+' %','Se pide el '+S.obra.exige+' % del '+T().nombre+'. Prueba a cambiar la humedad y mira cuántas pasadas harían falta.']:o.mejor<S.obra.exige?['No cumple, y con más pasadas tampoco',(o.w>curva().w?'Está demasiado húmedo: el agua ocupa los huecos y no deja compactar. Hay que secar la tongada.':'Está demasiado seco para este rodillo. Hay que regar la tongada.')+' Con 20 pasadas se quedaría en el '+fmt(o.mejor,1)+' %.']:['No cumple: '+fmt(o.gc,1)+' %','Se pide el '+S.obra.exige+' %. Da más pasadas o acerca la humedad al óptimo.']}
+ }
+ $('sampleText').textContent=m;$('lesson').innerHTML='<strong>'+x[0]+'</strong>'+x[1]
+}
+function compara(){let a=curva('PN'),b=curva('PM');return 'Con '+fmt(A.EM/A.EN,1)+' veces más energía, la densidad máxima sube un '+fmt(100*(b.rd/a.rd-1),0)+' % y el óptimo necesita '+fmt(Math.abs(a.w-b.w),1)+' puntos '+(a.w>b.w?'menos':'más')+' de agua.'}
+
+/* Gráfica */
+const Tx=(x,y,s,a='start',c='var(--tinta)')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:'+c+';paint-order:stroke;stroke:#fff;stroke-width:4px">'+s+'</text>'
+const O=(x,y,c,rr=6,f=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+f+'" stroke="'+(f===c?'#fff':c)+'" stroke-width="'+(f===c?1.5:2.5)+'"/>'
+function plot(){
+ let G=S.s.G,todos=[...S.set.PN.pts,...S.set.PM.pts],cu=curva(),o=S.fase===2?tongada():null,W=todos.map(q=>q.w),R=todos.map(q=>q.rd);if(o){W.push(o.w,+$('hum').min,+$('hum').max);R.push(o.rd)}
+ let X=W.length?[Math.max(0,Math.floor(Math.min(...W)-2)),Math.ceil(Math.max(...W)+3)]:[0,30],Y=R.length?[Math.floor((Math.min(...R)-.04)*20)/20,Math.ceil((Math.max(...R)+.07)*20)/20]:[1.4,2.4]
+ if(todos.length<3){X=[0,30];Y=[1.4,2.4]}if(X[1]-X[0]<10)X[1]=X[0]+10;if(Y[1]-Y[0]<.3)Y[0]=Math.round((Y[1]-.3)*20)/20
+ let {svg,px,py}=ejes({x:X,y:Y,xt:'Humedad w (%)',yt:'Densidad seca (g/cm³)'}),L=(f,a,b,c,w=3,e='')=>'<polyline clip-path="url(#marco)" fill="none" points="'+Array.from({length:81},(_,i)=>{let x=a+(b-a)*i/80;return px(x)+','+py(f(x))}).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" '+e+'/>'
+ let s='<clipPath id="marco"><rect x="74" y="24" width="496" height="248"/></clipPath>'+svg
+ for(let [k,d,w] of [[1,'',2.4],[.8,'stroke-dasharray="3 5"',1.8]]){s+=L(x=>A.saturada(x,G,k),Math.max(.1,X[0]),X[1],'var(--celda)',w,d);let x=X[0];while(x<X[1]&&A.saturada(x,G,k)>Y[1]-.02*(Y[1]-Y[0]))x+=.1;if(x<X[1]-1&&(k===1||px(x)>160))s+=Tx(px(x)+(k===1?8:-8),py(Y[1])+18,'Sᵣ = '+100*k+' %',k===1?'start':'end','var(--celda)')}
+ for(let t of ['PN','PM']){let c=curva(t),q=S.set[t].pts,act=t===S.tipo,E=A.energia(A.TIPOS[t])
+  if(c?.completa&&act&&S.fase===1)s+=L(x=>A.densidad(S.s,x,E),c.a-1,c.b+1,'var(--p3)',8,'opacity=".22"')
+  if(c)s+=L(c.f,c.a,c.b,COL[t],act?3.2:2,act?'':'opacity=".6"')
+  s+=q.map(p=>O(px(p.w),py(p.rd),COL[t],act?6:4.5,A.saturacion(p.w,p.rd,G)>1||p.exceso>20?'#fff':COL[t])).join('')
+  if(c?.dentro&&act&&S.fase===1)s+='<path d="M74 '+py(c.rd)+'H'+px(c.w)+'V272" fill="none" stroke="var(--tinta)" stroke-width="1.8" stroke-dasharray="6 5"/>'
+  if(c&&S.set[otro()].pts.length&&!(o&&act))s+=Tx(px(c.w),py(c.rd)-12,A.TIPOS[t].corto,'middle',COL[t])}
+ if(o){let y=cu.rd*S.obra.exige/100;s+='<path d="M74 '+py(y)+'H570" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="7 5"/>'+Tx(566,py(y)-8,S.obra.exige+' %','end')+O(px(o.w),py(o.rd),'var(--tinta)',9)+Tx(px(o.w)+14,py(o.rd)+6,'Obra')}
+ $('plot').innerHTML=s
+ $('guide').textContent=S.fase===2?(o?'El punto negro es la tongada. Para cumplir debe quedar por encima de la línea de trazos.':'Aquí se dibujará la tongada junto a la curva.'):!todos.length?'Cada probeta añadirá un punto. En azul, la curva de saturación, que ningún punto puede pasar. La de puntos es Sᵣ = 80 %.':S.fase===1&&cu?.completa?'La banda morada es la curva asignada al suelo. La línea azul de puntos es Sᵣ = 80 %.':'Ningún punto puede quedar a la derecha de la saturación del 100 %: tendría más agua que huecos.'
+}
+
+/* Cuaderno */
+function cuaderno(){
+ let c=C(),t=T(),q=c.pts,cu=curva(),h='',m='',u=q.at(-1)
+ $('tituloC').textContent=S.fase===2?'Control de la tongada':S.fase===1?'Resultados del '+t.nombre:'Cuaderno del '+t.nombre
+ if(S.fase===2){let o=tongada();h=o?'':'<p class="sub">Completa la curva para controlar la obra.</p>';if(o)m='<p>GC = 100 · '+fmt(o.rd,3)+' / '+fmt(cu.rd,3)+' = '+fmt(o.gc,1)+' % del '+t.nombre+'</p>'+(curva(otro())?.dentro?'<p>La misma tongada es el '+fmt(A.grado(o.rd,curva(otro()).rd),1)+' % del '+A.TIPOS[otro()].nombre+'. Por eso hay que decir siempre cuál es la referencia.</p>':'')}
+ else{
+  if(S.fase===1&&cu?.completa){let R=A.optimo(S.s,A.energia(t));h='<div class="resumen"><div>Densidad seca máxima<strong>'+fmt(cu.rd,3)+' g/cm³</strong><span class="real">Del suelo: '+fmt(R.rd,3)+'</span></div><div>Humedad óptima<strong>'+fmt(cu.w,1)+' %</strong><span class="real">Del suelo: '+fmt(R.w,1)+' %</span></div><div>Energía<strong>'+fmt(A.energia(t),2)+' J/cm³</strong><span class="real">'+t.capas+' capas de '+t.golpes+' golpes</span></div></div>'}
+  h+=q.length?'<div class="scroll" tabindex="0" role="region" aria-label="Probetas"><table><thead><tr>'+['w (%)','Densidad seca (g/cm³)','Exceso (mm)','<span class="oculto">Quitar</span>','Molde + suelo (g)','Densidad húmeda (g/cm³)','Golpes'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+q.map((p,i)=>'<tr'+(p.exceso>20||p.golpes!==t.golpes?' class="mal"':'')+'>'+[fmt(p.w,1),fmt(p.rd,3),fmt(p.exceso,0)].map(x=>'<td>'+x+'</td>').join('')+'<td><button data-i="'+i+'" aria-label="Quitar la probeta '+(i+1)+'">Quitar</button></td>'+[fmt(p.total,0),fmt(p.rho,3),p.golpes].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="sub">Aquí se anotarán las pesadas. El molde vacío pesa '+fmt(t.tara,0)+' g y tiene '+fmt(t.V,0)+' cm³.</p>'
+  if(S.fase===0&&c.estado==='mezcla'&&c.w>S.w0){let M=c.capa*t.capas;m='<p>Suelo seco en '+fmt(M,0)+' g de mezcla: '+fmt(M,0)+' / (1 + '+fmt(c.w/100,2)+') = '+fmt(M/(1+c.w/100),0)+' g</p><p>Agua añadida = '+fmt(M/(1+c.w/100),0)+' · ('+fmt(c.w,0)+' − '+S.w0+') / 100 = '+fmt(aguaG(),0)+' g</p>'}
+  else if(u)m='<p>Densidad húmeda = ('+fmt(u.total,0)+' − '+fmt(u.tara,0)+') / '+fmt(t.V,0)+' = '+fmt(u.rho,3)+' g/cm³</p><p>w = ('+fmt(u.m1)+' − '+fmt(u.m2)+') / ('+fmt(u.m2)+' − '+fmt(u.tc)+') = '+fmt(u.w,1)+' %</p><p>Densidad seca = '+fmt(u.rho,3)+' / (1 + '+fmt(u.w/100,3)+') = '+fmt(u.rd,3)+' g/cm³</p>'
+ }
+ $('cuaderno').innerHTML=h;$('math').innerHTML=m
+}
+const QUIZ=[
+ [['¿Por qué la última capa debe sobresalir un poco del molde?','Para enrasar y conocer bien el volumen','Para que la maza no toque el molde','Si falta suelo no se sabe el volumen, y si sobra mucho baja la energía por cm³.'],0],
+ [['Con el modificado, ¿qué le pasa al óptimo?','Más densidad y menos agua','Más densidad y más agua','Con más energía hace falta menos agua para acomodar las partículas.'],1],
+ [['Una tongada muy húmeda no llega al 95 %. ¿Qué haces?','Dejarla secar y compactar otra vez','Dar el doble de pasadas','En la rama húmeda el agua ocupa los huecos: más energía apenas ayuda.'],0]]
+function pinta(){
+ mandos();dibujo();datos();textos();if(!raf){plot();cuaderno()}
+ if(quizK!==S.fase){quizK=S.fase;LAB.pregunta(QUIZ[quizK][0],QUIZ[quizK][1])}
+}
+
+/* Eventos */
+COM.navegar('proctor')
+$('suelo').innerHTML=Object.entries(A.SUELOS).map(([k,s])=>'<option value="'+k+'">'+s.nombre+'</option>').join('')+'<option value="incognita">Muestra incógnita</option>'
+const empezado=()=>S&&(S.set.PN.pts.length||S.set.PM.pts.length)
+$('suelo').onchange=async e=>{let k=e.target.value;if(empezado()&&!await LAB.confirmar('Se borrarán las probetas de esta muestra.','Cambiar de muestra')){e.target.value=S.k;return}nuevo(k)}
+$('nueva').onclick=async()=>{if(!empezado()||await LAB.confirmar('Se borrarán todas las probetas y empezará un ensayo nuevo.','Empezar de nuevo'))nuevo($('suelo').value)}
+$('mode').onclick=e=>{let b=e.target.closest('[data-tipo]');if(b&&b.dataset.tipo!==S.tipo)tipo(b.dataset.tipo)}
+$('modes').onclick=e=>{let b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir)}
+$('acciones').onclick=e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)HACER[b.dataset.a]()}
+$('capa').onchange=()=>{let c=C(),v=+$('capa').value;c.capa=$('capa').validity.rangeUnderflow||!v?300:Math.min(2000,v);$('capa').value=c.capa;pinta()}
+$('golpes').onchange=()=>{C().golpes=+$('golpes').value;pinta()}
+$('hum').oninput=()=>{S.obra.w=+$('hum').value;pinta()}
+$('pas').oninput=()=>{S.obra.n=+$('pas').value;pinta()}
+$('exige').onchange=()=>{S.obra.exige=+$('exige').value;pinta()}
+$('cuaderno').onclick=e=>{let b=e.target.closest('[data-i]');if(b){C().pts.splice(+b.dataset.i,1);pinta()}}
+$('ejemplo').onclick=async()=>{if(empezado()&&!await LAB.confirmar('Las probetas actuales se cambiarán por las del ejemplo, con los dos Proctor.','Ver el ejemplo'))return
+ parar();for(let t of ['PN','PM']){let c;do{S.set[t]={...vacio(t,S.s),w:S.w0,pts:A.ejemplo(S.s,t,r).map(p=>({...p,capa:A.TIPOS[t].capa,golpes:A.TIPOS[t].golpes}))};c=curva(t)}while(!c?.completa)}S.obra.w=null;ir(S.fase===2?2:1)}
+$('download').onclick=()=>{
+ let n=v=>typeof v==='number'?(Number.isInteger(v)?v:fmt(v,3)):v,f=[['tipo','simulación didáctica, ensayo Proctor'],['muestra',S.s.nombre],['G',S.s.G]]
+ for(let t of ['PN','PM']){let c=curva(t);f.push([],[A.TIPOS[t].nombre],['densidad_seca_max_g_cm3',c?.dentro?c.rd:'pendiente'],['humedad_optima_pct',c?.dentro?c.w:'pendiente'],['humedad_pct','densidad_seca_g_cm3','densidad_humeda_g_cm3','molde_suelo_g','molde_g','exceso_mm','golpes'],...S.set[t].pts.map(p=>[p.w,p.rd,p.rho,p.total,p.tara,p.exceso,p.golpes]))}
+ let o=tongada();if(o)f.push([],['Obra'],['humedad_pct',o.w],['pasadas',S.obra.n],['densidad_seca_g_cm3',o.rd],['grado_compactacion_pct',o.gc],['referencia',T().nombre])
+ LAB.descargar('proctor.csv','\ufeff'+f.map(a=>a.map(n).join(';')).join('\r\n'))
+}
+/* Al actualizarse la página publicada se conserva el ensayo en curso */
+function empezar(d){if(d?.S?.s){S=d.S;for(let t of ['PN','PM'])if(S.set[t].estado==='capas'&&!S.set[t].p)S.set[t].estado='mezcla';$('suelo').value=S.k;quizK=-1;pinta()}else nuevo('media')}
+$('suelo').value='media'
+window.claude?.hot?.snapshot?.(()=>({S}))
+if(window.claude?.hot?.ready)window.claude.hot.ready(empezar);else empezar(window.claude?.hot?.data)
+}
+</script></body></html>

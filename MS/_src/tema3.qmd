@@ -91,6 +91,11 @@ $$
 
 Se dibuja $\gamma_d$ frente a $w$. El máximo de la curva da el **peso específico seco máximo** $\gamma_{d,máx}$ y la **humedad óptima** $w_{ópt}$.
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Haz tu propio [ensayo Proctor](https://me1lopig.github.io/Laboratorio_Virtual/compactacion/proctor.html), normal y modificado: añade agua, compacta las capas, enrasa y pesa cada probeta. Al final obtienes la curva, el óptimo y el grado de compactación de una tongada en obra.
+:::
+
 ## 3.3 La curva de compactación
 
 ### Por qué hay un máximo

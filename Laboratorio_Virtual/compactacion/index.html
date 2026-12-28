@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensayos de compactación de suelos</title>
+<meta name="description" content="Laboratorio virtual de suelos: simulador del ensayo Proctor normal y modificado, con compactación por capas, curva de compactación, densidad seca máxima, humedad óptima y grado de compactación en obra.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
+<style>
+.lab{padding-bottom:0}.lab h1{font-size:clamp(32px,4.4vw,54px);margin:0}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;padding:8px 0 28px}
+.portada h1{grid-column:1/-1}.portada p{font-size:18px;max-width:46ch}
+.paso label{margin:0;font-size:16px;color:#fff}.paso input{accent-color:#7fdccb;margin:6px 0;flex:1}
+.paso div{display:flex;align-items:center;gap:14px}.paso button{margin:0}
+#ensayos .wrap{display:grid;gap:18px}
+#ensayos{background:linear-gradient(var(--petroleo) 170px,var(--papel) 170px)}
+.ensayo{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:22px 24px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:start}
+.ensayo figure{margin:0}.ensayo figcaption{color:var(--gris);font-size:15px}.ensayo figcaption b{display:block;color:var(--tinta);font:600 18px/1.3 var(--titular)}
+.ensayo h2{font-size:28px}.ensayo svg{max-height:270px}
+.obt{border-top:1px solid var(--linea);margin:14px 0;padding-top:10px}.obt b{display:block;font-weight:600}
+.boton{display:inline-block;text-decoration:none;margin:0;padding:11px 18px}
+.bloque{padding:30px 0 10px;margin-top:30px;border-top:1px solid var(--linea)}.bloque h2{font-size:30px}
+#casos{list-style:none;margin:14px 0;padding:0}
+#casos li{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:4px 28px;padding:14px 0;border-top:1px solid var(--linea);align-items:center}
+#casos b{font-weight:600;display:block}#casos span{color:var(--gris)}#casos a{font-weight:600}
+#comparar{margin:14px 0 26px}#comparar table{font-size:15.5px}
+#comparar td,#comparar th{white-space:normal;text-align:left;vertical-align:top;padding:11px 20px 11px 0}
+#comparar th{background:#fff;font:600 18px var(--titular)}#comparar td:first-child{font-weight:600;width:14%}#comparar td{width:43%}
+@media(max-width:860px){
+  .portada{grid-template-columns:minmax(0,1fr)}.ensayo{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 14px 20px}.ensayo>div{grid-column:1/-1}
+  #casos li{grid-template-columns:minmax(0,1fr)}
+  #comparar thead{display:none}#comparar tr{display:block;padding:12px 0;border-top:1px solid var(--linea)}
+  #comparar td,#comparar td:first-child{display:block;width:auto;border:0;padding:2px 0}#comparar td:first-child{font:600 18px var(--titular)}
+  #comparar td+td::before{content:attr(data-l) ": ";color:var(--gris)}
+}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="portada"><h1>Ensayos de compactación</h1><p>Dicen cuánta agua hay que añadir a un relleno y qué densidad se le puede pedir. Son la referencia para controlar un terraplén.</p>
+<div class="paso"><label for="avance">Avance de la compactación</label><div><input id="avance" type="range" min="0" max="100" value="100"><button id="repetir">Repetir</button></div></div></div></div></header>
+<div id="ensayos"><div class="wrap"><article class="ensayo">
+<div><h2>Proctor normal y modificado</h2><p>El suelo se compacta por capas en un molde, siempre con la misma energía y cada vez con más agua. Con poca agua los grumos no se deshacen. Con demasiada, el agua ocupa el sitio de las partículas. En medio está el óptimo.</p><p class="obt"><b>Obtienes</b>Densidad seca máxima, humedad óptima y grado de compactación de una tongada</p><a class="boton" href="proctor.html">Abrir el Proctor</a></div>
+<figure><svg id="cell-pn" viewBox="0 0 300 268" role="img" aria-label="Molde del Proctor normal con tres capas y la maza"></svg><figcaption><b>Normal</b>Tres capas de 26 golpes, con 2,5 kg desde 305 mm</figcaption></figure>
+<figure><svg id="cell-pm" viewBox="0 0 300 268" role="img" aria-label="Molde del Proctor modificado con cinco capas y la maza"></svg><figcaption><b>Modificado</b>Cinco capas de 60 golpes, con 4,535 kg desde 457 mm</figcaption></figure>
+</article></div></div>
+<div class="wrap">
+<div class="bloque"><h2>Cuándo lo necesitas</h2><ul id="casos"></ul></div>
+<div class="bloque"><h2>En qué se diferencian</h2><div id="comparar"></div></div>
+<p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
+</div>
+<script src="../assets/lab.js?v=1"></script><script src="assets/compact.js?v=1"></script><script src="assets/proctor.js?v=1"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const CASOS = [
+  ['Voy a construir un terraplén y necesito saber con cuánta agua compactar', 'Humedad óptima', 'proctor.html', 'Proctor'],
+  ['Tengo densidades de obra y quiero saber si cumplen', 'Grado de compactación, sobre la densidad máxima del ensayo', 'proctor.html', 'Proctor'],
+  ['El rodillo da más pasadas y la densidad no sube', 'Humedad de la tongada y curva de saturación', 'proctor.html', 'Proctor'],
+  ['Me piden el 95 % y no sé de qué Proctor', 'Las dos curvas del mismo suelo', 'proctor.html', 'Proctor'],
+  ['Temo que un relleno compactado se hunda al mojarse', 'Potencial de colapso', '../deformabilidad/colapso.html', 'Colapso'],
+  ['Quiero saber si un suelo compactado se hincha', 'Hinchamiento libre', '../deformabilidad/hinchamiento-libre.html', 'Hinchamiento libre']
+];
+const CAB = ['Normal', 'Modificado'], F = LAB.fmt, N = PRO.TIPOS.PN, M = PRO.TIPOS.PM, dos = f => [f(N), f(M)];
+const TABLA = [
+  ['Norma', ...dos(t => t.norma)],
+  ['Molde', ...dos(t => F(t.V, 0) + ' cm³, con ' + F(t.D, t.D % 1 ? 1 : 0) + ' mm de diámetro')],
+  ['Maza y caída', ...dos(t => F(t.maza, t.maza === 2.5 ? 1 : 3) + ' kg desde ' + t.caida + ' mm')],
+  ['Capas y golpes', ...dos(t => t.capas + ' capas de ' + t.golpes + ' golpes')],
+  ['Energía', ...dos(t => F(PRO.energia(t), 2) + ' J/cm³')],
+  ['Resultado', 'Densidad máxima menor, con más agua', 'Densidad máxima mayor, con menos agua'],
+  ['Cuándo se usa', 'Rellenos con exigencia moderada', 'Obras con maquinaria pesada. Se diseñó para pistas de aeropuerto']
+];
+$('casos').innerHTML = CASOS.map(([t, n, h, a]) => '<li><div><b>' + t + '</b><span>' + n + '</span></div><a href="' + h + '">' + a + '</a></li>').join('');
+$('comparar').innerHTML = '<table><thead><tr><th></th>' + CAB.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' + TABLA.map(([t, ...v]) => '<tr><td>' + t + '</td>' + v.map((x, i) => '<td data-l="' + CAB[i] + '">' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+function molde(id, t, s, mojado) {
+  const total = t.capas * t.golpes, g = Math.min(total - .01, total * s), k = s < 1 ? Math.floor(g / t.golpes) : t.capas, f = g % 1, a = (g % t.golpes) / t.golpes, hc = (PRO.alto(t) + 10) / t.capas;
+  $(id).innerHTML = COM.molde({D: t.D, H: PRO.alto(t), alturas: Array(k).fill(hc), suelta: s < 1 ? hc * (1.55 - .55 * a ** .5) : 0, maza: s < 1 ? (f < .7 ? f / .7 : 1 - ((f - .7) / .3) ** 2) : null, lado: Math.sin(Math.floor(g) * 2.4), mojado, texto: s < 1 ? 'Capa ' + (k + 1) + ' de ' + t.capas : 'Sobra 1 cm: se enrasa'});
+}
+function dibujar(s) { molde('cell-pn', N, s, .65); molde('cell-pm', M, s, .5); }
+let raf = 0;
+function animar() {
+  cancelAnimationFrame(raf); let t0 = 0;
+  raf = requestAnimationFrame(function paso(ms) { t0 = t0 || ms; const s = Math.min(1, (ms - t0) / 24000); $('avance').value = s * 100; dibujar(s); if (s < 1) raf = requestAnimationFrame(paso); });
+}
+$('avance').oninput = e => { cancelAnimationFrame(raf); dibujar(e.target.value / 100); };
+$('repetir').onclick = animar;
+COM.navegar(''); dibujar(1);
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) animar();
+}
+</script></body></html>
