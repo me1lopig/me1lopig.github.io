@@ -7,6 +7,11 @@ const ENSAYOS = [
     id: 'proctor', href: 'proctor.html', menu: 'Proctor', nombre: 'Proctor normal y modificado',
     resumen: 'El suelo se compacta por capas en un molde, siempre con la misma energía y cada vez con más agua. Dice con qué humedad queda más denso.',
     obtienes: 'Densidad seca máxima y humedad óptima', norma: 'UNE 103500 y UNE 103501'
+  },
+  {
+    id: 'cbr', href: 'cbr.html', menu: 'CBR', nombre: 'Índice CBR',
+    resumen: 'Tres moldes con distinta densidad se sumergen cuatro días y un pistón penetra en cada uno. Dice cuánto soporta un suelo compactado.',
+    obtienes: 'Índice CBR para la densidad de obra e hinchamiento', norma: 'UNE 103502'
   }
 ];
 const {fmt} = LAB;
@@ -62,5 +67,33 @@ function rodillo({avance = .5, grado = 95, mojado = .4, texto = ''}) {
   return '<g font-size="15" fill="var(--tinta)"><svg x="0" y="0" width="300" height="246" viewBox="0 0 300 246">' + s + '</svg>' + txt(150, 262, texto) + '</g>';
 }
 
-window.COM = {ENSAYOS, navegar, rect, txt, grupo, color, molde, amasado, balanza, rodillo};
+/* Molde CBR en sección. modo: compactar, con el disco espaciador debajo; agua, sumergido con la sobrecarga; piston, en la prensa.
+   hincha y pen: mm. anillos: número de anillos de 2,25 kg. nivel: agua de la cuba, de 0 a 1 */
+function moldeCBR({modo, alturas = [], suelta = 0, maza = null, lado = 0, mojado = .4, hincha = 0, pen = 0, anillos = 2, nivel = 1, lectura = '', texto = ''}) {
+  const e = .82, w = 152.5 * e, H = 177.8 * e, x0 = 150 - w / 2, x1 = x0 + w, yb = 228, yt = yb - H, c = color(mojado), pared = [x0 - 8, x1].map(x => rect(x, yt, 8, H, 'url(#acerom)', 'stroke="#4b606b"')).join(''), base = rect(x0 - 24, yb, w + 48, 9, '#2c4551', 'rx="2"');
+  const granos = (y, h, n) => Array.from({length: n}, (_, i) => '<circle cx="' + (x0 + 4 + (w - 8) * az(i, 1)) + '" cy="' + (y + 2 + Math.max(0, h - 4) * az(i, 2)) + '" r="1.7" fill="#5c3a20" opacity=".5"/>').join('');
+  let s = DEFS;
+  if (modo === 'compactar') {
+    const hd = 50.8 * e; let y = yb - hd; s += rect(x0, y, w, hd, '#8fa1a9', 'stroke="#4b606b"') + txt(150, y + hd / 2 + 5, 'Disco espaciador');
+    alturas.forEach(h => { const a = h * e; y -= a; s += rect(x0, y, w, a, c) + '<path d="M' + x0 + ' ' + y + 'h' + w + '" stroke="#5c3a20" stroke-width="1.2" stroke-dasharray="5 4"/>'; });
+    if (suelta) { const a = suelta * e; y -= a; s += rect(x0, y, w, a, c, 'opacity=".72"') + granos(y, a, 30); }
+    s += pared + [x0 - 8, x1].map(x => rect(x, yt - 34, 8, 32, '#a9b8be', 'stroke="#4b606b"')).join('') + base;
+    if (maza != null) { const X = 150 + lado * (w / 2 - 24), ym = y - 1 - 48 * maza; s += rect(X - 21, ym - 20, 42, 20, 'url(#acerom)', 'stroke="#4b606b" rx="2"') + rect(X - 3, 2, 6, Math.max(0, ym - 22), 'var(--acero)'); }
+    return grupo(s + txt(150, 262, texto));
+  }
+  const hs = (127 + hincha) * e, ys = yb - hs, ha = 6;
+  if (modo === 'agua') { const ya = yb + 9 - (H + 19) * nivel; s += rect(30, ya, 240, yb + 9 - ya, '#9ccfe2', 'opacity=".6"') + '<path d="M28 56V' + (yb + 11) + 'H272V56" fill="none" stroke="#6b7f88" stroke-width="4"/>'; }
+  s += rect(x0, ys, w, hs, c) + granos(ys, hs, 60);
+  if (modo === 'agua') {
+    s += rect(x0 + 2, ys - 4, w - 4, 4, '#2c4551'); for (let i = 0; i < anillos; i++) s += rect(x0 + 4, ys - 4 - ha * (i + 1), w - 8, ha - 1, '#6f838c');
+    s += rect(147, 62, 6, ys - 66, 'var(--acero)') + '<path d="M' + (x0 - 4) + ' ' + yt + 'L128 46H172L' + (x1 + 4) + ' ' + yt + '" fill="none" stroke="#2c4551" stroke-width="3"/>';
+    const g = hincha * 36 * Math.PI / 180 - Math.PI / 2; s += '<circle cx="150" cy="40" r="22" fill="#fff" stroke="#4b606b" stroke-width="3"/>' + Array.from({length: 10}, (_, i) => { const t = i * Math.PI / 5; return '<path d="M' + (150 + 17 * Math.cos(t)) + ' ' + (40 + 17 * Math.sin(t)) + 'L' + (150 + 20 * Math.cos(t)) + ' ' + (40 + 20 * Math.sin(t)) + '" stroke="#4b606b"/>'; }).join('') + '<path d="M150 40L' + (150 + 15 * Math.cos(g)) + ' ' + (40 + 15 * Math.sin(g)) + '" stroke="var(--carga)" stroke-width="2.5"/>' + txt(182, 36, lectura, 'start');
+  } else {
+    const rp = 49.6 * e / 2, yp = ys + pen * e; for (let i = 0; i < anillos; i++) s += rect(x0 + 4, ys - ha * (i + 1), w / 2 - rp - 6, ha - 1, '#6f838c') + rect(150 + rp + 2, ys - ha * (i + 1), w / 2 - rp - 6, ha - 1, '#6f838c');
+    if (modo === 'piston') s += rect(150 - rp, 26, 2 * rp, yp - 26, 'url(#acerom)', 'stroke="#4b606b"') + rect(60, 10, 180, 17, '#2c4551', 'rx="2"') + txt(150 + rp + 14, 56, lectura, 'start');
+  }
+  return grupo(s + pared + base + txt(150, 262, texto));
+}
+
+window.COM = {ENSAYOS, navegar, rect, txt, grupo, color, molde, amasado, balanza, rodillo, moldeCBR};
 })();

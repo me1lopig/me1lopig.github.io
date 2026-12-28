@@ -7,7 +7,7 @@ const corto = f => path.relative(APP, f), lee = f => fs.readFileSync(f, 'utf8');
 const rutas = t => [...t.matchAll(/(?:src|href)="([^"'<>+]+)"/g)].map(m => m[1]).filter(u => !/^(https?:|data:|#|mailto:)/.test(u));
 const existe = (f, u) => { const p = path.join(path.dirname(f), u.split(/[?#]/)[0]); return fs.existsSync(p) && (!fs.statSync(p).isDirectory() || fs.existsSync(path.join(p, 'index.html'))); };
 
-test('están el portal, los cuatro grupos y los doce ensayos', () => assert.equal(paginas.length, 17));
+test('están el portal, los cuatro grupos y los trece ensayos', () => assert.equal(paginas.length, 18));
 test('ninguna página apunta a un archivo que no existe', () => { for (const f of paginas) for (const u of rutas(lee(f))) assert.ok(existe(f, u), corto(f) + ' → ' + u); });
 test('la aplicación no usa archivos de fuera de su carpeta', () => {
   for (const f of paginas) for (const u of rutas(lee(f))) { assert.ok(!u.startsWith('/'), corto(f) + ' → ' + u); assert.ok(!path.relative(APP, path.join(path.dirname(f), u.split(/[?#]/)[0])).startsWith('..'), corto(f) + ' → ' + u); }

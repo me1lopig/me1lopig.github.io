@@ -269,6 +269,11 @@ $$
 
 Con las tres probetas se dibuja el CBR frente a la densidad seca. Se entra con la **densidad exigida en obra** y se lee el CBR de proyecto.
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Haz tu propio [ensayo CBR](https://me1lopig.github.io/Laboratorio_Virtual/compactacion/cbr.html): compacta los tres moldes, sumérgelos con la sobrecarga, mide el hinchamiento, baja el pistón y corrige el origen cuando haga falta. Al final lees el CBR para la densidad exigida en obra.
+:::
+
 ::: {.interactivo}
 ::: {.interactivo-titulo}
 Interactivo 3 · CBR según la densidad exigida

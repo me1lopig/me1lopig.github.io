@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratorio Virtual de Mecánica de Suelos</title>
-<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (granulometría y límites de Atterberg), compactación (Proctor normal y modificado), resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
+<meta name="description" content="Portal de simuladores de ensayos de laboratorio de suelos: identificación (granulometría y límites de Atterberg), compactación (Proctor normal y modificado, y CBR), resistencia (compresión simple, confinada, triaxial y corte directo) y deformabilidad y expansividad (edométrico, hinchamiento libre, presión de hinchamiento, colapso y Lambe).">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/lab.css?v=1">
 <link rel="stylesheet" href="deformabilidad/assets/deform.css?v=1">
@@ -43,7 +43,7 @@
 <div class="bloque"><h2>Qué parámetro necesitas</h2><div id="parametros"></div></div>
 <p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
 </div>
-<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="identificacion/assets/ident.js?v=1"></script><script src="compactacion/assets/compact.js?v=1"></script><script src="assets/portal.js?v=3"></script>
+<script src="assets/lab.js?v=1"></script><script src="deformabilidad/assets/deform.js?v=1"></script><script src="identificacion/assets/ident.js?v=1"></script><script src="compactacion/assets/compact.js?v=2"></script><script src="assets/portal.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id), {RAIZ, GRUPOS, PARAMETROS, TEMAS} = PORTAL, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -57,6 +57,7 @@ const DIB = {
   granulometria: s => { const D = [40, 20, 10, 5, 2, .4, .16, .08], fin = [.04, .18, .18, .16, .13, .17, .08, .03, .03]; return ['0 0 300 268', IDE.torre({D, parte: fin.map((v, i) => { const k = Math.min(1, Math.max(0, s * 9 - i)); return v * k + (i === Math.floor(s * 9) ? (1 - s) * .5 : 0); }), mueve: s < 1 ? 6 * Math.sin(s * 90) : 0, texto: 'Torre de tamices'})]; },
   atterberg: s => ['0 0 300 268', IDE.cuchara({avance: s, cierre: s <= .4 ? 0 : 13 * ((s - .4) / .6) ** 1.4, giro: s < 1 ? s * 5 % 1 : 0, texto: Math.round(25 * s) + ' golpes'})],
   proctor: s => { const g = Math.min(77.99, 78 * s), k = s < 1 ? Math.floor(g / 26) : 3, f = g % 1, a = (g % 26) / 26; return ['0 0 300 268', COM.molde({D: 102, H: 122.4, alturas: Array(k).fill(44), suelta: s < 1 ? 44 * (1.55 - .55 * a ** .5) : 0, maza: s < 1 ? (f < .7 ? f / .7 : 1 - ((f - .7) / .3) ** 2) : null, lado: Math.sin(Math.floor(g) * 2.4), mojado: .6, texto: s < 1 ? 'Capa ' + (k + 1) + ' de 3' : 'Molde lleno'})]; },
+  cbr: s => ['0 0 300 268', COM.moldeCBR({modo: 'piston', pen: 12.5 * s, hincha: 2.5, mojado: .9, lectura: LAB.fmt(3.2 * 1.45 * s / (s + .45), 2) + ' kN', texto: 'Penetración: ' + LAB.fmt(12.5 * s, 1) + ' mm'})],
   simple: P({D: 38, H: 76, celda: false, S: 0}, 6), confinada: P({D: 50, H: 100, celda: true, S: 124, drenaje: 'cerrado'}, 8), triaxial: P({D: 50, H: 100, celda: true, S: 300, drenaje: 'cerrado'}, 9),
   corte: s => ['0 0 300 310', LAB.caja({L: 60, H: 20, d: 5 * s, corte: true, rota: s > .985})],
   edometrico: C(s => ({h: 20 - 3 * s, dh: 3 * s, sigma: 600, u: 1 - s})),
