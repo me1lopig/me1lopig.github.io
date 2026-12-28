@@ -30,6 +30,11 @@ El **análisis granulométrico** determina qué proporción del suelo, en peso, 
 
 ![Figura 2.1. Los dos ensayos granulométricos.](figuras/t2/fig-2-1-ensayos.svg){.figura-original fig-alt="A la izquierda, serie de tamices de 20 a 0,08 mm con bandeja. A la derecha, probeta con partículas en suspensión y un densímetro que mide a la profundidad L." fig-align="center" width="88%"}
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Haz tu propia [granulometría](https://me1lopig.github.io/Laboratorio_Virtual/identificacion/granulometria.html): elige la porción, lávala, agita los tamices, pesa lo retenido y lee el densímetro. Al final obtienes la curva, $C_u$, $C_c$ y la clasificación SUCS y AASHTO, con los pasos.
+:::
+
 ### Sedimentación: la ley de Stokes
 
 Según la ley de Stokes, una esfera que cae en un fluido alcanza una velocidad constante **proporcional al cuadrado de su diámetro**. Por eso las partículas grandes se depositan en segundos y las arcillas tardan horas o días. Si en el tiempo $t$ se mide a la profundidad $L$, las partículas que aún quedan allí tienen un diámetro menor que:
@@ -170,6 +175,11 @@ Los límites líquido y plástico se miden sobre la fracción de suelo que pasa 
 - **Límite de retracción, LR (UNE 103108).** Humedad por debajo de la cual el suelo ya no pierde volumen al secarse.
 
 ![Figura 2.4. Ensayos de límite líquido y límite plástico.](figuras/t2/fig-2-4-limites.svg){.figura-original fig-alt="A la izquierda, cuchara de Casagrande con la ranura en el suelo y 10 mm de caída. A la derecha, rodillos de suelo de 3 mm que se agrietan sobre una placa." fig-align="center" width="85%"}
+
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Obtén tú los dos límites en el simulador de los [límites de Atterberg](https://me1lopig.github.io/Laboratorio_Virtual/identificacion/limites-atterberg.html): da golpes hasta que se cierre la ranura, dibuja la recta de fluidez y rueda el suelo hasta que se desmorone a 3 mm.
+:::
 
 ### Índices
 

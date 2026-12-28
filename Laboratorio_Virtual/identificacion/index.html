@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensayos de identificación de suelos</title>
+<meta name="description" content="Laboratorio virtual de suelos: simuladores de la granulometría, con tamizado, sedimentación y clasificación SUCS, y de los límites de Atterberg, con el límite líquido en la cuchara de Casagrande, el límite plástico con los rollitos de 3 mm y la carta de plasticidad.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
+<style>
+.lab{padding-bottom:0}.lab h1{font-size:clamp(32px,4.4vw,54px);margin:0}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;padding:8px 0 28px}
+.portada h1{grid-column:1/-1}.portada p{font-size:18px;max-width:46ch}
+.paso label{margin:0;font-size:16px;color:#fff}.paso input{accent-color:#7fdccb;margin:6px 0;flex:1}
+.paso div{display:flex;align-items:center;gap:14px}.paso button{margin:0}
+#ensayos .wrap{display:grid;gap:18px}
+#ensayos{background:linear-gradient(var(--petroleo) 170px,var(--papel) 170px)}
+.ensayo{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:22px 24px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:start}
+.ensayo figure{margin:0}.ensayo figcaption{color:var(--gris);font-size:15px}.ensayo figcaption b{display:block;color:var(--tinta);font:600 18px/1.3 var(--titular)}
+.ensayo h2{font-size:28px}.ensayo svg{max-height:270px}
+.obt{border-top:1px solid var(--linea);margin:14px 0;padding-top:10px}.obt b{display:block;font-weight:600}
+.boton{display:inline-block;text-decoration:none;margin:0;padding:11px 18px}
+.bloque{padding:30px 0 10px;margin-top:30px;border-top:1px solid var(--linea)}.bloque h2{font-size:30px}
+#casos{list-style:none;margin:14px 0;padding:0}
+#casos li{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:4px 28px;padding:14px 0;border-top:1px solid var(--linea);align-items:center}
+#casos b{font-weight:600;display:block}#casos span{color:var(--gris)}#casos a{font-weight:600}
+#comparar{margin:14px 0 26px}#comparar table{font-size:15.5px}
+#comparar td,#comparar th{white-space:normal;text-align:left;vertical-align:top;padding:11px 20px 11px 0}
+#comparar th{background:#fff;font:600 18px var(--titular)}#comparar td:first-child{font-weight:600;width:14%}#comparar td{width:21.5%}
+@media(max-width:860px){
+  .portada{grid-template-columns:minmax(0,1fr)}.ensayo{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 14px 20px}.ensayo>div{grid-column:1/-1}
+  #casos li{grid-template-columns:minmax(0,1fr)}
+  #comparar thead{display:none}#comparar tr{display:block;padding:12px 0;border-top:1px solid var(--linea)}
+  #comparar td,#comparar td:first-child{display:block;width:auto;border:0;padding:2px 0}#comparar td:first-child{font:600 18px var(--titular)}
+  #comparar td+td::before{content:attr(data-l) ": ";color:var(--gris)}
+}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="portada"><h1>Ensayos de identificación</h1><p>Son los primeros que se hacen. Dicen qué suelo es y cómo cambia con el agua, antes de medir cuánto resiste o cuánto asienta.</p>
+<div class="paso"><label for="avance">Avance de los ensayos</label><div><input id="avance" type="range" min="0" max="100" value="100"><button id="repetir">Repetir</button></div></div></div></div></header>
+<div id="ensayos"><div class="wrap"><article class="ensayo">
+<div><h2>Granulometría</h2><p>Mide qué parte del suelo hay de cada tamaño. Los granos se separan con tamices, y las partículas que no se pueden tamizar, por la velocidad a la que caen en agua.</p><p class="obt"><b>Obtienes</b>Curva granulométrica, C<sub>u</sub>, C<sub>c</sub>, porcentaje de finos y clasificación SUCS y AASHTO</p><a class="boton" href="granulometria.html">Abrir granulometría</a></div>
+<figure><svg id="cell-tam" viewBox="0 0 300 268" role="img" aria-label="Torre de tamices con el material retenido en cada malla"></svg><figcaption><b>Tamizado</b>Para gravas y arenas, hasta 0,08 mm</figcaption></figure>
+<figure><svg id="cell-sed" viewBox="0 0 300 268" role="img" aria-label="Probeta con suelo en suspensión y un densímetro"></svg><figcaption><b>Sedimentación</b>Para limos y arcillas, por debajo de 0,08 mm</figcaption></figure>
+</article><article class="ensayo">
+<div><h2>Límites de Atterberg</h2><p>Un suelo fino es líquido, plástico o sólido según el agua que tenga. Los límites son las humedades en las que cambia de un estado a otro.</p><p class="obt"><b>Obtienes</b>LL, LP, IP y el símbolo en la carta de plasticidad</p><a class="boton" href="limites-atterberg.html">Abrir límites de Atterberg</a></div>
+<figure><svg id="cell-ll" viewBox="0 0 300 268" role="img" aria-label="Cuchara de Casagrande con la ranura en la pasta"></svg><figcaption><b>Límite líquido</b>Humedad con la que la ranura se cierra a los 25 golpes</figcaption></figure>
+<figure><svg id="cell-lp" viewBox="0 0 300 268" role="img" aria-label="Rollito de suelo sobre la placa de vidrio"></svg><figcaption><b>Límite plástico</b>Humedad con la que un cilindro de 3 mm se desmorona</figcaption></figure>
+</article></div></div>
+<div class="wrap">
+<div class="bloque"><h2>Cuándo los necesitas</h2><ul id="casos"></ul></div>
+<div class="bloque"><h2>En qué se diferencian</h2><div id="comparar"></div></div>
+<p class="pie">Material didáctico. Los simuladores son modelos idealizados: no sustituyen un ensayo real, no certifican cumplimiento de norma y no sirven para dimensionar.</p>
+</div>
+<script src="../assets/lab.js?v=1"></script><script src="assets/ident.js?v=1"></script><script src="assets/granulometria.js?v=1"></script><script src="assets/atterberg.js?v=1"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const CASOS = [
+  ['Necesito el símbolo SUCS o el grupo AASHTO de un suelo', 'Curva granulométrica, con LL y LP si tiene un 5 % o más de finos', 'granulometria.html', 'Granulometría'],
+  ['Quiero saber si una grava o una arena está bien graduada', 'Coeficientes de uniformidad y de curvatura', 'granulometria.html', 'Granulometría'],
+  ['Necesito saber cuánta arcilla tiene, no solo cuántos finos', 'Sedimentación con densímetro', 'granulometria.html', 'Granulometría'],
+  ['Quiero saber si un suelo fino es arcilla o limo', 'Posición respecto a la línea A en la carta de plasticidad', 'limites-atterberg.html', 'Límites de Atterberg'],
+  ['Tengo la humedad del terreno y quiero conocer su consistencia', 'Índice de consistencia, con LL, LP y la humedad natural', 'limites-atterberg.html', 'Límites de Atterberg'],
+  ['El suelo se deshace al rodarlo y no sé si es plástico', 'Cuándo se declara no plástico (NP)', 'limites-atterberg.html', 'Límites de Atterberg'],
+  ['Ya tengo los límites y temo que la arcilla sea expansiva', 'Cambio potencial de volumen a partir de LL y LP', '../deformabilidad/lambe.html', 'Ensayo Lambe']
+];
+const CAB = ['Tamizado', 'Sedimentación', 'Límite líquido', 'Límite plástico'];
+const TABLA = [
+  ['Equipo', 'Tamices y balanza', 'Probeta de un litro y densímetro', 'Cuchara de Casagrande y acanalador', 'Placa de vidrio y varilla de 3 mm'],
+  ['Qué haces', 'Lavar, secar, agitar y pesar', 'Agitar la suspensión y leer durante 24 horas', 'Contar los golpes que cierran la ranura unos 13 mm', 'Rodar y amasar hasta que el rollito se desmorona a 3 mm'],
+  ['Qué se mide', 'La masa retenida en cada tamiz', 'La densidad de la suspensión', 'La humedad con varios números de golpes', 'La humedad de los trozos'],
+  ['Cuándo se hace', 'Siempre', 'Con un 10 % o más de finos', 'Si hay finos', 'Si hay finos'],
+  ['Resultado', 'Curva por encima de 0,08 mm', 'Curva por debajo de 0,08 mm', 'La recta de fluidez a 25 golpes', 'La media de dos que concuerden'],
+  ['Dónde es fácil fallar', 'Al tomar poca muestra, no lavarla o agitar poco', 'Al olvidar el dispersante', 'Al parar tarde o medir con la pasta demasiado seca o húmeda', 'Al pesar un rollito que aún no se ha roto, o uno que nunca llegó a 3 mm']
+];
+$('casos').innerHTML = CASOS.map(([t, n, h, a]) => '<li><div><b>' + t + '</b><span>' + n + '</span></div><a href="' + h + '">' + a + '</a></li>').join('');
+$('comparar').innerHTML = '<table><thead><tr><th></th>' + CAB.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' + TABLA.map(([t, ...v]) => '<tr><td>' + t + '</td>' + v.map((x, i) => '<td data-l="' + CAB[i] + '">' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+const azar = GRA.azar(7), Q = GRA.preparar(GRA.porcion(GRA.SUELOS.arcillosa, 5000, azar), true);
+function dibujar(s) {
+  const t = 12 * s, m = GRA.agitar(Q, t), h = s ? 1440 ** s : 0, x = Math.log10(1 + h) / Math.log10(1441);
+  $('cell-tam').innerHTML = IDE.torre({D: GRA.TAMICES, parte: [...m.ret, m.fondo].map(v => v / 5000), mueve: s < 1 ? 6 * Math.sin(s * 200) : 0, texto: LAB.fmt(t, 0) + ' min de agitado'});
+  $('cell-sed').innerHTML = IDE.probeta({turbio: 1 - .8 * x, poso: x, L: s ? GRA.lectura(GRA.SUELOS.arcilla, {t: Math.max(1, h), T: 20, disp: true, corte: .08}).L : null, texto: h < 60 ? LAB.fmt(h, 0) + ' min' : LAB.fmt(h / 60, 0) + ' h'});
+  const n = 25 * s, d = ATT.D0 * (ATT.DLP / ATT.D0) ** Math.min(1, s / .9);
+  $('cell-ll').innerHTML = IDE.cuchara({cierre: ATT.cierre(n, 25), avance: s, giro: s < 1 ? n / 3 % 1 : 0, texto: Math.round(n) + ' golpes'});
+  $('cell-lp').innerHTML = IDE.rollito({d, grieta: Math.max(0, (s - .75) / .25), roto: s > .97, mueve: s < .9 ? 9 * Math.sin(s * 40) : 0, texto: 'Diámetro ' + LAB.fmt(d, 1) + ' mm'});
+}
+let raf = 0;
+function animar() {
+  cancelAnimationFrame(raf); let t0 = 0;
+  raf = requestAnimationFrame(function paso(ms) { t0 = t0 || ms; const s = Math.min(1, (ms - t0) / 5000); $('avance').value = s * 100; dibujar(s); if (s < 1) raf = requestAnimationFrame(paso); });
+}
+$('avance').oninput = e => { cancelAnimationFrame(raf); dibujar(e.target.value / 100); };
+$('repetir').onclick = animar;
+IDE.navegar(''); dibujar(1);
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) animar();
+}
+</script></body></html>

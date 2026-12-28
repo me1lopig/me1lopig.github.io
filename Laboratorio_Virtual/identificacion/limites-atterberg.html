@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Límites de Atterberg · Identificación</title>
+<meta name="description" content="Simulador didáctico de los límites de Atterberg, UNE-EN ISO 17892-12: límite líquido con la cuchara de Casagrande, límite plástico con los rollitos de 3 mm y carta de plasticidad.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="../deformabilidad/assets/deform.css?v=1">
+<style>
+main{display:block;margin-top:14px}
+.lab .cinta{align-items:end;border:0}.lab .cinta label{margin:0;color:var(--claro)}
+.lab .cinta select{margin-top:4px;min-width:min(290px,100%);color:var(--tinta)}
+.lab .cinta>button{border:1px solid #4d7c89;border-radius:5px}
+#propio{display:flex;flex-wrap:wrap;gap:0 20px;align-items:end;padding:4px 0 8px}#propio label{width:170px}
+#meters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fases button .ok{color:var(--accion);margin-left:6px}
+#acciones{display:flex;flex-wrap:wrap;gap:6px}
+#ritmo{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;white-space:nowrap}#ritmo select{margin:0;width:auto}
+.cuaderno .fuera td{color:var(--gris)}
+.cuaderno td button{min-height:36px;padding:4px 10px;margin:0;font-size:14px}
+.cuaderno .scroll{max-height:none}.cuaderno th{background:none}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.resumen .real{color:var(--gris)}
+.wn{max-width:260px}
+#lesson{min-height:76px;margin:0 0 12px}
+@media(max-width:1100px){#meters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#meters{grid-template-columns:repeat(2,minmax(0,1fr))}.bench #cell{max-height:270px}.lab .cinta label,.lab .cinta select{width:100%}#acciones button{padding:7px 10px;font-size:14.5px}#acciones{display:contents}#ritmo{font-size:0;gap:0;margin:0}#ritmo select{font-size:14.5px;padding:7px 6px}#lesson{min-height:124px;padding:10px 14px}main{margin-top:8px}.fases button{padding-inline:6px}.cuaderno table{font-size:13.5px}.cuaderno td,.cuaderno th{padding:6px 6px}}
+</style>
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav"></nav>
+<div class="fila"><div><h1>Límites de Atterberg</h1><p>Límite líquido con la cuchara, límite plástico con los rollitos y carta de plasticidad</p></div>
+<div class="cinta"><label>Muestra<select id="suelo"></select></label><button id="nueva">Empezar de nuevo</button></div></div></div></header>
+<div class="wrap">
+<div id="controls"><div id="modes" class="fases"></div>
+<div class="mando"><div id="acciones"></div><label id="ritmo">Ritmo<select id="speed"><option value="1">× 1, real</option><option value="2" selected>× 2</option><option value="5">× 5</option></select></label></div></div>
+<div id="warn" role="alert"></div>
+<main><div id="propio" hidden><label>Límite líquido (%)<input id="pLL" type="number" min="20" max="120" step="1" value="50"></label><label>Límite plástico (%)<input id="pLP" type="number" min="10" max="70" step="1" value="24"></label><p class="sub">Al cambiar un valor empieza un ensayo nuevo.</p></div>
+<div id="experiment"><section>
+<div id="lesson" class="nota" aria-live="polite"></div>
+<div class="bench"><div><svg id="cell" viewBox="0 0 300 268" role="img" aria-label="Equipo de ensayo"></svg><p id="sampleText"></p></div>
+<div><svg id="plot" class="plot" viewBox="0 0 600 322" role="img" aria-label="Gráfica de resultados"></svg><p id="guide"></p></div></div>
+<div id="meters"></div></section>
+<section class="cuaderno"><h2 id="tituloC"></h2><div id="cuaderno"></div><div id="math" class="calculo"></div>
+<button id="ejemplo">Ver un ejemplo resuelto</button><button id="download">Cuaderno CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section id="quiz"><h2>Comprueba lo aprendido</h2><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p></section>
+</div></main>
+<details><summary>Qué representa el simulador</summary>
+<p><b>La cuchara.</b> Los golpes necesarios dependen de la humedad según la fórmula de un solo punto de la ASTM D4318, LL = w · (N/25)<sup>0,121</sup>. A cada ranura se le añade una dispersión del 4 % en los golpes, que es una elección de esta página.</p>
+<p><b>El rollito.</b> Se supone que se desmorona a 3 mm cuando su humedad es el límite plástico, más grueso si está más seco y más fino si está más húmedo. Es una regla propia para que las decisiones tengan consecuencias, no una ley medida.</p>
+<p><b>Las pesadas.</b> La balanza redondea a 0,01 g y la humedad lleva un error de unas décimas. Por eso dos personas no obtienen el mismo resultado con el mismo suelo.</p>
+<p><b>Los suelos.</b> Tienen valores verosímiles, no medidos. En el laboratorio se juntan varios rollitos hasta reunir unos 6 g. Aquí cada determinación es un solo rollito.</p></details>
+<details><summary>Referencias y alcance</summary>
+<p><a href="https://www.une.org/encuentra-tu-norma/busca-tu-norma/norma?c=norma-une-en-iso-17892-12-2019-n0062183" target="_blank" rel="noopener">UNE-EN ISO 17892-12:2019</a>, con las modificaciones A1:2022 y A2:2022, determinación del límite líquido y del límite plástico. Anula a las UNE 103103:1994 y UNE 103104:1993. No se ha consultado su texto completo. La norma prefiere el penetrómetro de cono para el límite líquido y admite la cuchara, que es la que se simula.</p>
+<p>ASTM D4318. De su edición de 2000 se toman la caída de 10 mm, los dos golpes por segundo, el cierre de 13 mm, los intervalos de golpes, la diferencia máxima de 1,4 puntos entre dos determinaciones del límite plástico y el criterio de rollito roto. La edición vigente es la D4318-26, que no se ha consultado. Ella usa un diámetro de 3,2 mm.</p>
+<p>La carta y las consistencias son las de los <a href="https://me1lopig.github.io/MS/tema2.html">apuntes de identificación y clasificación</a>.</p></details>
+<p class="pie">Simulación didáctica. No certifica cumplimiento de norma ni sustituye un ensayo real.</p></div>
+<script src="../assets/lab.js?v=1"></script><script src="../deformabilidad/assets/deform.js?v=1"></script><script src="assets/ident.js?v=1"></script><script src="assets/atterberg.js?v=1"></script>
+<script>
+{
+const $=id=>document.getElementById(id),{fmt}=LAB,{ejes}=DEF,{rect,txt}=IDE,A=ATT,r=Math.random,{entre}=A
+const FASES=['Límite líquido','Límite plástico','Resultados'],MAXG=55
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches
+let S,raf=0,frac=0,quizK=-1
+
+/* Estado: todo lo que hace falta para reanudar el ensayo */
+function suelo(k){
+ if(k==='incognita')return {...A.incognita(r),oculto:true}
+ if(k==='propio'){
+  let a=$('pLL'),b=$('pLP'),mal=!a.validity.valid||!b.validity.valid||!a.value||!b.value,ip=a.value-b.value
+  for(let x of [a,b])x.setAttribute('aria-invalid',mal||ip<4)
+  if(mal){$('warn').textContent='El límite líquido va de 20 a 120 % y el plástico de 10 a 70 %.';return null}
+  if(ip<4){$('warn').textContent='El límite líquido debe superar al plástico en 4 puntos como mínimo.';return null}
+  return {nombre:'Suelo propio',LL:+a.value,LP:+b.value}
+ }
+ return {...A.SUELOS[k]}
+}
+function nuevo(k){
+ parar();$('warn').textContent='';let s=suelo(k);if(!s)return
+ S={k,s,fase:0,L:{w:s.LL*entre(r,1.03,1.1),puntos:[]},P:{dets:[],aguas:0,fallos:0,np:false},wn:''}
+ ranura();porcion();quizK=-1;pinta()
+}
+function ranura(){let L=S.L;L.n=0;L.N=A.golpes(L.w,S.s.LL)*Math.exp(.04*A.normal(r));frac=0}
+function porcion(){let P=S.P,ip=S.s.LL-S.s.LP;P.w=S.s.LP+(S.s.np?2:Math.min(.6*ip,entre(r,2.5,5)));P.d=A.D0;P.res=null;P.previo=false;P.pasadas=[]}
+const cierre=()=>A.cierre(S.L.n,S.L.N),liq=()=>A.liquido(S.L.puntos),buenas=()=>S.P.dets.filter(d=>d.estado==='fin'),pla=()=>A.plastico(buenas())
+const hecho=k=>k===0?liq().completo:k===1?S.P.np||pla().completo:hecho(0)&&hecho(1)
+
+/* Límite líquido */
+function golpear(){
+ if(raf)return parar(),pinta()
+ let ant=0;frac=0
+ raf=requestAnimationFrame(function paso(ms){
+  let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;frac+=dt*2*$('speed').value
+  let suma=Math.floor(frac);if(suma){frac-=suma;S.L.n=Math.min(MAXG,S.L.n+suma);datos()}
+  dibujo()
+  if(S.L.n>=MAXG||cierre()>=24)return parar(),pinta()
+  raf=requestAnimationFrame(paso)})
+ pinta()
+}
+function cerrar(){parar();S.L.n=Math.min(MAXG,A.golpesHasta(S.L.N));pinta()}
+function humedad(sg){parar();let L=S.L;L.w*=1+sg*entre(r,.015,.032);L.w=Math.min(S.s.LL*1.2,Math.max(S.s.LL*.9,L.w));ranura();pinta()}
+function pesarL(){let L=S.L;L.puntos.push({N:L.n,cierre:cierre(),...A.pesar(L.w,entre(r,7,10),r)});ranura();pinta()}
+
+/* Límite plástico */
+function rodar(){
+ let P=S.P,q=A.pasada(P.w,S.s,P.previo),fin=()=>{parar();P.d=q.d;P.res=q;if(q.llega)P.previo=true;if(q.estado==='seco')P.fallos++;P.pasadas.push({d:q.d,estado:q.estado});pinta()}
+ if(quieto)return fin()
+ let ant=0,x=0
+ raf=requestAnimationFrame(function paso(ms){
+  let dt=ant?Math.min((ms-ant)/1000,.12):0;ant=ms;x+=dt*$('speed').value/4
+  P.d=A.D0*(A.DLP/A.D0)**Math.min(1,x);dibujo();datos()
+  if(P.d<=q.d+1e-6)return fin()
+  raf=requestAnimationFrame(paso)})
+ pinta()
+}
+function amasar(t){
+ parar();let P=S.P;P.w+=t==='agua'?entre(r,2,3.5):t==='secar'?-entre(r,1.8,3):-entre(r,.4,1)
+ P.w=Math.max(3,Math.min(S.s.LL,P.w));if(t==='agua')P.aguas++;P.d=A.D0;P.res=null;pinta()
+}
+function pesarP(){let P=S.P;P.dets.push({...A.pesar(P.w,entre(r,5,6.5),r),d:P.d,estado:P.res.estado});porcion();pinta()}
+function noPlastico(){S.P.np=true;ir(2)}
+
+function parar(){cancelAnimationFrame(raf);raf=0;frac=0}
+function ir(k){parar();if(S.fase===1&&k!==1&&!S.P.res)S.P.d=A.D0;S.fase=k;pinta()}
+function quitar(q,i){S[q][q==='L'?'puntos':'dets'].splice(i,1);pinta()}
+
+/* Mandos */
+function mandos(){
+ $('modes').innerHTML=FASES.map((f,k)=>'<button data-ir="'+k+'" class="'+(k===S.fase?'on':'')+'" aria-pressed="'+(k===S.fase)+'">'+f+(hecho(k)?'<span class="ok" aria-label="completado">✓</span>':'')+'</button>').join('')
+ LAB.centrar('modes')
+ let b=[],B=(id,t,on,off)=>b.push('<button data-a="'+id+'"'+(on?' class="on"':'')+(off?' disabled':'')+'>'+t+'</button>'),corre=!!raf,P=S.P
+ if(S.fase===0){
+  let c=cierre(),listo=c>=10&&!corre
+  B('golpear',corre?'Parar':S.L.n?'Seguir':'Dar golpes',!listo,!corre&&S.L.n>=MAXG);B('pesarL','Pesar y anotar',listo,!listo)
+  B('cerrar','Hasta 13 mm',0,c>=13);B('agua','Añadir agua',0,corre);B('secar','Secar',0,corre)
+ }else if(S.fase===1){
+  let q=P.res,ok=q?.estado==='fin'
+  B('rodar','Rodar',!q,corre||!!q);B('pesarP','Recoger y pesar',ok,corre||!q)
+  B('amasar','Volver a amasar',q?.estado==='humedo',corre||!q||q.estado==='seco');B('secarP','Secar al aire',0,corre);let np=P.fallos>=A.MINFALLOS&&P.aguas&&!P.dets.length&&!P.previo;B('aguaP','Añadir agua',q?.estado==='seco'&&!np,corre)
+  if(np)B('np','Declarar no plástico',1,corre)
+ }else{if(!hecho(0))B('ir0','Ir al límite líquido',1);if(!hecho(1))B('ir1','Ir al límite plástico',hecho(0));if(hecho(2))B('otra','Ensayar otra muestra',1)}
+ let foco=document.activeElement?.dataset?.a;$('acciones').innerHTML=b.join('')
+ if(foco)($('acciones').querySelector('[data-a="'+foco+'"]:not(:disabled)')||$('acciones').querySelector('.on:not(:disabled)'))?.focus({preventScroll:true})
+ $('ritmo').hidden=S.fase===2
+}
+const HACER={golpear,cerrar,pesarL,rodar,pesarP,np:noPlastico,agua:()=>humedad(1),secar:()=>humedad(-1),amasar:()=>amasar(),secarP:()=>amasar('secar'),aguaP:()=>amasar('agua'),ir0:()=>ir(0),ir1:()=>ir(1),otra:()=>nuevo(S.k)}
+
+/* Dibujos: la cuchara y el rollito están en ident.js */
+function cuchara(){let L=S.L;return IDE.cuchara({cierre:cierre(),avance:L.n/L.N,giro:raf?frac:0,texto:raf?'Golpe '+L.n:L.n?L.n+' golpes':'Vista desde arriba y de perfil'})}
+function rollito(){let P=S.P,dr=A.rotura(P.w,S.s);return IDE.rollito({d:P.d,roto:!!P.res?.rompe,grieta:Math.max(0,Math.min(1,(dr/P.d-.8)/.2)),mueve:raf?Math.sin(performance.now()/70)*9:0})}
+function resumenDib(){ // columna de estados de consistencia, con los límites medidos
+ let l=liq().LL,p=S.P.np?null:pla().LP,top=Math.max(80,(l||0)+12),y=w=>236-206*w/top,s=''
+ let tramo=(a,b,f,t)=>rect(118,y(b),64,y(a)-y(b),f)+txt(194,(y(a)+y(b))/2+5,t,'start')
+ if(l&&p&&l>p)s=tramo(l,top,'#cfe8f1','Líquido')+tramo(p,l,'#d79a63','Plástico')+tramo(0,p,'#eadcc8','Seco')+[['LL',l],['LP',p]].map(([n,v])=>'<path d="M104 '+y(v)+'H182" stroke="var(--tinta)" stroke-width="2"/>'+txt(98,y(v)+5,n+' = '+v,'end')).join('')
+ else s=rect(118,30,64,206,'#f0f4f3')+(l?'<path d="M104 '+y(l)+'H182" stroke="var(--tinta)" stroke-width="2"/>'+txt(98,y(l)+5,'LL = '+l,'end'):'')+(p?'<path d="M104 '+y(p)+'H182" stroke="var(--tinta)" stroke-width="2"/>'+txt(98,y(p)+5,'LP = '+p,'end'):'')
+ return IDE.grupo(s+rect(118,30,64,206,'none','stroke="var(--gris)"')+txt(150,20,'Más agua')+txt(150,258,'Menos agua'))
+}
+function dibujo(){$('cell').innerHTML=[cuchara,rollito,resumenDib][S.fase]()}
+
+/* Lecturas */
+function datos(){
+ let L=S.L,P=S.P,l=liq(),p=pla(),v
+ if(S.fase===0)v=[['Golpes',L.n],['Cierre · mm',fmt(cierre(),1)],['Última humedad · %',L.puntos.length?fmt(L.puntos.at(-1).w,1):'—'],['Puntos útiles',l.u.length]]
+ else if(S.fase===1)v=[['Diámetro · mm',fmt(P.d,1)],['Pasada',P.pasadas.length+(P.res?0:1)],['Ha llegado a 3 mm',P.previo?'Sí':'No'],['Válidas',buenas().length+' de 2']]
+ else v=[['LL · %',l.LL??'—'],['LP · %',P.np?'NP':p.LP??'—'],['IP',P.np?'NP':l.LL&&p.LP?l.LL-p.LP:'—'],['Símbolo',simbolo()]]
+ $('meters').innerHTML=v.map(([a,b])=>'<article>'+a+'<strong>'+b+'</strong></article>').join('')
+}
+function simbolo(){let l=liq().LL,p=pla().LP;return S.P.np?'ML':l&&p&&l>p?A.clasifica(l,l-p):'—'}
+
+function textos(){
+ let L=S.L,P=S.P,c=cierre(),t,h,m,q=P.res
+ if(S.fase===0){
+  m=raf?'Para cuando los bordes se unan en unos 13 mm':L.N<10?'Pasta muy fluida':L.N<15?'Pasta blanda':L.N<=35?'Pasta manejable':L.N<=50?'Pasta firme':'Pasta dura'
+  let l=liq()
+  if(raf)t=['Girando la manivela','La cuchara cae 10 mm dos veces por segundo. Mira cómo se cierra la ranura.']
+  else if(!L.n)t=l.completo?['Límite líquido obtenido','Ya hay un punto en cada intervalo de golpes. Puedes añadir más o pasar al límite plástico.']:L.puntos.length?['Cambia la humedad','Añade agua o seca la pasta y repite. Hacen falta tres puntos: uno entre 15 y 25 golpes, otro entre 20 y 30 y otro entre 25 y 35.']:['Ranura hecha','La pasta está en la cuchara, con la ranura abierta. Da golpes y para cuando se cierre a lo largo de 13 mm.']
+  else if(c<10)t=L.n>=MAXG?['Demasiado seca','Con '+MAXG+' golpes la ranura no se ha cerrado. Añade agua y repite.']:['Todavía no',c>0?'La ranura solo se ha cerrado '+fmt(c,1)+' mm. Sigue girando.':'La ranura sigue abierta. Sigue girando.']
+  else if(c<=16)t=['Ranura cerrada',L.n<15||L.n>35?'Se ha cerrado con '+L.n+' golpes, fuera del intervalo de 15 a 35. Puedes anotarlo, pero no entrará en la recta. '+(L.n<15?'Hay que secar la pasta.':'Hay que añadir agua.'):'Se ha cerrado con '+L.n+' golpes. Toma una porción de la zona del cierre y pésala.']
+  else t=['Te has pasado','El cierre mide '+fmt(c,1)+' mm y debía medir unos 13. Los golpes de más desplazan el punto. Para rehacer la ranura, cambia la humedad.']
+ }else if(S.fase===1){
+  m=raf?'Rodando con la palma':!q?'Porción de unos 2 g, amasada en forma de elipse':q.estado==='humedo'?'Llega a 3 mm entero':q.estado==='fin'?'Se desmorona':'Se rompe con '+fmt(q.d,1)+' mm'
+  let p=pla()
+  if(raf)t=['Rodando','El cilindro se alarga y adelgaza. Compáralo con la varilla de 3 mm.']
+  else if(!q)t=p.repetir?['Hay que repetir','Las determinaciones difieren '+fmt(p.dif,1)+' puntos, más de '+fmt(A.DIF,1)+'. Quita la dudosa y haz otra.']:p.completo&&!P.pasadas.length?['Límite plástico obtenido','Las dos determinaciones concuerdan. Pasa a los resultados.']:P.pasadas.length?['Amasado de nuevo','La humedad ha cambiado. Vuelve a rodar.']:P.dets.length?['Otra porción','Repite con una porción nueva. Hacen falta dos determinaciones válidas.']:['Primera porción','Rueda el suelo sobre la placa hasta los 3 mm y mira si se agrieta.']
+  else if(q.estado==='humedo')t=['Demasiado húmedo','Ha llegado a 3 mm sin romperse. Vuelve a amasarlo para que pierda agua y rueda otra vez. Secar al aire es más rápido, pero es fácil pasarse.']
+  else if(q.estado==='fin')t=['Este es el final',q.llega?'Se desmorona justo al llegar a 3 mm. Recógelo y pésalo.':'Se rompe con '+fmt(q.d,1)+' mm, pero en una pasada anterior llegó a 3 mm. También vale: recógelo y pésalo.']
+  else t=P.fallos>=A.MINFALLOS&&P.aguas&&!P.previo&&!P.dets.length?['No hay forma','Has cambiado la humedad y el rollito nunca llega a 3 mm. Si no puede formarse, el suelo es no plástico.']:['Demasiado seco','Se rompe con '+fmt(q.d,1)+' mm y nunca ha llegado a 3 mm. Añade agua y vuelve a empezar.']
+ }else{
+  m='Estados según la humedad';let l=liq(),p=pla()
+  t=hecho(2)?S.P.np?['Suelo no plástico','No tiene límite plástico ni índice de plasticidad. En el informe se escribe NP.']:l.LL>p.LP?['Fracción fina: '+simbolo(),'Es '+({CL:'una ',CH:'una ',ML:'un ',MH:'un ','CL-ML':'una '})[simbolo()]+A.NOMBRES[simbolo()]+'. El símbolo vale para los finos: para clasificar el suelo completo falta la <a href="granulometria.html">granulometría</a>.']:['Suelo no plástico','El límite plástico no es menor que el líquido. En ese caso se informa como NP.']:['Faltan datos',(!hecho(0)?'Completa el límite líquido'+(!hecho(1)?' y el límite plástico':''):'Completa el límite plástico')+' para situar el suelo en la carta.']
+ }
+ $('sampleText').textContent=m;$('lesson').innerHTML='<strong>'+t[0]+'</strong>'+t[1]
+}
+
+/* Gráficas */
+const T=(x,y,s,a='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:4px">'+s+'</text>'
+const O=(x,y,c,rr=6,f=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+rr+'" fill="'+f+'" stroke="'+(f===c?'#fff':c)+'" stroke-width="'+(f===c?1.5:2.5)+'"/>'
+function plot(){
+ let s='',g=''
+ if(S.fase===0){
+  let p=S.L.puntos,l=liq(),w=p.map(q=>q.w),a=p.length?Math.floor(Math.min(...w)-2):0,b=p.length?Math.ceil(Math.max(...w)+2):10
+  let e=ejes({x:[10,50],y:[a,b],lx:true,xt:'Golpes N, escala logarítmica',yt:'Humedad (%)'}),{px,py}=e
+  if(!p.length)e.svg=e.svg.replace(/<text x="67"[^>]*>[^<]*<\/text>/g,'')
+  s='<rect x="'+px(15)+'" y="24" width="'+(px(35)-px(15))+'" height="248" fill="var(--suave)"/>'+e.svg+[15,20,25,35,50].map(v=>'<text x="'+px(v)+'" y="292" text-anchor="middle">'+v+'</text>').join('')+'<path d="M'+px(25)+' 24V272" stroke="var(--tinta)" stroke-dasharray="7 5" stroke-width="1.6"/>'
+  if(l.recta){let y=n=>l.recta.a+l.recta.b*Math.log10(n);s+='<clipPath id="marco"><rect x="74" y="24" width="496" height="248"/></clipPath><path clip-path="url(#marco)" d="M'+px(13)+' '+py(y(13))+'L'+px(40)+' '+py(y(40))+'" stroke="var(--carga)" stroke-width="3"/>'
+   if(l.completo)s+='<path d="M74 '+py(l.recta.LL)+'H'+px(25)+'" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="7 5"/>'+T(82,py(l.recta.LL)-8,'LL = '+l.LL)}
+  s+=p.map(q=>q.N<10||q.N>50?'':O(px(q.N),py(q.w),'var(--carga)',7,A.util(q)?'var(--carga)':'#fff')).join('')
+  g=!p.length?'Cada determinación añadirá un punto. Solo entran en la recta los que caen en la franja, de 15 a 35 golpes.':l.completo?'El límite líquido es la humedad de la recta de fluidez a 25 golpes.':l.u.length<p.length?'Los puntos huecos quedan fuera de la franja y no cuentan.':'Con más agua hacen falta menos golpes: la recta baja hacia la derecha.'
+ }else if(S.fase===1){
+  let p=S.P.pasadas,n=Math.max(8,p.length),e=ejes({x:[0,n+.5],y:[0,8],xt:'Pasada',yt:'Diámetro más fino alcanzado (mm)'}),{px,py}=e,C={humedo:'var(--celda)',fin:'var(--accion)',seco:'var(--carga)'},N={humedo:'Entero',fin:'Final',seco:'Seco'}
+  s=e.svg.replace(/<text x="[^"]*" y="292"[^>]*>[^<]*<\/text>/g,'')
+  let bw=Math.min(44,(px(1)-px(0))*.7);s+=p.map((q,i)=>'<rect x="'+(px(i+1)-bw/2)+'" y="'+py(q.d)+'" width="'+bw+'" height="'+(272-py(q.d))+'" fill="'+C[q.estado]+'"/><text x="'+px(i+1)+'" y="292" text-anchor="middle">'+(i+1)+'</text>'+(n<=9?T(px(i+1),py(q.d)-8,N[q.estado],'middle'):'')).join('')
+  s+='<path d="M74 '+py(3)+'H570" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="7 5"/>'+(p.length<7?T(566,py(3)-8,'3 mm','end'):'')
+  g=p.length?'En azul, las pasadas en las que llega entero a 3 mm. El final es la primera en la que se desmorona.':'Cada pasada añadirá una barra con el diámetro más fino al que llega el rollito.'
+ }else{
+  let l=liq().LL,p=pla().LP,e=ejes({x:[0,100],y:[0,60],xt:'Límite líquido LL (%)',yt:'Índice de plasticidad IP'}),{px,py}=e,x1=20+60/.73,u1=8+60/.9
+  s='<path d="M'+px(20)+' '+py(0)+'L'+px(100)+' '+py(58.4)+'V'+py(60)+'H'+px(u1)+'L'+px(8)+' '+py(0)+'Z" fill="#f3dcc0" opacity=".6"/><path d="M'+px(20)+' '+py(0)+'H'+px(100)+'V'+py(58.4)+'Z" fill="#cfe8f1" opacity=".6"/>'+e.svg
+  s+='<path d="M'+px(20)+' '+py(0)+'L'+px(100)+' '+py(58.4)+'" stroke="var(--tinta)" stroke-width="2.6"/><path d="M'+px(8)+' '+py(0)+'L'+px(u1)+' '+py(60)+'" stroke="var(--gris)" stroke-width="1.8" stroke-dasharray="7 5"/><path d="M'+px(50)+' '+py(0)+'V'+py(37.8)+'" stroke="var(--tinta)" stroke-width="1.6"/>'
+  s+=T(px(99),py(37),'Línea A','end')+T(px(66),py(56),'Línea U','end')+T(px(37),py(18.5),'CL','middle')+T(px(63),py(41),'CH','middle')+T(px(43),py(5),'ML','middle')+T(px(78),py(20),'MH','middle')
+  if(l&&p&&l>p&&!S.P.np){let R=S.s;if(!R.np&&(R.LL!==l||R.LP!==p))s+=O(px(R.LL),py(R.LL-R.LP),'var(--celda)',9,'none');s+=O(px(l),py(l-p),'var(--carga)',7)
+   g='El punto relleno es tu resultado'+(R.np?'.':R.LL!==l||R.LP!==p?', y el círculo azul, el valor asignado al suelo.':', que coincide con el valor asignado al suelo.')+(l-p>A.lineaU(l)?' Está por encima de la línea U: suele indicar un error de ensayo.':'')}
+  else g=S.P.np?'Un suelo no plástico no se dibuja en la carta: va con los limos, por debajo de la línea A.':'La línea A separa las arcillas, por encima, de los limos. La vertical de 50 separa plasticidad baja y alta.'
+ }
+ $('plot').innerHTML=s;$('guide').textContent=g
+}
+
+/* Cuaderno */
+const pesadas=d=>[fmt(d.m1),fmt(d.m2),fmt(d.tara)]
+function filas(cab,q,a,f){return '<div class="scroll" tabindex="0" role="region" aria-label="Determinaciones"><table><thead><tr>'+cab.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+a.map((d,i)=>{let [c,fuera]=f(d);return '<tr'+(fuera?' class="fuera"':'')+'>'+c.map((x,j)=>(j===3?'<td><button data-q="'+q+'" data-i="'+i+'" aria-label="Quitar la determinación '+(i+1)+'">Quitar</button></td>':'')+'<td>'+x+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+const cuenta=d=>'<p>w = ('+fmt(d.m1)+' − '+fmt(d.m2)+') / ('+fmt(d.m2)+' − '+fmt(d.tara)+') = '+fmt(d.agua)+' / '+fmt(d.seco)+' = '+fmt(d.w,1)+' %</p>'
+const signo=x=>x<0?'−':'+'
+function cuaderno(){
+ let L=S.L.puntos,D=S.P.dets,l=liq(),p=pla(),h='',m=''
+ $('tituloC').textContent=['Cuaderno del límite líquido','Cuaderno del límite plástico','Resultados'][S.fase]
+ if(S.fase===0){
+  h=L.length?filas(['Golpes','w (%)','En la recta','<span class="oculto">Quitar</span>','Húmedo + tara (g)','Seco + tara (g)','Tara (g)'],'L',L,d=>[[d.N,fmt(d.w,1),A.util(d)?d.cierre>16?'Sí, pasado':'Sí':'No',...pesadas(d)],!A.util(d)]):'<p class="sub">Aquí se anotarán las pesadas. En la realidad la humedad se conoce al día siguiente, tras secar la muestra en estufa.</p>'
+  if(L.length){let d=L.at(-1);m=cuenta(d);if(d.N>=20&&d.N<=30)m+='<p>Con un solo punto: LL = '+fmt(d.w,1)+' · ('+d.N+' / 25)<sup>0,121</sup> = '+fmt(A.unPunto(d.w,d.N),1)+' %</p>'}
+  if(l.recta)m+='<p>Recta: w = '+fmt(l.recta.a,1)+' '+signo(l.recta.b)+' '+fmt(Math.abs(l.recta.b),1)+' · log N'+(l.completo?'. Con N = 25, LL = '+fmt(l.recta.LL,1)+' ≈ <b>'+l.LL+' %</b>':'')+'</p>'
+ }else if(S.fase===1){
+  h=D.length?filas(['Final (mm)','w (%)','Observación','<span class="oculto">Quitar</span>','Húmedo + tara (g)','Seco + tara (g)','Tara (g)'],'P',D,d=>[[fmt(d.d??3,1),fmt(d.w,1),({fin:'Válida',humedo:'No rompió',seco:'Muy seca'})[d.estado],...pesadas(d)],d.estado!=='fin']):'<p class="sub">Hacen falta dos determinaciones válidas que no difieran más de '+fmt(A.DIF,1)+' puntos.</p>'
+  if(D.length)m=cuenta(D.at(-1));let b=buenas();if(b.length>1)m+='<p>Media = '+fmt(p.media,1)+' %, diferencia máxima '+fmt(p.dif,1)+(p.completo?'. LP ≈ <b>'+p.LP+' %</b>':', demasiado grande')+'</p>'
+ }else{
+  let np=S.P.np,ip=l.LL&&p.LP&&!np?l.LL-p.LP:null,R=S.s,fin=hecho(2)
+  h='<div class="resumen"><div>Límite líquido<strong>'+(l.LL?'LL = '+l.LL+' %':'Pendiente')+'</strong>'+(fin?'<span class="real">Del suelo: '+R.LL+' %</span>':'')+'</div><div>Límite plástico<strong>'+(np?'NP':p.LP?'LP = '+p.LP+' %':'Pendiente')+'</strong>'+(fin?'<span class="real">Del suelo: '+(R.np?'no plástico':R.LP+' %')+'</span>':'')+'</div><div>Índice de plasticidad<strong>'+(np?'NP':ip!==null?'IP = '+ip:'Pendiente')+'</strong>'+(fin?'<span class="real">Del suelo: '+(R.np?'no plástico':R.LL-R.LP)+'</span>':'')+'</div></div>'
+  if(fin&&np!==!!R.np)h+='<p class="aviso">'+(np?'Has declarado no plástico un suelo que sí lo es. Con la humedad adecuada el rollito llega a 3 mm.':'Este suelo es no plástico.')+'</p>'
+  if(ip>0){
+   h+='<label class="wn">Humedad natural del terreno (%), si la conoces<input id="wn" type="number" min="1" max="200" step="any" value="'+(+S.wn||'')+'"></label><div id="cons"></div>'
+   m='<p>IP = LL − LP = '+l.LL+' − '+p.LP+' = '+ip+'</p><p>Línea A: 0,73 · ('+l.LL+' − 20) = '+fmt(A.lineaA(l.LL),1)+'. El suelo queda '+(ip>=A.lineaA(l.LL)?'por encima':'por debajo')+'.</p>'
+  }
+ }
+ $('cuaderno').innerHTML=h;$('math').innerHTML=m;consist()
+}
+function consist(){let c=$('cons');if(!c)return;let l=liq().LL,p=pla().LP,w=+S.wn;if(!(w>0)){c.innerHTML='';return}let ic=(l-w)/(l-p);c.innerHTML='<p>I<sub>C</sub> = ('+l+' − '+fmt(w,w%1?1:0)+') / '+(l-p)+' = '+fmt(ic).replace('-','−')+'. Consistencia <b>'+A.consistencia(ic).toLowerCase()+'</b>.</p>'}
+const QUIZ=[
+ [['Una pasta cierra la ranura con 14 golpes. ¿Qué le pasa?','Tiene más agua que en el límite líquido','Tiene menos agua que en el límite líquido','A más agua, menos golpes. En el límite líquido son 25.'],0],
+ [['Un rollito se rompe con 4 mm en la primera pasada. ¿Se pesa?','No, estaba demasiado seco desde el principio','Sí, porque se ha roto','Romper por encima de 3 mm solo vale si ese suelo ya había llegado antes a 3 mm.'],1],
+ [['Dos suelos tienen LL = 60. El primero tiene LP = 25 y el segundo LP = 40. ¿Cuál es la arcilla?','El primero, con IP = 35','El segundo, con IP = 20','La línea A en LL = 60 vale 29,2: el primero queda por encima y el segundo por debajo.'],0]]
+function pinta(){
+ document.body.dataset.fase=S.fase;mandos();dibujo();datos();textos();if(!raf){plot();cuaderno()}
+ if(quizK!==S.fase){quizK=S.fase;LAB.pregunta(QUIZ[quizK][0],QUIZ[quizK][1])}
+}
+
+IDE.navegar('atterberg')
+/* Eventos */
+$('suelo').innerHTML=Object.entries(A.SUELOS).map(([k,s])=>'<option value="'+k+'">'+s.nombre+'</option>').join('')+'<option value="incognita">Muestra incógnita</option><option value="propio">Suelo propio</option>'
+const empezado=()=>S&&(S.L.puntos.length||S.P.dets.length||S.P.np)
+$('suelo').onchange=async e=>{let k=e.target.value;if(empezado()&&!await LAB.confirmar('Se borrarán las determinaciones de esta muestra.','Cambiar de muestra')){e.target.value=S.k;return}$('propio').hidden=k!=='propio';nuevo(k)}
+$('nueva').onclick=async()=>{if(!empezado()||await LAB.confirmar('Se borrarán las determinaciones y empezará un ensayo nuevo.','Empezar de nuevo'))nuevo($('suelo').value)}
+for(let id of ['pLL','pLP'])$(id).onchange=()=>nuevo('propio')
+$('modes').onclick=e=>{let b=e.target.closest('[data-ir]');if(b)ir(+b.dataset.ir)}
+$('acciones').onclick=e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)HACER[b.dataset.a]()}
+$('cuaderno').onclick=e=>{let b=e.target.closest('[data-q]');if(b)quitar(b.dataset.q,+b.dataset.i)}
+$('cuaderno').oninput=e=>{if(e.target.id==='wn'){S.wn=e.target.value;consist()}}
+$('ejemplo').onclick=async()=>{if(empezado()&&!await LAB.confirmar('Las determinaciones actuales se cambiarán por las del ejemplo.','Ver el ejemplo'))return;parar();let x=A.ejemplo(S.s,r);S.L.puntos=x.puntos;S.P.dets=x.dets;S.P.np=x.np;ranura();porcion();pinta()}
+$('download').onclick=()=>{
+ let l=liq(),p=pla(),n=v=>typeof v==='number'?(Number.isInteger(v)?v:fmt(v,2)):v,fin=hecho(2),np=S.P.np
+ let f=[['tipo','simulación didáctica, límites de Atterberg'],['muestra',S.s.nombre],['limite_liquido_pct',l.LL??'pendiente'],['limite_plastico_pct',np?'NP':p.LP??'pendiente'],['indice_plasticidad',np?'NP':fin?l.LL-p.LP:'pendiente'],['simbolo_finos',fin?simbolo():'pendiente'],[],['ensayo','golpes','humedo_tara_g','seco_tara_g','tara_g','humedad_pct','valido'],
+ ...S.L.puntos.map(d=>['LL',d.N,d.m1,d.m2,d.tara,d.w,A.util(d)?'sí':'no']),...S.P.dets.map(d=>['LP','',d.m1,d.m2,d.tara,d.w,d.estado==='fin'?'sí':'no'])]
+ LAB.descargar('limites_atterberg.csv','\ufeff'+f.map(a=>a.map(n).join(';')).join('\r\n'))
+}
+/* Al actualizarse la página publicada se conserva el ensayo en curso */
+function empezar(d){
+ if(d?.S?.s){S=d.S;$('suelo').value=S.k;$('propio').hidden=S.k!=='propio';if(S.k==='propio'){$('pLL').value=S.s.LL;$('pLP').value=S.s.LP}quizK=-1;pinta()}else nuevo('media')
+}
+window.claude?.hot?.snapshot?.(()=>({S}))
+if(window.claude?.hot?.ready)window.claude.hot.ready(empezar);else empezar(window.claude?.hot?.data)
+}
+</script></body></html>
