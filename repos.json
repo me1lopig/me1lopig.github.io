@@ -62,6 +62,20 @@
  ],
  "sitios": [
   {
+   "ruta": "Laboratorio_Virtual",
+   "titulo": "Laboratorio Virtual",
+   "desc": "Simuladores interactivos de ensayos de mecánica de suelos, organizados en dos grupos: resistencia, y deformabilidad y expansividad.",
+   "secciones": [
+    "Compresión simple y confinada",
+    "Triaxial",
+    "Corte directo",
+    "Edométrico",
+    "Hinchamiento",
+    "Colapso",
+    "Lambe"
+   ]
+  },
+  {
    "ruta": "calculo-estructuras",
    "titulo": "Cálculo de Estructuras",
    "desc": "Material docente de cálculo de estructuras y geotecnia (Departamento de Mecánica, Universidad de Córdoba): docencia, apuntes, vídeos, software y normativa.",

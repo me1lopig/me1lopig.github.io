@@ -20,7 +20,7 @@ Laboratorio_Virtual/
 │   ├── lab.css, fonts/ # Colores, tipografía (Fira Sans, licencia OFL) y componentes comunes
 │   ├── lab.js          # Catálogo de resistencia, navegación, prensa, ejes, diálogos y descargas
 │   └── portal.js       # Grupos, y qué ensayo da cada parámetro
-├── resistencia/        # Páginas de los ensayos. assets/corte.js: motor del corte directo
+├── resistencia/        # Páginas de los ensayos. assets/: motores simple, confinada, triaxial y corte
 ├── deformabilidad/     # Páginas de los ensayos
 │   └── assets/         # deform.js: catálogo, ejes, célula y aparato Lambe. deform.css: estilo propio
 │                       # Motores sin interfaz: edometro, hinchamiento, presion, colapso y lambe
@@ -33,7 +33,7 @@ Laboratorio_Virtual/
 node --test Laboratorio_Virtual/tests/*.test.cjs
 ```
 
-Se ejecutan solas en GitHub en cada cambio. Compresión simple, compresión confinada y triaxial tienen el cálculo dentro de su página: de ellas solo se comprueban los enlaces y la sintaxis.
+Se ejecutan solas en GitHub en cada cambio. Los nueve ensayos tienen el cálculo en un motor sin interfaz, con sus propias pruebas. El triaxial se contrasta además con fichas de laboratorio publicadas.
 
 ## Añadir un ensayo
 
