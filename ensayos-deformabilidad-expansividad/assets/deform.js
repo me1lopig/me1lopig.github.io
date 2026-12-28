@@ -24,6 +24,13 @@ const ENSAYOS = [
     mide: 'La carga que impide subir', carga: 'Creciente hasta el equilibrio, y descarga a 10\u00a0kPa', agua: 'Entra en el suelo al inundar',
     probetas: '1 en el simulador', duracion: 'De 2 a 6 días, más un día por escalón de descarga', norma: 'UNE 103602',
     simulador: 'Los mismos suelos que el hinchamiento libre, efecto de la tolerancia y lectura bajo una cimentación'
+  }, {
+    id: 'colapso', href: 'colapso.html', menu: 'Colapso', nombre: 'Colapso',
+    resumen: 'La probeta se carga en seco y después se inunda sin cambiar la carga. Dice si el suelo se hunde al mojarse.',
+    obtienes: 'Índice de colapso, potencial porcentual de colapso y su grado',
+    mide: 'La bajada al inundar', carga: 'Por escalones hasta 200\u00a0kPa, y constante', agua: 'Entra en el suelo al inundar',
+    probetas: '1', duracion: '4 horas en seco y un día inundado', norma: 'NLT 254 y UNE 103406',
+    simulador: 'Tres suelos, mapa de colapso según la compactación y comparación con el PG-3'
   }
 ];
 const {fmt} = LAB, menos = t => String(t).replace('-', '−');

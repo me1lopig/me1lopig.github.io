@@ -339,6 +339,8 @@ La densidad se refiere al Proctor que indique el proyecto. En la placa de carga,
 ::: {.callout-tip appearance="simple"}
 ## Laboratorio virtual
 El hinchamiento que limita el PG-3 no es el del CBR, sino el **hinchamiento libre** en edómetro (UNE 103601): menos del 3 % en suelos tolerables y menos del 5 % en marginales. Haz tu propio [ensayo de hinchamiento libre](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/hinchamiento-libre.html) con dos probetas y observa cómo influyen la humedad y la densidad.
+
+Los suelos tolerables deben cumplir además que el asiento en el **ensayo de colapso** (NLT 254) sea menor del 1 %, con muestra compactada al Próctor normal y 0,2 MPa. En el simulador del [ensayo de colapso](https://me1lopig.github.io/ensayos-deformabilidad-expansividad/colapso.html) puedes comparar un mismo suelo bien y mal compactado, y ver cuánto se hunde al inundarlo.
 :::
 
 ## Cuestionario resuelto
