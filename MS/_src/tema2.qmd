@@ -171,6 +171,11 @@ Los límites líquido y plástico se miden sobre la fracción de suelo que pasa 
 
 ![Figura 2.4. Ensayos de límite líquido y límite plástico.](figuras/t2/fig-2-4-limites.svg){.figura-original fig-alt="A la izquierda, cuchara de Casagrande con la ranura en el suelo y 10 mm de caída. A la derecha, rodillos de suelo de 3 mm que se agrietan sobre una placa." fig-align="center" width="85%"}
 
+::: {.callout-tip appearance="simple"}
+## Laboratorio virtual
+Obtén tú los dos límites en el simulador de los [límites de Atterberg](https://me1lopig.github.io/Laboratorio_Virtual/identificacion/limites-atterberg.html): da golpes hasta que se cierre la ranura, dibuja la recta de fluidez y rueda el suelo hasta que se desmorone a 3 mm.
+:::
+
 ### Índices
 
 El **índice de plasticidad** es el intervalo de humedades en el que el suelo es plástico:

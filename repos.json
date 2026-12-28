@@ -64,8 +64,9 @@
   {
    "ruta": "Laboratorio_Virtual",
    "titulo": "Laboratorio Virtual",
-   "desc": "Simuladores interactivos de ensayos de mecánica de suelos, organizados en dos grupos: resistencia, y deformabilidad y expansividad.",
+   "desc": "Simuladores interactivos de ensayos de mecánica de suelos, organizados en tres grupos: identificación, resistencia, y deformabilidad y expansividad.",
    "secciones": [
+    "Límites de Atterberg",
     "Compresión simple y confinada",
     "Triaxial",
     "Corte directo",

@@ -1,15 +1,18 @@
 /* Laboratorio Virtual · contenido del portal. Los ensayos salen de los catálogos de cada laboratorio
-   (ENSAYOS en assets/lab.js y en deformabilidad/assets/deform.js): al añadir uno allí, aparece aquí sin tocar nada más. */
+   (ENSAYOS en identificacion/assets/ident.js, assets/lab.js y deformabilidad/assets/deform.js): al añadir uno allí, aparece aquí sin tocar nada más. */
 (() => {
 'use strict';
-const RAIZ = {resistencia: 'resistencia/', deformabilidad: 'deformabilidad/'};
+const RAIZ = {identificacion: 'identificacion/', resistencia: 'resistencia/', deformabilidad: 'deformabilidad/'};
 const GRUPOS = [
+  {id: 'identificacion', nombre: 'Identificación', pregunta: '¿Qué suelo es y cómo cambia con el agua?', abrir: 'Ver los ensayos de identificación', catalogo: () => IDE.ENSAYOS},
   {id: 'resistencia', nombre: 'Resistencia', pregunta: '¿Cuánta carga aguanta el suelo antes de romper?', abrir: 'Comparar los ensayos de resistencia', catalogo: () => LAB.ENSAYOS},
   {id: 'deformabilidad', nombre: 'Deformabilidad y expansividad', pregunta: '¿Cuánto asienta, se hunde o se hincha?', abrir: 'Comparar los ensayos de deformabilidad', catalogo: () => DEF.ENSAYOS}
 ];
 
 /* Parámetro, para qué sirve, ensayos que lo dan [grupo, id, texto, ancla] y tema de los apuntes */
 const PARAMETROS = [
+  ['Límites líquido y plástico, LL y LP', 'Con qué humedad fluye un suelo fino y con cuál deja de ser plástico', [['identificacion', 'atterberg', 'Límites de Atterberg']], 2],
+  ['Índice de plasticidad, IP', 'Clasificar los finos y prever la expansividad', [['identificacion', 'atterberg', 'Límites de Atterberg']], 2],
   ['Resistencia sin drenaje, s<sub>u</sub>', 'Estabilidad a corto plazo en arcilla saturada', [['resistencia', 'simple', 'Compresión simple'], ['resistencia', 'confinada', 'Compresión confinada'], ['resistencia', 'triaxial', 'Triaxial UU', '#uu']], 7],
   ['Cohesión y rozamiento efectivos, c′ y φ′', 'Estabilidad a largo plazo, empujes y cimentaciones', [['resistencia', 'triaxial', 'Triaxial CU', '#cu'], ['resistencia', 'triaxial', 'Triaxial CD', '#cd'], ['resistencia', 'corte', 'Corte directo']], 7],
   ['Índices C<sub>c</sub> y C<sub>s</sub>, y módulo E<sub>m</sub>', 'Cuánto asienta una arcilla', [['deformabilidad', 'edometrico', 'Edométrico']], 5],
