@@ -14,6 +14,10 @@ Es independiente: HTML, CSS y JavaScript sin dependencias ni compilación, y sin
 
 Enlaces directos a cada modalidad del triaxial: `resistencia/triaxial.html#uu`, `#cu` y `#cd`. A la pared flexible en permeabilidad: `agua/permeabilidad.html#flexible`.
 
+## Manual de uso
+
+[`manual/manual-laboratorio-virtual.pdf`](manual/manual-laboratorio-virtual.pdf), enlazado desde la portada: manejo común, una guía por ensayo, prácticas y solución de problemas.
+
 ## Estructura
 
 ```text
@@ -32,6 +36,7 @@ Laboratorio_Virtual/
 ├── deformabilidad/     # Páginas de los ensayos
 │   └── assets/         # deform.js: catálogo, ejes, célula y aparato Lambe. deform.css: estilo propio
 │                       # Motores sin interfaz: edometro, hinchamiento, presion, colapso y lambe
+├── manual/             # Manual de uso en PDF
 └── tests/              # Motores, portal, enlaces, versiones y redirecciones
 ```
 
