@@ -1,7 +1,7 @@
 // node --test Laboratorio_Virtual/tests/paginas.test.cjs
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const APP = path.join(__dirname, '..'), WEB = path.join(APP, '..');
-const paginas = ['', 'identificacion', 'compactacion', 'agua', 'resistencia', 'deformabilidad'].flatMap(d => fs.readdirSync(path.join(APP, d)).filter(f => f.endsWith('.html')).map(f => path.join(APP, d, f)));
+const paginas = ['', 'identificacion', 'compactacion', 'agua', 'resistencia', 'deformabilidad'].flatMap(d => fs.readdirSync(path.join(APP, d)).filter(f => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)).map(f => path.join(APP, d, f)));   // sin el archivo de verificación de Google
 const corto = f => path.relative(APP, f), lee = f => fs.readFileSync(f, 'utf8');
 /* Rutas locales de src y href escritas en la página. Las que se montan con variables las cubre portal.test.cjs */
 const rutas = t => [...t.matchAll(/(?:src|href)="([^"'<>+]+)"/g)].map(m => m[1]).filter(u => !/^(https?:|data:|#|mailto:)/.test(u));

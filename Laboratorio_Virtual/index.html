@@ -8,6 +8,8 @@
 <style>
 .lab{padding-bottom:0}.lab h1{font-size:clamp(36px,5.4vw,66px);margin:0 0 10px}
 .portada{padding:10px 0 34px}.portada p{font-size:19px;max-width:56ch}
+.manual{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:10px 18px;border:1px solid #4d7c89;border-radius:4px;color:#fff;font-weight:600;text-decoration:none}
+.manual:hover{background:var(--petroleo-2);border-color:var(--claro)}.manual svg{width:15px;height:18px}.manual span{color:var(--claro);font-weight:400}
 #grupos{background:linear-gradient(var(--petroleo) 200px,var(--papel) 200px)}
 #grupos .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
 .grupo{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:22px 24px 24px;display:flex;flex-direction:column}
@@ -37,7 +39,8 @@
 <header class="lab"><div class="wrap"><nav id="labnav" aria-label="Laboratorios">
 <a class="casa" href="./" aria-current="page"><svg viewBox="0 0 15 24" aria-hidden="true"><path d="M5 2h5M6 2v7L1.5 19.500q-.8 2.500 2 2.500h8q2.800 0 2-2.500L9 9V2" fill="none" stroke="#a9b8be" stroke-width="2"/><path d="M4 15.500h7l2 4.700q.2 1-1 1H3q-1.200 0-1-1z" fill="#d79a63"/></svg>Laboratorio Virtual</a>
 <a href="identificacion/">Identificación</a><a href="compactacion/">Compactación</a><a href="agua/">Agua en el suelo</a><a href="resistencia/">Resistencia</a><a href="deformabilidad/">Deformabilidad y expansividad</a><a class="otro" href="https://me1lopig.github.io/MS/">Apuntes de Mecánica de Suelos</a></nav>
-<div class="portada"><h1>Laboratorio Virtual</h1><p id="entrada"></p></div></div></header>
+<div class="portada"><h1>Laboratorio Virtual</h1><p id="entrada"></p>
+<a class="manual" href="manual/manual-laboratorio-virtual.pdf"><svg viewBox="0 0 15 18" aria-hidden="true"><path d="M1 1h8l5 5v11H1zM9 1v5h5M4 10h7M4 13.500h7" fill="none" stroke="#7fdccb" stroke-width="1.500"/></svg>Manual de uso <span>PDF, 4,7 MB</span></a></div></div></header>
 <main id="grupos" style="display:block;border:0;margin:0"><div class="wrap" id="paneles"></div></main>
 <div class="wrap">
 <div class="bloque"><h2>Qué parámetro necesitas</h2><div id="parametros"></div></div>
