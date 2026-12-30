@@ -15,3 +15,15 @@ Diferencias entre las diapositivas originales (`Bloque_II_Placas.pdf`, 115 pági
 | 20 | En ε_y, el término de membrana es ∂v₀/∂x en la segunda igualdad | Es ∂v₀/**∂y** | Errata |
 | 20 | γ_xy = … + 2z·[−∂w/∂x∂y] | Es la derivada **segunda**: −∂²w/∂x∂y | Errata |
 | 27 | La teoría es aplicable si la deformada es una superficie desarrollable | También vale con superficies no desarrollables si la flecha es pequeña frente al espesor | Error |
+
+## Tema 2 · Placas rectangulares I
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 32, 33, 48 | M_nt = (M_x − M_y)/2 · sen 2α | −(M_x − M_y)/2 · sen 2α + M_xy · cos 2α: caso general, con t girado 90° de n en el sentido de x a y. Las diapositivas toman t en el sentido contrario | Convenio |
+| 41 | V_x = D[…], V_y = D[…] | **−**D[…], coherente con Q_x = −D ∂(Δw)/∂x | Error |
+| 43 | V_x = k·w | V_x = **−**k·w en x = a. El resultado final es correcto porque se compensa con el signo de la página 41 | Error |
+| 43, 44 | «= 0» al final de las dos condiciones enmarcadas | Sobra | Errata |
+| 44 | ∂w/∂x igualado a derivadas terceras de w (las del cortante) | Derivadas **segundas** (las del momento) y signo menos | Error |
+| 45 | Viga de borde: EI ∂⁴w/∂x⁴ | EI ∂⁴w/∂**y**⁴, porque la viga va a lo largo del borde x = a | Error |
+| 49 | ∂²w/∂x² = f''(y) | f''(**x**) | Errata |

@@ -27,7 +27,8 @@ El texto de las diapositivas se ha completado con material de libre acceso de un
 - **Ventsel y Krauthammer (2001)**: clasificación de las placas según la relación entre lado y espesor.
 - **Gallego, Martínez Castro y Puertas**, *Análisis de placas*, y **Gallego, Rus y Martínez Castro (2007)**, *Placas delgadas mediante métodos clásicos*, Universidad de Granada: contraste de las fórmulas.
 - **Wierzbicki (2007)**, MIT OpenCourseWare: acoplamiento entre flexión y membrana.
-- **Eurocódigo 2 (EN 1992-1-1)**: losas unidireccionales y bidireccionales.
+- **Eurocódigo 2 (EN 1992-1-1)**: losas unidireccionales y bidireccionales y armadura de esquina.
+- **ISO 15310**: ensayo de torsión de placas para medir el módulo de cortante.
 
 ## Sobre las figuras y las fórmulas
 

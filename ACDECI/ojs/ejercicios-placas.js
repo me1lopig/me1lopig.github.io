@@ -36,3 +36,22 @@ export function ejercicioPlaca(rng = Math.random) {
   return { material: mat.nombre, EG: mat.E, nu, hmm, h, a, b, w0mm, w0, D, A, B, q0, Mx, My, Mxy, sx, sy,
            wh: w0 / h, ha: h / a, valida: w0 / h <= 0.1 + 1e-9, ok };
 }
+
+// Tema 2 · Momentos principales y momentos en una dirección. Unidades: kN·m/m, mm y MPa
+export function ejercicioMohrPlaca(rng = Math.random) {
+  const Mx = entero(rng, -20, 60), My = entero(rng, -20, 60);
+  let Mxy = entero(rng, 4, 30); if (rng() < 0.5) Mxy = -Mxy;
+  const h = entero(rng, 15, 40, 5) * 10, gr = elegir(rng, [30, 45, 60, 120, 135, 150]);
+  const al = (gr * Math.PI) / 180, c = Math.cos(al), s = Math.sin(al);
+  const Mn = Mx * c * c + My * s * s + 2 * Mxy * s * c, Mnt = -(Mx - My) * s * c + Mxy * (c * c - s * s);
+  const centro = (Mx + My) / 2, R = Math.hypot((Mx - My) / 2, Mxy), M1 = centro + R, M2 = centro - R;
+  const p = P.momentosPrincipales({ Mx, My, Mxy }), g = P.momentosGirados({ Mx, My, Mxy }, al);
+  const alfa1 = (p.alfa * 180) / Math.PI, Mabs = Math.max(Math.abs(M1), Math.abs(M2)), sMax = (6 * Mabs * 1000) / h ** 2;
+  // contraste: motor, invariantes y máximo buscado recorriendo todas las direcciones
+  let mayor = -Infinity;
+  for (let i = 0; i < 3600; i++) mayor = Math.max(mayor, P.momentosGirados({ Mx, My, Mxy }, (i * Math.PI) / 3600).Mn);
+  const e = P.momentosGirados({ Mx, My, Mxy }, p.alfa);
+  const ok = cerca(g.Mn, Mn) && cerca(g.Mnt, Mnt) && cerca(M1 + M2, Mx + My) && cerca(M1 * M2, Mx * My - Mxy ** 2)
+    && cerca(e.Mn, M1) && Math.abs(e.Mnt) < 1e-9 && cerca(mayor, M1, 1e-4);
+  return { Mx, My, Mxy, h, gr, Mn, Mnt, centro, R, M1, M2, alfa1, Mabs, sMax, ok };
+}

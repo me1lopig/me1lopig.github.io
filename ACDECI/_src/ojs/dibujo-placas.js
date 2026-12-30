@@ -4,17 +4,17 @@ import { COLOR } from "./dibujo.js";
 import { nc } from "./formato.js";
 import { extremos, tensionFlexion, tensionCortante } from "./placas.js";
 
-const f = (x) => (Math.round(x * 100) / 100).toString();
-const abrir = (W, H, tam = 13, alt = "") =>
+export const f = (x) => (Math.round(x * 100) / 100).toString();
+export const abrir = (W, H, tam = 13, alt = "") =>
   `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans 3, sans-serif" font-size="${tam}"${alt ? ` role="img" aria-label="${alt}"` : ""}><rect width="${W}" height="${H}" fill="#fff"/>`;
-const poli = (ps, extra) => `<polygon points="${ps.map((p) => p.map(f).join(",")).join(" ")}" ${extra}/>`;
-const linea = (ps, extra) => `<polyline points="${ps.map((p) => p.map(f).join(",")).join(" ")}" fill="none" ${extra}/>`;
+export const poli = (ps, extra) => `<polygon points="${ps.map((p) => p.map(f).join(",")).join(" ")}" ${extra}/>`;
+export const linea = (ps, extra) => `<polyline points="${ps.map((p) => p.map(f).join(",")).join(" ")}" fill="none" ${extra}/>`;
 // los subíndices se escriben «M_x» o «τ_xy»
 const sub = (t) => `<tspan dy="3" font-size="75%">${t}</tspan><tspan dy="-3">&#8203;</tspan>`;
-const texto = (x, y, t, extra = "") => `<text x="${f(x)}" y="${f(y)}" fill="${COLOR.linea}" ${extra}>${t.replace(/_([a-z]+)/g, (_, i) => sub(i))}</text>`;
+export const texto = (x, y, t, extra = "") => `<text x="${f(x)}" y="${f(y)}" fill="${COLOR.linea}" ${extra}>${t.replace(/_([a-z]+)/g, (_, i) => sub(i))}</text>`;
 
 // Punta de flecha en el último punto de una línea
-function flecha(ps, color, grosor = 1.6, tam = 7, extra = "") {
+export function flecha(ps, color, grosor = 1.6, tam = 7, extra = "") {
   const [x1, y1] = ps[ps.length - 1];
   let k = ps.length - 2;
   while (k > 0 && Math.hypot(x1 - ps[k][0], y1 - ps[k][1]) < tam * 0.8) k--;
