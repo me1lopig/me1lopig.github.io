@@ -514,7 +514,7 @@ $$
 |---|---|---|---|---|---|
 | Aumento de la flecha | 0,05 % | 0,2 % | 1,3 % | 5,2 % | 21 % |
 
-De ahí el límite de $a/h \approx 10$ del apartado 1.1. La teoría de Mindlin, que incluye el cortante, se verá en el Tema 5.
+De ahí el límite de $a/h \approx 10$ del apartado 1.1. La teoría de Mindlin, que incluye el cortante, se ve en el [Tema 5](placas5.qmd#placas-gruesas-teoría-de-mindlin).
 
 ::: {.callout-note appearance="simple"}
 ## Respecto a las diapositivas originales

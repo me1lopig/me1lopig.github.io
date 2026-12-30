@@ -350,7 +350,7 @@ $$
 \Delta\Delta w + \frac{k}{D}\,w = \frac{q}{D}
 $$
 
-Se desarrolla en el Tema 5.
+Se desarrolla en el [Tema 5](placas5.qmd).
 :::
 
 ### El efecto de los bordes

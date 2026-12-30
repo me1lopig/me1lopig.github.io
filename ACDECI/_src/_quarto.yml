@@ -15,6 +15,7 @@ project:
     - placas2.qmd
     - placas3.qmd
     - placas4.qmd
+    - placas5.qmd
     - prontuario.qmd
     - bibliografia.qmd
   resources:
@@ -67,6 +68,8 @@ website:
             text: "3 · Placas rectangulares II"
           - href: placas4.qmd
             text: "4 · Placas circulares"
+          - href: placas5.qmd
+            text: "5 · Lecho elástico, Mindlin y diferencias finitas"
       - href: prontuario.qmd
         text: Prontuario
       - href: bibliografia.qmd
@@ -93,6 +96,7 @@ website:
           - placas2.qmd
           - placas3.qmd
           - placas4.qmd
+          - placas5.qmd
       - prontuario.qmd
       - bibliografia.qmd
   page-footer:

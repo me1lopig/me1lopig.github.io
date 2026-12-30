@@ -158,3 +158,6 @@ details.resolucion {
 /* Figuras dibujadas con OJS: el último párrafo es el pie */
 .figura { margin: 1.2rem 0 1.6rem; text-align: center; }
 .figura > p:last-child { font-size: .9rem; color: #5b738c; margin-top: .4rem; text-align: left; }
+
+// Las raíces y llaves de las fórmulas de los interactivos (KaTeX) son SVG: sin el fondo de las figuras
+.katex svg { background: none !important; border-radius: 0 !important; padding: 0 !important; }

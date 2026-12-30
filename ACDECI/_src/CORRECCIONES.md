@@ -55,3 +55,7 @@ Los pies de página de este tema dicen «Tema 2».
 | 103 | Apoyo elástico: +(1−ν)/r²·(…) | Signo **menos**, como el otro término de V_r | Error |
 | 106 – 110 | Título «Cargas circulares con flexión axisimétrica» | **Placas** circulares | Errata |
 | 111 – 115 | Flecha y z hacia arriba (p = −p₀) | Hacia abajo; cambian los signos de w, M y σ | Convenio |
+
+## Tema 5 · Lecho elástico, placas gruesas y diferencias finitas
+
+Tema nuevo, sin diapositivas originales. Fuentes: Timoshenko y Woinowsky-Krieger, Ventsel y Krauthammer, Westergaard (1926), Terzaghi (1955), Reissner (1945) y Mindlin (1951).
