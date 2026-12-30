@@ -35,13 +35,13 @@ Apuntes de la asignatura convertidos en una web de estudio, en dos bloques: **c�
 <a class="tema activo" href="placas4.html"><span class="num">Tema 4</span><h3>Placas circulares</h3><p>Ecuaciones en polares, flexión axisimétrica de placas macizas y coronas, y cargas no axisimétricas.</p></a>
 <a class="tema activo" href="placas5.html"><span class="num">Tema 5</span><h3>Lecho elástico, placas gruesas y diferencias finitas</h3><p>Soleras y losas de cimentación, teoría de Mindlin y resolución numérica con cualquier combinación de bordes.</p></a>
 <a class="tema activo" href="placas6.html"><span class="num">Tema 6</span><h3>Líneas de rotura</h3><p>Cálculo plástico de losas de hormigón armado: mecanismos, trabajos virtuales, efecto de esquina, cotas inferiores y análisis automático.</p></a>
-<div class="tema pendiente"><span class="num">En preparación</span><h3>Prontuario de placas</h3><p>Resumen de fórmulas del Bloque II y calculadora.</p></div>
+<a class="tema activo" href="prontuario-placas.html"><span class="num">Prontuario</span><h3>Fórmulas y calculadoras</h3><p>Resumen de las fórmulas del Bloque II, tablas de coeficientes y calculadoras de placas rectangulares, circulares y losas de hormigón.</p></a>
 </div>
 ```
 
 ## Cómo usar estos apuntes
 
-Los interactivos funcionan en el navegador y no hace falta instalar nada. El código de Python se puede copiar con el botón de la esquina de cada bloque; solo usa `numpy`, `sympy` y `matplotlib`.
+Los interactivos funcionan en el navegador y no hace falta instalar nada. El código de Python se puede copiar con el botón de la esquina de cada bloque; solo usa `numpy`, `scipy`, `sympy` y `matplotlib`.
 
 **Notación y unidades del Bloque I.** $\sigma_f$ es la tensión de fluencia o de plastificación (límite elástico) y $E$ el módulo de elasticidad. Las tensiones van en MPa (N/mm²), las dimensiones de las secciones en mm, los esfuerzos axiles en kN y los momentos en kN·m. **Las tracciones son positivas y las compresiones negativas**. Un momento flector positivo comprime la fibra superior. $M_e$, $M_{ep}$ y $M_p$ son los momentos elástico, elastoplástico y plástico de una sección. $P_e$ y $P_p$ (o $q_e$ y $q_p$) son las cargas de una estructura que producen la primera plastificación y el colapso.
 
