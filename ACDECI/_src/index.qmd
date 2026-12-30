@@ -31,7 +31,8 @@ Apuntes de la asignatura convertidos en una web de estudio, en dos bloques: **c�
 <div class="temas">
 <a class="tema activo" href="placas1.html"><span class="num">Tema 1</span><h3>Conceptos generales</h3><p>Hipótesis de Kirchhoff, momentos y curvaturas, equilibrio, ecuación de la deformada, comparación con la viga y validez de la teoría.</p></a>
 <a class="tema activo" href="placas2.html"><span class="num">Tema 2</span><h3>Placas rectangulares I</h3><p>Círculo de Mohr de momentos, condiciones de contorno, cortante de Kirchhoff, reacciones y fuerzas de esquina, y flexión pura.</p></a>
-<div class="tema pendiente"><span class="num">En preparación</span><h3>Temas 3 a 6</h3><p>Métodos de Navier y Lévy, placas circulares, lecho elástico, placas gruesas, diferencias finitas y líneas de rotura.</p></div>
+<a class="tema activo" href="placas3.html"><span class="num">Tema 3</span><h3>Placas rectangulares II</h3><p>Series de Fourier, método de Navier con distintas cargas, carga puntual, método de Lévy y placa triangular de Nadai.</p></a>
+<div class="tema pendiente"><span class="num">En preparación</span><h3>Temas 4 a 6</h3><p>Placas circulares, lecho elástico, placas gruesas, diferencias finitas y líneas de rotura.</p></div>
 </div>
 ```
 

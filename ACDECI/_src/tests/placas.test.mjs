@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as P from "../ojs/placas.js";
-import { ejercicioPlaca, ejercicioMohrPlaca } from "../ojs/ejercicios-placas.js";
+import { ejercicioPlaca, ejercicioMohrPlaca, ejercicioNavier } from "../ojs/ejercicios-placas.js";
 
 const cerca = (a, b, tol = 1e-6, msg = "") =>
   assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${msg} ${a} ≠ ${b}`);
@@ -165,4 +165,50 @@ test("flexión pura: devuelve los momentos impuestos y no hay carga", () => {
   const e = P.flexionPura({ Mx: 4, My: 4 }, D, nu); cerca(P.derivada(e, 0, 0, 1, 2), (-4 * 5) / (2 * D * (1 + nu)));
   // cilindro si My = ν·Mx
   cerca(P.derivada(P.flexionPura({ Mx: 4, My: 4 * nu }, D, nu), 0, 2, 0, 0), 0, 1e-12);
+});
+
+// --- Tema 3 ------------------------------------------------------------------
+test("cargas de Navier: los coeficientes coinciden con la integral de la carga", () => {
+  const a = 1.3, b = 0.9, n = 260, dA = (a * b) / n ** 2;
+  const integra = (q, m, k) => { let s = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = ((i + 0.5) * a) / n, y = ((j + 0.5) * b) / n; s += q(x, y) * Math.sin((m * Math.PI * x) / a) * Math.sin((k * Math.PI * y) / b); } return (4 / (a * b)) * s * dA; };
+  const u = 0.4 * a, v = 0.2 * b, x0 = 0.5 * a, y0 = 0.3 * b;
+  const casos = [[P.CARGAS.uniforme(2), () => 2], [P.CARGAS.hidrostatica(2), (x) => (2 * x) / a],
+    [P.CARGAS.parche(3, a, b, x0, y0, u, v), (x, y) => (Math.abs(x - x0) < u / 2 && Math.abs(y - y0) < v / 2 ? 3 / (u * v) : 0)]];
+  for (const [c, q] of casos) for (const [m, k] of [[1, 1], [2, 1], [1, 2], [3, 1], [2, 3], [3, 3]]) tol(c(m, k), integra(q, m, k), 2e-3 * 3, `q(${m},${k})`);
+  const tr = P.CARGAS.trianguloUniforme(1), I = (m, k) => { let s = 0; const N = 400; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = (i + 0.5) / N, y = (j + 0.5) / N; s += (x + y < 1 - 1e-9 ? 1 : x + y > 1 + 1e-9 ? -1 : 0) * Math.sin(m * Math.PI * x) * Math.sin(k * Math.PI * y); } return (4 * s) / N ** 2; };
+  for (const [m, k] of [[1, 1], [1, 2], [2, 1], [3, 2], [1, 4], [2, 2]]) tol(tr(m, k), I(m, k), 2e-3, `triángulo ${m},${k}`);
+});
+
+test("carga puntual: límite del parche, tabla de Timoshenko y reciprocidad", () => {
+  const p = P.CARGAS.puntual(1, 1, 1, 0.3, 0.6), e = P.CARGAS.parche(1, 1, 1, 0.3, 0.6, 1e-4, 1e-4);
+  for (const [m, n] of [[1, 1], [2, 3], [5, 4]]) cerca(e(m, n), p(m, n), 1e-6);
+  tol(P.valor(P.navier(1, 1, 1, P.CARGAS.puntual(1, 1, 1, 0.5, 0.5), 99), "w", 1, nu, 0.5, 0.5), 0.0116, 1e-5, "b/a = 1");
+  tol(P.valor(P.navier(1, 2, 1, P.CARGAS.puntual(1, 1, 2, 0.5, 1), 99), "w", 1, nu, 0.5, 1), 0.01651, 2e-5, "b/a = 2");
+  const w = (x, y, X, Y) => P.valor(P.navier(1, 1.4, 1, P.CARGAS.puntual(1, 1, 1.4, X, Y), 39), "w", 1, nu, x, y);
+  cerca(w(0.2, 0.5, 0.7, 1.1), w(0.7, 1.1, 0.2, 0.5), 1e-10);
+});
+
+test("hidrostática: la flecha del centro es la mitad que con carga uniforme", () => {
+  const f = P.navier(1, 1.2, 1, P.CARGAS.hidrostatica(1), 59), g = P.navier(1, 1.2, 1, P.CARGAS.uniforme(1), 59);
+  cerca(P.valor(f, "w", 1, nu, 0.5, 0.6), P.valor(g, "w", 1, nu, 0.5, 0.6) / 2, 1e-9);
+});
+
+test("triángulo de Nadai: hipotenusa apoyada y contraste con diferencias finitas", () => {
+  const f = P.navier(1, 1, 1, P.CARGAS.trianguloUniforme(1), 99);
+  tol(P.valor(f, "w", 1, nu, 0.25, 0.25), 0.00060656, 1e-7, "w(1/4, 1/4)");          // dos ecuaciones de Poisson, extrapolado
+  for (const g of [f, P.navier(1, 1, 1, P.CARGAS.trianguloPuntual(1, 1, 0.2, 0.35), 40)]) for (const t of [0.2, 0.5, 0.7]) {
+    const M = Object.fromEntries(["Mx", "My", "Mxy"].map((k) => [k, P.valor(g, k, 1, nu, t, 1 - t)]));
+    tol(P.valor(g, "w", 1, nu, t, 1 - t), 0, 1e-12, "w"); tol(P.momentosGirados(M, Math.PI / 4).Mn, 0, 1e-10, "Mn");
+  }
+});
+
+test("series de senos: coeficientes y suma de los perfiles", () => {
+  for (const [k, p] of Object.entries(P.PERFILES)) {
+    for (const m of [1, 2, 5]) { let s = 0; const N = 20000; for (let i = 0; i < N; i++) { const t = (i + 0.5) / N; s += (2 / N) * p.f(t) * Math.sin(m * Math.PI * t); } tol(p.b(m), s, 1e-4, k + m); }
+    tol(P.sumaSenos(p.b, 4000, 0.41), p.f(0.41), 2e-3, k);
+  }
+});
+
+test("ejercicio de Navier: 300 semillas comprobadas", () => {
+  for (let s = 1; s <= 300; s++) { const e = ejercicioNavier(rngSemilla(s)); assert.ok(e.ok, `semilla ${s}`); }
 });

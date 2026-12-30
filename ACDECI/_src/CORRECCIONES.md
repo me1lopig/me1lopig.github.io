@@ -27,3 +27,19 @@ Diferencias entre las diapositivas originales (`Bloque_II_Placas.pdf`, 115 pági
 | 44 | ∂w/∂x igualado a derivadas terceras de w (las del cortante) | Derivadas **segundas** (las del momento) y signo menos | Error |
 | 45 | Viga de borde: EI ∂⁴w/∂x⁴ | EI ∂⁴w/∂**y**⁴, porque la viga va a lo largo del borde x = a | Error |
 | 49 | ∂²w/∂x² = f''(y) | f''(**x**) | Errata |
+
+## Tema 3 · Placas rectangulares II
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 57 | Título «Representación mediante el círculo de Mohr» | Corresponde a las series de Fourier | Errata |
+| 60 | q_mn = 4/(ab)·∬q dx dy | Faltan sen(mπx/a)·sen(nπy/b) dentro de la integral | Error |
+| 61 | cos(nπy/b) en los dos miembros de la ecuación de w_mn | sen(nπy/b) | Errata |
+| 61 | sen(mπy/b) en la expresión final de la flecha | sen(**n**πy/b) | Errata |
+| 62 | M_xy positivo | Signo **menos**, según la definición de la página 26 | Error |
+| 65 | q_mn = 0 si m y n son pares | Basta con que lo sea **uno** de los dos | Error |
+| 68 | Q_x y Q_y máximos en las esquinas | Máximos en el **centro de los bordes**; en las esquinas son nulos | Error |
+| 71 | Carga puntual: q_mn = 4P/(π⁴ab)·… | 4P/(ab)·… El π⁴ pertenece a la flecha | Error |
+| 74, 76, 78 | Sumas de Lévy en todos los valores de m | Solo m **impar** con carga uniforme | Error |
+
+Los pies de página de este tema dicen «Tema 2».

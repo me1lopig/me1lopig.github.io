@@ -99,6 +99,21 @@ export function navier(a, b, D, carga, N = 39) {
 export const CARGAS = {
   uniforme: (q0) => (m, n) => (m % 2 && n % 2 ? (16 * q0) / (Math.PI ** 2 * m * n) : 0),
   senoidal: (q0, m0 = 1, n0 = 1) => (m, n) => (m === m0 && n === n0 ? q0 : 0),
+  // crece linealmente con x: de 0 en x = 0 a q0 en x = a
+  hidrostatica: (q0) => (m, n) => (n % 2 ? ((m % 2 ? 8 : -8) * q0) / (Math.PI ** 2 * m * n) : 0),
+  // carga total P repartida en un rectángulo u×v centrado en (x0, y0)
+  parche: (P, a, b, x0, y0, u, v) => (m, n) => {
+    const s = Math.sin, A = (m * Math.PI) / a, B = (n * Math.PI) / b;
+    return ((16 * P) / (Math.PI ** 2 * m * n * u * v)) * s(A * x0) * s(B * y0) * s((A * u) / 2) * s((B * v) / 2);
+  },
+  puntual: (P, a, b, x0, y0) => (m, n) => ((4 * P) / (a * b)) * Math.sin((m * Math.PI * x0) / a) * Math.sin((n * Math.PI * y0) / b),
+  // Nadai: triángulo rectángulo isósceles de catetos a (x + y ≤ a) dentro del cuadrado, con la
+  // carga simétrica y de signo contrario al otro lado de la hipotenusa
+  trianguloPuntual: (P, a, x0, y0) => (m, n) => {
+    const s = (k, t) => Math.sin((k * Math.PI * t) / a);
+    return ((4 * P) / a ** 2) * (s(m, x0) * s(n, y0) - s(m, a - y0) * s(n, a - x0));
+  },
+  trianguloUniforme: (q0) => (m, n) => ((m + n) % 2 === 0 ? 0 : ((16 * q0) / Math.PI ** 2) * (m % 2 ? n / (m * (n * n - m * m)) : m / (n * (m * m - n * n)))),
 };
 
 // Franja biapoyada de ancho unidad y luz a (flexión cilíndrica)
@@ -221,3 +236,16 @@ export function aumentoCortante(hSobreA, nu = 0.3, N = 199) {
   }
   return (m2 / w) * (hSobreA ** 2 / (6 * (1 - nu) * (5 / 6)));
 }
+
+// ---------------------------------------------------------------------------
+// Series de Fourier de senos en una dimensión (Tema 3)
+// ---------------------------------------------------------------------------
+export const PERFILES = {
+  uniforme: { f: () => 1, b: (m) => (m % 2 ? 4 / (m * Math.PI) : 0) },
+  triangular: { f: (t) => t, b: (m) => ((m % 2 ? 2 : -2) / (m * Math.PI)) },
+  // carga 1 entre t = 0,3 y t = 0,5
+  parche: { f: (t) => (t >= 0.3 && t <= 0.5 ? 1 : 0), b: (m) => (2 / (m * Math.PI)) * (Math.cos(0.3 * m * Math.PI) - Math.cos(0.5 * m * Math.PI)) },
+  // parábola: su serie converge mucho antes porque es nula en los extremos
+  parabola: { f: (t) => 4 * t * (1 - t), b: (m) => (m % 2 ? 32 / (m * Math.PI) ** 3 : 0) },
+};
+export const sumaSenos = (b, N, t) => { let s = 0; for (let m = 1; m <= N; m++) s += b(m) * Math.sin(m * Math.PI * t); return s; };

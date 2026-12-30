@@ -55,3 +55,20 @@ export function ejercicioMohrPlaca(rng = Math.random) {
     && cerca(e.Mn, M1) && Math.abs(e.Mnt) < 1e-9 && cerca(mayor, M1, 1e-4);
   return { Mx, My, Mxy, h, gr, Mn, Mnt, centro, R, M1, M2, alfa1, Mabs, sMax, ok };
 }
+
+// Tema 3 · Losa apoyada con carga uniforme: serie de Navier con 1 y con 4 términos. kN y m
+export function ejercicioNavier(rng = Math.random) {
+  const a = entero(rng, 6, 12) / 2, b = a * elegir(rng, [1, 1.2, 1.25, 1.5, 2]), hcm = Math.max(12, Math.round((a * 100) / elegir(rng, [22, 25, 28])));
+  const h = hcm / 100, E = 30e6, nu = 0.2, q = entero(rng, 5, 15), D = P.rigidez(E, h, nu), pi = Math.PI;
+  const terminos = [[1, 1], [1, 3], [3, 1], [3, 3]].map(([m, n]) => {
+    const qmn = (16 * q) / (pi ** 2 * m * n), F = (m / a) ** 2 + (n / b) ** 2, s = Math.sin((m * pi) / 2) * Math.sin((n * pi) / 2);
+    return { m, n, qmn, F, s, w: (s * qmn) / (D * pi ** 4 * F ** 2), Mx: (s * qmn * ((m / a) ** 2 + nu * (n / b) ** 2)) / (pi ** 2 * F ** 2) };
+  });
+  const suma = (k, N) => terminos.slice(0, N).reduce((t, v) => t + v[k], 0);
+  const w1 = suma("w", 1), w4 = suma("w", 4), M1 = suma("Mx", 1), M4 = suma("Mx", 4);
+  // contraste: motor de Navier hasta (3, 3) y valor «exacto» con la serie de Lévy
+  const f = P.navier(a, b, D, P.CARGAS.uniforme(q), 3), ap = { tipo: "apoyado" }, g = P.levy(a, b, D, nu, q, ap, ap, 40);
+  const v = (fl, m) => P.valor(fl, m, D, nu, a / 2, b / 2), wE = v(g, "w"), ME = v(g, "Mx");
+  const ok = cerca(v(f, "w") * 1e3, w4 * 1e3, 1e-9) && cerca(v(f, "Mx"), M4, 1e-9) && Math.abs(w4 / wE - 1) < 0.01 && Math.abs(M4 / ME - 1) < 0.06;
+  return { a, b, hcm, h, nu, q, D, terminos, w1, w4, M1, M4, wE, ME, ok };
+}

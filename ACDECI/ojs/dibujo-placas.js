@@ -55,17 +55,24 @@ function leyenda(x, y, ancho, esc, unidad, d) {
 }
 
 // Mapa en planta: x hacia la derecha, y hacia abajo (z entra en el papel)
-export function mapaColor(m, a, b, { titulo = "", unidad = "", dec = 2, ancho = 320, marcar = true, secuencial = false } = {}) {
+export function mapaColor(m, a, b, { titulo = "", unidad = "", dec = 2, ancho = 320, marcar = true, secuencial = false, tenue = null, marcas = [] } = {}) {
   const W = ancho, mx = 34, my = 40, esc = Math.min((W - 2 * mx) / a, 250 / b);
   const Lx = a * esc, Ly = b * esc, x0 = (W - Lx) / 2, y0 = my, H = Ly + my + 52;
   const e = escalaDe(m, secuencial), ny = m.length - 1, nx = m[0].length - 1, dx = Lx / nx, dy = Ly / ny;
   let s = abrir(W, H, 12, `Mapa de ${titulo.replace("_", "")}`) + texto(W / 2, 16, titulo, 'text-anchor="middle" font-weight="600"');
   for (let r = 0; r < ny; r++) for (let k = 0; k < nx; k++) {
     const v = (m[r][k] + m[r][k + 1] + m[r + 1][k] + m[r + 1][k + 1]) / 4;
-    s += `<rect x="${f(x0 + k * dx)}" y="${f(y0 + r * dy)}" width="${f(dx + 0.5)}" height="${f(dy + 0.5)}" fill="${e.color(v)}"><title>x = ${nc(((k + 0.5) * a) / nx, 2)} m, y = ${nc(((r + 0.5) * b) / ny, 2)} m: ${nc(v, dec)} ${unidad}</title></rect>`;
+    s += `<rect x="${f(x0 + k * dx)}" y="${f(y0 + r * dy)}" width="${f(dx + 0.5)}" height="${f(dy + 0.5)}" fill="${e.color(v)}"${tenue && tenue(((k + 0.5) * a) / nx, ((r + 0.5) * b) / ny) ? ' fill-opacity="0.22"' : ""}><title>x = ${nc(((k + 0.5) * a) / nx, 2)} m, y = ${nc(((r + 0.5) * b) / ny, 2)} m: ${nc(v, dec)} ${unidad}</title></rect>`;
   }
   s += `<rect x="${f(x0)}" y="${f(y0)}" width="${f(Lx)}" height="${f(Ly)}" fill="none" stroke="${COLOR.linea}" stroke-width="1.2"/>`;
   s += flecha([[x0, y0 - 9], [x0 + 34, y0 - 9]], COLOR.suave, 1.1, 6) + texto(x0 + 38, y0 - 5, "x") + flecha([[x0 - 9, y0], [x0 - 9, y0 + 34]], COLOR.suave, 1.1, 6) + texto(x0 - 12, y0 + 46, "y");
+  // marcas: { tipo: "parche", x, y, u, v }, { tipo: "punto", x, y, t } o { tipo: "linea", x1, y1, x2, y2 }
+  for (const q of marcas) {
+    const X = (v) => f(x0 + v * esc), Y = (v) => f(y0 + v * esc);
+    if (q.tipo === "parche") s += `<rect x="${X(q.x - q.u / 2)}" y="${Y(q.y - q.v / 2)}" width="${f(q.u * esc)}" height="${f(q.v * esc)}" fill="none" stroke="${COLOR.linea}" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+    if (q.tipo === "linea") s += `<line x1="${X(q.x1)}" y1="${Y(q.y1)}" x2="${X(q.x2)}" y2="${Y(q.y2)}" stroke="${COLOR.linea}" stroke-width="1.6"/>`;
+    if (q.tipo === "punto") s += `<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="3.5" fill="${COLOR.acento}" stroke="#fff"/>` + (q.t ? `<text x="${f(x0 + q.x * esc + 7)}" y="${f(y0 + q.y * esc - 5)}" fill="${COLOR.linea}" stroke="#fff" stroke-width="3" paint-order="stroke" font-weight="600">${q.t}</text>` : "");
+  }
   if (marcar && e.max - e.min > 1e-6 * e.abs) {
     // señala dónde se alcanza el máximo en valor absoluto (puede haber varios puntos)
     const puntos = [];
@@ -80,7 +87,7 @@ export function mapaColor(m, a, b, { titulo = "", unidad = "", dec = 2, ancho = 
 
 // Superficie deformada en perspectiva. w: malla de flechas; la altura se exagera hasta
 // `realce` veces el lado mayor
-export function superficie3D(w, a, b, { titulo = "", unidad = "mm", dec = 2, realce = 0.22, ancho = 380 } = {}) {
+export function superficie3D(w, a, b, { titulo = "", unidad = "mm", dec = 2, realce = 0.22, ancho = 380, tenue = null } = {}) {
   const ny = w.length - 1, nx = w[0].length - 1, L = Math.max(a, b), W = ancho;
   const esc = (W - 84) / ((a + b) * C30), e = escalaDe(w, true), kz = e.abs < 1e-12 ? 0 : (realce * L) / e.abs;
   const arriba = Math.max(0, -e.min * kz) * esc, abajo = Math.max(0, e.max * kz) * esc;
@@ -95,7 +102,7 @@ export function superficie3D(w, a, b, { titulo = "", unidad = "mm", dec = 2, rea
   for (const [r, k] of celdas) {
     const pt = (i, j) => P((j * a) / nx, (i * b) / ny, w[i][j] * kz);
     const v = (w[r][k] + w[r][k + 1] + w[r + 1][k] + w[r + 1][k + 1]) / 4;
-    s += poli([pt(r, k), pt(r, k + 1), pt(r + 1, k + 1), pt(r + 1, k)], `fill="${e.color(v)}" stroke="#fff" stroke-width="0.5" stroke-opacity="0.75"`);
+    s += poli([pt(r, k), pt(r, k + 1), pt(r + 1, k + 1), pt(r + 1, k)], `fill="${e.color(v)}" stroke="#fff" stroke-width="0.5" stroke-opacity="0.75"${tenue && tenue(((k + 0.5) * a) / nx, ((r + 0.5) * b) / ny) ? ' fill-opacity="0.25"' : ""}`);
   }
   const ex = P(a, 0), ex2 = P(a + L * 0.09, 0), ey = P(0, b), ey2 = P(0, b + L * 0.09);
   s += flecha([ex, ex2], COLOR.linea, 1.1, 6) + texto(ex2[0] + 3, ex2[1] + 8, "x") + flecha([ey, ey2], COLOR.linea, 1.1, 6) + texto(ey2[0] - 9, ey2[1] + 8, "y");
