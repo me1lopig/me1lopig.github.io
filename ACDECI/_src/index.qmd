@@ -34,7 +34,8 @@ Apuntes de la asignatura convertidos en una web de estudio, en dos bloques: **c�
 <a class="tema activo" href="placas3.html"><span class="num">Tema 3</span><h3>Placas rectangulares II</h3><p>Series de Fourier, método de Navier con distintas cargas, carga puntual, método de Lévy y placa triangular de Nadai.</p></a>
 <a class="tema activo" href="placas4.html"><span class="num">Tema 4</span><h3>Placas circulares</h3><p>Ecuaciones en polares, flexión axisimétrica de placas macizas y coronas, y cargas no axisimétricas.</p></a>
 <a class="tema activo" href="placas5.html"><span class="num">Tema 5</span><h3>Lecho elástico, placas gruesas y diferencias finitas</h3><p>Soleras y losas de cimentación, teoría de Mindlin y resolución numérica con cualquier combinación de bordes.</p></a>
-<div class="tema pendiente"><span class="num">En preparación</span><h3>Tema 6</h3><p>Líneas de rotura en losas de hormigón armado.</p></div>
+<a class="tema activo" href="placas6.html"><span class="num">Tema 6</span><h3>Líneas de rotura</h3><p>Cálculo plástico de losas de hormigón armado: mecanismos, trabajos virtuales, efecto de esquina, cotas inferiores y análisis automático.</p></a>
+<div class="tema pendiente"><span class="num">En preparación</span><h3>Prontuario de placas</h3><p>Resumen de fórmulas del Bloque II y calculadora.</p></div>
 </div>
 ```
 

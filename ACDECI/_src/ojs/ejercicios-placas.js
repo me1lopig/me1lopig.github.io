@@ -3,6 +3,7 @@
 import * as P from "./placas.js";
 import * as C from "./placas-circulares.js";
 import * as A from "./placas-ampliacion.js";
+import * as R from "./lineas-rotura.js";
 
 const entero = (rng, min, max, paso = 1) => min + paso * Math.floor(rng() * (Math.floor((max - min) / paso) + 1));
 const elegir = (rng, lista) => lista[Math.floor(rng() * lista.length)];
@@ -99,4 +100,16 @@ export function ejercicioSolera(rng = Math.random) {
   const f = A.losaIndefinida({ D, k, nu, P: P0, c }), g = A.losaIndefinida({ D, k, nu, P: P0, c: 0.03 * l });
   const ok = cerca(g.w(0) * 1e3, w0 * 1e3, 2e-3) && cerca(f.Mr(0), M, 5e-3);
   return { P: P0, ccm, c, hcm, h, k, E, nu, D, l, w0, p0, M, sig, despega: 3.915 * l, ok };
+}
+
+// Tema 6 · Losa rectangular isótropa por líneas de rotura (m' = m en los bordes continuos). kN y m
+export function ejercicioRotura(rng = Math.random) {
+  const a = entero(rng, 8, 14) / 2, b = Math.round(a * elegir(rng, [1, 1.2, 1.25, 1.5, 1.6]) * 20) / 20, q = entero(rng, 8, 20), c = () => (rng() < 0.5 ? 1 : 0);
+  const i = { x0: c(), xa: c(), y0: c(), yb: c() }, r = (u, v) => Math.sqrt(1 + u) + Math.sqrt(1 + v);
+  const ar = (2 * a) / r(i.x0, i.xa), br = (2 * b) / r(i.y0, i.yb), L1 = Math.min(ar, br), L2 = Math.max(ar, br), t = L1 / L2;
+  const m = ((q * L1 ** 2) / 24) * (Math.sqrt(3 + t * t) - t) ** 2, md = 1.1 * m;
+  const hcm = Math.max(16, Math.ceil((a * 100) / (i.x0 || i.xa || i.y0 || i.yb ? 32 : 26))), d = (hcm - 3) / 100, fyd = 435, fcd = 16.7, s = R.armadura(md, d, fyd, fcd);
+  const P0 = { a, b, mx: m, my: m, neg: { x0: m * i.x0, xa: m * i.xa, y0: m * i.y0, yb: m * i.yb } }, k = R.pesimo(R.mecanismos(P0)), w = R.trabajos(P0, k.geom(k.s), 200);
+  const ok = cerca(k.qs, q, 1e-9) && cerca(w.q, q, 2e-3) && cerca(R.momentoUltimo(s.As, d, fyd, fcd).m, md, 1e-9);
+  return { a, b, q, i, ar, br, L1, L2, t, m, md, hcm, d, fyd, fcd, As: s.As, xd: s.xd, pos: k.geom(k.s).pos, ok };
 }

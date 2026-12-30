@@ -59,3 +59,7 @@ Los pies de página de este tema dicen «Tema 2».
 ## Tema 5 · Lecho elástico, placas gruesas y diferencias finitas
 
 Tema nuevo, sin diapositivas originales. Fuentes: Timoshenko y Woinowsky-Krieger, Ventsel y Krauthammer, Westergaard (1926), Terzaghi (1955), Reissner (1945) y Mindlin (1951).
+
+## Tema 6 · Líneas de rotura
+
+Tema nuevo, sin diapositivas originales. Fuentes: Johansen (1962), Hillerborg (1996), Fox (1974), Kennedy y Goodchild (2004), Gilbert y otros (2014) y EN 1992-1-1, 5.6.2.
