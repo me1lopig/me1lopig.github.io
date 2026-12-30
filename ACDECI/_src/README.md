@@ -14,7 +14,7 @@ Apuntes interactivos en dos bloques: I, cálculo plástico de secciones y vigas,
 | `index.qmd` | Portada |
 | `introduccion.qmd` | Introducción al cálculo plástico |
 | `tema1.qmd` … `tema5.qmd` | Tracción y compresión, flexión pura, flexión simple, flexión y compresión compuestas, vigas |
-| `placas1.qmd` … | Bloque II, placas: 1, conceptos generales; 2, placas rectangulares I; 3, placas rectangulares II (el resto, en preparación) |
+| `placas1.qmd` … | Bloque II, placas: 1, conceptos generales; 2, placas rectangulares I; 3, placas rectangulares II; 4, placas circulares (el resto, en preparación) |
 | `CORRECCIONES.md` | Diferencias entre las diapositivas de placas y la web |
 | `prontuario.qmd` | Resumen de fórmulas y calculadora de secciones |
 | `bibliografia.qmd` | Fuentes usadas |
@@ -23,10 +23,12 @@ Apuntes interactivos en dos bloques: I, cálculo plástico de secciones y vigas,
 | `ojs/ejercicios.js` | Celosía de tres barras y generadores de ejercicios con datos aleatorios |
 | `ojs/dibujo.js` | Dibujos SVG (sección con zonas plásticas, vigas con mecanismo y flectores, celosía) |
 | `ojs/placas.js` | Motor de placas delgadas: rigidez, flechas como productos separables, esfuerzos, serie de Navier con cinco tipos de carga y placa triangular, método de Lévy con distintos bordes, círculo de Mohr, reacciones, tensiones y límites de validez |
+| `ojs/placas-circulares.js` | Motor de placas circulares: macizas y coronas con distintos bordes, carga lineal y carga puntual descentrada |
 | `ojs/ejercicios-placas.js` | Generadores de ejercicios de placas |
 | `ojs/dibujo-placas.js` | Superficies en perspectiva, mapas de color, diagramas en el espesor y figuras del Tema 1 de placas |
 | `ojs/dibujo-placas2.js` | Círculo de Mohr, bordes, reacciones y figuras del Tema 2 de placas |
 | `ojs/dibujo-placas3.js` | Figuras del Tema 3 de placas: planteamiento de Lévy e imagen de Nadai |
+| `ojs/dibujo-placas4.js` | Superficies y mapas en polares y figuras del Tema 4 de placas |
 | `ojs/formato.js`, `ojs/comun.js` | Formato de números en español; plegables, test y botón (igual que ERM) |
 | `tests/*.test.mjs` | Pruebas del motor con valores de referencia (`node --test`) |
 | `assets/img/favicon.svg` | Icono del sitio y de su tarjeta en la web principal |

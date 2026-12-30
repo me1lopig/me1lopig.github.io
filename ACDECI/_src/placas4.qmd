@@ -1,0 +1,771 @@
+---
+title: "Placas · Tema 4. Placas circulares"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales · Bloque II"
+description: "Ecuaciones de placas en coordenadas polares, condiciones de contorno, flexión axisimétrica de placas macizas y coronas, y placas circulares con carga no axisimétrica."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador} from "./ojs/comun.js"
+import {nc, nt, ok} from "./ojs/formato.js"
+import {COLOR} from "./ojs/dibujo.js"
+import {figuraElementoPolar, figuraDisco, superficiePolar, mapaPolar} from "./ojs/dibujo-placas4.js"
+import {axisimetrica, cargaLineal, puntualExcentrica} from "./ojs/placas-circulares.js"
+import {ejercicioTapa} from "./ojs/ejercicios-placas.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+Cómo se escriben en **coordenadas polares** las ecuaciones de los temas anteriores, y por qué con **simetría de revolución** se reducen a una ecuación diferencial ordinaria que se integra a mano. Con ella se resuelven placas macizas y **coronas** con distintos apoyos y cargas. El tema termina con dos casos **sin simetría** que aparecen a menudo: la carga que varía linealmente y la carga puntual descentrada.
+:::
+
+El convenio de signos es el del [Tema 1](placas1.qmd): $z$, $q$ y $w$ positivas hacia abajo y momentos positivos si traccionan la cara inferior. En este tema $a$ es el **radio** exterior de la placa.
+
+## 4.1 Introducción
+
+Muchas estructuras trabajan como placas circulares: las soleras y cubiertas de **depósitos**, las cimentaciones de silos, chimeneas y aerogeneradores, las tapas de **tuberías** y recipientes a presión, los diafragmas de bombas o los discos de turbinas. Casi todas tienen, además, cargas con simetría de revolución.
+
+En ellas lo natural es usar coordenadas polares $(r, \theta)$, con $x = r\cos\theta$ e $y = r\,\text{sen}\,\theta$. Las hipótesis de Kirchhoff son las mismas. Las ecuaciones se pueden obtener de dos maneras:
+
+- **Transformando** las ecuaciones cartesianas con las reglas de derivación (apartado 4.4).
+- Planteando directamente el **equilibrio** de un elemento en polares (apartado 4.2).
+
+## 4.2 Ecuaciones de equilibrio
+
+Los esfuerzos se definen como en cartesianas, por unidad de longitud de la cara en la que actúan:
+
+$$
+M_r = \int_{-h/2}^{h/2}\sigma_r\,z\,dz, \qquad
+M_\theta = \int_{-h/2}^{h/2}\sigma_\theta\,z\,dz, \qquad
+M_{r\theta} = M_{\theta r} = \int_{-h/2}^{h/2}\tau_{r\theta}\,z\,dz
+\tag{P4.1}
+$$
+
+$M_r$ es el **flector radial** (tensiones en la dirección del radio) y $M_\theta$, el **circunferencial** (tensiones en la dirección de los anillos).
+
+::: {.figura .ancha}
+```{ojs}
+//| echo: false
+html([figuraElementoPolar()])
+```
+Figura 4.1. Elemento diferencial en polares, con los esfuerzos positivos en las caras vistas. «+ …» indica el incremento respecto a la cara opuesta.
+:::
+
+A diferencia del elemento cartesiano, las caras opuestas no son iguales ni paralelas. La exterior es más larga que la interior, y las dos laterales forman un ángulo $d\theta$. De ahí salen los términos divididos por $r$:
+
+::: {.ec-clave}
+$$
+\frac{\partial Q_r}{\partial r} + \frac{1}{r}\frac{\partial Q_\theta}{\partial\theta} + \frac{Q_r}{r} + q = 0
+\tag{P4.2}
+$$
+$$
+Q_r = \frac{\partial M_r}{\partial r} + \frac{1}{r}\frac{\partial M_{r\theta}}{\partial\theta} + \frac{M_r - M_\theta}{r}, \qquad
+Q_\theta = \frac{\partial M_{r\theta}}{\partial r} + \frac{1}{r}\frac{\partial M_\theta}{\partial\theta} + \frac{2M_{r\theta}}{r}
+\tag{P4.3}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo: equilibrio del elemento polar
+
+**Fuerzas verticales.** La cara exterior mide $(r + dr)\,d\theta$, la interior $r\,d\theta$ y las laterales $dr$:
+
+$$
+\left(Q_r + \frac{\partial Q_r}{\partial r}dr\right)(r + dr)\,d\theta - Q_r\,r\,d\theta + \frac{\partial Q_\theta}{\partial\theta}\,d\theta\,dr + q\,r\,dr\,d\theta = 0
+$$
+
+Desarrollando, despreciando infinitésimos de orden superior y dividiendo por $r\,dr\,d\theta$ sale (P4.2).
+
+**Momentos en la dirección radial.** Los momentos $M_\theta$ de las dos caras laterales no están alineados: forman un ángulo $d\theta$ y tienen una componente $M_\theta\,dr\,d\theta$ que se opone a los $M_r$:
+
+$$
+\left(M_r + \frac{\partial M_r}{\partial r}dr\right)(r + dr)\,d\theta - M_r\,r\,d\theta - M_\theta\,dr\,d\theta + \frac{\partial M_{r\theta}}{\partial\theta}\,d\theta\,dr - Q_r\,r\,dr\,d\theta = 0
+$$
+
+que da la primera de (P4.3). La segunda se obtiene igual, con los torsores.
+
+**Eliminando los cortantes** queda la ecuación de equilibrio en momentos:
+
+$$
+\frac{\partial^2 M_r}{\partial r^2} + \frac{2}{r}\frac{\partial M_r}{\partial r} - \frac{1}{r}\frac{\partial M_\theta}{\partial r} + \frac{1}{r^2}\frac{\partial^2 M_\theta}{\partial\theta^2} + \frac{2}{r}\frac{\partial^2 M_{r\theta}}{\partial r\,\partial\theta} + \frac{2}{r^2}\frac{\partial M_{r\theta}}{\partial\theta} + q = 0
+$$
+:::
+
+## 4.3 Relación entre esfuerzos y flecha
+
+La curvatura en la dirección radial es $\partial^2 w/\partial r^2$, como en cartesianas. En la **circunferencial** hay dos contribuciones. Una es la variación de $w$ a lo largo del anillo. La otra, $\frac{1}{r}\frac{\partial w}{\partial r}$, aparece aunque $w$ no dependa de $\theta$: si la placa tiene pendiente radial, el anillo forma parte de un **cono** y está curvado en su propia dirección.
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+M_r &= -D\left[\frac{\partial^2 w}{\partial r^2} + \nu\left(\frac{1}{r}\frac{\partial w}{\partial r} + \frac{1}{r^2}\frac{\partial^2 w}{\partial\theta^2}\right)\right]\\[4pt]
+M_\theta &= -D\left[\frac{1}{r}\frac{\partial w}{\partial r} + \frac{1}{r^2}\frac{\partial^2 w}{\partial\theta^2} + \nu\,\frac{\partial^2 w}{\partial r^2}\right]\\[4pt]
+M_{r\theta} &= -D\,(1-\nu)\left[\frac{1}{r}\frac{\partial^2 w}{\partial r\,\partial\theta} - \frac{1}{r^2}\frac{\partial w}{\partial\theta}\right]
+\end{aligned}
+\tag{P4.4}
+$$
+$$
+Q_r = -D\,\frac{\partial}{\partial r}(\Delta w), \qquad
+Q_\theta = -\frac{D}{r}\,\frac{\partial}{\partial\theta}(\Delta w)
+\tag{P4.5}
+$$
+:::
+
+Las tensiones se obtienen de los momentos como siempre: $\sigma_r = 12M_r z/h^3$, con máximo $6M_r/h^2$, y lo mismo $\sigma_\theta$ y $\tau_{r\theta}$.
+
+::: {.errata}
+**Corrección.** En una de las diapositivas falta el factor $1/r$ en la expresión de $Q_\varphi$, que aparece como $-D\,\partial(\Delta w)/\partial\varphi$. En otra anterior sí está. Sin él las unidades no cuadran.
+:::
+
+## 4.4 Ecuación de la deformada
+
+La ecuación $\Delta\Delta w = q/D$ no depende de las coordenadas; solo cambia la forma de escribir el **laplaciano**:
+
+::: {.ec-clave}
+$$
+\Delta = \frac{\partial^2}{\partial r^2} + \frac{1}{r}\frac{\partial}{\partial r} + \frac{1}{r^2}\frac{\partial^2}{\partial\theta^2}, \qquad
+\left(\frac{\partial^2}{\partial r^2} + \frac{1}{r}\frac{\partial}{\partial r} + \frac{1}{r^2}\frac{\partial^2}{\partial\theta^2}\right)^{\!2} w = \frac{q(r, \theta)}{D}
+\tag{P4.6}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo: el laplaciano en polares
+
+Con $r = \sqrt{x^2 + y^2}$ y $\theta = \arctan(y/x)$, las derivadas primeras son:
+
+$$
+\frac{\partial w}{\partial x} = \cos\theta\,\frac{\partial w}{\partial r} - \frac{\text{sen}\,\theta}{r}\frac{\partial w}{\partial\theta}, \qquad
+\frac{\partial w}{\partial y} = \text{sen}\,\theta\,\frac{\partial w}{\partial r} + \frac{\cos\theta}{r}\frac{\partial w}{\partial\theta}
+$$
+
+Aplicando la misma regla otra vez:
+
+$$
+\begin{aligned}
+\frac{\partial^2 w}{\partial x^2} &= \cos^2\theta\,\frac{\partial^2 w}{\partial r^2} + \text{sen}^2\theta\left(\frac{1}{r}\frac{\partial w}{\partial r} + \frac{1}{r^2}\frac{\partial^2 w}{\partial\theta^2}\right) - \text{sen}\,2\theta\left(\frac{1}{r}\frac{\partial^2 w}{\partial r\,\partial\theta} - \frac{1}{r^2}\frac{\partial w}{\partial\theta}\right)\\[4pt]
+\frac{\partial^2 w}{\partial y^2} &= \text{sen}^2\theta\,\frac{\partial^2 w}{\partial r^2} + \cos^2\theta\left(\frac{1}{r}\frac{\partial w}{\partial r} + \frac{1}{r^2}\frac{\partial^2 w}{\partial\theta^2}\right) + \text{sen}\,2\theta\left(\frac{1}{r}\frac{\partial^2 w}{\partial r\,\partial\theta} - \frac{1}{r^2}\frac{\partial w}{\partial\theta}\right)
+\end{aligned}
+$$
+
+Al sumarlas, los senos y cosenos se combinan en $\text{sen}^2\theta + \cos^2\theta = 1$ y queda (P4.6). Estas expresiones también dan (P4.4): basta colocar el eje $x$ en la dirección del radio, es decir, hacer $\theta = 0$.
+:::
+
+## 4.5 Condiciones de contorno
+
+El cortante de Kirchhoff del Tema 2 también tiene su versión en polares:
+
+$$
+V_r = Q_r + \frac{1}{r}\frac{\partial M_{r\theta}}{\partial\theta}, \qquad
+V_\theta = Q_\theta + \frac{\partial M_{r\theta}}{\partial r}
+\tag{P4.7}
+$$
+
+En un borde **circular** $r = a$:
+
+| Borde | Condiciones en $r = a$ |
+|---|---|
+| Empotrado | $w = 0$, $\quad\dfrac{\partial w}{\partial r} = 0$ |
+| Apoyado | $w = 0$, $\quad M_r = 0 \;\Rightarrow\; \dfrac{\partial^2 w}{\partial r^2} + \dfrac{\nu}{r}\dfrac{\partial w}{\partial r} = 0$ |
+| Libre | $M_r = 0$, $\quad V_r = 0$ |
+| Apoyo elástico | $M_r = 0$, $\quad V_r + k\,w = 0$ |
+
+En el borde apoyado se ha tenido en cuenta que $w = 0$ en toda la circunferencia, y por tanto $\partial^2 w/\partial\theta^2 = 0$. Aun así **no desaparece** el término en $\nu$, al contrario que en un borde recto: el borde tiene pendiente y el anillo se curva. Por eso la flecha de una placa circular apoyada depende de $\nu$ incluso con $D$ fijo.
+
+En una **corona** hay dos bordes circulares y se imponen dos condiciones en cada uno. En un **sector** hay además bordes rectos $\theta$ = constante, con las mismas condiciones escritas con $M_\theta$, $V_\theta$ y $\partial w/\partial\theta$. En una placa circular completa no hay esquinas, así que tampoco hay fuerzas de esquina.
+
+::: {.errata}
+**Corrección.** Al desarrollar la condición del apoyo elástico, $V_r + k\,w = 0$, en las diapositivas el segundo término aparece con signo $+$. Los dos términos de $V_r$ llevan el mismo signo:
+
+$$
+-\frac{\partial}{\partial r}(\Delta w) - \frac{1-\nu}{r^2}\left(\frac{\partial^3 w}{\partial r\,\partial\theta^2} - \frac{1}{r}\frac{\partial^2 w}{\partial\theta^2}\right) + \frac{k}{D}\,w = 0
+$$
+:::
+
+## 4.6 Flexión axisimétrica
+
+Si la geometría, la carga y los apoyos tienen simetría de revolución, nada depende de $\theta$. La flecha es $w(r)$, el torsor y $Q_\theta$ son nulos, y las ecuaciones pasan a ser **ordinarias**:
+
+::: {.ec-clave}
+$$
+M_r = -D\left(\frac{d^2 w}{dr^2} + \frac{\nu}{r}\frac{dw}{dr}\right), \qquad
+M_\theta = -D\left(\frac{1}{r}\frac{dw}{dr} + \nu\,\frac{d^2 w}{dr^2}\right)
+\tag{P4.8}
+$$
+$$
+\frac{1}{r}\frac{d}{dr}\left\{r\frac{d}{dr}\left[\frac{1}{r}\frac{d}{dr}\left(r\frac{dw}{dr}\right)\right]\right\} = \frac{q}{D}
+\tag{P4.9}
+$$
+:::
+
+Escrita así, la ecuación se resuelve con **cuatro integraciones sucesivas**. La solución homogénea es siempre la misma, y con carga uniforme:
+
+::: {.ec-clave}
+$$
+w = \underbrace{\frac{q\,r^4}{64D}}_{\text{particular}} + \underbrace{A + B\ln r + C\,r^2 + E\,r^2\ln r}_{\text{homogénea}}
+\tag{P4.10}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo: integración de la homogénea
+
+Con $q = 0$, la primera integración de (P4.9) da $r\,\dfrac{d}{dr}\left[\dfrac{1}{r}\dfrac{d}{dr}\left(r\dfrac{dw}{dr}\right)\right] = C_0$. La segunda:
+
+$$
+\frac{1}{r}\frac{d}{dr}\left(r\frac{dw}{dr}\right) = C_0\ln r + C_1
+$$
+
+Se multiplica por $r$ y se integra otra vez:
+
+$$
+r\,\frac{dw}{dr} = C_0\left(\frac{r^2\ln r}{2} - \frac{r^2}{4}\right) + C_1\frac{r^2}{2} + C_2
+$$
+
+Dividiendo por $r$ e integrando por última vez:
+
+$$
+w = \frac{C_0}{4}\left(r^2\ln r - r^2\right) + \frac{C_1}{4}\,r^2 + C_2\ln r + C_3
+$$
+
+que, agrupando constantes, es la forma homogénea de (P4.10).
+:::
+
+### El cortante sale del equilibrio
+
+Hay un atajo que evita integraciones. Cortando la placa por una circunferencia de radio $r$, el cortante en todo su perímetro equilibra la carga que queda dentro:
+
+::: {.figura}
+```{ojs}
+//| echo: false
+html([figuraDisco()])
+```
+Figura 4.2. Equilibrio vertical del disco interior.
+:::
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+Q_r\cdot 2\pi r &= -(\text{carga en el interior de } r)\\[4pt]
+\text{Uniforme:}\quad Q_r = -\frac{q\,r}{2}, &\qquad \text{puntual en el centro:}\quad Q_r = -\frac{P}{2\pi r}
+\end{aligned}
+\tag{P4.11}
+$$
+:::
+
+### Qué constantes se anulan en una placa maciza
+
+En el centro de una placa sin orificio la flecha y la pendiente tienen que ser finitas:
+
+- $B = 0$, porque $\ln r \to -\infty$ cuando $r \to 0$.
+- $E$ está ligada al cortante: el término $E\,r^2\ln r$ produce $Q_r = -4DE/r$. Sin carga puntual en el centro, $E = 0$. Con ella, por (P4.11), $E = \dfrac{P}{8\pi D}$.
+
+Quedan solo $A$ y $C$, que se obtienen con las dos condiciones del borde exterior.
+
+## 4.7 Problemas con flexión axisimétrica
+
+### Placa empotrada con carga uniforme
+
+Con $w = 0$ y $dw/dr = 0$ en $r = a$:
+
+::: {.ec-clave}
+$$
+w = \frac{q}{64D}\,(a^2 - r^2)^2, \qquad w_{\max} = \frac{q\,a^4}{64D}
+\tag{P4.12}
+$$
+$$
+\begin{aligned}
+M_r &= \frac{q}{16}\left[(1+\nu)\,a^2 - (3+\nu)\,r^2\right]\\[4pt]
+M_\theta &= \frac{q}{16}\left[(1+\nu)\,a^2 - (1+3\nu)\,r^2\right]
+\end{aligned}
+\tag{P4.13}
+$$
+:::
+
+- En el **centro**, $M_r = M_\theta = \dfrac{(1+\nu)\,q a^2}{16}$. Los dos son iguales porque en el centro todas las direcciones son radiales.
+- En el **borde**, $M_r = -\dfrac{q a^2}{8}$ y $M_\theta = \nu M_r$. Es el valor máximo, y da la tensión $\sigma_{\max} = \dfrac{3}{4}\,q\left(\dfrac{a}{h}\right)^2$.
+
+::: {.callout-note collapse="true"}
+## Desarrollo: cálculo de las constantes
+
+Con $B = E = 0$, $w = \dfrac{q r^4}{64D} + A + C r^2$ y $\dfrac{dw}{dr} = \dfrac{q r^3}{16D} + 2C r$.
+
+De $\dfrac{dw}{dr}(a) = 0$ sale $C = -\dfrac{q a^2}{32D}$. De $w(a) = 0$, $A = -\dfrac{q a^4}{64D} + \dfrac{q a^4}{32D} = \dfrac{q a^4}{64D}$. Sustituyendo:
+
+$$
+w = \frac{q}{64D}\left(a^4 - 2a^2r^2 + r^4\right) = \frac{q}{64D}\,(a^2 - r^2)^2
+$$
+:::
+
+### Placa apoyada con carga uniforme
+
+Con $w = 0$ y $M_r = 0$ en $r = a$:
+
+::: {.ec-clave}
+$$
+w = \frac{q\,(a^2 - r^2)}{64D}\left(\frac{5+\nu}{1+\nu}\,a^2 - r^2\right), \qquad
+w_{\max} = \frac{5+\nu}{1+\nu}\cdot\frac{q\,a^4}{64D}
+\tag{P4.14}
+$$
+$$
+M_r = \frac{q}{16}\,(3+\nu)\,(a^2 - r^2), \qquad
+M_\theta = \frac{q}{16}\left[(3+\nu)\,a^2 - (1+3\nu)\,r^2\right]
+\tag{P4.15}
+$$
+:::
+
+El máximo está ahora en el centro, $M_r = M_\theta = \dfrac{(3+\nu)\,q a^2}{16}$. Con $\nu = 0{,}3$, la flecha es **4,1 veces** la de la placa empotrada. En el borde, $M_r = 0$, pero $M_\theta = \dfrac{(1-\nu)\,q a^2}{8}$ **no es nulo**: una losa circular apoyada necesita armadura circunferencial hasta el borde.
+
+### Carga puntual en el centro
+
+$$
+\begin{aligned}
+\text{Empotrada:}\quad w &= \frac{P}{16\pi D}\left[a^2 - r^2 + 2r^2\ln\frac{r}{a}\right]\\[6pt]
+\text{Apoyada:}\quad w &= \frac{P}{16\pi D}\left[\frac{3+\nu}{1+\nu}\,(a^2 - r^2) + 2r^2\ln\frac{r}{a}\right]
+\end{aligned}
+\tag{P4.16}
+$$
+
+La flecha máxima está bajo la carga: $\dfrac{P a^2}{16\pi D}$ en la empotrada y $\dfrac{3+\nu}{1+\nu}$ veces ese valor en la apoyada.
+
+En la placa empotrada el momento en el borde es $M_r = -P/4\pi$, sin depender del radio. En la apoyada, $M_r = \dfrac{(1+\nu)P}{4\pi}\ln\dfrac{a}{r}$. En las dos el momento crece sin límite al acercarse a la carga, con el mismo **logaritmo** que en las placas rectangulares (Tema 3).
+
+### Momento uniforme en el borde
+
+Una placa apoyada con un momento $M$ en todo su contorno está en **flexión pura** (Tema 2): $M_r = M_\theta = M$ en todos los puntos, y
+
+$$
+w = \frac{M\,(a^2 - r^2)}{2D\,(1+\nu)}
+\tag{P4.17}
+$$
+
+Sirve para pasar de un caso a otro por superposición. La placa empotrada con carga uniforme es la apoyada más un momento $M = -qa^2/8$ en el borde. Compruébalo en (P4.13) y (P4.15): la diferencia entre los $M_r$ es $qa^2/8$ en todos los puntos.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Placa maciza: empotrada y apoyada
+:::
+
+```{ojs}
+//| echo: false
+viewof mac = Inputs.form({
+  c: Inputs.select(new Map([["Uniforme q", "q"], ["Puntual P en el centro", "P"]]), {label: "Carga"}),
+  m: Inputs.select(new Map([["Radial Mr", "Mr"], ["Circunferencial Mθ", "Mt"]]), {label: "Momento"}),
+  nu: Inputs.range([0, 0.45], {step: 0.05, value: 0.3, label: tex`\nu`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const nu = mac.nu, P = mac.c === "P", c = (ext) => axisimetrica({a: 1, D: 1, nu, [mac.c]: 1, ext}), E = c("empotrado"), A = c("apoyado");
+  // con carga puntual el momento es infinito en el centro: se corta la gráfica cerca de él
+  const xs = d3.range(-1, 1.0001, 0.02).map((x) => Math.round(x * 1e6) / 1e6), F = [["empotrada", E], ["apoyada", A]];
+  const dw = F.flatMap(([s, f]) => xs.map((x) => ({x, v: 1000 * f.w(Math.abs(x)), s})));
+  const dM = F.flatMap(([s, f]) => xs.map((x) => ({x, v: P && Math.abs(x) < 0.03 ? NaN : 100 * f[mac.m](Math.abs(x)), s})));
+  const col = {legend: true, domain: ["empotrada", "apoyada"], range: [COLOR.comp, COLOR.trac]}, W = Math.max(280, Math.min(340, width - 60)), uw = P ? "P a²/D" : "q a⁴/D", um = P ? "P" : "q a²";
+  const g = (datos, y, rev) => Plot.plot({width: W, height: 250, marginLeft: 48, x: {label: "x/a", ticks: 5, tickFormat: (d) => nc(d, 1)}, y: {label: y, reverse: rev, grid: true, ticks: 6, tickFormat: (d) => nc(d, 1)}, color: col, marks: [Plot.ruleY([0], {stroke: COLOR.suave}), Plot.line(datos, {x: "x", y: "v", stroke: "s", strokeWidth: 2.2})]});
+  const fila = (t, f, d) => html`<tr><td>${t}</td><td class="num">${f(E) === null ? "∞" : nc(f(E), d)}</td><td class="num">${f(A) === null ? "∞" : nc(f(A), d)}</td></tr>`;
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem">${[g(dw, `flecha (×10⁻³ ${uw})`, true), g(dM, `${mac.m === "Mr" ? "Mr" : "Mθ"} (×10⁻² ${um})`, true)].map((f) => html`<div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem">${f}</div>`)}</div>
+  <table class="tabla-res"><tr><th></th><th>empotrada</th><th>apoyada</th></tr>
+  ${fila(`Flecha en el centro (${uw})`, (f) => f.w(0), 5)}${fila(`Momento en el centro (${um})`, (f) => P ? null : f.Mr(0), 4)}
+  <tr><td>M<sub>r</sub> en el borde (${um})</td><td class="num">${nc(E.Mr(1), 4)}</td><td class="num">${nc(A.Mr(1), 4)}</td></tr>
+  <tr><td>M<sub>θ</sub> en el borde (${um})</td><td class="num">${nc(E.Mt(1), 4)}</td><td class="num">${nc(A.Mt(1), 4)}</td></tr></table>
+  <p>La flecha de la placa apoyada es <b>${nc(A.w(0) / E.w(0), 2)}</b> veces la de la empotrada.</p>
+  <p class="nota-fuente">Los ejes verticales van hacia abajo, como la flecha: los momentos se dibujan del lado traccionado. Cambia ν y observa que la flecha de la placa empotrada no varía (con D constante) y la de la apoyada sí.</p></div>`;
+}
+```
+:::
+
+::: {.callout-note appearance="simple"}
+## Una comprobación rápida
+
+Una losa cuadrada apoyada de lado $2a$ y una circular apoyada de radio $a$ (la inscrita en ella) tienen flechas máximas casi iguales con carga uniforme: $0{,}00406\,q(2a)^4/D = 0{,}0650\,qa^4/D$ la cuadrada y $0{,}0637\,qa^4/D$ la circular, con $\nu = 0{,}3$. El material que el cuadrado tiene de más en las esquinas apenas cambia la flecha, así que la fórmula circular sirve para comprobar deprisa una losa cuadrada.
+:::
+
+### Coronas circulares
+
+En una placa con un orificio central de radio $b$ ya no hay motivo para que $B$ sea nula. Se usan las cuatro constantes de (P4.10), con **dos condiciones en cada borde**. El sistema se resuelve sin dificultad, pero las fórmulas son largas; en la práctica se usan tablas o un programa como el del interactivo 2.
+
+Dos resultados interesantes:
+
+- **Un orificio pequeño duplica el momento.** En el borde de un orificio libre, $M_r = 0$ y todo el esfuerzo lo toma $M_\theta$. Por pequeño que sea el agujero, $M_\theta$ en su borde vale **el doble** que en el centro de la placa maciza. Es un caso de **concentración de tensiones**: la flecha apenas cambia, pero la tensión sí. Por eso se refuerzan los bordes de los huecos.
+- **Un apoyo central es muy eficaz, pero concentra momentos.** Una placa sujeta por un pilar central tiene sobre él un momento negativo que crece al disminuir el radio del pilar.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Coronas circulares
+:::
+
+```{ojs}
+//| echo: false
+viewof cor = Inputs.form({
+  ext: Inputs.select(new Map([["Apoyado", "apoyado"], ["Empotrado", "empotrado"], ["Libre", "libre"]]), {label: "Exterior"}),
+  int: Inputs.select(new Map([["Libre", "libre"], ["Apoyado", "apoyado"], ["Empotrado", "empotrado"], ["Núcleo rígido", "rigido"]]), {label: "Interior"}),
+  c: Inputs.select(new Map([["Uniforme q", "q"], ["P en el borde interior", "P"]]), {label: "Carga"}),
+  b: Inputs.range([0.05, 0.9], {step: 0.01, value: 0.3, label: tex`b/a`}),
+  nu: Inputs.range([0, 0.45], {step: 0.05, value: 0.3, label: tex`\nu`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const {ext, int, b, nu} = cor, movil = int === "libre" || int === "rigido", P = cor.c === "P";
+  if (ext === "libre" && movil) return html`<p style="color:${COLOR.trac}"><b>Sin apoyos.</b> Con el borde exterior libre, el interior tiene que estar apoyado o empotrado.</p>`;
+  if (P && !movil) return html`<p>Con el borde interior ${int}, la carga P va directamente al apoyo y la placa no trabaja. Elige un borde interior libre o de núcleo rígido, o la carga uniforme.</p>`;
+  const f = axisimetrica({a: 1, b, D: 1, nu, q: P ? 0 : 1, P: P ? 1 : 0, ext, int}), rs = d3.range(0, 1.0001, 0.02).map((t) => b + (1 - b) * t);
+  const uw = P ? "P a²/D" : "q a⁴/D", um = P ? "P" : "q a²", W = Math.max(280, Math.min(330, width - 60));
+  const M = rs.flatMap((r) => [{r, v: 100 * f.Mr(r), s: "Mr"}, {r, v: 100 * f.Mt(r), s: "Mθ"}]);
+  const fig = Plot.plot({width: W, height: 270, marginLeft: 48, x: {label: "r/a", domain: [0, 1], ticks: 5, tickFormat: (d) => nc(d, 1)}, y: {label: `momentos (×10⁻² ${um})`, reverse: true, grid: true, ticks: 6, tickFormat: (d) => nc(d, 1)}, color: {legend: true, domain: ["Mr", "Mθ"], range: [COLOR.comp, COLOR.trac]},
+    marks: [Plot.ruleY([0], {stroke: COLOR.suave}), Plot.ruleX([b], {stroke: COLOR.suave, strokeDasharray: "3 3"}), Plot.line(M, {x: "r", y: "v", stroke: "s", strokeWidth: 2.2})]});
+  const cero = (v) => ok(Math.abs(v) < 1e-9), cond = {apoyado: (r) => [["w", f.w(r)], ["Mr", f.Mr(r)]], empotrado: (r) => [["w", f.w(r)], ["dw/dr", f.giro(r)]], libre: (r) => [["Mr", f.Mr(r)], [P && r === b ? "Qr·2πb + P" : "Qr", P && r === b ? f.Qr(b) * 2 * Math.PI * b + 1 : f.Qr(r)]], rigido: (r) => [["dw/dr", f.giro(r)], [P ? "Qr·2πb + P" : "Qr", P ? f.Qr(b) * 2 * Math.PI * b + 1 : f.Qr(r)]]};
+  const lista = (t, r) => cond[t](r).map(([n, v]) => `${n} = 0 ${cero(v)}`).join(", ");
+  const maxi = (k) => rs.reduce((m, r) => (Math.abs(f[k](r)) > Math.abs(f[k](m)) ? r : m), rs[0]), rw = maxi("w"), rr = maxi("Mr"), rt = maxi("Mt");
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"><div style="flex:1 1 280px;max-width:360px">${html([superficiePolar((r) => 1000 * f.w(r), 1, b, {titulo: `Flecha (×10⁻³ ${uw})`, unidad: "", ancho: 360})])}</div><div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem">${fig}</div></div>
+  <table class="tabla-res"><tr><th>Máximo en valor absoluto</th><th>valor</th><th>en r/a</th></tr>
+  <tr><td>Flecha (${uw})</td><td class="num">${nc(f.w(rw), 5)}</td><td class="num">${nc(rw, 2)}</td></tr>
+  <tr><td>M<sub>r</sub> (${um})</td><td class="num">${nc(f.Mr(rr), 4)}</td><td class="num">${nc(rr, 2)}</td></tr>
+  <tr><td>M<sub>θ</sub> (${um})</td><td class="num">${nc(f.Mt(rt), 4)}</td><td class="num">${nc(rt, 2)}</td></tr></table>
+  <p>Se cumple en r = a: ${lista(ext, 1)}. En r = b: ${lista(int, b)}.</p>
+  <p class="nota-fuente">«Núcleo rígido»: la placa está unida a un disco que baja sin girar. P es la carga total repartida en la circunferencia interior. Prueba la corona apoyada con b/a = 0,05: M<sub>θ</sub> en el orificio es casi el doble que en el centro de la placa maciza, ${nc((3 + nu) / 16, 4)} q a².</p></div>`;
+}
+```
+:::
+
+## 4.8 Carga no axisimétrica
+
+::: {.callout-note appearance="simple"}
+## Apartado añadido
+
+Este apartado figura en el índice de las diapositivas, pero no llegó a desarrollarse en ellas. Se ha redactado con la bibliografía.
+:::
+
+### Planteamiento
+
+Cuando la carga depende de $\theta$, se desarrolla en **serie de Fourier en el ángulo**, igual que Navier y Lévy hacen en $x$. Con una carga simétrica respecto al eje $x$:
+
+::: {.ec-clave}
+$$
+w(r, \theta) = R_0(r) + \sum_{n=1}^{\infty} R_n(r)\cos n\theta
+\tag{P4.18}
+$$
+:::
+
+$R_0$ es la solución axisimétrica del apartado 4.6. Cada $R_n$ cumple una ecuación ordinaria, cuya solución homogénea es una suma de potencias:
+
+$$
+\begin{aligned}
+R_1 &= A_1 r + B_1 r^{-1} + C_1 r^3 + D_1\,r\ln r\\[4pt]
+R_n &= A_n r^n + B_n r^{-n} + C_n r^{n+2} + D_n r^{-n+2} \qquad (n \ge 2)
+\end{aligned}
+\tag{P4.19}
+$$
+
+En una placa maciza las potencias negativas y el logaritmo desaparecen, y quedan **dos constantes por término**, que se obtienen con las dos condiciones del borde.
+
+### Carga lineal
+
+El caso más útil es el de una carga que varía linealmente a lo largo de un diámetro:
+
+$$
+q(r, \theta) = q_0 + q_1\,\frac{r}{a}\cos\theta
+$$
+
+Es la presión del agua sobre una **tapa circular vertical**, o la del terreno bajo la cimentación de una chimenea o un aerogenerador con **viento**. La parte uniforme $q_0$ ya está resuelta. La parte $q_1$ solo tiene el término $n = 1$, con solución particular $\dfrac{q_1 r^5}{192\,aD}\cos\theta$. Añadiendo la homogénea:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+\text{Empotrada:}\quad w &= \frac{q_1\,r\,(a^2 - r^2)^2}{192\,a\,D}\cos\theta\\[4pt]
+\text{Apoyada:}\quad w &= \frac{q_1\,r\,(a^2 - r^2)}{192\,a\,D\,(3+\nu)}\left[(7+\nu)\,a^2 - (3+\nu)\,r^2\right]\cos\theta
+\end{aligned}
+\tag{P4.20}
+$$
+:::
+
+En la placa empotrada el momento radial en el borde es $M_r = -\dfrac{q_1 a^2}{24}\cos\theta$, un tercio del que produce una carga uniforme del mismo valor. En la apoyada, el momento radial es $M_r = \dfrac{(5+\nu)\,q_1\,r\,(a^2 - r^2)}{48\,a}\cos\theta$, máximo en $r = a/\sqrt3$.
+
+En el centro, la flecha y los momentos de esta parte son nulos. Los valores **en el centro** de la placa dependen solo de $q_0$.
+
+### Carga puntual descentrada
+
+Para una placa **empotrada** con una carga $P$ a una distancia $\xi$ del centro, la serie se puede sumar y da una fórmula cerrada, la **solución de Michell**. Con $\rho = r/a$ y $\kappa = \xi/a$, midiendo $\theta$ desde el radio de la carga:
+
+::: {.ec-clave}
+$$
+\begin{gathered}
+w = \frac{P a^2}{16\pi D}\left[(1-\rho^2)(1-\kappa^2) + s\,\ln\frac{s}{t}\right]\\[4pt]
+s = \rho^2 + \kappa^2 - 2\rho\kappa\cos\theta, \qquad t = 1 + \rho^2\kappa^2 - 2\rho\kappa\cos\theta
+\end{gathered}
+\tag{P4.21}
+$$
+:::
+
+Con $\kappa = 0$ se recupera (P4.16). El momento radial en el borde es:
+
+$$
+M_r\big|_{r=a} = -\frac{P}{4\pi}\cdot\frac{(1-\kappa^2)^2}{1 + \kappa^2 - 2\kappa\cos\theta}
+\tag{P4.22}
+$$
+
+y es máximo en el punto más próximo a la carga ($\theta = 0$), donde vale $-\dfrac{P(1+\kappa)^2}{4\pi}$. Al acercar la carga al borde llega a ser **cuatro veces** el de la carga centrada.
+
+Como (P4.21) es la función de influencia de la placa, sirve para cualquier carga. Además, por **reciprocidad**, la flecha del centro con $P$ en $\xi$ es la misma que la flecha en $\xi$ con $P$ en el centro:
+
+$$
+w(0) = \frac{P}{16\pi D}\left[a^2 - \xi^2 + 2\xi^2\ln\frac{\xi}{a}\right]
+$$
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · Cargas sin simetría de revolución
+:::
+
+```{ojs}
+//| echo: false
+viewof noax = Inputs.form({
+  c: Inputs.select(new Map([["Lineal: q₁(r/a)cos θ", "lineal"], ["Hidrostática: q₀(1 + (r/a)cos θ)", "hidro"], ["Puntual descentrada", "P"]]), {label: "Carga", value: "hidro"}),
+  borde: Inputs.select(new Map([["Empotrado", "empotrado"], ["Apoyado", "apoyado"]]), {label: "Borde"}),
+  mag: Inputs.select(new Map([["Flecha w", "w"], ["Momento Mr", "Mr"], ["Momento Mθ", "Mt"]]), {label: "Mapa", value: "Mr"}),
+  xi: Inputs.range([0, 0.9], {step: 0.01, value: 0.45, label: tex`\xi/a`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const nu = 0.3, P = noax.c === "P", emp = P || noax.borde === "empotrado", borde = emp ? "empotrado" : "apoyado";
+  const L = cargaLineal({a: 1, D: 1, nu, q1: 1, borde}), U = axisimetrica({a: 1, D: 1, nu, q: 1, ext: borde}), K = puntualExcentrica({a: 1, D: 1, P: 1, xi: noax.xi}), h = noax.c === "hidro" ? 1 : 0;
+  const F = {w: (r, t) => P ? K.w(r, t) : L.w(r, t) + h * U.w(r), Mr: (r, t) => L.Mr(r, t) + h * U.Mr(r), Mt: (r, t) => L.Mt(r, t) + h * U.Mt(r)};
+  const mag = P ? "w" : noax.mag, esM = mag !== "w", q = h ? "q₀" : "q₁", uw = P ? "P a²/D" : q + " a⁴/D", um = q + " a²", marcas = P ? [{r: noax.xi, t: 0, texto: "P"}] : [];
+  let m = 0, pm = 0;
+  for (let x = -1; x <= 1.0001; x += 0.005) { const v = F[mag](Math.min(1, Math.abs(x)), x < 0 ? Math.PI : 0); if (Math.abs(v) > Math.abs(m) + 1e-12) { m = v; pm = x; } }
+  const wc = F.w(0, 0), texto = P
+    ? html`<p>Flecha máxima: <b>${nc(m, 5)} ${uw}</b>, en x = ${nc(pm, 2)} a. En el centro: ${nc(wc, 5)}. Momento en el borde junto a la carga: <b>${nc(K.MrBorde(0), 4)} P</b>; en el lado opuesto, ${nc(K.MrBorde(Math.PI), 4)} P.</p>`
+    : html`<p>Máximo en el diámetro x: <b>${nc(m, esM ? 4 : 5)} ${esM ? um : uw}</b>, en x = ${nc(pm, 2)} a. Flecha en el centro: ${nc(wc, 5)} ${uw}. Momento radial en los bordes x = a y x = −a: ${nc(F.Mr(1, 0), 4)} y ${nc(F.Mr(1, Math.PI), 4)} ${um}.</p>`;
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"><div style="flex:1 1 300px;max-width:380px">${html([superficiePolar((r, t) => 1000 * F.w(r, t), 1, 0, {titulo: `Flecha (×10⁻³ ${uw})`, unidad: ""})])}</div>
+  <div style="flex:1 1 240px;max-width:320px">${html([mapaPolar((r, t) => (esM ? 100 : 1000) * F[mag](r, t), 1, 0, {titulo: esM ? `${mag === "Mr" ? "M_r" : "M_θ"} (×10⁻² ${um})` : `w (×10⁻³ ${uw})`, secuencial: !esM, marcas})])}</div></div>${texto}
+  <p class="nota-fuente">ν = 0,3. ${P ? "La carga puntual se resuelve con el borde empotrado; se muestra solo la flecha, porque los momentos son infinitos bajo la carga." : h ? "La carga aumenta hacia x positivo: en la carga hidrostática la presión es nula en x = −a, q₀ en el centro y 2q₀ en x = a." : "La carga es hacia abajo para x positivo y hacia arriba para x negativo: media placa baja y media sube."}</p></div>`;
+}
+```
+:::
+
+::: {.callout-note appearance="simple"}
+## Respecto a las diapositivas originales
+
+Se han añadido la deducción del cortante por equilibrio, la carga puntual en el centro, el momento de borde, las coronas y todo el apartado 4.8. En los problemas resueltos las diapositivas toman $z$ y la flecha hacia arriba; aquí se mantiene el convenio del bloque, y por eso los signos aparecen cambiados. El ángulo se llama siempre $\theta$; en las diapositivas, unas veces $\theta$ y otras $\varphi$.
+:::
+
+## Cálculo con código
+
+El primer bloque obtiene con `sympy` las soluciones de la placa maciza imponiendo las condiciones de borde. El segundo resuelve una corona cualquiera y comprueba el efecto de un orificio pequeño.
+
+```{python}
+import sympy as sp
+
+r, a, D, nu, q, P = sp.symbols("r a D nu q P", positive=True)
+A, C = sp.symbols("A C")
+
+Mr = lambda w: -D*(sp.diff(w, r, 2) + nu/r*sp.diff(w, r))
+Mt = lambda w: -D*(sp.diff(w, r)/r + nu*sp.diff(w, r, 2))
+
+def maciza(particular, borde):
+    w = particular + A + C*r**2                     # B = 0 en una placa sin orificio
+    segunda = sp.diff(w, r) if borde == "empotrada" else Mr(w)
+    s = sp.solve([w.subs(r, a), segunda.subs(r, a)], [A, C])
+    return sp.simplify(w.subs(s))
+
+uniforme = q*r**4/(64*D)
+puntual = P/(8*sp.pi*D)*r**2*sp.log(r/a)            # E = P/(8πD)
+for nombre, part in [("uniforme", uniforme), ("puntual", puntual)]:
+    for borde in ("empotrada", "apoyada"):
+        w = maciza(part, borde)
+        print(f"{nombre}, {borde}")
+        print("   w(0)  =", sp.factor(sp.limit(w, r, 0)))
+        print("   Mr(a) =", sp.simplify(Mr(w).subs(r, a)),
+              "   Mθ(a) =", sp.simplify(Mt(w).subs(r, a)))
+```
+
+```{python}
+import numpy as np
+
+def corona(a, b, D, nu, q, ext, int_):
+    """Constantes de w = q r⁴/64D + A + B ln ρ + C ρ² + E ρ² ln ρ, con ρ = r/a."""
+    def filas(r):
+        s, l = r/a, np.log(r/a)
+        w = np.array([1, l, s**2, s**2*l, q*r**4/(64*D)])
+        w1 = np.array([0, 1/r, 2*s/a, s*(2*l + 1)/a, q*r**3/(16*D)])
+        w2 = np.array([0, -1/r**2, 2/a**2, (2*l + 3)/a**2, 3*q*r**2/(16*D)])
+        Mr, Mt = -D*(w2 + nu*w1/r), -D*(w1/r + nu*w2)
+        Qr = np.array([0, 0, 0, -4*D/(a**2*r), -q*r/2])
+        return dict(w=w, giro=w1, Mr=Mr, Mt=Mt, Qr=Qr)
+    cond = {"apoyado": ("w", "Mr"), "empotrado": ("w", "giro"), "libre": ("Mr", "Qr")}
+    F = np.array([filas(a)[k] for k in cond[ext]] + [filas(b)[k] for k in cond[int_]])
+    c = np.append(np.linalg.solve(F[:, :4], -F[:, 4]), 1.0)
+    return lambda r, que: filas(r)[que] @ c
+
+print("Corona apoyada en el exterior y libre en el interior (ν = 0,3, a = q = D = 1)")
+centro = (3 + 0.3)/16
+for b in (0.5, 0.3, 0.1, 0.01, 0.001):
+    f = corona(1, b, 1, 0.3, 1, "apoyado", "libre")
+    print(f"b/a = {b:<6} w(b) = {f(b, 'w'):.4f}   Mθ(b) = {f(b, 'Mt'):.4f}"
+          f"   Mθ(b)/M(centro maciza) = {f(b, 'Mt')/centro:.3f}")
+```
+
+## Cuestionario resuelto
+
+**1.** Una tapa circular de acero de 1 m de diámetro y 12 mm de espesor, empotrada en su contorno, soporta una presión de 0,1 MPa. Calcula la tensión máxima y la flecha. ¿Es fiable el resultado?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$\sigma_{\max} = \tfrac34\,q\,(a/h)^2 = 0{,}75 \cdot 0{,}1 \cdot (500/12)^2 = 130$ MPa, en el borde.
+
+$D = \dfrac{210 \cdot 10^6 \cdot 0{,}012^3}{12 \cdot 0{,}91} = 33{,}2$ kN·m y $w = \dfrac{100 \cdot 0{,}5^4}{64 \cdot 33{,}2} = 2{,}94$ mm.
+
+La flecha es $0{,}245\,h$: supera el criterio del 10 %, pero según (P1.15) la teoría lineal se pasa solo un 3 %. El resultado es aceptable y del lado de la seguridad en la flecha.
+:::
+
+**2.** ¿Por qué en una placa maciza con carga uniforme no aparecen los términos con logaritmo?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$B\ln r$ daría una flecha infinita en el centro. $E\,r^2\ln r$ daría un cortante $Q_r = -4DE/r$, infinito en el centro y equivalente a una fuerza puntual allí. Como no la hay, $E = 0$. En una corona el centro no pertenece a la placa y las cuatro constantes pueden ser distintas de cero.
+:::
+
+**3.** En una losa circular apoyada con carga uniforme, ¿dónde hace falta armadura circunferencial?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+En toda la losa. $M_\theta$ vale $(3+\nu)qa^2/16$ en el centro y baja solo hasta $(1-\nu)qa^2/8$ en el borde. Con $\nu = 0{,}2$ pasa de $0{,}20\,qa^2$ a $0{,}10\,qa^2$: en el borde todavía queda la mitad. La armadura radial sí se puede reducir, porque $M_r$ se anula en el borde.
+:::
+
+**4.** Se abre un pequeño orificio en el centro de una placa circular apoyada con carga uniforme. ¿Cómo cambian la flecha y la tensión máxima?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+La flecha apenas cambia. La tensión máxima **se duplica**. En el borde del orificio $M_r = 0$, y $M_\theta$ alcanza $2 \cdot (3+\nu)qa^2/16$. Es una concentración de tensiones local, que se amortigua en pocos radios de orificio. En materiales dúctiles se redistribuye al plastificar; en piezas frágiles o con cargas repetidas hay que tenerla en cuenta.
+:::
+
+**5.** Una compuerta circular vertical de 2 m de diámetro, empotrada en su contorno, tiene el agua a la altura de su punto más alto. Calcula el momento máximo.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+La presión es $\gamma a$ en el centro y varía linealmente hasta $2\gamma a$ en el punto más bajo: $q_0 = q_1 = \gamma a = 9{,}81$ kN/m², con $a = 1$ m. El máximo está en el punto más bajo del borde ($\theta = 0$):
+
+$$
+M_r = -\frac{q_0 a^2}{8} - \frac{q_1 a^2}{24} = -\frac{q_0 a^2}{6} = -1{,}64\ \text{kN·m/m}
+$$
+
+Con la presión media en toda la compuerta se habría obtenido $-1{,}23$, un 25 % menos. Es el caso «Hidrostática» del interactivo 3.
+:::
+
+**6.** Una placa circular empotrada tiene una carga $P$ a medio radio del centro. ¿Qué momento hay en el borde más próximo? ¿Y qué flecha en el centro, respecto a la que daría $P$ centrada?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con $\kappa = 0{,}5$, $M_r = -\dfrac{P(1{,}5)^2}{4\pi} = -0{,}179P$, 2,25 veces el de la carga centrada ($-0{,}0796P$).
+
+Por reciprocidad, la flecha en el centro es $\dfrac{Pa^2}{16\pi D}\left[1 - 0{,}25 + 0{,}5\ln 0{,}5\right] = 0{,}403\,\dfrac{Pa^2}{16\pi D}$: el 40 % de la que daría $P$ en el centro.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se genera una tapa nueva. La resolución se contrasta con el motor numérico y con el equilibrio vertical (✓ o ✗).
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioTapa(), ns = (v) => nt(v, Math.abs(v) < 1 ? 4 : Math.abs(v) < 10 ? 3 : 2);
+  return html`<div class="ejercicio">
+  <p>Una tapa circular de acero de radio a = ${e.amm} mm y espesor h = ${e.hmm} mm (E = 210 GPa, ν = 0,3), <b>${e.emp ? "empotrada" : "apoyada"}</b> en su contorno, soporta una presión uniforme de ${e.p} kN/m². Calcula:</p>
+  <ol type="a"><li>la flecha máxima;</li><li>los momentos en el centro y en el borde;</li><li>la tensión máxima;</li><li>si la flecha cumple el criterio del 10 % del espesor.</li></ol>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>a)</b> Con (P1.5) y ${e.emp ? "(P4.12)" : "(P4.14)"}:</p>`,
+    tex.block`D = \frac{E h^3}{12(1-\nu^2)} = \frac{210\cdot 10^6\cdot ${nt(e.h, 3)}^3}{12\cdot 0{,}91} = ${ns(e.D)}\ \text{kN}\cdot\text{m}`,
+    e.emp ? tex.block`w_{\max} = \frac{q a^4}{64 D} = \frac{${e.p}\cdot ${nt(e.a, 2)}^4}{64\cdot ${ns(e.D)}} = ${nt(1000 * e.w0, 3)}\ \text{mm}` : tex.block`w_{\max} = \frac{5+\nu}{1+\nu}\cdot\frac{q a^4}{64 D} = 4{,}077\cdot\frac{${e.p}\cdot ${nt(e.a, 2)}^4}{64\cdot ${ns(e.D)}} = ${nt(1000 * e.w0, 3)}\ \text{mm}`,
+    html`<p><b>b)</b> Con ${e.emp ? "(P4.13)" : "(P4.15)"}, en el centro:</p>`,
+    e.emp ? tex.block`M_r = M_\theta = \frac{(1+\nu)\,q a^2}{16} = ${ns(e.Mc)}\ \text{kN}\cdot\text{m/m}` : tex.block`M_r = M_\theta = \frac{(3+\nu)\,q a^2}{16} = ${ns(e.Mc)}\ \text{kN}\cdot\text{m/m}`,
+    e.emp ? tex.block`\begin{aligned}\text{En el borde:}\quad M_r &= -\frac{q a^2}{8} = ${ns(e.Mb)}\ \text{kN}\cdot\text{m/m}\\ M_\theta &= \nu M_r = ${ns(e.nu * e.Mb)}\ \text{kN}\cdot\text{m/m}\end{aligned}` : tex.block`\begin{aligned}\text{En el borde:}\quad M_r &= 0\\ M_\theta &= \frac{(1-\nu)\,q a^2}{8} = ${ns(((1 - e.nu) * e.p * e.a ** 2) / 8)}\ \text{kN}\cdot\text{m/m}\end{aligned}`,
+    html`<p><b>c)</b> El momento máximo está en el ${e.emp ? "borde" : "centro"}:</p>`,
+    tex.block`\sigma_{\max} = \frac{6\,M_{\max}}{h^2} = ${nt(e.sig, 1)}\ \text{MPa}`,
+    html`<p><b>d)</b> w/h = <b>${nc(e.wh, 3)}</b>: ${e.valida ? "cumple el criterio y la teoría es aplicable." : !e.emp ? "supera el 10 %. En una tapa apoyada, el efecto de membrana depende de si el borde puede acercarse al centro: si está libre para hacerlo es pequeño, y si no, mayor que en la empotrada." : e.wh <= 0.3 ? "supera el 10 %, pero con este valor el error de la teoría lineal es todavía de unos pocos tantos por ciento (P1.15)." : "supera con claridad el 10 %. Las tensiones de membrana son importantes y el cálculo lineal es solo orientativo (P1.15)."}</p>
+    <p>Comprobación: motor numérico y equilibrio (cortante en el borde por el perímetro igual a la carga total) ${ok(e.ok)}</p>`)}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "En una placa circular con simetría de revolución, el momento Mθ…",
+  ["es nulo, porque w no depende de θ", "depende de (1/r)·dw/dr y de d²w/dr²", "es siempre igual a Mr", "es siempre ν·Mr"], 1,
+  "La pendiente radial curva los anillos aunque w no varíe con θ (P4.8).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "El momento máximo de una placa circular empotrada con carga uniforme está en…",
+  ["el centro, (1+ν)qa²/16", "el borde, −qa²/8", "r = a/2", "es constante"], 1,
+  "En valor absoluto, 0,125 qa² en el borde frente a 0,081 qa² en el centro (ν = 0,3).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Con ν = 0,3 y carga uniforme, la flecha de la placa apoyada respecto a la empotrada es…",
+  ["igual", "el doble", "unas 4 veces mayor", "unas 10 veces mayor"], 2,
+  "(5+ν)/(1+ν) = 5,3/1,3 = 4,08.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "El cortante Qr a una distancia r del centro, con carga uniforme q, vale en valor absoluto…",
+  ["q·r", "q·r/2", "q·a/2", "q·r²/2"], 1,
+  "Equilibrio del disco interior: Qr·2πr = q·πr².")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Un orificio central libre muy pequeño hace que el momento máximo de la placa apoyada…",
+  ["no cambie", "se reduzca a la mitad", "se duplique", "sea infinito"], 2,
+  "Mθ en el borde del orificio es el doble que en el centro de la placa maciza.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Una carga q₁(r/a)cos θ produce en el centro de la placa…",
+  ["la flecha máxima", "flecha y momentos nulos", "un momento q₁a²/8", "un cortante nulo y flecha máxima"], 1,
+  "La solución es antimétrica: media placa baja y media sube.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
+
+## Para saber más
+
+- En *Theory of Plates and Shells* [@timoshenko1959], el capítulo 3 trata la flexión simétrica de placas circulares, con tablas para coronas, y el 9, las cargas no simétricas y los sectores.
+- *Thin Plates and Shells* [@ventsel2001] desarrolla también los dos casos, con ejemplos resueltos.

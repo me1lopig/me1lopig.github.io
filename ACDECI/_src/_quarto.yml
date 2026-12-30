@@ -14,6 +14,7 @@ project:
     - placas1.qmd
     - placas2.qmd
     - placas3.qmd
+    - placas4.qmd
     - prontuario.qmd
     - bibliografia.qmd
   resources:
@@ -64,6 +65,8 @@ website:
             text: "2 · Placas rectangulares I"
           - href: placas3.qmd
             text: "3 · Placas rectangulares II"
+          - href: placas4.qmd
+            text: "4 · Placas circulares"
       - href: prontuario.qmd
         text: Prontuario
       - href: bibliografia.qmd
@@ -89,6 +92,7 @@ website:
           - placas1.qmd
           - placas2.qmd
           - placas3.qmd
+          - placas4.qmd
       - prontuario.qmd
       - bibliografia.qmd
   page-footer:
