@@ -12,6 +12,7 @@ project:
     - tema4.qmd
     - tema5.qmd
     - placas1.qmd
+    - placas2.qmd
     - prontuario.qmd
     - bibliografia.qmd
   resources:
@@ -58,6 +59,8 @@ website:
         menu:
           - href: placas1.qmd
             text: "1 · Conceptos generales"
+          - href: placas2.qmd
+            text: "2 · Placas rectangulares I"
       - href: prontuario.qmd
         text: Prontuario
       - href: bibliografia.qmd
@@ -81,6 +84,7 @@ website:
       - section: "Bloque II · Placas"
         contents:
           - placas1.qmd
+          - placas2.qmd
       - prontuario.qmd
       - bibliografia.qmd
   page-footer:

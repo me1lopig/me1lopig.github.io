@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as P from "../ojs/placas.js";
-import { ejercicioPlaca } from "../ojs/ejercicios-placas.js";
+import { ejercicioPlaca, ejercicioMohrPlaca } from "../ojs/ejercicios-placas.js";
 
 const cerca = (a, b, tol = 1e-6, msg = "") =>
   assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${msg} ${a} ≠ ${b}`);
@@ -84,4 +84,85 @@ test("límites de la teoría: flecha del 10 % del espesor y placa con h/a = 1/10
 function rngSemilla(s) { return () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296); }
 test("ejercicio de placa: 300 semillas comprobadas", () => {
   for (let s = 1; s <= 300; s++) { const e = ejercicioPlaca(rngSemilla(s)); assert.ok(e.ok, `semilla ${s}`); }
+});
+test("ejercicio de Mohr: 300 semillas comprobadas", () => {
+  for (let s = 1; s <= 300; s++) { const e = ejercicioMohrPlaca(rngSemilla(s)); assert.ok(e.ok, `semilla ${s}`); }
+});
+
+// --- Tema 2 ------------------------------------------------------------------
+const ap = { tipo: "apoyado" }, em = { tipo: "empotrado" }, li = { tipo: "libre" };
+const tol = (a, b, t, msg) => assert.ok(Math.abs(a - b) <= t, `${msg}: ${a} ≠ ${b}`);
+
+test("Lévy con los cuatro bordes apoyados coincide con Navier", () => {
+  const f = P.levy(1, 1.4, D, nu, 1, ap, ap, 40), g = P.navier(1, 1.4, D, P.CARGAS.uniforme(1), 199);
+  for (const m of ["w", "Mx", "My", "Mxy"]) tol(P.valor(f, m, D, nu, 0.3, 0.5), P.valor(g, m, D, nu, 0.3, 0.5), 2e-5, m);
+});
+
+test("Lévy: tablas de Timoshenko para placas cuadradas (ν = 0,3)", () => {
+  const v = (f, m, x, y) => P.valor(f, m, 1, nu, x, y);
+  let f = P.levy(1, 1, 1, nu, 1, em, em, 60);
+  tol(v(f, "w", 0.5, 0.5), 0.00192, 1e-5, "w 2 empotrados"); tol(v(f, "My", 0.5, 0), -0.0697, 2e-4, "M borde");
+  tol(v(f, "Mx", 0.5, 0.5), 0.0244, 1e-4, "Mx"); tol(v(f, "My", 0.5, 0.5), 0.0332, 1e-4, "My");
+  f = P.levy(1, 1, 1, nu, 1, ap, em, 60);
+  tol(v(f, "w", 0.5, 0.5), 0.0028, 5e-5, "w 1 empotrado"); tol(v(f, "My", 0.5, 1), -0.084, 5e-4, "M borde");
+  f = P.levy(1, 1, 1, nu, 1, li, li, 60);
+  tol(v(f, "w", 0.5, 0.5), 0.01309, 2e-5, "w 2 libres"); tol(v(f, "w", 0.5, 0), 0.01501, 3e-5, "w borde libre");
+  tol(v(f, "Mx", 0.5, 0.5), 0.1225, 2e-4, "Mx"); tol(v(f, "Mx", 0.5, 0), 0.1318, 1e-3, "Mx borde");
+  f = P.levy(1, 1, 1, nu, 1, ap, li, 60);
+  tol(v(f, "w", 0.5, 1), 0.01286, 3e-5, "w 1 libre"); tol(v(f, "Mx", 0.5, 1), 0.112, 5e-4, "Mx borde");
+});
+
+test("Lévy: cada borde cumple sus condiciones, y también la ecuación de la placa", () => {
+  const casos = { apoyado: 0, empotrado: 0, libre: 0, elastico: 30, giro: 4, viga: 2 };
+  for (const [tipo, k] of Object.entries(casos)) for (const lado of [0, 1]) {
+    const b = 1.3, B = { tipo, k }, f = lado ? P.levy(1, b, D, nu, 1, ap, B, 20) : P.levy(1, b, D, nu, 1, B, ap, 20);
+    const y = lado ? b : 0, s = lado ? 1 : -1, x = 0.37, v = (m) => P.valor(f, m, D, nu, x, y), g = P.derivada(f, 0, 1, x, y);
+    const c0 = (z) => tol(z, 0, 1e-7, `${tipo} lado ${lado}`);
+    if (["apoyado", "empotrado", "giro"].includes(tipo)) c0(v("w"));
+    if (["apoyado", "libre", "elastico", "viga"].includes(tipo)) c0(v("My"));
+    if (tipo === "empotrado") c0(g);
+    if (tipo === "libre") c0(v("Vy"));
+    if (tipo === "elastico") c0(s * v("Vy") + k * v("w"));
+    if (tipo === "viga") c0(s * v("Vy") + k * P.derivada(f, 4, 0, x, y));
+    if (tipo === "giro") c0(v("My") - s * k * g);
+    // la carga es la suma parcial de la serie de senos
+    const q = Array.from({ length: 20 }, (_, i) => (4 / ((2 * i + 1) * Math.PI)) * Math.sin((2 * i + 1) * Math.PI * x)).reduce((t, z) => t + z, 0);
+    tol(P.valor(f, "q", D, nu, x, 0.6), q, 1e-6, "q");
+  }
+});
+
+test("Lévy: el apoyo elástico y el empotramiento elástico tienden a los casos límite", () => {
+  const w = (B) => P.valor(P.levy(1, 1, D, nu, 1, B, B), "w", D, nu, 0.5, 0.5);
+  cerca(w({ tipo: "elastico", k: 1e10 }) / w(ap), 1, 1e-5); cerca(w({ tipo: "elastico", k: 0 }) / w(li), 1, 1e-9);
+  cerca(w({ tipo: "giro", k: 1e10 }) / w(em), 1, 1e-5); cerca(w({ tipo: "giro", k: 0 }) / w(ap), 1, 1e-9);
+  cerca(w({ tipo: "viga", k: 1e10 }) / w(ap), 1, 1e-5);
+});
+
+test("reacciones de la placa apoyada: V = 0,420 qa, Q = 0,338 qa, R = 0,065 qa² y equilibrio", () => {
+  for (const b of [1, 1.7]) {
+    const r = P.reaccionesApoyada(1, b, nu, 1, 200), n = 400; let S = 0;
+    if (b === 1) { tol(r.bordeY(0.5), 0.42, 1e-3, "V"); tol(r.cortanteY(0.5), 0.338, 1e-3, "Q"); tol(r.R, 0.065, 1e-4, "R"); tol(r.bordeX(0.3), r.bordeY(0.3), 1e-9, "simetría"); }
+    for (let i = 0; i < n; i++) S += (2 * r.bordeY((i + 0.5) / n)) / n + (2 * r.bordeX(((i + 0.5) * b) / n) * b) / n;
+    tol(S - 4 * r.R, b, 2e-3, "equilibrio");
+  }
+});
+
+test("Mohr: invariantes, principales y armadura con |Mxy| suficiente en cualquier dirección", () => {
+  const M = { Mx: 30, My: 12, Mxy: -9 }, p = P.momentosPrincipales(M);
+  for (let i = 0; i < 180; i++) {
+    const al = (i * Math.PI) / 180, g = P.momentosGirados(M, al), c = Math.cos(al), s = Math.sin(al);
+    cerca(g.Mn + g.Mt, 42, 1e-12); cerca(g.Mn * g.Mt - g.Mnt ** 2, 30 * 12 - 81, 1e-9);
+    assert.ok(g.Mn <= p.M1 + 1e-9 && g.Mn >= p.M2 - 1e-9);
+    assert.ok(g.Mn <= (M.Mx + Math.abs(M.Mxy)) * c * c + (M.My + Math.abs(M.Mxy)) * s * s + 1e-9);
+  }
+  const q = P.momentosGirados(M, Math.PI / 2); cerca(q.Mn, 12); cerca(q.Mnt, 9);
+});
+
+test("flexión pura: devuelve los momentos impuestos y no hay carga", () => {
+  const M = { Mx: 5, My: -2, Mxy: 3 }, f = P.flexionPura(M, D, nu, 1, 1);
+  for (const [k, v] of Object.entries(M)) cerca(P.valor(f, k, D, nu, 0.2, 1.9), v);
+  for (const k of ["q", "Qx", "Qy", "Vx", "Vy"]) cerca(P.valor(f, k, D, nu, 0.2, 1.9), 0, 1e-12);
+  const e = P.flexionPura({ Mx: 4, My: 4 }, D, nu); cerca(P.derivada(e, 0, 0, 1, 2), (-4 * 5) / (2 * D * (1 + nu)));
+  // cilindro si My = ν·Mx
+  cerca(P.derivada(P.flexionPura({ Mx: 4, My: 4 * nu }, D, nu), 0, 2, 0, 0), 0, 1e-12);
 });

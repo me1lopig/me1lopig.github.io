@@ -43,6 +43,9 @@ export const MAGNITUDES = {
   Mxy: (D, nu) => [[-D * (1 - nu), 1, 1]],
   Qx: (D) => [[-D, 3, 0], [-D, 1, 2]],
   Qy: (D) => [[-D, 0, 3], [-D, 2, 1]],
+  // cortantes de Kirchhoff (cortante más variación del torsor) en bordes x = cte e y = cte
+  Vx: (D, nu) => [[-D, 3, 0], [-D * (2 - nu), 1, 2]],
+  Vy: (D, nu) => [[-D, 0, 3], [-D * (2 - nu), 2, 1]],
   q: (D) => [[D, 4, 0], [2 * D, 2, 2], [D, 0, 4]],
 };
 
@@ -100,6 +103,95 @@ export const CARGAS = {
 
 // Franja biapoyada de ancho unidad y luz a (flexión cilíndrica)
 export const franja = (q, a, D) => ({ w: (5 * q * a ** 4) / (384 * D), M: (q * a ** 2) / 8 });
+
+// ---------------------------------------------------------------------------
+// Momentos en otra dirección: círculo de Mohr
+// ---------------------------------------------------------------------------
+// n forma un ángulo alfa (rad) con el eje x, medido de x hacia y; t = n girado 90°
+export function momentosGirados({ Mx, My, Mxy }, alfa) {
+  const c = (Mx + My) / 2, d = (Mx - My) / 2, C = Math.cos(2 * alfa), S = Math.sin(2 * alfa);
+  return { Mn: c + d * C + Mxy * S, Mt: c - d * C - Mxy * S, Mnt: -d * S + Mxy * C };
+}
+export function momentosPrincipales({ Mx, My, Mxy }) {
+  const c = (Mx + My) / 2, R = Math.hypot((Mx - My) / 2, Mxy);
+  // dirección de M1; si el círculo es un punto, cualquiera es principal
+  return { M1: c + R, M2: c - R, centro: c, radio: R, alfa: R < 1e-12 ? 0 : Math.atan2(2 * Mxy, Mx - My) / 2 };
+}
+
+// ---------------------------------------------------------------------------
+// Placa con los bordes x = 0 y x = a apoyados y los bordes y = 0 e y = b cualesquiera,
+// con carga uniforme q (serie simple de Lévy; se desarrolla en el Tema 3).
+// Cada borde es { tipo, k }: apoyado, empotrado, libre, elastico (k en kN/m por m),
+// giro (k en kN·m/rad por m) o viga (k = EI en kN·m²; sin rigidez a torsión)
+// ---------------------------------------------------------------------------
+export function resolver(A, b) {
+  const n = b.length, M = A.map((f, i) => [...f, b[i]]);
+  for (let i = 0; i < n; i++) {
+    let p = i;
+    for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r;
+    [M[i], M[p]] = [M[p], M[i]];
+    for (let r = i + 1; r < n; r++) { const g = M[r][i] / M[i][i]; for (let c = i; c <= n; c++) M[r][c] -= g * M[i][c]; }
+  }
+  const x = Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) x[i] = (M[i][n] - M[i].slice(i + 1, n).reduce((t, v, j) => t + v * x[i + 1 + j], 0)) / M[i][i];
+  return x;
+}
+
+export function levy(a, b, D, nu, q, borde0, bordeB, terminos = 25) {
+  const X = [], Y = [];
+  for (let i = 0; i < terminos; i++) {
+    const m = 2 * i + 1, L = (m * Math.PI) / a, wp = (4 * q) / (m * Math.PI * D * L ** 4);
+    // base con exponenciales decrecientes desde cada borde; derivadas divididas por L^n
+    const base = (n, y) => {
+      const e0 = Math.exp(-L * y), e1 = Math.exp(-L * (b - y)), s = (-1) ** n;
+      return [s * e0, s * (L * y - n) * e0, e1, (L * (b - y) - n) * e1, n === 0 ? 1 : 0];
+    };
+    // condición Σ cn·Y^(n)/L^n = 0 en un borde → fila del sistema
+    const fila = (y, coef) => coef.reduce((t, [c, n]) => base(n, y).map((v, j) => t[j] + c * v), [0, 0, 0, 0, 0]);
+    const cond = ({ tipo, k = 0 }, y, s) => {            // s = +1 en y = b, −1 en y = 0
+      const M = [[1, 2], [-nu, 0]], V = [[1, 3], [-(2 - nu), 1]];   // −My/(D L²) y −Vy/(D L³)
+      switch (tipo) {
+        case "apoyado": return [fila(y, [[1, 0]]), fila(y, M)];
+        case "empotrado": return [fila(y, [[1, 0]]), fila(y, [[1, 1]])];
+        case "libre": return [fila(y, M), fila(y, V)];
+        // s·Vy = −k·w; en la viga de borde k = EI·L⁴
+        case "elastico": case "viga": {
+          const g = (tipo === "viga" ? k * L ** 4 : k) / (D * L ** 3), e = 1 / (1 + g);
+          return [fila(y, M), fila(y, [...V.map(([c, n]) => [s * c * e, n]), [-g * e, 0]])];
+        }
+        // My = s·k·∂w/∂y
+        case "giro": { const g = k / (D * L), e = 1 / (1 + g); return [fila(y, [[1, 0]]), fila(y, [...M.map(([c, n]) => [c * e, n]), [s * g * e, 1]])]; }
+        default: throw new Error("borde desconocido: " + tipo);
+      }
+    };
+    const F = [...cond(borde0, 0, -1), ...cond(bordeB, b, 1)];
+    const c = resolver(F.map((f) => f.slice(0, 4)), F.map((f) => -f[4]));
+    X.push(seno(L));
+    Y.push((n, y) => { const v = base(n, y); return wp * L ** n * (c[0] * v[0] + c[1] * v[1] + c[2] * v[2] + c[3] * v[3] + v[4]); });
+  }
+  return { X, Y, C: X.map((_, i) => X.map((_, j) => (i === j ? 1 : 0))) };
+}
+
+// Placa apoyada en su contorno con carga uniforme: reacciones repartidas (positivas hacia
+// arriba) en los bordes y = cte y x = cte, y fuerza R hacia abajo en cada esquina
+export function reaccionesApoyada(a, b, nu, q = 1, terminos = 60) {
+  const ap = { tipo: "apoyado" };
+  const f1 = levy(a, b, 1, nu, q, ap, ap, terminos), f2 = levy(b, a, 1, nu, q, ap, ap, terminos);
+  return {
+    bordeY: (x) => -valor(f1, "Vy", 1, nu, x, b), bordeX: (y) => -valor(f2, "Vy", 1, nu, y, a),
+    cortanteY: (x) => -valor(f1, "Qy", 1, nu, x, b), cortanteX: (y) => -valor(f2, "Qy", 1, nu, y, a),
+    R: 2 * Math.abs(valor(f1, "Mxy", 1, nu, 0, 0)),
+  };
+}
+
+// Flexión pura: w con los momentos constantes, plano tangente nulo en (x0, y0)
+export function flexionPura({ Mx, My, Mxy = 0 }, D, nu, x0 = 0, y0 = 0) {
+  const k = D * (1 - nu ** 2);
+  return {
+    X: [constante, potencia(1, x0), potencia(2, x0)], Y: [constante, potencia(1, y0), potencia(2, y0)],
+    C: [[0, 0, -(My - nu * Mx) / (2 * k)], [0, -Mxy / (D * (1 - nu)), 0], [-(Mx - nu * My) / (2 * k), 0, 0]],
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Tensiones a partir de los esfuerzos por unidad de ancho
