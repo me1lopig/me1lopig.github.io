@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Cálculo plástico de losas de hormigón armado: criterio de Johansen, método de los trabajos virtuales, losas rectangulares, poligonales y con borde libre, efecto de esquina, cotas inferiores y análisis límite automático.">
+
+<title>Placas · Tema 6. Líneas de rotura – Ampliación de Cálculo de Estructuras</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./prontuario.html" rel="next">
+<link href="./placas5.html" rel="prev">
+<link href="./assets/img/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8da1fe7e50b2dc0368517b818f21a5fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8f1a4bde6799ef4d469d4d0610c8e9d6.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Ampliación de Cálculo de Estructuras</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cálculo-plástico" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cálculo plástico</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cálculo-plástico">    
+        <li>
+    <a class="dropdown-item" href="./introduccion.html">
+ <span class="dropdown-text">Introducción al cálculo plástico</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema1.html">
+ <span class="dropdown-text">1 · Tracción y compresión simples</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema2.html">
+ <span class="dropdown-text">2 · Flexión pura</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema3.html">
+ <span class="dropdown-text">3 · Flexión simple</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema4.html">
+ <span class="dropdown-text">4 · Flexión y compresión compuestas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tema5.html">
+ <span class="dropdown-text">5 · Vigas: rótulas y mecanismos</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-placas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Placas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-placas">    
+        <li>
+    <a class="dropdown-item" href="./placas1.html">
+ <span class="dropdown-text">1 · Conceptos generales</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./placas2.html">
+ <span class="dropdown-text">2 · Placas rectangulares I</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./placas3.html">
+ <span class="dropdown-text">3 · Placas rectangulares II</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./placas4.html">
+ <span class="dropdown-text">4 · Placas circulares</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./placas5.html">
+ <span class="dropdown-text">5 · Lecho elástico, Mindlin y diferencias finitas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./placas6.html">
+ <span class="dropdown-text">6 · Líneas de rotura</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./prontuario.html"> 
+<span class="menu-text">Prontuario</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./bibliografia.html"> 
+<span class="menu-text">Bibliografía</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/me1lopig/me1lopig.github.io/tree/main/ACDECI"> <i class="bi bi-github" role="img" aria-label="Código fuente">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./placas1.html">Bloque II · Placas</a></li><li class="breadcrumb-item"><a href="./placas6.html">Placas · Tema 6. Líneas de rotura</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ampliación de Cálculo de Estructuras y Construcciones Industriales</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Bloque I · Cálculo plástico</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción al cálculo plástico</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 1. Tracción y compresión simples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 2. Flexión pura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 3. Flexión simple</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 4. Flexión y compresión compuestas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tema5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tema 5. Vigas: rótulas plásticas y mecanismos</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Bloque II · Placas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 1. Conceptos generales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 2. Placas rectangulares I</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 3. Placas rectangulares II</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 4. Placas circulares</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 5. Lecho elástico, placas gruesas y diferencias finitas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Placas · Tema 6. Líneas de rotura</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./prontuario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prontuario</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografía</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En este tema</h2>
+   
+  <ul>
+  <li><a href="#de-la-rótula-a-la-línea-de-rotura" id="toc-de-la-rótula-a-la-línea-de-rotura" class="nav-link active" data-scroll-target="#de-la-rótula-a-la-línea-de-rotura">6.1 De la rótula a la línea de rotura</a>
+  <ul class="collapse">
+  <li><a href="#el-momento-plástico-de-una-losa" id="toc-el-momento-plástico-de-una-losa" class="nav-link" data-scroll-target="#el-momento-plástico-de-una-losa">El momento plástico de una losa</a></li>
+  <li><a href="#criterio-de-johansen" id="toc-criterio-de-johansen" class="nav-link" data-scroll-target="#criterio-de-johansen">Criterio de Johansen</a></li>
+  </ul></li>
+  <li><a href="#cómo-se-dibuja-un-mecanismo" id="toc-cómo-se-dibuja-un-mecanismo" class="nav-link" data-scroll-target="#cómo-se-dibuja-un-mecanismo">6.2 Cómo se dibuja un mecanismo</a></li>
+  <li><a href="#método-de-los-trabajos-virtuales" id="toc-método-de-los-trabajos-virtuales" class="nav-link" data-scroll-target="#método-de-los-trabajos-virtuales">6.3 Método de los trabajos virtuales</a>
+  <ul class="collapse">
+  <li><a href="#losa-cuadrada-apoyada" id="toc-losa-cuadrada-apoyada" class="nav-link" data-scroll-target="#losa-cuadrada-apoyada">Losa cuadrada apoyada</a></li>
+  </ul></li>
+  <li><a href="#es-una-cota-superior" id="toc-es-una-cota-superior" class="nav-link" data-scroll-target="#es-una-cota-superior">6.4 Es una cota superior</a></li>
+  <li><a href="#losas-rectangulares" id="toc-losas-rectangulares" class="nav-link" data-scroll-target="#losas-rectangulares">6.5 Losas rectangulares</a>
+  <ul class="collapse">
+  <li><a href="#fórmula-de-johansen" id="toc-fórmula-de-johansen" class="nav-link" data-scroll-target="#fórmula-de-johansen">Fórmula de Johansen</a></li>
+  <li><a href="#bordes-empotrados-y-armadura-distinta-en-cada-dirección" id="toc-bordes-empotrados-y-armadura-distinta-en-cada-dirección" class="nav-link" data-scroll-target="#bordes-empotrados-y-armadura-distinta-en-cada-dirección">Bordes empotrados y armadura distinta en cada dirección</a></li>
+  <li><a href="#losas-con-un-borde-libre" id="toc-losas-con-un-borde-libre" class="nav-link" data-scroll-target="#losas-con-un-borde-libre">Losas con un borde libre</a></li>
+  </ul></li>
+  <li><a href="#losas-poligonales-circulares-y-cargas-puntuales" id="toc-losas-poligonales-circulares-y-cargas-puntuales" class="nav-link" data-scroll-target="#losas-poligonales-circulares-y-cargas-puntuales">6.6 Losas poligonales, circulares y cargas puntuales</a>
+  <ul class="collapse">
+  <li><a href="#polígonos-circunscritos-a-un-círculo" id="toc-polígonos-circunscritos-a-un-círculo" class="nav-link" data-scroll-target="#polígonos-circunscritos-a-un-círculo">Polígonos circunscritos a un círculo</a></li>
+  <li><a href="#cargas-puntuales-abanicos" id="toc-cargas-puntuales-abanicos" class="nav-link" data-scroll-target="#cargas-puntuales-abanicos">Cargas puntuales: abanicos</a></li>
+  </ul></li>
+  <li><a href="#el-efecto-de-esquina" id="toc-el-efecto-de-esquina" class="nav-link" data-scroll-target="#el-efecto-de-esquina">6.7 El efecto de esquina</a></li>
+  <li><a href="#cotas-inferiores" id="toc-cotas-inferiores" class="nav-link" data-scroll-target="#cotas-inferiores">6.8 Cotas inferiores</a>
+  <ul class="collapse">
+  <li><a href="#método-de-las-franjas" id="toc-método-de-las-franjas" class="nav-link" data-scroll-target="#método-de-las-franjas">Método de las franjas</a></li>
+  <li><a href="#una-cota-mejor-con-torsores" id="toc-una-cota-mejor-con-torsores" class="nav-link" data-scroll-target="#una-cota-mejor-con-torsores">Una cota mejor, con torsores</a></li>
+  <li><a href="#cuánta-reserva-hay-sobre-el-cálculo-elástico" id="toc-cuánta-reserva-hay-sobre-el-cálculo-elástico" class="nav-link" data-scroll-target="#cuánta-reserva-hay-sobre-el-cálculo-elástico">Cuánta reserva hay sobre el cálculo elástico</a></li>
+  </ul></li>
+  <li><a href="#análisis-límite-automático" id="toc-análisis-límite-automático" class="nav-link" data-scroll-target="#análisis-límite-automático">6.9 Análisis límite automático</a></li>
+  <li><a href="#cálculo-con-código" id="toc-cálculo-con-código" class="nav-link" data-scroll-target="#cálculo-con-código">Cálculo con código</a></li>
+  <li><a href="#cuestionario-resuelto" id="toc-cuestionario-resuelto" class="nav-link" data-scroll-target="#cuestionario-resuelto">Cuestionario resuelto</a></li>
+  <li><a href="#ejercicios-con-datos-aleatorios" id="toc-ejercicios-con-datos-aleatorios" class="nav-link" data-scroll-target="#ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</a></li>
+  <li><a href="#test-de-autoevaluación" id="toc-test-de-autoevaluación" class="nav-link" data-scroll-target="#test-de-autoevaluación">Test de autoevaluación</a></li>
+  <li><a href="#para-saber-más" id="toc-para-saber-más" class="nav-link" data-scroll-target="#para-saber-más">Para saber más</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./placas1.html">Bloque II · Placas</a></li><li class="breadcrumb-item"><a href="./placas6.html">Placas · Tema 6. Líneas de rotura</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Placas · Tema 6. Líneas de rotura</h1>
+<p class="subtitle lead">Ampliación de Cálculo de Estructuras y Construcciones Industriales · Bloque II</p>
+</div>
+
+<div>
+  <div class="description">
+    Cálculo plástico de losas de hormigón armado: criterio de Johansen, método de los trabajos virtuales, losas rectangulares, poligonales y con borde libre, efecto de esquina, cotas inferiores y análisis límite automático.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell hidden">
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="11" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 10;"><span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {plegable<span class="op">,</span> crearTest<span class="op">,</span> botonContador} <span class="im">from</span> <span class="st">"./ojs/comun.js"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {nc<span class="op">,</span> nt<span class="op">,</span> ok} <span class="im">from</span> <span class="st">"./ojs/formato.js"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {COLOR} <span class="im">from</span> <span class="st">"./ojs/dibujo.js"</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {superficie3D} <span class="im">from</span> <span class="st">"./ojs/dibujo-placas.js"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {figuraMecanismo<span class="op">,</span> figuraReglas<span class="op">,</span> figuraAutomatica<span class="op">,</span> plantaRotura<span class="op">,</span> plantaPoligono} <span class="im">from</span> <span class="st">"./ojs/dibujo-lineas.js"</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {mecanismos<span class="op">,</span> pesimo<span class="op">,</span> trabajos<span class="op">,</span> cotaInferior<span class="op">,</span> cargaPoligono<span class="op">,</span> puntualPiramide<span class="op">,</span> puntualAbanico} <span class="im">from</span> <span class="st">"./ojs/lineas-rotura.js"</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {ejercicioRotura} <span class="im">from</span> <span class="st">"./ojs/ejercicios-placas.js"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Qué vas a aprender en este tema
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cómo se calcula la carga que <strong>agota</strong> una losa de hormigón armado. Es la unión de los dos bloques: las rótulas plásticas de las vigas se convierten en <strong>líneas de rotura</strong>, y el mecanismo de colapso, en un conjunto de trozos rígidos de losa que giran. Verás el método de los trabajos virtuales, por qué da siempre una cota <strong>superior</strong>, cómo acotarla por debajo y cómo se puede automatizar.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tema añadido
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Este tema no está en las diapositivas originales. Se ha redactado con la <a href="./bibliografia.html">bibliografía</a>. La letra <span class="math inline">\(m\)</span> designa ahora un momento <strong>plástico</strong> (una resistencia de la losa), no un momento producido por las cargas.</p>
+</div>
+</div>
+<section id="de-la-rótula-a-la-línea-de-rotura" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-rótula-a-la-línea-de-rotura">6.1 De la rótula a la línea de rotura</h2>
+<p>Cuando se carga una losa poco armada, las fisuras se concentran en unas pocas franjas estrechas. En ellas la armadura alcanza el límite elástico. A partir de ahí la losa gira en esas franjas <strong>a momento constante</strong>, igual que una viga en una rótula plástica, y los esfuerzos se redistribuyen hacia las zonas menos cargadas. Cuando las franjas forman un mecanismo, la losa se hunde.</p>
+<p>La teoría es de Ingerslev y, sobre todo, de Johansen <span class="citation" data-cites="johansen1962">(<a href="#ref-johansen1962" role="doc-biblioref">1962</a>)</span>. Idealiza esas franjas como <strong>líneas</strong> y supone que:</p>
+<ul>
+<li>La losa es <strong>rígido-plástica</strong>: no se deforma nada fuera de las líneas de rotura.</li>
+<li>En cada línea actúa todo el momento plástico, constante, por mucho que gire.</li>
+<li>La rotura es por flexión. El cortante y el <strong>punzonamiento</strong> se comprueban aparte.</li>
+</ul>
+<p>Es el mismo planteamiento que el del <a href="./tema5.html">Tema 5 del Bloque I</a>, y valen los mismos teoremas.</p>
+<section id="el-momento-plástico-de-una-losa" class="level3">
+<h3 class="anchored" data-anchor-id="el-momento-plástico-de-una-losa">El momento plástico de una losa</h3>
+<p><span class="math inline">\(m\)</span> es el momento último por unidad de ancho de una sección armada con <span class="math inline">\(A_s\)</span> por metro:</p>
+<p><span class="math display">\[
+m = A_s f_{yd}\left(d - \frac{y}{2}\right), \qquad y = \frac{A_s f_{yd}}{f_{cd}}
+\tag{P6.1}
+\]</span></p>
+<p>La losa puede girar porque está poco armada. El Eurocódigo 2 <span class="citation" data-cites="en1992">(<a href="#ref-en1992" role="doc-biblioref">2004</a>)</span> permite el cálculo plástico sin comprobar la capacidad de giro si, con hormigón hasta C50/60, la profundidad de la fibra neutra cumple <span class="math inline">\(x_u/d \le 0{,}25\)</span>, el acero es de clase <strong>B o C</strong>, y la relación entre los momentos en apoyos intermedios y en vano está entre 0,5 y 2 (apartado 5.6.2).</p>
+<p>Se llama <span class="math inline">\(m\)</span> al momento plástico con tracción en la cara <strong>inferior</strong> (línea <strong>positiva</strong>), y <span class="math inline">\(m'\)</span>, al de la cara <strong>superior</strong> (línea <strong>negativa</strong>).</p>
+</section>
+<section id="criterio-de-johansen" class="level3">
+<h3 class="anchored" data-anchor-id="criterio-de-johansen">Criterio de Johansen</h3>
+<p>Una línea de rotura puede cruzar las barras con cualquier ángulo. Johansen la sustituye por una sucesión de pequeños <strong>escalones</strong> perpendiculares a las barras. Si <span class="math inline">\(\alpha\)</span> es el ángulo entre la normal a la línea y el eje <span class="math inline">\(x\)</span>:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+m_n = m_x\cos^2\alpha + m_y\,\text{sen}^2\alpha
+\tag{P6.2}
+\]</span></p>
+</div>
+<p>Aquí <span class="math inline">\(m_x\)</span> es el momento plástico que da la armadura <strong>paralela a <span class="math inline">\(x\)</span></strong>. Si la losa está armada igual en las dos direcciones, <span class="math inline">\(m_n = m\)</span> en cualquier línea: la losa es <strong>isótropa</strong>.</p>
+<div class="figura ancha">
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="72" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 71;"><span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span>([<span class="fu">figuraMecanismo</span>()])</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Figura 6.1. Mecanismo de una losa rectangular y criterio de Johansen.</p>
+</div>
+</section>
+</section>
+<section id="cómo-se-dibuja-un-mecanismo" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-dibuja-un-mecanismo">6.2 Cómo se dibuja un mecanismo</h2>
+<p>Cada trozo de losa entre líneas es un sólido rígido que gira. De ahí salen las reglas de trazado:</p>
+<ol type="1">
+<li>Las líneas de rotura son <strong>rectas</strong> y terminan en un borde o en otra línea.</li>
+<li>Cada región gira alrededor de un <strong>eje</strong>. Si está apoyada en un borde, el eje es ese borde. Si se apoya en un pilar, el eje <strong>pasa por el pilar</strong>.</li>
+<li>La línea que separa dos regiones, prolongada, pasa por el <strong>punto donde se cortan sus ejes</strong> de giro. Si los ejes son paralelos, la línea es paralela a ellos.</li>
+<li>En un borde <strong>empotrado</strong> hay además una línea negativa.</li>
+</ol>
+<div class="figura ancha">
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="89" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 88;"><span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span>([<span class="fu">figuraReglas</span>()])</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Figura 6.2. Mecanismos típicos. En rojo, líneas positivas; en azul, negativas.</p>
+</div>
+<p>Las reglas fijan la <strong>forma</strong> del mecanismo, pero no sus dimensiones. En la losa de la figura 6.1, la longitud de la línea central es una incógnita.</p>
+</section>
+<section id="método-de-los-trabajos-virtuales" class="level2">
+<h2 class="anchored" data-anchor-id="método-de-los-trabajos-virtuales">6.3 Método de los trabajos virtuales</h2>
+<p>Se da al mecanismo un desplazamiento virtual, con flecha <span class="math inline">\(\delta = 1\)</span> en el punto más bajo. El trabajo de la carga tiene que ser igual al que absorben las líneas de rotura:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+\underbrace{\iint q\,w\,dx\,dy}_{W_{\text{ext}}} = \underbrace{\sum_{\text{líneas}} m_n\,\ell\,\varphi}_{W_{\text{int}}}
+\tag{P6.3}
+\]</span></p>
+</div>
+<p><span class="math inline">\(\ell\)</span> es la longitud de cada línea y <span class="math inline">\(\varphi\)</span>, el giro relativo entre las dos regiones. No hace falta calcular esos giros. Es más cómodo sumar <strong>región por región</strong>, proyectando sus líneas sobre los ejes:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+W_{\text{int}} = \sum_{\text{regiones}}\left(m_x\,\ell_y\,\theta_y + m_y\,\ell_x\,\theta_x\right)
+\tag{P6.4}
+\]</span></p>
+</div>
+<p><span class="math inline">\(\ell_x\)</span> y <span class="math inline">\(\ell_y\)</span> son las proyecciones de las líneas que rodean la región, y <span class="math inline">\(\theta_x\)</span> y <span class="math inline">\(\theta_y\)</span>, los giros de la región alrededor de cada eje. El trabajo exterior es <span class="math inline">\(q\)</span> por el <strong>volumen</strong> que barre la losa. Conviene recordar dos: el de una pirámide, un tercio de la base por la altura, y el de un prisma triangular, la mitad.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Desarrollo: por qué se puede proyectar
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sea <span class="math inline">\(\mathbf t = (t_x, t_y)\)</span> el vector unitario de la línea. Las dos regiones comparten todos los puntos de la línea, así que la diferencia de sus giros es un vector <strong>paralelo a ella</strong>: <span class="math inline">\(\Delta\boldsymbol\theta = \varphi\,\mathbf t\)</span>. Sus componentes son <span class="math inline">\(\Delta\theta_x = \varphi\,t_x\)</span> y <span class="math inline">\(\Delta\theta_y = \varphi\,t_y\)</span>.</p>
+<p>La normal forma con <span class="math inline">\(x\)</span> un ángulo tal que <span class="math inline">\(\cos^2\alpha = t_y^2\)</span> y <span class="math inline">\(\text{sen}^2\alpha = t_x^2\)</span>. Con (P6.2), el trabajo de la línea es:</p>
+<p><span class="math display">\[
+m_n\,\ell\,\varphi = \left(m_x t_y^2 + m_y t_x^2\right)\ell\,\varphi = m_x\,(\ell\,t_y)\,\Delta\theta_y + m_y\,(\ell\,t_x)\,\Delta\theta_x
+\]</span></p>
+<p><span class="math inline">\(\ell\,t_x\)</span> y <span class="math inline">\(\ell\,t_y\)</span> son las proyecciones de la línea sobre los ejes. Como <span class="math inline">\(\Delta\boldsymbol\theta\)</span> es la diferencia entre los giros de las dos regiones, el trabajo se reparte en un sumando para cada una, y agrupando por regiones queda (P6.4).</p>
+</div>
+</div>
+</div>
+<section id="losa-cuadrada-apoyada" class="level3">
+<h3 class="anchored" data-anchor-id="losa-cuadrada-apoyada">Losa cuadrada apoyada</h3>
+<p>Con las cuatro líneas en las diagonales, cada región es un triángulo de base <span class="math inline">\(a\)</span> y altura <span class="math inline">\(a/2\)</span>, que gira <span class="math inline">\(\theta = 1/(a/2) = 2/a\)</span>. La proyección de sus líneas sobre el apoyo es <span class="math inline">\(a\)</span>:</p>
+<p><span class="math display">\[
+W_{\text{int}} = 4\cdot m\cdot a\cdot\frac{2}{a} = 8m, \qquad W_{\text{ext}} = q\,\frac{a^2}{3}
+\]</span></p>
+<div class="ec-clave">
+<p><span class="math display">\[
+q = \frac{24\,m}{a^2} \quad\text{(apoyada)}, \qquad q = \frac{24\,(m + m')}{a^2} \quad\text{(empotrada)}
+\tag{P6.5}
+\]</span></p>
+</div>
+<p>En la empotrada, cada región tiene además una línea negativa de longitud <span class="math inline">\(a\)</span> en su apoyo, con el mismo giro.</p>
+</section>
+</section>
+<section id="es-una-cota-superior" class="level2">
+<h2 class="anchored" data-anchor-id="es-una-cota-superior">6.4 Es una cota superior</h2>
+<p>La carga obtenida con (P6.3) corresponde a <strong>un</strong> mecanismo. Por el teorema de la <strong>cota superior</strong>, cualquier mecanismo da una carga <strong>mayor o igual</strong> que la de colapso. Dos consecuencias:</p>
+<ul>
+<li>Entre todos los mecanismos hay que buscar el que da la carga <strong>mínima</strong>.</li>
+<li>Un mecanismo mal elegido queda <strong>del lado de la inseguridad</strong>, al contrario que casi todos los errores de cálculo habituales.</li>
+</ul>
+<p>El mínimo es <strong>plano</strong>: cerca de él, un error apreciable en la posición de las líneas cambia muy poco la carga. Por eso el método funciona bien a mano. Compruébalo en el interactivo, quitando la posición óptima y moviendo las líneas.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 1 · Losa rectangular con cualquier apoyo</p>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="165" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 164;"><span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a>viewof rec <span class="op">=</span> {</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> T <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Apoyado"</span><span class="op">,</span> <span class="st">"apoyado"</span>]<span class="op">,</span> [<span class="st">"Empotrado"</span><span class="op">,</span> <span class="st">"empotrado"</span>]])<span class="op">;</span></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a>    <span class="dt">a</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">2</span><span class="op">,</span> <span class="dv">10</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.25</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"a (m)"</span>})<span class="op">,</span> <span class="dt">b</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">2</span><span class="op">,</span> <span class="dv">10</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.25</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"b (m)"</span>})<span class="op">,</span></span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x0</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(T<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"x = 0"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"empotrado"</span>})<span class="op">,</span> <span class="dt">xa</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(T<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"x = a"</span>})<span class="op">,</span> <span class="dt">y0</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(T<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"y = 0"</span>})<span class="op">,</span></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>    <span class="dt">yb</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="kw">new</span> <span class="bu">Map</span>([<span class="op">...</span>T<span class="op">,</span> [<span class="st">"Libre"</span><span class="op">,</span> <span class="st">"libre"</span>]])<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"y = b"</span>})<span class="op">,</span></span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a>    <span class="dt">m</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">5</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`m_x`</span>})<span class="op">,</span> <span class="dt">mu</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.2</span><span class="op">,</span> <span class="dv">2</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`m_y/m_x`</span>})<span class="op">,</span> <span class="dt">i</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.5</span><span class="op">,</span> <span class="dv">2</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`m'/m`</span>})<span class="op">,</span></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a>    <span class="dt">opt</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">toggle</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"Óptimo"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="kw">true</span>})<span class="op">,</span> <span class="dt">s</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">0.1</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">0.6</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Posición"</span>})</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb5" data-startfrom="179" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 178;"><span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> {a<span class="op">,</span> b<span class="op">,</span> m<span class="op">,</span> mu<span class="op">,</span> i<span class="op">,</span> opt} <span class="op">=</span> rec<span class="op">,</span> bordes <span class="op">=</span> {<span class="dt">x0</span><span class="op">:</span> rec<span class="op">.</span><span class="at">x0</span><span class="op">,</span> <span class="dt">xa</span><span class="op">:</span> rec<span class="op">.</span><span class="at">xa</span><span class="op">,</span> <span class="dt">y0</span><span class="op">:</span> rec<span class="op">.</span><span class="at">y0</span><span class="op">,</span> <span class="dt">yb</span><span class="op">:</span> rec<span class="op">.</span><span class="at">yb</span>}<span class="op">,</span> my <span class="op">=</span> mu <span class="op">*</span> m<span class="op">,</span> e <span class="op">=</span> (t<span class="op">,</span> v) <span class="kw">=&gt;</span> (t <span class="op">===</span> <span class="st">"empotrado"</span> <span class="op">?</span> i <span class="op">*</span> v <span class="op">:</span> <span class="dv">0</span>)<span class="op">,</span> libre <span class="op">=</span> rec<span class="op">.</span><span class="at">yb</span> <span class="op">===</span> <span class="st">"libre"</span><span class="op">;</span></span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> P <span class="op">=</span> {a<span class="op">,</span> b<span class="op">,</span> <span class="dt">mx</span><span class="op">:</span> m<span class="op">,</span> my<span class="op">,</span> <span class="dt">neg</span><span class="op">:</span> {<span class="dt">x0</span><span class="op">:</span> <span class="fu">e</span>(rec<span class="op">.</span><span class="at">x0</span><span class="op">,</span> m)<span class="op">,</span> <span class="dt">xa</span><span class="op">:</span> <span class="fu">e</span>(rec<span class="op">.</span><span class="at">xa</span><span class="op">,</span> m)<span class="op">,</span> <span class="dt">y0</span><span class="op">:</span> <span class="fu">e</span>(rec<span class="op">.</span><span class="at">y0</span><span class="op">,</span> my)<span class="op">,</span> <span class="dt">yb</span><span class="op">:</span> <span class="fu">e</span>(rec<span class="op">.</span><span class="at">yb</span><span class="op">,</span> my)}<span class="op">,</span> libre}<span class="op">,</span> L <span class="op">=</span> <span class="fu">mecanismos</span>(P)<span class="op">,</span> k <span class="op">=</span> <span class="fu">pesimo</span>(L)<span class="op">,</span> otro <span class="op">=</span> L<span class="op">.</span><span class="fu">find</span>((v) <span class="kw">=&gt;</span> v <span class="op">!==</span> k)<span class="op">;</span></span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> s <span class="op">=</span> opt <span class="op">?</span> k<span class="op">.</span><span class="at">s</span> <span class="op">:</span> rec<span class="op">.</span><span class="at">s</span> <span class="op">*</span> k<span class="op">.</span><span class="at">tope</span><span class="op">,</span> g <span class="op">=</span> k<span class="op">.</span><span class="fu">geom</span>(s)<span class="op">,</span> q <span class="op">=</span> k<span class="op">.</span><span class="fu">q</span>(s)<span class="op">,</span> t <span class="op">=</span> <span class="fu">trabajos</span>(P<span class="op">,</span> g<span class="op">,</span> <span class="dv">120</span>)<span class="op">,</span> W <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">280</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">330</span><span class="op">,</span> width <span class="op">-</span> <span class="dv">60</span>))<span class="op">;</span></span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">25</span>)<span class="op">.</span><span class="fu">map</span>((r) <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">33</span>)<span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> g<span class="op">.</span><span class="fu">w</span>((a <span class="op">*</span> c) <span class="op">/</span> <span class="dv">32</span><span class="op">,</span> (b <span class="op">*</span> r) <span class="op">/</span> <span class="dv">24</span>))))<span class="op">,</span> cs <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="fl">0.08</span><span class="op">,</span> <span class="fl">1.0001</span><span class="op">,</span> <span class="fl">0.01</span>)<span class="op">.</span><span class="fu">map</span>((u) <span class="kw">=&gt;</span> ({u<span class="op">,</span> <span class="dt">q</span><span class="op">:</span> k<span class="op">.</span><span class="fu">q</span>(u <span class="op">*</span> k<span class="op">.</span><span class="at">tope</span>)}))<span class="op">,</span> tope <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> k<span class="op">.</span><span class="at">qs</span><span class="op">;</span></span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fig <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">width</span><span class="op">:</span> W<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">230</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">48</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"posición"</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> (d) <span class="kw">=&gt;</span> <span class="fu">nc</span>(d<span class="op">,</span> <span class="dv">1</span>)}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"q (kN/m²)"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="fl">0.9</span> <span class="op">*</span> k<span class="op">.</span><span class="at">qs</span><span class="op">,</span> tope]<span class="op">,</span> <span class="dt">clamp</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> (d) <span class="kw">=&gt;</span> <span class="fu">nc</span>(d<span class="op">,</span> <span class="dv">1</span>)}<span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [Plot<span class="op">.</span><span class="fu">ruleY</span>([k<span class="op">.</span><span class="at">qs</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">suave</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4 3"</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">line</span>(cs<span class="op">.</span><span class="fu">filter</span>((d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">q</span> <span class="op">&lt;=</span> tope)<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"u"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">comp</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.2</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">dot</span>([{<span class="dt">u</span><span class="op">:</span> s <span class="op">/</span> k<span class="op">.</span><span class="at">tope</span><span class="op">,</span> <span class="dt">q</span><span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(q<span class="op">,</span> tope)}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"u"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">trac</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})]})<span class="op">;</span></span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;&lt;div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"&gt;&lt;div style="flex:1 1 280px;max-width:360px"&gt;</span><span class="sc">${</span><span class="fu">html</span>([<span class="fu">plantaRotura</span>({a<span class="op">,</span> b<span class="op">,</span> bordes<span class="op">,</span> <span class="dt">pos</span><span class="op">:</span> g<span class="op">.</span><span class="at">pos</span><span class="op">,</span> <span class="dt">titulo</span><span class="op">:</span> <span class="vs">`q = </span><span class="sc">${</span><span class="fu">nc</span>(q<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> kN/m²`</span>})])<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div style="flex:1 1 280px;max-width:360px"&gt;</span><span class="sc">${</span><span class="fu">html</span>([<span class="fu">superficie3D</span>(w<span class="op">,</span> a<span class="op">,</span> b<span class="op">,</span> {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Mecanismo (δ = 1)"</span><span class="op">,</span> <span class="dt">unidad</span><span class="op">:</span> <span class="st">""</span><span class="op">,</span> <span class="dt">dec</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">realce</span><span class="op">:</span> <span class="fl">0.18</span>})])<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem"&gt;</span><span class="sc">${</span>fig<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;/div&gt;</span></span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;table class="tabla-res"&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;valor&lt;/th&gt;&lt;/tr&gt;</span></span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tr&gt;&lt;td&gt;Trabajo de las líneas de rotura, W&lt;sub&gt;int&lt;/sub&gt; (kN·m)&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(t<span class="op">.</span><span class="at">int</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Volumen barrido, W&lt;sub&gt;ext&lt;/sub&gt;/q (m³)&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(t<span class="op">.</span><span class="at">ext</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;</span></span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tr&gt;&lt;td&gt;Carga de este mecanismo (kN/m²)&lt;/td&gt;&lt;td class="num"&gt;&lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(q<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Mínimo de esta familia (kN/m²)&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(k<span class="op">.</span><span class="at">qs</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Mínimo de la otra: </span><span class="sc">${</span>otro<span class="op">.</span><span class="at">nombre</span><span class="sc">}</span><span class="vs"> (kN/m²)&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(otro<span class="op">.</span><span class="at">qs</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</span></span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Mecanismo: &lt;b&gt;</span><span class="sc">${</span>k<span class="op">.</span><span class="at">nombre</span><span class="sc">}</span><span class="vs">&lt;/b&gt;. </span><span class="sc">${</span>opt <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`Con esta posición la carga se sobrestima un &lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(<span class="dv">100</span> <span class="op">*</span> (q <span class="op">/</span> k<span class="op">.</span><span class="at">qs</span> <span class="op">-</span> <span class="dv">1</span>)<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> %&lt;/b&gt;.`</span><span class="sc">}</span><span class="vs"> Comprobación por trabajos virtuales </span><span class="sc">${</span><span class="fu">ok</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(t<span class="op">.</span><span class="at">q</span> <span class="op">/</span> q <span class="op">-</span> <span class="dv">1</span>) <span class="op">&lt;</span> <span class="fl">5e-3</span>)<span class="sc">}</span><span class="vs">&lt;/p&gt;</span></span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p class="nota-fuente"&gt;Momentos plásticos en kN·m/m. Desmarca «Óptimo» para mover las líneas con «Posición». m′/m es la relación en los bordes empotrados. No incluye el efecto de esquina (apartado 6.7).&lt;/p&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="losas-rectangulares" class="level2">
+<h2 class="anchored" data-anchor-id="losas-rectangulares">6.5 Losas rectangulares</h2>
+<section id="fórmula-de-johansen" class="level3">
+<h3 class="anchored" data-anchor-id="fórmula-de-johansen">Fórmula de Johansen</h3>
+<p>Para la losa isótropa <strong>apoyada</strong> de lados <span class="math inline">\(a \le b\)</span>, minimizando respecto a la longitud de la línea central:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+q = \frac{24\,m}{a^2\left(\sqrt{3 + \dfrac{a^2}{b^2}} - \dfrac{a}{b}\right)^{\!2}}
+\tag{P6.6}
+\]</span></p>
+</div>
+<p>Con <span class="math inline">\(a = b\)</span> da <span class="math inline">\(24m/a^2\)</span>. Con <span class="math inline">\(b\)</span> muy grande, <span class="math inline">\(8m/a^2\)</span>: la viga apoyada, porque la losa solo trabaja en la dirección corta.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Desarrollo
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La línea central está a <span class="math inline">\(a/2\)</span> de los lados largos, y empieza a una distancia <span class="math inline">\(x\)</span> de los cortos. Con <span class="math inline">\(\delta = 1\)</span>:</p>
+<ul>
+<li>Las dos regiones triangulares giran <span class="math inline">\(1/x\)</span> y sus líneas se proyectan en <span class="math inline">\(a\)</span>: <span class="math inline">\(2m\,a/x\)</span>.</li>
+<li>Las dos trapeciales giran <span class="math inline">\(2/a\)</span> y sus líneas se proyectan en <span class="math inline">\(b\)</span>: <span class="math inline">\(2m\,b\cdot 2/a\)</span>.</li>
+<li>El volumen es el del prisma central más las dos medias pirámides: <span class="math inline">\(\dfrac{a(b-2x)}{2} + \dfrac{2ax}{3} = \dfrac{a\,(3b - 2x)}{6}\)</span>.</li>
+</ul>
+<p><span class="math display">\[
+q(x) = \frac{12\,m}{a}\cdot\frac{\dfrac{a}{x} + \dfrac{2b}{a}}{3b - 2x}
+\]</span></p>
+<p>Con <span class="math inline">\(dq/dx = 0\)</span> resulta <span class="math inline">\(4b\,x^2 + 4a^2 x - 3a^2 b = 0\)</span>, y</p>
+<p><span class="math display">\[
+x = \frac{a}{2}\left(\sqrt{3 + \frac{a^2}{b^2}} - \frac{a}{b}\right)
+\]</span></p>
+<p>Al sustituir se llega a (P6.6), que se puede escribir también como <span class="math inline">\(q = 6m/x^2\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="bordes-empotrados-y-armadura-distinta-en-cada-dirección" class="level3">
+<h3 class="anchored" data-anchor-id="bordes-empotrados-y-armadura-distinta-en-cada-dirección">Bordes empotrados y armadura distinta en cada dirección</h3>
+<p>No hace falta una fórmula para cada caso. Dos transformaciones llevan cualquier losa rectangular a la apoyada isótropa:</p>
+<ul>
+<li><strong>Bordes empotrados</strong> con <span class="math inline">\(i = m'/m\)</span>. Se usan lados <strong>reducidos</strong>, con los <span class="math inline">\(i\)</span> de los dos bordes opuestos de cada dirección:</li>
+</ul>
+<div class="ec-clave">
+<p><span class="math display">\[
+a_r = \frac{2a}{\sqrt{1 + i_{1}} + \sqrt{1 + i_{2}}}, \qquad
+b_r = \frac{2b}{\sqrt{1 + i_{3}} + \sqrt{1 + i_{4}}}
+\tag{P6.7}
+\]</span></p>
+</div>
+<ul>
+<li><strong>Losa ortótropa</strong>, con <span class="math inline">\(m_y = \mu\,m_x\)</span> y la misma proporción en las armaduras negativas. Es equivalente a una losa isótropa de momento <span class="math inline">\(m_x\)</span> con las longitudes en la dirección <span class="math inline">\(y\)</span> divididas por <span class="math inline">\(\sqrt\mu\)</span>. Es el <strong>teorema de afinidad</strong>.</li>
+</ul>
+<p>Después se aplica (P6.6) con el menor de los lados resultantes como <span class="math inline">\(a\)</span>. Para <strong>proyectar</strong>, se despeja el momento:</p>
+<p><span class="math display">\[
+m = \frac{q\,a_r^2}{24}\left(\sqrt{3 + \frac{a_r^2}{b_r^2}} - \frac{a_r}{b_r}\right)^{\!2}
+\tag{P6.8}
+\]</span></p>
+</section>
+<section id="losas-con-un-borde-libre" class="level3">
+<h3 class="anchored" data-anchor-id="losas-con-un-borde-libre">Losas con un borde libre</h3>
+<p>En un balcón cerrado por tres lados o en la losa de una escalera hay <strong>dos</strong> mecanismos posibles: con la línea central hasta el borde libre, o con dos líneas inclinadas que llegan a él. Hay que calcular los dos. En una losa apoyada isótropa, el segundo es el peor cuando el fondo <span class="math inline">\(b\)</span> es pequeño respecto a la longitud <span class="math inline">\(a\)</span> del borde libre. Prueba con <span class="math inline">\(b/a\)</span> entre 0,5 y 1 en el interactivo 1.</p>
+</section>
+</section>
+<section id="losas-poligonales-circulares-y-cargas-puntuales" class="level2">
+<h2 class="anchored" data-anchor-id="losas-poligonales-circulares-y-cargas-puntuales">6.6 Losas poligonales, circulares y cargas puntuales</h2>
+<section id="polígonos-circunscritos-a-un-círculo" class="level3">
+<h3 class="anchored" data-anchor-id="polígonos-circunscritos-a-un-círculo">Polígonos circunscritos a un círculo</h3>
+<p>Sea una losa poligonal en la que todos los lados son <strong>tangentes</strong> a un círculo de radio <span class="math inline">\(r\)</span>: cualquier triángulo, un cuadrado, un polígono regular. Con el vértice del mecanismo en el centro del círculo, todas las regiones giran <span class="math inline">\(1/r\)</span>. Si el perímetro es <span class="math inline">\(p\)</span>, <span class="math inline">\(W_{\text{int}} = m\,p/r\)</span>, y como el área es <span class="math inline">\(p\,r/2\)</span>, el volumen es <span class="math inline">\(p\,r/6\)</span>. El perímetro se simplifica:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+q = \frac{6\,(m + m')}{r^2}
+\tag{P6.9}
+\]</span></p>
+</div>
+<p>Vale también para el <strong>círculo</strong>. La losa circular apoyada resiste <span class="math inline">\(6m/r^2\)</span>. El primer punto plastifica, según el Tema 4, con <span class="math inline">\(q = \dfrac{16\,m}{(3+\nu)\,r^2} \approx 5\,m/r^2\)</span>.</p>
+</section>
+<section id="cargas-puntuales-abanicos" class="level3">
+<h3 class="anchored" data-anchor-id="cargas-puntuales-abanicos">Cargas puntuales: abanicos</h3>
+<p>Con una carga <span class="math inline">\(P\)</span> en el centro, el mecanismo de pirámide da <span class="math inline">\(P = 2n\tan\dfrac{\pi}{n}\,(m + m')\)</span> en un polígono regular de <span class="math inline">\(n\)</span> lados: <span class="math inline">\(8m\)</span> en el cuadrado apoyado.</p>
+<p>Pero alrededor de una carga puntual puede formarse un <strong>abanico</strong>: infinitas líneas positivas radiales y una línea negativa circular que las cierra. Es un mecanismo <strong>local</strong>:</p>
+<div class="ec-clave">
+<p><span class="math display">\[
+P = 2\pi\,(m + m')
+\tag{P6.10}
+\]</span></p>
+</div>
+<p>No depende del radio del abanico ni de la forma de la losa. Aquí <span class="math inline">\(m'\)</span> es la resistencia de la armadura <strong>superior en el interior</strong> de la losa. Si no la hay, <span class="math inline">\(P = 2\pi m = 6{,}28\,m\)</span>, menos que los <span class="math inline">\(8m\)</span> de la pirámide.</p>
+<div class="interactivo">
+<div class="interactivo-titulo">
+<p>Interactivo 2 · Losas poligonales</p>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb6" data-startfrom="297" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 296;"><span id="cb6-297"><a href="#cb6-297" aria-hidden="true" tabindex="-1"></a>viewof pol <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb6-298"><a href="#cb6-298" aria-hidden="true" tabindex="-1"></a>  <span class="dt">c</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Uniforme"</span><span class="op">,</span> <span class="st">"q"</span>]<span class="op">,</span> [<span class="st">"Puntual en el centro"</span><span class="op">,</span> <span class="st">"P"</span>]])<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Carga"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"P"</span>})<span class="op">,</span></span>
+<span id="cb6-299"><a href="#cb6-299" aria-hidden="true" tabindex="-1"></a>  <span class="dt">n</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">3</span><span class="op">,</span> <span class="dv">13</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Lados"</span>})<span class="op">,</span></span>
+<span id="cb6-300"><a href="#cb6-300" aria-hidden="true" tabindex="-1"></a>  <span class="dt">e</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>(<span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Apoyado"</span><span class="op">,</span> <span class="dv">0</span>]<span class="op">,</span> [<span class="st">"Empotrado, m′ = m"</span><span class="op">,</span> <span class="dv">1</span>]])<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Contorno"</span>})<span class="op">,</span></span>
+<span id="cb6-301"><a href="#cb6-301" aria-hidden="true" tabindex="-1"></a>  <span class="dt">s</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.05</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"m′/m"</span>})<span class="op">,</span></span>
+<span id="cb6-302"><a href="#cb6-302" aria-hidden="true" tabindex="-1"></a>  <span class="dt">r</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="fl">0.1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">2.5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"r (m)"</span>})<span class="op">,</span></span>
+<span id="cb6-303"><a href="#cb6-303" aria-hidden="true" tabindex="-1"></a>  <span class="dt">m</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">5</span><span class="op">,</span> <span class="dv">100</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="fu">tex</span><span class="vs">`m`</span>})</span>
+<span id="cb6-304"><a href="#cb6-304" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb7" data-startfrom="309" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 308;"><span id="cb7-309"><a href="#cb7-309" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb7-310"><a href="#cb7-310" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> n <span class="op">=</span> pol<span class="op">.</span><span class="at">n</span> <span class="op">&gt;</span> <span class="dv">12</span> <span class="op">?</span> <span class="kw">Infinity</span> <span class="op">:</span> pol<span class="op">.</span><span class="at">n</span><span class="op">,</span> P <span class="op">=</span> pol<span class="op">.</span><span class="at">c</span> <span class="op">===</span> <span class="st">"P"</span><span class="op">,</span> emp <span class="op">=</span> pol<span class="op">.</span><span class="at">e</span> <span class="op">===</span> <span class="dv">1</span><span class="op">,</span> m <span class="op">=</span> pol<span class="op">.</span><span class="at">m</span><span class="op">,</span> pir <span class="op">=</span> <span class="fu">puntualPiramide</span>(n<span class="op">,</span> m<span class="op">,</span> pol<span class="op">.</span><span class="at">e</span>)<span class="op">,</span> aba <span class="op">=</span> <span class="fu">puntualAbanico</span>(m<span class="op">,</span> pol<span class="op">.</span><span class="at">s</span> <span class="op">*</span> m)<span class="op">,</span> q <span class="op">=</span> <span class="fu">cargaPoligono</span>(pol<span class="op">.</span><span class="at">r</span><span class="op">,</span> m<span class="op">,</span> pol<span class="op">.</span><span class="at">e</span>)<span class="op">,</span> modo <span class="op">=</span> P <span class="op">&amp;&amp;</span> aba <span class="op">&lt;</span> pir <span class="op">-</span> <span class="fl">1e-9</span> <span class="op">?</span> <span class="st">"abanico"</span> <span class="op">:</span> <span class="st">"piramide"</span><span class="op">;</span></span>
+<span id="cb7-311"><a href="#cb7-311" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> nombre <span class="op">=</span> n <span class="op">===</span> <span class="kw">Infinity</span> <span class="op">?</span> <span class="st">"circular"</span> <span class="op">:</span> <span class="vs">`de </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> lados`</span><span class="op">;</span></span>
+<span id="cb7-312"><a href="#cb7-312" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div style="display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start"&gt;&lt;div style="flex:1 1 260px;max-width:330px"&gt;</span><span class="sc">${</span><span class="fu">html</span>([<span class="fu">plantaPoligono</span>({<span class="dt">n</span><span class="op">:</span> n <span class="op">===</span> <span class="kw">Infinity</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> n<span class="op">,</span> <span class="dt">empotrado</span><span class="op">:</span> emp<span class="op">,</span> modo<span class="op">,</span> <span class="dt">puntual</span><span class="op">:</span> P})])<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb7-313"><a href="#cb7-313" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div style="flex:1 1 240px"&gt;</span><span class="sc">${</span>P <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;table class="tabla-res"&gt;&lt;tr&gt;&lt;th&gt;Mecanismo&lt;/th&gt;&lt;th&gt;P (kN)&lt;/th&gt;&lt;th&gt;P/m&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Pirámide&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(pir<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(pir <span class="op">/</span> m<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Abanico&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(aba<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td class="num"&gt;</span><span class="sc">${</span><span class="fu">nc</span>(aba <span class="op">/</span> m<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</span></span>
+<span id="cb7-314"><a href="#cb7-314" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(pir <span class="op">-</span> aba) <span class="op">&lt;</span> <span class="fl">1e-9</span> <span class="op">?</span> <span class="fu">html</span><span class="vs">`Los dos mecanismos dan la misma carga: &lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(pir<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> kN&lt;/b&gt;.`</span> <span class="op">:</span> <span class="fu">html</span><span class="vs">`Manda </span><span class="sc">${</span>modo <span class="op">===</span> <span class="st">"abanico"</span> <span class="op">?</span> <span class="st">"el &lt;b&gt;abanico&lt;/b&gt;"</span> <span class="op">:</span> <span class="st">"la &lt;b&gt;pirámide&lt;/b&gt;"</span><span class="sc">}</span><span class="vs">: &lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(pir<span class="op">,</span> aba)<span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> kN&lt;/b&gt;.`</span><span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;p class="nota-fuente"&gt;El radio de la losa no influye. Hay que comprobar aparte el punzonamiento, que con cargas concentradas suele ser determinante.&lt;/p&gt;`</span></span>
+<span id="cb7-315"><a href="#cb7-315" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;p&gt;Losa </span><span class="sc">${</span>nombre<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>emp <span class="op">?</span> <span class="st">"empotrada"</span> <span class="op">:</span> <span class="st">"apoyada"</span><span class="sc">}</span><span class="vs">, circunscrita a un círculo de </span><span class="sc">${</span><span class="fu">nc</span>(pol<span class="op">.</span><span class="at">r</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> m de radio:&lt;/p&gt;&lt;p&gt;q = 6(m + m′)/r² = &lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(q<span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs"> kN/m²&lt;/b&gt;&lt;/p&gt;&lt;p class="nota-fuente"&gt;Cambia el número de lados: la carga no varía. «m′/m» es la armadura superior en el interior de la losa y solo interviene con carga puntual.&lt;/p&gt;`</span><span class="sc">}</span><span class="vs">&lt;p class="nota-fuente"&gt;m, en kN·m/m. Con 13 en «Lados» la losa es circular.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb7-316"><a href="#cb7-316" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="el-efecto-de-esquina" class="level2">
+<h2 class="anchored" data-anchor-id="el-efecto-de-esquina">6.7 El efecto de esquina</h2>
+<p>En una losa apoyada, las líneas de rotura rectas hasta las esquinas suponen que las esquinas están <strong>sujetas</strong> y armadas por <strong>arriba</strong>. El Tema 2 explica por qué: en la esquina hay un torsor que equivale a un momento negativo en la diagonal.</p>
+<p>Si falta esa armadura, o si la esquina se puede levantar, la línea se <strong>bifurca</strong> antes de llegar a ella y la carga de rotura baja. El problema no tiene una fórmula sencilla, pero se puede resolver con programación lineal (apartado 6.9):</p>
+<div class="figura ancha">
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb8" data-startfrom="329" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 328;"><span id="cb8-329"><a href="#cb8-329" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span>([<span class="fu">figuraAutomatica</span>([<span class="st">"24,0"</span><span class="op">,</span> <span class="st">"21,7"</span><span class="op">,</span> <span class="st">"43,4"</span>])])</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Figura 6.3. Mecanismos de una losa cuadrada encontrados por el ordenador (malla de 16 divisiones). El grosor de cada línea es proporcional a la raíz de su giro.</p>
+</div>
+<ul>
+<li><strong>Apoyada con armadura superior en las esquinas</strong>: las diagonales, con <span class="math inline">\(24m/a^2\)</span>. Es la solución exacta, como se ve en el apartado 6.8.</li>
+<li><strong>Apoyada sin armadura superior</strong>: aparecen abanicos en las esquinas y la carga baja a unos <span class="math inline">\(21{,}6\,m/a^2\)</span> con la malla más fina calculada, un <strong>10 %</strong> menos.</li>
+<li><strong>Empotrada</strong>: también hay abanicos. La solución exacta, de Fox <span class="citation" data-cites="fox1974">(<a href="#ref-fox1974" role="doc-biblioref">1974</a>)</span>, es <span class="math inline">\(42{,}85\,m/a^2\)</span>, un 11 % por debajo de los <span class="math inline">\(48\,m/a^2\)</span> de las diagonales.</li>
+</ul>
+<p>En la práctica se dibuja el mecanismo sencillo y se <strong>aumenta el momento de cálculo un 10 %</strong> (la «regla del 10 %» <span class="citation" data-cites="kennedy2004">(<a href="#ref-kennedy2004" role="doc-biblioref">Kennedy y Goodchild 2004</a>)</span>). Es una regla para losas rectangulares corrientes con carga uniforme, no una garantía general. En losas con huecos, ángulos agudos o apoyos irregulares hay que buscar el mecanismo con más cuidado.</p>
+</section>
+<section id="cotas-inferiores" class="level2">
+<h2 class="anchored" data-anchor-id="cotas-inferiores">6.8 Cotas inferiores</h2>
+<p>El teorema de la <strong>cota inferior</strong> dice que, si se encuentra un reparto de momentos en <strong>equilibrio</strong> con la carga y que en ningún punto supera los momentos plásticos, la losa resiste <strong>al menos</strong> esa carga. El resultado queda siempre del lado de la seguridad.</p>
+<section id="método-de-las-franjas" class="level3">
+<h3 class="anchored" data-anchor-id="método-de-las-franjas">Método de las franjas</h3>
+<p>Hillerborg propuso repartir la carga entre dos familias de franjas que trabajan como vigas, sin contar con los torsores <span class="citation" data-cites="hillerborg1996">(<a href="#ref-hillerborg1996" role="doc-biblioref">1996</a>)</span>. Con <span class="math inline">\(q = q_x + q_y\)</span> en una losa apoyada:</p>
+<p><span class="math display">\[
+m_x = \frac{q_x a^2}{8}, \qquad m_y = \frac{q_y b^2}{8}
+\quad\Rightarrow\quad
+q = 8m\left(\frac{1}{a^2} + \frac{1}{b^2}\right) \text{ si } m_x = m_y = m
+\tag{P6.11}
+\]</span></p>
+<p>En la cuadrada da <span class="math inline">\(16m/a^2\)</span>, dos tercios de la carga de rotura. Es muy conservador, pero es un método de <strong>proyecto</strong>: dice cuánta armadura poner y dónde.</p>
+</section>
+<section id="una-cota-mejor-con-torsores" class="level3">
+<h3 class="anchored" data-anchor-id="una-cota-mejor-con-torsores">Una cota mejor, con torsores</h3>
+<p>Con el origen en el centro de la losa, este reparto de momentos aprovecha los torsores:</p>
+<p><span class="math display">\[
+M_x = m\left(1 - \frac{4x^2}{a^2}\right), \qquad
+M_y = m\left(1 - \frac{4y^2}{b^2}\right), \qquad
+M_{xy} = -\frac{4m}{ab}\,x\,y
+\]</span></p>
+<div class="ec-clave">
+<p><span class="math display">\[
+q = 8m\left(\frac{1}{a^2} + \frac{1}{ab} + \frac{1}{b^2}\right)
+\tag{P6.12}
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Desarrollo: equilibrio y criterio de rotura
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Equilibrio.</strong> Con la ecuación del Tema 1, <span class="math inline">\(\dfrac{\partial^2 M_x}{\partial x^2} + 2\dfrac{\partial^2 M_{xy}}{\partial x\,\partial y} + \dfrac{\partial^2 M_y}{\partial y^2} = -q\)</span>:</p>
+<p><span class="math display">\[
+-\frac{8m}{a^2} - \frac{8m}{ab} - \frac{8m}{b^2} = -q
+\]</span></p>
+<p><strong>Momentos positivos.</strong> El criterio de Johansen exige <span class="math inline">\((m - M_x)(m - M_y) \ge M_{xy}^2\)</span>. Aquí los dos miembros valen <span class="math inline">\(\dfrac{16\,m^2 x^2 y^2}{a^2 b^2}\)</span>: se cumple con igualdad en <strong>todos</strong> los puntos.</p>
+<p><strong>Momentos negativos.</strong> Exige <span class="math inline">\((m' + M_x)(m' + M_y) \ge M_{xy}^2\)</span>. Con <span class="math inline">\(m' = m\)</span>, la diferencia es <span class="math inline">\(m^2\left(4 - \dfrac{8x^2}{a^2} - \dfrac{8y^2}{b^2}\right)\)</span>, que solo se anula en las esquinas. Allí los momentos principales son <span class="math inline">\(\pm m\)</span>: hace falta <strong>toda</strong> la armadura superior.</p>
+</div>
+</div>
+</div>
+<p>En la losa <strong>cuadrada</strong>, (P6.12) da <span class="math inline">\(24m/a^2\)</span>, lo mismo que las diagonales. Las dos cotas <strong>coinciden</strong>, así que <span class="math inline">\(24m/a^2\)</span> es la carga de rotura exacta si las esquinas están armadas arriba. En las rectangulares, las dos cotas difieren menos de un 2 %:</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="392" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 391;"><span id="cb9-392"><a href="#cb9-392" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-393"><a href="#cb9-393" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rs <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">1</span><span class="op">,</span> <span class="fl">4.001</span><span class="op">,</span> <span class="fl">0.05</span>)<span class="op">,</span> W <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">290</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">640</span><span class="op">,</span> width <span class="op">-</span> <span class="dv">60</span>))<span class="op">,</span> F <span class="op">=</span> {<span class="st">"Líneas de rotura (superior)"</span><span class="op">:</span> (r) <span class="kw">=&gt;</span> <span class="fu">pesimo</span>(<span class="fu">mecanismos</span>({<span class="dt">a</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> r<span class="op">,</span> <span class="dt">mx</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">my</span><span class="op">:</span> <span class="dv">1</span>}))<span class="op">.</span><span class="at">qs</span><span class="op">,</span> <span class="st">"Con torsores (inferior)"</span><span class="op">:</span> (r) <span class="kw">=&gt;</span> <span class="fu">cotaInferior</span>(<span class="dv">1</span><span class="op">,</span> r<span class="op">,</span> <span class="dv">1</span>)<span class="op">,</span> <span class="st">"Franjas (inferior)"</span><span class="op">:</span> (r) <span class="kw">=&gt;</span> <span class="dv">8</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">1</span> <span class="op">/</span> r <span class="op">**</span> <span class="dv">2</span>)}<span class="op">;</span></span>
+<span id="cb9-394"><a href="#cb9-394" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(F)<span class="op">.</span><span class="fu">flatMap</span>(([s<span class="op">,</span> g]) <span class="kw">=&gt;</span> rs<span class="op">.</span><span class="fu">map</span>((r) <span class="kw">=&gt;</span> ({r<span class="op">,</span> <span class="dt">q</span><span class="op">:</span> <span class="fu">g</span>(r)<span class="op">,</span> s})))<span class="op">;</span></span>
+<span id="cb9-395"><a href="#cb9-395" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem;overflow-x:auto"&gt;</span><span class="sc">${</span>Plot<span class="op">.</span><span class="fu">plot</span>({<span class="dt">width</span><span class="op">:</span> W<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">280</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">48</span><span class="op">,</span> <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"b/a"</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> (v) <span class="kw">=&gt;</span> <span class="fu">nc</span>(v<span class="op">,</span> <span class="dv">1</span>)}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"q a²/m"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">25</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> <span class="dv">6</span>}<span class="op">,</span> <span class="dt">color</span><span class="op">:</span> {<span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">keys</span>(F)<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [COLOR<span class="op">.</span><span class="at">trac</span><span class="op">,</span> COLOR<span class="op">.</span><span class="at">comp</span><span class="op">,</span> <span class="st">"#0f8f6f"</span>]}<span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">8</span>]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">suave</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4 3"</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">line</span>(d<span class="op">.</span><span class="fu">filter</span>((v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="at">s</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"Lí"</span>))<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"r"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.55</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">line</span>(d<span class="op">.</span><span class="fu">filter</span>((v) <span class="kw">=&gt;</span> <span class="op">!</span>v<span class="op">.</span><span class="at">s</span><span class="op">.</span><span class="fu">startsWith</span>(<span class="st">"Lí"</span>))<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"r"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"s"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">text</span>([{<span class="dt">r</span><span class="op">:</span> <span class="fl">3.6</span><span class="op">,</span> <span class="dt">q</span><span class="op">:</span> <span class="dv">7</span>}]<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"r"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"q"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> [<span class="st">"viga: 8"</span>]<span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> COLOR<span class="op">.</span><span class="at">linea</span>})]})<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb9-396"><a href="#cb9-396" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>Figura 6.4. Cotas de la carga de rotura de una losa rectangular apoyada, isótropa y con <span class="math inline">\(m' = m\)</span> en las esquinas.</p>
+</section>
+<section id="cuánta-reserva-hay-sobre-el-cálculo-elástico" class="level3">
+<h3 class="anchored" data-anchor-id="cuánta-reserva-hay-sobre-el-cálculo-elástico">Cuánta reserva hay sobre el cálculo elástico</h3>
+<p>Comparando con los momentos elásticos máximos de los temas 3 y 5 en una losa cuadrada con la misma armadura en todas partes (<span class="math inline">\(\nu = 0{,}3\)</span>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Losa cuadrada</th>
+<th>Primer punto que plastifica</th>
+<th>Rotura</th>
+<th>Reserva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Apoyada</td>
+<td><span class="math inline">\(m/0{,}0479 = 20{,}9\,m/a^2\)</span></td>
+<td><span class="math inline">\(24\,m/a^2\)</span></td>
+<td>15 %</td>
+</tr>
+<tr class="even">
+<td>Empotrada, <span class="math inline">\(m' = m\)</span></td>
+<td><span class="math inline">\(m/0{,}0513 = 19{,}5\,m/a^2\)</span></td>
+<td><span class="math inline">\(42{,}9\,m/a^2\)</span></td>
+<td>120 %</td>
+</tr>
+</tbody>
+</table>
+<p>En la empotrada la reserva es enorme porque el cálculo elástico agota primero un punto en el centro de cada borde, y todo lo demás está todavía lejos de su límite. El cálculo plástico se refiere solo a la <strong>rotura</strong>. Las flechas y la fisuración en servicio se comprueban con el cálculo elástico.</p>
+</section>
+</section>
+<section id="análisis-límite-automático" class="level2">
+<h2 class="anchored" data-anchor-id="análisis-límite-automático">6.9 Análisis límite automático</h2>
+<p>Buscar el peor mecanismo se puede dejar al ordenador. Se coloca una malla de nodos y se consideran <strong>todas</strong> las líneas rectas que unen dos nodos. Las incógnitas son los giros de cada línea. En cada nodo, los giros se tienen que cerrar, igual que las fuerzas de las barras en el nudo de una celosía. Se busca la combinación que absorbe menos trabajo con <span class="math inline">\(W_{\text{ext}} = 1\)</span> para <span class="math inline">\(q = 1\)</span>.</p>
+<p>Es un problema de <strong>programación lineal</strong>. El método se llama <em>discontinuity layout optimization</em> (DLO) y es de Gilbert y otros <span class="citation" data-cites="gilbert2014">(<a href="#ref-gilbert2014" role="doc-biblioref">2014</a>)</span>. El código siguiente es una versión reducida para losas cuadradas.</p>
+</section>
+<section id="cálculo-con-código" class="level2">
+<h2 class="anchored" data-anchor-id="cálculo-con-código">Cálculo con código</h2>
+<p>El primer bloque deduce la fórmula de Johansen. El segundo es el análisis automático que ha dibujado la figura 6.3.</p>
+<div id="2d3d2bac" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>a, b, m, x <span class="op">=</span> sp.symbols(<span class="st">"a b m x"</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>W_int <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>m<span class="op">*</span>a<span class="op">/</span>x <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>m<span class="op">*</span>b<span class="op">*</span><span class="dv">2</span><span class="op">/</span>a                 <span class="co"># triángulos + trapecios</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>volumen <span class="op">=</span> a<span class="op">*</span>(b <span class="op">-</span> <span class="dv">2</span><span class="op">*</span>x)<span class="op">/</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>a<span class="op">*</span>x<span class="op">/</span><span class="dv">3</span>           <span class="co"># prisma + dos medias pirámides</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> sp.simplify(W_int<span class="op">/</span>volumen)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> sp.solve(sp.diff(q, x), x) <span class="cf">if</span> s.subs({a: <span class="dv">1</span>, b: <span class="dv">1</span>}) <span class="op">&gt;</span> <span class="dv">0</span>][<span class="dv">0</span>]</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"x ="</span>, sp.simplify(x0))</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>johansen <span class="op">=</span> <span class="dv">24</span><span class="op">*</span>m<span class="op">/</span>(a<span class="op">**</span><span class="dv">2</span><span class="op">*</span>(sp.sqrt(<span class="dv">3</span> <span class="op">+</span> a<span class="op">**</span><span class="dv">2</span><span class="op">/</span>b<span class="op">**</span><span class="dv">2</span>) <span class="op">-</span> a<span class="op">/</span>b)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> (<span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">2</span>, <span class="dv">4</span>):</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> {a: <span class="dv">1</span>, b: r, m: <span class="dv">1</span>}</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"b/a = </span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">: q = </span><span class="sc">{</span><span class="bu">float</span>(q.subs(x, x0).subs(v))<span class="sc">:.3f}</span><span class="ss"> m/a²"</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"   fórmula: </span><span class="sc">{</span><span class="bu">float</span>(johansen.subs(v))<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>x = a*(-a + sqrt(a**2 + 3*b**2))/(2*b)
+b/a = 1: q = 24.000 m/a²   fórmula: 24.000
+b/a = 1.5: q = 16.969 m/a²   fórmula: 16.969
+b/a = 2: q = 14.141 m/a²   fórmula: 14.141
+b/a = 4: q = 10.667 m/a²   fórmula: 10.667</code></pre>
+</div>
+</div>
+<div id="094c8e4f" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy.sparse <span class="im">as</span> ss</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> gcd</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> linprog</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rotura(n, borde, m_sup):</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Losa cuadrada con a = m = 1 y malla de n × n. Devuelve la carga de rotura."""</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    ij <span class="op">=</span> [(i, j) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">+</span> <span class="dv">1</span>) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> np.array(ij)<span class="op">/</span>n</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    L <span class="op">=</span> np.array([(p, r) <span class="cf">for</span> p, (i, j) <span class="kw">in</span> <span class="bu">enumerate</span>(ij) <span class="cf">for</span> r, (k, l) <span class="kw">in</span> <span class="bu">enumerate</span>(ij)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>                  <span class="cf">if</span> r <span class="op">&gt;</span> p <span class="kw">and</span> gcd(k <span class="op">-</span> i, l <span class="op">-</span> j) <span class="op">==</span> <span class="dv">1</span>])      <span class="co"># líneas posibles</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    A, B <span class="op">=</span> P[L[:, <span class="dv">0</span>]], P[L[:, <span class="dv">1</span>]]</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    lon <span class="op">=</span> np.hypot(<span class="op">*</span>(B <span class="op">-</span> A).T)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> (B <span class="op">-</span> A)<span class="op">/</span>lon[:, <span class="va">None</span>]</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># trabajo de q = 1 por unidad de giro, en la franja que queda sobre cada línea</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    hA, hB <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> A[:, <span class="dv">1</span>], <span class="dv">1</span> <span class="op">-</span> B[:, <span class="dv">1</span>]</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> <span class="op">-</span>e[:, <span class="dv">0</span>]<span class="op">*</span>(B <span class="op">-</span> A)[:, <span class="dv">0</span>]<span class="op">*</span>(hA<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> hA<span class="op">*</span>hB <span class="op">+</span> hB<span class="op">**</span><span class="dv">2</span>)<span class="op">/</span><span class="dv">6</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># los giros se cierran en cada nodo: dos ecuaciones por nodo</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    N, c <span class="op">=</span> <span class="bu">len</span>(L), np.arange(<span class="bu">len</span>(L))</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    C <span class="op">=</span> ss.vstack([ss.coo_matrix((np.r_[e[:, k], <span class="op">-</span>e[:, k]], (L.T.ravel(), np.r_[c, c])),</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>                                 shape<span class="op">=</span>(<span class="bu">len</span>(ij), N)) <span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>)])</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    coste_pos, coste_neg <span class="op">=</span> lon.copy(), m_sup<span class="op">*</span>lon</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    contorno <span class="op">=</span> ((A <span class="op">==</span> B) <span class="op">&amp;</span> ((A <span class="op">==</span> <span class="dv">0</span>) <span class="op">|</span> (A <span class="op">==</span> <span class="dv">1</span>))).<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> borde <span class="op">==</span> <span class="st">"apoyada"</span>:                    <span class="co"># el apoyo gira sin gastar energía</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>        coste_pos[contorno] <span class="op">=</span> coste_neg[contorno] <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> linprog(np.r_[coste_pos, coste_neg],</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>                A_eq<span class="op">=</span>ss.vstack([ss.hstack([C, <span class="op">-</span>C]), ss.csr_matrix(np.r_[W, <span class="op">-</span>W])]),</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>                b_eq<span class="op">=</span>np.r_[np.zeros(<span class="dv">2</span><span class="op">*</span><span class="bu">len</span>(ij)), <span class="dv">1</span>], method<span class="op">=</span><span class="st">"highs"</span>)</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> N, r.fun</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>casos <span class="op">=</span> [(<span class="st">"apoyada"</span>, <span class="dv">1</span>), (<span class="st">"apoyada"</span>, <span class="dv">0</span>), (<span class="st">"empotrada"</span>, <span class="dv">1</span>)]</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"divisiones  líneas   "</span> <span class="op">+</span> <span class="st">"   "</span>.join(<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">, m'=</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">m"</span> <span class="cf">for</span> c, s <span class="kw">in</span> casos))</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">12</span>):</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> [rotura(n, c, s) <span class="cf">for</span> c, s <span class="kw">in</span> casos]</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>n<span class="sc">:6d}</span><span class="ss"> </span><span class="sc">{</span>r[<span class="dv">0</span>][<span class="dv">0</span>]<span class="sc">:10d}</span><span class="ss">   "</span> <span class="op">+</span> <span class="st">"   "</span>.join(<span class="ss">f"</span><span class="sc">{</span>v[<span class="dv">1</span>]<span class="sc">:14.2f}</span><span class="ss">"</span> <span class="cf">for</span> v <span class="kw">in</span> r))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>divisiones  líneas   apoyada, m'=1m   apoyada, m'=0m   empotrada, m'=1m
+     4        200            24.00            22.86            45.71
+     8       2040            24.00            22.12            44.24
+    12       8744            24.00            21.82            43.64</code></pre>
+</div>
+</div>
+<p>Con 20 divisiones los valores son 24,00, 21,61 y 43,21. Siguen siendo cotas superiores: al afinar la malla solo pueden bajar o quedarse igual.</p>
+</section>
+<section id="cuestionario-resuelto" class="level2">
+<h2 class="anchored" data-anchor-id="cuestionario-resuelto">Cuestionario resuelto</h2>
+<p><strong>1.</strong> Una losa de 5 × 7,5 m, apoyada en su contorno, tiene que resistir una carga de cálculo de 14 kN/m². Calcula el momento plástico necesario si la armadura es igual en las dos direcciones.</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con <span class="math inline">\(a/b = 5/7{,}5 = 0{,}667\)</span> en (P6.8):</p>
+<p><span class="math display">\[
+m = \frac{14 \cdot 5^2}{24}\left(\sqrt{3 + 0{,}444} - 0{,}667\right)^2 = 14{,}58 \cdot 1{,}189^2 = 20{,}6\ \text{kN·m/m}
+\]</span></p>
+<p>Con el 10 % por el efecto de esquina, 22,7 kN·m/m. Como losa unidireccional harían falta <span class="math inline">\(qa^2/8 = 43{,}8\)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>2.</strong> La losa anterior es continua en sus cuatro bordes, con <span class="math inline">\(m' = m\)</span>. ¿Qué momento necesita?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con <span class="math inline">\(i = 1\)</span> en los cuatro bordes, <span class="math inline">\(a_r = \dfrac{2a}{2\sqrt2} = \dfrac{a}{\sqrt2}\)</span> y <span class="math inline">\(b_r = \dfrac{b}{\sqrt2}\)</span>. La proporción no cambia, y <span class="math inline">\(a_r^2 = a^2/2\)</span>: el momento es la <strong>mitad</strong>, <span class="math inline">\(10{,}3\)</span> kN·m/m, pero hay que disponerlo arriba en los bordes y abajo en el vano.</p>
+</div>
+</div>
+</div>
+<p><strong>3.</strong> Has calculado una losa con dos mecanismos y has obtenido 18 y 21 kN/m². ¿Cuál es la carga de rotura?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Como mucho, 18 kN/m². Las dos son cotas superiores, y la menor es la mejor de las dos. Pero puede existir un tercer mecanismo con una carga más baja. Para asegurarse hay que buscar una cota inferior cercana o hacer un análisis automático.</p>
+</div>
+</div>
+</div>
+<p><strong>4.</strong> ¿Cuánto resiste, con carga puntual en el centro, una losa circular apoyada con <span class="math inline">\(m = 30\)</span> kN·m/m y sin armadura superior? ¿Y si se duplica su radio?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(P = 2\pi m = 188\)</span> kN. En el círculo, la pirámide y el abanico dan lo mismo. Si se duplica el radio, resiste <strong>igual</strong>: la carga puntual de rotura no depende del tamaño de la losa. Sí cambia, y mucho, la flecha. Además hay que comprobar el punzonamiento.</p>
+</div>
+</div>
+</div>
+<p><strong>5.</strong> Una losa cuadrada apoyada tiene en la dirección <span class="math inline">\(y\)</span> la mitad de armadura que en la <span class="math inline">\(x\)</span>. ¿Cuánto baja su carga de rotura?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con <span class="math inline">\(\mu = 0{,}5\)</span>, la losa equivale a una isótropa de momento <span class="math inline">\(m_x\)</span> y lados <span class="math inline">\(a\)</span> y <span class="math inline">\(a/\sqrt{0{,}5} = 1{,}414a\)</span>. En (P6.6), con <span class="math inline">\(a/b = 0{,}707\)</span>:</p>
+<p><span class="math display">\[
+q = \frac{24\,m_x}{a^2\left(\sqrt{3{,}5} - 0{,}707\right)^2} = \frac{24\,m_x}{1{,}355\,a^2} = 17{,}7\,\frac{m_x}{a^2}
+\]</span></p>
+<p>Un 26 % menos que con <span class="math inline">\(24m_x/a^2\)</span>, usando un 25 % menos de armadura.</p>
+</div>
+</div>
+</div>
+<p><strong>6.</strong> ¿Por qué el método de las líneas de rotura no dice dónde se puede <strong>cortar</strong> la armadura?</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solución
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Porque solo conoce los momentos <strong>en las líneas</strong> de rotura. Fuera de ellas supone que no se supera <span class="math inline">\(m\)</span>, y no lo comprueba. Si se cortan barras, hay que analizar mecanismos nuevos que pasen por la zona donde falta armadura. El método de las franjas sí da los momentos en todos los puntos.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="ejercicios-con-datos-aleatorios" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicios-con-datos-aleatorios">Ejercicios con datos aleatorios</h2>
+<p>Cada vez que pulses el botón se genera una losa nueva. La resolución se contrasta con el mecanismo óptimo y con los trabajos virtuales integrados numéricamente (✓ o ✗).</p>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb14" data-startfrom="546" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 545;"><span id="cb14-546"><a href="#cb14-546" aria-hidden="true" tabindex="-1"></a>viewof semilla <span class="op">=</span> <span class="fu">botonContador</span>(<span class="st">"🎲 Generar nuevos datos"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb15" data-startfrom="551" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 550;"><span id="cb15-551"><a href="#cb15-551" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb15-552"><a href="#cb15-552" aria-hidden="true" tabindex="-1"></a>  semilla<span class="op">;</span></span>
+<span id="cb15-553"><a href="#cb15-553" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> e <span class="op">=</span> <span class="fu">ejercicioRotura</span>()<span class="op">,</span> T <span class="op">=</span> (v) <span class="kw">=&gt;</span> (v <span class="op">?</span> <span class="st">"empotrado"</span> <span class="op">:</span> <span class="st">"apoyado"</span>)<span class="op">,</span> bordes <span class="op">=</span> {<span class="dt">x0</span><span class="op">:</span> <span class="fu">T</span>(e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">x0</span>)<span class="op">,</span> <span class="dt">xa</span><span class="op">:</span> <span class="fu">T</span>(e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">xa</span>)<span class="op">,</span> <span class="dt">y0</span><span class="op">:</span> <span class="fu">T</span>(e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">y0</span>)<span class="op">,</span> <span class="dt">yb</span><span class="op">:</span> <span class="fu">T</span>(e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">yb</span>)}<span class="op">,</span> cont <span class="op">=</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">values</span>(e<span class="op">.</span><span class="at">i</span>)<span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> v) <span class="kw">=&gt;</span> s <span class="op">+</span> v<span class="op">,</span> <span class="dv">0</span>)<span class="op">,</span> r <span class="op">=</span> (u<span class="op">,</span> v) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">\\</span><span class="vs">sqrt{</span><span class="sc">${</span><span class="dv">1</span> <span class="op">+</span> u<span class="sc">}</span><span class="vs">} + </span><span class="sc">\\</span><span class="vs">sqrt{</span><span class="sc">${</span><span class="dv">1</span> <span class="op">+</span> v<span class="sc">}</span><span class="vs">}`</span><span class="op">;</span></span>
+<span id="cb15-554"><a href="#cb15-554" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div class="ejercicio"&gt;</span></span>
+<span id="cb15-555"><a href="#cb15-555" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;La losa de la figura mide </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">a</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs"> m en x y </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">b</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs"> m en y, con </span><span class="sc">${</span>e<span class="op">.</span><span class="at">hcm</span><span class="sc">}</span><span class="vs"> cm de canto. </span><span class="sc">${</span>cont <span class="op">?</span> <span class="vs">`Es continua en </span><span class="sc">${</span>cont <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"un borde (rayado cruzado)"</span> <span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>cont<span class="sc">}</span><span class="vs"> bordes (rayado cruzado)`</span><span class="sc">}</span><span class="vs"> y apoyada en los demás.`</span> <span class="op">:</span> <span class="st">"Está apoyada en los cuatro bordes."</span><span class="sc">}</span><span class="vs"> La carga de cálculo es de </span><span class="sc">${</span>e<span class="op">.</span><span class="at">q</span><span class="sc">}</span><span class="vs"> kN/m². La armadura es igual en las dos direcciones</span><span class="sc">${</span>cont <span class="op">?</span> <span class="st">", y en los bordes continuos m′ = m"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">. Materiales: f&lt;sub&gt;yd&lt;/sub&gt; = 435 MPa y f&lt;sub&gt;cd&lt;/sub&gt; = 16,7 MPa; canto útil, </span><span class="sc">${</span><span class="fu">nc</span>(<span class="dv">100</span> <span class="op">*</span> e<span class="op">.</span><span class="at">d</span><span class="op">,</span> <span class="dv">0</span>)<span class="sc">}</span><span class="vs"> cm. Calcula:&lt;/p&gt;</span></span>
+<span id="cb15-556"><a href="#cb15-556" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;div style="max-width:320px"&gt;</span><span class="sc">${</span><span class="fu">html</span>([<span class="fu">plantaRotura</span>({<span class="dt">a</span><span class="op">:</span> e<span class="op">.</span><span class="at">a</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> e<span class="op">.</span><span class="at">b</span><span class="op">,</span> bordes<span class="op">,</span> <span class="dt">pos</span><span class="op">:</span> []<span class="op">,</span> <span class="dt">ancho</span><span class="op">:</span> <span class="dv">320</span>})])<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb15-557"><a href="#cb15-557" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;ol type="a"&gt;&lt;li&gt;los lados reducidos;&lt;/li&gt;&lt;li&gt;el momento plástico necesario, con un 10 % más por el efecto de esquina;&lt;/li&gt;&lt;li&gt;la armadura y la condición de ductilidad.&lt;/li&gt;&lt;/ol&gt;</span></span>
+<span id="cb15-558"><a href="#cb15-558" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span><span class="fu">plegable</span>(<span class="st">"Ver resolución paso a paso"</span><span class="op">,</span></span>
+<span id="cb15-559"><a href="#cb15-559" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;a)&lt;/b&gt; Con (P6.7), i = 1 en los bordes continuos e i = 0 en los apoyados:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb15-560"><a href="#cb15-560" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`</span><span class="sc">\b</span><span class="vs">egin{aligned}</span><span class="sc">\t</span><span class="vs">ext{En } x:</span><span class="sc">\q</span><span class="vs">uad &amp; </span><span class="sc">\f</span><span class="vs">rac{2</span><span class="sc">\c</span><span class="vs">dot </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">a</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">r</span>(e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">x0</span><span class="op">,</span> e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">xa</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">ar</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}\ \t</span><span class="vs">ext{m}</span><span class="sc">\\</span><span class="vs">[8pt] </span><span class="sc">\t</span><span class="vs">ext{En } y:</span><span class="sc">\q</span><span class="vs">uad &amp; </span><span class="sc">\f</span><span class="vs">rac{2</span><span class="sc">\c</span><span class="vs">dot </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">b</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}</span><span class="vs">}{</span><span class="sc">${</span><span class="fu">r</span>(e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">y0</span><span class="op">,</span> e<span class="op">.</span><span class="at">i</span><span class="op">.</span><span class="at">yb</span>)<span class="sc">}</span><span class="vs">} = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">br</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}\ \t</span><span class="vs">ext{m}</span><span class="sc">\e</span><span class="vs">nd{aligned}`</span><span class="op">,</span></span>
+<span id="cb15-561"><a href="#cb15-561" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;b)&lt;/b&gt; El menor es a&lt;sub&gt;r&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">L1</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs"> m, y a&lt;sub&gt;r&lt;/sub&gt;/b&lt;sub&gt;r&lt;/sub&gt; = </span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">t</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">. Con (P6.8):&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb15-562"><a href="#cb15-562" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`m = </span><span class="sc">\f</span><span class="vs">rac{</span><span class="sc">${</span>e<span class="op">.</span><span class="at">q</span><span class="sc">}\c</span><span class="vs">dot </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">L1</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">^2}{24}</span><span class="sc">\l</span><span class="vs">eft(</span><span class="sc">\s</span><span class="vs">qrt{3 + </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">t</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">^2} - </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">t</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}\r</span><span class="vs">ight)^2 = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">m</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{kN}</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">\t</span><span class="vs">ext{m/m}`</span><span class="op">,</span></span>
+<span id="cb15-563"><a href="#cb15-563" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`m_d = 1{,}1</span><span class="sc">\,</span><span class="vs">m = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">md</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{kN}</span><span class="sc">\c</span><span class="vs">dot</span><span class="sc">\t</span><span class="vs">ext{m/m}`</span><span class="op">,</span></span>
+<span id="cb15-564"><a href="#cb15-564" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;&lt;b&gt;c)&lt;/b&gt; Con (P6.1), despejando la profundidad del bloque comprimido:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb15-565"><a href="#cb15-565" aria-hidden="true" tabindex="-1"></a>    tex<span class="op">.</span><span class="fu">block</span><span class="vs">`y = d</span><span class="sc">\l</span><span class="vs">eft(1 - </span><span class="sc">\s</span><span class="vs">qrt{1 - </span><span class="sc">\f</span><span class="vs">rac{2 m_d}{f_{cd}</span><span class="sc">\,</span><span class="vs">d^2}}</span><span class="sc">\r</span><span class="vs">ight) = </span><span class="sc">${</span><span class="fu">nt</span>(<span class="dv">1000</span> <span class="op">*</span> e<span class="op">.</span><span class="at">xd</span> <span class="op">*</span> <span class="fl">0.8</span> <span class="op">*</span> e<span class="op">.</span><span class="at">d</span><span class="op">,</span> <span class="dv">1</span>)<span class="sc">}\ \t</span><span class="vs">ext{mm}, </span><span class="sc">\q</span><span class="vs">quad A_s = </span><span class="sc">\f</span><span class="vs">rac{y</span><span class="sc">\,</span><span class="vs">f_{cd}}{f_{yd}} = </span><span class="sc">${</span><span class="fu">nt</span>(e<span class="op">.</span><span class="at">As</span><span class="op">,</span> <span class="dv">2</span>)<span class="sc">}\ \t</span><span class="vs">ext{cm}^2</span><span class="sc">\t</span><span class="vs">ext{/m}`</span><span class="op">,</span></span>
+<span id="cb15-566"><a href="#cb15-566" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;x/d = y/(0,8 d) = &lt;b&gt;</span><span class="sc">${</span><span class="fu">nc</span>(e<span class="op">.</span><span class="at">xd</span><span class="op">,</span> <span class="dv">3</span>)<span class="sc">}</span><span class="vs">&lt;/b&gt; &amp;lt; 0,25: cumple la condición de ductilidad. Falta comprobar la cuantía mínima, la flecha y el cortante.&lt;/p&gt;&lt;p&gt;El mecanismo de rotura es:&lt;/p&gt;`</span><span class="op">,</span></span>
+<span id="cb15-567"><a href="#cb15-567" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;div style="max-width:320px"&gt;</span><span class="sc">${</span><span class="fu">html</span>([<span class="fu">plantaRotura</span>({<span class="dt">a</span><span class="op">:</span> e<span class="op">.</span><span class="at">a</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> e<span class="op">.</span><span class="at">b</span><span class="op">,</span> bordes<span class="op">,</span> <span class="dt">pos</span><span class="op">:</span> e<span class="op">.</span><span class="at">pos</span><span class="op">,</span> <span class="dt">ancho</span><span class="op">:</span> <span class="dv">320</span>})])<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">,</span></span>
+<span id="cb15-568"><a href="#cb15-568" aria-hidden="true" tabindex="-1"></a>    <span class="fu">html</span><span class="vs">`&lt;p&gt;Comprobación: mecanismo óptimo, trabajos virtuales y momento de la sección </span><span class="sc">${</span><span class="fu">ok</span>(e<span class="op">.</span><span class="at">ok</span>)<span class="sc">}</span><span class="vs">&lt;/p&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb15-569"><a href="#cb15-569" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb15-570"><a href="#cb15-570" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="test-de-autoevaluación" class="level2">
+<h2 class="anchored" data-anchor-id="test-de-autoevaluación">Test de autoevaluación</h2>
+<div class="cell hidden">
+<div class="sourceCode cell-code hidden" id="cb16" data-startfrom="578" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 577;"><span id="cb16-578"><a href="#cb16-578" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">crearTest</span>(<span class="dv">6</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display hidden">
+<div id="ojs-cell-12" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb17" data-startfrom="583" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 582;"><span id="cb17-583"><a href="#cb17-583" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">1</span><span class="op">,</span> <span class="st">"El método de las líneas de rotura da una carga…"</span><span class="op">,</span></span>
+<span id="cb17-584"><a href="#cb17-584" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"siempre menor que la de rotura"</span><span class="op">,</span> <span class="st">"siempre exacta"</span><span class="op">,</span> <span class="st">"mayor o igual que la de rotura"</span><span class="op">,</span> <span class="st">"igual que la del cálculo elástico"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb17-585"><a href="#cb17-585" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Es una cota superior: cada mecanismo da una carga mayor o igual que la real."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-13" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb18" data-startfrom="590" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 589;"><span id="cb18-590"><a href="#cb18-590" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"Una región de losa apoyada en un pilar gira alrededor de un eje que…"</span><span class="op">,</span></span>
+<span id="cb18-591"><a href="#cb18-591" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"pasa por el pilar"</span><span class="op">,</span> <span class="st">"es paralelo al borde más próximo"</span><span class="op">,</span> <span class="st">"pasa por el centro de la losa"</span><span class="op">,</span> <span class="st">"coincide con una línea de rotura"</span>]<span class="op">,</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb18-592"><a href="#cb18-592" aria-hidden="true" tabindex="-1"></a>  <span class="st">"El pilar no baja, así que pertenece al eje de giro."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-14" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb19" data-startfrom="597" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 596;"><span id="cb19-597"><a href="#cb19-597" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">3</span><span class="op">,</span> <span class="st">"Una losa cuadrada apoyada de lado a, isótropa, se agota con…"</span><span class="op">,</span></span>
+<span id="cb19-598"><a href="#cb19-598" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"8m/a²"</span><span class="op">,</span> <span class="st">"16m/a²"</span><span class="op">,</span> <span class="st">"24m/a²"</span><span class="op">,</span> <span class="st">"48m/a²"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb19-599"><a href="#cb19-599" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Con las esquinas armadas arriba, 24m/a² es además la solución exacta."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-15" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb20" data-startfrom="604" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 603;"><span id="cb20-604"><a href="#cb20-604" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">4</span><span class="op">,</span> <span class="st">"Al empotrar los cuatro bordes con m′ = m, la fórmula sencilla de la carga…"</span><span class="op">,</span></span>
+<span id="cb20-605"><a href="#cb20-605" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"no cambia"</span><span class="op">,</span> <span class="st">"se duplica"</span><span class="op">,</span> <span class="st">"se multiplica por 4"</span><span class="op">,</span> <span class="st">"aumenta un 50 %"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb20-606"><a href="#cb20-606" aria-hidden="true" tabindex="-1"></a>  <span class="st">"q = 24(m + m′)/a² = 48m/a². La solución exacta es algo menor, 42,85m/a²."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-16" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb21" data-startfrom="611" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 610;"><span id="cb21-611"><a href="#cb21-611" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">5</span><span class="op">,</span> <span class="st">"La carga puntual que forma un abanico en el interior de una losa depende…"</span><span class="op">,</span></span>
+<span id="cb21-612"><a href="#cb21-612" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"del tamaño de la losa"</span><span class="op">,</span> <span class="st">"del radio del abanico"</span><span class="op">,</span> <span class="st">"solo de m y m′"</span><span class="op">,</span> <span class="st">"de la forma del contorno"</span>]<span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb21-613"><a href="#cb21-613" aria-hidden="true" tabindex="-1"></a>  <span class="st">"P = 2π(m + m′)."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-17" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb22" data-startfrom="618" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 617;"><span id="cb22-618"><a href="#cb22-618" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">pregunta</span>(<span class="dv">6</span><span class="op">,</span> <span class="st">"Si en una losa apoyada no se arma la cara superior de las esquinas…"</span><span class="op">,</span></span>
+<span id="cb22-619"><a href="#cb22-619" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"no pasa nada"</span><span class="op">,</span> <span class="st">"la carga de rotura baja alrededor de un 10 %"</span><span class="op">,</span> <span class="st">"la losa se vuelve inestable"</span><span class="op">,</span> <span class="st">"la carga de rotura se reduce a la mitad"</span>]<span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb22-620"><a href="#cb22-620" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Las líneas se bifurcan antes de llegar a la esquina."</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-18" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb23" data-startfrom="625" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 624;"><span id="cb23-625"><a href="#cb23-625" aria-hidden="true" tabindex="-1"></a>test<span class="op">.</span><span class="fu">marcador</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-19" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+<section id="para-saber-más" class="level2">
+<h2 class="anchored" data-anchor-id="para-saber-más">Para saber más</h2>
+<ul>
+<li><em>Yield-line Theory</em> <span class="citation" data-cites="johansen1962">(<a href="#ref-johansen1962" role="doc-biblioref">Johansen 1962</a>)</span> es el texto original de Johansen, en inglés.</li>
+<li><em>Practical Yield Line Design</em> <span class="citation" data-cites="kennedy2004">(<a href="#ref-kennedy2004" role="doc-biblioref">Kennedy y Goodchild 2004</a>)</span> explica el método para proyecto, con losas macizas, losas sobre pilares y ejemplos.</li>
+<li>El artículo de Gilbert y otros <span class="citation" data-cites="gilbert2014">(<a href="#ref-gilbert2014" role="doc-biblioref">Gilbert et&nbsp;al. 2014</a>)</span> es de acceso libre y desarrolla el método automático del apartado 6.9.</li>
+<li><em>Strip Method Design Handbook</em> <span class="citation" data-cites="hillerborg1996">(<a href="#ref-hillerborg1996" role="doc-biblioref">Hillerborg 1996</a>)</span> recoge el método de las franjas.</li>
+</ul>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-en1992" class="csl-entry" role="listitem">
+<em>EN 1992-1-1. Eurocódigo 2: Proyecto de estructuras de hormigón. Parte 1-1: Reglas generales y reglas para edificación</em>. 2004. Comité Europeo de Normalización (CEN).
+</div>
+<div id="ref-fox1974" class="csl-entry" role="listitem">
+Fox, E. N. 1974. <span>«Limit Analysis for Plates: The Exact Solution for a Clamped Square Plate of Isotropic Homogeneous Material Obeying the Square Yield Criterion and Loaded by Uniform Pressure»</span>. <em>Philosophical Transactions of the Royal Society of London A</em> 277: 121-55.
+</div>
+<div id="ref-gilbert2014" class="csl-entry" role="listitem">
+Gilbert, Matthew, Linwei He, Colin C. Smith, y Canh V. Le. 2014. <span>«Automatic Yield-line Analysis of Slabs Using Discontinuity Layout Optimization»</span>. <em>Proceedings of the Royal Society A</em> 470 (2168): 20140071. <a href="https://doi.org/10.1098/rspa.2014.0071">https://doi.org/10.1098/rspa.2014.0071</a>.
+</div>
+<div id="ref-hillerborg1996" class="csl-entry" role="listitem">
+Hillerborg, Arne. 1996. <em>Strip Method Design Handbook</em>. London: E &amp; FN Spon.
+</div>
+<div id="ref-johansen1962" class="csl-entry" role="listitem">
+Johansen, Knud Winstrup. 1962. <em>Yield-line Theory</em>. London: Cement; Concrete Association.
+</div>
+<div id="ref-kennedy2004" class="csl-entry" role="listitem">
+Kennedy, Gerard, y Charles H. Goodchild. 2004. <em>Practical Yield Line Design</em>. The Concrete Centre.
+</div>
+</div></section></div></main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cGxlZ2FibGUsIGNyZWFyVGVzdCwgYm90b25Db250YWRvcn0gZnJvbSBcIi4vb2pzL2NvbXVuLmpzXCJcbmltcG9ydCB7bmMsIG50LCBva30gZnJvbSBcIi4vb2pzL2Zvcm1hdG8uanNcIlxuaW1wb3J0IHtDT0xPUn0gZnJvbSBcIi4vb2pzL2RpYnVqby5qc1wiXG5pbXBvcnQge3N1cGVyZmljaWUzRH0gZnJvbSBcIi4vb2pzL2RpYnVqby1wbGFjYXMuanNcIlxuaW1wb3J0IHtmaWd1cmFNZWNhbmlzbW8sIGZpZ3VyYVJlZ2xhcywgZmlndXJhQXV0b21hdGljYSwgcGxhbnRhUm90dXJhLCBwbGFudGFQb2xpZ29ub30gZnJvbSBcIi4vb2pzL2RpYnVqby1saW5lYXMuanNcIlxuaW1wb3J0IHttZWNhbmlzbW9zLCBwZXNpbW8sIHRyYWJham9zLCBjb3RhSW5mZXJpb3IsIGNhcmdhUG9saWdvbm8sIHB1bnR1YWxQaXJhbWlkZSwgcHVudHVhbEFiYW5pY299IGZyb20gXCIuL29qcy9saW5lYXMtcm90dXJhLmpzXCJcbmltcG9ydCB7ZWplcmNpY2lvUm90dXJhfSBmcm9tIFwiLi9vanMvZWplcmNpY2lvcy1wbGFjYXMuanNcIlxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbChbZmlndXJhTWVjYW5pc21vKCldKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiaHRtbChbZmlndXJhUmVnbGFzKCldKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHJlYyA9IHtcbiAgY29uc3QgVCA9IG5ldyBNYXAoW1tcIkFwb3lhZG9cIiwgXCJhcG95YWRvXCJdLCBbXCJFbXBvdHJhZG9cIiwgXCJlbXBvdHJhZG9cIl1dKTtcbiAgcmV0dXJuIElucHV0cy5mb3JtKHtcbiAgICBhOiBJbnB1dHMucmFuZ2UoWzIsIDEwXSwge3N0ZXA6IDAuMjUsIHZhbHVlOiA2LCBsYWJlbDogXCJhIChtKVwifSksIGI6IElucHV0cy5yYW5nZShbMiwgMTBdLCB7c3RlcDogMC4yNSwgdmFsdWU6IDQsIGxhYmVsOiBcImIgKG0pXCJ9KSxcbiAgICB4MDogSW5wdXRzLnNlbGVjdChULCB7bGFiZWw6IFwieCA9IDBcIiwgdmFsdWU6IFwiZW1wb3RyYWRvXCJ9KSwgeGE6IElucHV0cy5zZWxlY3QoVCwge2xhYmVsOiBcInggPSBhXCJ9KSwgeTA6IElucHV0cy5zZWxlY3QoVCwge2xhYmVsOiBcInkgPSAwXCJ9KSxcbiAgICB5YjogSW5wdXRzLnNlbGVjdChuZXcgTWFwKFsuLi5ULCBbXCJMaWJyZVwiLCBcImxpYnJlXCJdXSksIHtsYWJlbDogXCJ5ID0gYlwifSksXG4gICAgbTogSW5wdXRzLnJhbmdlKFs1LCAxMDBdLCB7c3RlcDogMSwgdmFsdWU6IDIwLCBsYWJlbDogdGV4YG1feGB9KSwgbXU6IElucHV0cy5yYW5nZShbMC4yLCAyXSwge3N0ZXA6IDAuMDUsIHZhbHVlOiAxLCBsYWJlbDogdGV4YG1feS9tX3hgfSksIGk6IElucHV0cy5yYW5nZShbMC41LCAyXSwge3N0ZXA6IDAuMDUsIHZhbHVlOiAxLCBsYWJlbDogdGV4YG0nL21gfSksXG4gICAgb3B0OiBJbnB1dHMudG9nZ2xlKHtsYWJlbDogXCLDk3B0aW1vXCIsIHZhbHVlOiB0cnVlfSksIHM6IElucHV0cy5yYW5nZShbMC4xLCAxXSwge3N0ZXA6IDAuMDEsIHZhbHVlOiAwLjYsIGxhYmVsOiBcIlBvc2ljacOzblwifSlcbiAgfSk7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHthLCBiLCBtLCBtdSwgaSwgb3B0fSA9IHJlYywgYm9yZGVzID0ge3gwOiByZWMueDAsIHhhOiByZWMueGEsIHkwOiByZWMueTAsIHliOiByZWMueWJ9LCBteSA9IG11ICogbSwgZSA9ICh0LCB2KSA9PiAodCA9PT0gXCJlbXBvdHJhZG9cIiA/IGkgKiB2IDogMCksIGxpYnJlID0gcmVjLnliID09PSBcImxpYnJlXCI7XG4gIGNvbnN0IFAgPSB7YSwgYiwgbXg6IG0sIG15LCBuZWc6IHt4MDogZShyZWMueDAsIG0pLCB4YTogZShyZWMueGEsIG0pLCB5MDogZShyZWMueTAsIG15KSwgeWI6IGUocmVjLnliLCBteSl9LCBsaWJyZX0sIEwgPSBtZWNhbmlzbW9zKFApLCBrID0gcGVzaW1vKEwpLCBvdHJvID0gTC5maW5kKCh2KSA9PiB2ICE9PSBrKTtcbiAgY29uc3QgcyA9IG9wdCA/IGsucyA6IHJlYy5zICogay50b3BlLCBnID0gay5nZW9tKHMpLCBxID0gay5xKHMpLCB0ID0gdHJhYmFqb3MoUCwgZywgMTIwKSwgVyA9IE1hdGgubWF4KDI4MCwgTWF0aC5taW4oMzMwLCB3aWR0aCAtIDYwKSk7XG4gIGNvbnN0IHcgPSBkMy5yYW5nZSgyNSkubWFwKChyKSA9PiBkMy5yYW5nZSgzMykubWFwKChjKSA9PiBNYXRoLm1heCgwLCBnLncoKGEgKiBjKSAvIDMyLCAoYiAqIHIpIC8gMjQpKSkpLCBjcyA9IGQzLnJhbmdlKDAuMDgsIDEuMDAwMSwgMC4wMSkubWFwKCh1KSA9PiAoe3UsIHE6IGsucSh1ICogay50b3BlKX0pKSwgdG9wZSA9IDIgKiBrLnFzO1xuICBjb25zdCBmaWcgPSBQbG90LnBsb3Qoe3dpZHRoOiBXLCBoZWlnaHQ6IDIzMCwgbWFyZ2luTGVmdDogNDgsIHg6IHtsYWJlbDogXCJwb3NpY2nDs25cIiwgdGlja3M6IDUsIHRpY2tGb3JtYXQ6IChkKSA9PiBuYyhkLCAxKX0sIHk6IHtsYWJlbDogXCJxIChrTi9twrIpXCIsIGdyaWQ6IHRydWUsIHRpY2tzOiA2LCBkb21haW46IFswLjkgKiBrLnFzLCB0b3BlXSwgY2xhbXA6IHRydWUsIHRpY2tGb3JtYXQ6IChkKSA9PiBuYyhkLCAxKX0sIG1hcmtzOiBbUGxvdC5ydWxlWShbay5xc10sIHtzdHJva2U6IENPTE9SLnN1YXZlLCBzdHJva2VEYXNoYXJyYXk6IFwiNCAzXCJ9KSwgUGxvdC5saW5lKGNzLmZpbHRlcigoZCkgPT4gZC5xIDw9IHRvcGUpLCB7eDogXCJ1XCIsIHk6IFwicVwiLCBzdHJva2U6IENPTE9SLmNvbXAsIHN0cm9rZVdpZHRoOiAyLjJ9KSwgUGxvdC5kb3QoW3t1OiBzIC8gay50b3BlLCBxOiBNYXRoLm1pbihxLCB0b3BlKX1dLCB7eDogXCJ1XCIsIHk6IFwicVwiLCBmaWxsOiBDT0xPUi50cmFjLCByOiA1fSldfSk7XG4gIHJldHVybiBodG1sYDxkaXY+PGRpdiBzdHlsZT1cImRpc3BsYXk6ZmxleDtmbGV4LXdyYXA6d3JhcDtnYXA6MXJlbTthbGlnbi1pdGVtczpmbGV4LXN0YXJ0XCI+PGRpdiBzdHlsZT1cImZsZXg6MSAxIDI4MHB4O21heC13aWR0aDozNjBweFwiPiR7aHRtbChbcGxhbnRhUm90dXJhKHthLCBiLCBib3JkZXMsIHBvczogZy5wb3MsIHRpdHVsbzogYHEgPSAke25jKHEsIDEpfSBrTi9twrJgfSldKX08L2Rpdj5cbiAgPGRpdiBzdHlsZT1cImZsZXg6MSAxIDI4MHB4O21heC13aWR0aDozNjBweFwiPiR7aHRtbChbc3VwZXJmaWNpZTNEKHcsIGEsIGIsIHt0aXR1bG86IFwiTWVjYW5pc21vICjOtCA9IDEpXCIsIHVuaWRhZDogXCJcIiwgZGVjOiAwLCByZWFsY2U6IDAuMTh9KV0pfTwvZGl2PjxkaXYgc3R5bGU9XCJiYWNrZ3JvdW5kOiNmZmY7Y29sb3I6IzE2MzI0Zjtib3JkZXItcmFkaXVzOjhweDtwYWRkaW5nOi40cmVtXCI+JHtmaWd9PC9kaXY+PC9kaXY+XG4gIDx0YWJsZSBjbGFzcz1cInRhYmxhLXJlc1wiPjx0cj48dGg+PC90aD48dGg+dmFsb3I8L3RoPjwvdHI+XG4gIDx0cj48dGQ+VHJhYmFqbyBkZSBsYXMgbMOtbmVhcyBkZSByb3R1cmEsIFc8c3ViPmludDwvc3ViPiAoa07Ct20pPC90ZD48dGQgY2xhc3M9XCJudW1cIj4ke25jKHQuaW50LCAyKX08L3RkPjwvdHI+PHRyPjx0ZD5Wb2x1bWVuIGJhcnJpZG8sIFc8c3ViPmV4dDwvc3ViPi9xIChtwrMpPC90ZD48dGQgY2xhc3M9XCJudW1cIj4ke25jKHQuZXh0LCAzKX08L3RkPjwvdHI+XG4gIDx0cj48dGQ+Q2FyZ2EgZGUgZXN0ZSBtZWNhbmlzbW8gKGtOL23Csik8L3RkPjx0ZCBjbGFzcz1cIm51bVwiPjxiPiR7bmMocSwgMil9PC9iPjwvdGQ+PC90cj48dHI+PHRkPk3DrW5pbW8gZGUgZXN0YSBmYW1pbGlhIChrTi9twrIpPC90ZD48dGQgY2xhc3M9XCJudW1cIj4ke25jKGsucXMsIDIpfTwvdGQ+PC90cj48dHI+PHRkPk3DrW5pbW8gZGUgbGEgb3RyYTogJHtvdHJvLm5vbWJyZX0gKGtOL23Csik8L3RkPjx0ZCBjbGFzcz1cIm51bVwiPiR7bmMob3Ryby5xcywgMil9PC90ZD48L3RyPjwvdGFibGU+XG4gIDxwPk1lY2FuaXNtbzogPGI+JHtrLm5vbWJyZX08L2I+LiAke29wdCA/IFwiXCIgOiBodG1sYENvbiBlc3RhIHBvc2ljacOzbiBsYSBjYXJnYSBzZSBzb2JyZXN0aW1hIHVuIDxiPiR7bmMoMTAwICogKHEgLyBrLnFzIC0gMSksIDEpfSAlPC9iPi5gfSBDb21wcm9iYWNpw7NuIHBvciB0cmFiYWpvcyB2aXJ0dWFsZXMgJHtvayhNYXRoLmFicyh0LnEgLyBxIC0gMSkgPCA1ZS0zKX08L3A+XG4gIDxwIGNsYXNzPVwibm90YS1mdWVudGVcIj5Nb21lbnRvcyBwbMOhc3RpY29zIGVuIGtOwrdtL20uIERlc21hcmNhIMKrw5NwdGltb8K7IHBhcmEgbW92ZXIgbGFzIGzDrW5lYXMgY29uIMKrUG9zaWNpw7NuwrsuIG3igLIvbSBlcyBsYSByZWxhY2nDs24gZW4gbG9zIGJvcmRlcyBlbXBvdHJhZG9zLiBObyBpbmNsdXllIGVsIGVmZWN0byBkZSBlc3F1aW5hIChhcGFydGFkbyA2LjcpLjwvcD48L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHBvbCA9IElucHV0cy5mb3JtKHtcbiAgYzogSW5wdXRzLnNlbGVjdChuZXcgTWFwKFtbXCJVbmlmb3JtZVwiLCBcInFcIl0sIFtcIlB1bnR1YWwgZW4gZWwgY2VudHJvXCIsIFwiUFwiXV0pLCB7bGFiZWw6IFwiQ2FyZ2FcIiwgdmFsdWU6IFwiUFwifSksXG4gIG46IElucHV0cy5yYW5nZShbMywgMTNdLCB7c3RlcDogMSwgdmFsdWU6IDQsIGxhYmVsOiBcIkxhZG9zXCJ9KSxcbiAgZTogSW5wdXRzLnNlbGVjdChuZXcgTWFwKFtbXCJBcG95YWRvXCIsIDBdLCBbXCJFbXBvdHJhZG8sIG3igLIgPSBtXCIsIDFdXSksIHtsYWJlbDogXCJDb250b3Jub1wifSksXG4gIHM6IElucHV0cy5yYW5nZShbMCwgMV0sIHtzdGVwOiAwLjA1LCB2YWx1ZTogMCwgbGFiZWw6IFwibeKAsi9tXCJ9KSxcbiAgcjogSW5wdXRzLnJhbmdlKFsxLCA2XSwge3N0ZXA6IDAuMSwgdmFsdWU6IDIuNSwgbGFiZWw6IFwiciAobSlcIn0pLFxuICBtOiBJbnB1dHMucmFuZ2UoWzUsIDEwMF0sIHtzdGVwOiAxLCB2YWx1ZTogMjAsIGxhYmVsOiB0ZXhgbWB9KVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgbiA9IHBvbC5uID4gMTIgPyBJbmZpbml0eSA6IHBvbC5uLCBQID0gcG9sLmMgPT09IFwiUFwiLCBlbXAgPSBwb2wuZSA9PT0gMSwgbSA9IHBvbC5tLCBwaXIgPSBwdW50dWFsUGlyYW1pZGUobiwgbSwgcG9sLmUpLCBhYmEgPSBwdW50dWFsQWJhbmljbyhtLCBwb2wucyAqIG0pLCBxID0gY2FyZ2FQb2xpZ29ubyhwb2wuciwgbSwgcG9sLmUpLCBtb2RvID0gUCAmJiBhYmEgPCBwaXIgLSAxZS05ID8gXCJhYmFuaWNvXCIgOiBcInBpcmFtaWRlXCI7XG4gIGNvbnN0IG5vbWJyZSA9IG4gPT09IEluZmluaXR5ID8gXCJjaXJjdWxhclwiIDogYGRlICR7bn0gbGFkb3NgO1xuICByZXR1cm4gaHRtbGA8ZGl2IHN0eWxlPVwiZGlzcGxheTpmbGV4O2ZsZXgtd3JhcDp3cmFwO2dhcDoxLjJyZW07YWxpZ24taXRlbXM6ZmxleC1zdGFydFwiPjxkaXYgc3R5bGU9XCJmbGV4OjEgMSAyNjBweDttYXgtd2lkdGg6MzMwcHhcIj4ke2h0bWwoW3BsYW50YVBvbGlnb25vKHtuOiBuID09PSBJbmZpbml0eSA/IDAgOiBuLCBlbXBvdHJhZG86IGVtcCwgbW9kbywgcHVudHVhbDogUH0pXSl9PC9kaXY+XG4gIDxkaXYgc3R5bGU9XCJmbGV4OjEgMSAyNDBweFwiPiR7UCA/IGh0bWxgPHRhYmxlIGNsYXNzPVwidGFibGEtcmVzXCI+PHRyPjx0aD5NZWNhbmlzbW88L3RoPjx0aD5QIChrTik8L3RoPjx0aD5QL208L3RoPjwvdHI+PHRyPjx0ZD5QaXLDoW1pZGU8L3RkPjx0ZCBjbGFzcz1cIm51bVwiPiR7bmMocGlyLCAxKX08L3RkPjx0ZCBjbGFzcz1cIm51bVwiPiR7bmMocGlyIC8gbSwgMil9PC90ZD48L3RyPjx0cj48dGQ+QWJhbmljbzwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+JHtuYyhhYmEsIDEpfTwvdGQ+PHRkIGNsYXNzPVwibnVtXCI+JHtuYyhhYmEgLyBtLCAyKX08L3RkPjwvdHI+PC90YWJsZT5cbiAgPHA+JHtNYXRoLmFicyhwaXIgLSBhYmEpIDwgMWUtOSA/IGh0bWxgTG9zIGRvcyBtZWNhbmlzbW9zIGRhbiBsYSBtaXNtYSBjYXJnYTogPGI+JHtuYyhwaXIsIDEpfSBrTjwvYj4uYCA6IGh0bWxgTWFuZGEgJHttb2RvID09PSBcImFiYW5pY29cIiA/IFwiZWwgPGI+YWJhbmljbzwvYj5cIiA6IFwibGEgPGI+cGlyw6FtaWRlPC9iPlwifTogPGI+JHtuYyhNYXRoLm1pbihwaXIsIGFiYSksIDEpfSBrTjwvYj4uYH08L3A+PHAgY2xhc3M9XCJub3RhLWZ1ZW50ZVwiPkVsIHJhZGlvIGRlIGxhIGxvc2Egbm8gaW5mbHV5ZS4gSGF5IHF1ZSBjb21wcm9iYXIgYXBhcnRlIGVsIHB1bnpvbmFtaWVudG8sIHF1ZSBjb24gY2FyZ2FzIGNvbmNlbnRyYWRhcyBzdWVsZSBzZXIgZGV0ZXJtaW5hbnRlLjwvcD5gXG4gIDogaHRtbGA8cD5Mb3NhICR7bm9tYnJlfSAke2VtcCA/IFwiZW1wb3RyYWRhXCIgOiBcImFwb3lhZGFcIn0sIGNpcmN1bnNjcml0YSBhIHVuIGPDrXJjdWxvIGRlICR7bmMocG9sLnIsIDEpfSBtIGRlIHJhZGlvOjwvcD48cD5xID0gNihtICsgbeKAsikvcsKyID0gPGI+JHtuYyhxLCAyKX0ga04vbcKyPC9iPjwvcD48cCBjbGFzcz1cIm5vdGEtZnVlbnRlXCI+Q2FtYmlhIGVsIG7Dum1lcm8gZGUgbGFkb3M6IGxhIGNhcmdhIG5vIHZhcsOtYS4gwqtt4oCyL23CuyBlcyBsYSBhcm1hZHVyYSBzdXBlcmlvciBlbiBlbCBpbnRlcmlvciBkZSBsYSBsb3NhIHkgc29sbyBpbnRlcnZpZW5lIGNvbiBjYXJnYSBwdW50dWFsLjwvcD5gfTxwIGNsYXNzPVwibm90YS1mdWVudGVcIj5tLCBlbiBrTsK3bS9tLiBDb24gMTMgZW4gwqtMYWRvc8K7IGxhIGxvc2EgZXMgY2lyY3VsYXIuPC9wPjwvZGl2PjwvZGl2PmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sKFtmaWd1cmFBdXRvbWF0aWNhKFtcIjI0LDBcIiwgXCIyMSw3XCIsIFwiNDMsNFwiXSldKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBycyA9IGQzLnJhbmdlKDEsIDQuMDAxLCAwLjA1KSwgVyA9IE1hdGgubWF4KDI5MCwgTWF0aC5taW4oNjQwLCB3aWR0aCAtIDYwKSksIEYgPSB7XCJMw61uZWFzIGRlIHJvdHVyYSAoc3VwZXJpb3IpXCI6IChyKSA9PiBwZXNpbW8obWVjYW5pc21vcyh7YTogMSwgYjogciwgbXg6IDEsIG15OiAxfSkpLnFzLCBcIkNvbiB0b3Jzb3JlcyAoaW5mZXJpb3IpXCI6IChyKSA9PiBjb3RhSW5mZXJpb3IoMSwgciwgMSksIFwiRnJhbmphcyAoaW5mZXJpb3IpXCI6IChyKSA9PiA4ICogKDEgKyAxIC8gciAqKiAyKX07XG4gIGNvbnN0IGQgPSBPYmplY3QuZW50cmllcyhGKS5mbGF0TWFwKChbcywgZ10pID0+IHJzLm1hcCgocikgPT4gKHtyLCBxOiBnKHIpLCBzfSkpKTtcbiAgcmV0dXJuIGh0bWxgPGRpdiBzdHlsZT1cImJhY2tncm91bmQ6I2ZmZjtjb2xvcjojMTYzMjRmO2JvcmRlci1yYWRpdXM6OHB4O3BhZGRpbmc6LjRyZW07b3ZlcmZsb3cteDphdXRvXCI+JHtQbG90LnBsb3Qoe3dpZHRoOiBXLCBoZWlnaHQ6IDI4MCwgbWFyZ2luTGVmdDogNDgsIHg6IHtsYWJlbDogXCJiL2FcIiwgdGlja3M6IDYsIHRpY2tGb3JtYXQ6ICh2KSA9PiBuYyh2LCAxKX0sIHk6IHtsYWJlbDogXCJxIGHCsi9tXCIsIGdyaWQ6IHRydWUsIGRvbWFpbjogWzAsIDI1XSwgdGlja3M6IDZ9LCBjb2xvcjoge2xlZ2VuZDogdHJ1ZSwgZG9tYWluOiBPYmplY3Qua2V5cyhGKSwgcmFuZ2U6IFtDT0xPUi50cmFjLCBDT0xPUi5jb21wLCBcIiMwZjhmNmZcIl19LCBtYXJrczogW1Bsb3QucnVsZVkoWzhdLCB7c3Ryb2tlOiBDT0xPUi5zdWF2ZSwgc3Ryb2tlRGFzaGFycmF5OiBcIjQgM1wifSksIFBsb3QubGluZShkLmZpbHRlcigodikgPT4gdi5zLnN0YXJ0c1dpdGgoXCJMw61cIikpLCB7eDogXCJyXCIsIHk6IFwicVwiLCBzdHJva2U6IFwic1wiLCBzdHJva2VXaWR0aDogNSwgc3Ryb2tlT3BhY2l0eTogMC41NX0pLCBQbG90LmxpbmUoZC5maWx0ZXIoKHYpID0+ICF2LnMuc3RhcnRzV2l0aChcIkzDrVwiKSksIHt4OiBcInJcIiwgeTogXCJxXCIsIHN0cm9rZTogXCJzXCIsIHN0cm9rZVdpZHRoOiAyfSksIFBsb3QudGV4dChbe3I6IDMuNiwgcTogN31dLCB7eDogXCJyXCIsIHk6IFwicVwiLCB0ZXh0OiBbXCJ2aWdhOiA4XCJdLCBmaWxsOiBDT0xPUi5saW5lYX0pXX0pfTwvZGl2PmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTEwIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHNlbWlsbGEgPSBib3RvbkNvbnRhZG9yKFwi8J+OsiBHZW5lcmFyIG51ZXZvcyBkYXRvc1wiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgc2VtaWxsYTtcbiAgY29uc3QgZSA9IGVqZXJjaWNpb1JvdHVyYSgpLCBUID0gKHYpID0+ICh2ID8gXCJlbXBvdHJhZG9cIiA6IFwiYXBveWFkb1wiKSwgYm9yZGVzID0ge3gwOiBUKGUuaS54MCksIHhhOiBUKGUuaS54YSksIHkwOiBUKGUuaS55MCksIHliOiBUKGUuaS55Yil9LCBjb250ID0gT2JqZWN0LnZhbHVlcyhlLmkpLnJlZHVjZSgocywgdikgPT4gcyArIHYsIDApLCByID0gKHUsIHYpID0+IGBcXFxcc3FydHskezEgKyB1fX0gKyBcXFxcc3FydHskezEgKyB2fX1gO1xuICByZXR1cm4gaHRtbGA8ZGl2IGNsYXNzPVwiZWplcmNpY2lvXCI+XG4gIDxwPkxhIGxvc2EgZGUgbGEgZmlndXJhIG1pZGUgJHtuYyhlLmEsIDIpfSBtIGVuIHggeSAke25jKGUuYiwgMil9IG0gZW4geSwgY29uICR7ZS5oY219IGNtIGRlIGNhbnRvLiAke2NvbnQgPyBgRXMgY29udGludWEgZW4gJHtjb250ID09PSAxID8gXCJ1biBib3JkZSAocmF5YWRvIGNydXphZG8pXCIgOiBgJHtjb250fSBib3JkZXMgKHJheWFkbyBjcnV6YWRvKWB9IHkgYXBveWFkYSBlbiBsb3MgZGVtw6FzLmAgOiBcIkVzdMOhIGFwb3lhZGEgZW4gbG9zIGN1YXRybyBib3JkZXMuXCJ9IExhIGNhcmdhIGRlIGPDoWxjdWxvIGVzIGRlICR7ZS5xfSBrTi9twrIuIExhIGFybWFkdXJhIGVzIGlndWFsIGVuIGxhcyBkb3MgZGlyZWNjaW9uZXMke2NvbnQgPyBcIiwgeSBlbiBsb3MgYm9yZGVzIGNvbnRpbnVvcyBt4oCyID0gbVwiIDogXCJcIn0uIE1hdGVyaWFsZXM6IGY8c3ViPnlkPC9zdWI+ID0gNDM1IE1QYSB5IGY8c3ViPmNkPC9zdWI+ID0gMTYsNyBNUGE7IGNhbnRvIMO6dGlsLCAke25jKDEwMCAqIGUuZCwgMCl9IGNtLiBDYWxjdWxhOjwvcD5cbiAgPGRpdiBzdHlsZT1cIm1heC13aWR0aDozMjBweFwiPiR7aHRtbChbcGxhbnRhUm90dXJhKHthOiBlLmEsIGI6IGUuYiwgYm9yZGVzLCBwb3M6IFtdLCBhbmNobzogMzIwfSldKX08L2Rpdj5cbiAgPG9sIHR5cGU9XCJhXCI+PGxpPmxvcyBsYWRvcyByZWR1Y2lkb3M7PC9saT48bGk+ZWwgbW9tZW50byBwbMOhc3RpY28gbmVjZXNhcmlvLCBjb24gdW4gMTAgJSBtw6FzIHBvciBlbCBlZmVjdG8gZGUgZXNxdWluYTs8L2xpPjxsaT5sYSBhcm1hZHVyYSB5IGxhIGNvbmRpY2nDs24gZGUgZHVjdGlsaWRhZC48L2xpPjwvb2w+XG4gICR7cGxlZ2FibGUoXCJWZXIgcmVzb2x1Y2nDs24gcGFzbyBhIHBhc29cIixcbiAgICBodG1sYDxwPjxiPmEpPC9iPiBDb24gKFA2LjcpLCBpID0gMSBlbiBsb3MgYm9yZGVzIGNvbnRpbnVvcyBlIGkgPSAwIGVuIGxvcyBhcG95YWRvczo8L3A+YCxcbiAgICB0ZXguYmxvY2tgXFxiZWdpbnthbGlnbmVkfVxcdGV4dHtFbiB9IHg6XFxxdWFkICYgXFxmcmFjezJcXGNkb3QgJHtudChlLmEsIDIpfX17JHtyKGUuaS54MCwgZS5pLnhhKX19ID0gJHtudChlLmFyLCAzKX1cXCBcXHRleHR7bX1cXFxcWzhwdF0gXFx0ZXh0e0VuIH0geTpcXHF1YWQgJiBcXGZyYWN7MlxcY2RvdCAke250KGUuYiwgMil9fXske3IoZS5pLnkwLCBlLmkueWIpfX0gPSAke250KGUuYnIsIDMpfVxcIFxcdGV4dHttfVxcZW5ke2FsaWduZWR9YCxcbiAgICBodG1sYDxwPjxiPmIpPC9iPiBFbCBtZW5vciBlcyBhPHN1Yj5yPC9zdWI+ID0gJHtuYyhlLkwxLCAzKX0gbSwgeSBhPHN1Yj5yPC9zdWI+L2I8c3ViPnI8L3N1Yj4gPSAke25jKGUudCwgMyl9LiBDb24gKFA2LjgpOjwvcD5gLFxuICAgIHRleC5ibG9ja2BtID0gXFxmcmFjeyR7ZS5xfVxcY2RvdCAke250KGUuTDEsIDMpfV4yfXsyNH1cXGxlZnQoXFxzcXJ0ezMgKyAke250KGUudCwgMyl9XjJ9IC0gJHtudChlLnQsIDMpfVxccmlnaHQpXjIgPSAke250KGUubSwgMil9XFwgXFx0ZXh0e2tOfVxcY2RvdFxcdGV4dHttL219YCxcbiAgICB0ZXguYmxvY2tgbV9kID0gMXssfTFcXCxtID0gJHtudChlLm1kLCAyKX1cXCBcXHRleHR7a059XFxjZG90XFx0ZXh0e20vbX1gLFxuICAgIGh0bWxgPHA+PGI+Yyk8L2I+IENvbiAoUDYuMSksIGRlc3BlamFuZG8gbGEgcHJvZnVuZGlkYWQgZGVsIGJsb3F1ZSBjb21wcmltaWRvOjwvcD5gLFxuICAgIHRleC5ibG9ja2B5ID0gZFxcbGVmdCgxIC0gXFxzcXJ0ezEgLSBcXGZyYWN7MiBtX2R9e2Zfe2NkfVxcLGReMn19XFxyaWdodCkgPSAke250KDEwMDAgKiBlLnhkICogMC44ICogZS5kLCAxKX1cXCBcXHRleHR7bW19LCBcXHFxdWFkIEFfcyA9IFxcZnJhY3t5XFwsZl97Y2R9fXtmX3t5ZH19ID0gJHtudChlLkFzLCAyKX1cXCBcXHRleHR7Y219XjJcXHRleHR7L219YCxcbiAgICBodG1sYDxwPngvZCA9IHkvKDAsOCBkKSA9IDxiPiR7bmMoZS54ZCwgMyl9PC9iPiAmbHQ7IDAsMjU6IGN1bXBsZSBsYSBjb25kaWNpw7NuIGRlIGR1Y3RpbGlkYWQuIEZhbHRhIGNvbXByb2JhciBsYSBjdWFudMOtYSBtw61uaW1hLCBsYSBmbGVjaGEgeSBlbCBjb3J0YW50ZS48L3A+PHA+RWwgbWVjYW5pc21vIGRlIHJvdHVyYSBlczo8L3A+YCxcbiAgICBodG1sYDxkaXYgc3R5bGU9XCJtYXgtd2lkdGg6MzIwcHhcIj4ke2h0bWwoW3BsYW50YVJvdHVyYSh7YTogZS5hLCBiOiBlLmIsIGJvcmRlcywgcG9zOiBlLnBvcywgYW5jaG86IDMyMH0pXSl9PC9kaXY+YCxcbiAgICBodG1sYDxwPkNvbXByb2JhY2nDs246IG1lY2FuaXNtbyDDs3B0aW1vLCB0cmFiYWpvcyB2aXJ0dWFsZXMgeSBtb21lbnRvIGRlIGxhIHNlY2Npw7NuICR7b2soZS5vayl9PC9wPmApfVxuICA8L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QgPSBjcmVhclRlc3QoNilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDEsIFwiRWwgbcOpdG9kbyBkZSBsYXMgbMOtbmVhcyBkZSByb3R1cmEgZGEgdW5hIGNhcmdh4oCmXCIsXG4gIFtcInNpZW1wcmUgbWVub3IgcXVlIGxhIGRlIHJvdHVyYVwiLCBcInNpZW1wcmUgZXhhY3RhXCIsIFwibWF5b3IgbyBpZ3VhbCBxdWUgbGEgZGUgcm90dXJhXCIsIFwiaWd1YWwgcXVlIGxhIGRlbCBjw6FsY3VsbyBlbMOhc3RpY29cIl0sIDIsXG4gIFwiRXMgdW5hIGNvdGEgc3VwZXJpb3I6IGNhZGEgbWVjYW5pc21vIGRhIHVuYSBjYXJnYSBtYXlvciBvIGlndWFsIHF1ZSBsYSByZWFsLlwiKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRlc3QucHJlZ3VudGEoMiwgXCJVbmEgcmVnacOzbiBkZSBsb3NhIGFwb3lhZGEgZW4gdW4gcGlsYXIgZ2lyYSBhbHJlZGVkb3IgZGUgdW4gZWplIHF1ZeKAplwiLFxuICBbXCJwYXNhIHBvciBlbCBwaWxhclwiLCBcImVzIHBhcmFsZWxvIGFsIGJvcmRlIG3DoXMgcHLDs3hpbW9cIiwgXCJwYXNhIHBvciBlbCBjZW50cm8gZGUgbGEgbG9zYVwiLCBcImNvaW5jaWRlIGNvbiB1bmEgbMOtbmVhIGRlIHJvdHVyYVwiXSwgMCxcbiAgXCJFbCBwaWxhciBubyBiYWphLCBhc8OtIHF1ZSBwZXJ0ZW5lY2UgYWwgZWplIGRlIGdpcm8uXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE1IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSgzLCBcIlVuYSBsb3NhIGN1YWRyYWRhIGFwb3lhZGEgZGUgbGFkbyBhLCBpc8OzdHJvcGEsIHNlIGFnb3RhIGNvbuKAplwiLFxuICBbXCI4bS9hwrJcIiwgXCIxNm0vYcKyXCIsIFwiMjRtL2HCslwiLCBcIjQ4bS9hwrJcIl0sIDIsXG4gIFwiQ29uIGxhcyBlc3F1aW5hcyBhcm1hZGFzIGFycmliYSwgMjRtL2HCsiBlcyBhZGVtw6FzIGxhIHNvbHVjacOzbiBleGFjdGEuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE2IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg0LCBcIkFsIGVtcG90cmFyIGxvcyBjdWF0cm8gYm9yZGVzIGNvbiBt4oCyID0gbSwgbGEgZsOzcm11bGEgc2VuY2lsbGEgZGUgbGEgY2FyZ2HigKZcIixcbiAgW1wibm8gY2FtYmlhXCIsIFwic2UgZHVwbGljYVwiLCBcInNlIG11bHRpcGxpY2EgcG9yIDRcIiwgXCJhdW1lbnRhIHVuIDUwICVcIl0sIDEsXG4gIFwicSA9IDI0KG0gKyBt4oCyKS9hwrIgPSA0OG0vYcKyLiBMYSBzb2x1Y2nDs24gZXhhY3RhIGVzIGFsZ28gbWVub3IsIDQyLDg1bS9hwrIuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE3IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5wcmVndW50YSg1LCBcIkxhIGNhcmdhIHB1bnR1YWwgcXVlIGZvcm1hIHVuIGFiYW5pY28gZW4gZWwgaW50ZXJpb3IgZGUgdW5hIGxvc2EgZGVwZW5kZeKAplwiLFxuICBbXCJkZWwgdGFtYcOxbyBkZSBsYSBsb3NhXCIsIFwiZGVsIHJhZGlvIGRlbCBhYmFuaWNvXCIsIFwic29sbyBkZSBtIHkgbeKAslwiLCBcImRlIGxhIGZvcm1hIGRlbCBjb250b3Jub1wiXSwgMixcbiAgXCJQID0gMs+AKG0gKyBt4oCyKS5cIilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXN0LnByZWd1bnRhKDYsIFwiU2kgZW4gdW5hIGxvc2EgYXBveWFkYSBubyBzZSBhcm1hIGxhIGNhcmEgc3VwZXJpb3IgZGUgbGFzIGVzcXVpbmFz4oCmXCIsXG4gIFtcIm5vIHBhc2EgbmFkYVwiLCBcImxhIGNhcmdhIGRlIHJvdHVyYSBiYWphIGFscmVkZWRvciBkZSB1biAxMCAlXCIsIFwibGEgbG9zYSBzZSB2dWVsdmUgaW5lc3RhYmxlXCIsIFwibGEgY2FyZ2EgZGUgcm90dXJhIHNlIHJlZHVjZSBhIGxhIG1pdGFkXCJdLCAxLFxuICBcIkxhcyBsw61uZWFzIHNlIGJpZnVyY2FuIGFudGVzIGRlIGxsZWdhciBhIGxhIGVzcXVpbmEuXCIpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTE5IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidGVzdC5tYXJjYWRvcigpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3JlYycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwb2wnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2VtaWxsYScpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/me1lopig\.github\.io\/ACDECI\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./placas5.html" class="pagination-link" aria-label="Placas · Tema 5. Lecho elástico, placas gruesas y diferencias finitas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Placas · Tema 5. Lecho elástico, placas gruesas y diferencias finitas</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./prontuario.html" class="pagination-link" aria-label="Prontuario">
+        <span class="nav-page-text">Prontuario</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Germán López Pineda · Ampliación de Cálculo de Estructuras y Construcciones Industriales</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

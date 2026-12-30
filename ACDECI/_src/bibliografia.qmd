@@ -32,6 +32,11 @@ El texto de las diapositivas se ha completado con material de libre acceso de un
 - **Westergaard (1926)**: momentos en losas de hormigón sobre el terreno con cargas concentradas.
 - **Terzaghi (1955)**: de qué depende el módulo de balasto.
 - **Reissner (1945)** y **Mindlin (1951)**: teorías de placas con deformación por cortante.
+- **Johansen (1962)**: teoría de las líneas de rotura.
+- **Hillerborg (1996)**: método de las franjas.
+- **Fox (1974)**: carga de rotura exacta de la losa cuadrada empotrada.
+- **Kennedy y Goodchild (2004)**: aplicación práctica de las líneas de rotura y regla del 10 %.
+- **Gilbert y otros (2014)**: análisis automático de las líneas de rotura.
 
 ## Sobre las figuras y las fórmulas
 

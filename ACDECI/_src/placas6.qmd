@@ -1,0 +1,634 @@
+---
+title: "Placas · Tema 6. Líneas de rotura"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales · Bloque II"
+description: "Cálculo plástico de losas de hormigón armado: criterio de Johansen, método de los trabajos virtuales, losas rectangulares, poligonales y con borde libre, efecto de esquina, cotas inferiores y análisis límite automático."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador} from "./ojs/comun.js"
+import {nc, nt, ok} from "./ojs/formato.js"
+import {COLOR} from "./ojs/dibujo.js"
+import {superficie3D} from "./ojs/dibujo-placas.js"
+import {figuraMecanismo, figuraReglas, figuraAutomatica, plantaRotura, plantaPoligono} from "./ojs/dibujo-lineas.js"
+import {mecanismos, pesimo, trabajos, cotaInferior, cargaPoligono, puntualPiramide, puntualAbanico} from "./ojs/lineas-rotura.js"
+import {ejercicioRotura} from "./ojs/ejercicios-placas.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+Cómo se calcula la carga que **agota** una losa de hormigón armado. Es la unión de los dos bloques: las rótulas plásticas de las vigas se convierten en **líneas de rotura**, y el mecanismo de colapso, en un conjunto de trozos rígidos de losa que giran. Verás el método de los trabajos virtuales, por qué da siempre una cota **superior**, cómo acotarla por debajo y cómo se puede automatizar.
+:::
+
+::: {.callout-note appearance="simple"}
+## Tema añadido
+
+Este tema no está en las diapositivas originales. Se ha redactado con la [bibliografía](bibliografia.qmd). La letra $m$ designa ahora un momento **plástico** (una resistencia de la losa), no un momento producido por las cargas.
+:::
+
+## 6.1 De la rótula a la línea de rotura
+
+Cuando se carga una losa poco armada, las fisuras se concentran en unas pocas franjas estrechas. En ellas la armadura alcanza el límite elástico. A partir de ahí la losa gira en esas franjas **a momento constante**, igual que una viga en una rótula plástica, y los esfuerzos se redistribuyen hacia las zonas menos cargadas. Cuando las franjas forman un mecanismo, la losa se hunde.
+
+La teoría es de Ingerslev y, sobre todo, de Johansen [-@johansen1962]. Idealiza esas franjas como **líneas** y supone que:
+
+- La losa es **rígido-plástica**: no se deforma nada fuera de las líneas de rotura.
+- En cada línea actúa todo el momento plástico, constante, por mucho que gire.
+- La rotura es por flexión. El cortante y el **punzonamiento** se comprueban aparte.
+
+Es el mismo planteamiento que el del [Tema 5 del Bloque I](tema5.qmd), y valen los mismos teoremas.
+
+### El momento plástico de una losa
+
+$m$ es el momento último por unidad de ancho de una sección armada con $A_s$ por metro:
+
+$$
+m = A_s f_{yd}\left(d - \frac{y}{2}\right), \qquad y = \frac{A_s f_{yd}}{f_{cd}}
+\tag{P6.1}
+$$
+
+La losa puede girar porque está poco armada. El Eurocódigo 2 [-@en1992] permite el cálculo plástico sin comprobar la capacidad de giro si, con hormigón hasta C50/60, la profundidad de la fibra neutra cumple $x_u/d \le 0{,}25$, el acero es de clase **B o C**, y la relación entre los momentos en apoyos intermedios y en vano está entre 0,5 y 2 (apartado 5.6.2).
+
+Se llama $m$ al momento plástico con tracción en la cara **inferior** (línea **positiva**), y $m'$, al de la cara **superior** (línea **negativa**).
+
+### Criterio de Johansen
+
+Una línea de rotura puede cruzar las barras con cualquier ángulo. Johansen la sustituye por una sucesión de pequeños **escalones** perpendiculares a las barras. Si $\alpha$ es el ángulo entre la normal a la línea y el eje $x$:
+
+::: {.ec-clave}
+$$
+m_n = m_x\cos^2\alpha + m_y\,\text{sen}^2\alpha
+\tag{P6.2}
+$$
+:::
+
+Aquí $m_x$ es el momento plástico que da la armadura **paralela a $x$**. Si la losa está armada igual en las dos direcciones, $m_n = m$ en cualquier línea: la losa es **isótropa**.
+
+::: {.figura .ancha}
+```{ojs}
+//| echo: false
+html([figuraMecanismo()])
+```
+Figura 6.1. Mecanismo de una losa rectangular y criterio de Johansen.
+:::
+
+## 6.2 Cómo se dibuja un mecanismo
+
+Cada trozo de losa entre líneas es un sólido rígido que gira. De ahí salen las reglas de trazado:
+
+1. Las líneas de rotura son **rectas** y terminan en un borde o en otra línea.
+2. Cada región gira alrededor de un **eje**. Si está apoyada en un borde, el eje es ese borde. Si se apoya en un pilar, el eje **pasa por el pilar**.
+3. La línea que separa dos regiones, prolongada, pasa por el **punto donde se cortan sus ejes** de giro. Si los ejes son paralelos, la línea es paralela a ellos.
+4. En un borde **empotrado** hay además una línea negativa.
+
+::: {.figura .ancha}
+```{ojs}
+//| echo: false
+html([figuraReglas()])
+```
+Figura 6.2. Mecanismos típicos. En rojo, líneas positivas; en azul, negativas.
+:::
+
+Las reglas fijan la **forma** del mecanismo, pero no sus dimensiones. En la losa de la figura 6.1, la longitud de la línea central es una incógnita.
+
+## 6.3 Método de los trabajos virtuales
+
+Se da al mecanismo un desplazamiento virtual, con flecha $\delta = 1$ en el punto más bajo. El trabajo de la carga tiene que ser igual al que absorben las líneas de rotura:
+
+::: {.ec-clave}
+$$
+\underbrace{\iint q\,w\,dx\,dy}_{W_{\text{ext}}} = \underbrace{\sum_{\text{líneas}} m_n\,\ell\,\varphi}_{W_{\text{int}}}
+\tag{P6.3}
+$$
+:::
+
+$\ell$ es la longitud de cada línea y $\varphi$, el giro relativo entre las dos regiones. No hace falta calcular esos giros. Es más cómodo sumar **región por región**, proyectando sus líneas sobre los ejes:
+
+::: {.ec-clave}
+$$
+W_{\text{int}} = \sum_{\text{regiones}}\left(m_x\,\ell_y\,\theta_y + m_y\,\ell_x\,\theta_x\right)
+\tag{P6.4}
+$$
+:::
+
+$\ell_x$ y $\ell_y$ son las proyecciones de las líneas que rodean la región, y $\theta_x$ y $\theta_y$, los giros de la región alrededor de cada eje. El trabajo exterior es $q$ por el **volumen** que barre la losa. Conviene recordar dos: el de una pirámide, un tercio de la base por la altura, y el de un prisma triangular, la mitad.
+
+::: {.callout-note collapse="true"}
+## Desarrollo: por qué se puede proyectar
+
+Sea $\mathbf t = (t_x, t_y)$ el vector unitario de la línea. Las dos regiones comparten todos los puntos de la línea, así que la diferencia de sus giros es un vector **paralelo a ella**: $\Delta\boldsymbol\theta = \varphi\,\mathbf t$. Sus componentes son $\Delta\theta_x = \varphi\,t_x$ y $\Delta\theta_y = \varphi\,t_y$.
+
+La normal forma con $x$ un ángulo tal que $\cos^2\alpha = t_y^2$ y $\text{sen}^2\alpha = t_x^2$. Con (P6.2), el trabajo de la línea es:
+
+$$
+m_n\,\ell\,\varphi = \left(m_x t_y^2 + m_y t_x^2\right)\ell\,\varphi = m_x\,(\ell\,t_y)\,\Delta\theta_y + m_y\,(\ell\,t_x)\,\Delta\theta_x
+$$
+
+$\ell\,t_x$ y $\ell\,t_y$ son las proyecciones de la línea sobre los ejes. Como $\Delta\boldsymbol\theta$ es la diferencia entre los giros de las dos regiones, el trabajo se reparte en un sumando para cada una, y agrupando por regiones queda (P6.4).
+:::
+
+### Losa cuadrada apoyada
+
+Con las cuatro líneas en las diagonales, cada región es un triángulo de base $a$ y altura $a/2$, que gira $\theta = 1/(a/2) = 2/a$. La proyección de sus líneas sobre el apoyo es $a$:
+
+$$
+W_{\text{int}} = 4\cdot m\cdot a\cdot\frac{2}{a} = 8m, \qquad W_{\text{ext}} = q\,\frac{a^2}{3}
+$$
+
+::: {.ec-clave}
+$$
+q = \frac{24\,m}{a^2} \quad\text{(apoyada)}, \qquad q = \frac{24\,(m + m')}{a^2} \quad\text{(empotrada)}
+\tag{P6.5}
+$$
+:::
+
+En la empotrada, cada región tiene además una línea negativa de longitud $a$ en su apoyo, con el mismo giro.
+
+## 6.4 Es una cota superior
+
+La carga obtenida con (P6.3) corresponde a **un** mecanismo. Por el teorema de la **cota superior**, cualquier mecanismo da una carga **mayor o igual** que la de colapso. Dos consecuencias:
+
+- Entre todos los mecanismos hay que buscar el que da la carga **mínima**.
+- Un mecanismo mal elegido queda **del lado de la inseguridad**, al contrario que casi todos los errores de cálculo habituales.
+
+El mínimo es **plano**: cerca de él, un error apreciable en la posición de las líneas cambia muy poco la carga. Por eso el método funciona bien a mano. Compruébalo en el interactivo, quitando la posición óptima y moviendo las líneas.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Losa rectangular con cualquier apoyo
+:::
+
+```{ojs}
+//| echo: false
+viewof rec = {
+  const T = new Map([["Apoyado", "apoyado"], ["Empotrado", "empotrado"]]);
+  return Inputs.form({
+    a: Inputs.range([2, 10], {step: 0.25, value: 6, label: "a (m)"}), b: Inputs.range([2, 10], {step: 0.25, value: 4, label: "b (m)"}),
+    x0: Inputs.select(T, {label: "x = 0", value: "empotrado"}), xa: Inputs.select(T, {label: "x = a"}), y0: Inputs.select(T, {label: "y = 0"}),
+    yb: Inputs.select(new Map([...T, ["Libre", "libre"]]), {label: "y = b"}),
+    m: Inputs.range([5, 100], {step: 1, value: 20, label: tex`m_x`}), mu: Inputs.range([0.2, 2], {step: 0.05, value: 1, label: tex`m_y/m_x`}), i: Inputs.range([0.5, 2], {step: 0.05, value: 1, label: tex`m'/m`}),
+    opt: Inputs.toggle({label: "Óptimo", value: true}), s: Inputs.range([0.1, 1], {step: 0.01, value: 0.6, label: "Posición"})
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const {a, b, m, mu, i, opt} = rec, bordes = {x0: rec.x0, xa: rec.xa, y0: rec.y0, yb: rec.yb}, my = mu * m, e = (t, v) => (t === "empotrado" ? i * v : 0), libre = rec.yb === "libre";
+  const P = {a, b, mx: m, my, neg: {x0: e(rec.x0, m), xa: e(rec.xa, m), y0: e(rec.y0, my), yb: e(rec.yb, my)}, libre}, L = mecanismos(P), k = pesimo(L), otro = L.find((v) => v !== k);
+  const s = opt ? k.s : rec.s * k.tope, g = k.geom(s), q = k.q(s), t = trabajos(P, g, 120), W = Math.max(280, Math.min(330, width - 60));
+  const w = d3.range(25).map((r) => d3.range(33).map((c) => Math.max(0, g.w((a * c) / 32, (b * r) / 24)))), cs = d3.range(0.08, 1.0001, 0.01).map((u) => ({u, q: k.q(u * k.tope)})), tope = 2 * k.qs;
+  const fig = Plot.plot({width: W, height: 230, marginLeft: 48, x: {label: "posición", ticks: 5, tickFormat: (d) => nc(d, 1)}, y: {label: "q (kN/m²)", grid: true, ticks: 6, domain: [0.9 * k.qs, tope], clamp: true, tickFormat: (d) => nc(d, 1)}, marks: [Plot.ruleY([k.qs], {stroke: COLOR.suave, strokeDasharray: "4 3"}), Plot.line(cs.filter((d) => d.q <= tope), {x: "u", y: "q", stroke: COLOR.comp, strokeWidth: 2.2}), Plot.dot([{u: s / k.tope, q: Math.min(q, tope)}], {x: "u", y: "q", fill: COLOR.trac, r: 5})]});
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"><div style="flex:1 1 280px;max-width:360px">${html([plantaRotura({a, b, bordes, pos: g.pos, titulo: `q = ${nc(q, 1)} kN/m²`})])}</div>
+  <div style="flex:1 1 280px;max-width:360px">${html([superficie3D(w, a, b, {titulo: "Mecanismo (δ = 1)", unidad: "", dec: 0, realce: 0.18})])}</div><div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem">${fig}</div></div>
+  <table class="tabla-res"><tr><th></th><th>valor</th></tr>
+  <tr><td>Trabajo de las líneas de rotura, W<sub>int</sub> (kN·m)</td><td class="num">${nc(t.int, 2)}</td></tr><tr><td>Volumen barrido, W<sub>ext</sub>/q (m³)</td><td class="num">${nc(t.ext, 3)}</td></tr>
+  <tr><td>Carga de este mecanismo (kN/m²)</td><td class="num"><b>${nc(q, 2)}</b></td></tr><tr><td>Mínimo de esta familia (kN/m²)</td><td class="num">${nc(k.qs, 2)}</td></tr><tr><td>Mínimo de la otra: ${otro.nombre} (kN/m²)</td><td class="num">${nc(otro.qs, 2)}</td></tr></table>
+  <p>Mecanismo: <b>${k.nombre}</b>. ${opt ? "" : html`Con esta posición la carga se sobrestima un <b>${nc(100 * (q / k.qs - 1), 1)} %</b>.`} Comprobación por trabajos virtuales ${ok(Math.abs(t.q / q - 1) < 5e-3)}</p>
+  <p class="nota-fuente">Momentos plásticos en kN·m/m. Desmarca «Óptimo» para mover las líneas con «Posición». m′/m es la relación en los bordes empotrados. No incluye el efecto de esquina (apartado 6.7).</p></div>`;
+}
+```
+:::
+
+## 6.5 Losas rectangulares
+
+### Fórmula de Johansen
+
+Para la losa isótropa **apoyada** de lados $a \le b$, minimizando respecto a la longitud de la línea central:
+
+::: {.ec-clave}
+$$
+q = \frac{24\,m}{a^2\left(\sqrt{3 + \dfrac{a^2}{b^2}} - \dfrac{a}{b}\right)^{\!2}}
+\tag{P6.6}
+$$
+:::
+
+Con $a = b$ da $24m/a^2$. Con $b$ muy grande, $8m/a^2$: la viga apoyada, porque la losa solo trabaja en la dirección corta.
+
+::: {.callout-note collapse="true"}
+## Desarrollo
+
+La línea central está a $a/2$ de los lados largos, y empieza a una distancia $x$ de los cortos. Con $\delta = 1$:
+
+- Las dos regiones triangulares giran $1/x$ y sus líneas se proyectan en $a$: $2m\,a/x$.
+- Las dos trapeciales giran $2/a$ y sus líneas se proyectan en $b$: $2m\,b\cdot 2/a$.
+- El volumen es el del prisma central más las dos medias pirámides: $\dfrac{a(b-2x)}{2} + \dfrac{2ax}{3} = \dfrac{a\,(3b - 2x)}{6}$.
+
+$$
+q(x) = \frac{12\,m}{a}\cdot\frac{\dfrac{a}{x} + \dfrac{2b}{a}}{3b - 2x}
+$$
+
+Con $dq/dx = 0$ resulta $4b\,x^2 + 4a^2 x - 3a^2 b = 0$, y
+
+$$
+x = \frac{a}{2}\left(\sqrt{3 + \frac{a^2}{b^2}} - \frac{a}{b}\right)
+$$
+
+Al sustituir se llega a (P6.6), que se puede escribir también como $q = 6m/x^2$.
+:::
+
+### Bordes empotrados y armadura distinta en cada dirección
+
+No hace falta una fórmula para cada caso. Dos transformaciones llevan cualquier losa rectangular a la apoyada isótropa:
+
+- **Bordes empotrados** con $i = m'/m$. Se usan lados **reducidos**, con los $i$ de los dos bordes opuestos de cada dirección:
+
+::: {.ec-clave}
+$$
+a_r = \frac{2a}{\sqrt{1 + i_{1}} + \sqrt{1 + i_{2}}}, \qquad
+b_r = \frac{2b}{\sqrt{1 + i_{3}} + \sqrt{1 + i_{4}}}
+\tag{P6.7}
+$$
+:::
+
+- **Losa ortótropa**, con $m_y = \mu\,m_x$ y la misma proporción en las armaduras negativas. Es equivalente a una losa isótropa de momento $m_x$ con las longitudes en la dirección $y$ divididas por $\sqrt\mu$. Es el **teorema de afinidad**.
+
+Después se aplica (P6.6) con el menor de los lados resultantes como $a$. Para **proyectar**, se despeja el momento:
+
+$$
+m = \frac{q\,a_r^2}{24}\left(\sqrt{3 + \frac{a_r^2}{b_r^2}} - \frac{a_r}{b_r}\right)^{\!2}
+\tag{P6.8}
+$$
+
+### Losas con un borde libre
+
+En un balcón cerrado por tres lados o en la losa de una escalera hay **dos** mecanismos posibles: con la línea central hasta el borde libre, o con dos líneas inclinadas que llegan a él. Hay que calcular los dos. En una losa apoyada isótropa, el segundo es el peor cuando el fondo $b$ es pequeño respecto a la longitud $a$ del borde libre. Prueba con $b/a$ entre 0,5 y 1 en el interactivo 1.
+
+## 6.6 Losas poligonales, circulares y cargas puntuales
+
+### Polígonos circunscritos a un círculo
+
+Sea una losa poligonal en la que todos los lados son **tangentes** a un círculo de radio $r$: cualquier triángulo, un cuadrado, un polígono regular. Con el vértice del mecanismo en el centro del círculo, todas las regiones giran $1/r$. Si el perímetro es $p$, $W_{\text{int}} = m\,p/r$, y como el área es $p\,r/2$, el volumen es $p\,r/6$. El perímetro se simplifica:
+
+::: {.ec-clave}
+$$
+q = \frac{6\,(m + m')}{r^2}
+\tag{P6.9}
+$$
+:::
+
+Vale también para el **círculo**. La losa circular apoyada resiste $6m/r^2$. El primer punto plastifica, según el Tema 4, con $q = \dfrac{16\,m}{(3+\nu)\,r^2} \approx 5\,m/r^2$.
+
+### Cargas puntuales: abanicos
+
+Con una carga $P$ en el centro, el mecanismo de pirámide da $P = 2n\tan\dfrac{\pi}{n}\,(m + m')$ en un polígono regular de $n$ lados: $8m$ en el cuadrado apoyado.
+
+Pero alrededor de una carga puntual puede formarse un **abanico**: infinitas líneas positivas radiales y una línea negativa circular que las cierra. Es un mecanismo **local**:
+
+::: {.ec-clave}
+$$
+P = 2\pi\,(m + m')
+\tag{P6.10}
+$$
+:::
+
+No depende del radio del abanico ni de la forma de la losa. Aquí $m'$ es la resistencia de la armadura **superior en el interior** de la losa. Si no la hay, $P = 2\pi m = 6{,}28\,m$, menos que los $8m$ de la pirámide.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · Losas poligonales
+:::
+
+```{ojs}
+//| echo: false
+viewof pol = Inputs.form({
+  c: Inputs.select(new Map([["Uniforme", "q"], ["Puntual en el centro", "P"]]), {label: "Carga", value: "P"}),
+  n: Inputs.range([3, 13], {step: 1, value: 4, label: "Lados"}),
+  e: Inputs.select(new Map([["Apoyado", 0], ["Empotrado, m′ = m", 1]]), {label: "Contorno"}),
+  s: Inputs.range([0, 1], {step: 0.05, value: 0, label: "m′/m"}),
+  r: Inputs.range([1, 6], {step: 0.1, value: 2.5, label: "r (m)"}),
+  m: Inputs.range([5, 100], {step: 1, value: 20, label: tex`m`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const n = pol.n > 12 ? Infinity : pol.n, P = pol.c === "P", emp = pol.e === 1, m = pol.m, pir = puntualPiramide(n, m, pol.e), aba = puntualAbanico(m, pol.s * m), q = cargaPoligono(pol.r, m, pol.e), modo = P && aba < pir - 1e-9 ? "abanico" : "piramide";
+  const nombre = n === Infinity ? "circular" : `de ${n} lados`;
+  return html`<div style="display:flex;flex-wrap:wrap;gap:1.2rem;align-items:flex-start"><div style="flex:1 1 260px;max-width:330px">${html([plantaPoligono({n: n === Infinity ? 0 : n, empotrado: emp, modo, puntual: P})])}</div>
+  <div style="flex:1 1 240px">${P ? html`<table class="tabla-res"><tr><th>Mecanismo</th><th>P (kN)</th><th>P/m</th></tr><tr><td>Pirámide</td><td class="num">${nc(pir, 1)}</td><td class="num">${nc(pir / m, 2)}</td></tr><tr><td>Abanico</td><td class="num">${nc(aba, 1)}</td><td class="num">${nc(aba / m, 2)}</td></tr></table>
+  <p>${Math.abs(pir - aba) < 1e-9 ? html`Los dos mecanismos dan la misma carga: <b>${nc(pir, 1)} kN</b>.` : html`Manda ${modo === "abanico" ? "el <b>abanico</b>" : "la <b>pirámide</b>"}: <b>${nc(Math.min(pir, aba), 1)} kN</b>.`}</p><p class="nota-fuente">El radio de la losa no influye. Hay que comprobar aparte el punzonamiento, que con cargas concentradas suele ser determinante.</p>`
+  : html`<p>Losa ${nombre} ${emp ? "empotrada" : "apoyada"}, circunscrita a un círculo de ${nc(pol.r, 1)} m de radio:</p><p>q = 6(m + m′)/r² = <b>${nc(q, 2)} kN/m²</b></p><p class="nota-fuente">Cambia el número de lados: la carga no varía. «m′/m» es la armadura superior en el interior de la losa y solo interviene con carga puntual.</p>`}<p class="nota-fuente">m, en kN·m/m. Con 13 en «Lados» la losa es circular.</p></div></div>`;
+}
+```
+:::
+
+## 6.7 El efecto de esquina
+
+En una losa apoyada, las líneas de rotura rectas hasta las esquinas suponen que las esquinas están **sujetas** y armadas por **arriba**. El Tema 2 explica por qué: en la esquina hay un torsor que equivale a un momento negativo en la diagonal.
+
+Si falta esa armadura, o si la esquina se puede levantar, la línea se **bifurca** antes de llegar a ella y la carga de rotura baja. El problema no tiene una fórmula sencilla, pero se puede resolver con programación lineal (apartado 6.9):
+
+::: {.figura .ancha}
+```{ojs}
+//| echo: false
+html([figuraAutomatica(["24,0", "21,7", "43,4"])])
+```
+Figura 6.3. Mecanismos de una losa cuadrada encontrados por el ordenador (malla de 16 divisiones). El grosor de cada línea es proporcional a la raíz de su giro.
+:::
+
+- **Apoyada con armadura superior en las esquinas**: las diagonales, con $24m/a^2$. Es la solución exacta, como se ve en el apartado 6.8.
+- **Apoyada sin armadura superior**: aparecen abanicos en las esquinas y la carga baja a unos $21{,}6\,m/a^2$ con la malla más fina calculada, un **10 %** menos.
+- **Empotrada**: también hay abanicos. La solución exacta, de Fox [-@fox1974], es $42{,}85\,m/a^2$, un 11 % por debajo de los $48\,m/a^2$ de las diagonales.
+
+En la práctica se dibuja el mecanismo sencillo y se **aumenta el momento de cálculo un 10 %** (la «regla del 10 %» [@kennedy2004]). Es una regla para losas rectangulares corrientes con carga uniforme, no una garantía general. En losas con huecos, ángulos agudos o apoyos irregulares hay que buscar el mecanismo con más cuidado.
+
+## 6.8 Cotas inferiores
+
+El teorema de la **cota inferior** dice que, si se encuentra un reparto de momentos en **equilibrio** con la carga y que en ningún punto supera los momentos plásticos, la losa resiste **al menos** esa carga. El resultado queda siempre del lado de la seguridad.
+
+### Método de las franjas
+
+Hillerborg propuso repartir la carga entre dos familias de franjas que trabajan como vigas, sin contar con los torsores [-@hillerborg1996]. Con $q = q_x + q_y$ en una losa apoyada:
+
+$$
+m_x = \frac{q_x a^2}{8}, \qquad m_y = \frac{q_y b^2}{8}
+\quad\Rightarrow\quad
+q = 8m\left(\frac{1}{a^2} + \frac{1}{b^2}\right) \text{ si } m_x = m_y = m
+\tag{P6.11}
+$$
+
+En la cuadrada da $16m/a^2$, dos tercios de la carga de rotura. Es muy conservador, pero es un método de **proyecto**: dice cuánta armadura poner y dónde.
+
+### Una cota mejor, con torsores
+
+Con el origen en el centro de la losa, este reparto de momentos aprovecha los torsores:
+
+$$
+M_x = m\left(1 - \frac{4x^2}{a^2}\right), \qquad
+M_y = m\left(1 - \frac{4y^2}{b^2}\right), \qquad
+M_{xy} = -\frac{4m}{ab}\,x\,y
+$$
+
+::: {.ec-clave}
+$$
+q = 8m\left(\frac{1}{a^2} + \frac{1}{ab} + \frac{1}{b^2}\right)
+\tag{P6.12}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo: equilibrio y criterio de rotura
+
+**Equilibrio.** Con la ecuación del Tema 1, $\dfrac{\partial^2 M_x}{\partial x^2} + 2\dfrac{\partial^2 M_{xy}}{\partial x\,\partial y} + \dfrac{\partial^2 M_y}{\partial y^2} = -q$:
+
+$$
+-\frac{8m}{a^2} - \frac{8m}{ab} - \frac{8m}{b^2} = -q
+$$
+
+**Momentos positivos.** El criterio de Johansen exige $(m - M_x)(m - M_y) \ge M_{xy}^2$. Aquí los dos miembros valen $\dfrac{16\,m^2 x^2 y^2}{a^2 b^2}$: se cumple con igualdad en **todos** los puntos.
+
+**Momentos negativos.** Exige $(m' + M_x)(m' + M_y) \ge M_{xy}^2$. Con $m' = m$, la diferencia es $m^2\left(4 - \dfrac{8x^2}{a^2} - \dfrac{8y^2}{b^2}\right)$, que solo se anula en las esquinas. Allí los momentos principales son $\pm m$: hace falta **toda** la armadura superior.
+:::
+
+En la losa **cuadrada**, (P6.12) da $24m/a^2$, lo mismo que las diagonales. Las dos cotas **coinciden**, así que $24m/a^2$ es la carga de rotura exacta si las esquinas están armadas arriba. En las rectangulares, las dos cotas difieren menos de un 2 %:
+
+```{ojs}
+//| echo: false
+{
+  const rs = d3.range(1, 4.001, 0.05), W = Math.max(290, Math.min(640, width - 60)), F = {"Líneas de rotura (superior)": (r) => pesimo(mecanismos({a: 1, b: r, mx: 1, my: 1})).qs, "Con torsores (inferior)": (r) => cotaInferior(1, r, 1), "Franjas (inferior)": (r) => 8 * (1 + 1 / r ** 2)};
+  const d = Object.entries(F).flatMap(([s, g]) => rs.map((r) => ({r, q: g(r), s})));
+  return html`<div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem;overflow-x:auto">${Plot.plot({width: W, height: 280, marginLeft: 48, x: {label: "b/a", ticks: 6, tickFormat: (v) => nc(v, 1)}, y: {label: "q a²/m", grid: true, domain: [0, 25], ticks: 6}, color: {legend: true, domain: Object.keys(F), range: [COLOR.trac, COLOR.comp, "#0f8f6f"]}, marks: [Plot.ruleY([8], {stroke: COLOR.suave, strokeDasharray: "4 3"}), Plot.line(d.filter((v) => v.s.startsWith("Lí")), {x: "r", y: "q", stroke: "s", strokeWidth: 5, strokeOpacity: 0.55}), Plot.line(d.filter((v) => !v.s.startsWith("Lí")), {x: "r", y: "q", stroke: "s", strokeWidth: 2}), Plot.text([{r: 3.6, q: 7}], {x: "r", y: "q", text: ["viga: 8"], fill: COLOR.linea})]})}</div>`;
+}
+```
+
+Figura 6.4. Cotas de la carga de rotura de una losa rectangular apoyada, isótropa y con $m' = m$ en las esquinas.
+
+### Cuánta reserva hay sobre el cálculo elástico
+
+Comparando con los momentos elásticos máximos de los temas 3 y 5 en una losa cuadrada con la misma armadura en todas partes ($\nu = 0{,}3$):
+
+| Losa cuadrada | Primer punto que plastifica | Rotura | Reserva |
+|---|---|---|---|
+| Apoyada | $m/0{,}0479 = 20{,}9\,m/a^2$ | $24\,m/a^2$ | 15 % |
+| Empotrada, $m' = m$ | $m/0{,}0513 = 19{,}5\,m/a^2$ | $42{,}9\,m/a^2$ | 120 % |
+
+En la empotrada la reserva es enorme porque el cálculo elástico agota primero un punto en el centro de cada borde, y todo lo demás está todavía lejos de su límite. El cálculo plástico se refiere solo a la **rotura**. Las flechas y la fisuración en servicio se comprueban con el cálculo elástico.
+
+## 6.9 Análisis límite automático
+
+Buscar el peor mecanismo se puede dejar al ordenador. Se coloca una malla de nodos y se consideran **todas** las líneas rectas que unen dos nodos. Las incógnitas son los giros de cada línea. En cada nodo, los giros se tienen que cerrar, igual que las fuerzas de las barras en el nudo de una celosía. Se busca la combinación que absorbe menos trabajo con $W_{\text{ext}} = 1$ para $q = 1$.
+
+Es un problema de **programación lineal**. El método se llama *discontinuity layout optimization* (DLO) y es de Gilbert y otros [-@gilbert2014]. El código siguiente es una versión reducida para losas cuadradas.
+
+## Cálculo con código
+
+El primer bloque deduce la fórmula de Johansen. El segundo es el análisis automático que ha dibujado la figura 6.3.
+
+```{python}
+import sympy as sp
+
+a, b, m, x = sp.symbols("a b m x", positive=True)
+W_int = 2*m*a/x + 2*m*b*2/a                 # triángulos + trapecios
+volumen = a*(b - 2*x)/2 + 2*a*x/3           # prisma + dos medias pirámides
+q = sp.simplify(W_int/volumen)
+x0 = [s for s in sp.solve(sp.diff(q, x), x) if s.subs({a: 1, b: 1}) > 0][0]
+print("x =", sp.simplify(x0))
+johansen = 24*m/(a**2*(sp.sqrt(3 + a**2/b**2) - a/b)**2)
+for r in (1, 1.5, 2, 4):
+    v = {a: 1, b: r, m: 1}
+    print(f"b/a = {r}: q = {float(q.subs(x, x0).subs(v)):.3f} m/a²"
+          f"   fórmula: {float(johansen.subs(v)):.3f}")
+```
+
+```{python}
+import numpy as np
+import scipy.sparse as ss
+from math import gcd
+from scipy.optimize import linprog
+
+def rotura(n, borde, m_sup):
+    """Losa cuadrada con a = m = 1 y malla de n × n. Devuelve la carga de rotura."""
+    ij = [(i, j) for i in range(n + 1) for j in range(n + 1)]
+    P = np.array(ij)/n
+    L = np.array([(p, r) for p, (i, j) in enumerate(ij) for r, (k, l) in enumerate(ij)
+                  if r > p and gcd(k - i, l - j) == 1])      # líneas posibles
+    A, B = P[L[:, 0]], P[L[:, 1]]
+    lon = np.hypot(*(B - A).T)
+    e = (B - A)/lon[:, None]
+    # trabajo de q = 1 por unidad de giro, en la franja que queda sobre cada línea
+    hA, hB = 1 - A[:, 1], 1 - B[:, 1]
+    W = -e[:, 0]*(B - A)[:, 0]*(hA**2 + hA*hB + hB**2)/6
+    # los giros se cierran en cada nodo: dos ecuaciones por nodo
+    N, c = len(L), np.arange(len(L))
+    C = ss.vstack([ss.coo_matrix((np.r_[e[:, k], -e[:, k]], (L.T.ravel(), np.r_[c, c])),
+                                 shape=(len(ij), N)) for k in (0, 1)])
+    coste_pos, coste_neg = lon.copy(), m_sup*lon
+    contorno = ((A == B) & ((A == 0) | (A == 1))).any(axis=1)
+    if borde == "apoyada":                    # el apoyo gira sin gastar energía
+        coste_pos[contorno] = coste_neg[contorno] = 0
+    r = linprog(np.r_[coste_pos, coste_neg],
+                A_eq=ss.vstack([ss.hstack([C, -C]), ss.csr_matrix(np.r_[W, -W])]),
+                b_eq=np.r_[np.zeros(2*len(ij)), 1], method="highs")
+    return N, r.fun
+
+casos = [("apoyada", 1), ("apoyada", 0), ("empotrada", 1)]
+print("divisiones  líneas   " + "   ".join(f"{c}, m'={s}m" for c, s in casos))
+for n in (4, 8, 12):
+    r = [rotura(n, c, s) for c, s in casos]
+    print(f"{n:6d} {r[0][0]:10d}   " + "   ".join(f"{v[1]:14.2f}" for v in r))
+```
+
+Con 20 divisiones los valores son 24,00, 21,61 y 43,21. Siguen siendo cotas superiores: al afinar la malla solo pueden bajar o quedarse igual.
+
+## Cuestionario resuelto
+
+**1.** Una losa de 5 × 7,5 m, apoyada en su contorno, tiene que resistir una carga de cálculo de 14 kN/m². Calcula el momento plástico necesario si la armadura es igual en las dos direcciones.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con $a/b = 5/7{,}5 = 0{,}667$ en (P6.8):
+
+$$
+m = \frac{14 \cdot 5^2}{24}\left(\sqrt{3 + 0{,}444} - 0{,}667\right)^2 = 14{,}58 \cdot 1{,}189^2 = 20{,}6\ \text{kN·m/m}
+$$
+
+Con el 10 % por el efecto de esquina, 22,7 kN·m/m. Como losa unidireccional harían falta $qa^2/8 = 43{,}8$.
+:::
+
+**2.** La losa anterior es continua en sus cuatro bordes, con $m' = m$. ¿Qué momento necesita?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con $i = 1$ en los cuatro bordes, $a_r = \dfrac{2a}{2\sqrt2} = \dfrac{a}{\sqrt2}$ y $b_r = \dfrac{b}{\sqrt2}$. La proporción no cambia, y $a_r^2 = a^2/2$: el momento es la **mitad**, $10{,}3$ kN·m/m, pero hay que disponerlo arriba en los bordes y abajo en el vano.
+:::
+
+**3.** Has calculado una losa con dos mecanismos y has obtenido 18 y 21 kN/m². ¿Cuál es la carga de rotura?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Como mucho, 18 kN/m². Las dos son cotas superiores, y la menor es la mejor de las dos. Pero puede existir un tercer mecanismo con una carga más baja. Para asegurarse hay que buscar una cota inferior cercana o hacer un análisis automático.
+:::
+
+**4.** ¿Cuánto resiste, con carga puntual en el centro, una losa circular apoyada con $m = 30$ kN·m/m y sin armadura superior? ¿Y si se duplica su radio?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+$P = 2\pi m = 188$ kN. En el círculo, la pirámide y el abanico dan lo mismo. Si se duplica el radio, resiste **igual**: la carga puntual de rotura no depende del tamaño de la losa. Sí cambia, y mucho, la flecha. Además hay que comprobar el punzonamiento.
+:::
+
+**5.** Una losa cuadrada apoyada tiene en la dirección $y$ la mitad de armadura que en la $x$. ¿Cuánto baja su carga de rotura?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con $\mu = 0{,}5$, la losa equivale a una isótropa de momento $m_x$ y lados $a$ y $a/\sqrt{0{,}5} = 1{,}414a$. En (P6.6), con $a/b = 0{,}707$:
+
+$$
+q = \frac{24\,m_x}{a^2\left(\sqrt{3{,}5} - 0{,}707\right)^2} = \frac{24\,m_x}{1{,}355\,a^2} = 17{,}7\,\frac{m_x}{a^2}
+$$
+
+Un 26 % menos que con $24m_x/a^2$, usando un 25 % menos de armadura.
+:::
+
+**6.** ¿Por qué el método de las líneas de rotura no dice dónde se puede **cortar** la armadura?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Porque solo conoce los momentos **en las líneas** de rotura. Fuera de ellas supone que no se supera $m$, y no lo comprueba. Si se cortan barras, hay que analizar mecanismos nuevos que pasen por la zona donde falta armadura. El método de las franjas sí da los momentos en todos los puntos.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se genera una losa nueva. La resolución se contrasta con el mecanismo óptimo y con los trabajos virtuales integrados numéricamente (✓ o ✗).
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioRotura(), T = (v) => (v ? "empotrado" : "apoyado"), bordes = {x0: T(e.i.x0), xa: T(e.i.xa), y0: T(e.i.y0), yb: T(e.i.yb)}, cont = Object.values(e.i).reduce((s, v) => s + v, 0), r = (u, v) => `\\sqrt{${1 + u}} + \\sqrt{${1 + v}}`;
+  return html`<div class="ejercicio">
+  <p>La losa de la figura mide ${nc(e.a, 2)} m en x y ${nc(e.b, 2)} m en y, con ${e.hcm} cm de canto. ${cont ? `Es continua en ${cont === 1 ? "un borde (rayado cruzado)" : `${cont} bordes (rayado cruzado)`} y apoyada en los demás.` : "Está apoyada en los cuatro bordes."} La carga de cálculo es de ${e.q} kN/m². La armadura es igual en las dos direcciones${cont ? ", y en los bordes continuos m′ = m" : ""}. Materiales: f<sub>yd</sub> = 435 MPa y f<sub>cd</sub> = 16,7 MPa; canto útil, ${nc(100 * e.d, 0)} cm. Calcula:</p>
+  <div style="max-width:320px">${html([plantaRotura({a: e.a, b: e.b, bordes, pos: [], ancho: 320})])}</div>
+  <ol type="a"><li>los lados reducidos;</li><li>el momento plástico necesario, con un 10 % más por el efecto de esquina;</li><li>la armadura y la condición de ductilidad.</li></ol>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>a)</b> Con (P6.7), i = 1 en los bordes continuos e i = 0 en los apoyados:</p>`,
+    tex.block`\begin{aligned}\text{En } x:\quad & \frac{2\cdot ${nt(e.a, 2)}}{${r(e.i.x0, e.i.xa)}} = ${nt(e.ar, 3)}\ \text{m}\\[8pt] \text{En } y:\quad & \frac{2\cdot ${nt(e.b, 2)}}{${r(e.i.y0, e.i.yb)}} = ${nt(e.br, 3)}\ \text{m}\end{aligned}`,
+    html`<p><b>b)</b> El menor es a<sub>r</sub> = ${nc(e.L1, 3)} m, y a<sub>r</sub>/b<sub>r</sub> = ${nc(e.t, 3)}. Con (P6.8):</p>`,
+    tex.block`m = \frac{${e.q}\cdot ${nt(e.L1, 3)}^2}{24}\left(\sqrt{3 + ${nt(e.t, 3)}^2} - ${nt(e.t, 3)}\right)^2 = ${nt(e.m, 2)}\ \text{kN}\cdot\text{m/m}`,
+    tex.block`m_d = 1{,}1\,m = ${nt(e.md, 2)}\ \text{kN}\cdot\text{m/m}`,
+    html`<p><b>c)</b> Con (P6.1), despejando la profundidad del bloque comprimido:</p>`,
+    tex.block`y = d\left(1 - \sqrt{1 - \frac{2 m_d}{f_{cd}\,d^2}}\right) = ${nt(1000 * e.xd * 0.8 * e.d, 1)}\ \text{mm}, \qquad A_s = \frac{y\,f_{cd}}{f_{yd}} = ${nt(e.As, 2)}\ \text{cm}^2\text{/m}`,
+    html`<p>x/d = y/(0,8 d) = <b>${nc(e.xd, 3)}</b> &lt; 0,25: cumple la condición de ductilidad. Falta comprobar la cuantía mínima, la flecha y el cortante.</p><p>El mecanismo de rotura es:</p>`,
+    html`<div style="max-width:320px">${html([plantaRotura({a: e.a, b: e.b, bordes, pos: e.pos, ancho: 320})])}</div>`,
+    html`<p>Comprobación: mecanismo óptimo, trabajos virtuales y momento de la sección ${ok(e.ok)}</p>`)}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "El método de las líneas de rotura da una carga…",
+  ["siempre menor que la de rotura", "siempre exacta", "mayor o igual que la de rotura", "igual que la del cálculo elástico"], 2,
+  "Es una cota superior: cada mecanismo da una carga mayor o igual que la real.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "Una región de losa apoyada en un pilar gira alrededor de un eje que…",
+  ["pasa por el pilar", "es paralelo al borde más próximo", "pasa por el centro de la losa", "coincide con una línea de rotura"], 0,
+  "El pilar no baja, así que pertenece al eje de giro.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Una losa cuadrada apoyada de lado a, isótropa, se agota con…",
+  ["8m/a²", "16m/a²", "24m/a²", "48m/a²"], 2,
+  "Con las esquinas armadas arriba, 24m/a² es además la solución exacta.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Al empotrar los cuatro bordes con m′ = m, la fórmula sencilla de la carga…",
+  ["no cambia", "se duplica", "se multiplica por 4", "aumenta un 50 %"], 1,
+  "q = 24(m + m′)/a² = 48m/a². La solución exacta es algo menor, 42,85m/a².")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "La carga puntual que forma un abanico en el interior de una losa depende…",
+  ["del tamaño de la losa", "del radio del abanico", "solo de m y m′", "de la forma del contorno"], 2,
+  "P = 2π(m + m′).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Si en una losa apoyada no se arma la cara superior de las esquinas…",
+  ["no pasa nada", "la carga de rotura baja alrededor de un 10 %", "la losa se vuelve inestable", "la carga de rotura se reduce a la mitad"], 1,
+  "Las líneas se bifurcan antes de llegar a la esquina.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
+
+## Para saber más
+
+- *Yield-line Theory* [@johansen1962] es el texto original de Johansen, en inglés.
+- *Practical Yield Line Design* [@kennedy2004] explica el método para proyecto, con losas macizas, losas sobre pilares y ejemplos.
+- El artículo de Gilbert y otros [@gilbert2014] es de acceso libre y desarrolla el método automático del apartado 6.9.
+- *Strip Method Design Handbook* [@hillerborg1996] recoge el método de las franjas.

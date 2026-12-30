@@ -16,6 +16,7 @@ project:
     - placas3.qmd
     - placas4.qmd
     - placas5.qmd
+    - placas6.qmd
     - prontuario.qmd
     - bibliografia.qmd
   resources:
@@ -70,6 +71,8 @@ website:
             text: "4 · Placas circulares"
           - href: placas5.qmd
             text: "5 · Lecho elástico, Mindlin y diferencias finitas"
+          - href: placas6.qmd
+            text: "6 · Líneas de rotura"
       - href: prontuario.qmd
         text: Prontuario
       - href: bibliografia.qmd
@@ -97,6 +100,7 @@ website:
           - placas3.qmd
           - placas4.qmd
           - placas5.qmd
+          - placas6.qmd
       - prontuario.qmd
       - bibliografia.qmd
   page-footer:
