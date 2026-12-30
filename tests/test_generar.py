@@ -123,6 +123,7 @@ def test_sitemap_incluye_todas_las_paginas():
     assert not redirecciones & {r for r, _ in rutas}
     assert "Laboratorio_Virtual/" in [r for r, _ in rutas]
     assert "MS/tema1.html" in [r for r, _ in rutas]
+    assert "ACDECI/placas1.html" in [r for r, _ in rutas]
     assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", f) for _, f in rutas)
 
 
