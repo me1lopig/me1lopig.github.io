@@ -11,7 +11,7 @@ export const poli = (ps, extra) => `<polygon points="${ps.map((p) => p.map(f).jo
 export const linea = (ps, extra) => `<polyline points="${ps.map((p) => p.map(f).join(",")).join(" ")}" fill="none" ${extra}/>`;
 // los subíndices se escriben «M_x» o «τ_xy»
 const sub = (t) => `<tspan dy="3" font-size="75%">${t}</tspan><tspan dy="-3">&#8203;</tspan>`;
-export const texto = (x, y, t, extra = "") => `<text x="${f(x)}" y="${f(y)}" fill="${COLOR.linea}" ${extra}>${t.replace(/_([a-z]+)/g, (_, i) => sub(i))}</text>`;
+export const texto = (x, y, t, extra = "") => `<text x="${f(x)}" y="${f(y)}" fill="${COLOR.linea}" ${extra}>${t.replace(/_([a-zθ]+)/g, (_, i) => sub(i))}</text>`;
 
 // Punta de flecha en el último punto de una línea
 export function flecha(ps, color, grosor = 1.6, tam = 7, extra = "") {
@@ -37,13 +37,13 @@ const rampa = (r, t) => (t < 1 / 3 ? mezcla(NEUTRO, r[0], 3 * t) : t < 2 / 3 ? m
 export const colorDivergente = (t) => (t < 0 ? rampa(AZUL, Math.min(1, -t)) : rampa(ROJO, Math.min(1, t)));
 export const colorSecuencial = (t) => rampa(AZUL, Math.max(0, Math.min(1, t)));
 
-function escalaDe(m, secuencial = false) {
+export function escalaDe(m, secuencial = false) {
   const e = extremos(m), cero = e.abs < 1e-12 ? 1 : e.abs;
   const uni = e.min >= -1e-9 * cero;
   return { ...e, uni, color: (v) => (e.abs < 1e-12 ? NEUTRO : uni && secuencial ? colorSecuencial(v / cero) : colorDivergente(v / cero)) };
 }
 
-function leyenda(x, y, ancho, esc, unidad, d) {
+export function leyenda(x, y, ancho, esc, unidad, d) {
   const n = 40, lo = esc.uni ? 0 : -esc.abs, hi = esc.abs;
   let s = "";
   if (esc.abs < 1e-9) return texto(x + ancho / 2, y + 10, "valor nulo en toda la placa", 'text-anchor="middle"');

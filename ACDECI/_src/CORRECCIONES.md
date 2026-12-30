@@ -43,3 +43,15 @@ Diferencias entre las diapositivas originales (`Bloque_II_Placas.pdf`, 115 pági
 | 74, 76, 78 | Sumas de Lévy en todos los valores de m | Solo m **impar** con carga uniforme | Error |
 
 Los pies de página de este tema dicen «Tema 2».
+
+## Tema 4 · Placas circulares
+
+| Página | En las diapositivas | En la web | Tipo |
+|---|---|---|---|
+| 82 | El índice anuncia «4.8 Placas circulares bajo carga no axisimétrica» y no hay ninguna diapositiva | Apartado 4.8 redactado de nuevo | Contenido |
+| 84, 97 – 101 | Ángulo φ | θ en todo el tema | Convenio |
+| 90, 93 | ∂M_rθ/∂r∂θ | ∂**²**M_rθ/∂r∂θ | Errata |
+| 101 | Q_φ = −D ∂(Δw)/∂φ | −(D/**r**) ∂(Δw)/∂θ. En la página 96 está bien | Error |
+| 103 | Apoyo elástico: +(1−ν)/r²·(…) | Signo **menos**, como el otro término de V_r | Error |
+| 106 – 110 | Título «Cargas circulares con flexión axisimétrica» | **Placas** circulares | Errata |
+| 111 – 115 | Flecha y z hacia arriba (p = −p₀) | Hacia abajo; cambian los signos de w, M y σ | Convenio |

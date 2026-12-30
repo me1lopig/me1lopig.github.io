@@ -1,6 +1,7 @@
 // Generadores de ejercicios del Bloque II con datos aleatorios: resolución con fórmulas
 // cerradas y contraste independiente con el motor numérico.
 import * as P from "./placas.js";
+import * as C from "./placas-circulares.js";
 
 const entero = (rng, min, max, paso = 1) => min + paso * Math.floor(rng() * (Math.floor((max - min) / paso) + 1));
 const elegir = (rng, lista) => lista[Math.floor(rng() * lista.length)];
@@ -71,4 +72,19 @@ export function ejercicioNavier(rng = Math.random) {
   const v = (fl, m) => P.valor(fl, m, D, nu, a / 2, b / 2), wE = v(g, "w"), ME = v(g, "Mx");
   const ok = cerca(v(f, "w") * 1e3, w4 * 1e3, 1e-9) && cerca(v(f, "Mx"), M4, 1e-9) && Math.abs(w4 / wE - 1) < 0.01 && Math.abs(M4 / ME - 1) < 0.06;
   return { a, b, hcm, h, nu, q, D, terminos, w1, w4, M1, M4, wE, ME, ok };
+}
+
+// Tema 4 · Tapa circular de acero con presión uniforme, empotrada o apoyada. kN y m
+export function ejercicioTapa(rng = Math.random) {
+  const amm = entero(rng, 6, 20) * 50, a = amm / 1000, E = 210e6, nu = 0.3, emp = rng() < 0.5;
+  const p = entero(rng, 2, 20) * 10;                                          // kN/m²
+  // espesor comercial que deja la tensión entre 40 y 200 MPa, aproximadamente
+  const k = emp ? 0.75 : (3 * (3 + nu)) / 8, hEst = a * Math.sqrt((k * p) / (entero(rng, 60, 160) * 1000)) * 1000;
+  const hmm = [4, 5, 6, 8, 10, 12, 15, 18, 20, 25, 30].reduce((m, v) => (Math.abs(v - hEst) < Math.abs(m - hEst) ? v : m)), h = hmm / 1000;
+  const D = P.rigidez(E, h, nu), w0 = ((emp ? 1 : (5 + nu) / (1 + nu)) * p * a ** 4) / (64 * D);
+  const Mc = ((emp ? 1 + nu : 3 + nu) * p * a * a) / 16, Mb = emp ? (-p * a * a) / 8 : 0;
+  const Mmax = Math.max(Mc, Math.abs(Mb)), sig = (6 * Mmax) / h ** 2 / 1000;
+  const f = C.axisimetrica({ a, D, nu, q: p, ext: emp ? "empotrado" : "apoyado" });
+  const ok = cerca(f.w(0) * 1e3, w0 * 1e3, 1e-8) && cerca(f.Mr(0), Mc, 1e-8) && Math.abs(f.Mr(a) - Mb) < 1e-8 && cerca(-f.Qr(a) * 2 * Math.PI * a, p * Math.PI * a * a, 1e-8);
+  return { amm, a, p, emp, nu, hmm, h, D, w0, Mc, Mb, Mmax, sig, wh: w0 / h, ha: h / a, valida: w0 / h <= 0.1, ok };
 }
