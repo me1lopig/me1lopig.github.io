@@ -6,11 +6,11 @@ nocite: |
   @*
 ---
 
-## Bibliografía básica de la asignatura
+## Bloque I · Cálculo plástico
 
 Las diapositivas originales se basan en dos textos clásicos de la Escuela de Caminos de Madrid: *Cálculo plástico* de Carlos Benito Hernández (1975) y *Cálculo de estructuras. Métodos plásticos* de A. Vicente Ortiz (1973).
 
-## Fuentes usadas para completar los apuntes
+### Fuentes usadas para completar los apuntes
 
 El texto de las diapositivas se ha completado con material de libre acceso de universidades y de organismos técnicos:
 
@@ -20,5 +20,15 @@ El texto de las diapositivas se ha completado con material de libre acceso de un
 - **Gavin (2015)**, Duke University: momento plástico como par de las resultantes de las dos mitades y curva momento-curvatura.
 - ***New Steel Construction* (2018)**: interacción plástica entre cortante y flector en secciones rectangulares y en doble T.
 - **Eurocódigo 3 (EN 1993-1-1)** y la presentación del proyecto STROBE: requisitos de ductilidad para el análisis plástico e interacción entre cortante y flector.
+
+## Bloque II · Placas
+
+- **Timoshenko y Woinowsky-Krieger (1959)**: referencia clásica de la teoría de placas y láminas. Sus tablas de coeficientes sirven para comprobar el motor de cálculo.
+- **Ventsel y Krauthammer (2001)**: clasificación de las placas según la relación entre lado y espesor.
+- **Gallego, Martínez Castro y Puertas**, *Análisis de placas*, y **Gallego, Rus y Martínez Castro (2007)**, *Placas delgadas mediante métodos clásicos*, Universidad de Granada: contraste de las fórmulas.
+- **Wierzbicki (2007)**, MIT OpenCourseWare: acoplamiento entre flexión y membrana.
+- **Eurocódigo 2 (EN 1992-1-1)**: losas unidireccionales y bidireccionales.
+
+## Sobre las figuras y las fórmulas
 
 Todas las figuras se han dibujado de nuevo para esta web; ninguna es una reproducción de los libros citados. Las fórmulas se han comprobado con el motor de cálculo de los interactivos, que tiene sus propias pruebas automáticas.

@@ -2,7 +2,7 @@
 
 Web: <https://me1lopig.github.io/ACDECI/>
 
-Apuntes interactivos de cálculo plástico de secciones y vigas. Esta carpeta contiene las **fuentes**, hechas con [Quarto](https://quarto.org); la web renderizada vive en `ACDECI/` (un nivel por encima) y es lo que sirve GitHub Pages. No edites a mano los `.html` de `ACDECI/`: se sobrescriben al publicar.
+Apuntes interactivos en dos bloques: I, cálculo plástico de secciones y vigas, y II, placas. Esta carpeta contiene las **fuentes**, hechas con [Quarto](https://quarto.org); la web renderizada vive en `ACDECI/` (un nivel por encima) y es lo que sirve GitHub Pages. No edites a mano los `.html` de `ACDECI/`: se sobrescriben al publicar.
 
 ## Estructura
 
@@ -14,12 +14,17 @@ Apuntes interactivos de cálculo plástico de secciones y vigas. Esta carpeta co
 | `index.qmd` | Portada |
 | `introduccion.qmd` | Introducción al cálculo plástico |
 | `tema1.qmd` … `tema5.qmd` | Tracción y compresión, flexión pura, flexión simple, flexión y compresión compuestas, vigas |
+| `placas1.qmd` … | Bloque II, placas: conceptos generales (el resto de temas, en preparación) |
+| `CORRECCIONES.md` | Diferencias entre las diapositivas de placas y la web |
 | `prontuario.qmd` | Resumen de fórmulas y calculadora de secciones |
 | `bibliografia.qmd` | Fuentes usadas |
 | `ojs/secciones.js` | Motor de secciones: propiedades, estado elastoplástico, momento-curvatura, interacción N–M, flexión simple |
 | `ojs/vigas.js` | Vigas: mecanismos por trabajos virtuales, comprobación estática, carga de primera plastificación, vigas continuas |
 | `ojs/ejercicios.js` | Celosía de tres barras y generadores de ejercicios con datos aleatorios |
 | `ojs/dibujo.js` | Dibujos SVG (sección con zonas plásticas, vigas con mecanismo y flectores, celosía) |
+| `ojs/placas.js` | Motor de placas delgadas: rigidez, flechas como productos separables, esfuerzos, serie de Navier, tensiones y límites de validez |
+| `ojs/ejercicios-placas.js` | Generadores de ejercicios de placas |
+| `ojs/dibujo-placas.js` | Superficies en perspectiva, mapas de color, diagramas en el espesor y figuras de placas |
 | `ojs/formato.js`, `ojs/comun.js` | Formato de números en español; plegables, test y botón (igual que ERM) |
 | `tests/*.test.mjs` | Pruebas del motor con valores de referencia (`node --test`) |
 | `assets/img/favicon.svg` | Icono del sitio y de su tarjeta en la web principal |
@@ -41,6 +46,7 @@ Necesitas `quarto`, `node` (para las pruebas) y Python 3 con `jupyter`, `numpy`,
 
 - Tracción positiva; un flector positivo comprime la fibra superior. En el Tema 4 los axiles de compresión se dan en valor absoluto, como en las diapositivas.
 - Unidades del motor: mm, N y MPa; en pantalla, kN y kN·m.
+- Bloque II (placas): z, carga y flecha positivas hacia abajo; momento positivo si tracciona la cara inferior; espesor `h` y ángulo `θ`; motor en kN y m. Las ecuaciones llevan una P, `\tag{P1.5}`, y las páginas se llaman `placasN.qmd`.
 - Ecuaciones numeradas por tema, `\tag{2.4}`; las clave van en `::: {.ec-clave}` y los desarrollos largos en callouts plegados.
 - Las correcciones respecto a las diapositivas van en `::: {.errata}`.
 - Las figuras se dibujan con OJS dentro de `::: {.figura}`; el último párrafo del bloque es el pie.

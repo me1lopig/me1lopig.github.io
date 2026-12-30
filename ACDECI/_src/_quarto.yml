@@ -11,6 +11,7 @@ project:
     - tema3.qmd
     - tema4.qmd
     - tema5.qmd
+    - placas1.qmd
     - prontuario.qmd
     - bibliografia.qmd
   resources:
@@ -28,7 +29,7 @@ execute:
 website:
   title: "Ampliación de Cálculo de Estructuras"
   site-url: https://me1lopig.github.io/ACDECI/
-  description: "Apuntes interactivos de cálculo plástico de secciones y vigas: flexión pura, simple y compuesta, rótulas plásticas y mecanismos de colapso, con código en Python y cuestionarios resueltos."
+  description: "Apuntes interactivos de cálculo plástico de secciones y vigas y de teoría de placas, con desarrollos paso a paso, código en Python y cuestionarios resueltos."
   favicon: assets/img/favicon.svg
   page-navigation: true
   reader-mode: true
@@ -39,7 +40,7 @@ website:
     left:
       - href: index.qmd
         text: Inicio
-      - text: "Temas"
+      - text: "Cálculo plástico"
         menu:
           - href: introduccion.qmd
             text: "Introducción al cálculo plástico"
@@ -53,6 +54,10 @@ website:
             text: "4 · Flexión y compresión compuestas"
           - href: tema5.qmd
             text: "5 · Vigas: rótulas y mecanismos"
+      - text: "Placas"
+        menu:
+          - href: placas1.qmd
+            text: "1 · Conceptos generales"
       - href: prontuario.qmd
         text: Prontuario
       - href: bibliografia.qmd
@@ -65,14 +70,17 @@ website:
     style: docked
     contents:
       - index.qmd
-      - introduccion.qmd
-      - section: "Temas"
+      - section: "Bloque I · Cálculo plástico"
         contents:
+          - introduccion.qmd
           - tema1.qmd
           - tema2.qmd
           - tema3.qmd
           - tema4.qmd
           - tema5.qmd
+      - section: "Bloque II · Placas"
+        contents:
+          - placas1.qmd
       - prontuario.qmd
       - bibliografia.qmd
   page-footer:

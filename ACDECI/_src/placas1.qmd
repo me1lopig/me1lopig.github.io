@@ -1,0 +1,742 @@
+---
+title: "Placas · Tema 1. Conceptos generales"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales · Bloque II"
+description: "Teoría de Kirchhoff de placas delgadas: hipótesis, deformaciones y tensiones, momentos y curvaturas, ecuaciones de equilibrio, ecuación de la deformada y límites de validez."
+jupyter: python3
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {plegable, crearTest, botonContador} from "./ojs/comun.js"
+import {nc, nt, ok} from "./ojs/formato.js"
+import {COLOR} from "./ojs/dibujo.js"
+import {figuraPlaca, figuraNormal, figuraElemento, dibujoEspesor, superficie3D, mapaColor} from "./ojs/dibujo-placas.js"
+import {rigidez, navier, CARGAS, FLECHAS, malla, valor, extremos, reticula, franja, vonMises} from "./ojs/placas.js"
+import {ejercicioPlaca} from "./ojs/ejercicios-placas.js"
+```
+
+::: {.callout-tip appearance="simple"}
+## Qué vas a aprender en este tema
+
+Cómo se reduce un sólido tridimensional delgado a un problema plano con una sola incógnita, la **flecha** $w(x, y)$. A partir de ella se obtienen los giros, las curvaturas, las tensiones y los esfuerzos, y el equilibrio lleva a la **ecuación de la deformada**. También verás en qué se parece y en qué se diferencia una placa de una viga, y hasta dónde se puede confiar en la teoría.
+:::
+
+## 1.1 Qué es una placa
+
+Una **placa** es un sólido con una dimensión, el **espesor** $h$, mucho menor que las otras dos. En una viga, en cambio, son dos las dimensiones pequeñas (ancho y canto) frente a una tercera (la luz). La superficie plana que equidista de las dos caras se llama **plano medio**.
+
+El **estado de placa** es el que producen las fuerzas **normales** al plano medio y los momentos cuyo eje está contenido en él. La placa trabaja entonces a **flexión**. Si las fuerzas actúan *en* el plano medio, el elemento es una **laja** y trabaja en tensión plana, que es un problema de Elasticidad (se estudia en el [Tema 5 de la web de Elasticidad](https://me1lopig.github.io/ERM/tema5.html)).
+
+::: {.figura}
+```{ojs}
+//| echo: false
+html([figuraPlaca()])
+```
+Figura 1.1. Placa rectangular con carga $q(x, y)$ normal a su plano medio.
+:::
+
+::: {.callout-important appearance="simple"}
+## Convenio de signos del Bloque II
+
+- El eje $z$, la carga $q$ y la flecha $w$ son **positivos hacia abajo**. El origen de $z$ está en el plano medio.
+- Un momento flector es **positivo si tracciona la cara inferior** ($z = +h/2$).
+- Los esfuerzos van **por unidad de ancho**: los momentos en kN·m/m y los cortantes en kN/m.
+- El subíndice de un esfuerzo es el de la **cara** en la que actúa: $M_x$ es el momento de las tensiones $\sigma_x$, no un momento alrededor del eje $x$.
+:::
+
+Según la relación entre la dimensión menor en planta $a$ y el espesor $h$ se distinguen tres comportamientos [@ventsel2001]:
+
+| Elemento | Relación $a/h$ | Cómo resiste |
+|---|---|---|
+| Placa gruesa | menor que 8–10 | Flexión y cortante. La deformación por cortante no se puede despreciar |
+| **Placa delgada** | entre 8–10 y 80–100 | Flexión. Es el caso de este bloque |
+| Membrana | mayor que 80–100 | Sobre todo por tracciones en su plano, porque apenas tiene rigidez a flexión |
+
+Los límites son orientativos. Las losas de forjado, las soleras de depósitos y las chapas de compuertas suelen caer en la zona de placa delgada.
+
+## 1.2 Hipótesis de Kirchhoff
+
+La teoría clásica parte de estas hipótesis:
+
+1. El material es **elástico, homogéneo e isótropo**.
+2. Las **flechas son pequeñas** frente al espesor. Como criterio, $w \le 0{,}1\,h$ (el apartado 1.9 explica de dónde sale).
+3. Los puntos de una recta **normal al plano medio** siguen, tras la deformación, en una recta **normal al plano medio deformado**. Es la extensión a dos dimensiones de la hipótesis de Navier de las vigas.
+4. Los puntos del plano medio solo se mueven en la dirección perpendicular a él: el plano medio **no se estira**.
+5. Todos los puntos de una misma normal tienen la **misma flecha**: $w(x, y, z) = w(x, y)$.
+6. La tensión normal al plano medio, $\sigma_z$, es **despreciable** frente a $\sigma_x$ y $\sigma_y$.
+
+Con ellas, todo queda en función de la flecha del plano medio. Un problema tridimensional pasa a ser bidimensional.
+
+## 1.3 Movimientos y deformaciones
+
+Por la hipótesis 3, la normal gira lo mismo que el plano medio. Un punto P a una distancia $z$ del plano medio se desplaza en horizontal $z$ veces ese giro (figura 1.2). Con pendiente positiva y por debajo del plano medio, se mueve hacia atrás; de ahí el signo menos:
+
+::: {.ec-clave}
+$$
+u = -z\,\frac{\partial w}{\partial x}, \qquad
+v = -z\,\frac{\partial w}{\partial y}, \qquad
+w = w(x, y)
+\tag{P1.1}
+$$
+:::
+
+::: {.figura}
+```{ojs}
+//| echo: false
+html([figuraNormal()])
+```
+Figura 1.2. Corte de la placa por un plano $y$ = constante. La normal A–P sigue recta y perpendicular al plano medio, así que gira un ángulo igual a la pendiente $\partial w/\partial x$. Las flechas están muy exageradas.
+:::
+
+Derivando se obtienen las deformaciones:
+
+::: {.ec-clave}
+$$
+\varepsilon_x = -z\,\frac{\partial^2 w}{\partial x^2}, \qquad
+\varepsilon_y = -z\,\frac{\partial^2 w}{\partial y^2}, \qquad
+\gamma_{xy} = -2z\,\frac{\partial^2 w}{\partial x\,\partial y}
+\tag{P1.2}
+$$
+:::
+
+Las segundas derivadas son las **curvaturas** de la superficie deformada en las direcciones $x$ e $y$, y la derivada cruzada es la **curvatura de torsión** o alabeo. Las deformaciones varían linealmente en el espesor y se anulan en el plano medio.
+
+Con (P1.1), las otras dos distorsiones son nulas:
+
+$$
+\gamma_{xz} = \frac{\partial u}{\partial z} + \frac{\partial w}{\partial x} = -\frac{\partial w}{\partial x} + \frac{\partial w}{\partial x} = 0, \qquad \gamma_{yz} = 0
+$$
+
+Es decir, la teoría **desprecia la deformación por cortante**, y por eso solo sirve para placas delgadas.
+
+## 1.4 Tensiones
+
+Con $\sigma_z \approx 0$, cada capa paralela al plano medio está en **tensión plana**. La ley de Hooke da:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+\sigma_x &= \frac{E}{1-\nu^2}\,(\varepsilon_x + \nu\,\varepsilon_y) = -\frac{E\,z}{1-\nu^2}\left(\frac{\partial^2 w}{\partial x^2} + \nu\,\frac{\partial^2 w}{\partial y^2}\right)\\[4pt]
+\sigma_y &= \frac{E}{1-\nu^2}\,(\varepsilon_y + \nu\,\varepsilon_x) = -\frac{E\,z}{1-\nu^2}\left(\frac{\partial^2 w}{\partial y^2} + \nu\,\frac{\partial^2 w}{\partial x^2}\right)\\[4pt]
+\tau_{xy} &= G\,\gamma_{xy} = -\frac{E\,z}{1+\nu}\,\frac{\partial^2 w}{\partial x\,\partial y}
+\end{aligned}
+\tag{P1.3}
+$$
+:::
+
+También son lineales en $z$: máximas en las caras y nulas en el plano medio.
+
+## 1.5 Momentos y curvaturas
+
+Las tensiones de cada cara se reducen a su resultante por unidad de ancho. Como son antimétricas respecto al plano medio, no dan axil, solo **momentos**: dos **flectores** y un **torsor**.
+
+$$
+M_x = \int_{-h/2}^{h/2} \sigma_x\,z\,dz, \qquad
+M_y = \int_{-h/2}^{h/2} \sigma_y\,z\,dz, \qquad
+M_{xy} = M_{yx} = \int_{-h/2}^{h/2} \tau_{xy}\,z\,dz
+\tag{P1.4}
+$$
+
+Los torsores de las dos caras son iguales porque $\tau_{xy} = \tau_{yx}$. Al integrar aparece $\int z^2\,dz = h^3/12$, la inercia de una franja de ancho unidad, y se agrupan las constantes en la **rigidez a flexión de la placa**:
+
+::: {.ec-clave}
+$$
+D = \frac{E\,h^3}{12\,(1-\nu^2)}
+\tag{P1.5}
+$$
+:::
+
+$D$ hace en la placa el papel de $EI$ en la viga. Se mide en kN·m (es $EI$ por unidad de ancho). Una losa de hormigón de 20 cm, con $E = 30$ GPa y $\nu = 0{,}2$, tiene $D = 20\,833$ kN·m. Las relaciones entre momentos y curvaturas quedan:
+
+::: {.ec-clave}
+$$
+\begin{aligned}
+M_x &= -D\left(\frac{\partial^2 w}{\partial x^2} + \nu\,\frac{\partial^2 w}{\partial y^2}\right)\\[4pt]
+M_y &= -D\left(\frac{\partial^2 w}{\partial y^2} + \nu\,\frac{\partial^2 w}{\partial x^2}\right)\\[4pt]
+M_{xy} &= -D\,(1-\nu)\,\frac{\partial^2 w}{\partial x\,\partial y}
+\end{aligned}
+\tag{P1.6}
+$$
+:::
+
+Lo que distingue a la placa de la viga es que **los momentos están acoplados**: curvar la placa en una dirección produce momento también en la otra, por efecto Poisson. Al revés, las curvaturas en función de los momentos son:
+
+$$
+\frac{\partial^2 w}{\partial x^2} = -\frac{12\,(M_x - \nu M_y)}{E\,h^3}, \qquad
+\frac{\partial^2 w}{\partial y^2} = -\frac{12\,(M_y - \nu M_x)}{E\,h^3}
+\tag{P1.7}
+$$
+
+Y las tensiones se recuperan de los momentos con la misma fórmula de las vigas, para un ancho unidad:
+
+::: {.ec-clave}
+$$
+\sigma_x = \frac{12\,M_x}{h^3}\,z, \qquad
+\sigma_y = \frac{12\,M_y}{h^3}\,z, \qquad
+\tau_{xy} = \frac{12\,M_{xy}}{h^3}\,z, \qquad
+\sigma_{\max} = \frac{6\,M}{h^2}
+\tag{P1.8}
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Desarrollo: ¿y si el plano medio también se mueve?
+
+Si hay además fuerzas en el plano, los puntos del plano medio tienen desplazamientos $u_0(x, y)$ y $v_0(x, y)$, y (P1.1) pasa a ser $u = u_0 - z\,\partial w/\partial x$, $v = v_0 - z\,\partial w/\partial y$. Las tensiones tienen entonces una parte constante en el espesor:
+
+$$
+\sigma_x = \frac{E}{1-\nu^2}\left(\frac{\partial u_0}{\partial x} + \nu\frac{\partial v_0}{\partial y}\right) - \frac{E z}{1-\nu^2}\left(\frac{\partial^2 w}{\partial x^2} + \nu\frac{\partial^2 w}{\partial y^2}\right)
+$$
+
+La parte constante da los **axiles** $N_x = \int\sigma_x\,dz$, y como $\int z\,dz = 0$ no interviene en los momentos. La parte lineal da los **momentos** y no interviene en los axiles. Los dos problemas, laja y placa, están **desacoplados** y las tensiones se suman:
+
+$$
+\sigma_x = \frac{N_x}{h} + \frac{12\,M_x}{h^3}\,z
+$$
+
+Si no hay fuerzas en el plano ($N_x = N_y = N_{xy} = 0$), $u_0$ y $v_0$ solo pueden ser movimientos de sólido rígido y el plano medio no se deforma. Es la hipótesis 4. Con flechas grandes el desacoplamiento desaparece (apartado 1.9).
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 1 · Tensiones en el espesor
+:::
+
+```{ojs}
+//| echo: false
+viewof esp = Inputs.form({
+  Mx: Inputs.range([-60, 60], {step: 1, value: 30, label: tex`M_x`}),
+  My: Inputs.range([-60, 60], {step: 1, value: 12, label: tex`M_y`}),
+  Mxy: Inputs.range([-30, 30], {step: 1, value: 8, label: tex`M_{xy}`}),
+  Qx: Inputs.range([-100, 100], {step: 1, value: 40, label: tex`Q_x`}),
+  h: Inputs.range([100, 500], {step: 10, value: 200, label: "h (mm)"})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const h = esp.h / 1000, k = 6 / h ** 2 / 1000;
+  const sx = k * esp.Mx, sy = k * esp.My, t = k * esp.Mxy, c = (sx + sy) / 2, R = Math.hypot((sx - sy) / 2, t);
+  return html`<div>${html([dibujoEspesor(esp)])}
+  <p>En la cara inferior: σ<sub>x</sub> = <b>${nc(sx, 2)} MPa</b>, σ<sub>y</sub> = <b>${nc(sy, 2)} MPa</b>, τ<sub>xy</sub> = <b>${nc(t, 2)} MPa</b>. Tensiones principales: ${nc(c + R, 2)} y ${nc(c - R, 2)} MPa. Tensión de Von Mises: ${nc(vonMises(sx, sy, t), 2)} MPa.</p>
+  <p class="nota-fuente">Momentos en kN·m/m y cortante en kN/m. Las tensiones de flexión disminuyen con h² y las de cortante, con h. Duplica el espesor y compruébalo.</p></div>`;
+}
+```
+:::
+
+## 1.6 Equilibrio
+
+Quedan por determinar los **esfuerzos cortantes** $Q_x$ y $Q_y$ (fuerzas verticales por unidad de ancho). No se pueden calcular a partir de las deformaciones, porque la teoría supone $\gamma_{xz} = \gamma_{yz} = 0$. Eso no quiere decir que sean nulos: son los necesarios para el **equilibrio**, igual que en una viga de Navier-Bernoulli.
+
+Consideremos un elemento $dx \times dy \times h$ con la carga $q$ (figura 1.3).
+
+::: {.figura}
+```{ojs}
+//| echo: false
+html([figuraElemento()])
+```
+Figura 1.3. Elemento diferencial de placa, con los esfuerzos en su sentido positivo. En (b) solo se dibujan las caras vistas; en las ocultas los momentos tienen el sentido contrario y no llevan incremento. «+ …» indica el incremento, por ejemplo $M_x + (\partial M_x/\partial x)\,dx$.
+:::
+
+**Equilibrio de fuerzas verticales.** Se dividen todos los términos por $dx\,dy$:
+
+$$
+\frac{\partial Q_x}{\partial x} + \frac{\partial Q_y}{\partial y} + q = 0
+\tag{P1.9}
+$$
+
+**Equilibrio de momentos** respecto a los ejes $y$ y $x$, despreciando infinitésimos de orden superior:
+
+::: {.ec-clave}
+$$
+Q_x = \frac{\partial M_x}{\partial x} + \frac{\partial M_{yx}}{\partial y}, \qquad
+Q_y = \frac{\partial M_y}{\partial y} + \frac{\partial M_{xy}}{\partial x}
+\tag{P1.10}
+$$
+:::
+
+Son la versión bidimensional de $Q = dM/dx$, con el término añadido de la torsión. Sustituyendo (P1.10) en (P1.9):
+
+::: {.ec-clave}
+$$
+\frac{\partial^2 M_x}{\partial x^2} + 2\,\frac{\partial^2 M_{xy}}{\partial x\,\partial y} + \frac{\partial^2 M_y}{\partial y^2} = -q(x, y)
+\tag{P1.11}
+$$
+:::
+
+Es una sola ecuación con tres incógnitas ($M_x$, $M_y$, $M_{xy}$). Por eso **una placa es internamente hiperestática**: el equilibrio no basta y hay que recurrir a las deformaciones. Esa libertad es la que aprovecha el cálculo plástico de placas, donde cualquier reparto de momentos que cumpla (P1.11) sin superar la resistencia es seguro.
+
+::: {.callout-note collapse="true"}
+## Desarrollo: los cortantes, desde el equilibrio de tensiones
+
+Las ecuaciones (P1.10) también salen de las ecuaciones de equilibrio interno. La primera, sin fuerzas de volumen, es
+
+$$
+\frac{\partial\sigma_x}{\partial x} + \frac{\partial\tau_{yx}}{\partial y} + \frac{\partial\tau_{zx}}{\partial z} = 0
+$$
+
+Se multiplica por $z$ y se integra en el espesor. Los dos primeros términos dan $\partial M_x/\partial x + \partial M_{yx}/\partial y$. El tercero se integra por partes:
+
+$$
+\int_{-h/2}^{h/2} z\,\frac{\partial\tau_{zx}}{\partial z}\,dz = \big[z\,\tau_{zx}\big]_{-h/2}^{h/2} - \int_{-h/2}^{h/2}\tau_{zx}\,dz = 0 - Q_x
+$$
+
+porque en las caras no hay tensiones tangenciales. Si en lugar de eso se integra desde la cara superior hasta una cota $z$, se obtiene la distribución de la tensión tangencial vertical:
+
+$$
+\tau_{xz}(z) = -\frac{12\,Q_x}{h^3}\int_{-h/2}^{z}\zeta\,d\zeta = \frac{3\,Q_x}{2h}\left(1 - \frac{4z^2}{h^2}\right)
+$$
+
+Es la **parábola** de la sección rectangular, con máximo $1{,}5\,Q_x/h$ en el plano medio. Así se resuelve la aparente contradicción de la teoría: la deformación $\gamma_{xz}$ se desprecia porque es pequeña, pero la tensión $\tau_{xz}$ existe y se calcula por equilibrio.
+
+Los órdenes de magnitud lo justifican. Con una carga $q$ en una placa de lado $a$, $\sigma_x \sim q\,(a/h)^2$, $\tau_{xz} \sim q\,(a/h)$ y $\sigma_z \sim q$. Si $a/h = 20$, están en la proporción $400 : 20 : 1$. Por eso se desprecian $\sigma_z$ y la deformación por cortante.
+:::
+
+## 1.7 Ecuación de la deformada
+
+Basta sustituir (P1.6) en (P1.11). Los términos con $\nu$ se cancelan y queda la **ecuación de Germain-Lagrange**, que gobierna la flexión de placas delgadas:
+
+::: {.ec-clave}
+$$
+\frac{\partial^4 w}{\partial x^4} + 2\,\frac{\partial^4 w}{\partial x^2\,\partial y^2} + \frac{\partial^4 w}{\partial y^4} = \frac{q(x, y)}{D}
+\qquad\Longleftrightarrow\qquad
+\Delta\Delta w = \frac{q}{D}
+\tag{P1.12}
+$$
+:::
+
+con $\Delta = \dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}$, el operador de Laplace. Es una ecuación en derivadas parciales lineal y de cuarto orden, como la de la viga, $EI\,w^{IV} = q$. Los cortantes quedan:
+
+::: {.ec-clave}
+$$
+Q_x = -D\,\frac{\partial}{\partial x}(\Delta w), \qquad
+Q_y = -D\,\frac{\partial}{\partial y}(\Delta w)
+\tag{P1.13}
+$$
+:::
+
+El **proceso de cálculo** de cualquier placa delgada es siempre el mismo:
+
+1. Resolver (P1.12) con las condiciones de contorno (Tema 2). Se obtiene $w(x, y)$.
+2. Calcular $M_x$, $M_y$ y $M_{xy}$ con (P1.6) y $Q_x$ y $Q_y$ con (P1.13).
+3. Calcular las tensiones con (P1.8) y comprobarlas.
+
+::: {.callout-note collapse="true"}
+## Desarrollo: dos membranas en lugar de una placa
+
+La suma de los dos flectores no depende de los ejes. Se define el **momento reducido**
+
+$$
+\mathcal{M} = \frac{M_x + M_y}{1 + \nu} = -D\,\Delta w
+$$
+
+y la ecuación de cuarto orden se separa en dos de segundo orden:
+
+$$
+\Delta\mathcal{M} = -q, \qquad \Delta w = -\frac{\mathcal{M}}{D}
+$$
+
+Cada una es la ecuación de una **membrana** tensa con una carga repartida: primero $q$ y después $\mathcal{M}/D$. En una placa poligonal apoyada en todo su contorno, $\mathcal{M} = 0$ y $w = 0$ en los bordes, así que se resuelven una detrás de otra. Es la base de un método en diferencias finitas muy cómodo, que se usará en el Tema 5.
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 2 · De la deformada a los esfuerzos
+:::
+
+Elige una deformada. A partir de sus derivadas se obtienen los momentos, los cortantes y la carga que hace falta para producirla. Losa de hormigón ($E = 30$ GPa, $\nu = 0{,}2$) de 4 m de lado en la dirección $x$.
+
+```{ojs}
+//| echo: false
+FORMAS = ({
+  "Doble seno": {f: "dobleSeno", t: "w = w₀ sen(πx/a) sen(πy/b). La carga tiene la misma forma que la flecha. Es el primer término de la solución de Navier (Tema 3)."},
+  "Cilindro": {f: "cilindro", t: "w = w₀ sen(πx/a). Flexión cilíndrica: la placa solo se curva en x, pero My no es nulo. Vale ν·Mx y es el que impide que la placa se curve en y."},
+  "Paraboloide": {f: "paraboloide", t: "Momentos constantes y sin carga ni cortantes: es un estado de flexión pura (Tema 2). Las curvaturas en x e y tienen el mismo signo."},
+  "Silla de montar": {f: "silla", t: "Flexión pura con curvaturas de signo contrario: tampoco hay carga ni cortantes. Con b = a, los dos flectores son iguales y opuestos."},
+  "Torsión": {f: "torsion", t: "w proporcional a (x − a/2)(y − b/2). Solo hay torsor, y es constante. Con b = a es la misma superficie que la silla, girada 45°: lo que en unos ejes es torsor, en otros son flectores."}
+})
+MAGS = new Map([["Momento Mx", "Mx"], ["Momento My", "My"], ["Torsor Mxy", "Mxy"], ["Cortante Qx", "Qx"], ["Cortante Qy", "Qy"], ["Carga q", "q"]])
+viewof def = Inputs.form({
+  forma: Inputs.select(Object.keys(FORMAS), {label: "Forma"}),
+  mag: Inputs.select(MAGS, {label: "Mapa"}),
+  b: Inputs.range([2, 8], {step: 0.5, value: 4, label: "b (m)"}),
+  h: Inputs.range([10, 40], {step: 1, value: 20, label: "h (cm)"}),
+  w0: Inputs.range([0.5, 10], {step: 0.5, value: 2, label: tex`w_0\ (\text{mm})`})
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const a = 4, nu = 0.2, D = rigidez(30e6, def.h / 100, nu), F = FORMAS[def.forma];
+  const fl = FLECHAS[F.f](def.w0 / 1000, a, def.b);
+  const xs = reticula(a, 28), ys = reticula(def.b, 28);
+  const uni = {Mx: "kN·m/m", My: "kN·m/m", Mxy: "kN·m/m", Qx: "kN/m", Qy: "kN/m", q: "kN/m²"};
+  const w = malla(fl, "w", D, nu, xs, ys).map((r) => r.map((v) => 1000 * v));
+  const todas = Object.fromEntries(Object.keys(uni).map((k) => [k, malla(fl, k, D, nu, xs, ys)]));
+  const nombre = (k) => k[0] + (k.length > 1 ? "_" + k.slice(1) : "");
+  const filas = Object.keys(uni).map((k) => { const e = extremos(todas[k]), z = (v) => Math.abs(v) < 1e-6 ? "0" : nc(v, 2);
+    return html`<tr><th>${k[0]}<sub>${k.slice(1)}</sub></th><td class="num">${z(e.min)}</td><td class="num">${z(e.max)}</td><td>${uni[k]}</td></tr>`; });
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start">
+    <div style="flex:1 1 300px;max-width:380px">${html([superficie3D(w, a, def.b, {titulo: "Flecha w"})])}</div>
+    <div style="flex:1 1 240px;max-width:320px">${html([mapaColor(todas[def.mag], a, def.b, {titulo: `${nombre(def.mag)} (${uni[def.mag]})`, unidad: uni[def.mag]})])}</div></div>
+    <p>${F.t}</p>
+    <table class="tabla-res"><tr><th></th><th>mínimo</th><th>máximo</th><th></th></tr>${filas}</table>
+    <p class="nota-fuente">D = ${nc(D, 0)} kN·m · w₀/h = ${nc(def.w0 / (10 * def.h), 3)}. En los mapas, rojo es positivo y azul negativo; los círculos marcan el valor máximo si se alcanza en pocos puntos. Pasa el cursor por el mapa para leer valores.</p></div>`;
+}
+```
+:::
+
+## 1.8 Placa y viga
+
+### Flexión cilíndrica
+
+Si la placa es muy larga en la dirección $y$ y la carga no cambia en esa dirección, lejos de los extremos la deformada es una **superficie cilíndrica**, $w = w(x)$, y la ecuación (P1.12) se reduce a la de una viga:
+
+::: {.ec-clave}
+$$
+D\,\frac{d^4 w}{dx^4} = q, \qquad
+M_x = -D\,\frac{d^2 w}{dx^2}, \qquad
+M_y = \nu\,M_x
+\tag{P1.14}
+$$
+:::
+
+Basta calcular una **franja de ancho unidad** como una viga, con dos diferencias:
+
+- La rigidez es $D = EI/(1-\nu^2)$ y no $EI$. La franja es más rígida que una viga suelta (un 10 % con $\nu = 0{,}3$ y un 4 % con $\nu = 0{,}2$), porque las franjas vecinas le impiden deformarse lateralmente.
+- Ese impedimento produce un momento transversal $M_y = \nu M_x$, aunque la placa no se curve en $y$.
+
+### Trabajo en dos direcciones
+
+Si la placa se apoya en los cuatro bordes y sus lados son parecidos, reparte la carga en las dos direcciones y la torsión también colabora. El resultado es mucho más rígido que una viga. Estos son los valores en el centro de una placa apoyada con carga uniforme y $\nu = 0{,}3$, siendo $a$ el lado corto. Se han calculado con la solución de Navier del Tema 3 y coinciden con los de Timoshenko [@timoshenko1959]:
+
+| $b/a$ | $w\,D/(q a^4)$ | $M_x/(q a^2)$ | $M_y/(q a^2)$ | $w/w_{\text{franja}}$ | $M_x/M_{\text{franja}}$ |
+|---|---|---|---|---|---|
+| 1 | 0,00406 | 0,0479 | 0,0479 | 31 % | 38 % |
+| 1,5 | 0,00772 | 0,0812 | 0,0498 | 59 % | 65 % |
+| 2 | 0,01013 | 0,1017 | 0,0464 | 78 % | 81 % |
+| 3 | 0,01223 | 0,1189 | 0,0406 | 94 % | 95 % |
+| ∞ (franja) | 0,01302 | 0,1250 | 0,0375 | 100 % | 100 % |
+
+Una placa cuadrada tiene menos de un tercio de la flecha de la franja. En cambio, con $b/a > 2$ el lado largo apenas ayuda. Por eso el Eurocódigo 2 [-@en1992], en su apartado 5.3.1, permite tratar como **unidireccional** la parte central de una losa apoyada en cuatro bordes, con carga sobre todo uniforme, si la relación entre sus lados es mayor que 2.
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+Interactivo 3 · ¿Placa o viga? Efecto de la relación de lados
+:::
+
+```{ojs}
+//| echo: false
+viewof rel = Inputs.form({
+  b: Inputs.range([1, 5], {step: 0.05, value: 1.5, label: tex`b/a`}),
+  nu: Inputs.range([0, 0.45], {step: 0.05, value: 0.3, label: tex`\nu`})
+})
+```
+
+```{ojs}
+//| echo: false
+curvaRel = {
+  const fr = franja(1, 1, 1), sale = [];
+  for (let b = 1; b <= 5.001; b += 0.2) {
+    const fl = navier(1, b, 1, CARGAS.uniforme(1), 49);
+    sale.push({b, v: valor(fl, "w", 1, rel.nu, 0.5, b / 2) / fr.w, serie: "flecha w"}, {b, v: valor(fl, "Mx", 1, rel.nu, 0.5, b / 2) / fr.M, serie: "momento Mx"}, {b, v: valor(fl, "My", 1, rel.nu, 0.5, b / 2) / fr.M, serie: "momento My"});
+  }
+  return sale;
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const b = rel.b, nu = rel.nu, fl = navier(1, b, 1, CARGAS.uniforme(1), 49), fr = franja(1, 1, 1);
+  const c = (m) => valor(fl, m, 1, nu, 0.5, b / 2);
+  const w = malla(navier(1, b, 1, CARGAS.uniforme(1), 15), "w", 1, nu, reticula(1, 20), reticula(b, Math.min(40, Math.round(20 * b)))).map((r) => r.map((v) => 1000 * v));
+  const puntos = [{b, v: c("w") / fr.w, serie: "flecha w"}, {b, v: c("Mx") / fr.M, serie: "momento Mx"}, {b, v: c("My") / fr.M, serie: "momento My"}];
+  const fig = Plot.plot({width: 340, height: 270, marginLeft: 45, x: {label: "b/a", domain: [1, 5]}, y: {label: "respecto a la franja biapoyada (%)", domain: [0, 105], ticks: 5, grid: true},
+    color: {legend: true, domain: ["flecha w", "momento Mx", "momento My"], range: [COLOR.comp, COLOR.trac, COLOR.acento]},
+    marks: [Plot.ruleX([b], {stroke: COLOR.suave, strokeDasharray: "3 3"}),
+      Plot.line(curvaRel, {x: "b", y: (d) => 100 * d.v, stroke: "serie", strokeWidth: 2}),
+      Plot.dot(puntos, {x: "b", y: (d) => 100 * d.v, fill: "serie", stroke: "#fff", strokeWidth: 1.5, r: 5})]});
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"><div style="flex:1 1 280px;max-width:360px">${html([superficie3D(w, 1, b, {titulo: "Flecha w·1000·D/(q a⁴)", unidad: "×10⁻³", ancho: 360})])}</div><div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem">${fig}</div></div>
+  <table class="tabla-res"><tr><th>Centro de la placa</th><th>placa</th><th>franja</th><th>relación</th></tr>
+  <tr><td>w·D/(q a⁴)</td><td class="num">${nc(c("w"), 5)}</td><td class="num">${nc(fr.w, 5)}</td><td class="num">${nc(100 * c("w") / fr.w, 0)} %</td></tr>
+  <tr><td>M<sub>x</sub>/(q a²)</td><td class="num">${nc(c("Mx"), 4)}</td><td class="num">${nc(fr.M, 4)}</td><td class="num">${nc(100 * c("Mx") / fr.M, 0)} %</td></tr>
+  <tr><td>M<sub>y</sub>/(q a²)</td><td class="num">${nc(c("My"), 4)}</td><td class="num">${nc(nu * fr.M, 4)}</td><td></td></tr></table>
+  <p class="nota-fuente">Placa apoyada en los cuatro bordes con carga uniforme; a es el lado corto, en la dirección x. El momento M<sub>y</sub> de la franja es ν·M<sub>x</sub>. La gráfica refiere los dos momentos al de la franja, q a²/8.</p></div>`;
+}
+```
+:::
+
+## 1.9 Validez de la teoría
+
+La teoría de Kirchhoff tiene dos límites, uno por flecha y otro por espesor.
+
+### Flechas pequeñas
+
+Al deformarse, el plano medio de una placa se convierte en una superficie curva. Hay dos casos:
+
+- Si la superficie es **desarrollable** (un cilindro o un cono), se puede curvar **sin estirar** el plano medio. Es lo que ocurre en la flexión cilíndrica con un apoyo deslizante. La teoría lineal vale entonces incluso con flechas del orden del espesor o mayores.
+- Si **no es desarrollable** (un casquete, una silla), el plano medio tiene que estirarse, como al intentar envolver una pelota con papel. Aparecen **tensiones de membrana** que la teoría no tiene en cuenta.
+
+El segundo caso es el habitual. Lo que salva a la teoría es que ese estiramiento es del orden de $(w/a)^2$, el **cuadrado** de la flecha, mientras que la flexión depende de la flecha. Con flechas pequeñas frente al espesor, la membrana es despreciable.
+
+::: {.errata}
+**Corrección.** Las diapositivas concluyen que la teoría «será aplicable si la deformación de la placa nos da una superficie desarrollable». Leído así, excluiría casi todas las placas de este bloque, por ejemplo la rectangular apoyada en sus cuatro bordes y la circular con carga uniforme. La teoría **también vale con superficies no desarrollables**, siempre que la flecha sea pequeña frente al espesor. Es la misma condición del 10 % que dan las propias hipótesis.
+:::
+
+Se puede medir el efecto en una placa circular empotrada con carga uniforme y borde inmóvil. Con el método de la energía (el cálculo está en el código de más abajo) y $\nu = 0{,}3$:
+
+$$
+\frac{w}{h} + 0{,}48\left(\frac{w}{h}\right)^3 = \frac{w_{\text{lineal}}}{h}
+\tag{P1.15}
+$$
+
+| Flecha lineal $w_{\text{lineal}}/h$ | 0,1 | 0,2 | 0,3 | 0,5 | 1 | 2 |
+|---|---|---|---|---|---|---|
+| Flecha con membrana $w/h$ | 0,100 | 0,196 | 0,288 | 0,455 | 0,775 | 1,19 |
+| Exceso de la teoría lineal | 0,5 % | 1,9 % | 4 % | 10 % | 29 % | 68 % |
+
+El límite del **10 % del espesor** es, por tanto, muy prudente: el error es del 0,5 %. Con $w/h$ entre 0,2 y 0,3 sigue siendo menor del 5 %. Al ignorar la membrana, la teoría lineal da flechas **mayores** que las reales. En las flechas queda del lado de la seguridad, pero no informa de las tracciones que aparecen en el plano ni de las fuerzas que reciben los apoyos.
+
+### Espesor pequeño
+
+En una placa gruesa la deformación por cortante deja de ser despreciable y la placa real es **más flexible** de lo que predice la teoría. En una placa cuadrada apoyada con carga uniforme y $\nu = 0{,}3$, la flecha del centro aumenta aproximadamente:
+
+$$
+\frac{\Delta w}{w} \approx 5{,}2\left(\frac{h}{a}\right)^2
+\tag{P1.16}
+$$
+
+| $a/h$ | 100 | 50 | 20 | 10 | 5 |
+|---|---|---|---|---|---|
+| Aumento de la flecha | 0,05 % | 0,2 % | 1,3 % | 5,2 % | 21 % |
+
+De ahí el límite de $a/h \approx 10$ del apartado 1.1. La teoría de Mindlin, que incluye el cortante, se verá en el Tema 5.
+
+::: {.callout-note appearance="simple"}
+## Respecto a las diapositivas originales
+
+Se han añadido la clasificación por espesor, el convenio de signos único para todo el bloque, la distribución de $\tau_{xz}$, el momento reducido, la comparación entre placa y viga y las tablas de validez. El espesor se llama siempre $h$; en las diapositivas aparece como $t$ y como $h$.
+:::
+
+## Cálculo con código
+
+El primer bloque comprueba con `sympy` que el equilibrio lleva a la ecuación de la deformada y la aplica a una losa con deformada en doble seno:
+
+```{python}
+import sympy as sp
+
+x, y, a, b, w0 = sp.symbols("x y a b w_0", positive=True)
+D, nu = sp.symbols("D nu", positive=True)
+
+def esfuerzos(w):
+    """Momentos (P1.6) y cortantes (P1.10) a partir de la flecha."""
+    Mx = -D*(sp.diff(w, x, 2) + nu*sp.diff(w, y, 2))
+    My = -D*(sp.diff(w, y, 2) + nu*sp.diff(w, x, 2))
+    Mxy = -D*(1 - nu)*sp.diff(w, x, y)
+    Qx = sp.diff(Mx, x) + sp.diff(Mxy, y)
+    Qy = sp.diff(My, y) + sp.diff(Mxy, x)
+    return Mx, My, Mxy, Qx, Qy
+
+# 1) Con una flecha cualquiera: q = −(∂Qx/∂x + ∂Qy/∂y) = D·ΔΔw
+w = sp.Function("w")(x, y)
+Mx, My, Mxy, Qx, Qy = esfuerzos(w)
+q = -(sp.diff(Qx, x) + sp.diff(Qy, y))
+bilaplaciana = sp.diff(w, x, 4) + 2*sp.diff(w, x, 2, y, 2) + sp.diff(w, y, 4)
+print("q − D·ΔΔw =", sp.simplify(sp.expand(q - D*bilaplaciana).doit()))
+
+# 2) Losa de hormigón de 4 × 6 m y 20 cm con w0 = 2 mm en el centro
+w = w0*sp.sin(sp.pi*x/a)*sp.sin(sp.pi*y/b)
+Mx, My, Mxy, Qx, Qy = esfuerzos(w)
+q = -(sp.diff(Qx, x) + sp.diff(Qy, y))
+E, h = 30e6, 0.20                                   # kN/m² y m
+datos = {a: 4, b: 6, nu: 0.2, w0: 0.002, D: E*h**3/(12*(1 - 0.2**2))}
+centro = {x: 2, y: 3}
+valor = lambda f, p: float(f.subs(datos).subs(p))
+print(f"D = {datos[D]:.0f} kN·m,  q0 = {valor(q, centro):.2f} kN/m²")
+print(f"Mx = {valor(Mx, centro):.2f},  My = {valor(My, centro):.2f},  "
+      f"Mxy(esquina) = {valor(Mxy, {x: 0, y: 0}):.2f} kN·m/m")
+print(f"σx = 6Mx/h² = {6*valor(Mx, centro)/h**2/1000:.2f} MPa en la cara inferior")
+```
+
+El segundo obtiene la ecuación (P1.15) por el método de Ritz: se propone una forma para la flecha y para el desplazamiento radial, y se hace mínima la energía de flexión más la de membrana menos el trabajo de la carga.
+
+```{python}
+r, R, h, W, E = sp.symbols("r R h W E", positive=True)
+C1, C2, qL = sp.symbols("C1 C2 q", real=True)
+nu = sp.Rational(3, 10)
+
+w = W*(1 - r**2/R**2)**2               # flecha: empotrada en r = R
+u = r*(R - r)*(C1 + C2*r)              # movimiento radial: nulo en R
+er = sp.diff(u, r) + sp.diff(w, r)**2/2   # plano medio
+et = u/r
+k1, k2 = sp.diff(w, r, 2), sp.diff(w, r)/r   # curvaturas
+
+integra = lambda f: sp.integrate(sp.expand(f*r), (r, 0, R))
+U_membrana = sp.pi*E*h/(1 - nu**2)*integra(er**2 + et**2 + 2*nu*er*et)
+U_flexion = sp.pi*E*h**3/(12*(1 - nu**2))*integra(k1**2 + k2**2 + 2*nu*k1*k2)
+trabajo = 2*sp.pi*qL*integra(w)
+
+c = sp.solve([sp.diff(U_membrana, C1), sp.diff(U_membrana, C2)], [C1, C2])
+energia = U_flexion + U_membrana.subs(c) - trabajo
+carga = sp.solve(sp.diff(energia, W), qL)[0]
+Drig = E*h**3/(12*(1 - nu**2))
+# Flecha que da la teoría lineal con esa misma carga: q·R⁴/(64D)
+w_lineal = sp.expand(sp.simplify(carga*R**4/(64*Drig)))
+print("w_lineal =", w_lineal)
+print("coeficiente =", float(w_lineal.coeff(W, 3)*h**2))
+```
+
+## Cuestionario resuelto
+
+**1.** ¿Cuánto vale $D$ en una chapa de acero de 10 mm ($E = 210$ GPa, $\nu = 0{,}3$)? ¿Y si se duplica el espesor?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con (P1.5), $D = \dfrac{210 \cdot 10^6 \cdot 0{,}01^3}{12\,(1 - 0{,}09)} = \dfrac{210}{10{,}92} = 19{,}2$ kN·m. Como $D$ depende de $h^3$, al duplicar el espesor se multiplica por 8: $153{,}8$ kN·m.
+:::
+
+**2.** La teoría supone $\gamma_{xz} = 0$. ¿Significa eso que el cortante $Q_x$ es nulo?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+No. Se desprecia la **deformación** por cortante, no la tensión. Los cortantes son necesarios para equilibrar la carga y se obtienen por equilibrio con (P1.10). La tensión $\tau_{xz}$ es parabólica en el espesor, con máximo $1{,}5\,Q_x/h$ en el plano medio.
+:::
+
+**3.** En un punto de una losa de hormigón de 20 cm ($E = 30$ GPa, $\nu = 0{,}2$) los momentos son $M_x = 30$ y $M_y = 12$ kN·m/m. Calcula las tensiones en la cara inferior y la curvatura en la dirección $x$.
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Con (P1.8), $\sigma_x = 6 \cdot 30/0{,}2^2 = 4500$ kN/m² $= 4{,}5$ MPa y $\sigma_y = 6 \cdot 12/0{,}2^2 = 1{,}8$ MPa, las dos de tracción.
+
+Con (P1.7), $\dfrac{\partial^2 w}{\partial x^2} = -\dfrac{12\,(30 - 0{,}2 \cdot 12)}{30 \cdot 10^6 \cdot 0{,}2^3} = -1{,}38 \cdot 10^{-3}$ m⁻¹, un radio de curvatura de unos 725 m. El signo negativo indica que la placa es cóncava hacia arriba, porque $z$ va hacia abajo. $M_y$ reduce la curvatura un 8 % respecto a la que tendría con $M_x$ solo.
+:::
+
+**4.** ¿Qué carga y qué esfuerzos corresponden a la deformada $w = c\,(x^2 - y^2)$?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+Las derivadas segundas son $2c$, $-2c$ y $0$ la cruzada. Con (P1.6), $M_x = -2Dc\,(1-\nu)$, $M_y = +2Dc\,(1-\nu)$ y $M_{xy} = 0$, constantes en toda la placa. Las derivadas cuartas son nulas, así que $q = 0$, y como los momentos son constantes, $Q_x = Q_y = 0$. Es la silla de montar del interactivo 2: un estado de flexión pura que se consigue solo con momentos en los bordes.
+:::
+
+**5.** Una losa de $4 \times 12$ m está apoyada en sus cuatro bordes y tiene carga uniforme. ¿Se puede calcular como viga? ¿Hace falta armadura en la dirección larga?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+La relación de lados es 3, mayor que 2. En la zona central el momento $M_x$ es el 95 % del de la franja biapoyada (con $\nu = 0{,}3$), así que calcularla como viga de 4 m de luz es una aproximación buena y del lado de la seguridad para $M_x$.
+
+Sí hace falta armadura en la dirección larga. $M_y$ no es nulo, porque vale al menos $\nu M_x$, y cerca de los lados cortos la losa sí trabaja en las dos direcciones.
+:::
+
+**6.** Una chapa cuadrada de acero de 1 m de lado y 5 mm de espesor tiene, según la teoría lineal, una flecha de 4 mm. ¿Es fiable ese valor?
+
+::: {.callout-tip collapse="true" appearance="minimal"}
+## Solución
+
+No. Por espesor no hay problema ($a/h = 200$; el cortante es despreciable), pero la flecha es $4/5 = 0{,}8$ veces el espesor, muy por encima del 10 %. Las tensiones de membrana ya son importantes y, si los bordes no se pueden acercar, la flecha real será bastante menor: con la referencia de (P1.15), $w/h \approx 0{,}66$, unos 3,3 mm. Con $a/h = 200$ la chapa está ya en la zona de las membranas.
+:::
+
+## Ejercicios con datos aleatorios
+
+Cada vez que pulses el botón se genera una placa nueva. La resolución se contrasta con el motor numérico y con el equilibrio vertical: la carga total debe ser igual a la suma de los cortantes en los bordes (✓ o ✗).
+
+```{ojs}
+//| echo: false
+viewof semilla = botonContador("🎲 Generar nuevos datos")
+```
+
+```{ojs}
+//| echo: false
+{
+  semilla;
+  const e = ejercicioPlaca();
+  const ns = (v) => nt(v, Math.abs(v) < 1 ? 4 : Math.abs(v) < 10 ? 3 : 2);   // más decimales si el valor es pequeño
+  return html`<div class="ejercicio">
+  <p>Una placa rectangular de ${e.material} de a = ${nc(e.a, 2)} m por b = ${nc(e.b, 3)} m y h = ${e.hmm} mm (E = ${e.EG} GPa, ν = ${nc(e.nu, 1)}) se deforma según w = w₀ sen(πx/a) sen(πy/b), con w₀ = ${nc(e.w0mm, 1)} mm en el centro. Calcula:</p>
+  <ol type="a"><li>la rigidez D;</li><li>la carga q₀ en el centro;</li><li>los momentos en el centro y el torsor en la esquina x = y = 0;</li><li>las tensiones σ<sub>x</sub> y σ<sub>y</sub> en la cara inferior del centro;</li><li>si es aplicable la teoría de placas delgadas con flechas pequeñas.</li></ol>
+  ${plegable("Ver resolución paso a paso",
+    html`<p><b>a)</b> Con (P1.5):</p>`,
+    tex.block`D = \frac{E h^3}{12(1-\nu^2)} = \frac{${e.EG}\cdot 10^6\cdot ${nt(e.h, 3)}^3}{12\,(1-${nt(e.nu, 1)}^2)} = ${ns(e.D)}\ \text{kN}\cdot\text{m}`,
+    html`<p><b>b)</b> Cada derivada segunda en x multiplica w por −(π/a)² = −${nc(e.A, 3)} m⁻², y en y por −(π/b)² = −${nc(e.B, 3)} m⁻². En (P1.12):</p>`,
+    tex.block`q_0 = D\,w_0\left[\left(\tfrac{\pi}{a}\right)^2 + \left(\tfrac{\pi}{b}\right)^2\right]^2 = ${ns(e.D)}\cdot ${nt(e.w0, 4)}\cdot (${nt(e.A, 3)} + ${nt(e.B, 3)})^2 = ${ns(e.q0)}\ \text{kN/m}^2`,
+    html`<p><b>c)</b> Con (P1.6), en el centro:</p>`,
+    tex.block`M_x = D w_0\left[\left(\tfrac{\pi}{a}\right)^2 + \nu\left(\tfrac{\pi}{b}\right)^2\right] = ${ns(e.Mx)}\ \text{kN}\cdot\text{m/m}`,
+    tex.block`M_y = D w_0\left[\left(\tfrac{\pi}{b}\right)^2 + \nu\left(\tfrac{\pi}{a}\right)^2\right] = ${ns(e.My)}\ \text{kN}\cdot\text{m/m}`,
+    html`<p>El torsor en el centro es nulo y en la esquina:</p>`,
+    tex.block`M_{xy}(0,0) = -D(1-\nu)\,w_0\,\frac{\pi^2}{ab} = ${ns(e.Mxy)}\ \text{kN}\cdot\text{m/m}`,
+    html`<p><b>d)</b> Con (P1.8):</p>`,
+    tex.block`\sigma_x = \frac{6M_x}{h^2} = ${nt(e.sx, 2)}\ \text{MPa}, \qquad \sigma_y = \frac{6M_y}{h^2} = ${nt(e.sy, 2)}\ \text{MPa}`,
+    html`<p><b>e)</b> Por espesor, a/h = ${nc(1 / e.ha, 0)}. Por flecha, w₀/h = <b>${nc(e.wh, 3)}</b>: ${e.valida ? "cumple el límite de 0,1 y la teoría es aplicable." : "supera el límite de 0,1. Las tensiones de membrana empiezan a contar y el resultado es solo orientativo."}</p>
+    <p>Comprobación: motor numérico y equilibrio vertical ${ok(e.ok)}</p>`)}
+  </div>`;
+}
+```
+
+## Test de autoevaluación
+
+```{ojs}
+//| echo: false
+//| output: false
+test = crearTest(6)
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(1, "Según la hipótesis de Kirchhoff, una recta normal al plano medio…",
+  ["se curva al deformarse la placa", "sigue recta y normal al plano medio deformado", "sigue recta y vertical", "se acorta"], 1,
+  "De ahí salen u = −z ∂w/∂x y v = −z ∂w/∂y (P1.1).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(2, "La rigidez D de una placa se mide en…",
+  ["kN·m²", "kN/m", "kN·m", "kN/m²"], 2,
+  "Es EI (kN·m²) por unidad de ancho (m).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(3, "Una placa se deforma en un cilindro, w = w(x). El momento My vale…",
+  ["cero, porque no hay curvatura en y", "ν·Mx", "Mx", "Mx/ν"], 1,
+  "Con ∂²w/∂y² = 0, en (P1.6) queda My = −Dν ∂²w/∂x² = ν·Mx.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(4, "Los cortantes Qx y Qy se obtienen…",
+  ["de la deformación γxz", "del equilibrio de momentos del elemento", "de la ley de Hooke", "no existen en placas delgadas"], 1,
+  "La teoría supone γxz = 0, así que solo se pueden obtener por equilibrio (P1.10).")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(5, "Una placa cuadrada apoyada en sus cuatro bordes tiene, respecto a una franja biapoyada de la misma luz, una flecha de aproximadamente…",
+  ["el 31 %", "el 50 %", "el 78 %", "el 100 %"], 0,
+  "0,00406 frente a 0,01302, en unidades de q a⁴/D, con ν = 0,3.")
+```
+
+```{ojs}
+//| echo: false
+test.pregunta(6, "Si la flecha es del orden del espesor, la teoría de placas delgadas con flechas pequeñas…",
+  ["es exacta", "da flechas menores que las reales", "da flechas mayores que las reales si los bordes no se pueden acercar", "solo falla en placas circulares"], 2,
+  "Ignora las tensiones de membrana, que ayudan a resistir la carga.")
+```
+
+```{ojs}
+//| echo: false
+test.marcador()
+```
+
+## Para saber más
+
+- La referencia clásica es *Theory of Plates and Shells* [@timoshenko1959]. Los capítulos 1, 2 y 4 tratan la flexión cilíndrica, la flexión pura y la ecuación de la deformada, y el 13, las flechas grandes.
+- En español y de acceso abierto, *Análisis de placas*, de la Universidad de Granada [@gallego_placas], y el prontuario de los mismos profesores [@gallego2007], con el que se han contrastado las fórmulas de este tema.
+- El curso *Plates and Shells* del MIT [@wierzbicki2007] obtiene las ecuaciones por métodos energéticos y trata el acoplamiento entre flexión y membrana.

@@ -1,0 +1,38 @@
+// Generadores de ejercicios del Bloque II con datos aleatorios: resolución con fórmulas
+// cerradas y contraste independiente con el motor numérico.
+import * as P from "./placas.js";
+
+const entero = (rng, min, max, paso = 1) => min + paso * Math.floor(rng() * (Math.floor((max - min) / paso) + 1));
+const elegir = (rng, lista) => lista[Math.floor(rng() * lista.length)];
+const cerca = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
+
+// Tema 1 · Placa apoyada cuya deformada es w = w0 sen(πx/a) sen(πy/b). Unidades: kN y m
+export function ejercicioPlaca(rng = Math.random) {
+  const acero = rng() < 0.6;
+  const mat = acero ? { nombre: "acero", E: 210, nu: 0.3 } : { nombre: "hormigón", E: 30, nu: 0.2 };
+  const hmm = acero ? entero(rng, 6, 15) : entero(rng, 12, 30, 2) * 10, h = hmm / 1000;   // mm y m
+  const a = acero ? entero(rng, 4, 10) / 4 : entero(rng, 6, 12) / 2;                      // m
+  const b = a * elegir(rng, [1, 1.25, 1.5, 2]);
+  // acero: flecha como fracción del espesor; hormigón: la que da de 1 a 3 MPa de tracción
+  const bruta = acero ? hmm * elegir(rng, [0.05, 0.08, 0.2, 0.4])
+    : elegir(rng, [1, 2, 3]) * 1e6 * (2 * (1 - mat.nu ** 2) * a ** 2) / (mat.E * 1e6 * h * Math.PI ** 2);
+  const w0mm = Math.max(0.1, Math.round(bruta * 10) / 10), w0 = w0mm / 1000;
+  const E = mat.E * 1e6, nu = mat.nu;                         // kN/m²
+  const D = P.rigidez(E, h, nu);
+  const A = (Math.PI / a) ** 2, B = (Math.PI / b) ** 2;
+  const q0 = D * w0 * (A + B) ** 2;                           // carga en el centro
+  const Mx = D * w0 * (A + nu * B), My = D * w0 * (B + nu * A);
+  const Mxy = -D * (1 - nu) * w0 * Math.sqrt(A * B);          // en la esquina (0, 0)
+  const sx = (6 * Mx) / h ** 2 / 1000, sy = (6 * My) / h ** 2 / 1000;   // MPa
+  // contraste: motor numérico y equilibrio global (carga total = reacciones de los bordes + esquinas)
+  const fl = P.FLECHAS.dobleSeno(w0, a, b), v = (m, x, y) => P.valor(fl, m, D, nu, x, y);
+  const total = q0 * (4 * a * b) / Math.PI ** 2;
+  const n = 400; let Qb = 0;                                  // cortantes en el contorno
+  for (let i = 0; i < n; i++) {
+    Qb += 2 * v("Qx", 0, ((i + 0.5) * b) / n) * (b / n) + 2 * v("Qy", ((i + 0.5) * a) / n, 0) * (a / n);
+  }
+  const ok = cerca(v("q", a / 2, b / 2), q0) && cerca(v("Mx", a / 2, b / 2), Mx) && cerca(v("My", a / 2, b / 2), My)
+    && cerca(v("Mxy", 0, 0), Mxy) && cerca(Qb, total, 1e-4);
+  return { material: mat.nombre, EG: mat.E, nu, hmm, h, a, b, w0mm, w0, D, A, B, q0, Mx, My, Mxy, sx, sy,
+           wh: w0 / h, ha: h / a, valida: w0 / h <= 0.1 + 1e-9, ok };
+}
