@@ -29,6 +29,9 @@ El texto de las diapositivas se ha completado con material de libre acceso de un
 - **Wierzbicki (2007)**, MIT OpenCourseWare: acoplamiento entre flexión y membrana.
 - **Eurocódigo 2 (EN 1992-1-1)**: losas unidireccionales y bidireccionales y armadura de esquina.
 - **ISO 15310**: ensayo de torsión de placas para medir el módulo de cortante.
+- **Westergaard (1926)**: momentos en losas de hormigón sobre el terreno con cargas concentradas.
+- **Terzaghi (1955)**: de qué depende el módulo de balasto.
+- **Reissner (1945)** y **Mindlin (1951)**: teorías de placas con deformación por cortante.
 
 ## Sobre las figuras y las fórmulas
 

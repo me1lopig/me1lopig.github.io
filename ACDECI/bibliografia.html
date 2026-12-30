@@ -62,8 +62,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1787e04236f08bfe3344ea764aef2c56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-324f4fcfe64c222c603c912ddfd94f0f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8da1fe7e50b2dc0368517b818f21a5fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8f1a4bde6799ef4d469d4d0610c8e9d6.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -167,6 +167,10 @@ div.csl-indent {
         <li>
     <a class="dropdown-item" href="./placas4.html">
  <span class="dropdown-text">4 · Placas circulares</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./placas5.html">
+ <span class="dropdown-text">5 · Lecho elástico, Mindlin y diferencias finitas</span></a>
   </li>  
     </ul>
   </li>
@@ -300,6 +304,12 @@ div.csl-indent {
  <span class="menu-text">Placas · Tema 4. Placas circulares</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 5. Lecho elástico, placas gruesas y diferencias finitas</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -387,6 +397,9 @@ div.csl-indent {
 <li><strong>Wierzbicki (2007)</strong>, MIT OpenCourseWare: acoplamiento entre flexión y membrana.</li>
 <li><strong>Eurocódigo 2 (EN 1992-1-1)</strong>: losas unidireccionales y bidireccionales y armadura de esquina.</li>
 <li><strong>ISO 15310</strong>: ensayo de torsión de placas para medir el módulo de cortante.</li>
+<li><strong>Westergaard (1926)</strong>: momentos en losas de hormigón sobre el terreno con cargas concentradas.</li>
+<li><strong>Terzaghi (1955)</strong>: de qué depende el módulo de balasto.</li>
+<li><strong>Reissner (1945)</strong> y <strong>Mindlin (1951)</strong>: teorías de placas con deformación por cortante.</li>
 </ul>
 </section>
 <section id="sobre-las-figuras-y-las-fórmulas" class="level2">
@@ -428,6 +441,12 @@ Gavin, Henri P. 2015. <span>«Plastic Analysis of Beams»</span>. CEE 201L, Depa
 <div id="ref-iso15310" class="csl-entry" role="listitem">
 <em>ISO 15310:1999. Fibre-reinforced plastic composites. Determination of the in-plane shear modulus by the plate twist method</em>. 1999. International Organization for Standardization. <a href="https://www.iso.org/standard/26468.html">https://www.iso.org/standard/26468.html</a>.
 </div>
+<div id="ref-mindlin1951" class="csl-entry" role="listitem">
+Mindlin, Raymond D. 1951. <span>«Influence of Rotatory Inertia and Shear on Flexural Motions of Isotropic, Elastic Plates»</span>. <em>Journal of Applied Mechanics</em> 18 (1): 31-38.
+</div>
+<div id="ref-reissner1945" class="csl-entry" role="listitem">
+Reissner, Eric. 1945. <span>«The Effect of Transverse Shear Deformation on the Bending of Elastic Plates»</span>. <em>Journal of Applied Mechanics</em> 12: A69-77.
+</div>
 <div id="ref-rus2008" class="csl-entry" role="listitem">
 Rus Carlborg, Guillermo. 2008. <em>Cálculo plástico de estructuras de barras: teoría</em>. 3.ª ed. Departamento de Mecánica de Estructuras e Ingeniería Hidráulica, Universidad de Granada. <a href="https://www.ugr.es/~grus/docencia/ae/download/libro_plasticidad.pdf">https://www.ugr.es/~grus/docencia/ae/download/libro_plasticidad.pdf</a>.
 </div>
@@ -437,6 +456,9 @@ Steel Construction Institute. 2018. <span>«The resistance of cross sections sub
 <div id="ref-strobe" class="csl-entry" role="listitem">
 ———. s.&nbsp;f. <span>«STROBE: Stronger Steels in the Built Environment. Webinar 2: Structural design of high strength steels»</span>. Proyecto RFCS 743504. <a href="https://steel-sci.com/assets/downloads/STROBE-Presentation-SS-Webinar-2.pdf">https://steel-sci.com/assets/downloads/STROBE-Presentation-SS-Webinar-2.pdf</a>.
 </div>
+<div id="ref-terzaghi1955" class="csl-entry" role="listitem">
+Terzaghi, Karl. 1955. <span>«Evaluation of Coefficients of Subgrade Reaction»</span>. <em>Géotechnique</em> 5 (4): 297-326. <a href="https://doi.org/10.1680/geot.1955.5.4.297">https://doi.org/10.1680/geot.1955.5.4.297</a>.
+</div>
 <div id="ref-timoshenko1959" class="csl-entry" role="listitem">
 Timoshenko, Stephen P., y S. Woinowsky-Krieger. 1959. <em>Theory of Plates and Shells</em>. 2.ª ed. New York: McGraw-Hill.
 </div>
@@ -445,6 +467,9 @@ Ventsel, Eduard, y Theodor Krauthammer. 2001. <em>Thin Plates and Shells: Theory
 </div>
 <div id="ref-vicente1973" class="csl-entry" role="listitem">
 Vicente Ortiz, A. 1973. <em>Cálculo de estructuras. Métodos plásticos</em>. Madrid: Escuela Técnica Superior de Ingenieros de Caminos, Canales y Puertos, Universidad Politécnica de Madrid.
+</div>
+<div id="ref-westergaard1926" class="csl-entry" role="listitem">
+Westergaard, Harald M. 1926. <span>«Computation of Stresses in Concrete Roads»</span>. En <em>Proceedings of the Fifth Annual Meeting of the Highway Research Board, Part I</em>, 90-118.
 </div>
 <div id="ref-wierzbicki2007" class="csl-entry" role="listitem">
 Wierzbicki, Tomasz. 2007. <span>«2.081J Plates and Shells. Lecture Notes»</span>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/2-081j-plates-and-shells-spring-2007/1bd32d641a2b41ca518591d981405393_lecturenote.pdf">https://ocw.mit.edu/courses/2-081j-plates-and-shells-spring-2007/1bd32d641a2b41ca518591d981405393_lecturenote.pdf</a>.

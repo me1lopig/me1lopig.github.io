@@ -97,8 +97,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1787e04236f08bfe3344ea764aef2c56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-324f4fcfe64c222c603c912ddfd94f0f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8da1fe7e50b2dc0368517b818f21a5fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8f1a4bde6799ef4d469d4d0610c8e9d6.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -234,6 +234,10 @@ window.Quarto = {
     <a class="dropdown-item" href="./placas4.html">
  <span class="dropdown-text">4 · Placas circulares</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./placas5.html">
+ <span class="dropdown-text">5 · Lecho elástico, Mindlin y diferencias finitas</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -364,6 +368,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./placas4.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Placas · Tema 4. Placas circulares</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 5. Lecho elástico, placas gruesas y diferencias finitas</span></a>
   </div>
 </li>
       </ul>
@@ -1159,7 +1169,7 @@ M_y = \nu\,M_x
 </tr>
 </tbody>
 </table>
-<p>De ahí el límite de <span class="math inline">\(a/h \approx 10\)</span> del apartado 1.1. La teoría de Mindlin, que incluye el cortante, se verá en el Tema 5.</p>
+<p>De ahí el límite de <span class="math inline">\(a/h \approx 10\)</span> del apartado 1.1. La teoría de Mindlin, que incluye el cortante, se ve en el <a href="./placas5.html#placas-gruesas-teoría-de-mindlin">Tema 5</a>.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1178,7 +1188,7 @@ Respecto a las diapositivas originales
 <section id="cálculo-con-código" class="level2">
 <h2 class="anchored" data-anchor-id="cálculo-con-código">Cálculo con código</h2>
 <p>El primer bloque comprueba con <code>sympy</code> que el equilibrio lleva a la ecuación de la deformada y la aplica a una losa con deformada en doble seno:</p>
-<div id="10819d30" class="cell" data-execution_count="1">
+<div id="6ee40168" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>x, y, a, b, w0 <span class="op">=</span> sp.symbols(<span class="st">"x y a b w_0"</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
@@ -1220,7 +1230,7 @@ Mx = 27.99,  My = 16.56,  Mxy(esquina) = -13.71 kN·m/m
 </div>
 </div>
 <p>El segundo obtiene la ecuación (P1.15) por el método de Ritz: se propone una forma para la flecha y para el desplazamiento radial, y se hace mínima la energía de flexión más la de membrana menos el trabajo de la carga.</p>
-<div id="d78fe1c8" class="cell" data-execution_count="2">
+<div id="60f4ff67" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>r, R, h, W, E <span class="op">=</span> sp.symbols(<span class="st">"r R h W E"</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>C1, C2, qL <span class="op">=</span> sp.symbols(<span class="st">"C1 C2 q"</span>, real<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>nu <span class="op">=</span> sp.Rational(<span class="dv">3</span>, <span class="dv">10</span>)</span>

@@ -97,8 +97,8 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1787e04236f08bfe3344ea764aef2c56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-324f4fcfe64c222c603c912ddfd94f0f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8da1fe7e50b2dc0368517b818f21a5fb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8f1a4bde6799ef4d469d4d0610c8e9d6.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -234,6 +234,10 @@ window.Quarto = {
     <a class="dropdown-item" href="./placas4.html">
  <span class="dropdown-text">4 · Placas circulares</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./placas5.html">
+ <span class="dropdown-text">5 · Lecho elástico, Mindlin y diferencias finitas</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -364,6 +368,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./placas4.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Placas · Tema 4. Placas circulares</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./placas5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Placas · Tema 5. Lecho elástico, placas gruesas y diferencias finitas</span></a>
   </div>
 </li>
       </ul>
@@ -1128,7 +1138,7 @@ w = \frac{4\,q_0 a^4}{\pi^5 D}\sum_{m=1,3,5,\ldots}\frac{1}{m^5}\Bigg[&amp;1 - \
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Ni Navier ni Lévy lo resuelven directamente. Se hace por <strong>superposición</strong>: a la placa apoyada con su carga se le suman las soluciones de la misma placa apoyada con momentos repartidos en los bordes (están en el prontuario de Granada <span class="citation" data-cites="gallego2007">(<a href="#ref-gallego2007" role="doc-biblioref">2007</a>)</span>). Los momentos se ajustan para que el giro total de cada borde sea nulo. Hay que resolver un sistema de ecuaciones con todos los términos a la vez.</p>
-<p>El resultado para la placa <strong>cuadrada</strong> con carga uniforme y <span class="math inline">\(\nu = 0{,}3\)</span> es <span class="math inline">\(w = 0{,}00126\,q_0 a^4/D\)</span> en el centro, con momentos de <span class="math inline">\(0{,}0229\,q_0 a^2\)</span> en el centro y <span class="math inline">\(-0{,}0513\,q_0 a^2\)</span> en el centro de los bordes. La flecha es menos de un tercio de la de la placa apoyada. En el Tema 5 se obtiene con diferencias finitas.</p>
+<p>El resultado para la placa <strong>cuadrada</strong> con carga uniforme y <span class="math inline">\(\nu = 0{,}3\)</span> es <span class="math inline">\(w = 0{,}00126\,q_0 a^4/D\)</span> en el centro, con momentos de <span class="math inline">\(0{,}0229\,q_0 a^2\)</span> en el centro y <span class="math inline">\(-0{,}0513\,q_0 a^2\)</span> en el centro de los bordes. La flecha es menos de un tercio de la de la placa apoyada. En el <a href="./placas5.html#cálculo-con-código">Tema 5</a> se obtiene con diferencias finitas.</p>
 </div>
 </div>
 </div>
@@ -1246,7 +1256,7 @@ Respecto a las diapositivas originales
 <section id="cálculo-con-código" class="level2">
 <h2 class="anchored" data-anchor-id="cálculo-con-código">Cálculo con código</h2>
 <p>El primer bloque programa el método de Navier para cualquier carga y el segundo, la solución de Lévy (P3.20). Coinciden.</p>
-<div id="6a68b242" class="cell" data-execution_count="1">
+<div id="fb8b2bef" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> navier(a, b, D, nu, carga, N<span class="op">=</span><span class="dv">99</span>):</span>
@@ -1293,7 +1303,7 @@ puntual, 50 kN           w = 0.81 mm (centro)
 Anclaje de esquina con la carga uniforme: R = 15.7 kN</code></pre>
 </div>
 </div>
-<div id="892dd01d" class="cell" data-execution_count="2">
+<div id="b373172a" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> levy(x, y, a, b, D, q0, terminos<span class="op">=</span><span class="dv">10</span>):</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Flecha (P3.20), con el origen de y en el centro de la placa."""</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> <span class="fl">0.0</span></span>

@@ -90,9 +90,9 @@ export function mapaColor(m, a, b, { titulo = "", unidad = "", dec = 2, ancho = 
 export function superficie3D(w, a, b, { titulo = "", unidad = "mm", dec = 2, realce = 0.22, ancho = 380, tenue = null } = {}) {
   const ny = w.length - 1, nx = w[0].length - 1, L = Math.max(a, b), W = ancho;
   const esc = (W - 84) / ((a + b) * C30), e = escalaDe(w, true), kz = e.abs < 1e-12 ? 0 : (realce * L) / e.abs;
-  const arriba = Math.max(0, -e.min * kz) * esc, abajo = Math.max(0, e.max * kz) * esc;
+  const arriba = Math.max(0, -e.min * kz) * esc;
   const cy = 34 + arriba, alto = (a + b) * S30 * esc;
-  const P = perspectiva(42 + b * C30 * esc, cy, esc), H = cy + alto + Math.max(16, abajo * 0.55) + 46;
+  const P = perspectiva(42 + b * C30 * esc, cy, esc), bajo = Math.max(...w.map((fl, i) => Math.max(...fl.map((v, j) => P((j * a) / nx, (i * b) / ny, v * kz)[1])))), H = Math.max(cy + alto + 16, bajo + 8) + 46;
   let s = abrir(W, H, 12, "Superficie deformada en perspectiva") + (titulo ? texto(W / 2, 16, titulo, 'text-anchor="middle" font-weight="600"') : "");
   const borde = [[0, 0], [a, 0], [a, b], [0, b]].map(([x, y]) => P(x, y));
   s += poli(borde, `fill="none" stroke="${COLOR.suave}" stroke-dasharray="4 3"`);

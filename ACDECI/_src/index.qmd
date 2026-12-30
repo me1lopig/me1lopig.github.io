@@ -33,7 +33,8 @@ Apuntes de la asignatura convertidos en una web de estudio, en dos bloques: **c�
 <a class="tema activo" href="placas2.html"><span class="num">Tema 2</span><h3>Placas rectangulares I</h3><p>Círculo de Mohr de momentos, condiciones de contorno, cortante de Kirchhoff, reacciones y fuerzas de esquina, y flexión pura.</p></a>
 <a class="tema activo" href="placas3.html"><span class="num">Tema 3</span><h3>Placas rectangulares II</h3><p>Series de Fourier, método de Navier con distintas cargas, carga puntual, método de Lévy y placa triangular de Nadai.</p></a>
 <a class="tema activo" href="placas4.html"><span class="num">Tema 4</span><h3>Placas circulares</h3><p>Ecuaciones en polares, flexión axisimétrica de placas macizas y coronas, y cargas no axisimétricas.</p></a>
-<div class="tema pendiente"><span class="num">En preparación</span><h3>Temas 5 y 6</h3><p>Lecho elástico, placas gruesas, diferencias finitas y líneas de rotura.</p></div>
+<a class="tema activo" href="placas5.html"><span class="num">Tema 5</span><h3>Lecho elástico, placas gruesas y diferencias finitas</h3><p>Soleras y losas de cimentación, teoría de Mindlin y resolución numérica con cualquier combinación de bordes.</p></a>
+<div class="tema pendiente"><span class="num">En preparación</span><h3>Tema 6</h3><p>Líneas de rotura en losas de hormigón armado.</p></div>
 </div>
 ```
 

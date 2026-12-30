@@ -2,6 +2,7 @@
 // cerradas y contraste independiente con el motor numérico.
 import * as P from "./placas.js";
 import * as C from "./placas-circulares.js";
+import * as A from "./placas-ampliacion.js";
 
 const entero = (rng, min, max, paso = 1) => min + paso * Math.floor(rng() * (Math.floor((max - min) / paso) + 1));
 const elegir = (rng, lista) => lista[Math.floor(rng() * lista.length)];
@@ -87,4 +88,15 @@ export function ejercicioTapa(rng = Math.random) {
   const f = C.axisimetrica({ a, D, nu, q: p, ext: emp ? "empotrado" : "apoyado" });
   const ok = cerca(f.w(0) * 1e3, w0 * 1e3, 1e-8) && cerca(f.Mr(0), Mc, 1e-8) && Math.abs(f.Mr(a) - Mb) < 1e-8 && cerca(-f.Qr(a) * 2 * Math.PI * a, p * Math.PI * a * a, 1e-8);
   return { amm, a, p, emp, nu, hmm, h, D, w0, Mc, Mb, Mmax, sig, wh: w0 / h, ha: h / a, valida: w0 / h <= 0.1, ok };
+}
+
+// Tema 5 · Solera de hormigón con una carga concentrada en el interior (Westergaard). kN y m
+export function ejercicioSolera(rng = Math.random) {
+  const P0 = entero(rng, 6, 24) * 5, ccm = elegir(rng, [10, 12, 15, 20]), c = ccm / 100, hcm = entero(rng, 15, 30), h = hcm / 100;
+  const k = entero(rng, 2, 10) * 10000, E = 30e6, nu = 0.2, D = P.rigidez(E, h, nu), l = A.radioRigidez(D, k);
+  const w0 = A.flechaPuntual(P0, D, k), p0 = k * w0, M = A.momentoWestergaard(P0, nu, c, l), sig = (6 * M) / h ** 2 / 1000;
+  // contraste: integral de Hankel de la losa indefinida, con carga casi puntual y con la carga repartida
+  const f = A.losaIndefinida({ D, k, nu, P: P0, c }), g = A.losaIndefinida({ D, k, nu, P: P0, c: 0.03 * l });
+  const ok = cerca(g.w(0) * 1e3, w0 * 1e3, 2e-3) && cerca(f.Mr(0), M, 5e-3);
+  return { P: P0, ccm, c, hcm, h, k, E, nu, D, l, w0, p0, M, sig, despega: 3.915 * l, ok };
 }

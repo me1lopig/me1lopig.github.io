@@ -479,7 +479,7 @@ La gran ventaja de Lévy es que las condiciones en $y = \pm b/2$ solo cambian el
 
 Ni Navier ni Lévy lo resuelven directamente. Se hace por **superposición**: a la placa apoyada con su carga se le suman las soluciones de la misma placa apoyada con momentos repartidos en los bordes (están en el prontuario de Granada [-@gallego2007]). Los momentos se ajustan para que el giro total de cada borde sea nulo. Hay que resolver un sistema de ecuaciones con todos los términos a la vez.
 
-El resultado para la placa **cuadrada** con carga uniforme y $\nu = 0{,}3$ es $w = 0{,}00126\,q_0 a^4/D$ en el centro, con momentos de $0{,}0229\,q_0 a^2$ en el centro y $-0{,}0513\,q_0 a^2$ en el centro de los bordes. La flecha es menos de un tercio de la de la placa apoyada. En el Tema 5 se obtiene con diferencias finitas.
+El resultado para la placa **cuadrada** con carga uniforme y $\nu = 0{,}3$ es $w = 0{,}00126\,q_0 a^4/D$ en el centro, con momentos de $0{,}0229\,q_0 a^2$ en el centro y $-0{,}0513\,q_0 a^2$ en el centro de los bordes. La flecha es menos de un tercio de la de la placa apoyada. En el [Tema 5](placas5.qmd#cálculo-con-código) se obtiene con diferencias finitas.
 :::
 
 ## 3.5 Solución de Nadai: la placa triangular
