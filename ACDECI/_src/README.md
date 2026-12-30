@@ -14,7 +14,7 @@ Apuntes interactivos en dos bloques: I, cálculo plástico de secciones y vigas,
 | `index.qmd` | Portada |
 | `introduccion.qmd` | Introducción al cálculo plástico |
 | `tema1.qmd` … `tema5.qmd` | Tracción y compresión, flexión pura, flexión simple, flexión y compresión compuestas, vigas |
-| `placas1.qmd` … | Bloque II, placas: 1, conceptos generales; 2, placas rectangulares I; 3, placas rectangulares II; 4, placas circulares; 5, lecho elástico, Mindlin y diferencias finitas; 6, líneas de rotura (prontuario, en preparación) |
+| `placas1.qmd` … | Bloque II, placas: 1, conceptos generales; 2, placas rectangulares I; 3, placas rectangulares II; 4, placas circulares; 5, lecho elástico, Mindlin y diferencias finitas; 6, líneas de rotura |
 | `CORRECCIONES.md` | Diferencias entre las diapositivas de placas y la web |
 | `prontuario.qmd` | Resumen de fórmulas y calculadora de secciones |
 | `bibliografia.qmd` | Fuentes usadas |
@@ -26,6 +26,7 @@ Apuntes interactivos en dos bloques: I, cálculo plástico de secciones y vigas,
 | `ojs/placas-circulares.js` | Motor de placas circulares: macizas y coronas con distintos bordes, carga lineal y carga puntual descentrada |
 | `ojs/placas-ampliacion.js` | Lecho elástico de Winkler, placas gruesas de Mindlin y diferencias finitas con bordes apoyados, empotrados o libres |
 | `ojs/lineas-rotura.js` | Líneas de rotura: mecanismos de losas rectangulares y poligonales, trabajos virtuales, cota inferior y sección de losa |
+| `ojs/calculadora-placas.js` | Calculadoras y tablas de coeficientes del prontuario de placas |
 | `ojs/ejercicios-placas.js` | Generadores de ejercicios de placas |
 | `ojs/dibujo-placas.js` | Superficies en perspectiva, mapas de color, diagramas en el espesor y figuras del Tema 1 de placas |
 | `ojs/dibujo-placas2.js` | Círculo de Mohr, bordes, reacciones y figuras del Tema 2 de placas |

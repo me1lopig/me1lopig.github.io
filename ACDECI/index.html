@@ -186,10 +186,21 @@ window.Quarto = {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="./prontuario.html"> 
-<span class="menu-text">Prontuario</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-prontuarios" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Prontuarios</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-prontuarios">    
+        <li>
+    <a class="dropdown-item" href="./prontuario.html">
+ <span class="dropdown-text">Cálculo plástico</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./prontuario-placas.html">
+ <span class="dropdown-text">Placas</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./bibliografia.html"> 
 <span class="menu-text">Bibliografía</span></a>
@@ -281,6 +292,12 @@ window.Quarto = {
  <span class="menu-text">Tema 5. Vigas: rótulas plásticas y mecanismos</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./prontuario.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prontuario de cálculo plástico</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -328,14 +345,14 @@ window.Quarto = {
  <span class="menu-text">Placas · Tema 6. Líneas de rotura</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./prontuario.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Prontuario</span></a>
+  <a href="./prontuario-placas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prontuario de placas</span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./bibliografia.html" class="sidebar-item-text sidebar-link">
@@ -399,12 +416,12 @@ window.Quarto = {
 <a class="tema activo" href="placas4.html"><span class="num">Tema 4</span><h3 class="anchored">Placas circulares</h3><p>Ecuaciones en polares, flexión axisimétrica de placas macizas y coronas, y cargas no axisimétricas.</p></a>
 <a class="tema activo" href="placas5.html"><span class="num">Tema 5</span><h3 class="anchored">Lecho elástico, placas gruesas y diferencias finitas</h3><p>Soleras y losas de cimentación, teoría de Mindlin y resolución numérica con cualquier combinación de bordes.</p></a>
 <a class="tema activo" href="placas6.html"><span class="num">Tema 6</span><h3 class="anchored">Líneas de rotura</h3><p>Cálculo plástico de losas de hormigón armado: mecanismos, trabajos virtuales, efecto de esquina, cotas inferiores y análisis automático.</p></a>
-<div class="tema pendiente"><span class="num">En preparación</span><h3 class="anchored">Prontuario de placas</h3><p>Resumen de fórmulas del Bloque II y calculadora.</p></div>
+<a class="tema activo" href="prontuario-placas.html"><span class="num">Prontuario</span><h3 class="anchored">Fórmulas y calculadoras</h3><p>Resumen de las fórmulas del Bloque II, tablas de coeficientes y calculadoras de placas rectangulares, circulares y losas de hormigón.</p></a>
 </div>
 </section>
 <section id="cómo-usar-estos-apuntes" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-usar-estos-apuntes">Cómo usar estos apuntes</h2>
-<p>Los interactivos funcionan en el navegador y no hace falta instalar nada. El código de Python se puede copiar con el botón de la esquina de cada bloque; solo usa <code>numpy</code>, <code>sympy</code> y <code>matplotlib</code>.</p>
+<p>Los interactivos funcionan en el navegador y no hace falta instalar nada. El código de Python se puede copiar con el botón de la esquina de cada bloque; solo usa <code>numpy</code>, <code>scipy</code>, <code>sympy</code> y <code>matplotlib</code>.</p>
 <p><strong>Notación y unidades del Bloque I.</strong> <span class="math inline">\(\sigma_f\)</span> es la tensión de fluencia o de plastificación (límite elástico) y <span class="math inline">\(E\)</span> el módulo de elasticidad. Las tensiones van en MPa (N/mm²), las dimensiones de las secciones en mm, los esfuerzos axiles en kN y los momentos en kN·m. <strong>Las tracciones son positivas y las compresiones negativas</strong>. Un momento flector positivo comprime la fibra superior. <span class="math inline">\(M_e\)</span>, <span class="math inline">\(M_{ep}\)</span> y <span class="math inline">\(M_p\)</span> son los momentos elástico, elastoplástico y plástico de una sección. <span class="math inline">\(P_e\)</span> y <span class="math inline">\(P_p\)</span> (o <span class="math inline">\(q_e\)</span> y <span class="math inline">\(q_p\)</span>) son las cargas de una estructura que producen la primera plastificación y el colapso.</p>
 <p><strong>Notación y unidades del Bloque II.</strong> <span class="math inline">\(w\)</span> es la flecha, <span class="math inline">\(h\)</span> el espesor, <span class="math inline">\(\nu\)</span> el coeficiente de Poisson y <span class="math inline">\(D\)</span> la rigidez a flexión de la placa. <strong>El eje <span class="math inline">\(z\)</span>, la carga y la flecha son positivos hacia abajo</strong>, y un momento es positivo si tracciona la cara inferior, igual que en el Bloque I. Los esfuerzos van por unidad de ancho: los momentos en kN·m/m y los cortantes en kN/m. Las ecuaciones de este bloque llevan una P delante: (P1.5) es la quinta del Tema 1 de placas.</p>
 

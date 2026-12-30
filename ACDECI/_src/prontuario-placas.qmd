@@ -1,0 +1,241 @@
+---
+title: "Prontuario de placas"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales · Bloque II"
+description: "Calculadoras de placas rectangulares, circulares y losas de hormigón, tablas de coeficientes y resumen de las fórmulas del Bloque II."
+---
+
+```{ojs}
+//| echo: false
+//| output: false
+import {nc, ok} from "./ojs/formato.js"
+import {COLOR} from "./ojs/dibujo.js"
+import {mapaColor, superficie3D} from "./ojs/dibujo-placas.js"
+import {superficiePolar} from "./ojs/dibujo-placas4.js"
+import {plantaRotura} from "./ojs/dibujo-lineas.js"
+import {rigidez} from "./ojs/placas.js"
+import {axisimetrica} from "./ojs/placas-circulares.js"
+import {MATERIALES, placaRectangular, coeficientes, losaRotura} from "./ojs/calculadora-placas.js"
+```
+
+Los números entre paréntesis remiten a las ecuaciones de cada tema. Convenio: $z$, carga y flecha positivas hacia **abajo**; momento positivo si tracciona la cara **inferior**; momentos en kN·m/m. Las calculadoras son para estudiar y comprobar, no sustituyen a un proyecto.
+
+## Calculadoras
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+1 · Placa rectangular con cualquier apoyo
+:::
+
+```{ojs}
+//| echo: false
+viewof rt = {
+  const T = new Map([["Apoyado", "apoyado"], ["Empotrado", "empotrado"], ["Libre", "libre"]]), N = (min, max, value, step, label) => Inputs.number([min, max], {value, step, label});
+  return Inputs.form({
+    mat: Inputs.select(Object.keys(MATERIALES), {label: "Material"}), a: N(0.1, 50, 6, 0.01, "a (m)"), b: N(0.1, 50, 4, 0.01, "b (m)"), h: N(1, 3000, 200, 0.1, "h (mm)"),
+    q: N(0, 10000, 10, 0.1, "q (kN/m²)"), P: N(0, 100000, 0, 1, "P (kN)"), c: N(0.01, 5, 0.3, 0.01, "c (m)"), k: N(0, 500, 0, 1, "k, MN/m³"),
+    x0: Inputs.select(T, {label: "x = 0"}), xa: Inputs.select(T, {label: "x = a"}), y0: Inputs.select(T, {label: "y = 0"}), yb: Inputs.select(T, {label: "y = b"}),
+    mag: Inputs.select(new Map([["Momento Mx", "Mx"], ["Momento My", "My"], ["Torsor Mxy", "Mxy"]]), {label: "Mapa"})
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const {a, b, h: hmm, q, P, c, k, x0, xa, y0, yb, mag, mat} = rt, {E, nu} = MATERIALES[mat], h = hmm / 1000;
+  if ([a, b, hmm, q, P, c, k].some((v) => !Number.isFinite(v)) || !(a > 0 && b > 0 && h > 0)) return html`<p style="color:${COLOR.trac}">Completa todos los datos con números válidos.</p>`;
+  if (a / b > 6 || b / a > 6) return html`<p>Con una relación de lados mayor de 6, calcula una <b>franja</b> como viga de rigidez D (P1.14).</p>`;
+  const r = placaRectangular({a, b, h, E, nu, q, P, c, k: k * 1000, bordes: {x0, xa, y0, yb}});
+  if (!r) return html`<p style="color:${COLOR.trac}"><b>La placa no es estable.</b> Hace falta un borde empotrado, dos apoyados o un lecho elástico (k > 0).</p>`;
+  const esc = (M, f) => M.map((l) => l.map((v) => f * v)), pos = (p) => `x = ${nc(p.x, 2)}, y = ${nc(p.y, 2)} m`, dec = (v) => (Math.abs(v) < 1 ? 3 : Math.abs(v) < 100 ? 2 : 1);
+  const fila = (t, v, u, p = "") => html`<tr><th>${t}</th><td class="num">${nc(v, dec(v))} ${u}</td><td>${p}</td></tr>`, Rm = d3.max(r.R.filter((v) => v !== null));
+  const avisos = [];
+  if (r.wh > 0.1) avisos.push(`La flecha es ${nc(r.wh, 2)} veces el espesor: pasa del 10 % y pueden aparecer tensiones de membrana (Tema 1).`);
+  if (r.esbeltez > 0.1) avisos.push(`El espesor es más de un décimo del lado menor: la deformación por cortante aumenta la flecha (Tema 5).`);
+  if (P > 0) avisos.push("Bajo la carga P, los momentos dependen de la malla y del lado c de la zona cargada: son orientativos.");
+  if (Object.values({x0, xa, y0, yb}).includes("libre") && Object.values({x0, xa, y0, yb}).includes("empotrado")) avisos.push("En el encuentro de un borde libre con uno empotrado los momentos crecen al afinar la malla.");
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"><div style="flex:1 1 280px;max-width:370px">${html([superficie3D(esc(r.g.w, 1000), a, b, {titulo: "Flecha (mm)"})])}</div><div style="flex:1 1 260px;max-width:330px">${html([mapaColor(r.g[mag], a, b, {titulo: `${{Mx: "M_x", My: "M_y", Mxy: "M_xy"}[mag]} (kN·m/m)`, dec: 2})])}</div></div>
+  <table class="tabla-res">${fila("Rigidez D", r.D, "kN·m")}${fila("Flecha máxima", 1000 * r.w.max.v, "mm", pos(r.w.max))}${fila("M<sub>x</sub> máximo", r.Mx.max.v, "kN·m/m", pos(r.Mx.max))}${r.Mx.min.v < -1e-6 ? fila("M<sub>x</sub> mínimo", r.Mx.min.v, "kN·m/m", pos(r.Mx.min)) : ""}${fila("M<sub>y</sub> máximo", r.My.max.v, "kN·m/m", pos(r.My.max))}${r.My.min.v < -1e-6 ? fila("M<sub>y</sub> mínimo", r.My.min.v, "kN·m/m", pos(r.My.min)) : ""}${fila("Tensión principal máxima", r.s1, "MPa")}${fila("Tensión de Von Mises máxima", r.vm, "MPa")}${Rm !== undefined ? fila("Fuerza de esquina R", Rm, "kN", "la esquina se levanta si no se ancla") : ""}${k > 0 ? fila("Carga que llega al terreno", r.terreno, "kN", `de ${nc(r.total, 1)} kN`) : ""}</table>
+  ${avisos.map((t) => html`<p>⚠️ ${t}</p>`)}
+  <p class="nota-fuente">${mat}: E = ${E} GPa, ν = ${nc(nu, 2)}. P actúa en el centro, en un cuadrado de lado c. k es el módulo de balasto (0 si no hay terreno), y el terreno no tracciona. Diferencias finitas con ${r.nx} × ${r.ny} divisiones; error estimado de la flecha, ${nc(100 * r.error, 2)} %.</p></div>`;
+}
+```
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+2 · Placa circular o corona
+:::
+
+```{ojs}
+//| echo: false
+viewof ci = {
+  const N = (min, max, value, step, label) => Inputs.number([min, max], {value, step, label});
+  return Inputs.form({
+    mat: Inputs.select(Object.keys(MATERIALES), {label: "Material", value: "Acero"}), a: N(0.01, 50, 0.5, 0.001, "a (m)"), b: N(0, 49, 0, 0.001, "b (m)"), h: N(0.5, 3000, 12, 0.1, "h (mm)"),
+    q: N(0, 100000, 100, 0.1, "q (kN/m²)"), P: N(0, 100000, 0, 1, "P (kN)"),
+    ext: Inputs.select(new Map([["Empotrado", "empotrado"], ["Apoyado", "apoyado"], ["Libre", "libre"]]), {label: "Exterior"}), int: Inputs.select(new Map([["Libre", "libre"], ["Apoyado", "apoyado"], ["Empotrado", "empotrado"], ["Núcleo rígido", "rigido"]]), {label: "Interior"})
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const {a, b, h: hmm, q, P, ext, int, mat} = ci, {E, nu} = MATERIALES[mat], h = hmm / 1000;
+  if ([a, b, hmm, q, P].some((v) => !Number.isFinite(v)) || !(a > 0 && h > 0)) return html`<p style="color:${COLOR.trac}">Completa todos los datos con números válidos.</p>`;
+  if (b >= 0.98 * a) return html`<p style="color:${COLOR.trac}">El radio interior b tiene que ser menor que el exterior a.</p>`;
+  const corona = b > 0, movil = !corona || int === "libre" || int === "rigido";
+  if (ext === "libre" && movil) return html`<p style="color:${COLOR.trac}"><b>Sin apoyos.</b> Con el borde exterior libre hace falta un borde interior apoyado o empotrado.</p>`;
+  const D = rigidez(E * 1e6, h, nu), f = axisimetrica({a, b, D, nu, q, P: movil ? P : 0, ext, int: corona ? int : undefined}), r0 = corona ? b : P > 0 ? 0.02 * a : 0, rs = d3.range(0, 1.0001, 0.005).map((t) => r0 + (a - r0) * t);
+  const mx = (g) => rs.reduce((s, r) => (Math.abs(g(r)) > Math.abs(g(s)) + 1e-12 ? r : s), rs[0]), rw = mx(f.w), rr = mx(f.Mr), rt = mx(f.Mt), S = 6 / h ** 2 / 1000, s1 = d3.max(rs, (r) => S * Math.max(Math.abs(f.Mr(r)), Math.abs(f.Mt(r)))), vm = d3.max(rs, (r) => S * Math.sqrt(f.Mr(r) ** 2 + f.Mt(r) ** 2 - f.Mr(r) * f.Mt(r)));
+  const W = Math.max(280, Math.min(330, width - 60)), M = rs.flatMap((r) => [{r, v: f.Mr(r), s: "Mr"}, {r, v: f.Mt(r), s: "Mθ"}]), dec = (v) => (Math.abs(v) < 1 ? 3 : Math.abs(v) < 100 ? 2 : 1), wm = f.w(corona ? rw : P > 0 ? 0 : rw), rwm = !corona && P > 0 ? 0 : rw;
+  const fig = Plot.plot({width: W, height: 260, marginLeft: 52, x: {label: "r (m)", domain: [0, a], ticks: 5, tickFormat: (d) => nc(d, 2)}, y: {label: "momentos (kN·m/m)", reverse: true, grid: true, ticks: 6, tickFormat: (d) => nc(d, 1)}, color: {legend: true, domain: ["Mr", "Mθ"], range: [COLOR.comp, COLOR.trac]}, marks: [Plot.ruleY([0], {stroke: COLOR.suave}), Plot.line(M, {x: "r", y: "v", stroke: "s", strokeWidth: 2.2})]});
+  const fila = (t, v, u, p = "") => html`<tr><th>${t}</th><td class="num">${nc(v, dec(v))} ${u}</td><td>${p}</td></tr>`, en = (r) => `r = ${nc(r, 3)} m`;
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"><div style="flex:1 1 280px;max-width:360px">${html([superficiePolar((r) => 1000 * f.w(r), a, b, {titulo: "Flecha (mm)", ancho: 360})])}</div><div style="background:#fff;color:#16324f;border-radius:8px;padding:.4rem">${fig}</div></div>
+  <table class="tabla-res">${fila("Rigidez D", D, "kN·m")}${fila("Flecha máxima", 1000 * wm, "mm", en(rwm))}${fila("M<sub>r</sub> máximo", f.Mr(rr), "kN·m/m", en(rr))}${fila("M<sub>θ</sub> máximo", f.Mt(rt), "kN·m/m", en(rt))}${fila("Tensión principal máxima", s1, "MPa")}${fila("Tensión de Von Mises máxima", vm, "MPa")}${ext !== "libre" ? fila("Reacción en el borde exterior", -f.Qr(a), "kN/m") : ""}</table>
+  ${Math.abs(wm) / h > 0.1 ? html`<p>⚠️ La flecha es ${nc(Math.abs(wm) / h, 2)} veces el espesor: pasa del 10 % y pueden aparecer tensiones de membrana (Tema 1).</p>` : ""}${P > 0 && !corona ? html`<p>⚠️ El momento es infinito bajo una carga puntual. Los máximos se dan a partir de r = 0,02 a.</p>` : ""}${P > 0 && !movil ? html`<p>⚠️ P no interviene: con el borde interior ${int} va directa al apoyo.</p>` : ""}
+  <p class="nota-fuente">${mat}: E = ${E} GPa, ν = ${nc(nu, 2)}. Con b = 0 la placa es maciza y P actúa en el centro. En una corona, P es la carga total en el borde interior. Máximos en valor absoluto, con su signo.</p></div>`;
+}
+```
+:::
+
+::: {.interactivo}
+::: {.interactivo-titulo}
+3 · Losa de hormigón: de la armadura a la carga de rotura
+:::
+
+```{ojs}
+//| echo: false
+viewof lh = {
+  const T = new Map([["Apoyado", "apoyado"], ["Continuo", "empotrado"]]), N = (min, max, value, step, label) => Inputs.number([min, max], {value, step, label});
+  return Inputs.form({
+    a: N(0.5, 20, 5, 0.01, "a (m)"), b: N(0.5, 20, 6, 0.01, "b (m)"), d: N(5, 100, 17, 0.5, "d (cm)"), fck: Inputs.select([25, 30, 35, 40, 45, 50], {label: "fck (MPa)"}), fyk: Inputs.select([400, 500], {value: 500, label: "fyk (MPa)"}),
+    Asx: N(0.5, 60, 5.65, 0.01, "As en x"), Asy: N(0.5, 60, 5.65, 0.01, "As en y"), Asn: N(0, 60, 5.65, 0.01, "As sup."),
+    x0: Inputs.select(T, {label: "x = 0", value: "empotrado"}), xa: Inputs.select(T, {label: "x = a"}), y0: Inputs.select(T, {label: "y = 0", value: "empotrado"}), yb: Inputs.select(new Map([...T, ["Libre", "libre"]]), {label: "y = b"})
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const {a, b, d, fck, fyk, Asx, Asy, Asn, x0, xa, y0, yb} = lh, bordes = {x0, xa, y0, yb};
+  if ([a, b, d, Asx, Asy, Asn].some((v) => !Number.isFinite(v)) || !(a > 0 && b > 0 && d > 0 && Asx > 0 && Asy > 0)) return html`<p style="color:${COLOR.trac}">Completa todos los datos con números válidos.</p>`;
+  const r = losaRotura({a, b, d: d / 100, fck, fyk, Asx, Asy, Asn, bordes}), fila = (t, v) => html`<tr><th>${t}</th><td class="num">${v}</td></tr>`, cont = Object.values(bordes).includes("empotrado"), rel = [r.N.m / r.X.m, r.N.m / r.Y.m];
+  return html`<div><div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start"><div style="flex:1 1 260px;max-width:340px">${html([plantaRotura({a, b, bordes, pos: r.k.geom(r.k.s).pos, titulo: "Mecanismo de rotura"})])}</div>
+  <table class="tabla-res">${fila("m<sub>x</sub>", nc(r.X.m, 1) + " kN·m/m")}${fila("m<sub>y</sub>", nc(r.Y.m, 1) + " kN·m/m")}${cont ? fila("m′ (bordes continuos)", nc(r.N.m, 1) + " kN·m/m") : ""}${fila("Carga de rotura del mecanismo", nc(r.q, 1) + " kN/m²")}${fila("Con la regla del 10 %", "<b>" + nc(r.qd, 1) + " kN/m²</b>")}${fila("x/d máximo", nc(r.xd, 3) + (r.xd <= 0.25 ? " ≤ 0,25 ✓" : " > 0,25 ✗"))}</table></div>
+  ${r.xd > 0.25 ? html`<p style="color:${COLOR.trac}"><b>Demasiada armadura</b>: no cumple la condición de ductilidad y no se puede usar el cálculo plástico sin comprobar los giros.</p>` : ""}${cont && rel.some((v) => v < 0.5 || v > 2) ? html`<p>⚠️ La relación entre los momentos de apoyo y de vano está fuera del intervalo 0,5 a 2 del Eurocódigo 2.</p>` : ""}
+  <p class="nota-fuente">Armaduras en cm²/m: inferior en cada dirección y superior en los bordes continuos. f<sub>cd</sub> = f<sub>ck</sub>/1,5 y f<sub>yd</sub> = f<sub>yk</sub>/1,15, con el mismo canto útil d en las dos direcciones. No comprueba cortante, punzonamiento, cuantías mínimas, flechas ni fisuración.</p></div>`;
+}
+```
+:::
+
+## Tabla de coeficientes
+
+Placa rectangular con carga uniforme: $w_{\max} = \alpha\,\dfrac{q a^4}{D}$ y $M = \beta\,q a^2$, siendo $a$ siempre el lado en la dirección $x$. Los momentos negativos son los de los bordes empotrados.
+
+```{ojs}
+//| echo: false
+viewof tc = {
+  const C = {"Cuatro bordes apoyados": "aaaa", "Cuatro bordes empotrados": "eeee", "Empotrados x = 0 y x = a; apoyados los otros": "eeaa", "Empotrado x = 0; apoyados los otros": "eaaa", "Empotrados x = 0 e y = 0; apoyados los otros": "eaea", "Libre y = b; apoyados los otros": "aaal"};
+  return Inputs.form({c: Inputs.select(new Map(Object.entries(C)), {label: "Bordes"}), nu: Inputs.range([0, 0.45], {step: 0.05, value: 0.2, label: tex`\nu`})});
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const T = {a: "apoyado", e: "empotrado", l: "libre"}, [x0, xa, y0, yb] = [...tc.c].map((k) => T[k]), rs = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 3], F = rs.map((r) => [r, ...coeficientes({x0, xa, y0, yb}, r, tc.nu)]), nx = F.some((f) => f[4] < -1e-6), ny = F.some((f) => f[5] < -1e-6);
+  return html`<div style="overflow-x:auto"><table class="tabla-res"><tr><th>b/a</th><th>α (flecha)</th><th>β, M<sub>x</sub></th><th>β, M<sub>y</sub></th>${nx ? html`<th>β, M<sub>x</sub> borde</th>` : ""}${ny ? html`<th>β, M<sub>y</sub> borde</th>` : ""}</tr>${F.map((f) => html`<tr><td class="num">${nc(f[0], 2)}</td><td class="num">${nc(f[1], 5)}</td><td class="num">${nc(f[2], 4)}</td><td class="num">${nc(f[3], 4)}</td>${nx ? html`<td class="num">${nc(f[4], 4)}</td>` : ""}${ny ? html`<td class="num">${nc(f[5], 4)}</td>` : ""}</tr>`)}</table></div><p class="nota-fuente">Máximos de cada magnitud, no siempre en el mismo punto. Diferencias finitas con extrapolación de Richardson; difieren menos de un 1,2 % de las tablas de Timoshenko en los casos comparados (ν = 0,3).</p>`;
+}
+```
+
+## Conceptos generales (Tema 1)
+
+| Concepto | Fórmula |
+|---|---|
+| Placa delgada | $h/a$ entre 1/100 y 1/10 aproximadamente; flecha menor que $h/10$ |
+| Rigidez a flexión | $D = \dfrac{E h^3}{12(1-\nu^2)}$ (P1.5) |
+| Momentos y curvaturas | $M_x = -D\left(\dfrac{\partial^2 w}{\partial x^2} + \nu\dfrac{\partial^2 w}{\partial y^2}\right)$, $\;M_{xy} = -D(1-\nu)\dfrac{\partial^2 w}{\partial x\,\partial y}$ (P1.6) |
+| Tensiones | $\sigma_{\max} = 6M/h^2$, $\;\tau_{xy,\max} = 6M_{xy}/h^2$ (P1.8) |
+| Equilibrio | $\dfrac{\partial^2 M_x}{\partial x^2} + 2\dfrac{\partial^2 M_{xy}}{\partial x\,\partial y} + \dfrac{\partial^2 M_y}{\partial y^2} = -q$ (P1.11) |
+| Ecuación de la deformada | $\Delta\Delta w = q/D$ (P1.12) |
+| Cortantes | $Q_x = -D\,\dfrac{\partial}{\partial x}(\Delta w)$, $\;Q_y = -D\,\dfrac{\partial}{\partial y}(\Delta w)$ (P1.13) |
+| Franja larga | $D\,w^{IV} = q$, $\;M_y = \nu M_x$ (P1.14) |
+| Efecto de membrana (circular empotrada) | $\dfrac{w}{h} + 0{,}48\left(\dfrac{w}{h}\right)^3 = \dfrac{w_{\text{lineal}}}{h}$ (P1.15) |
+| Efecto del cortante (cuadrada apoyada) | $\Delta w/w \approx 5{,}2\,(h/a)^2$ (P1.16) |
+
+## Placas rectangulares I (Tema 2)
+
+| Concepto | Fórmula |
+|---|---|
+| Momentos en una sección girada $\alpha$ | $M_n = M_x\cos^2\alpha + M_y\,\text{sen}^2\alpha + 2M_{xy}\,\text{sen}\,\alpha\cos\alpha$ (P2.1) |
+| Momentos principales | $M_{1,2} = \dfrac{M_x + M_y}{2} \pm \sqrt{\left(\dfrac{M_x - M_y}{2}\right)^2 + M_{xy}^2}$ (P2.3) |
+| Borde empotrado | $w = 0$, $\;\partial w/\partial x = 0$ (P2.4) |
+| Borde apoyado recto | $w = 0$, $\;\partial^2 w/\partial x^2 = 0$ (P2.5) |
+| Cortante de Kirchhoff | $V_x = Q_x + \dfrac{\partial M_{xy}}{\partial y}$ (P2.6) |
+| Borde libre | $M_x = 0$, $\;V_x = 0$ (P2.7) |
+| Fuerza de esquina | $R = 2\lvert M_{xy}\rvert$ (P2.8); $0{,}065\,qa^2$ en la cuadrada apoyada con $\nu = 0{,}3$ |
+| Apoyo elástico y empotramiento elástico | $V_x = -k\,w$ (P2.10); $\;M_x = k_g\,\partial w/\partial x$ (P2.11) |
+| Flexión pura | $w = -\dfrac{M_x - \nu M_y}{2D(1-\nu^2)}\,x^2 - \dfrac{M_y - \nu M_x}{2D(1-\nu^2)}\,y^2$ (P2.13) |
+
+## Placas rectangulares II (Tema 3)
+
+| Concepto | Fórmula |
+|---|---|
+| Serie de la carga | $q_{mn} = \dfrac{4}{ab}\displaystyle\int_0^a\!\!\int_0^b q\,\text{sen}\dfrac{m\pi x}{a}\,\text{sen}\dfrac{n\pi y}{b}\,dx\,dy$ (P3.4) |
+| Navier (cuatro bordes apoyados) | $w_{mn} = \dfrac{q_{mn}}{\pi^4 D\left(\dfrac{m^2}{a^2} + \dfrac{n^2}{b^2}\right)^2}$ (P3.5) |
+| Carga uniforme | $q_{mn} = \dfrac{16\,q_0}{\pi^2 mn}$, $m$ y $n$ impares (P3.9) |
+| Carga puntual en $(\xi, \eta)$ | $q_{mn} = \dfrac{4P}{ab}\,\text{sen}\dfrac{m\pi\xi}{a}\,\text{sen}\dfrac{n\pi\eta}{b}$ |
+| Lévy (dos bordes opuestos apoyados) | $w = w_p + \sum Y_m(y)\,\text{sen}\dfrac{m\pi x}{a}$ (P3.15), con $Y_m$ de (P3.18) |
+| Cuadrada apoyada, uniforme ($\nu = 0{,}3$) | $w = 0{,}00406\,qa^4/D$, $\;M = 0{,}0479\,qa^2$ |
+| Cuadrada empotrada, uniforme ($\nu = 0{,}3$) | $w = 0{,}00126\,qa^4/D$, $\;M = 0{,}0229\,qa^2$ en el centro y $-0{,}0513\,qa^2$ en los bordes |
+
+## Placas circulares (Tema 4)
+
+$a$ es el radio exterior.
+
+| Caso | Flecha máxima | Momentos |
+|---|---|---|
+| Empotrada, uniforme | $\dfrac{q a^4}{64D}$ (P4.12) | centro $\dfrac{(1+\nu)qa^2}{16}$; borde $M_r = -\dfrac{qa^2}{8}$ (P4.13) |
+| Apoyada, uniforme | $\dfrac{5+\nu}{1+\nu}\cdot\dfrac{q a^4}{64D}$ (P4.14) | centro $\dfrac{(3+\nu)qa^2}{16}$; borde $M_\theta = \dfrac{(1-\nu)qa^2}{8}$ (P4.15) |
+| Empotrada, $P$ central | $\dfrac{P a^2}{16\pi D}$ (P4.16) | borde $M_r = -\dfrac{P}{4\pi}$ |
+| Apoyada, $P$ central | $\dfrac{3+\nu}{1+\nu}\cdot\dfrac{P a^2}{16\pi D}$ (P4.16) | $M_r = \dfrac{(1+\nu)P}{4\pi}\ln\dfrac{a}{r}$ |
+| Momento $M$ en el borde | $\dfrac{M a^2}{2D(1+\nu)}$ (P4.17) | $M_r = M_\theta = M$ |
+| Empotrada, $q_1\dfrac{r}{a}\cos\theta$ | nula en el centro (P4.20) | borde $M_r = -\dfrac{q_1 a^2}{24}\cos\theta$ |
+| Empotrada, $P$ a distancia $\kappa a$ | (P4.21) | borde $M_r = -\dfrac{P(1+\kappa)^2}{4\pi}$ (P4.22) |
+
+**Solución general axisimétrica:** $w = \dfrac{q r^4}{64D} + A + B\ln r + C r^2 + E r^2\ln r$ (P4.10). **Cortante:** $Q_r = -qr/2$ con carga uniforme y $-P/2\pi r$ con carga central (P4.11). **Orificio pequeño:** duplica $M_\theta$ en su borde.
+
+## Lecho elástico, placas gruesas y diferencias finitas (Tema 5)
+
+| Concepto | Fórmula |
+|---|---|
+| Winkler | $D\,\Delta\Delta w + k\,w = q$ (P5.2) |
+| Radio de rigidez relativa | $\ell = \sqrt[4]{D/k}$ (P5.3); losa rígida si $L/\ell < 2$, flexible si $L/\ell > 3$ |
+| Carga concentrada en losa indefinida | $w_{\max} = \dfrac{P}{8\sqrt{kD}}$ (P5.5) |
+| Momento bajo la carga (radio $c$) | $M = \dfrac{(1+\nu)P}{4\pi}\left(\ln\dfrac{2\ell}{c} + 0{,}5 - 0{,}577\right)$ (P5.6) |
+| Mindlin: distorsión y cortante | $\gamma_{xz} = \dfrac{\partial w}{\partial x} - \psi_x$ (P5.7), $\;Q_x = \tfrac56 G h\,\gamma_{xz}$ (P5.8) |
+| Mindlin y Kirchhoff (poligonal apoyada) | $w = w_K + \dfrac{M_x + M_y}{(1+\nu)\,\kappa G h}$ (P5.10) |
+| Diferencias finitas | $20w_0 - 8\sum_{4} + 2\sum_{\text{diag}} + \sum_{2d} = q d^4/D$ (P5.13) |
+| Nodo ficticio | apoyado $w_{-1} = -w_1$; empotrado $w_{-1} = w_1$ |
+| Richardson | $w \approx w_{d/2} + (w_{d/2} - w_d)/3$ (P5.15) |
+
+## Líneas de rotura (Tema 6)
+
+$m$ y $m'$ son los momentos plásticos con tracción abajo y arriba.
+
+| Concepto | Fórmula |
+|---|---|
+| Momento último de la losa | $m = A_s f_{yd}(d - y/2)$, $\;y = A_s f_{yd}/f_{cd}$ (P6.1) |
+| Criterio de Johansen | $m_n = m_x\cos^2\alpha + m_y\,\text{sen}^2\alpha$ (P6.2) |
+| Trabajos virtuales | $W_{\text{ext}} = \sum m_n\,\ell\,\varphi$ (P6.3) |
+| Cuadrada apoyada y empotrada | $q = 24m/a^2$; $\;q = 24(m + m')/a^2$ (P6.5) |
+| Rectangular apoyada, $a \le b$ | $q = \dfrac{24m}{a^2\left(\sqrt{3 + a^2/b^2} - a/b\right)^2}$ (P6.6) |
+| Bordes empotrados, $i = m'/m$ | $a_r = \dfrac{2a}{\sqrt{1+i_1} + \sqrt{1+i_2}}$, igual para $b_r$ (P6.7) |
+| Ortótropa, $m_y = \mu m_x$ | isótropa con $b/\sqrt\mu$ |
+| Tangente a un círculo de radio $r$ | $q = 6(m + m')/r^2$ (P6.9) |
+| Abanico bajo carga puntual | $P = 2\pi(m + m')$ (P6.10) |
+| Cota inferior (rectangular apoyada) | $q = 8m\left(\dfrac{1}{a^2} + \dfrac{1}{ab} + \dfrac{1}{b^2}\right)$ (P6.12) |
+| Efecto de esquina | aumentar un 10 % el momento de cálculo |

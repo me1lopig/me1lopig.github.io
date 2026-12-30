@@ -18,6 +18,7 @@ project:
     - placas5.qmd
     - placas6.qmd
     - prontuario.qmd
+    - prontuario-placas.qmd
     - bibliografia.qmd
   resources:
     - ojs/*
@@ -73,8 +74,12 @@ website:
             text: "5 · Lecho elástico, Mindlin y diferencias finitas"
           - href: placas6.qmd
             text: "6 · Líneas de rotura"
-      - href: prontuario.qmd
-        text: Prontuario
+      - text: "Prontuarios"
+        menu:
+          - href: prontuario.qmd
+            text: "Cálculo plástico"
+          - href: prontuario-placas.qmd
+            text: "Placas"
       - href: bibliografia.qmd
         text: Bibliografía
     right:
@@ -93,6 +98,7 @@ website:
           - tema3.qmd
           - tema4.qmd
           - tema5.qmd
+          - prontuario.qmd
       - section: "Bloque II · Placas"
         contents:
           - placas1.qmd
@@ -101,7 +107,7 @@ website:
           - placas4.qmd
           - placas5.qmd
           - placas6.qmd
-      - prontuario.qmd
+          - prontuario-placas.qmd
       - bibliografia.qmd
   page-footer:
     left: "© Germán López Pineda · Ampliación de Cálculo de Estructuras y Construcciones Industriales"

@@ -1,6 +1,6 @@
 ---
-title: "Prontuario"
-subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales"
+title: "Prontuario de cálculo plástico"
+subtitle: "Ampliación de Cálculo de Estructuras y Construcciones Industriales · Bloque I"
 description: "Resumen de las fórmulas del cálculo plástico de secciones y vigas y calculadora de propiedades plásticas de cualquier sección."
 ---
 
