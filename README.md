@@ -29,7 +29,7 @@ Directorio de los repositorios públicos de **Germán López Pineda**, clasifica
 │   └── actualizar.yml      # Cada lunes: sincroniza con GitHub y abre un PR
 ├── laberinto-de-falken/    # El laberinto de Falken: guía de herramientas de cálculo científico
 ├── calculo-estructuras/    # Cálculo de Estructuras: material docente
-├── calculos_aplicacion/    # Aplicaciones de cálculo: pantallas, muros de contención y taludes
+├── calculos_aplicacion/    # Aplicaciones de cálculo: pantallas, muros de contención, taludes y taludes en roca
 ├── assets/
 │   ├── css/style.css
 │   ├── js/directorio.js    # Búsqueda y filtros
