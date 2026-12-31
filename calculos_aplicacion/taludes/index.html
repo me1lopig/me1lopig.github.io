@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estabilidad de taludes · Germán López Pineda</title>
+<meta name="description" content="Estabilidad de taludes por equilibrio límite con círculos y rebanadas: Fellenius, Bishop, Janbu, Spencer y Morgenstern-Price. Se calcula en el navegador.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="assets/taludes.css?v=2">
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 22V16h6L17 6h7v16z" fill="#d79a63"/><path d="M4 16.5C9 21 19 18 21 6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../muros/">Muros</a><a href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
+<div class="fila"><div><h1>Estabilidad de taludes</h1><p>Equilibrio límite con círculos y rebanadas, por cinco métodos</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
+<div class="wrap">
+<details id="saber" class="aviso" open><summary>Lo que conviene saber al usarla</summary><ul>
+<li><b>Solo estudia círculos.</b> Con una capa débil delgada o una discontinuidad, la rotura puede seguir otra forma y el resultado quedar del lado inseguro.</li>
+<li><b>Taludes muy inclinados con cohesión.</b> Spencer y Morgenstern-Price pueden no tener solución en el círculo crítico. Verás «?» en lugar del coeficiente, porque el que saldría es demasiado alto. Prueba con una grieta de tracción.</li>
+<li><b>Suelos sin drenaje (φ = 0).</b> Si esos dos métodos no cierran las fuerzas, se da el coeficiente por momentos. Otros programas, como xslope, descartan esos círculos y pueden dar un valor mayor.</li>
+</ul></details>
+<div id="controls"><div id="metodos" class="fases" role="group" aria-label="Método con el que se da el resultado"></div></div>
+<div id="warn" role="alert"></div>
+<main><div id="form"></div>
+<div id="experiment"><section>
+<h2 id="veredicto"></h2><p id="mandan" class="sub"></p>
+<p id="avisos" class="aviso"></p>
+<div class="lienzo"><svg id="seccion" class="lamina" role="img" aria-label="Sección del talud con el círculo, las rebanadas y el mapa de coeficientes por centros"></svg>
+<div id="leyenda" class="leyenda"></div></div>
+<p id="lectura" class="sub" aria-live="polite"></p>
+<div class="mando"><button id="critico" type="button">Volver al círculo crítico</button><label class="si"><input type="checkbox" id="verMapa" checked><span>Mapa de centros</span></label></div>
+<h3>Tensiones en la base <small>kPa</small></h3><svg id="base" class="lamina" role="img" aria-label="Tensión normal efectiva y presión de agua a lo largo de la superficie de deslizamiento"></svg>
+<p class="leyenda"><span><i class="l" style="border-color:var(--petroleo)"></i>Normal efectiva</span><span><i class="l" style="border-color:var(--celda)"></i>Presión de agua</span></p></section>
+<section><h2>Comparación de métodos</h2><div id="tabla" class="scroll" tabindex="0" role="region" aria-label="Coeficientes de los cinco métodos"></div>
+<p class="sub">Cada método busca su propio círculo crítico. La última columna da su coeficiente en el círculo dibujado.</p></section>
+<section><h2>Círculo que se muestra</h2><p class="sub">Toca un centro del mapa o escribe un círculo. El veredicto sigue siendo el del círculo crítico.</p><div id="circulo" class="tres"></div></section>
+<section><h2>Rebanadas</h2><div id="rebanadas" class="scroll" tabindex="0" role="region" aria-label="Tabla de rebanadas"></div>
+<p class="sub">Numeradas desde el pie. α es positivo si la base empuja hacia fuera, S es la resistencia movilizada y E, el empuje entre rebanadas en el lado de la coronación.</p>
+<button id="csv">Resultados CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+</div></main>
+<details><summary>Cómo calcula</summary>
+<p><b>Superficies.</b> Solo círculos. La masa que queda sobre el círculo se parte en rebanadas verticales de base recta, con cortes en cada cambio de capa, de terreno o de agua.</p>
+<p><b>Fellenius.</b> Sin fuerzas entre rebanadas. Con mucha agua se queda corto: da coeficientes demasiado bajos.</p>
+<p><b>Bishop simplificado.</b> Equilibrio vertical de cada rebanada y de momentos del conjunto, con fuerzas entre rebanadas horizontales.</p>
+<p><b>Janbu simplificado.</b> Equilibrio de fuerzas, con el factor corrector f<sub>0</sub>, que depende de la forma del círculo y del terreno.</p>
+<p><b>Spencer y Morgenstern-Price.</b> Cumplen fuerzas y momentos. En Spencer, las fuerzas entre rebanadas llevan todas la misma inclinación; en Morgenstern-Price, la inclinación varía como medio seno. Si hay varias soluciones, se toma la que menos tracción exige entre rebanadas. En taludes muy inclinados con cohesión pueden no tener solución justo en el círculo crítico: entonces aparece «?» en lugar del coeficiente.</p>
+<p><b>Búsqueda.</b> Primero, una malla de círculos por parejas de puntos del terreno y otra de círculos tangentes a las capas y a la base del modelo. Después, los mejores se afinan moviéndolos hasta que el coeficiente deja de bajar. Se prueban entre 5.000 y 25.000 círculos por método. Se buscan los dos sentidos: si el perfil tiene dos taludes, limita la zona de búsqueda al que te interese.</p>
+<p><b>Qué círculos se descartan.</b> Los que apenas cortan el terreno, los que tienen la base demasiado inclinada en el pie y los que dejan más de la mitad de las bases en tracción.</p>
+<p><b>Agua.</b> Presión hidrostática bajo la línea freática, o rᵤ por capa. Si la línea va por encima del terreno, el agua libre pesa y empuja sobre él. No calcula filtraciones.</p>
+<p><b>Sismo.</b> Fuerzas k<sub>h</sub>·W hacia fuera del talud y k<sub>v</sub>·W, hacia arriba o hacia abajo, lo que sea peor.</p>
+<p>Convenios y criterios de admisión tomados de <a href="https://xslope.org" target="_blank" rel="noopener">xslope</a>, de Norman L. Jones. El cálculo de esta página es propio. Código y pruebas: <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/taludes" target="_blank" rel="noopener">repositorio</a>.</p></details>
+<details id="validacion"><summary>Contraste con casos publicados y alcance</summary>
+<p>La columna «Esta app» se calcula ahora, en tu navegador.</p>
+<div id="contraste" class="scroll" tabindex="0" role="region" aria-label="Contraste con casos publicados"></div>
+<p>Los valores publicados están recogidos en la <a href="https://github.com/njones61/xslope/blob/main/docs/verification/rocscience.md" target="_blank" rel="noopener">documentación de xslope</a>. Las diferencias mayores están también en xslope: en ACADS 1(a) y en Arai y Tagyo, los dos encuentran un círculo algo peor que el publicado.</p>
+<p>En el repositorio, 24 modelos se comparan con xslope 1.2.2 en un mismo círculo, con diferencias menores del 0,2 %. También se comprueban el número de estabilidad de Taylor, el talud de arena seca, el talud sumergido y el equilibrio de cada rebanada.</p>
+<p><b>Con φ = 0.</b> Si Spencer o Morgenstern-Price no cierran el equilibrio de fuerzas, aquí se da el coeficiente por momentos, el mismo que en Fellenius y Bishop. xslope descarta esos círculos y puede dar un valor más alto.</p>
+<p><b>No incluye</b> superficies no circulares, anclajes, bulones ni otros refuerzos, desembalse rápido, filtraciones ni cálculo probabilista. Si hay una capa débil delgada o un plano de discontinuidad, la rotura puede no ser circular y el círculo quedar del lado inseguro.</p></details>
+<p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
+<script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=2"></script>
+</body></html>
