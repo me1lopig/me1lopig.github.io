@@ -50,8 +50,8 @@ tbody button{min-height:0;border:0;padding:0;margin:0;background:none;color:var(
 .leyenda i.l{height:0;border-top:3px solid;vertical-align:3px}
 #veredicto{font-size:26px;margin-bottom:2px}#mandan{margin-top:0}
 .fases .mal{color:var(--aviso)}.fases .mal.on{border-color:var(--aviso)}
-#fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:10px}
-#fs article{background:var(--suave);padding:10px 14px 12px;font-size:14.5px}
+#fs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:10px}
+#fs article{background:var(--suave);padding:10px 12px 12px;font-size:14.5px}
 #fs article.mal{background:var(--aviso-fondo)}
 #fs strong{display:block;font:600 30px/1.15 var(--titular);font-variant-numeric:tabular-nums}
 #fs small{display:block;font-size:13.5px;color:var(--gris)}
@@ -61,11 +61,16 @@ tbody button{min-height:0;border:0;padding:0;margin:0;background:none;color:var(
 #cuentas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;align-items:start}
 #cuentas h3{font-size:16.5px}#cuentas td:last-child{font-weight:600}#cuentas .factores{grid-column:1/-1}#cuentas .factores td:last-child{font-weight:400}
 #cuentas .scroll{max-height:none}#tabla,#esfuerzos{max-height:none}
-@media(max-width:1100px){#fs{grid-template-columns:repeat(2,minmax(0,1fr))}.dibujos{grid-template-columns:minmax(0,1fr)}.leyes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Estabilidad global */
+h2 small{font:400 15px "Fira Sans",system-ui,sans-serif;color:var(--gris);margin-left:6px}
+#global[hidden]{display:none}#perfil{display:block;width:100%;height:auto;max-height:560px}
+#gavisos:empty,#gfallo:empty{display:none}
+#gdatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;align-items:start;margin-top:10px}
+@media(max-width:1100px){#fs{grid-template-columns:repeat(2,minmax(0,1fr))}#fs article:last-child{grid-column:1/-1}.dibujos{grid-template-columns:minmax(0,1fr)}.leyes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){main{margin-top:8px}#form{order:2;padding:0 14px}}
 @media(max-width:600px){
   #fs article{padding:8px 10px}#fs strong{font-size:25px}
-  #cuentas{grid-template-columns:minmax(0,1fr)}
+  #cuentas,#gdatos{grid-template-columns:minmax(0,1fr)}#perfil text{font-size:29px}
   .lamina text{font-size:17px}.leyes .lamina text{font-size:21px}
 }
 @media print{#controls{position:static}.fases,#form button{display:none!important}main{display:block}}
