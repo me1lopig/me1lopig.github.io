@@ -87,3 +87,10 @@ td b.mal{color:var(--aviso)}td b.bien{color:var(--accion)}
 @media(max-width:700px){.dos{grid-template-columns:minmax(0,1fr)}}
 #juntas td small,#pares td small{min-width:130px}
 #ap3 .con h3{margin-top:16px}
+#t5 td:first-child{min-width:120px}#t5 th,#t5 td{text-align:right}#t5 th:nth-child(-n+2),#t5 td:nth-child(-n+2),#t5 th:last-child,#t5 td:last-child{text-align:left}
+#medidas{font-variant-numeric:tabular-nums;resize:vertical;display:block;margin:8px 0}
+#polos{max-width:640px;margin-inline:auto}
+.deslizador output{min-width:3ch;font-variant-numeric:tabular-nums}
+#n5{margin:10px 0}
+#usar7{margin-top:10px}
+#c4{margin-top:14px}

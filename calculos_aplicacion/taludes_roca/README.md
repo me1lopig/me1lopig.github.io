@@ -1,23 +1,31 @@
 # Taludes en roca
 
-Qué mecanismos de rotura son posibles en un talud en roca y coeficiente de seguridad de la rotura plana, de la rotura en cuña y del vuelco de bloques, con agua, sismo y anclajes.
+De las medidas de campo a la cuneta: familias de juntas, mecanismos de rotura posibles, SMR, coeficiente de seguridad de la rotura plana, de la cuña, del vuelco y del macizo fracturado, y caída de rocas.
 
 **Aplicación web:** <https://me1lopig.github.io/calculos_aplicacion/taludes_roca/>. Calcula en el navegador, sin instalar nada y sin enviar datos.
 
 | Archivo | Contenido |
 |---|---|
 | `index.html`, `assets/app.js`, `assets/roca.css` | Aplicación web |
-| `assets/motor.js` | Motor de cálculo, sin dependencias. Funciona también en Node |
+| `assets/motor.js` | Juntas: cinemática, rotura plana, cuña y vuelco. Sin dependencias, como los demás motores. Todos funcionan también en Node |
+| `assets/familias.js` | Lectura y agrupación de medidas, y SMR |
+| `assets/macizo.js` | Hoek-Brown y rotura circular. Usa `../taludes/assets/motor.js` |
+| `assets/caida.js` | Caída de rocas |
+| `assets/apartados.js`, `assets/obrero.js` | Interfaz de los apartados de medidas, SMR, macizo y caída, y cálculo del macizo en segundo plano |
 | `tests/` | Validación |
 
 | Apartado | Contenido |
 |---|---|
+| Medidas | Polos, densidad y familias a partir de una lista de buzamientos y direcciones |
 | Qué puede romper | Proyección estereográfica y análisis cinemático: plana, cuña y vuelco por flexión |
+| SMR | Romana (1985) y funciones continuas de Tomás y otros (2007), para cada familia y cada cuña |
 | Rotura plana | Por metro de talud: grieta dada o en la posición más desfavorable, agua, sismo, sobrecarga y anclajes |
 | Cuña | Cuerpo completo con vectores: desliza por la arista o por un solo plano. Vista en tres dimensiones |
 | Vuelco | Goodman y Bray (1976): fuerzas bloque a bloque y fuerza para sujetar el pie |
+| Macizo | Rotura circular con Hoek-Brown (2002): Bishop y Spencer, y recta equivalente |
+| Caída | Trayectorias al azar, bloques que retiene la cuneta, y altura y energía en su borde |
 
-En los tres últimos, además: fuerza de anclaje necesaria y curvas al variar un dato.
+En la rotura plana, la cuña y el vuelco, además: fuerza de anclaje necesaria y curvas al variar un dato.
 
 ## Uso del motor
 
@@ -31,6 +39,12 @@ R.anclarCuna({...talud, j1, j2, agua: 1, ancla: {T: 0, dir: 5, inm: 15}}, 1.5).T
 
 const p = R.plana({...talud, junta: {buz: 38, dir: 180, modelo: 'bb', jrc: 8, jcs: 60, phir: 28}, grieta: {tipo: 'critica'}});
 const v = R.vuelco({H: 25, beta: 65, gamma: 27, t: 3, junta: {buz: 72, dir: 275, phi: 30}, agua: 0.2});      // F, T en el pie, estado por bloque
+
+const {MEDIDAS, SMR} = require('./assets/familias.js'), M = require('./assets/macizo.js'), C = require('./assets/caida.js');
+MEDIDAS.agrupar(MEDIDAS.leer('45 120\n47 118\n44 123').planos).familias;                 // buz, dir, N, K, cono
+SMR.smr({beta: 65, alfa: 120, buz: 40, dir: 112, rmr: 64, excavacion: 'suave'}).smr;    // 29
+M.circular({H: 30, beta: 55, gamma: 24, sci: 30, gsi: 28, mi: 9, D: 0.7, agua: 0.4});   // F, spencer, circulo, equivalente
+C.simula({H: 20, beta: 70, ancho: 4, caida: 10, suelos: {cara: C.SUELOS.roca, cuneta: C.SUELOS.volada, plataforma: C.SUELOS.pavimento}}).fuera;
 ```
 
 kN, m, kPa y grados; JCS en MPa. Las orientaciones son buzamiento y dirección de buzamiento.
@@ -50,7 +64,13 @@ kN, m, kPa y grados; JCS en MPa. Las orientaciones son buzamiento y dirección d
 - **Vuelco.** Bloques iguales y sueltos, sin cohesión. El coeficiente reduce el rozamiento en las capas y en la base. `base` es la inclinación del conjunto; si no se da, 10° más que la perpendicular a las capas, sin pasar del punto medio hasta la cara. El anclaje va en el bloque del pie, a media altura.
 - **Reparto de los bloques.** En la cara cabe un número entero, y con pocos el coeficiente salta al cambiar el espesor. La aplicación avisa si con uno más baja más del 10 %.
 - **Bloques que se despegan.** Si la normal en alguna base sale negativa (`levantan`, `levantan_F`), el método deja de ser admisible ahí y la aplicación lo dice.
-- **No incluye** el vuelco de capas que se doblan, la rotura circular del macizo, la caída de rocas, la persistencia parcial ni la agrupación de medidas de campo en familias.
+- **Familias.** Agrupación por densidad con un cono de semiángulo dado, y media de Fisher. No corrige el sesgo de medir a lo largo de una línea.
+- **SMR.** Se da el menor de todas las familias y cuñas. Una junta que se aparta más de 90° del talud se trata como vuelco.
+- **Macizo.** Homogéneo, sin anclajes ni grieta. La envolvente se sustituye en cada base por su tangente. Solo cuentan los círculos que llegan a la parte alta; `local` avisa si, con agua, rompe antes la parte baja. En taludes muy inclinados Spencer puede no tener solución y la aplicación lo dice.
+- **Agua en el macizo.** Baja en parábola hasta el pie desde una distancia H por detrás de la coronación. La presión es la hidrostática bajo esa línea.
+- **Caída.** Masa puntual, sin giro ni forma. Rₙ y Rₜ son de Pfeiffer y Bowen (1989), con Rₙ reducido según la velocidad del choque. La serie al azar es siempre la misma.
+- **Ajuste de la caída.** Los resaltes (0,25 m en la cara y 0,35 m en roca volada), el rozamiento (23°) y la velocidad de salida (hasta 1,5 m/s) se han ajustado con los ensayos de Oregón [6]: cara 4V:1H de 24,4 m y bloques de 0,3 a 0,9 m. Con los valores habituales de biblioteca, la cuneta inclinada salía demasiado estrecha.
+- **No incluye** el vuelco de capas que se doblan, la persistencia parcial, la rotura mixta por juntas y macizo ni el bosque como freno.
 
 ## Validación
 
@@ -70,6 +90,14 @@ node --test calculos_aplicacion/taludes_roca/tests/*.test.cjs      # desde la ra
 | Goodman y Bray [1], 16 bloques, 0,5 kN/m en el pie: φ = 38,15° y 38,66° | 1,00 · 1,02 | 1,001 · 1,019 |
 | Goodman y Bray [1], 2.013 kN/m en el pie: φ = 33,02° y 38,66° | 1,00 · 1,23 | 1,001 · 1,232 |
 | RocTopple [3], problema 11: juntas llenas de agua | 0,79 | 0,786 |
+| Familias, USGS [4]: buzamiento de tres familias y margen del 95 % | 83,7 · 77,3 · 76,4 y 2,32 · 3,39 · 8,35° | iguales |
+| Hoek-Brown, Hammah y otros [5]: Bishop y Spencer | 1,153 · 1,152 | 1,151 · 1,152 |
+| Hoek-Brown, Li y otros con Slide2 (en las comprobaciones de xslope [7]): 15°, 30° y 45°, Spencer | 1,011 · 0,992 · 1,035 | 1,011 · 0,991 · 1,034 |
+| Oregón [6], usados en el ajuste: anchura que retiene el 90 %, cuneta plana, 1:6 y 1:4 (m) | 15,5 · 9,4 · 6,7 | 16,6 · 9,3 · 7,2 |
+| Oregón [6], no usados: retenido con 7,6 m, cuneta 1:6 y 1:4 | 80 % · 95 % | 80 % · 93 % |
+| Oregón [6], no usados: distancia media del primer golpe con 12,2 y 18,3 m de altura (m) | 1,1 · 1,7 | 1,3 · 1,5 |
+
+El SMR se compara con el ejemplo de los apuntes de Mecánica de Rocas (tema 5), y los rebotes y el deslizamiento, con sus soluciones exactas.
 
 También se comprueban la solución breve de Hoek y Bray en más de cien cuñas al azar, el efecto cuña, el volumen por conteo, el equilibrio de fuerzas y que la posición de la grieta sea de verdad la más desfavorable.
 
@@ -79,4 +107,4 @@ También se comprueban la solución breve de Hoek y Bray en más de cien cuñas 
 
 Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
 
-[1] FHWA, [Training course in geotechnical and foundation engineering: rock slopes](https://rosap.ntl.bts.gov/view/dot/42434/dot_42434_DS1.pdf). [2] Rocscience, [SWedge verification manual](https://static.rocscience.cloud/assets/verification-and-theory/SWedge/SWedge-Verification-Manual.pdf). [3] Rocscience, [RocTopple verification manual](https://www.rocscience.com/assets/verification-and-theory/RocTopple/RocTopple-Verification-Manual.pdf).
+[1] FHWA, [Training course in geotechnical and foundation engineering: rock slopes](https://rosap.ntl.bts.gov/view/dot/42434/dot_42434_DS1.pdf). [2] Rocscience, [SWedge verification manual](https://static.rocscience.cloud/assets/verification-and-theory/SWedge/SWedge-Verification-Manual.pdf). [3] Rocscience, [RocTopple verification manual](https://www.rocscience.com/assets/verification-and-theory/RocTopple/RocTopple-Verification-Manual.pdf). [4] USGS, [Open-File Report 81-158](https://pubs.usgs.gov/of/1981/0158/report.pdf). [5] Hammah y otros (2005), [ARMA/USRMS 05-810](https://www.rocscience.com/assets/resources/learning/papers/The-Shear-Strength-Reduction-Method-for-the-Generalized-Hoek-Brown-Criterion.pdf). [6] Pierson y otros (2001), [Rockfall catchment area design guide](https://rosap.ntl.bts.gov/view/dot/33961/dot_33961_DS1.pdf). [7] [xslope](https://xslope.org).
