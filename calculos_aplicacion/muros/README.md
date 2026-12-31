@@ -75,7 +75,7 @@ Coulomb y Mononobe-Okabe, con una cuña de tanteo; empujes por capas y pesos, co
 Diferencias, por cuentas del libro:
 
 - **21:** en el talón resta la tensión del terreno donde aumenta y toma mal un brazo.
-- **18:** al calcular la tensión en la segunda capa usa 19 y no 23,6 kN/m³. Con 19 el motor da 122,1.
+- **18:** al calcular la tensión en la segunda capa usa 19 y no 23,6 kN/m³. Con 19 el motor da 121,8, lo publicado.
 - **16:** el empuje coincide, pero cuenta tierras en el canto de la zapata, y el vuelco publicado, 2,54, no es el cociente de sus momentos, 2,74.
 - **20:** la fórmula escrita lleva cos² η; el resultado publicado sale con cos η, que es lo correcto.
 
