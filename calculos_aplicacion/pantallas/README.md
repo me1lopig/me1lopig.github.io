@@ -93,10 +93,22 @@ v = movimiento_vertical(calc, res, area=0.45, E=20e6, fuste={"Arena": (10e3, 50)
 | Un tirante, 8 m, sin agua [2] | Movimiento, flector, tirante | 21 mm · 176 kNm/m · 97 kN/m | 21 · 174 · 96 |
 | Un tirante, 8 m, con agua [2] | Movimiento, flector, tirante | 22 mm · 440 kNm/m · 175 kN/m | 23 · 436 · 171 |
 | Metro de Sevilla, Blas Infante, 7 m, con Rido [3] | Movimiento en cabeza | 16,9 mm (medido: 12,0) | 17,0 |
+| UPCT 23a, voladizo de 4 m [4] | Flector | 343,9 kNm/m | 343,9 |
+| UPCT 23b, anclaje a 1 m, base libre [4] | Clava límite, flector, anclaje | 3,30 m · 73,0 kNm/m · 49,9 kN/m | 3,29 · 73,0 · 49,9 |
+| UPCT 23c, el mismo con el pie empotrado [4] | Flector, anclaje | 52,5 kNm/m · 41,8 kN/m | 63,1 · 46,1 |
+| UPCT 26, anclaje a 1,5 m, agua y sobrecarga [4] | Clava límite, anclaje | 6,45 m · 176,3 kN/m | 6,42 · 176,6 |
 
-Hipótesis para los datos que las fuentes no publican: en [2], Ka = 0,259 y Kp = 5,8 (Kérisel y Absi, interpolados) y 2,5 m de excavación previa al tirante; en [3], δ = φ/3, agua a 5 m y E = 30 GPa.
+Hipótesis para los datos que las fuentes no publican: en [2], Ka = 0,259 y Kp = 5,8 (Kérisel y Absi, interpolados) y 2,5 m de excavación previa al tirante; en [3], δ = φ/3, agua a 5 m y E = 30 GPa; en [4], EI = 540.000 kNm²/m, kh = 40 MN/m³ y anclajes de 20 MN/m.
 
-[1] [Sanhueza (2008), tesis UPM](https://oa.upm.es/1167/1/CAROLA_XIMENA_SANHUEZA_PLAZA.pdf). [2] [Cuira y Simon (2014), Terrasol](https://www.cfmr-roches.org/sites/default/files/jngg/175.pdf). [3] [Informes de la Construcción 67, 538 (2015)](https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/4224/4878).
+Los casos de [4] se resuelven a mano por equilibrio límite, con Rankine y el pasivo reducido al 60 %, que aquí se da en `kp`. Al leerlos:
+
+- **23:** el enunciado dice φ = 30°, pero la solución usa 25°. Se ha usado 25°.
+- **23c:** el método manual fija el punto de momento nulo donde el empuje neto es cero. Aquí depende de la rigidez de la pantalla, del terreno y del anclaje, y no coincide. Con un anclaje de 10 MN/m salen 56,7 kNm/m y 43,6 kN/m.
+- **24:** la clava publicada, 7,20 m, no cumple la ecuación del propio libro, cuya solución es 11,76 m. Con los 8,65 m finales el motor no encuentra equilibrio: el mínimo es 12,20 m.
+- **25:** el libro da 461,8 kNm/m y el motor 280,4. El libro reparte la cohesión en triángulos que se anulan en superficie; con las leyes de Rankine completas, la estática también da 280,4.
+- **26:** el libro lo llama empotrado, pero su equilibrio, sin reacción en el pie, es el de base libre. Con un anclaje de 50 MN/m la carga sube a 185,7 kN/m, porque la cabeza empuja hacia el terreno.
+
+[1] [Sanhueza (2008), tesis UPM](https://oa.upm.es/1167/1/CAROLA_XIMENA_SANHUEZA_PLAZA.pdf). [2] [Cuira y Simon (2014), Terrasol](https://www.cfmr-roches.org/sites/default/files/jngg/175.pdf). [3] [Informes de la Construcción 67, 538 (2015)](https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/4224/4878). [4] [Navarro Carrasco (2022), Colección de ejercicios de Geotecnia y cimentaciones, UPCT](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5), problemas 23 a 26.
 
 **Coincidir con otro programa no es acertar:** en Blas Infante, el movimiento calculado, con Rido o con este motor, es entre 1,4 y 2,1 veces el medido en las tres últimas fases. Falta contrastar con medidas una pantalla con varios apoyos.
 
