@@ -54,29 +54,29 @@ q_h = q_0\,N_q\,s_q\,i_q\,d_q\,t_q \;+\; c\,N_c\,s_c\,i_c\,d_c\,t_c \;+\; \tfrac
 - **Sin drenaje**, si se da $`s_u`$: $`c = s_u`$, $`\varphi = 0`$ y $`q_0`$ es la tensión vertical **total**. Entonces $`N_q = 1`$, $`N_c = \pi + 2`$ y $`N_\gamma = 0`$.
 
 ```math
-N_q = \frac{1+\operatorname{sen}\varphi}{1-\operatorname{sen}\varphi}\,e^{\pi\,\operatorname{tg}\varphi} \qquad N_c = \frac{N_q-1}{\operatorname{tg}\varphi}
+N_q = \frac{1+\mathrm{sen}\,\varphi}{1-\mathrm{sen}\,\varphi}\,e^{\pi\,\mathrm{tg}\,\varphi} \qquad N_c = \frac{N_q-1}{\mathrm{tg}\,\varphi}
 ```
 
 Los demás factores dependen de la norma:
 
 | | CTE DB-SE-C, anejo F | Guía, apartado 4.5.5 |
 |---|---|---|
-| Capacidad de carga | $`N_\gamma = 1{,}5\,(N_q-1)\operatorname{tg}\varphi`$ | $`N_\gamma = 2\,(N_q-1)\operatorname{tg}\varphi`$ |
-| Forma, tierras | $`s_q = 1 + 1{,}5\operatorname{tg}\varphi\,B^*/L^*`$ | $`s_q = 1 + (N_q/N_c)\,B^*/L^*`$ |
+| Capacidad de carga | $`N_\gamma = 1{,}5\,(N_q-1)\,\mathrm{tg}\,\varphi`$ | $`N_\gamma = 2\,(N_q-1)\,\mathrm{tg}\,\varphi`$ |
+| Forma, tierras | $`s_q = 1 + 1{,}5\,\mathrm{tg}\,\varphi\,B^*/L^*`$ | $`s_q = 1 + (N_q/N_c)\,B^*/L^*`$ |
 | Forma, cohesión | $`s_c = 1 + 0{,}2\,B^*/L^*`$ | $`s_c = s_q`$ |
 | Forma, peso | $`s_\gamma = 1 - 0{,}3\,B^*/L^*`$ | igual |
-| Profundidad, tierras | $`d_q = 1 + 2\,\frac{N_q}{N_c}(1-\operatorname{sen}\varphi)^2 \operatorname{arctg}\frac{D}{B^*}`$ | $`d_q = 1 + 2\operatorname{tg}\varphi\,(1-\operatorname{sen}\varphi)^2 \operatorname{arctg}\frac{D}{B^*}`$ |
-| Profundidad, cohesión | $`d_c = 1 + 0{,}34\operatorname{arctg}\frac{D}{B^*}`$ | $`d_c = 1 + 2\,\frac{N_q}{N_c}(1-\operatorname{sen}\varphi)^2 \operatorname{arctg}\frac{D}{B^*}`$ |
-| Talud $`\beta`$ | $`t_q = t_\gamma = 1-\operatorname{sen}2\beta`$, $`t_c = e^{-2\beta\operatorname{tg}\varphi}`$, si $`\beta > 5°`$ | $`t_q = t_\gamma = (1-0{,}5\operatorname{tg}\psi)^5`$, $`t_c = \frac{t_q N_q-1}{N_q-1}`$ |
+| Profundidad, tierras | $`d_q = 1 + 2\,\frac{N_q}{N_c}(1-\mathrm{sen}\,\varphi)^2 \,\mathrm{arctg}\,\frac{D}{B^*}`$ | $`d_q = 1 + 2\,\mathrm{tg}\,\varphi\,(1-\mathrm{sen}\,\varphi)^2 \,\mathrm{arctg}\,\frac{D}{B^*}`$ |
+| Profundidad, cohesión | $`d_c = 1 + 0{,}34\,\mathrm{arctg}\,\frac{D}{B^*}`$ | $`d_c = 1 + 2\,\frac{N_q}{N_c}(1-\mathrm{sen}\,\varphi)^2 \,\mathrm{arctg}\,\frac{D}{B^*}`$ |
+| Talud $`\beta`$ | $`t_q = t_\gamma = 1-\mathrm{sen}\,2\beta`$, $`t_c = e^{-2\beta\,\mathrm{tg}\,\varphi}`$, si $`\beta > 5°`$ | $`t_q = t_\gamma = (1-0{,}5\,\mathrm{tg}\,\psi)^5`$, $`t_c = \frac{t_q N_q-1}{N_q-1}`$ |
 | Talud, sin drenaje | se resta $`2\,\beta\,s_u`$ | $`t_c = 1-0{,}4\,\psi`$ |
 | Peso $`\gamma`$ con el agua a $`h_w`$ bajo la base | $`\gamma' + \frac{h_w}{B^*}(\gamma-\gamma')`$, hasta $`\gamma`$ | $`\gamma' + 0{,}6\,\frac{h_w}{B^*}(\gamma-\gamma')`$, hasta $`\gamma`$ |
 
 Los ángulos de los factores de profundidad y de talud van en radianes, y $`D/B^*`$ no pasa de 2. Los factores de profundidad valen 1 si no se activa la resistencia de las tierras. En la Guía, $`\psi`$ y $`q_0`$ junto a un talud salen de la construcción de la figura 4.7, que usa la distancia al borde.
 
-**Carga inclinada**, con $`\operatorname{tg}\delta_B = H_B/V`$ y $`\operatorname{tg}\delta_L = H_L/V`$. Es igual en las dos normas, pero en el CTE no se cuenta si $`H < 0{,}1\,V`$:
+**Carga inclinada**, con $`\mathrm{tg}\,\delta_B = H_B/V`$ y $`\mathrm{tg}\,\delta_L = H_L/V`$. Es igual en las dos normas, pero en el CTE no se cuenta si $`H < 0{,}1\,V`$:
 
 ```math
-i_q = (1-0{,}7\operatorname{tg}\delta_B)^3(1-\operatorname{tg}\delta_L) \qquad i_\gamma = (1-\operatorname{tg}\delta_B)^3(1-\operatorname{tg}\delta_L) \qquad i_c = \frac{i_q N_q - 1}{N_q-1}
+i_q = (1-0{,}7\,\mathrm{tg}\,\delta_B)^3(1-\mathrm{tg}\,\delta_L) \qquad i_\gamma = (1-\mathrm{tg}\,\delta_B)^3(1-\mathrm{tg}\,\delta_L) \qquad i_c = \frac{i_q N_q - 1}{N_q-1}
 ```
 
 Sin drenaje:
@@ -124,7 +124,7 @@ s(z) = \frac{q\,b}{2E}\left[(1-\nu^2)\,\varphi_1 - (1-\nu-2\nu^2)\,\varphi_2\rig
 ```
 
 ```math
-\varphi_1 = \frac{1}{\pi}\left[\ln\frac{t+n}{t-n} + n\,\ln\frac{t+1}{t-1}\right] \qquad \varphi_2 = \frac{m}{\pi}\operatorname{arctg}\frac{n}{m\,t}
+\varphi_1 = \frac{1}{\pi}\left[\ln\frac{t+n}{t-n} + n\,\ln\frac{t+1}{t-1}\right] \qquad \varphi_2 = \frac{m}{\pi}\,\mathrm{arctg}\,\frac{n}{m\,t}
 ```
 
 ### 3. Suma por capas y por rectángulos
@@ -154,7 +154,7 @@ Hasta donde el aumento de tensión bajo el centro, $`\Delta\sigma_z`$, baja al m
 $`\Delta\sigma_z`$ es el de Boussinesq bajo una carga rectangular: cuatro veces el de la esquina de un rectángulo $`b\times l = B^*/2\times L^*/2`$.
 
 ```math
-\Delta\sigma_{esq} = \frac{q}{2\pi}\left[\operatorname{arctg}\frac{b\,l}{z\,R} + \frac{b\,l\,z}{R}\left(\frac{1}{b^2+z^2}+\frac{1}{l^2+z^2}\right)\right] \qquad R=\sqrt{b^2+l^2+z^2}
+\Delta\sigma_{esq} = \frac{q}{2\pi}\left[\,\mathrm{arctg}\,\frac{b\,l}{z\,R} + \frac{b\,l\,z}{R}\left(\frac{1}{b^2+z^2}+\frac{1}{l^2+z^2}\right)\right] \qquad R=\sqrt{b^2+l^2+z^2}
 ```
 
 ### 5. Presión admisible por asiento
