@@ -93,9 +93,9 @@ node --test calculos_aplicacion/taludes_roca/tests/*.test.cjs      # desde la ra
 | Familias, USGS [4]: buzamiento de tres familias y margen del 95 % | 83,7 · 77,3 · 76,4 y 2,32 · 3,39 · 8,35° | iguales |
 | Hoek-Brown, Hammah y otros [5]: Bishop y Spencer | 1,153 · 1,152 | 1,151 · 1,152 |
 | Hoek-Brown, Li y otros con Slide2 (en las comprobaciones de xslope [7]): 15°, 30° y 45°, Spencer | 1,011 · 0,992 · 1,035 | 1,011 · 0,991 · 1,034 |
-| Oregón [6], usados en el ajuste: anchura que retiene el 90 %, cuneta plana, 1:6 y 1:4 (m) | 15,5 · 9,4 · 6,7 | 16,6 · 9,3 · 7,2 |
-| Oregón [6], no usados: retenido con 7,6 m, cuneta 1:6 y 1:4 | 80 % · 95 % | 80 % · 93 % |
-| Oregón [6], no usados: distancia media del primer golpe con 12,2 y 18,3 m de altura (m) | 1,1 · 1,7 | 1,3 · 1,5 |
+| Oregón [6], usados en el ajuste: anchura que retiene el 90 %, cuneta plana, 1:6 y 1:4 (m) | 15,5 · 9,4 · 6,7 | 16,8 · 9,5 · 7,2 |
+| Oregón [6], no usados: retenido con 7,6 m, cuneta 1:6 y 1:4 | 80 % · 95 % | 79 % · 92 % |
+| Oregón [6], no usados: distancia media del primer golpe con 12,2 y 18,3 m de altura (m) | 1,1 · 1,7 | 1,3 · 1,6 |
 
 El SMR se compara con el ejemplo de los apuntes de Mecánica de Rocas (tema 5), y los rebotes y el deslizamiento, con sus soluciones exactas.
 
