@@ -185,7 +185,7 @@ function combinacion(m, capas, cim, a, tabla, nombre, grupo, psi, agua, kh, cort
   for (const modo in NOMBRES) { const h = peor(modo), F = h.F[modo], exigido = tabla[modo][grupo]; comprobaciones[modo] = {modo, F, exigido, hipotesis: h.texto, cumple: F >= exigido - 1e-9}; }
   const mayor = f => hipotesis.reduce((x, h) => abs(f(h)) > abs(f(x)) ? h : x), pie = h => h.esfuerzos.ley.at(-1).M;
   const esfuerzos = {puntera: mayor(h => h.esfuerzos.puntera.M).esfuerzos.puntera, talon: mayor(h => h.esfuerzos.talon.M).esfuerzos.talon, alzado: mayor(pie).esfuerzos.alzado, ley: mayor(pie).esfuerzos.ley};
-  return {nombre, grupo, agua, comprobaciones, base: peor('hundimiento'), esfuerzos, tramos: estatico, hipotesis, cumple: Object.values(comprobaciones).every(c => c.cumple)};
+  return {nombre, grupo, psi, agua, kh, corto, comprobaciones, base: peor('hundimiento'), esfuerzos, tramos: estatico, hipotesis, cumple: Object.values(comprobaciones).every(c => c.cumple)};
 }
 
 function hipotesisDe(m, t, cim, a, estatico, sismico, planos, q, conQ, zona, kh, kv, corto, tabla, grupo) {

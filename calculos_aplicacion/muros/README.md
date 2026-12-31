@@ -1,6 +1,6 @@
 # Comprobación de muros
 
-Deslizamiento, vuelco y hundimiento de muros de contención de hormigón, de gravedad o en ménsula, según la *Guía de cimentaciones en obras de carretera* (Ministerio de Fomento, 3.ª edición, 2009). Da también los esfuerzos característicos para armar.
+Deslizamiento, vuelco, hundimiento y estabilidad global de muros de contención de hormigón, de gravedad o en ménsula, según la *Guía de cimentaciones en obras de carretera* (Ministerio de Fomento, 3.ª edición, 2009). Da también los esfuerzos característicos para armar.
 
 > **La Guía está retirada.** El propio Ministerio avisa de que ya no es de obligado cumplimiento: la Orden Circular 1/2019 obliga a proyectar con Eurocódigos los muros de la Red de Carreteras del Estado, y las verificaciones de los capítulos 4, 5 y 6, con coeficientes globales, no deben aplicarse allí. Sirve para revisar muros existentes, predimensionar o aprender. Las acciones y las verificaciones están separadas, para poder añadir el Eurocódigo 7.
 
@@ -9,6 +9,7 @@ Deslizamiento, vuelco y hundimiento de muros de contención de hormigón, de gra
 | Archivo | Contenido |
 |---|---|
 | `index.html`, `assets/` | Aplicación web. `assets/motor.js` es el mismo cálculo en JavaScript y `assets/app.js`, la interfaz |
+| `assets/global.js` | Estabilidad global, solo en JavaScript. Usa `../taludes/assets/motor.js` |
 | `muros.py` | Motor de cálculo. Solo usa la biblioteca estándar de Python |
 | `tests/` | Validación |
 
@@ -31,15 +32,38 @@ kN, m, kPa y grados, por metro de muro. Profundidades desde la coronación. `x` 
 
 ## Qué se comprueba
 
-| Combinación | Acciones | Deslizamiento | Vuelco rígido | Vuelco plástico | Hundimiento |
-|---|---|---|---|---|---|
-| Casi permanente | G + ψ₂ Q | 1,50 | 2,00 | 1,50 | 3,00 |
-| Característica | G + Q | 1,30 | 1,80 | 1,30 | 2,60 |
-| Corto plazo, si se da `su` | G + ψ₂ Q, sin drenaje | 1,30 | 1,80 | 1,30 | 2,60 |
-| Accidental: fallo del drenaje | G + ψ₁ Q + agua | 1,10 | 1,50 | 1,10 | 2,20 |
-| Accidental: sismo | G + ψ₂ Q + sismo | 1,10 | 1,50 | 1,10 | 2,20 |
+| Combinación | Acciones | Deslizamiento | Vuelco rígido | Vuelco plástico | Hundimiento | Global |
+|---|---|---|---|---|---|---|
+| Casi permanente | G + ψ₂ Q | 1,50 | 2,00 | 1,50 | 3,00 | 1,50 |
+| Característica | G + Q | 1,30 | 1,80 | 1,30 | 2,60 | 1,30 |
+| Corto plazo, si se da `su` | G + ψ₂ Q, sin drenaje | 1,30 | 1,80 | 1,30 | 2,60 | 1,30 |
+| Accidental: fallo del drenaje | G + ψ₁ Q + agua | 1,10 | 1,50 | 1,10 | 2,20 | 1,10 |
+| Accidental: sismo | G + ψ₂ Q + sismo | 1,10 | 1,50 | 1,10 | 2,20 | 1,10 |
 
 Son los coeficientes de la tabla 6.9. Con `exigidos="reducidos"` se usan los de la 6.10, solo para obras provisionales o auxiliares, sin riesgo para las personas y con poca importancia económica.
+
+## Estabilidad global
+
+Bishop simplificado, como admite el apartado 4.4 de la Guía, con el [motor de taludes](../taludes/). El perfil se monta solo con los datos del muro, para cada combinación:
+
+- **Círculos.** Solo los que dejan dentro todas las esquinas de la zapata y del tacón. No cortan el hormigón, que cuenta por su peso y no por su resistencia.
+- **Búsqueda.** Tres familias: libres, apoyados en una esquina de la zapata y tangentes a una capa o a la base. Los mejores de cada una se afinan por tanteo.
+- **Agua.** Horizontal en el trasdós y, bajo la zapata, en línea recta hasta el lado de la puntera, igual que la subpresión. No sube por encima del terreno de delante.
+- **Sobrecarga.** Solo detrás del muro y también encima del talón, y se da el peor caso.
+- **Sismo.** `kh` y `kv` en toda la masa que desliza, sin inercia de la sobrecarga.
+- **Corto plazo.** Con `su` en el terreno de apoyo y en las capas profundas que la tengan. El relleno sigue con drenaje.
+- **Contraste.** Se da también Morgenstern-Price en el mismo círculo.
+
+```js
+const P = require('./assets/motor.js'), G = require('./assets/global.js');
+const r = P.comprobar(datos);
+G.comprobar(r, r.combinaciones[0], {capas: [{nombre: 'Arcilla', prof: 2, gamma: 19, gamma_sat: 20, phi: 25, c: 6}], fondo: 12, baja: 8, sube: 5}, 'normales');
+// F, exigido, cumple, circulo [xc, yc, R], mp, rebanadas…
+```
+
+`capas` son las que hay por debajo del terreno de apoyo y `prof` y `fondo`, profundidades bajo la zapata. `baja` y `sube` son los desniveles de los taludes de delante y del trasdós; si faltan, dos veces la altura del muro. Todo es opcional.
+
+**No se buscan** superficies no circulares, que pueden dar un coeficiente menor con una capa delgada y débil, ni la rotura de los taludes por sí solos. La Guía permite omitir la comprobación en terreno llano (pendiente de hasta el 10 % en unas cinco veces el ancho) y firme; aquí se calcula siempre.
 
 ## Hipótesis que conviene tener presentes
 
@@ -51,7 +75,7 @@ Son los coeficientes de la tabla 6.9. Con `exigidos="reducidos"` se usan los de 
 - **Vuelco plástico.** La presión de hundimiento para el retranqueo se calcula con el ancho equivalente de la combinación y la carga horizontal multiplicada por el coeficiente exigido a deslizamiento.
 - **Tierras sobre la puntera.** No cuentan como peso; sí como sobrecarga `D` en el hundimiento.
 - **Inclinación con cohesión.** No se usa la reducción opcional tg δ* de la Guía, que es favorable.
-- **No incluye** estabilidad global, que la Guía exige salvo en terreno llano y firme, ni asientos, armado, compactación, cargas en faja, zapatas inclinadas o suelo reforzado.
+- **No incluye** asientos, armado, compactación, cargas en faja, zapatas inclinadas o suelo reforzado.
 
 ## Validación
 
@@ -61,7 +85,9 @@ node --test calculos_aplicacion/muros/tests/*.test.cjs
 python calculos_aplicacion/muros/tests/gen_referencia.py      # tras cambiar muros.py
 ```
 
-Coulomb y Mononobe-Okabe, con una cuña de tanteo; empujes por capas y pesos, con integración numérica; factores de carga, con la tabla 4.6 de la Guía; talud delante, con la definición de la figura 4.7; esfuerzos de la zapata, con el equilibrio del nudo. **Falta contrastar el hundimiento con un caso publicado.**
+Coulomb y Mononobe-Okabe, con una cuña de tanteo; empujes por capas y pesos, con integración numérica; factores de carga, con la tabla 4.6 de la Guía; talud delante, con la definición de la figura 4.7; esfuerzos de la zapata, con el equilibrio del nudo. **Falta contrastar el hundimiento y la estabilidad global con un muro publicado.**
+
+La estabilidad global se compara, en cinco muros y todas sus combinaciones, con un Bishop escrito aparte que integra el material punto a punto (diferencia menor del 0,4 %); con la solución exacta de un corte vertical en arcilla (0,02 % con 200 rebanadas), y con miles de círculos al azar, ninguno por debajo del mínimo encontrado.
 
 | Caso [1] | Magnitud | Publicado | Este motor |
 |---|---|---|---|
@@ -79,6 +105,6 @@ Diferencias, por cuentas del libro:
 - **16:** el empuje coincide, pero cuenta tierras en el canto de la zapata, y el vuelco publicado, 2,54, no es el cociente de sus momentos, 2,74.
 - **20:** la fórmula escrita lleva cos² η; el resultado publicado sale con cos η, que es lo correcto.
 
-El motor de JavaScript se compara con el de Python en seis casos. **Si cambias un cálculo, cámbialo en los dos** y regenera la referencia. Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
+El motor de JavaScript se compara con el de Python en seis casos. **Si cambias un cálculo, cámbialo en los dos**, salvo la estabilidad global, y regenera la referencia. Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
 
 [1] Navarro Carrasco, S. (2022). [Colección de ejercicios de Geotecnia y cimentaciones](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5). UPCT. Guía: [PDF del Ministerio](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf).
