@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cálculo de pantallas de contención · Germán López Pineda</title>
+<meta name="description" content="Esfuerzos, deformada y movimientos del terreno en pantallas de contención, por fases de excavación, con puntales, anclajes y agua. Se calcula en el navegador.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="assets/pantallas.css?v=1">
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M0 4h7v18H0zM11 14h7v8h-7z" fill="#d79a63"/><path d="M7 1h4v21H7z" fill="#fff"/><path d="M11 7h7" stroke="#7fdccb" stroke-width="2"/></svg>Cálculos de aplicación</a><a href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
+<div class="fila"><div><h1>Cálculo de pantallas</h1><p>Esfuerzos, deformada y movimientos del terreno, por fases de excavación</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
+<div class="wrap">
+<div id="controls"><div id="fases" class="fases" role="group" aria-label="Fase que se muestra"></div></div>
+<div id="warn" role="alert"></div>
+<main><div id="form"></div>
+<div id="experiment"><section>
+<div class="dibujos">
+<div><h3>Sección <small id="escala"></small></h3><svg id="seccion" class="lamina" viewBox="0 0 420 380" role="img" aria-label="Sección con el terreno, la pantalla deformada y los apoyos"></svg></div>
+<div><h3>Empujes y agua <small>kPa</small></h3><svg id="empujes" class="lamina" viewBox="0 0 420 380" role="img" aria-label="Empujes del terreno y del agua a cada lado"></svg></div></div>
+<p class="leyenda"><span><i style="background:#e3b592"></i>Terreno</span><span><i style="background:#a9d3e4"></i>Agua</span><span><i class="l" style="border-color:var(--gris);border-top-style:dashed"></i>Límite pasivo</span></p>
+<div id="vistas" class="vistas" role="group" aria-label="Diagramas"></div>
+<div class="tira">
+<div><h3>Movimiento <small>mm</small></h3><svg id="dU" class="lamina" viewBox="0 0 270 340" role="img" aria-label="Movimiento horizontal"></svg></div>
+<div><h3>Cortante <small>kN/m</small></h3><svg id="dV" class="lamina" viewBox="0 0 270 340" role="img" aria-label="Esfuerzo cortante"></svg></div>
+<div><h3>Flector <small>kNm/m</small></h3><svg id="dM" class="lamina" viewBox="0 0 270 340" role="img" aria-label="Momento flector"></svg></div></div>
+<p id="lectura" aria-live="off"></p>
+<div id="meters"></div><p id="avisos" class="aviso"></p></section>
+<section id="resumen"><h2>Resumen por fases</h2><div id="tabla" class="scroll" tabindex="0" role="region" aria-label="Resumen por fases"></div>
+<p class="sub">Valores característicos por metro de pantalla, sin coeficientes de seguridad. El flector es positivo si tracciona la cara de la excavación.</p>
+<button id="csv">Resultados CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section><h2>Sensibilidad al balasto</h2><p class="sub">El balasto horizontal es el dato más incierto. Aquí se repite el cálculo con la mitad y con el doble en todos los estratos.</p><div id="sensibilidad" class="scroll" tabindex="0" role="region" aria-label="Sensibilidad al balasto"></div></section>
+<section id="movimientos"><h2>Movimientos del terreno</h2><p class="sub">Estimaciones para una primera valoración, bastante menos fiables que los esfuerzos. Los datos que usan están en cada estrato y al final de la columna de datos.</p>
+<div class="resumen" id="cifras"></div><p id="avisosMov" class="aviso"></p>
+<div class="dibujos"><div><h3>Asientos en el trasdós <small>mm</small></h3><svg id="gAsientos" class="lamina" viewBox="0 0 420 270" role="img" aria-label="Perfil de asientos detrás de la pantalla"></svg></div>
+<div><h3>Levantamiento del fondo <small>mm</small></h3><svg id="gFondo" class="lamina" viewBox="0 0 420 270" role="img" aria-label="Levantamiento del fondo a lo ancho de la excavación"></svg></div></div>
+<h3 style="margin-top:18px">Edificio próximo</h3><div class="edificio"><label>Empieza a (m)<input id="x1" type="number" min="0" max="500" step="any" value="3"></label><label>Acaba a (m)<input id="x2" type="number" min="0" max="500" step="any" value="13"></label><p id="edificio"></p></div></section>
+<details id="detalle"><summary>Valores a cada profundidad</summary><p class="sub">Fase seleccionada. En los apoyos el cortante salta: se dan los valores justo encima y justo debajo.</p><div id="valores" class="scroll" tabindex="0" role="region" aria-label="Valores a cada profundidad"></div></details>
+</div></main>
+<details><summary>Cómo calcula</summary>
+<p><b>Esfuerzos.</b> La pantalla es una viga entre dos terrenos formados por muelles. El empuje cambia con el movimiento según el balasto horizontal, siempre entre el activo y el pasivo de Coulomb. Al excavar, el empuje bajo el fondo baja con la tensión vertical multiplicada por K₀.</p>
+<p><b>Fases.</b> Cada fase parte de los empujes y movimientos de la anterior. Dentro de una fase, primero se retiran apoyos y se excava, y después se colocan los apoyos nuevos. El tesado de un anclaje se calcula aparte: la carga es constante mientras se tesa y luego actúa su rigidez. Puntales y anclajes se descargan si la pantalla se separa de ellos; un forjado trabaja en los dos sentidos.</p>
+<p><b>Agua.</b> Hidrostática a cada lado, válida si el pie está en terreno impermeable. Con filtración, la carga se pierde de forma lineal bajo el pie, lo que aumenta el agua en la excavación y reduce el pasivo.</p>
+<p><b>Asientos del trasdós.</b> Perfil empírico de Hsieh y Ou (1998), con un máximo proporcional al movimiento horizontal máximo. No incluye los de ejecutar la pantalla, rebajar el agua o las vibraciones.</p>
+<p><b>Levantamiento.</b> Descarga elástica de Boussinesq en una planta rectangular. Es una estimación alta y no comprueba la rotura del fondo.</p>
+<p><b>Movimiento vertical.</b> Barra sobre muelles de fuste y punta, con el peso y el tiro de los anclajes. No incluye rozamiento negativo.</p>
+<p>El motor es el mismo que el de Python del <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/pantallas" target="_blank" rel="noopener">repositorio</a>, y las pruebas comparan los dos.</p></details>
+<details><summary>Validación y alcance</summary>
+<p>Contrastado con la viga sobre lecho elástico de Hetényi, con la ecuación diferencial del voladizo elastoplástico y con el equilibrio límite de un voladizo y de una pantalla con un apoyo. <b>Falta contrastarlo con un caso real o con un programa comercial.</b></p>
+<p>No incluye armado, coeficientes de seguridad, estabilidad global, rotura del fondo ni sobrecargas en faja. Los pilotes separados se tratan como una pantalla continua.</p></details>
+<p class="pie">Herramienta en desarrollo, sin contrastar con casos reales. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
+<script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=1"></script>
+</body></html>

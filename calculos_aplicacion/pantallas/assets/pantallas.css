@@ -1,0 +1,75 @@
+/* Cálculo de pantallas. Se carga después de ../assets/lab.css, copia del estilo del Laboratorio
+   Virtual, que define colores, tipografía y componentes. Aquí solo va lo propio.
+   Un color, un significado: verde = acción, petróleo = pantalla y resultados, ocre = terreno, azul = agua. */
+:root{--borde:#768c93;--terreno:var(--libre)}
+button,select,.boton,input{border-color:var(--borde)}
+:focus-visible{outline-color:#b3620a}
+sub{line-height:0;font-size:.72em;vertical-align:-.22em}
+.lab{margin-bottom:0}
+.lab .fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px}
+.lab .cinta{margin:0}
+#labnav svg{width:18px}
+
+/* Fases, siempre a la vista */
+#controls{position:sticky;top:0;z-index:5;background:var(--papel);padding:4px 0 6px}
+.fases{margin:0}
+main{border-top:0;grid-template-columns:330px minmax(0,1fr);margin-top:14px}
+#experiment>section:first-child{padding-top:0;border-top:0}
+
+/* Datos */
+#form section{padding:18px 0}
+.ficha{border:1px solid var(--linea);border-radius:4px;background:var(--papel);padding:0 12px;margin:8px 0}
+.ficha summary{font:600 15px/1.3 "Fira Sans",system-ui,sans-serif;padding:11px 0;overflow-wrap:anywhere}
+.ficha summary small{display:block;font-weight:400;font-size:13.5px;color:var(--gris);font-variant-numeric:tabular-nums}
+.ficha[open]{padding-bottom:12px}
+.ficha h3{font:600 14.5px "Fira Sans",system-ui,sans-serif;color:var(--gris);margin:16px 0 0;padding-top:12px;border-top:1px solid var(--linea)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;align-items:end}
+label.si{display:flex;gap:9px;align-items:center;min-height:34px;cursor:pointer}
+label.si input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--accion)}
+label.corto{font-size:14px}
+.quitar{color:var(--aviso);border-color:transparent;background:none;padding-inline:0;margin-top:6px}
+.quitar:hover{color:var(--aviso);border-color:transparent;text-decoration:underline}
+
+/* Resultados */
+.dibujos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;margin-top:12px}
+.dibujos h3,.tira h3{font-size:16px;margin:0 0 2px}
+.dibujos h3 small,.tira h3 small{font:400 13.5px "Fira Sans",system-ui,sans-serif;color:var(--gris);margin-left:5px;white-space:nowrap}
+.lamina text{font-size:13px;fill:var(--gris)}
+.lamina text.val{fill:var(--tinta);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lamina text.nom{fill:var(--tinta);paint-order:stroke;stroke:#ffffffc0;stroke-width:3px}
+.vistas{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px}
+.vistas button{margin:0;min-height:36px;padding:6px 11px}
+.vistas button.on,.vistas button.on:hover{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+#lectura{min-height:24px;margin:8px 0 0;font-size:14.5px;color:var(--gris);font-variant-numeric:tabular-nums;max-width:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--gris);margin:4px 0 0}
+.leyenda i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px}
+.leyenda i.l{height:0;border-top:2px solid;vertical-align:4px}
+#meters{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:16px}
+#meters article,#meters article:nth-child(n){border-radius:0;padding:8px 12px}
+#meters article:first-child{border-radius:4px 0 0 4px}#meters article:last-child{border-radius:0 4px 4px 0}
+#avisos{margin:12px 0 0}
+.resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:12px 0}
+.resumen div{background:var(--suave);padding:12px 16px;font-size:14.5px}
+.resumen strong{display:block;font:600 23px/1.25 var(--titular);font-variant-numeric:tabular-nums}
+.scroll{max-height:340px;background:linear-gradient(90deg,var(--papel) 30%,transparent) 0 0/40px 100% no-repeat local,linear-gradient(270deg,var(--papel) 30%,transparent) 100% 0/40px 100% no-repeat local,linear-gradient(90deg,#10262e38,transparent) 0 0/12px 100% no-repeat scroll,linear-gradient(270deg,#10262e38,transparent) 100% 0/12px 100% no-repeat scroll}
+td{white-space:normal}td.fijo,th{white-space:nowrap}
+th small,td small{display:block;font-weight:400;font-size:12.5px;line-height:1.3;color:var(--gris)}
+#form select{padding:8px 4px 8px 6px}
+#meters small{font:400 14px "Fira Sans",system-ui,sans-serif;color:var(--claro)}
+tr[aria-current] td{background:var(--suave)}
+tbody button{min-height:0;border:0;padding:0;margin:0;background:none;color:var(--accion);text-align:left}
+.edificio{display:grid;grid-template-columns:repeat(2,minmax(0,150px)) minmax(0,1fr);gap:0 14px;align-items:end;margin-top:8px}
+.edificio p{margin:0 0 16px}
+@media(max-width:1100px){
+  #meters{grid-template-columns:repeat(3,minmax(0,1fr))}#meters article:nth-child(n){border-radius:0}
+}
+@media(max-width:860px){main{margin-top:8px}#form{order:2;padding:0 14px}}
+@media(max-width:600px){
+  .dibujos,.resumen{grid-template-columns:minmax(0,1fr)}
+  .tira{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edificio{grid-template-columns:repeat(2,minmax(0,1fr))}.edificio p{grid-column:1/-1}
+  .lamina text{font-size:15px}.tira .lamina text{font-size:19px}
+  .vistas button{flex:1}
+}
+@media print{#controls{position:static}.vistas,.fases,#form button,.edificio label{display:none!important}main{display:block}}
