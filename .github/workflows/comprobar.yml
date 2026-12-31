@@ -45,5 +45,7 @@ jobs:
         run: node --test calculos_aplicacion/taludes/tests/*.test.cjs
       - name: Pruebas de los taludes en roca
         run: node --test calculos_aplicacion/taludes_roca/tests/*.test.cjs
+      - name: Pruebas de las zapatas
+        run: node --test calculos_aplicacion/zapatas/tests/*.test.cjs
       - name: Pruebas del Laboratorio Virtual
         run: node --test Laboratorio_Virtual/tests/*.test.cjs

@@ -1,0 +1,68 @@
+/* Zapatas. Se carga después de ../assets/lab.css, copia del estilo del Laboratorio Virtual.
+   Un color, un significado: verde = acción, azul = agua, ocre = terreno, teja = hundimiento, añil = asiento. */
+:root{--borde:#768c93;--hund:#a44717;--asi:#404fb0}
+button,select,.boton,input{border-color:var(--borde)}
+:focus-visible{outline-color:#b3620a}
+sub{line-height:0;font-size:.72em;vertical-align:-.22em}
+.lab{margin-bottom:0}
+.lab .fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px}
+.lab .cinta{margin:0}
+#labnav svg{width:22px}
+#saber{border:0;margin:12px 0 4px;white-space:normal}
+#saber summary{font:600 15.5px/1.4 "Fira Sans",system-ui,sans-serif}
+#saber ul{margin:6px 0 2px;padding-left:20px;font-size:14.5px;line-height:1.45}
+#saber li{margin:4px 0;max-width:115ch}
+#controls{position:sticky;top:0;z-index:5;background:var(--papel);padding:4px 0 6px}
+.fases{margin:0}
+.fases strong{font:600 21px/1 var(--titular);margin-left:5px;font-variant-numeric:tabular-nums}
+main{border-top:0;grid-template-columns:330px minmax(0,1fr);margin-top:14px}
+#experiment>div>section:first-child{padding-top:0;border-top:0}
+
+/* Datos */
+#form section{padding:18px 0}
+.ficha{border:1px solid var(--linea);border-radius:4px;background:var(--papel);padding:0 12px;margin:8px 0}
+.ficha summary{font:600 15px/1.3 "Fira Sans",system-ui,sans-serif;padding:11px 0;overflow-wrap:anywhere}
+.ficha summary small{display:block;font-weight:400;font-size:13.5px;color:var(--gris);font-variant-numeric:tabular-nums}
+.ficha[open]{padding-bottom:12px}
+label.si{display:flex;gap:9px;align-items:center;min-height:34px;cursor:pointer}
+label.si input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--accion)}
+.quitar{color:var(--aviso);border-color:transparent;background:none;padding-inline:0;margin-top:6px}
+.quitar:hover{color:var(--aviso);border-color:transparent;text-decoration:underline}
+#form select{padding:8px 4px 8px 6px}
+.par{display:flex;gap:4px;margin:4px 0 10px}.par button{flex:1;margin:0;padding:8px 4px}
+
+/* Resultados */
+.mal{color:var(--aviso)}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.cifras div{border:1px solid var(--linea);border-radius:4px;padding:10px 14px}
+.cifras span{display:block;font-size:14px;color:var(--gris)}
+.cifras strong{font:600 27px/1.15 var(--titular);font-variant-numeric:tabular-nums}
+.cifras small{display:block;font-size:13.5px;color:var(--gris);line-height:1.35}
+.cifras button{min-height:0;padding:4px 10px;margin:6px 0 0;font-size:14px}
+.lienzo{margin-top:14px}
+.lamina text{font-size:13px;fill:var(--gris)}
+.lamina text.val{fill:var(--tinta);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lamina text.nom{fill:var(--tinta);paint-order:stroke;stroke:#ffffffc0;stroke-width:3px}
+.leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--gris);margin:4px 0 0}
+.leyenda i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px}
+.leyenda i.l{height:0;border-top:3px solid;vertical-align:3px}
+#lectura{min-height:1.5em;font-variant-numeric:tabular-nums}
+#abaco{touch-action:pan-y;cursor:crosshair}
+#planta{max-width:460px}
+.elige{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.elige button{margin:0;font-weight:400;text-align:left}
+.elige button b{font-variant-numeric:tabular-nums;margin-left:4px}
+.scroll{max-height:none}
+td{white-space:normal}td.fijo,th{white-space:nowrap}
+th small,td small{display:block;font-weight:400;font-size:12.5px;line-height:1.3;color:var(--gris)}
+td b.mal{color:var(--aviso)}td b.bien{color:var(--accion)}
+#checks td:first-child,#normas td:first-child{min-width:150px}
+#normas th.on,#normas td.on,tr[aria-current] td{background:var(--suave)}
+tbody button{min-height:0;border:0;padding:0;margin:0;background:none;color:var(--accion);text-align:left}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;align-items:start}
+#contraste td{vertical-align:top}#contraste td:first-child{min-width:200px}#contraste td:first-child button{margin-top:4px}#contraste td:nth-child(2){text-align:left}
+@media(max-width:860px){main{margin-top:8px}#form{order:2;padding:0 14px}}
+@media(max-width:700px){.dos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fases strong{font-size:19px}}
+@media print{#controls{position:static}.fases,#form button,.elige,.cifras button{display:none!important}main{display:block}}
+h3 small{font:400 13.5px "Fira Sans",system-ui,sans-serif;color:var(--gris);margin-left:5px}

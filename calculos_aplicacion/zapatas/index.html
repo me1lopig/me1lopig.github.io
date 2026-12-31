@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zapatas: carga admisible · Germán López Pineda</title>
+<meta name="description" content="Carga admisible de zapatas aisladas B×L y corridas: hundimiento, asiento, deslizamiento y vuelco con el CTE DB-SE-C y la Guía de cimentaciones en obras de carretera. Se calcula en el navegador.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="assets/zapatas.css?v=1">
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 15h24v7H0z" fill="#d79a63"/><path d="M9 3h6v8h6v5H3v-5h6z" fill="#fff"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../muros/">Muros</a><a href="../taludes/">Taludes</a><a href="../taludes_roca/">Taludes en roca</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
+<div class="fila"><div><h1>Zapatas: carga admisible</h1><p>Aisladas B×L y corridas de muro, con el CTE y con la Guía de carreteras</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
+<div class="wrap">
+<details id="saber" class="aviso" open><summary>Lo que conviene saber al usarla</summary><ul>
+<li><b>Manda el menor de dos valores.</b> El hundimiento, dividido por su coeficiente, y la presión que da el asiento admisible. En arenas y zapatas anchas suele mandar el asiento.</li>
+<li><b>Las cargas van sin mayorar</b> y en la cara superior de la zapata. El peso de la zapata y de las tierras los suma la app.</li>
+<li><b>En arcillas, da también la resistencia sin drenaje.</b> Si falta, solo se comprueba el largo plazo, y el corto suele ser peor.</li>
+<li><b>El asiento es elástico.</b> Vale para arenas y arcillas sobreconsolidadas. En arcillas blandas falta la consolidación, que no se calcula aquí. Con un módulo estimado, el asiento real puede ser la mitad o el doble.</li>
+<li><b>La Guía de carreteras está retirada</b> para proyectar en la Red del Estado, donde se aplica el Eurocódigo 7. Sirve para comparar, predimensionar o aprender.</li>
+</ul></details>
+<div id="controls"><div id="apartados" class="fases" role="group" aria-label="Apartado"></div></div>
+<div id="warn" role="alert"></div>
+<main><div id="form"></div>
+<div id="experiment">
+<div id="ap0"><section><h2 id="v0"></h2><p id="m0" class="sub"></p><p id="a0" class="aviso"></p>
+<div class="cifras" id="cifras"></div>
+<div class="lienzo"><svg id="seccion" class="lamina" role="img" aria-label="Sección de la zapata con las capas del terreno, el agua, las cargas y las presiones en la base"></svg></div><div id="l0" class="leyenda"></div></section>
+<section><h2>Comprobaciones</h2><div id="checks" class="scroll" tabindex="0" role="region" aria-label="Comprobaciones"></div></section>
+<section id="secplanta"><h2>Planta</h2><p class="sub">Presión en cada esquina, en kPa, y área que trabaja en el hundimiento.</p><svg id="planta" class="lamina" role="img" aria-label="Planta de la zapata con el área eficaz y la presión en cada esquina"></svg></section>
+<section><h2>Las dos normas, con los mismos datos</h2><div id="normas" class="scroll" tabindex="0" role="region" aria-label="Comparación de las dos normas"></div></section></div>
+<div id="ap1"><section><h2 id="v1"></h2><p id="m1" class="sub"></p><div id="modos" class="elige" role="group" aria-label="Cargas del ábaco"></div>
+<svg id="abaco" class="lamina" role="img" aria-label="Presión admisible por hundimiento y por asiento según el ancho"></svg><p id="lectura" class="sub" aria-live="off"></p><div id="l1" class="leyenda"></div></section>
+<section><h2>Tabla</h2><div id="tabaco" class="scroll" tabindex="0" role="region" aria-label="Presión y carga admisibles según el ancho"></div></section></div>
+<div id="ap2"><section><h2 id="v2"></h2><p id="m2" class="sub"></p><p id="a2" class="aviso"></p><h3>Aumento de tensión bajo el centro <small>kPa, con la profundidad en metros</small></h3><svg id="bulbo" class="lamina" role="img" aria-label="Aumento de tensión vertical con la profundidad"></svg><div id="l2" class="leyenda"></div></section>
+<section><h2>Asiento por capas</h2><div id="tasiento" class="scroll" tabindex="0" role="region" aria-label="Asiento de cada capa"></div></section></div>
+<div id="ap3"><section><h2>Presión de hundimiento, paso a paso</h2><div id="elige3" class="elige" role="group" aria-label="Mecanismo"></div><p id="m3" class="sub"></p><div id="factores" class="scroll" tabindex="0" role="region" aria-label="Factores"></div></section>
+<section><h2>Cargas en el plano de apoyo</h2><div id="cargas" class="dos"></div></section></div>
+<section><button id="csv" type="button">Resultados CSV</button><button class="imprimir" type="button" onclick="print()">Imprimir</button></section>
+</div></main>
+<details><summary>Cómo calcula</summary>
+<p><b>Área eficaz.</b> Con momentos, la zapata se sustituye por otra centrada bajo la carga, de lados B* = B − 2e<sub>B</sub> y L* = L − 2e<sub>L</sub>. La presión es V/(B*·L*).</p>
+<p><b>Hundimiento.</b> Fórmula de Brinch Hansen, con tensiones efectivas y, si hay resistencia sin drenaje, también en tensiones totales. Las dos normas comparten N<sub>q</sub> y N<sub>c</sub>; N<sub>γ</sub> lleva 1,5 en el CTE y 2 en la Guía. Cambian también los factores de forma, de profundidad y de talud.</p>
+<p><b>Inclinación de la carga.</b> En el CTE no se cuenta si la fuerza horizontal es menor del 10 % de la vertical; por eso hay un salto en ese punto. En la Guía se cuenta siempre.</p>
+<p><b>Presión admisible.</b> La de hundimiento entre el coeficiente exigido. En el CTE, sin drenaje, el coeficiente solo divide el término de cohesión. Con agua sobre el plano de apoyo, todas las presiones son efectivas.</p>
+<p><b>Varias capas.</b> Se comprueba la capa de apoyo y cada capa que empiece a menos de 1,5 B* por debajo, con una zapata ficticia en su techo que se ensancha 1 m por cada 2 de profundidad, repartidos a los dos lados. Manda la peor. Es un criterio habitual, no una fórmula de las normas.</p>
+<p><b>Tierras por encima de la base.</b> Siempre cuentan como peso a los lados. Su resistencia (factores d) solo si lo pides; en el CTE, además, hacen falta 2 m de profundidad. Junto a un talud no se cuentan.</p>
+<p><b>Talud.</b> Con el CTE, los factores del anejo F, como si la zapata estuviera en el borde. Con la Guía, la construcción de la figura 4.7, que sí usa la distancia al borde.</p>
+<p><b>Asiento.</b> Elástico por capas, con la solución de Steinbrenner y la presión neta sobre el área eficaz. El de la zapata rígida es el del punto característico, a 0,37 B y 0,37 L del centro. Se cuenta hasta la profundidad en que el aumento de tensión baja al menor de dos valores del CTE: el 10 % de la presión neta o el 5 % de la tensión efectiva que ya había.</p>
+<p><b>Deslizamiento.</b> CTE: rozamiento de ¾ φ′, sin cohesión; sin drenaje, la resistencia por el área eficaz. Guía: 0,8·tg φ′ más la cohesión. No se cuenta el empuje pasivo.</p>
+<p><b>Vuelco.</b> Respecto a la arista. Exigir 0,9 de lo que estabiliza frente a 1,8 de lo que vuelca, como hace el CTE, es lo mismo que pedir un coeficiente de 2. La Guía pide además el vuelco plástico, con el eje de giro retranqueado.</p>
+<p>Código y pruebas: <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/zapatas" target="_blank" rel="noopener">repositorio</a>. Los asientos elásticos se explican en el <a href="../../MS/tema5.html">tema 5 de Mecánica de Suelos</a>.</p></details>
+<details id="validacion"><summary>Contraste con casos publicados y alcance</summary>
+<p>La columna «Esta app» se calcula ahora, en tu navegador.</p>
+<div id="contraste" class="scroll" tabindex="0" role="region" aria-label="Contraste con casos publicados"></div>
+<p>Fuentes: <a href="https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5" target="_blank" rel="noopener">Navarro, colección de ejercicios de la UPCT</a>, <a href="https://ocw.ehu.eus/file.php/84/tema-7/ejercicios-tema-7.pdf" target="_blank" rel="noopener">Universidad del País Vasco, tema 7</a> y <a href="https://area.us.es/ingterreno/ingterreno/descargas/PDF/P2_4_08_01.pdf" target="_blank" rel="noopener">Universidad de Sevilla</a>. Todos usan las fórmulas del CTE.</p>
+<p><b>De la Guía no se ha encontrado un caso publicado.</b> Se comprueba con su tabla de factores de carga y con la app de <a href="../muros/">muros</a>, que da lo mismo en 2.000 casos al azar. Los asientos se comparan además con la integración directa de las deformaciones bajo la zapata.</p>
+<p><b>No incluye</b> consolidación ni fluencia, zapatas en roca, cálculo directo con el SPT, zapatas circulares, de medianera, combinadas o con la base inclinada, zapatas vecinas, armado, sismo ni estabilidad global.</p></details>
+<p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
+<script src="../muros/assets/motor.js?v=1"></script><script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=1"></script>
+</body></html>
