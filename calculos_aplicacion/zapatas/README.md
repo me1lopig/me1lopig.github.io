@@ -30,18 +30,145 @@ Z.comprobar({norma: 'guia', corrida: true, L: 12, B: 1.2, h: 0.5, D: 1, N: 170, 
 
 kN, m, kPa y grados; `E` en MPa y asientos en mm. En la corrida, las cargas van por metro y `L` es el largo del muro (`null`, muy largo). Las cargas llegan sin mayorar a la cara superior de la zapata.
 
-## En qué se diferencian las dos normas
+## Método de cálculo del hundimiento
 
-| | CTE DB-SE-C | Guía |
+### 1. Zapata equivalente
+
+Con momentos, la zapata se sustituye por otra centrada bajo la carga vertical total $`V`$, que incluye el peso de la zapata y de las tierras y descuenta la subpresión:
+
+```math
+e_B = \frac{M_B + H_B\,h}{V} \qquad B^* = B - 2e_B \qquad L^* = L - 2e_L \qquad p = \frac{V}{B^*\,L^*}
+```
+
+En las fórmulas, $`B^*`$ es siempre el lado menor. En la zapata corrida, $`p = V/B^*`$ por metro de muro.
+
+### 2. Presión de hundimiento
+
+Fórmula polinómica de Brinch Hansen, con un término de tierras a los lados, uno de cohesión y uno de peso del terreno:
+
+```math
+q_h = q_0\,N_q\,s_q\,i_q\,d_q\,t_q \;+\; c\,N_c\,s_c\,i_c\,d_c\,t_c \;+\; \tfrac{1}{2}\,\gamma\,B^*\,N_\gamma\,s_\gamma\,i_\gamma\,t_\gamma
+```
+
+- **Con drenaje:** $`c = c'`$, $`\varphi = \varphi'`$ y $`q_0`$ es la tensión vertical **efectiva** al nivel de la base.
+- **Sin drenaje**, si se da $`s_u`$: $`c = s_u`$, $`\varphi = 0`$ y $`q_0`$ es la tensión vertical **total**. Entonces $`N_q = 1`$, $`N_c = \pi + 2`$ y $`N_\gamma = 0`$.
+
+```math
+N_q = \frac{1+\mathrm{sen}\,\varphi}{1-\mathrm{sen}\,\varphi}\,e^{\pi\,\mathrm{tg}\,\varphi} \qquad N_c = \frac{N_q-1}{\mathrm{tg}\,\varphi}
+```
+
+Los demás factores dependen de la norma:
+
+| | CTE DB-SE-C, anejo F | Guía, apartado 4.5.5 |
 |---|---|---|
-| N<sub>γ</sub> | 1,5 (N<sub>q</sub> − 1) tg φ | 2 (N<sub>q</sub> − 1) tg φ |
-| Forma s<sub>q</sub> y s<sub>c</sub> | 1 + 1,5 tg φ B\*/L\* · 1 + 0,2 B\*/L\* | 1 + (N<sub>q</sub>/N<sub>c</sub>) B\*/L\*, los dos |
-| Carga inclinada | No se cuenta si H < 0,1 V | Siempre |
-| Peso con agua a h<sub>w</sub> bajo la base | γ′ + (h<sub>w</sub>/B\*)(γ − γ′) | γ′ + 0,6 (h<sub>w</sub>/B\*)(γ − γ′) |
-| Talud | Factores del anejo F, sin distancia al borde | Figura 4.7, con distancia al borde |
-| Sin drenaje | El coeficiente solo divide la cohesión | Divide todo |
-| Hundimiento, coeficiente | 3 · 2 | 3 · 2,6 · 2,2 |
-| Deslizamiento, coeficiente y rozamiento | 1,5 · 1,1 con tg(¾ φ), sin cohesión | 1,5 · 1,3 · 1,1 con 0,8 tg φ y cohesión |
+| Capacidad de carga | $`N_\gamma = 1{,}5\,(N_q-1)\,\mathrm{tg}\,\varphi`$ | $`N_\gamma = 2\,(N_q-1)\,\mathrm{tg}\,\varphi`$ |
+| Forma, tierras | $`s_q = 1 + 1{,}5\,\mathrm{tg}\,\varphi\,B^*/L^*`$ | $`s_q = 1 + (N_q/N_c)\,B^*/L^*`$ |
+| Forma, cohesión | $`s_c = 1 + 0{,}2\,B^*/L^*`$ | $`s_c = s_q`$ |
+| Forma, peso | $`s_\gamma = 1 - 0{,}3\,B^*/L^*`$ | igual |
+| Profundidad, tierras | $`d_q = 1 + 2\,\frac{N_q}{N_c}(1-\mathrm{sen}\,\varphi)^2 \,\mathrm{arctg}\,\frac{D}{B^*}`$ | $`d_q = 1 + 2\,\mathrm{tg}\,\varphi\,(1-\mathrm{sen}\,\varphi)^2 \,\mathrm{arctg}\,\frac{D}{B^*}`$ |
+| Profundidad, cohesión | $`d_c = 1 + 0{,}34\,\mathrm{arctg}\,\frac{D}{B^*}`$ | $`d_c = 1 + 2\,\frac{N_q}{N_c}(1-\mathrm{sen}\,\varphi)^2 \,\mathrm{arctg}\,\frac{D}{B^*}`$ |
+| Talud $`\beta`$ | $`t_q = t_\gamma = 1-\mathrm{sen}\,2\beta`$, $`t_c = e^{-2\beta\,\mathrm{tg}\,\varphi}`$, si $`\beta > 5°`$ | $`t_q = t_\gamma = (1-0{,}5\,\mathrm{tg}\,\psi)^5`$, $`t_c = \frac{t_q N_q-1}{N_q-1}`$ |
+| Talud, sin drenaje | se resta $`2\,\beta\,s_u`$ | $`t_c = 1-0{,}4\,\psi`$ |
+| Peso $`\gamma`$ con el agua a $`h_w`$ bajo la base | $`\gamma' + \frac{h_w}{B^*}(\gamma-\gamma')`$, hasta $`\gamma`$ | $`\gamma' + 0{,}6\,\frac{h_w}{B^*}(\gamma-\gamma')`$, hasta $`\gamma`$ |
+
+Los ángulos de los factores de profundidad y de talud van en radianes, y $`D/B^*`$ no pasa de 2. Los factores de profundidad valen 1 si no se activa la resistencia de las tierras. En la Guía, $`\psi`$ y $`q_0`$ junto a un talud salen de la construcción de la figura 4.7, que usa la distancia al borde.
+
+**Carga inclinada**, con $`\mathrm{tg}\,\delta_B = H_B/V`$ y $`\mathrm{tg}\,\delta_L = H_L/V`$. Es igual en las dos normas, pero en el CTE no se cuenta si $`H < 0{,}1\,V`$:
+
+```math
+i_q = (1-0{,}7\,\mathrm{tg}\,\delta_B)^3(1-\mathrm{tg}\,\delta_L) \qquad i_\gamma = (1-\mathrm{tg}\,\delta_B)^3(1-\mathrm{tg}\,\delta_L) \qquad i_c = \frac{i_q N_q - 1}{N_q-1}
+```
+
+Sin drenaje:
+
+```math
+i_c = \frac{1}{2}\left(1+\sqrt{1-\frac{H}{B^*L^*\,s_u}}\right)
+```
+
+### 3. Presión admisible por hundimiento
+
+```math
+q_{adm} = \frac{q_h}{F}
+```
+
+En el CTE, sin drenaje, el coeficiente solo divide el término de cohesión: $`q_{adm} = (q_h - q_0)/F + q_0`$. Los valores de $`F`$ están en la tabla de coeficientes exigidos.
+
+### 4. Varias capas
+
+Se comprueba la capa de apoyo y cada capa cuyo techo esté a una profundidad $`z < 1{,}5\,B^*`$ bajo la base. En ese techo se calcula $`q_{h,z}`$ para una zapata ficticia de $`(B^*+z)\times(L^*+z)`$, y se pasa a la base de la real:
+
+```math
+q_h = \sigma_0(D) + \bigl[q_{h,z} - \sigma_0(D+z)\bigr]\,\frac{(B^*+z)(L^*+z)}{B^*\,L^*}
+```
+
+$`\sigma_0`$ es la tensión vertical previa del terreno, efectiva o total según el caso. Manda la capa con menor presión admisible. Es un criterio habitual de reparto 2V:1H, no una fórmula de las normas.
+
+## Método de cálculo de los asientos
+
+Asiento **elástico**, por capas, con la solución de Steinbrenner. Es el mismo cálculo para las dos normas.
+
+### 1. Presión que asienta
+
+La **neta**: la que transmite la zapata sobre el área eficaz menos la tensión efectiva que ya había en ese plano.
+
+```math
+q = p - \sigma'_0(D)
+```
+
+### 2. Asiento bajo la esquina de un rectángulo
+
+A una profundidad $`z`$ bajo la esquina de un rectángulo $`b\times l`$, con $`b\le l`$, $`m = z/b`$, $`n = l/b`$ y $`t=\sqrt{1+m^2+n^2}`$:
+
+```math
+s(z) = \frac{q\,b}{2E}\left[(1-\nu^2)\,\varphi_1 - (1-\nu-2\nu^2)\,\varphi_2\right]
+```
+
+```math
+\varphi_1 = \frac{1}{\pi}\left[\ln\frac{t+n}{t-n} + n\,\ln\frac{t+1}{t-1}\right] \qquad \varphi_2 = \frac{m}{\pi}\,\mathrm{arctg}\,\frac{n}{m\,t}
+```
+
+### 3. Suma por capas y por rectángulos
+
+Cada capa se acorta la diferencia entre su techo $`z_1`$ y su base $`z_2`$, con su propio $`E`$ y $`\nu`$. El asiento de un punto suma los cuatro rectángulos que tienen en él una esquina común:
+
+```math
+s = \sum_{capas}\;\sum_{j=1}^{4}\left[s_j(z_1) - s_j(z_2)\right]
+```
+
+| Punto | Situación respecto al centro | Qué representa |
+|---|---|---|
+| Centro | 0 y 0 | Máximo de la zapata flexible |
+| Esquina | $`B^*/2`$ y $`L^*/2`$ | Mínimo de la zapata flexible |
+| Característico | $`0{,}37\,B^*`$ y $`0{,}37\,L^*`$ | **Zapata rígida**: ahí la flexible asienta lo mismo que ella |
+
+Por defecto se compara el de la zapata rígida con el admisible. En la corrida, los puntos se toman en la sección central, y sin largo dado se usa $`L = 200\,B^*`$.
+
+### 4. Profundidad que se cuenta
+
+Hasta donde el aumento de tensión bajo el centro, $`\Delta\sigma_z`$, baja al menor de dos valores (CTE, 4.4), o hasta la base rígida si está antes:
+
+```math
+\Delta\sigma_z = \min\left(0{,}10\,q,\;\; 0{,}05\,\sigma'_0\right)
+```
+
+$`\Delta\sigma_z`$ es el de Boussinesq bajo una carga rectangular: cuatro veces el de la esquina de un rectángulo $`b\times l = B^*/2\times L^*/2`$.
+
+```math
+\Delta\sigma_{esq} = \frac{q}{2\pi}\left[\,\mathrm{arctg}\,\frac{b\,l}{z\,R} + \frac{b\,l\,z}{R}\left(\frac{1}{b^2+z^2}+\frac{1}{l^2+z^2}\right)\right] \qquad R=\sqrt{b^2+l^2+z^2}
+```
+
+### 5. Presión admisible por asiento
+
+Se busca por tanteo la presión neta $`q`$ que da justo el asiento admisible, y se le suma $`\sigma'_0(D)`$. La profundidad que se cuenta se recalcula en cada paso.
+
+El método vale para arenas y arcillas sobreconsolidadas, con el módulo $`E`$ y el $`\nu`$ drenados. No calcula la consolidación de arcillas blandas ni la fluencia.
+
+## Coeficientes exigidos y otras diferencias
+
+| | CTE DB-SE-C: persistente · extraordinaria | Guía: casi permanente · característica · accidental |
+|---|---|---|
+| Hundimiento | 3 · 2 | 3 · 2,6 · 2,2 |
+| Deslizamiento | 1,5 · 1,1 con tg(¾ φ), sin cohesión | 1,5 · 1,3 · 1,1 con 0,8 tg φ y cohesión |
 | Vuelco | 2 · 1,33 (0,9 frente a 1,8 o 1,2) | Rígido, 2 · 1,8 · 1,5; plástico, 1,5 · 1,3 · 1,1 |
 
 ## Hipótesis que conviene tener presentes
@@ -49,10 +176,9 @@ kN, m, kPa y grados; `E` en MPa y asientos en mm. En la corrida, las cargas van 
 - **Presión admisible.** La menor de la de hundimiento y la que da el asiento admisible. Efectiva y total sobre el área eficaz, no neta.
 - **Carga admisible.** Con momentos o fuerzas horizontales, todas las cargas crecen a la vez.
 - **Resistencia de las tierras sobre la base** (factores d). Apagada por defecto. En el CTE hacen falta 2 m de profundidad; junto a un talud no se cuenta.
-- **Factor d<sub>c</sub> de la Guía.** Se usa 1 + 2 (N<sub>q</sub>/N<sub>c</sub>)(1 − sen φ)² arctg(D/B\*). El texto extraído del PDF llega dañado en esa línea, y conviene cotejarla con el original.
-- **Varias capas.** Cada capa que empiece a menos de 1,5 B\* bajo la base se comprueba con una zapata ficticia en su techo, con reparto 2V:1H y la misma inclinación de la carga. Es un criterio habitual, no de las normas.
-- **Asiento.** Steinbrenner por capas, con la presión neta efectiva sobre el área eficaz. La zapata rígida asienta como la flexible en el punto característico (0,37 B y 0,37 L).
-- **Profundidad que asienta.** Donde el aumento de tensión baja al menor de dos valores: el 10 % de la presión neta o el 5 % de la tensión efectiva previa (CTE, 4.4). En zapatas corridas sale bastante profunda y el asiento, algo alto. `criterio: 'diez'` usa solo el 10 %.
+- **Factor d<sub>c</sub> de la Guía.** Es el de la tabla de factores. El texto extraído del PDF llega dañado en esa línea, y conviene cotejarla con el original.
+- **Varias capas.** En la zapata ficticia se mantiene la inclinación de la carga de la base.
+- **Profundidad que asienta.** Con el criterio del CTE, en zapatas corridas sale bastante profunda y el asiento, algo alto. `criterio: 'diez'` usa solo el 10 %.
 - **Agua sobre la base.** Subpresión uniforme en toda la zapata.
 - **Tierras sobre la zapata.** Se pesan en toda la planta, sin descontar el pilar o el muro.
 - **Deslizamiento.** Sin empuje pasivo.
