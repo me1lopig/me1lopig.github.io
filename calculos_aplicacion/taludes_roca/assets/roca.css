@@ -86,3 +86,4 @@ td b.mal{color:var(--aviso)}td b.bien{color:var(--accion)}
 .sel{max-width:330px}
 @media(max-width:700px){.dos{grid-template-columns:minmax(0,1fr)}}
 #juntas td small,#pares td small{min-width:130px}
+#ap3 .con h3{margin-top:16px}
