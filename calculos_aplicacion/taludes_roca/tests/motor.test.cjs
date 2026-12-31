@@ -91,3 +91,30 @@ test('los datos no válidos se rechazan con un mensaje', () => {
   const p = x => () => P.plana({...B, ...x}), c = x => () => P.cuna({...HB, H: 20, ...x});
   for (const mal of [p({H: 0}), p({beta: 95}), p({sup: 61}), p({agua: 1.2}), p({kh: 1}), p({q: -1}), p({junta: {...B.junta, buz: 60}}), p({junta: {...B.junta, c: -1}}), p({junta: {buz: 35, dir: 0, modelo: 'bb', jrc: 30}}), p({grieta: {tipo: 'distancia', b: 50}}), p({sup: 36}), c({j2: HB.j1}), c({beta: 25}), c({alfa: 0}), c({grieta: {b: -60}}), c({j1: {buz: 100, dir: 0}})]) assert.throws(mal, Error);
 });
+
+/* ---------- Vuelco de bloques ---------- */
+const GB = {H: 92.5, beta: 56.6, sup: 30 - atan(.5) / G, gamma: 25, t: 10, base: 35.8, junta: {buz: 60, dir: 180}, delta: 0}, conTan = x => atan(x) / G;
+test('Goodman y Bray: geometría y empujes bloque a bloque', () => {      // tabla del manual de la FHWA, con a1, a2 y b redondeados a 5, 5 y 1 m
+  const r = P.vuelco({...GB, phid: conTan(.7855)}); assert.equal(r.bloques.length, 16); assert.equal(r.nc, 10); cerca(r.a1, 5, .005, 'a1'); cerca(r.b, 1, .02, 'b'); cerca(r.H, 92.5, .02, 'altura');
+  const x = P.vuelco({...GB, sup: 4, phid: conTan(.7855)}), pub = {12: 292.5, 11: 825.7, 10: 1556, 9: 2826.7, 8: 3922.1, 7: 4594.8, 6: 4837, 5: 4637.5, 4: 3978.1, 3: 2825.6, 2: 1413.5}; for (const [n, v] of Object.entries(pub)) assert.ok(Math.abs(x.estado[n - 1].P - v) < 25, n + ': ' + x.estado[n - 1].P + ' y ' + v);
+  assert.deepEqual(x.estado.map(b => b.modo[0]).join('').slice(1), 'ddvvvvvvvvvveee'); cerca(x.estado[7].R, 6399.8, .005, 'R8'); cerca(x.estado[7].S, 3327.3, .005, 'S8');
+});
+test('Goodman y Bray y RocTopple: coeficiente y fuerza en el pie', () => {
+  for (const [phid, T, F] of [[38.15, .5, 1], [33.02, 2013, 1], [38.66, .5, 1.02], [38.66, 2013, 1.23]]) cerca(P.vuelco({...GB, phid, T}).F, F, .003, phid + '° y ' + T);
+  cerca(P.vuelco({...GB, phid: conTan(.65)}).T, 2013, .01, 'fuerza en el pie'); cerca(P.vuelco({...GB, sup: 4, phid: 38.15, agua: 1}).F, .79, .01, 'RocTopple 11, juntas llenas');
+});
+test('vuelco: un solo bloque, deslizamiento y equilibrio de cada bloque', () => {
+  const d = {H: 25, beta: 75, sup: 6, gamma: 26, t: 2.5, junta: {buz: 70, dir: 0}, phid: 32, phib: 28, agua: .4, kh: .08, q: 15, delta: 10}, r = P.vuelco(d), p = r.psi * G, T = r.T, n = r.estado;
+  n.forEach((b, i) => {
+    const c = r.bloques[i], zu = i + 1 < n.length ? .4 * c.M : 0, zd = i ? .4 * Math.max(0, c.L) : 0, V2 = 9.81 * cos(p) * (zu + zd) / 2 * 2.5, Q = c.alto || i + 1 === r.nc ? 15 * 2.5 * cos(6 * G) / cos((r.psi - 6) * G) * (i + 1 === r.nc ? .5 : 1) : 0, V = b.W + Q, h = .08 * b.W, cab = i ? 0 : T;
+    assert.ok(Math.abs(b.P + V * sin(p) + h * cos(p) + b.V1 - b.V3 - b.abajo - cab * cos(p + 10 * G) - b.S) < 1e-6 * V, 'paralela, bloque ' + b.n); assert.ok(r.levantan.includes(b.n) ? b.R < 0 : b.S <= b.R * tan(28 * G) + 1e-6 * V, 'la base no desliza, bloque ' + b.n); assert.ok(Math.abs(b.R - (V * cos(p) - h * sin(p) - V2 + b.arriba - b.abajo * tan(32 * G) + cab * sin(p + 10 * G))) < 1e-6 * V, 'normal, bloque ' + b.n);
+  });
+  assert.ok(P.vuelco({...d, T: T * 1.0001}).F >= 1 && P.vuelco({...d, T: T * .99}).F < 1);
+  const g = {H: 10, beta: 60, gamma: 25, t: 40, junta: {buz: 70, dir: 0}, base: 20, phid: 35}; cerca(P.vuelco(g).F, tan(35 * G) / tan(20 * G), .001, 'bloque ancho: desliza por la base');
+});
+test('vuelco: el anclaje calculado da el coeficiente pedido, y el agua, el sismo y las capas finas lo bajan', () => {
+  const d = {H: 25, beta: 75, gamma: 26, t: 3, junta: {buz: 70, dir: 0}, phid: 32, delta: 15}, a = P.anclarVuelco(d, 1.3), F = x => P.vuelco({...d, ...x}).F; cerca(F({T: a.T}), 1.3, 1e-6, 'dado'); cerca(F({T: a.mejor.T, delta: a.mejor.delta}), 1.3, 1e-6, 'mejor'); assert.ok(a.mejor.T <= a.T);
+  for (const x of [{agua: .6}, {kh: .1}, {t: 1.5}, {phid: 27}]) assert.ok(F(x) < F({}), JSON.stringify(x)); assert.ok(F({kv: .1, kh: .1}) <= F({kh: .1}));
+  assert.equal(P.vuelco({...d, nc: 7}).nc, 7); assert.ok(P.vuelco({...d, nc: 7}).F < P.vuelco({...d, nc: 3}).F);
+  for (const mal of [{t: 0}, {base: 80}, {base: 10}, {sup: 40}, {junta: {buz: 10, dir: 0}}, {junta: {buz: 90, dir: 0}}, {phid: 0}]) assert.throws(() => P.vuelco({...d, ...mal}), Error);
+});

@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taludes en roca · Germán López Pineda</title>
-<meta name="description" content="Estabilidad de taludes en roca: proyección estereográfica, rotura plana y rotura en cuña con agua, sismo y anclajes. Se calcula en el navegador.">
+<meta name="description" content="Estabilidad de taludes en roca: proyección estereográfica, rotura plana, cuña y vuelco de bloques, con agua, sismo y anclajes. Se calcula en el navegador.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/lab.css?v=1">
-<link rel="stylesheet" href="assets/roca.css?v=1">
+<link rel="stylesheet" href="assets/roca.css?v=2">
 </head><body>
 <header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 22V17h4L13 3h11v19z" fill="#d79a63"/><path d="M4 17L20 3" stroke="#fff" stroke-width="2.4"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../muros/">Muros</a><a href="../taludes/">Taludes</a><a href="../../MR/">Mecánica de Rocas</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
-<div class="fila"><div><h1>Taludes en roca</h1><p>Qué puede romper, rotura plana y rotura en cuña</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
+<div class="fila"><div><h1>Taludes en roca</h1><p>Qué puede romper, rotura plana, cuña y vuelco</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
 <div class="wrap">
 <details id="saber" class="aviso" open><summary>Lo que conviene saber al usarla</summary><ul>
 <li><b>Las juntas se suponen continuas.</b> No se cuentan los puentes de roca intacta, y los bloques se tratan como rígidos.</li>
 <li><b>«Posible» no es «inestable».</b> La proyección estereográfica solo dice si el bloque puede salir, sin contar la cohesión ni el agua. El coeficiente está en los otros apartados.</li>
 <li><b>El agua suele mandar.</b> No la pongas a cero si no hay un drenaje comprobado.</li>
-<li><b>El vuelco solo se detecta.</b> Todavía no se calcula su coeficiente. Tampoco la rotura circular del macizo muy fracturado: para esa, usa la app de <a href="../taludes/">taludes</a>.</li>
+<li><b>El vuelco supone bloques sueltos.</b> Su coeficiente dice cuánto se puede reducir el rozamiento antes de que ceda el pie, y depende mucho del espesor de las capas. No sirve para capas continuas que se doblan.</li>
+<li><b>Macizo muy fracturado.</b> La rotura circular no se estudia aquí: usa la app de <a href="../taludes/">taludes</a>.</li>
 </ul></details>
 <div id="controls"><div id="apartados" class="fases" role="group" aria-label="Apartado"></div></div>
 <div id="warn" role="alert"></div>
@@ -36,23 +37,31 @@
 <section class="con"><h2>Anclaje necesario</h2><div id="t2"></div></section>
 <section class="con"><h2>Qué pesa más</h2><div id="q2" class="sel"></div><svg id="g2" class="lamina" role="img" aria-label="Coeficiente de seguridad al variar un dato"></svg></section>
 <section class="con"><h2>Cuentas</h2><div id="c2" class="dos"></div></section></div>
+<div id="ap3"><section><div id="elige3" class="elige" role="group" aria-label="Familia que vuelca"></div><h2 id="v3"></h2><p id="m3" class="sub"></p><p id="a3" class="aviso"></p>
+<div class="con"><div class="lienzo"><svg id="columnas" class="lamina" role="img" aria-label="Sección del talud con los bloques, coloreados según vuelquen, deslicen o sean estables"></svg></div><div id="l3" class="leyenda"></div>
+<h3>Empuje de cada bloque sobre el de abajo <small>kN/m; en rojo, lo que hay que sujetar en el pie</small></h3><svg id="empujes" class="lamina" role="img" aria-label="Empuje que transmite cada bloque"></svg></div></section>
+<section class="con"><h2>Anclaje necesario</h2><div id="t3"></div></section>
+<section class="con"><h2>Qué pesa más</h2><div id="q3" class="sel"></div><svg id="g3" class="lamina" role="img" aria-label="Coeficiente de seguridad al variar un dato"></svg></section>
+<section class="con"><h2>Cuentas</h2><div id="c3" class="dos"></div><div id="b3" class="scroll" tabindex="0" role="region" aria-label="Fuerzas en cada bloque"></div></section></div>
 <section><button id="csv" type="button">Resultados CSV</button><button class="imprimir" type="button" onclick="print()">Imprimir</button></section>
 </div></main>
 <details><summary>Cómo calcula</summary>
 <p><b>Qué puede romper.</b> Rotura plana: la junta aflora en el talud, buza más que su rozamiento y su dirección se aparta de la del talud menos que el límite lateral. Cuña: lo mismo con la arista entre dos familias, sin límite lateral y con el menor de los dos rozamientos. Vuelco por flexión: la familia buza hacia dentro y cumple 90° − buzamiento ≤ ángulo del talud − φ.</p>
 <p><b>Rotura plana.</b> Por metro de talud, con el buzamiento real de la junta, que pasa por el pie. La grieta es vertical y puede ir a una distancia dada o en la posición que da el menor coeficiente.</p>
 <p><b>Cuña.</b> El bloque se construye como un cuerpo de caras planas y se calcula entero, con vectores. Si una de las dos caras se despega, desliza solo por la otra. La grieta es vertical y paralela al talud.</p>
-<p><b>Agua.</b> Con grieta, la presión es máxima en su fondo y baja hasta cero donde la junta sale al talud. Sin grieta, es máxima a media altura del agua. En la cuña, la presión media es un tercio de la máxima.</p>
+<p><b>Vuelco.</b> Método de Goodman y Bray (1976). El talud se parte en bloques iguales, separados por las capas y apoyados en una base escalonada. Desde arriba se calcula lo que cada bloque empuja al siguiente para no volcar ni deslizar, y se toma el mayor. El coeficiente es el número por el que hay que dividir la tangente del rozamiento, en las capas y en la base, para que el pie deje de aguantar. No cuenta la cohesión.</p>
+<p><b>Agua.</b> Con grieta, la presión es máxima en su fondo y baja hasta cero donde la junta sale al talud. Sin grieta, es máxima a media altura del agua. En la cuña, la presión media es un tercio de la máxima. En el vuelco, el tanto por ciento es de la altura de contacto entre bloques, con presión también en las bases.</p>
 <p><b>Barton-Bandis.</b> φ = φ<sub>r</sub> + JRC·log(JCS/σ′), con la tensión normal media en la junta y un tope de 70°. En la proyección se usa la tensión de una cuarta parte de la altura. JRC y JCS deben estar ya corregidos por el tamaño de la junta.</p>
-<p><b>Anclajes.</b> Los activos se tensan y descargan la junta desde el principio. Los pasivos solo trabajan cuando el bloque se mueve, y suman como resistencia. No se comprueban el bulbo ni la barra.</p>
+<p><b>Anclajes.</b> Los activos se tensan y descargan la junta desde el principio. Los pasivos solo trabajan cuando el bloque se mueve, y suman como resistencia. En el vuelco, el anclaje va en el bloque del pie y siempre es activo. No se comprueban el bulbo ni la barra.</p>
 <p><b>Sismo.</b> Fuerza k<sub>h</sub>·W en horizontal, en la dirección en que desliza el bloque, y k<sub>v</sub>·W hacia arriba o hacia abajo, lo que sea peor.</p>
 <p>Código y pruebas: <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/taludes_roca" target="_blank" rel="noopener">repositorio</a>. La teoría de juntas y clasificaciones está en los apuntes de <a href="../../MR/">Mecánica de Rocas</a>.</p></details>
 <details id="validacion"><summary>Contraste con casos publicados y alcance</summary>
 <p>La columna «Esta app» se calcula ahora, en tu navegador.</p>
 <div id="contraste" class="scroll" tabindex="0" role="region" aria-label="Contraste con casos publicados"></div>
-<p>Fuentes: <a href="https://rosap.ntl.bts.gov/view/dot/42434/dot_42434_DS1.pdf" target="_blank" rel="noopener">manual de taludes en roca de la FHWA</a> y <a href="https://static.rocscience.cloud/assets/verification-and-theory/SWedge/SWedge-Verification-Manual.pdf" target="_blank" rel="noopener">manual de comprobación de SWedge</a>. En la cuña de Hoek y Bray, los ángulos publicados están leídos a mano en la falsilla, y de ahí sale la diferencia. En el manual de la FHWA, la tabla de datos de esa cuña lleva los dos rozamientos cambiados de plano; aquí se usan los de sus cuentas.</p>
+<p>Fuentes: <a href="https://rosap.ntl.bts.gov/view/dot/42434/dot_42434_DS1.pdf" target="_blank" rel="noopener">manual de taludes en roca de la FHWA</a>, <a href="https://static.rocscience.cloud/assets/verification-and-theory/SWedge/SWedge-Verification-Manual.pdf" target="_blank" rel="noopener">manual de comprobación de SWedge</a> y <a href="https://www.rocscience.com/assets/verification-and-theory/RocTopple/RocTopple-Verification-Manual.pdf" target="_blank" rel="noopener">el de RocTopple</a>. En la cuña de Hoek y Bray, los ángulos publicados están leídos a mano en la falsilla, y de ahí sale la diferencia. En el manual de la FHWA, la tabla de datos de esa cuña lleva los dos rozamientos cambiados de plano; aquí se usan los de sus cuentas.</p>
 <p>En el repositorio se comprueban además la solución breve de Hoek y Bray en más de cien cuñas al azar, el equilibrio de fuerzas, el volumen de la cuña y el efecto cuña.</p>
-<p><b>No incluye</b> el cálculo del vuelco, la rotura circular del macizo, la caída de rocas, la persistencia parcial de las juntas ni el agrupamiento de medidas de campo en familias.</p></details>
+<p>En el vuelco, con pocos bloques, el resultado depende de cómo se repartan. En el problema 3 de RocTopple, aquí salen 0,86 con 12 bloques y allí 0,91 con 11; los cálculos numéricos del mismo manual dan entre 0,86 y 0,88.</p>
+<p><b>No incluye</b> el vuelco de capas que se doblan, la rotura circular del macizo, la caída de rocas, la persistencia parcial de las juntas ni el agrupamiento de medidas de campo en familias.</p></details>
 <p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
-<script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=1"></script>
+<script src="assets/motor.js?v=2"></script><script src="assets/app.js?v=2"></script>
 </body></html>

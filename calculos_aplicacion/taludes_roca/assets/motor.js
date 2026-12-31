@@ -1,8 +1,9 @@
-/* Taludes en roca por equilibrio límite: análisis cinemático, rotura plana y rotura en cuña, con anclajes.
+/* Taludes en roca por equilibrio límite: análisis cinemático, rotura plana, rotura en cuña y vuelco de bloques,
+   con anclajes.
 
    Unidades: kN, m, kPa y grados; la resistencia de la pared de la junta (JCS), en MPa.
    Orientaciones: buzamiento y dirección de buzamiento. Ejes: x al este, y al norte, z hacia arriba.
-   La rotura plana se calcula por metro de talud; la cuña, entera, como cuerpo de caras planas.
+   La rotura plana y el vuelco se calculan por metro de talud; la cuña, entera, como cuerpo de caras planas.
 
    Los bloques son rígidos y las juntas, continuas. El coeficiente de seguridad es resistencia entre fuerza
    que empuja, en la dirección en que desliza el bloque. */
@@ -146,6 +147,43 @@ function anclarCuna(d, objetivo) {
 /* Coeficiente con solo rozamiento, en seco: no depende del tamaño de la cuña */
 function cunaRozamiento(d) { try { return cuna({...d, agua: 0, kh: 0, kv: 0, q: 0, grieta: null, ancla: null, u: null, j1: {...d.j1, c: 0}, j2: {...d.j2, c: 0}}).F; } catch (e) { return null; } }
 
-const API = {GAMMA_W, TOPE, normal, recta, orienta, aparente, difer, norma360, junta, resiste, cinematica, plana, anclarPlana, cuna, anclarCuna, cunaRozamiento, volumen, areaV};
+/* ---------- Vuelco de bloques: Goodman y Bray (1976), con base escalonada ---------- */
+/* Bloques de espesor t numerados desde el pie. psi: inclinación de sus bases, 90° − buzamiento; base: la del conjunto.
+   El rozamiento se moviliza en las caras y en la base, sin cohesión. T: anclaje que cruza el bloque del pie a media altura */
+function formaVuelco(o) {
+  const psi = 90 - o.junta.buz, base = o.base ?? min(psi + 10, (psi + o.beta) / 2), t = o.t; exige(t > 0, 'El espesor de los bloques debe ser mayor que 0'); exige(psi < o.beta - .5, 'Las bases de los bloques no afloran en el talud: no puede haber vuelco hacia fuera');
+  exige(base >= psi - 1e-9 && base < o.beta - .1, 'La inclinación de la base del conjunto debe ir de ' + psi.toFixed(0) + '° (perpendicular a las capas) a menos que la cara del talud'); exige(o.sup < base, 'La parte alta debe tener menos pendiente que la base del conjunto');
+  const a1 = t * tan((o.beta - psi) * G), a2 = t * tan((psi - o.sup) * G), b = t * tan((base - psi) * G), nc = o.nc ?? max(1, Math.round(o.H * cos((o.beta - psi) * G) / (t * sin(o.beta * G)))), y = []; for (let i = 1; i <= nc; i++) y.push(i * (a1 - b)); for (let h = y.at(-1) - a2 - b; h > 1e-9 && y.length < 2000; h -= a2 + b) y.push(h);
+  exige(y.length < 2000, 'Salen demasiados bloques: usa un espesor mayor o una base menos paralela a la parte alta');
+  return {psi, base, t, a1, a2, b, nc, bloques: y.map((h, i) => ({n: i + 1, y: h, M: i + 1 < nc ? h : max(0, h - a2), L: i + 1 <= nc ? h - a1 : h, alto: i + 1 > nc}))};      // M y L: alturas de contacto con el bloque de arriba y con el de abajo
+}
+/* Fuerzas bloque a bloque con el rozamiento dividido por F. Devuelve el anclaje que haría falta en el pie */
+function fuerzasVuelco(o, f, F, kv) {
+  const p = f.psi * G, s = sin(p), c = cos(p), {t} = f, tb = tan(o.phib * G) / F, td = tan(o.phid * G) / F, k = 1 - tb * td, gc = o.gw * c, B = f.bloques, out = []; let P = 0, T = 0;
+  for (let i = B.length - 1; i >= 0; i--) {
+    const q = B[i], W = o.gamma * q.y * t, arriba = i + 1 < B.length, zu = arriba ? o.agua * q.M : 0, zd = i ? o.agua * max(0, q.L) : 0, V1 = gc * zu * zu / 2, V3 = gc * zd * zd / 2, V2 = gc * (zu + zd) * t / 2, Q = q.alto || i + 1 === f.nc ? o.q * t * cos(o.sup * G) / cos((f.psi - o.sup) * G) * (i + 1 === f.nc ? .5 : 1) : 0;
+    // Paralela y normal a la base, y momento de vuelco respecto a la arista de abajo
+    const X = (W * (1 - kv) + Q) * s + o.kh * W * c + V1 - V3, Y = (W * (1 - kv) + Q) * c - o.kh * W * s - V2, mom = W * (1 - kv) * (q.y * s - t * c) / 2 + o.kh * W * (q.y * c + t * s) / 2 + Q * (q.y * s - t * c / 2) + V1 * zu / 3 - V3 * zd / 3 + gc * t * t * (zd + 2 * zu) / 6;
+    const Qu = arriba && P > 0 ? P * td : 0, vuelca = P * q.M - Qu * t + mom, desliza = P + X - (Y + Qu) * tb; let Pt, Ps, r = {n: q.n, y: q.y, W, P, arriba: Qu, V1, V2, V3};      // Y + Qu − Qd es la normal en la base
+    if (i) { Pt = q.L > 1e-9 ? vuelca / q.L : vuelca > 1e-9 ? Infinity : 0; Ps = k > 1e-9 ? desliza / k : desliza > 1e-9 ? Infinity : 0; const N = max(0, Pt, Ps), Qd = N * td; Object.assign(r, {Pt, Ps, modo: N <= 1e-9 ? 'estable' : Pt >= Ps ? 'vuelca' : 'desliza', abajo: N, R: Y + Qu - Qd, S: P + X - N}); P = N; }
+    else { const d = (o.delta ?? 0) * G, brazo = q.y / 2 * cos(p + d), Tt = vuelca <= 0 ? 0 : brazo > 1e-9 ? vuelca / brazo : Infinity, Ts = desliza <= 0 ? 0 : desliza / max(1e-9, cos(p + d) + sin(p + d) * tb); T = max(Tt, Ts); Object.assign(r, {Tt, Ts, modo: T <= 1e-9 ? P > 1e-9 || mom > 0 ? 'aguanta' : 'estable' : Tt >= Ts ? 'vuelca' : 'desliza', R: Y + Qu + T * sin(p + d), S: P + X - T * cos(p + d), abajo: 0}); }
+    out.unshift(r);
+  }
+  return {T, bloques: out};
+}
+function vuelco(d) {
+  const o = comun(d), j = junta(d.junta); exige(j.buz > 0 && j.buz < 90, 'Vuelco: el buzamiento de las capas debe estar entre 0 y 90°'); o.phid = d.phid ?? j.angulo(o.gamma * o.H / 4); o.phib = d.phib ?? o.phid; exige(o.phid > 0 && o.phid < 80 && o.phib > 0 && o.phib < 80, 'Vuelco: el rozamiento debe estar entre 0 y 80°'); o.junta = j; o.T = d.T ?? 0;
+  const f = formaVuelco(o), hace = F => (o.kv > 0 ? [o.kv, -o.kv] : [0]).map(k => fuerzasVuelco(o, f, F, k)).reduce((a, b) => b.T > a.T ? b : a), cae = F => hace(F).T > o.T + 1e-9;
+  let F = Infinity, q = .02; if (cae(q)) F = q; else for (let i = 1; i <= 160; i++) {      // el menor F con el que el pie ya no aguanta
+    const r = .02 * 1.045 ** i; if (!cae(r)) { q = r; continue; } let u = q, v = r; for (let k = 0; k < 50; k++) { const m = (u + v) / 2; if (cae(m)) v = m; else u = m; } F = (u + v) / 2; break;
+  }
+  const r = hace(1), alza = v => v.filter(b => b.R < -1e-6 * b.W).map(b => b.n); return {F, levantan: alza(r.bloques), levantan_F: F < Infinity ? alza(hace(F).bloques) : [], ...f, H: f.nc * f.t * sin(o.beta * G) / cos((o.beta - f.psi) * G), phid: o.phid, phib: o.phib, estado: r.bloques, T: r.T, W: r.bloques.reduce((q, b) => q + b.W, 0), necesaria: G => hace(G).T, vuelcan: r.bloques.filter(b => b.modo === 'vuelca').length, deslizan: r.bloques.filter(b => b.modo === 'desliza').length};
+}
+/* Fuerza en el pie, por metro de talud, con la inclinación dada y con la mejor entre 0 y 90° */
+function anclarVuelco(d, objetivo) {
+  const con = delta => vuelco({...d, T: 0, delta}).necesaria(objetivo), dada = con(d.delta ?? 15); if (dada <= 1e-9) return {T: 0, mejor: null}; let mejor = null; for (let q = 0; q <= 90; q++) { const T = con(q); if (Number.isFinite(T) && T < 1e8 && (!mejor || T < mejor.T - 1e-9)) mejor = {T, delta: q}; } return {T: Number.isFinite(dada) && dada < 1e8 ? dada : null, mejor};
+}
+
+const API = {vuelco, anclarVuelco, GAMMA_W, TOPE, normal, recta, orienta, aparente, difer, norma360, junta, resiste, cinematica, plana, anclarPlana, cuna, anclarCuna, cunaRozamiento, volumen, areaV};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.ROCA = API;
 })(typeof window === 'undefined' ? globalThis : window);
