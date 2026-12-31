@@ -27,6 +27,8 @@ const r = T.buscar(m, 'bishop');                       // F, circulo [xc, yc, R]
 T.evalua(m, r.circulo, 'spencer').F;                   // el mismo círculo con otro método
 ```
 
+Una capa puede llevar `envolvente: sigma => [c, tangente]` en lugar de `c` y `phi`, para una resistencia que no sea una recta. Lo usa la app de [taludes en roca](../taludes_roca/) con el criterio de Hoek-Brown.
+
 kN, m, kPa y grados, por metro de ancho. Las líneas son puntos `[x, y]` con x creciente.
 
 ## Hipótesis que conviene tener presentes

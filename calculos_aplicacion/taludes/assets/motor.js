@@ -42,7 +42,7 @@ function crearModelo(d) {
     const c = {gamma_sat: null, c: 0, phi: 0, drenada: true, ru: null, poros: true, ...e}, n = c.nombre || 'Capa ' + (i + 1);
     c.gamma_sat ??= c.gamma; exige(c.gamma > 0 && c.gamma_sat >= c.gamma, n + ': debe cumplirse 0 < γ ≤ γ saturado');
     exige(c.c >= 0 && c.phi >= 0 && c.phi < 60, n + ': cohesión no negativa y φ entre 0 y 60 grados'); if (!c.drenada) c.phi = 0;
-    exige(c.c > 0 || c.phi > 0, n + ': hace falta rozamiento o cohesión'); exige(c.ru === null || c.ru >= 0 && c.ru < 1, n + ': rᵤ debe estar entre 0 y 1');
+    exige(c.c > 0 || c.phi > 0 || c.envolvente, n + ': hace falta rozamiento o cohesión'); exige(c.ru === null || c.ru >= 0 && c.ru < 1, n + ': rᵤ debe estar entre 0 y 1');
     return {...c, nombre: n, tan: tan(rad(c.phi)), linea: e.techo ? linea(e.techo, n + ', techo') : terreno};
   });
   exige(capas.some(c => c.linea === terreno || c.linea[0][0] <= terreno[0][0] + 1e-6 && c.linea.at(-1)[0] >= terreno.at(-1)[0] - 1e-6), 'La primera capa debe empezar en el terreno');
@@ -181,11 +181,19 @@ function completo(r, seno, semilla) {
 }
 const RESUELVE = {fellenius, bishop, janbu, spencer: r => completo(r, false), mp: r => completo(r, true)};
 
+/* Resistencia que no es una recta: `envolvente(sigma)` de la capa da la cohesión y la tangente en esa tensión normal
+   efectiva. Se resuelve con las tangentes de cada base, se recalculan las normales y se repite hasta que F no cambia */
+function resuelve(r, metodo) {
+  const v = r.filter(s => s.capa.envolvente); if (!v.length) return RESUELVE[metodo](r);
+  const pon = N => r.forEach((s, i) => { if (s.capa.envolvente) [s.c, s.t] = s.capa.envolvente(max(0, N[i] / s.l)); }); pon(r.map(s => s.V * s.ca - s.H * s.sa - s.u * s.l));
+  let x, F = 0; for (let i = 0; i < 60; i++) { x = RESUELVE[metodo](r); if (x.F === null || abs(x.F - F) < 1e-6 * x.F) return x; F = x.F; pon(x.N); } return nulo('la envolvente de resistencia no converge');
+}
+
 /* Un círculo con un método. Con sismo vertical se da el peor de los dos sentidos */
 function evalua(m, circulo, metodo, n) {
   let mejor = null;
   for (const s of m.kv > 0 ? [1, -1] : [1]) {
-    const r = rebanadas(m, circulo, s, n); if (!r) return {F: null, motivo: 'el círculo no corta bien el terreno'}; const x = RESUELVE[metodo](r); x.rebanadas = r; x.kv = m.kv > 0 ? s : 0; if (x.F === null) return x;
+    const r = rebanadas(m, circulo, s, n); if (!r) return {F: null, motivo: 'el círculo no corta bien el terreno'}; const x = resuelve(r, metodo); x.rebanadas = r; x.kv = m.kv > 0 ? s : 0; if (x.F === null) return x;
     if (!mejor || x.F < mejor.F) mejor = x;
   }
   return mejor;
@@ -213,11 +221,12 @@ function patron(valor, p, F, d, mueve, tol) {
   return [F, p];
 }
 /* Dos familias de círculos: por dos puntos del terreno, y tangentes a una cota. La segunda hace falta cuando
-   el mínimo se apoya en el contacto con una capa más resistente. `semillas` son círculos [xc, yc, R] de partida */
-function buscar(m, metodo, {n = 20, malla = 26, flechas = 9, semillas = []} = {}) {
+   el mínimo se apoya en el contacto con una capa más resistente. `semillas` son círculos [xc, yc, R] de partida, y
+   `filtro(rebanadas)` descarta los círculos que no interesan */
+function buscar(m, metodo, {n = 20, malla = 26, flechas = 9, semillas = [], filtro = null} = {}) {
   const [a, b] = m.zona, H = m.H; exige(b > a, 'La zona de búsqueda está vacía'); let total = 0, validos = 0;
   const valor = c => {
-    if (!c || !(c[2] > 0) || c[1] - c[2] < m.fondo - 1e-9) return Infinity; total++; const x = evalua(m, c, metodo, n), r = x.rebanadas; if (x.F === null || r.espesor < m.espesor || r.a < a - 1e-9 || r.b > b + 1e-9) return Infinity;
+    if (!c || !(c[2] > 0) || c[1] - c[2] < m.fondo - 1e-9) return Infinity; total++; const x = evalua(m, c, metodo, n), r = x.rebanadas; if (x.F === null || r.espesor < m.espesor || r.a < a - 1e-9 || r.b > b + 1e-9 || filtro && !filtro(r)) return Infinity;
     if (abs(altura(m.terreno, r.a) - altura(m.terreno, r.b)) < .05 * H) return Infinity; validos++; return x.F;
   };
   const porP = p => p[0] < a || p[1] > b || p[1] - p[0] < 1e-3 * H || p[2] < .005 || p[2] > 1.2 ? Infinity : valor(porPuntos(m, ...p)), porT = p => valor([p[0], p[1], p[1] - p[2]]);
@@ -235,7 +244,7 @@ function buscar(m, metodo, {n = 20, malla = 26, flechas = 9, semillas = []} = {}
   for (const [F, p] of tang) { const [G, q] = patron(porT, p, F, [paso / 2, paso / 2, .02 * H], (p, v, d) => [p[0] + v[0] * d[0], p[1] + v[1] * d[1], p[2] + v[2] * d[2]], 2e-4 * H); finales.push([G, [q[0], q[1], q[1] - q[2]]]); }
   finales.sort((p, q) => p[0] - q[0]); const minimos = [];      // los mejores, ya con todas las rebanadas: alguno puede dejar de ser admisible
   for (const [F, c] of finales) if (F < Infinity && minimos.length < 8 && !minimos.some(q => hypot(q.circulo[0] - c[0], q.circulo[1] - c[1], q.circulo[2] - c[2]) < .002 * H)) { const x = evalua(m, c, metodo); if (x.F !== null) minimos.push({...x, circulo: c}); }
-  if (!minimos.length && n !== m.n) return buscar(m, metodo, {n: m.n, malla, flechas, semillas});
+  if (!minimos.length && n !== m.n) return buscar(m, metodo, {n: m.n, malla, flechas, semillas, filtro});
   exige(minimos.length, 'No hay ningún círculo válido: revisa la zona de búsqueda, la base del modelo y el espesor mínimo');
   minimos.sort((p, q) => p.F - q.F); return {...minimos[0], total, validos, minimos: minimos.map(({F, circulo}) => ({F, circulo}))};
 }
