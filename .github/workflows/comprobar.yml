@@ -43,5 +43,7 @@ jobs:
           node --test calculos_aplicacion/muros/tests/*.test.cjs
       - name: Pruebas de la estabilidad de taludes
         run: node --test calculos_aplicacion/taludes/tests/*.test.cjs
+      - name: Pruebas de los taludes en roca
+        run: node --test calculos_aplicacion/taludes_roca/tests/*.test.cjs
       - name: Pruebas del Laboratorio Virtual
         run: node --test Laboratorio_Virtual/tests/*.test.cjs
