@@ -1,0 +1,6 @@
+numpy
+matplotlib
+
+# Solo para las pruebas
+scipy
+pytest
