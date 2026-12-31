@@ -81,9 +81,26 @@ v = movimiento_vertical(calc, res, area=0.45, E=20e6, fuste={"Arena": (10e3, 50)
 | Hundimiento de la pantalla | Fuste más punta | 1 % |
 | Empujes con estratos, agua, sobrecarga y filtración | A mano | Exacta |
 
-Falta compararlo con un caso real o con un programa comercial.
+### Casos publicados
 
-El motor de JavaScript se compara con el de Python en cinco casos, con una diferencia admitida de 0,001 %. **Si cambias un cálculo, cámbialo en los dos** y regenera la referencia:
+`tests/test_casos_publicados.py`. La aplicación web muestra la misma comparación y permite cargar los casos.
+
+| Caso | Magnitud | Publicado | Este motor |
+|---|---|---|---|
+| Voladizo de 5 m, empotrado 6 m, con Rido [1] | Movimiento, flector, pasivo | 22,1 mm · 327 kNm/m · 47 % | 21,9 · 328 · 47 % |
+| El mismo, empotrado 5,2 m [1] | Movimiento, flector, pasivo | 74,3 mm · 327 kNm/m · 64 % | 72,2 · 328 · 64 % |
+| Un apoyo, 5 m, con Rido [1] | Movimiento, flector, carga del apoyo | 0,396 mm · 68,6 kNm/m · 35,8 kN/m | 0,393 · 68,5 · 37,6 |
+| Un tirante, 8 m, sin agua [2] | Movimiento, flector, tirante | 21 mm · 176 kNm/m · 97 kN/m | 21 · 174 · 96 |
+| Un tirante, 8 m, con agua [2] | Movimiento, flector, tirante | 22 mm · 440 kNm/m · 175 kN/m | 23 · 436 · 171 |
+| Metro de Sevilla, Blas Infante, 7 m, con Rido [3] | Movimiento en cabeza | 16,9 mm (medido: 12,0) | 17,0 |
+
+Hipótesis para los datos que las fuentes no publican: en [2], Ka = 0,259 y Kp = 5,8 (Kérisel y Absi, interpolados) y 2,5 m de excavación previa al tirante; en [3], δ = φ/3, agua a 5 m y E = 30 GPa.
+
+[1] [Sanhueza (2008), tesis UPM](https://oa.upm.es/1167/1/CAROLA_XIMENA_SANHUEZA_PLAZA.pdf). [2] [Cuira y Simon (2014), Terrasol](https://www.cfmr-roches.org/sites/default/files/jngg/175.pdf). [3] [Informes de la Construcción 67, 538 (2015)](https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/4224/4878).
+
+**Coincidir con otro programa no es acertar:** en Blas Infante, el movimiento calculado, con Rido o con este motor, es entre 1,4 y 2,1 veces el medido en las tres últimas fases. Falta contrastar con medidas una pantalla con varios apoyos.
+
+El motor de JavaScript se compara con el de Python en seis casos, con una diferencia admitida de 0,001 %. **Si cambias un cálculo, cámbialo en los dos** y regenera la referencia:
 
 ```bash
 python tests/gen_referencia.py                               # resultados de Python en tests/referencia.json

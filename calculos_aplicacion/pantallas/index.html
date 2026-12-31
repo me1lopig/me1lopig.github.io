@@ -43,9 +43,13 @@
 <p><b>Levantamiento.</b> Descarga elástica de Boussinesq en una planta rectangular. Es una estimación alta y no comprueba la rotura del fondo.</p>
 <p><b>Movimiento vertical.</b> Barra sobre muelles de fuste y punta, con el peso y el tiro de los anclajes. No incluye rozamiento negativo.</p>
 <p>El motor es el mismo que el de Python del <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/pantallas" target="_blank" rel="noopener">repositorio</a>, y las pruebas comparan los dos.</p></details>
-<details><summary>Validación y alcance</summary>
-<p>Contrastado con la viga sobre lecho elástico de Hetényi, con la ecuación diferencial del voladizo elastoplástico y con el equilibrio límite de un voladizo y de una pantalla con un apoyo. <b>Falta contrastarlo con un caso real o con un programa comercial.</b></p>
+<details id="validacion"><summary>Contraste con casos publicados y alcance</summary>
+<p>Estos casos se resolvieron con programas profesionales que usan el mismo método. La columna «Esta app» se calcula ahora, en tu navegador.</p>
+<div id="contraste" class="scroll" tabindex="0" role="region" aria-label="Contraste con casos publicados"></div>
+<p><b>Datos que las fuentes no publican.</b> En los tirantes, K<sub>a</sub> = 0,259 y K<sub>p</sub> = 5,8 son de Kérisel y Absi, interpolados, y se excavan 2,5 m antes de colocarlos. En Blas Infante se toma δ = φ/3, agua a 5 m y E = 30 GPa.</p>
+<p><b>Coincidir con otro programa no es acertar.</b> En Blas Infante se midieron 3,4, 4,3 y 12,0 mm en cabeza en esas tres fases. El cálculo, el de Rido y este, dio entre 1,4 y 2,1 veces lo medido. Falta contrastar con medidas una pantalla con varios apoyos.</p>
+<p>El motor también se comprueba con la viga sobre lecho elástico de Hetényi, con la ecuación diferencial del voladizo y con el equilibrio límite.</p>
 <p>No incluye armado, coeficientes de seguridad, estabilidad global, rotura del fondo ni sobrecargas en faja. Los pilotes separados se tratan como una pantalla continua.</p></details>
-<p class="pie">Herramienta en desarrollo, sin contrastar con casos reales. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
+<p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
 <script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=1"></script>
 </body></html>

@@ -1,0 +1,92 @@
+# -*- coding: utf-8 -*-
+"""
+Contraste con casos publicados, resueltos con Rido o por Terrasol con el mismo método, coeficientes de reacción.
+
+[1] Sanhueza, C. (2008). Tesis doctoral, UPM. Capítulo 3, tablas 3.1 a 3.7.
+    https://oa.upm.es/1167/1/CAROLA_XIMENA_SANHUEZA_PLAZA.pdf
+[2] Cuira, F. y Simon, B. (2014). Le modèle Kranz. JNGG2014, figura 5 y tabla 1.
+    https://www.cfmr-roches.org/sites/default/files/jngg/175.pdf
+[3] Cálculo retrospectivo del coeficiente de balasto horizontal en pantallas del Metro
+    de Sevilla (2015). Informes de la Construcción 67 (538), e084.
+    https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/4224/4878
+"""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pantallas import SECO, Apoyo, Calculo, Estrato, Fase, Pantalla
+
+
+def giro(f):
+    return 1000 * np.abs(np.gradient(f.u, f.z)).max()
+
+
+@pytest.mark.parametrize("empotramiento, u, M, theta, pasivo", [(5.2, 74.33, 327.08, 8.277, 0.64),
+                                                                (6.0, 22.09, 326.77, 2.571, 0.47)])
+def test_upm_voladizo(empotramiento, u, M, theta, pasivo):
+    """[1] Voladizo de 5 m en arena, frente a Rido"""
+    s = Estrato("suelo", 0, 21, 21, 30, 0, 50e3, k0=0.5)
+    f = Calculo(Pantalla(5 + empotramiento, 1.28e6), [s], [Fase("5 m", 5)], dz=0.05).calcular().fases[0]
+    assert np.isclose(1000 * f.u[0], u, rtol=0.04)
+    assert np.isclose(-f.M.min(), M, rtol=0.01)
+    assert np.isclose(giro(f), theta, rtol=0.04)
+    assert np.isclose(f.pasivo_movilizado, pasivo, atol=0.01)
+
+
+def test_upm_un_apoyo():
+    """[1] Excavación de 5 m con un apoyo a 0,5 m, frente a Rido"""
+    s = Estrato("suelo", 0, 20, 20, 35, 0, 150e3, k0=0.426)
+    fases = [Fase("1 m", 1, instalar=[Apoyo("P", 0.5, 4.8e6)]), Fase("5 m", 5)]
+    f = Calculo(Pantalla(7.1, 1.28e6), [s], fases, dz=0.05).calcular().fases[-1]
+    i = f.M.argmax()
+    assert np.isclose(f.M[i], 68.63, rtol=0.01) and np.isclose(f.z[i], 3.5, atol=0.2)
+    assert np.isclose(1000 * f.u.max(), 0.396, rtol=0.02) and np.isclose(f.z[f.u.argmax()], 4.5, atol=0.2)
+    assert np.isclose(f.V_inf.max(), 35.11, rtol=0.01) and np.isclose(-f.V.min(), 36.77, rtol=0.02)
+    assert np.isclose(giro(f), 0.142, rtol=0.02)
+    assert np.isclose(f.pasivo_movilizado, 0.62, atol=0.01)
+    assert np.isclose(f.apoyos["P"], 35.79, rtol=0.06)
+
+
+@pytest.mark.parametrize("L, EI, k, agua, u, M, T", [(10, 1e5, 6.5e3, SECO, 21, 176, 97),
+                                                     (13, 4e5, 1e4, 3.0, 22, 440, 175)])
+def test_kranz_con_tirante(L, EI, k, agua, u, M, T):
+    """
+    [2] Pantalla de 8 m con un tirante, sin y con agua, frente a Terrasol. Ka y Kp de
+    Kérisel y Absi para phi = 32 y delta = 2/3 phi, en horizontal e interpolados entre
+    30 y 35 grados. La excavación previa al tirante, 2,5 m, no se publica.
+    """
+    s = Estrato("arena", 0, 20, 20, 32, 0, 40e3, ka=0.259, kp=5.8)
+    fases = [Fase("2,5 m", 2.5, instalar=[Apoyo("T", 2, k, inclinacion=20)]), Fase("8 m", 8)]
+    f = Calculo(Pantalla(L, EI), [s], fases, agua_inicial=agua).calcular().fases[-1]
+    assert np.isclose(1000 * f.u.max(), u, rtol=0.05)
+    assert np.isclose(f.M.max(), M, rtol=0.02)
+    assert np.isclose(f.axiles["T"], T, rtol=0.03)
+
+
+def sevilla(nombre, techo, gamma, c, phi, kh):
+    # delta = phi/3, agua a 5 m y E = 30 GPa son hipótesis: el artículo no los publica
+    return Estrato(nombre, techo, gamma, gamma, phi, c, kh, delta_a=phi / 3, delta_p=phi / 3)
+
+
+def test_metro_de_sevilla_blas_infante():
+    """[3] Rampa en voladizo en seis fases: movimiento en cabeza y a la cota del fondo, frente a Rido"""
+    est = [sevilla("relleno", 0, 19, 10, 25, 22e3), sevilla("arena", 3, 21, 5, 34, 40e3), sevilla("grava", 17, 21, 0, 37, 46e3)]
+    exc = [3.5, 4.2, 4.9, 5.6, 6.3, 7.0]
+    r = Calculo(Pantalla.continua(20, 0.8, 30e6), est, [Fase(str(h), h) for h in exc], agua_inicial=5).calcular()
+    cabeza = [1000 * f.u[0] for f in r.fases]
+    fondo = [1000 * np.interp(h, f.z, f.u) for h, f in zip(exc, r.fases)]
+    assert np.allclose(cabeza, [1.0, 1.3, 2.3, 4.6, 9.0, 16.9], rtol=0.03, atol=0.1)
+    assert np.allclose(fondo, [0.6, 0.7, 1.1, 1.8, 3.2, 5.5], rtol=0.03, atol=0.1)
+
+
+@pytest.mark.parametrize("L, h, u, estratos", [
+    (33, 1.5, 0.3, [("relleno", 0, 19, 10, 25, 22e3), ("arena", 2, 21, 5, 34, 40e3), ("grava", 15, 21, 0, 37, 46e3), ("marga", 23, 20, 40, 28, 35e3)]),
+    (32, 2.0, 0.5, [("relleno", 0, 19, 10, 25, 22e3), ("arcilla", 1, 20, 15, 28, 28e3), ("grava", 10, 21, 0, 37, 46e3), ("marga", 19.5, 20, 40, 28, 35e3)])])
+def test_metro_de_sevilla_primera_fase(L, h, u, estratos):
+    """[3] Plaza de Cuba y San Bernardo, solo la fase en voladizo: no se publican los puntales"""
+    r = Calculo(Pantalla.continua(L, 1.0, 30e6), [sevilla(*e) for e in estratos], [Fase("1", h)], agua_inicial=5).calcular()
+    assert np.isclose(1000 * r.fases[0].u.max(), u, atol=0.05)

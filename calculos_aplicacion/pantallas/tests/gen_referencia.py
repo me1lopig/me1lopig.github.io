@@ -53,6 +53,9 @@ CASOS = {
             dict(nombre="1", excavacion=2, instalar=[dict(nombre="P", z=0.5, k=1e5)]),
             dict(nombre="2", excavacion=2, instalar=[dict(nombre="A", z=1.5, k=1e3, pretension=150)])]),
 }
+CASOS["tirante con agua, Ka y Kp dados"] = dict(
+    longitud=13, EI=400e3, agua=3, estratos=[E("Arena", 0, 20, 20, 32, 0, 40e3, ka=0.259, kp=5.8)],
+    fases=[dict(nombre="1", excavacion=2.5, instalar=[dict(nombre="T", z=2, k=10e3, inclinacion=20)]), dict(nombre="2", excavacion=8)])
 MOV = dict(area=0.6, E=20e6, gamma=25, ancho=25, largo=50)
 
 

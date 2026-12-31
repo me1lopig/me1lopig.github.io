@@ -8,7 +8,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const amax = v => v.reduce((m, x) => Math.max(m, Math.abs(x)), 0), maxi = v => Math.max(...v), mini = v => Math.min(...v);
 
 /* ---------- Datos ---------- */
-const ESTRATO = {nombre: 'Arena', techo: 0, gamma: 18, gamma_sat: 20, phi: 32, c: 0, kh: 20000, delta_a: 10, delta_p: 10, k0: null, k_min: 0, drenado: true, Ed: 80, kz: 10000, tau: 40};
+const ESTRATO = {nombre: 'Arena', techo: 0, gamma: 18, gamma_sat: 20, phi: 32, c: 0, kh: 20000, delta_a: 10, delta_p: 10, k0: null, ka: null, kp: null, k_min: 0, drenado: true, Ed: 80, kz: 10000, tau: 40};
 const FASE = {excavacion: 3, sobrecarga: null, agua_trasdos: null, agua_excavacion: null, filtracion: false};
 const APOYO = {nombre: 'Puntal', tipo: 'puntal', z: 1, k: 100000, separacion: 1, pretension: 0, inclinacion: 0, pone: 0, quita: -1};
 const BASE = {tipo: 'continua', longitud: 12, canto: 0.45, diametro: 0.65, separacion: 0.8, EI: 150000, area: 0.45, E: 20, agua: null, estratos: [ESTRATO], fases: [FASE], apoyos: [],
@@ -21,6 +21,18 @@ const EJEMPLOS = {
     fases: [{excavacion: 3, sobrecarga: 10}, {excavacion: 6.5}, {excavacion: 9}], apoyos: [{nombre: 'Anclaje', tipo: 'anclaje', z: 2.5, k: 25000, pretension: 450, inclinacion: 20, separacion: 2.5}, {nombre: 'Puntal', z: 6, k: 400000, separacion: 4, pone: 1}],
     mov: {ancho: 25, largo: 50}}
 };
+/* Casos publicados: datos, y valores para comparar [magnitud, publicado, cómo se lee en el resultado, decimales] */
+const RIGIDA = {tipo: 'EI', EI: 1280000, area: .8, E: 30}, SEV = {delta_a: 0, delta_p: 0}, ult = r => r.fases.at(-1), mm = r => 1000 * maxi(ult(r).u);
+const tirante = (longitud, EI, k, agua) => ({tipo: 'EI', longitud, EI, area: .6, E: 30, agua, estratos: [{nombre: 'Arena', gamma: 20, phi: 32, kh: 40000, delta_a: 0, delta_p: 0, ka: .259, kp: 5.8}], fases: [{excavacion: 2.5}, {excavacion: 8}], apoyos: [{nombre: 'Tirante', tipo: 'anclaje', z: 2, k, inclinacion: 20}]});
+const FUENTES = {upm: ['Sanhueza (2008), tesis UPM, con Rido', 'https://oa.upm.es/1167/1/CAROLA_XIMENA_SANHUEZA_PLAZA.pdf'], kranz: ['Cuira y Simon (2014), Terrasol', 'https://www.cfmr-roches.org/sites/default/files/jngg/175.pdf'], metro: ['Metro de Sevilla (2015), con Rido', 'https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/4224/4878']};
+const CASOS = [
+  ['Voladizo de 5 m en arena', 'upm', {...RIGIDA, longitud: 11, estratos: [{nombre: 'Suelo', gamma: 21, gamma_sat: 21, phi: 30, kh: 50000, k0: .5, ...SEV}], fases: [{excavacion: 5}]}, [['Movimiento en cabeza (mm)', 22.09, mm, 1], ['Flector (kNm/m)', 326.8, r => -mini(ult(r).M), 0], ['Pasivo movilizado (%)', 47, r => 100 * ult(r).pasivo_movilizado, 0]]],
+  ['Un apoyo a 0,5 m', 'upm', {...RIGIDA, longitud: 7.1, estratos: [{nombre: 'Suelo', gamma: 20, phi: 35, kh: 150000, k0: .426, ...SEV}], fases: [{excavacion: 1}, {excavacion: 5}], apoyos: [{nombre: 'Apoyo', z: .5, k: 4800000}]}, [['Movimiento máx. (mm)', .396, mm, 2], ['Flector (kNm/m)', 68.63, r => maxi(ult(r).M), 1], ['Pasivo movilizado (%)', 62, r => 100 * ult(r).pasivo_movilizado, 0], ['Carga del apoyo (kN/m)', 35.79, r => ult(r).apoyos.Apoyo, 1]]],
+  ['Tirante, sin agua', 'kranz', tirante(10, 100000, 6500, null), [['Movimiento máx. (mm)', 21, mm, 0], ['Flector (kNm/m)', 176, r => maxi(ult(r).M), 0], ['Tirante (kN/m)', 97, r => ult(r).axiles.Tirante, 0]]],
+  ['Tirante, con agua', 'kranz', tirante(13, 400000, 10000, 3), [['Movimiento máx. (mm)', 22, mm, 0], ['Flector (kNm/m)', 440, r => maxi(ult(r).M), 0], ['Tirante (kN/m)', 175, r => ult(r).axiles.Tirante, 0]]],
+  ['Rampa de Blas Infante, seis fases', 'metro', {longitud: 20, canto: .8, E: 30, agua: 5, estratos: [['Relleno', 0, 19, 10, 25, 22000], ['Arena', 3, 21, 5, 34, 40000], ['Grava', 17, 21, 0, 37, 46000]].map(([nombre, techo, g, c, phi, kh]) => ({nombre, techo, gamma: g, gamma_sat: g, c, phi, kh, delta_a: phi / 3, delta_p: phi / 3})), fases: [3.5, 4.2, 4.9, 5.6, 6.3, 7].map(excavacion => ({excavacion}))},
+    [[3, 4.6], [4, 9], [5, 16.9]].map(([i, v]) => ['Cabeza con ' + ['3,5', '4,2', '4,9', '5,6', '6,3', '7'][i] + ' m (mm)', v, r => 1000 * r.fases[i].u[0], 1])]
+];
 /* Completa y limpia unos datos: solo pasan las claves conocidas, con su tipo. Sirve también para archivos abiertos */
 function limpiar(d, base) {
   const o = {};
@@ -67,7 +79,7 @@ function fichaEstrato(e, i) {
     (i ? '<div class="two">' + txt('Nombre', p + 'nombre') + num('Empieza a (m)', p + 'techo', 0, 100) + '</div>' : txt('Nombre', p + 'nombre')) +
     dos(num('γ (kN/m³)', p + 'gamma', 5, 30), num('γ saturado (kN/m³)', p + 'gamma_sat', 5, 30)) +
     si('Con drenaje, en tensiones efectivas', p + 'drenado') +
-    (e.drenado ? dos(num('φ (°)', p + 'phi', 0, 49), num('c (kPa)', p + 'c', 0, 5000)) + dos(num('δ activo (°)', p + 'delta_a', 0, 49), num('δ pasivo (°)', p + 'delta_p', 0, 49)) : num('c<sub>u</sub> (kPa)', p + 'c', 0, 5000)) +
+    (e.drenado ? dos(num('φ (°)', p + 'phi', 0, 49), num('c (kPa)', p + 'c', 0, 5000)) + dos(num('δ activo (°)', p + 'delta_a', 0, 49), num('δ pasivo (°)', p + 'delta_p', 0, 49)) + dos(num('K<sub>a</sub> horizontal', p + 'ka', .01, 1, {opt: true, ph: 'Coulomb'}), num('K<sub>p</sub> horizontal', p + 'kp', 1, 50, {opt: true, ph: 'Coulomb'})) : num('c<sub>u</sub> (kPa)', p + 'c', 0, 5000)) +
     num('Balasto horizontal k<sub>h</sub> (kN/m³)', p + 'kh', 1, 1e7) +
     dos(num('K₀', p + 'k0', 0, 5, {opt: true, ph: 'automático'}), num('Empuje mínimo / σ<sub>v</sub>', p + 'k_min', 0, 1)) +
     '<h3>Para los movimientos</h3>' + num('Módulo de descarga (MPa)', p + 'Ed', .1, 1e5) + dos(num('Rigidez del fuste (kN/m³)', p + 'kz', 1, 1e7), num('Resistencia del fuste (kPa)', p + 'tau', 0, 5000)) +
@@ -110,10 +122,11 @@ function titulos() {     // actualiza los resúmenes sin rehacer el formulario, 
 }
 
 /* ---------- Cálculo ---------- */
+const conDatos = (d, f) => { const antes = D; D = normal(d); try { return f(); } finally { D = antes; } };
 const eiArea = () => { const E = D.E * 1e6; return D.tipo === 'continua' ? [P.EI.continua(D.canto, E), D.canto] : D.tipo === 'pilotes' ? [P.EI.pilotes(D.diametro, D.separacion, E), Math.PI * D.diametro ** 2 / 4 / D.separacion] : [D.EI, D.area]; };
 const capas = () => [...D.estratos].sort((a, b) => a.techo - b.techo);
 function entrada(factor = 1) {
-  const estratos = capas().map(e => ({nombre: e.nombre, techo: e.techo, gamma: e.gamma, gamma_sat: e.gamma_sat, phi: e.drenado ? e.phi : 0, c: e.c, kh: e.kh * factor, delta_a: e.drenado ? e.delta_a : 0, delta_p: e.drenado ? e.delta_p : 0, k_min: e.k_min, drenado: e.drenado, ...(e.k0 === null ? {} : {k0: e.k0})}));
+  const estratos = capas().map(e => ({nombre: e.nombre, techo: e.techo, gamma: e.gamma, gamma_sat: e.gamma_sat, phi: e.drenado ? e.phi : 0, c: e.c, kh: e.kh * factor, delta_a: e.drenado ? e.delta_a : 0, delta_p: e.drenado ? e.delta_p : 0, k_min: e.k_min, drenado: e.drenado, ...(e.k0 === null ? {} : {k0: e.k0}), ...(e.drenado && e.ka !== null ? {ka: e.ka} : {}), ...(e.drenado && e.kp !== null ? {kp: e.kp} : {})}));
   const fases = D.fases.map((f, i) => ({nombre: nombreFase(i), ...f, retirar: D.apoyos.filter(a => a.quita === i).map(a => a.nombre),
     instalar: D.apoyos.filter(a => a.pone === i).map(a => ({nombre: a.nombre, z: a.z, k: a.k, separacion: a.separacion, pretension: a.tipo === 'forjado' ? 0 : a.pretension, inclinacion: a.tipo === 'anclaje' ? a.inclinacion : 0, bilateral: a.tipo === 'forjado'}))}));
   return {longitud: D.longitud, EI: eiArea()[0], estratos, fases, agua: D.agua ?? Infinity, dz: Math.max(.1, D.longitud / 300)};
@@ -279,6 +292,14 @@ function valores() {
   $('valores').innerHTML = tabla(['z (m)', 'u (mm)', 'V encima (kN/m)', 'V debajo (kN/m)', 'M (kNm/m)'], R.z.map((z, i) => i % n && !clave.has(i) ? '' : '<tr><td>' + fmt(z, 2) + '</td>' + [fmt(1000 * f.u[i], 2), fmt(f.V[i]), fmt(f.V_inf[i]), fmt(f.M[i])].map(v => '<td>' + v + '</td>').join('') + '</tr>'));
 }
 
+/* Contraste con casos publicados. Se calcula al abrir el apartado */
+function contraste() {
+  $('contraste').innerHTML = tabla(['Caso', 'Magnitud', 'Publicado', 'Esta app', 'Diferencia'], CASOS.flatMap(([t, f, d, v], i) => {
+    const [r, e] = intenta(() => conDatos(d, () => P.calcular(entrada())));
+    return v.map(([m, pub, lee, n], j) => { const x = r ? lee(r) : NaN; return '<tr>' + (j ? '' : '<td rowspan="' + v.length + '"><b>' + t + '</b><small><a href="' + FUENTES[f][1] + '" target="_blank" rel="noopener">' + FUENTES[f][0] + '</a></small><button type="button" data-caso="' + i + '">Cargar este caso</button></td>') + '<td class="fijo mag">' + m + '</td><td class="fijo">' + fmt(pub, n) + '</td><td class="fijo">' + (e || fmt(x, n)) + '</td><td class="fijo">' + (100 * (x / pub - 1) >= .5 ? '+' : '') + fmt(100 * (x / pub - 1), 0) + ' %</td></tr>'; });
+  }));
+}
+
 /* Lectura a una profundidad, al pasar por los dibujos */
 function lectura(z) {
   if (z === null || !valido) { $('lectura').textContent = 'Pasa por los dibujos, o tócalos, para leer los valores a cada profundidad.'; for (const p of document.querySelectorAll('.guia')) p.setAttribute('d', ''); return; }
@@ -329,9 +350,11 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.fase !== undefined) { sel = +b.dataset.fase; const enTabla = !!b.closest('#tabla'); pintar(); document.querySelector((enTabla ? '#tabla' : '#fases') + ' [data-fase="' + sel + '"]').focus({preventScroll: true}); }
   if (b.dataset.vista !== undefined) { vista = +b.dataset.vista; pintar(); document.querySelector('[data-vista="' + vista + '"]').focus({preventScroll: true}); }
+  if (b.dataset.caso) { cargar(CASOS[+b.dataset.caso][2]); scrollTo({top: 0, behavior: 'smooth'}); }
   if (b.dataset.ejemplo) { cargar(EJEMPLOS[b.dataset.ejemplo], b.dataset.ejemplo); document.querySelector('[data-ejemplo="' + b.dataset.ejemplo + '"]').focus(); }
 });
 $('x1').oninput = $('x2').oninput = () => { if (valido) movimientos(); };
+$('validacion').ontoggle = () => { if ($('validacion').open && !$('contraste').innerHTML) contraste(); };
 $('detalle').ontoggle = () => { if (valido && $('detalle').open) valores(); };
 function descargar(nombre, texto, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], {type: tipo})); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
 $('csv').onclick = () => {
