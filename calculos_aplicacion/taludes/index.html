@@ -4,11 +4,16 @@
 <meta name="description" content="Estabilidad de taludes por equilibrio límite con círculos y rebanadas: Fellenius, Bishop, Janbu, Spencer y Morgenstern-Price. Se calcula en el navegador.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/lab.css?v=1">
-<link rel="stylesheet" href="assets/taludes.css?v=1">
+<link rel="stylesheet" href="assets/taludes.css?v=2">
 </head><body>
 <header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 22V16h6L17 6h7v16z" fill="#d79a63"/><path d="M4 16.5C9 21 19 18 21 6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../muros/">Muros</a><a href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
 <div class="fila"><div><h1>Estabilidad de taludes</h1><p>Equilibrio límite con círculos y rebanadas, por cinco métodos</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
 <div class="wrap">
+<details id="saber" class="aviso" open><summary>Lo que conviene saber al usarla</summary><ul>
+<li><b>Solo estudia círculos.</b> Con una capa débil delgada o una discontinuidad, la rotura puede seguir otra forma y el resultado quedar del lado inseguro.</li>
+<li><b>Taludes muy inclinados con cohesión.</b> Spencer y Morgenstern-Price pueden no tener solución en el círculo crítico. Verás «?» en lugar del coeficiente, porque el que saldría es demasiado alto. Prueba con una grieta de tracción.</li>
+<li><b>Suelos sin drenaje (φ = 0).</b> Si esos dos métodos no cierran las fuerzas, se da el coeficiente por momentos. Otros programas, como xslope, descartan esos círculos y pueden dar un valor mayor.</li>
+</ul></details>
 <div id="controls"><div id="metodos" class="fases" role="group" aria-label="Método con el que se da el resultado"></div></div>
 <div id="warn" role="alert"></div>
 <main><div id="form"></div>
@@ -47,5 +52,5 @@
 <p><b>Con φ = 0.</b> Si Spencer o Morgenstern-Price no cierran el equilibrio de fuerzas, aquí se da el coeficiente por momentos, el mismo que en Fellenius y Bishop. xslope descarta esos círculos y puede dar un valor más alto.</p>
 <p><b>No incluye</b> superficies no circulares, anclajes, bulones ni otros refuerzos, desembalse rápido, filtraciones ni cálculo probabilista. Si hay una capa débil delgada o un plano de discontinuidad, la rotura puede no ser circular y el círculo quedar del lado inseguro.</p></details>
 <p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
-<script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=1"></script>
+<script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=2"></script>
 </body></html>

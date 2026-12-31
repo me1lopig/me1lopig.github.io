@@ -9,6 +9,12 @@ sub{line-height:0;font-size:.72em;vertical-align:-.22em}
 .lab .cinta{margin:0}
 #labnav svg{width:22px}
 
+/* Advertencias de uso, plegables */
+#saber{border:0;margin:12px 0 4px;white-space:normal}
+#saber summary{font:600 15.5px/1.4 "Fira Sans",system-ui,sans-serif}
+#saber ul{margin:6px 0 2px;padding-left:20px;font-size:14.5px;line-height:1.45}
+#saber li{margin:4px 0;max-width:115ch}
+
 /* Métodos, siempre a la vista */
 #controls{position:sticky;top:0;z-index:5;background:var(--papel);padding:4px 0 6px}
 .fases{margin:0}

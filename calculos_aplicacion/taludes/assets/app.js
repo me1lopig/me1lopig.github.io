@@ -173,15 +173,25 @@ function tensiones(x) {
 /* ---------- Resultados ---------- */
 const tabla = (cols, filas) => '<table><thead><tr>' + cols.map(c => '<th scope="col">' + c + '</th>').join('') + '</tr></thead><tbody>' + filas.join('') + '</tbody></table>';
 const u2 = (t, u) => t + '<small>' + u + '</small>', cir = c => '(' + fmt(c[0]) + '; ' + fmt(c[1]) + ')';
+/* Capas delgadas entre otras dos y claramente más débiles que ellas, bajo la zona del talud: ahí la rotura no suele ser circular */
+function debiles(r) {
+  const v = new Set(), a = Math.max(M.xs[0], r.a - .5 * M.H), b = Math.min(M.xs[1], r.b + .5 * M.H);
+  for (let i = 0; i <= 20; i++) {
+    const x = a + (b - a) * i / 20, col = P.columna(M, x).filter((c, j, w) => c[1] > (w[j + 1]?.[1] ?? -Infinity) + 1e-6), g = P.altura(M.terreno, x);
+    for (let j = 1; j + 1 < col.length; j++) { const [c, t] = col[j], z = (t + col[j + 1][1]) / 2, tau = q => q.c + q.gamma * Math.max(0, g - z) * q.tan; if (t - col[j + 1][1] < .2 * M.H && z > M.fondo && tau(c) < .7 * Math.min(tau(col[j + 1][0]), tau(col[j - 1][0]))) v.add(c.nombre); }
+  }
+  return [...v];
+}
 function avisos(x) {       // x: el resultado crítico del método elegido
   const v = [], r = x.rebanadas, f = RES.fellenius, b = RES.bishop, ref = M.ys[1] - M.ys[0];
   if (relevo) v.push(relevo + ' no encuentra un equilibrio admisible en ningún círculo, y se muestra Bishop. Suele pasar en taludes muy inclinados con cohesión: prueba con una grieta de tracción');
-  if (x.soloMomentos) v.push('Con φ = 0 no hay una inclinación de las fuerzas entre rebanadas que cierre el equilibrio. El coeficiente es el del equilibrio de momentos, el mismo que en Fellenius y Bishop');
+  if (x.soloMomentos) v.push('Con φ = 0 no hay una inclinación de las fuerzas entre rebanadas que cierre el equilibrio. El coeficiente es el del equilibrio de momentos, el mismo que en Fellenius y Bishop. Otros programas descartan este círculo y pueden dar un valor mayor');
   if (x.dudoso) v.push('En el círculo crítico de Bishop, que da ' + coef(b.F) + ', este método no encuentra un equilibrio admisible, y el mínimo que da es el de otro círculo, con un coeficiente más alto. Suele pasar en taludes muy inclinados con cohesión: prueba con una grieta de tracción');
   if (!M.grieta && (x.traccion > .08 || x.soloMomentos || x.N.filter(n => n < 0).length > .07 * r.length && r.at(-1).capa.c > 0)) { const c = r.at(-1).capa, t = P.columna(M, r.at(-1).x)[0][0], z = 2 * t.c / t.gamma * Math.tan(Math.PI / 4 + Math.atan(t.tan) / 2); if (z > 0) v.push('Hay tracciones cerca de la coronación, que el suelo no suele resistir. Prueba con una grieta de hasta ' + fmt(z) + ' m, que es 2c/(γ√Kₐ) en ' + t.nombre); }
   if (r.circulo[1] - r.circulo[2] < M.fondo + .01 * ref) v.push('El círculo crítico toca la base del modelo. Si debajo no hay roca, baja la cota de la base: el coeficiente puede ser menor');
   if (r.a < M.xs[0] + .01 * ref || r.b > M.xs[1] - .01 * ref) v.push('El círculo crítico llega al borde del perfil: alarga el terreno por ese lado');
   else if (D.desde !== null && r.a < M.zona[0] + .01 * ref || D.hasta !== null && r.b > M.zona[1] - .01 * ref) v.push('El círculo crítico está en el límite de la zona de búsqueda');
+  const fl = debiles(r); if (fl.length) v.push('Hay una capa delgada y más débil que las vecinas (' + fl.join(', ') + '). La rotura puede seguirla en vez de ser circular, y el coeficiente real ser menor');
   if (r.espesor < 1.1 * M.espesor) v.push('El mínimo es una rotura superficial, del espesor mínimo admitido (' + fmt(M.espesor, 2) + ' m). Súbelo si buscas roturas profundas');
   if (sel === 'fellenius' && f?.F && b?.F && f.F < .88 * b.F && r.some(q => q.u > 0)) v.push('Con presiones de agua altas, Fellenius da coeficientes demasiado bajos. Compara con los demás');
   if (M.agua && (M.agua[0][0] > M.xs[0] + 1e-6 || M.agua.at(-1)[0] < M.xs[1] - 1e-6)) v.push('El nivel freático no cubre todo el perfil. Donde falta, no se cuenta agua');
@@ -270,6 +280,8 @@ document.addEventListener('click', e => {
   if (b.dataset.caso) { const c = CASOS[+b.dataset.caso]; if (!c[4].some(v => v[0] === sel)) sel = c[4][0][0]; cargar(c[2], '', c[3]); scrollTo({top: 0, behavior: 'smooth'}); }
   if (b.dataset.ejemplo) { cargar(EJEMPLOS[b.dataset.ejemplo], b.dataset.ejemplo); document.querySelector('[data-ejemplo="' + b.dataset.ejemplo + '"]').focus(); }
 });
+const PLEGADO = 'taludes-saber'; try { if (localStorage.getItem(PLEGADO) === '1') $('saber').open = false; } catch (e) { /* sin almacenamiento */ }
+$('saber').ontoggle = () => { try { localStorage.setItem(PLEGADO, $('saber').open ? '0' : '1'); } catch (e) { /* sin almacenamiento */ } };
 $('validacion').ontoggle = () => { if ($('validacion').open && !$('contraste').innerHTML) contraste(); };
 let ancho = 0; new ResizeObserver(() => { const w = $('seccion').parentNode.clientWidth; if (valido && w && Math.abs(w - ancho) > 1) { ancho = w; const y = propio ? P.evalua(M, propio, sel) : RES[sel]; seccion(y); tensiones(y); } }).observe($('seccion').parentNode);
 function descargar(nombre, texto, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], {type: tipo})); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
