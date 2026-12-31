@@ -69,8 +69,8 @@ node --test calculos_aplicacion/zapatas/tests/*.test.cjs      # desde la raíz d
 | UPCT [1], 29, con drenaje: hundimiento y admisible (kPa) | 2.387 · 795,7 | 2.387 · 795,6 |
 | UPCT [1], 29, sin drenaje: hundimiento y admisible | 403,7 · 157,0 | 403,8 · 157,0 |
 | UPCT [1], 30, corrida: hundimiento | 638,0 | 638,0 |
-| UPCT [1], 31, cuadradas de 2, 3,6 y 4 m: hundimiento | 200,4 · 360,8 · 400,9 | 200,5 · 360,8 · 400,9 |
-| UPCT [1], 32, carga inclinada: hundimiento | 1.123,6 | 1.123,6 |
+| UPCT [1], 31, cuadradas de 2, 3,6 y 4 m: hundimiento | 200,4 · 360,8 · 400,9 | 200,4 · 360,8 · 400,9 |
+| UPCT [1], 32, carga inclinada: hundimiento | 1.123,6 | 1.123,7 |
 | País Vasco [2], 3, losa y zapata: admisible | 545,7 · 134,6 | 545,6 · 134,6 |
 | País Vasco [2], 2 y 5, sin drenaje: admisible neta | 61,7 · 50,1 | 61,7 · 50,2 |
 | País Vasco [2], 2, asiento en el centro (mm) | 25,2 | 25,1 |
