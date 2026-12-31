@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprobación de muros de contención · Germán López Pineda</title>
+<meta name="description" content="Deslizamiento, vuelco y hundimiento de muros de contención de hormigón según la Guía de cimentaciones en obras de carretera, con agua y sismo. Se calcula en el navegador.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="stylesheet" href="assets/muros.css?v=1">
+</head><body>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M8 7h10v11H8z" fill="#d79a63"/><path d="M4 3h4v15h9v4H0v-4h4z" fill="#fff"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
+<div class="fila"><div><h1>Comprobación de muros</h1><p>Deslizamiento, vuelco y hundimiento, según la Guía de cimentaciones en obras de carretera</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
+<div class="wrap">
+<p class="aviso norma"><b>La Guía está retirada.</b> En la Red de Carreteras del Estado, los muros se proyectan con Eurocódigos (Orden Circular 1/2019). Úsala para revisar muros existentes, predimensionar o aprender.</p>
+<div id="controls"><div id="combis" class="fases" role="group" aria-label="Combinación que se muestra"></div></div>
+<div id="warn" role="alert"></div>
+<main><div id="form"></div>
+<div id="experiment"><section>
+<h2 id="veredicto"></h2><p id="mandan" class="sub"></p>
+<div id="fs"></div>
+<div class="dibujos">
+<div><h3>Sección <small>empujes y tensiones en kPa</small></h3><svg id="seccion" class="lamina" viewBox="0 0 560 470" role="img" aria-label="Sección del muro con el terreno, los empujes, la resultante y las tensiones en la base"></svg>
+<p class="leyenda"><span><i style="background:#d38b56"></i>Empuje del terreno</span><span><i style="background:#5fa9c8"></i>Agua</span><span><i class="l" style="border-color:var(--accion)"></i>Resultante y tensiones</span></p></div>
+<div class="leyes"><div><h3>Flector del alzado <small>kNm/m</small></h3><svg id="dM" class="lamina" viewBox="0 0 300 235" role="img" aria-label="Momento flector del alzado"></svg></div>
+<div><h3>Cortante del alzado <small>kN/m</small></h3><svg id="dV" class="lamina" viewBox="0 0 300 235" role="img" aria-label="Cortante del alzado"></svg></div></div></div>
+<p id="avisos" class="aviso"></p></section>
+<section><h2>Todas las combinaciones</h2><div id="tabla" class="scroll" tabindex="0" role="region" aria-label="Coeficientes de todas las combinaciones"></div>
+<p class="sub">Coeficiente obtenido y, debajo, el exigido. Si la sobrecarga puede estar o no sobre el talón, se da el peor de los dos casos.</p>
+<button id="csv">Resultados CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section><h2>Esfuerzos para armar</h2><div id="esfuerzos" class="scroll" tabindex="0" role="region" aria-label="Esfuerzos en el alzado, la puntera y el talón"></div>
+<p class="sub">Valores característicos por metro de muro, sin mayorar, en el arranque de cada pieza. El flector es positivo si tracciona el trasdós del alzado, la cara inferior de la puntera y la superior del talón.</p></section>
+<section><h2>Cuentas de la combinación</h2><div id="cuentas"></div></section>
+</div></main>
+<details><summary>Cómo calcula</summary>
+<p><b>Empujes.</b> Coulomb por capas; con sismo, Mononobe-Okabe, con el incremento aplicado a 0,6 veces la altura. Si hay talón, el plano de empuje es el vertical que pasa por su extremo y el empuje lleva la inclinación del terreno. Sin talón, el plano es el trasdós y el rozamiento es 2/3 de φ. Puedes fijar otro δ.</p>
+<p><b>Combinaciones.</b> Casi permanente, característica y accidentales, con coeficientes de carga 1,0. La sobrecarga sobre el talón no se cuenta cuando favorece. El corto plazo se compara con el coeficiente de la combinación característica.</p>
+<p><b>Agua.</b> Hidrostática en el trasdós. Bajo la zapata, la subpresión baja de forma lineal desde el talón hasta cero en la puntera.</p>
+<p><b>Deslizamiento (4.6).</b> Rozamiento del contacto con tg φ<sub>c</sub> = 0,8 tg φ, más la cohesión en el ancho equivalente. El pasivo solo se cuenta si lo activas, y hasta el 10 % de la fuerza horizontal.</p>
+<p><b>Vuelco (4.7).</b> Rígido, sobre la arista de la puntera, y plástico, con el eje de giro retranqueado según la presión de hundimiento.</p>
+<p><b>Hundimiento (4.5.5).</b> Brinch-Hansen con ancho equivalente, inclinación de la carga, forma y talud delante. No se cuenta la resistencia al corte de las tierras que hay sobre el plano de apoyo.</p>
+<p>El motor es el mismo que el de Python del <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/muros" target="_blank" rel="noopener">repositorio</a>, y las pruebas comparan los dos. Fórmulas y coeficientes: <a href="https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf" target="_blank" rel="noopener">Guía de cimentaciones en obras de carretera</a>, 3.ª edición, 2009.</p></details>
+<details id="validacion"><summary>Contraste con casos publicados y alcance</summary>
+<p>Ejercicios resueltos a mano en la colección de la UPCT. La columna «Esta app» se calcula ahora, en tu navegador.</p>
+<div id="contraste" class="scroll" tabindex="0" role="region" aria-label="Contraste con casos publicados"></div>
+<p><b>Dónde no coincide.</b> En el problema 21, el libro da 301,8 kNm/m en el talón y aquí salen 125,7: resta la tensión del terreno donde aumenta y toma mal un brazo. En los problemas 16 y 18 hay cuentas del libro que no cuadran con sus propios datos; están explicadas en las pruebas del repositorio.</p>
+<p>Coulomb y Mononobe-Okabe se comprueban además con una cuña de tanteo, y los esfuerzos de la zapata con el equilibrio del nudo. El hundimiento se comprueba con las fórmulas y la tabla de la Guía, pero falta contrastarlo con un caso publicado.</p>
+<p><b>No incluye</b> estabilidad global, asientos, armado, empuje de compactación, cargas en faja, empuje hidrodinámico, zapatas inclinadas ni muros de suelo reforzado. La Guía exige comprobar la estabilidad global, salvo en terreno llano y firme.</p></details>
+<p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
+<script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=1"></script>
+</body></html>

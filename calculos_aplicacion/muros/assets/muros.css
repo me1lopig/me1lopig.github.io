@@ -1,0 +1,71 @@
+/* Comprobación de muros. Se carga después de ../assets/lab.css, copia del estilo del Laboratorio Virtual.
+   Un color, un significado: verde = acción, petróleo = muro y esfuerzos, ocre = terreno, azul = agua. */
+:root{--borde:#768c93;--terreno:var(--libre)}
+button,select,.boton,input{border-color:var(--borde)}
+:focus-visible{outline-color:#b3620a}
+sub{line-height:0;font-size:.72em;vertical-align:-.22em}
+.lab{margin-bottom:0}
+.lab .fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px}
+.lab .cinta{margin:0}
+#labnav svg{width:18px}
+
+/* Combinaciones, siempre a la vista */
+#controls{position:sticky;top:0;z-index:5;background:var(--papel);padding:4px 0 6px}
+.fases{margin:0}
+main{border-top:0;grid-template-columns:330px minmax(0,1fr);margin-top:14px}
+#experiment>section:first-child{padding-top:0;border-top:0}
+
+/* Datos */
+#form section{padding:18px 0}
+.ficha{border:1px solid var(--linea);border-radius:4px;background:var(--papel);padding:0 12px;margin:8px 0}
+.ficha summary{font:600 15px/1.3 "Fira Sans",system-ui,sans-serif;padding:11px 0;overflow-wrap:anywhere}
+.ficha summary small{display:block;font-weight:400;font-size:13.5px;color:var(--gris);font-variant-numeric:tabular-nums}
+.ficha[open]{padding-bottom:12px}
+.ficha h3{font:600 14.5px "Fira Sans",system-ui,sans-serif;color:var(--gris);margin:16px 0 0;padding-top:12px;border-top:1px solid var(--linea)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;align-items:end}
+label.si{display:flex;gap:9px;align-items:center;min-height:34px;cursor:pointer}
+label.si input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--accion)}
+.quitar{color:var(--aviso);border-color:transparent;background:none;padding-inline:0;margin-top:6px}
+.quitar:hover{color:var(--aviso);border-color:transparent;text-decoration:underline}
+
+/* Resultados */
+.dibujos{display:grid;grid-template-columns:minmax(0,17fr) minmax(0,9fr);gap:8px 20px;margin-top:18px}
+.dibujos h3{font-size:16px;margin:0 0 2px}
+.dibujos h3 small{font:400 13.5px "Fira Sans",system-ui,sans-serif;color:var(--gris);margin-left:5px;white-space:nowrap}
+.lamina text{font-size:13px;fill:var(--gris)}
+.lamina text.val{fill:var(--tinta);font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.lamina text.nom{fill:var(--tinta);paint-order:stroke;stroke:#ffffffc0;stroke-width:3px}
+.leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--gris);margin:4px 0 0}
+#avisos{margin:12px 0 0}
+.scroll{max-height:340px;background:linear-gradient(90deg,var(--papel) 30%,transparent) 0 0/40px 100% no-repeat local,linear-gradient(270deg,var(--papel) 30%,transparent) 100% 0/40px 100% no-repeat local,linear-gradient(90deg,#10262e38,transparent) 0 0/12px 100% no-repeat scroll,linear-gradient(270deg,#10262e38,transparent) 100% 0/12px 100% no-repeat scroll}
+td{white-space:normal}td.fijo,th{white-space:nowrap}
+th small,td small{display:block;font-weight:400;font-size:12.5px;line-height:1.3;color:var(--gris)}
+#form select{padding:8px 4px 8px 6px}
+#contraste{max-height:none}#contraste td{vertical-align:top}#contraste .mag,#contraste th:nth-child(2){text-align:left}#contraste td[rowspan]{min-width:190px}#contraste td[rowspan] button{margin-top:4px}
+tr[aria-current] td{background:var(--suave)}
+tbody button{min-height:0;border:0;padding:0;margin:0;background:none;color:var(--accion);text-align:left}
+.norma{margin:12px 0 4px}
+.leyes{display:grid;gap:10px;align-content:start}
+.leyenda i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px}
+.leyenda i.l{height:0;border-top:3px solid;vertical-align:3px}
+#veredicto{font-size:26px;margin-bottom:2px}#mandan{margin-top:0}
+.fases .mal{color:var(--aviso)}.fases .mal.on{border-color:var(--aviso)}
+#fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:10px}
+#fs article{background:var(--suave);padding:10px 14px 12px;font-size:14.5px}
+#fs article.mal{background:var(--aviso-fondo)}
+#fs strong{display:block;font:600 30px/1.15 var(--titular);font-variant-numeric:tabular-nums}
+#fs small{display:block;font-size:13.5px;color:var(--gris)}
+#fs b{color:var(--accion)}#fs .mal b{color:var(--aviso)}
+#fs svg{height:12px;margin:5px 0 4px}
+#tabla td b.mal{color:var(--aviso)}#tabla td b.bien{color:var(--accion)}
+#cuentas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;align-items:start}
+#cuentas h3{font-size:16.5px}#cuentas td:last-child{font-weight:600}#cuentas .factores{grid-column:1/-1}#cuentas .factores td:last-child{font-weight:400}
+#cuentas .scroll{max-height:none}#tabla,#esfuerzos{max-height:none}
+@media(max-width:1100px){#fs{grid-template-columns:repeat(2,minmax(0,1fr))}.dibujos{grid-template-columns:minmax(0,1fr)}.leyes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){main{margin-top:8px}#form{order:2;padding:0 14px}}
+@media(max-width:600px){
+  #fs article{padding:8px 10px}#fs strong{font-size:25px}
+  #cuentas{grid-template-columns:minmax(0,1fr)}
+  .lamina text{font-size:17px}.leyes .lamina text{font-size:21px}
+}
+@media print{#controls{position:static}.fases,#form button{display:none!important}main{display:block}}
