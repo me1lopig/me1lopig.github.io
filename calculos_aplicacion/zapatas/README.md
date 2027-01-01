@@ -241,3 +241,7 @@ node --test calculos_aplicacion/zapatas/tests/*.test.cjs      # desde la raíz d
 Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
 
 [1] Navarro Carrasco, S. (2022). [Colección de ejercicios de Geotecnia y cimentaciones](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5). UPCT. [2] [Universidad del País Vasco, tema 7](https://ocw.ehu.eus/file.php/84/tema-7/ejercicios-tema-7.pdf). [3] [Universidad de Sevilla](https://area.us.es/ingterreno/ingterreno/descargas/PDF/P2_4_08_01.pdf). [4] Ministerio de Transportes: [anejo nacional](https://cdn.mitma.gob.es/portal-web-drupal/carreteras/normativa/AN_UNE-EN%201997-1.pdf), [guía de cimentaciones superficiales con Eurocódigo 7](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/21_eurocodigos/guia_cimentaciones_con_ec7._cimentaciones_superficiales.pdf) y [ejemplos](https://cdn.mitma.gob.es/portal-web-drupal/carreteras/normativa/21_3/guia_cimentaciones_con_eurocodigo_7._ejemplos_cimentaciones_superficiales.pdf). Normas: [CTE DB-SE-C, anejo F](https://normatia.com/es/normativa/cte-db-se/c-2019/anejo-f-modelos-de-referencia-para-el-calculo-de-cimentaciones-y-elementos-de-contencion/) y [Guía de cimentaciones](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf).
+
+## Licencia
+
+[MIT](../LICENSE), © Germán López Pineda. Las fuentes Fira Sans de `../assets/fonts/` llevan la suya, SIL Open Font License.

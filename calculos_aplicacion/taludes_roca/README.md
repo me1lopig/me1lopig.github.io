@@ -110,3 +110,7 @@ También se comprueban la solución breve de Hoek y Bray en más de cien cuñas 
 Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
 
 [1] FHWA, [Training course in geotechnical and foundation engineering: rock slopes](https://rosap.ntl.bts.gov/view/dot/42434/dot_42434_DS1.pdf). [2] Rocscience, [SWedge verification manual](https://static.rocscience.cloud/assets/verification-and-theory/SWedge/SWedge-Verification-Manual.pdf). [3] Rocscience, [RocTopple verification manual](https://www.rocscience.com/assets/verification-and-theory/RocTopple/RocTopple-Verification-Manual.pdf). [4] USGS, [Open-File Report 81-158](https://pubs.usgs.gov/of/1981/0158/report.pdf). [5] Hammah y otros (2005), [ARMA/USRMS 05-810](https://www.rocscience.com/assets/resources/learning/papers/The-Shear-Strength-Reduction-Method-for-the-Generalized-Hoek-Brown-Criterion.pdf). [6] Pierson y otros (2001), [Rockfall catchment area design guide](https://rosap.ntl.bts.gov/view/dot/33961/dot_33961_DS1.pdf). [7] [xslope](https://xslope.org).
+
+## Licencia
+
+[MIT](../LICENSE), © Germán López Pineda. Las fuentes Fira Sans de `../assets/fonts/` llevan la suya, SIL Open Font License.

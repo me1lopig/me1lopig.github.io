@@ -75,3 +75,7 @@ node --test calculos_aplicacion/taludes/tests/*.test.cjs      # desde la raíz d
 Los valores publicados se han tomado de la [documentación de xslope](https://github.com/njones61/xslope/blob/main/docs/verification/rocscience.md), no de los artículos originales.
 
 `tests/referencia.json` se genera con `tests/gen_referencia.py`, que necesita xslope y una copia de su repositorio. No se ejecuta en GitHub. Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
+
+## Licencia
+
+[MIT](../LICENSE), © Germán López Pineda. Las fuentes Fira Sans de `../assets/fonts/` llevan la suya, SIL Open Font License.

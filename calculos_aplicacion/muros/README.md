@@ -151,3 +151,7 @@ Diferencias, por cuentas del libro:
 El motor de JavaScript se compara con el de Python en doce casos. **Si cambias un cálculo, cámbialo en los dos**, salvo la estabilidad global, y regenera la referencia. Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
 
 [1] Navarro Carrasco, S. (2022). [Colección de ejercicios de Geotecnia y cimentaciones](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5). UPCT. [2] [Anejo nacional AN/UNE-EN 1997-1](https://cdn.mitma.gob.es/portal-web-drupal/carreteras/normativa/AN_UNE-EN%201997-1.pdf). [3] Bond y otros (2013), [Eurocode 7: worked examples, EUR 26227](https://core.ac.uk/download/38632188.pdf), anejo A.4. Guía: [PDF del Ministerio](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf).
+
+## Licencia
+
+[MIT](../LICENSE), © Germán López Pineda. Las fuentes Fira Sans de `../assets/fonts/` llevan la suya, SIL Open Font License.

@@ -136,3 +136,7 @@ Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`. `../assets/
 - **Avisos.** Con un coeficiente menor de 1,5 en los dos anteriores, o con más de dos tercios del pasivo movilizados y la mitad de lo que quedaba desde el reposo.
 - **Clava** (`clava_justa`). Repite el cálculo con la clava dividida por 1,2 y dice si se pierde el equilibrio. En voladizo es lo que avisa: con un 19 % más de clava que la límite, el pasivo movilizado no llega al 50 %, porque el pie gira y trabaja hacia los dos lados.
 - **No incluye** armado, estabilidad global, subpresión sobre una capa impermeable ni sobrecargas en faja.
+
+## Licencia
+
+[MIT](../LICENSE), © Germán López Pineda. Las fuentes Fira Sans de `../assets/fonts/` llevan la suya, SIL Open Font License.
