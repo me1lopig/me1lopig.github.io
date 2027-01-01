@@ -14,7 +14,7 @@ crece hacia arriba. Unidades: kN, m, kPa y grados. Profundidades desde la corona
     print(informe(r))
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from math import atan, cos, exp, inf, pi, radians, sin, sqrt, tan
 from typing import Dict, List, Optional, Sequence
 
@@ -670,6 +670,13 @@ def _avisos(m, capas, cim, a, combis):
         out.append("Con esta pendiente delante del muro el estudio de la estabilidad global es inexcusable")
     if a.agua_fallo is None:
         out.append("No se estudia el fallo del drenaje: la Guía lo pide como situación accidental, salvo que se justifique otra cosa")
+    if any(c.c > 0 for c in capas):
+        t = _Trasdos(m, [replace(c, c=0.0) for c in capas], a.talud, a.agua)
+        con, sin_c = (sum(f[0] for s in ts for f in s.fuerzas()) for ts in (
+            combis[0].tramos, _empuje(t, _planos(m, t), a.psi2 * a.sobrecarga, a.delta)))
+        if con < 0.8 * sin_c:
+            out.append(f"La cohesión del trasdós baja el empuje un {100 * (1 - con / sin_c):.0f} %, de {sin_c:.0f} a {con:.0f} kN/m. "
+                       "Puede perderse con el agua o las grietas, y la Guía supone sin cohesión los rellenos artificiales: comprueba también con c = 0")
     if cim.talud > atan(0.10) * 180 / pi or a.talud > atan(0.10) * 180 / pi:
         out.append("Terreno con pendiente mayor del 10 %: hay que comprobar además la estabilidad global")
     if a.kh > 0 and any(radians(a.talud) + atan(a.kh / (1 - a.kv)) > radians(c.phi) for c in capas):

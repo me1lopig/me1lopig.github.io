@@ -222,6 +222,16 @@ def test_mas_altura_menos_seguridad():
         assert v == sorted(v, reverse=True)
 
 
+def test_aviso_de_cohesion():
+    """Avisa si la cohesión quita más del 20 % del empuje, y da los dos valores"""
+    def r(c):
+        return comprobar(Muro(5, 0.3, 0.5, 0.6, 0.8, 1.6), [Relleno("R", 0, 19, 20, 28, c)], APOYO, Acciones(**SIN_FALLO))
+    avisos = lambda c: [a for a in r(c).avisos if "cohesión" in a]
+    E = [r(c).combinaciones[0].base["E"][0] for c in (0, 10)]
+    assert not avisos(0) and not avisos(1)
+    assert f"de {E[0]:.0f} a {E[1]:.0f} kN/m" in avisos(10)[0]
+
+
 def test_muro_que_vuelca():
     r = comprobar(Muro(6, 0.4, 0.4, 0.4, 0, 0.3), ARENA, APOYO)
     assert not r.cumple and any("vuelca" in a for a in r.avisos)

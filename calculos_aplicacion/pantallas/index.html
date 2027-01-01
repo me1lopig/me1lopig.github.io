@@ -4,7 +4,7 @@
 <meta name="description" content="Esfuerzos, deformada y movimientos del terreno en pantallas de contención, por fases de excavación, con puntales, anclajes y agua. Se calcula en el navegador.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/lab.css?v=1">
-<link rel="stylesheet" href="assets/pantallas.css?v=1">
+<link rel="stylesheet" href="assets/pantallas.css?v=2">
 </head><body>
 <header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M0 4h7v18H0zM11 14h7v8h-7z" fill="#d79a63"/><path d="M7 1h4v21H7z" fill="#fff"/><path d="M11 7h7" stroke="#7fdccb" stroke-width="2"/></svg>Cálculos de aplicación</a><a href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
 <div class="fila"><div><h1>Cálculo de pantallas</h1><p>Esfuerzos, deformada y movimientos del terreno, por fases de excavación</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
@@ -40,7 +40,10 @@
 <p><b>Fases.</b> Cada fase parte de los empujes y movimientos de la anterior. Dentro de una fase, primero se retiran apoyos y se excava, y después se colocan los apoyos nuevos. El tesado de un anclaje se calcula aparte: la carga es constante mientras se tesa y luego actúa su rigidez. Puntales y anclajes se descargan si la pantalla se separa de ellos; un forjado trabaja en los dos sentidos.</p>
 <p><b>Agua.</b> Hidrostática a cada lado, válida si el pie está en terreno impermeable. Con filtración, la carga se pierde de forma lineal bajo el pie, lo que aumenta el agua en la excavación y reduce el pasivo.</p>
 <p><b>Asientos del trasdós.</b> Perfil empírico de Hsieh y Ou (1998), con un máximo proporcional al movimiento horizontal máximo. No incluye los de ejecutar la pantalla, rebajar el agua o las vibraciones.</p>
-<p><b>Levantamiento.</b> Descarga elástica de Boussinesq en una planta rectangular. Es una estimación alta y no comprueba la rotura del fondo.</p>
+<p><b>Levantamiento.</b> Descarga elástica de Boussinesq en una planta rectangular. Es una estimación alta.</p>
+<p><b>Rotura del fondo.</b> Solo si el pie queda en terreno sin drenaje: 5,14·s<sub>u</sub> entre la diferencia de tensión total a los dos lados, al nivel del pie. No cuenta la adherencia en la pantalla, las dimensiones de la excavación ni las capas de debajo del pie. Es una primera estimación, no sustituye una comprobación de estabilidad.</p>
+<p><b>Sifonamiento.</b> Solo en las fases con filtración: peso sumergido del terreno bajo la excavación entre la presión del agua que sube. Usa el gradiente medio del recorrido; cerca del pie el real puede ser mayor.</p>
+<p><b>Avisos.</b> Saltan con un coeficiente menor de 1,5 en el fondo o en el sifonamiento, o con más de dos tercios del pasivo movilizados. En arcilla sin drenaje el pasivo parte ya de un valor alto en reposo; por eso se pide además que se haya gastado la mitad de lo que quedaba. En voladizo el pie gira y ese porcentaje no basta: se repite el cálculo con la clava dividida por 1,2 y se avisa si no hay equilibrio.</p>
 <p><b>Movimiento vertical.</b> Barra sobre muelles de fuste y punta, con el peso y el tiro de los anclajes. No incluye rozamiento negativo.</p>
 <p>El motor es el mismo que el de Python del <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/pantallas" target="_blank" rel="noopener">repositorio</a>, y las pruebas comparan los dos.</p></details>
 <details id="validacion"><summary>Contraste con casos publicados y alcance</summary>
@@ -50,7 +53,7 @@
 <p><b>Problema 23c, anclaje y pie empotrado.</b> No coincide: el libro da 41,8 kN/m y 52,5 kNm/m, y esta app 46,1 y 63,1 con 6 m de clava. El método manual fija el punto de momento nulo; aquí depende de las rigideces. Con un anclaje de 10 MN/m salen 43,6 y 56,7.</p>
 <p><b>Coincidir con otro programa no es acertar.</b> En Blas Infante se midieron 3,4, 4,3 y 12,0 mm en cabeza en esas tres fases. El cálculo, el de Rido y este, dio entre 1,4 y 2,1 veces lo medido. Falta contrastar con medidas una pantalla con varios apoyos.</p>
 <p>El motor también se comprueba con la viga sobre lecho elástico de Hetényi, con la ecuación diferencial del voladizo y con el equilibrio límite.</p>
-<p>No incluye armado, coeficientes de seguridad, estabilidad global, rotura del fondo ni sobrecargas en faja. Los pilotes separados se tratan como una pantalla continua.</p></details>
+<p>No incluye armado, coeficientes de seguridad sobre los esfuerzos, estabilidad global, subpresión sobre una capa impermeable ni sobrecargas en faja. Los pilotes separados se tratan como una pantalla continua.</p></details>
 <p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
-<script src="assets/motor.js?v=1"></script><script src="assets/app.js?v=1"></script>
+<script src="assets/motor.js?v=2"></script><script src="assets/app.js?v=2"></script>
 </body></html>

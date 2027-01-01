@@ -45,7 +45,7 @@ def limpia(x):
 
 def resultado(d):
     r = comprobar(Muro(**d["muro"]), [Relleno(**c) for c in d["rellenos"]], Cimiento(**d["cimiento"]), Acciones(**d["acciones"]), d.get("exigidos", "normales"))
-    return dict(datos=d, cumple=r.cumple, avisos=len(r.avisos), combinaciones=[dict(
+    return dict(datos=d, cumple=r.cumple, avisos=r.avisos, combinaciones=[dict(
         nombre=c.nombre, F={k: v.F for k, v in c.comprobaciones.items()}, exigido={k: v.exigido for k, v in c.comprobaciones.items()},
         hipotesis={k: v.hipotesis for k, v in c.comprobaciones.items()},
         base={k: c.base[k] for k in ("H", "V", "Mv", "Mh", "U", "E", "x", "e", "B", "sigma", "contacto", "p")},

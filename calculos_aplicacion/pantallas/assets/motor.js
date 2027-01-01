@@ -6,7 +6,7 @@
    hacia la excavación; M positivo si tracciona el intradós; V = dM/dz. */
 (() => {
 'use strict';
-const GAMMA_W = 9.81, SECO = Infinity, rad = g => g * Math.PI / 180;
+const GAMMA_W = 9.81, SECO = Infinity, MARGEN = 1.5, rad = g => g * Math.PI / 180;
 const {abs, sqrt, sin, cos, tan, max, min, PI} = Math, lim = (v, a, b) => max(a, min(b, v));
 
 /* Coeficientes de Coulomb, componente horizontal. Ángulos en grados */
@@ -141,6 +141,18 @@ function filtracion(m, f, zwt, zwe) {
   return [z => -i * GAMMA_W * max(z - zwt, 0), z => i * GAMMA_W * max(z - entrada, 0)];
 }
 
+/* Rotura del fondo por debajo del pie, sin drenaje: 5,14 su entre la diferencia de tensión total a los dos lados, al nivel
+   del pie. Sin adherencia ni dimensiones de la excavación, del lado de la seguridad. null si el pie está en terreno con drenaje */
+function roturaFondo(m, f, zwt, zwe, q) {
+  const e = m.capas[m.capaEn(m.H)]; if (e.drenado || f.excavacion <= 0) return null;
+  const neta = m.tension(m.H, 0, zwt, q) - m.tension(m.H, f.excavacion, zwe, 0); return neta > 0 ? (PI + 2) * e.c / neta : null;
+}
+/* Peso sumergido del terreno bajo la excavación entre la presión del flujo. La menor con la profundidad; null sin filtración */
+function sifonamiento(m, f, zwe, extra) {
+  let F = null; m.zg.forEach((v, g) => { const x = extra(v); if (!(x > 0) || v <= f.excavacion || !m.capas[m.capaG[g]].drenado) return; F = min(F ?? Infinity, (m.tension(v, f.excavacion, zwe, 0) - GAMMA_W * max(v - zwe, 0)) / x); }); return F;
+}
+const coma = x => (Math.floor(x * 100 + 1e-7) / 100).toFixed(2).replace('.', ',');      // sin redondear hacia arriba
+
 /* Esfuerzos y deformada por fases */
 function calcular(datos) {
   const m = modelo(datos), {H, z, L, S, zg, wg, ne} = m, n = z.length, ng = zg.length, P = m.capaG.map(i => m.capas[i]);
@@ -201,7 +213,7 @@ function calcular(datos) {
     return it;
   };
   const salida = [];
-  const anotar = (nombre, fase, it, avisos) => {
+  const anotar = (nombre, fase, it, avisos, fondo, flujo) => {
     const u = enGauss(a), pt = empuje(T, u)[0], pe = empuje(X, u)[0], carga = wg.map((w, g) => w * (pt[g] + T.agua[g] - pe[g] - X.agua[g]));
     const t = new Array(n).fill(0), cargas = {}, axiles = {}; avisos = [...avisos];
     for (const p of apoyos) {
@@ -217,10 +229,13 @@ function calcular(datos) {
         M[i + 1] = M[i] + V_inf[i] * L[i] - c1 * (z[i + 1] - zg[g]) - c2 * (z[i + 1] - zg[g + 1]);
       }
     }
-    const sum = v => v.reduce((s, x, g) => s + wg[g] * x, 0), disp = sum(X.pp);
+    const sum = v => v.reduce((s, x, g) => s + wg[g] * x, 0), disp = sum(X.pp), movil = disp > 0 ? sum(pe) / disp : 1;
+    // En arcilla el reposo ya es buena parte del pasivo: se pide además que se haya gastado la mitad de lo que queda
+    const reposo = sum(X.sv.map((s, g) => min(P[g].k0 * s, X.pp[g])));
+    if (m.fases[fase].excavacion > 0 && movil > 1 / MARGEN && sum(pe) - reposo > .5 * (disp - reposo)) avisos.push('Se moviliza el ' + (100 * movil).toFixed(0) + ' % del pasivo: queda poco margen antes de que ceda el pie. Más empotramiento, o un apoyo más bajo, lo aumentan');
     salida.push({nombre, fase, excavacion: m.fases[fase].excavacion, agua_t: m.zwt, agua_e: m.zwe, sobrecarga: m.q, u: z.map((_, i) => a[2 * i]), V, V_inf, M,
       empuje_trasdos: pt, empuje_excavacion: pe, agua_trasdos: T.agua, agua_excavacion: X.agua, activo_trasdos: T.pa, pasivo_excavacion: X.pp,
-      apoyos: cargas, axiles, pasivo_movilizado: disp > 0 ? sum(pe) / disp : 1, iteraciones: it, avisos});
+      apoyos: cargas, axiles, pasivo_movilizado: movil, fondo, sifonamiento: flujo, iteraciones: it, avisos});
   };
   let zwt = m.agua, q = 0;
   m.fases.forEach((f, j) => {
@@ -229,20 +244,29 @@ function calcular(datos) {
     Object.assign(m, {zwt, zwe, q});
     apoyos = apoyos.filter(p => !f.retirar.includes(p.a.nombre));
     nueva(T, 0, zwt, q, et);
-    const avisos = nueva(X, f.excavacion, zwe, 0, ee) ? ['Tensión efectiva nula bajo la excavación: riesgo de sifonamiento'] : [];
-    anotar(f.nombre, j, equilibrar(f.nombre), avisos);
+    const nula = nueva(X, f.excavacion, zwe, 0, ee), avisos = nula ? ['Tensión efectiva nula bajo la excavación: riesgo de sifonamiento'] : [], fondo = roturaFondo(m, f, zwt, zwe, q), flujo = sifonamiento(m, f, zwe, ee);
+    if (flujo !== null && flujo < MARGEN && !nula) avisos.push('Poco margen frente al sifonamiento: coeficiente ' + coma(flujo) + ', y suele pedirse ' + coma(MARGEN));
+    if (fondo !== null && fondo < MARGEN) avisos.push('Poco margen frente a la rotura del fondo: coeficiente ' + coma(fondo) + ', y suele pedirse ' + coma(MARGEN) + '. Es una estimación simplificada: compruébala aparte');
+    anotar(f.nombre, j, equilibrar(f.nombre), avisos, fondo, flujo);
     if (f.instalar.length) {
       const nuevos = f.instalar.map(p => { const i = m.nudo(p.z); return {a: p, i, ref: a[2 * i], fija: p.pretension > 0}; });
       apoyos = [...apoyos, ...nuevos];
       const tesar = nuevos.filter(p => p.fija);
       if (tesar.length) {
         const nombre = f.nombre + ' + tesado';
-        anotar(nombre, j, equilibrar(nombre), avisos);
+        anotar(nombre, j, equilibrar(nombre), avisos, fondo, flujo);
         for (const p of tesar) { p.fija = false; p.ref = a[2 * p.i]; }   // se bloquea y actúa su rigidez
       }
     }
   });
   return {modelo: m, z, zg, fases: salida};
+}
+
+/* true si, con la clava dividida por `factor`, alguna fase se queda sin equilibrio. Hace falta sobre todo en voladizo: el pie
+   gira, trabaja hacia los dos lados y el pasivo movilizado, que es una media, no avisa aunque esté cerca del límite */
+function clavaJusta(datos, factor = 1.2) {
+  const e = max(...datos.fases.map(f => f.excavacion));
+  try { calcular({...datos, longitud: e + (datos.longitud - e) / factor}); } catch (x) { if (/no hay equilibrio/.test(x.message)) return true; throw x; } return false;
 }
 
 /* Mínimo y máximo por nudo de M, V o u entre todas las fases */
@@ -355,6 +379,6 @@ function movimientoVertical(r, {area, E, fuste, punta, gamma = 25, cargas = {}})
   return salida;
 }
 
-const API = {GAMMA_W, SECO, EI, kaCoulomb, kpCoulomb, calcular, envolvente, cargaMaximaApoyos, interp, perfilAsiento, asientosTrasdos, influenciaEsquina, levantamientoFondo, movimientoVertical};
+const API = {GAMMA_W, SECO, EI, kaCoulomb, kpCoulomb, calcular, clavaJusta, envolvente, cargaMaximaApoyos, interp, perfilAsiento, asientosTrasdos, influenciaEsquina, levantamientoFondo, movimientoVertical};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else window.PANTALLAS = API;
 })();

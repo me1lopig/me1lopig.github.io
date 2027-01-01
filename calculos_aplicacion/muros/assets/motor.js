@@ -251,6 +251,10 @@ function avisos(m, capas, cim, a, cs) {
   if (cs.some(c => c.base.x === null || !(c.base.x > 0 && c.base.x < m.B))) out.push('En alguna combinación la resultante cae fuera de la zapata: el muro vuelca');
   if (cs.some(c => (c.base.hundimiento?.psi ?? 0) > rad(30))) out.push('Con esta pendiente delante del muro el estudio de la estabilidad global es inexcusable');
   if (a.agua_fallo === null) out.push('No se estudia el fallo del drenaje: la Guía lo pide como situación accidental, salvo que se justifique otra cosa');
+  if (capas.some(c => c.c > 0)) {
+    const t = trasdos(m, capas.map(c => ({...c, c: 0})), a.talud, cs[0].agua), [con, sin_c] = [cs[0].tramos, empujeEn(t, planosDe(m, t), cs[0].psi * a.sobrecarga, a.delta)].map(ts => suma(ts.flatMap(fuerzas).map(f => f[0])));
+    if (con < .8 * sin_c) out.push('La cohesión del trasdós baja el empuje un ' + (100 * (1 - con / sin_c)).toFixed(0) + ' %, de ' + sin_c.toFixed(0) + ' a ' + con.toFixed(0) + ' kN/m. Puede perderse con el agua o las grietas, y la Guía supone sin cohesión los rellenos artificiales: comprueba también con c = 0');
+  }
   if (cim.talud > diez || a.talud > diez) out.push('Terreno con pendiente mayor del 10 %: hay que comprobar además la estabilidad global');
   if (a.kh > 0 && capas.some(c => rad(a.talud) + atan(a.kh / (1 - a.kv)) > rad(c.phi))) out.push('Con este sismo el talud del terreno no es estable: Mononobe-Okabe se calcula con el criterio del Eurocódigo 8');
   return out;

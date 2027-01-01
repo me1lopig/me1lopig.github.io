@@ -36,7 +36,10 @@ jobs:
       - name: Pruebas del motor de cálculo de Cálculo Matricial
         run: node --test CME/_src/tests/*.test.mjs
       - name: Pruebas del motor de cálculo de pantallas
-        run: node --test calculos_aplicacion/pantallas/tests/*.test.cjs
+        run: |
+          pip install -r calculos_aplicacion/pantallas/requirements.txt
+          python3 -m pytest -q calculos_aplicacion/pantallas/tests
+          node --test calculos_aplicacion/pantallas/tests/*.test.cjs
       - name: Pruebas de la comprobación de muros
         run: |
           python3 -m pytest -q calculos_aplicacion/muros/tests
