@@ -2,13 +2,14 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taludes en roca · Germán López Pineda</title>
 <meta name="description" content="Estabilidad de taludes en roca: proyección estereográfica, familias de juntas, SMR, rotura plana, cuña, vuelco, macizo de Hoek-Brown y caída de rocas. Se calcula en el navegador.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=2">
 <link rel="stylesheet" href="assets/roca.css?v=3">
 </head><body>
-<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 22V17h4L13 3h11v19z" fill="#d79a63"/><path d="M4 17L20 3" stroke="#fff" stroke-width="2.4"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../muros/">Muros</a><a href="../taludes/">Taludes</a><a href="../../MR/">Mecánica de Rocas</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 22V17h4L13 3h11v19z" fill="#d79a63"/><path d="M4 17L20 3" stroke="#fff" stroke-width="2.4"/></svg>Cálculos de aplicación</a><a href="../zapatas/">Zapatas</a><a href="../muros/">Muros</a><a href="../pantallas/">Pantallas</a><a href="../taludes/">Taludes</a><a href="./" aria-current="page">Taludes en roca</a><a class="otro" href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../">me1lopig.github.io</a></nav>
 <div class="fila"><div><h1>Taludes en roca</h1><p>De las medidas de campo a la cuneta: juntas, macizo y caída de rocas</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
 <div class="wrap">
+<p class="academica" role="note"><strong>App académica en desarrollo.</strong> No debe usarse en cálculos profesionales.</p>
 <details id="saber" class="aviso" open><summary>Lo que conviene saber al usarla</summary><ul>
 <li><b>Las juntas se suponen continuas.</b> No se cuentan los puentes de roca intacta, y los bloques se tratan como rígidos.</li>
 <li><b>«Posible» no es «inestable».</b> La proyección estereográfica solo dice si el bloque puede salir, sin contar la cohesión ni el agua. El coeficiente está en los otros apartados.</li>
@@ -83,6 +84,6 @@
 <p>En el repositorio se comprueban además la solución breve de Hoek y Bray en más de cien cuñas al azar, el equilibrio de fuerzas, el volumen de la cuña y el efecto cuña.</p>
 <p>En el vuelco, con pocos bloques, el resultado depende de cómo se repartan. En el problema 3 de RocTopple, aquí salen 0,86 con 12 bloques y allí 0,91 con 11; los cálculos numéricos del mismo manual dan entre 0,86 y 0,88.</p>
 <p><b>No incluye</b> el vuelco de capas que se doblan, la persistencia parcial de las juntas, la rotura mixta por juntas y macizo, los anclajes en la rotura circular, el giro ni la forma de los bloques que caen, ni el bosque como freno.</p></details>
-<p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
-<script src="../taludes/assets/motor.js?v=3"></script><script src="assets/motor.js?v=2"></script><script src="assets/familias.js?v=1"></script><script src="assets/macizo.js?v=1"></script><script src="assets/caida.js?v=1"></script><script src="assets/apartados.js?v=2"></script><script src="assets/app.js?v=3"></script>
+<p class="pie">App académica en desarrollo: no debe usarse en cálculos profesionales. Los datos no salen de tu navegador. La teoría está en los <a href="../../MR/">apuntes de Mecánica de Rocas</a>.</p></div>
+<script src="../taludes/assets/motor.js?v=3"></script><script src="assets/motor.js?v=2"></script><script src="assets/familias.js?v=1"></script><script src="assets/macizo.js?v=1"></script><script src="assets/caida.js?v=1"></script><script src="assets/apartados.js?v=2"></script><script src="assets/app.js?v=4"></script>
 </body></html>

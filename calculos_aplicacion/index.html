@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cálculos de aplicación · Germán López Pineda</title>
+<meta name="description" content="Apps académicas de cálculo geotécnico en el navegador: zapatas, muros de contención, pantallas, taludes y taludes en roca. En desarrollo, no deben usarse en cálculos profesionales.">
+<link rel="canonical" href="https://me1lopig.github.io/calculos_aplicacion/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/lab.css?v=2">
+<style>
+.lab{padding-bottom:0;margin-bottom:0}.lab h1{font-size:clamp(36px,5.4vw,62px);margin:0 0 10px}
+.portada{padding:6px 0 30px}.portada p{font-size:19px;max-width:56ch}
+.academica{margin:22px 0;font-size:17px}
+main{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;border:0}
+.app{grid-column:span 2;border:1px solid var(--linea);border-radius:4px;background:#fff;color:var(--tinta);text-decoration:none;display:flex;flex-direction:column;overflow:hidden}
+.app:nth-child(-n+2){grid-column:span 3}
+.app svg{height:190px;background:var(--campo);border-bottom:1px solid var(--linea)}
+.app div{padding:16px 20px 18px;display:flex;flex-direction:column;flex:1}
+.app h2{font-size:27px;margin:0 0 4px;color:var(--accion);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.app p{margin:0 0 10px}.app small{margin-top:auto;font-size:14.5px;color:var(--gris)}
+.app:hover{border-color:var(--accion)}.app:hover h2{text-decoration-thickness:3px}
+.mas{margin:26px 0 0}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}.app,.app:nth-child(-n+2){grid-column:auto}.app:last-child{grid-column:1/-1}}
+@media(max-width:620px){main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.app svg{height:160px}.portada{padding-bottom:22px}.portada p{font-size:17px}}
+</style></head><body>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M0 4h7v18H0zM11 14h7v8h-7z" fill="#d79a63"/><path d="M7 1h4v21H7z" fill="#fff"/><path d="M11 7h7" stroke="#7fdccb" stroke-width="2"/></svg>Cálculos de aplicación</a><a href="zapatas/">Zapatas</a><a href="muros/">Muros</a><a href="pantallas/">Pantallas</a><a href="taludes/">Taludes</a><a href="taludes_roca/">Taludes en roca</a><a class="otro" href="../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../">me1lopig.github.io</a></nav>
+<div class="portada"><h1>Cálculos de aplicación</h1><p>Cinco apps para aprender cálculo geotécnico cambiando los datos y viendo qué pasa.</p></div></div></header>
+<div class="wrap">
+<p class="academica" role="note"><strong>Apps académicas en desarrollo.</strong> No deben usarse en cálculos profesionales.</p>
+<main>
+<a class="app" href="zapatas/"><svg viewBox="70 0 340 190" aria-hidden="true"><path d="M-400 62H1000V200H-400z" fill="#e6d9bf"/><path d="M-400 146H1000V200H-400z" fill="#d9c39b"/><path d="M190 112L146 190M290 112L334 190" stroke="#a44717" stroke-width="2" stroke-dasharray="7 5"/><path d="M222 34h36v50h32v28H190V84h32z" fill="#8b979c" stroke="#10262e" stroke-width="2"/><path d="M-400 62H222M258 62H1000" stroke="#10262e" stroke-width="2.5"/><path d="M240 4v22" stroke="#0b3442" stroke-width="4"/><path d="M231 22h18l-9 13z" fill="#0b3442"/></svg>
+<div><h2>Zapatas</h2><p>Presión admisible de zapatas aisladas y corridas, por hundimiento y por asiento.</p><small>CTE DB-SE-C y Guía de carreteras</small></div></a>
+<a class="app" href="muros/"><svg viewBox="70 0 340 190" aria-hidden="true"><path d="M-400 138H1000V200H-400z" fill="#d9c39b"/><path d="M226 30H1000V150H226z" fill="#e6d9bf"/><path d="M202 30h24l6 108h86v22H158v-22h40z" fill="#8b979c" stroke="#10262e" stroke-width="2"/><path d="M226 30H1000M-400 138H158" stroke="#10262e" stroke-width="2.5"/><path d="M318 30V160L386 160z" fill="#a44717" opacity=".28"/><path d="M318 30L386 160" stroke="#a44717" stroke-width="2"/><path d="M372 117h-36" stroke="#a44717" stroke-width="4"/><path d="M340 108v18l-15-9z" fill="#a44717"/></svg>
+<div><h2>Muros de contención</h2><p>Deslizamiento, vuelco, hundimiento y estabilidad global, con agua y sismo.</p><small>Guía de carreteras, Coulomb y Mononobe-Okabe</small></div></a>
+<a class="app" href="pantallas/"><svg viewBox="30 0 340 190" aria-hidden="true"><path d="M-400 30H176V200H-400z" fill="#e6d9bf"/><path d="M176 122H900V200H176z" fill="#e6d9bf"/><path d="M-400 30H176M188 122H900" stroke="#10262e" stroke-width="2.5"/><path d="M176 52L64 92" stroke="#566a74" stroke-width="3"/><path d="M92 82L46 98.500" stroke="#566a74" stroke-width="10" stroke-linecap="round"/><path d="M188 84H900" stroke="#00776d" stroke-width="7"/><path d="M176 22h12V180h-12z" fill="#8b979c" stroke="#10262e" stroke-width="2"/></svg>
+<div><h2>Pantallas</h2><p>Esfuerzos, deformada y movimientos del terreno por fases, con puntales y anclajes.</p><small>Viga sobre muelles elastoplásticos</small></div></a>
+<a class="app" href="taludes/"><svg viewBox="30 0 340 190" aria-hidden="true"><path d="M-400 142H116L246 46H900V200H-400z" fill="#e6d9bf"/><path d="M116 142Q232 168 292 46H246z" fill="#d79a63" opacity=".6"/><path d="M-400 142H116L246 46H900" fill="none" stroke="#10262e" stroke-width="2.500"/><path d="M116 142Q232 168 292 46" fill="none" stroke="#a44717" stroke-width="3.500"/><path d="M150 117V146M184 92V143M218 67V131M252 46V105" stroke="#10262e" stroke-width="1.200" opacity=".55"/></svg>
+<div><h2>Taludes</h2><p>Coeficiente de seguridad y círculo crítico en suelos con varias capas y agua.</p><small>Fellenius, Bishop, Janbu, Spencer y Morgenstern-Price</small></div></a>
+<a class="app" href="taludes_roca/"><svg viewBox="30 0 340 190" aria-hidden="true"><path d="M-400 158H130L206 26H900V200H-400z" fill="#cfc8bb"/><path d="M130 158L206 26H300z" fill="#d79a63"/><path d="M130 158L300 26M206 158L377 26M282 158L453 26" stroke="#10262e" stroke-width="1.600" opacity=".6"/><path d="M130 158L300 26" stroke="#a44717" stroke-width="3.500"/><path d="M-400 158H130L206 26H900" fill="none" stroke="#10262e" stroke-width="2.500"/></svg>
+<div><h2>Taludes en roca</h2><p>Familias de juntas, rotura plana, cuña, vuelco, macizo fracturado y caída de rocas.</p><small>Equilibrio límite, SMR y Hoek-Brown</small></div></a>
+</main>
+<p class="mas">Calculan en el navegador y los datos no salen de él. Cada una enseña cómo calcula, qué no incluye y su contraste con casos publicados. La teoría está en los apuntes de <a href="../MS/">Mecánica de Suelos</a> y <a href="../MR/">Mecánica de Rocas</a>, y los ensayos, en el <a href="../Laboratorio_Virtual/">Laboratorio Virtual</a>.</p>
+<p class="pie">Apps académicas en desarrollo: no deben usarse en cálculos profesionales. Código y pruebas en el <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion" target="_blank" rel="noopener">repositorio</a>.</p></div>
+</body></html>

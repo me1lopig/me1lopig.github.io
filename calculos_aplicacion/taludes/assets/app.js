@@ -289,7 +289,7 @@ $('csv').onclick = () => {
   if (!valido) return; const x = propio ? P.evalua(M, propio, sel) : RES[sel], n = (v, d = 3) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '', q = s => '"' + String(s).replace(/"/g, '""') + '"', c = x.rebanadas.circulo;
   const F = [[q('Estabilidad de taludes por equilibrio límite. Por metro de ancho')], [], ['Método', 'Coeficiente mínimo', 'Centro x (m)', 'Centro y (m)', 'Radio (m)', 'Coeficiente en el círculo mostrado'].map(q), ...MET.map(k => { const r = RES[k], e = P.evalua(M, c, k); return [q(NOM[k]), ...(r?.F ? [r.F, ...r.circulo] : [NaN, NaN, NaN, NaN]).map(v => n(v)), n(e.F ?? NaN)]; }), [q('Coeficiente exigido'), n(D.exigido, 2)], [],
     [q('Rebanadas: ' + NOM[sel] + ', centro y radio'), ...c.map(v => n(v)), q('F'), n(x.F, 4)], COLS(x).map(([t, u]) => q(u ? t + ' (' + u + ')' : t)), ...filas(x).map(f => f.map((v, j) => j === 1 ? q(v) : j ? n(v) : v))];
-  descargar('talud.csv', '\ufeff' + F.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+  descargar('talud.csv', '\ufeff"App académica en desarrollo. No debe usarse en cálculos profesionales"\r\n' + F.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 };
 
 let previo = null; try { previo = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { /* datos guardados ilegibles */ }

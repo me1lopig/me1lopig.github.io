@@ -1,5 +1,7 @@
 # Cálculo de pantallas
 
+> **App académica en desarrollo. No debe usarse en cálculos profesionales.**
+
 Esfuerzos, deformada de la pantalla y movimientos del terreno por fases de excavación. No dimensiona el armado.
 
 La pantalla es una viga entre dos terrenos formados por muelles elastoplásticos: el empuje cambia con el movimiento según el balasto horizontal, siempre entre el activo y el pasivo. Cada fase parte de los empujes y movimientos de la anterior.

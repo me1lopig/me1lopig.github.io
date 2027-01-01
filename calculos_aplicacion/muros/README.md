@@ -1,8 +1,10 @@
 # Comprobación de muros
 
+> **App académica en desarrollo. No debe usarse en cálculos profesionales.**
+
 Deslizamiento, vuelco, hundimiento y estabilidad global de muros de contención de hormigón, de gravedad o en ménsula, según la *Guía de cimentaciones en obras de carretera* (Ministerio de Fomento, 3.ª edición, 2009). Da también los esfuerzos característicos para armar.
 
-> **La Guía está retirada.** El propio Ministerio avisa de que ya no es de obligado cumplimiento: la Orden Circular 1/2019 obliga a proyectar con Eurocódigos los muros de la Red de Carreteras del Estado, y las verificaciones de los capítulos 4, 5 y 6, con coeficientes globales, no deben aplicarse allí. Sirve para revisar muros existentes, predimensionar o aprender. Las acciones y las verificaciones están separadas, para poder añadir el Eurocódigo 7.
+> **La Guía está retirada.** El propio Ministerio avisa de que ya no es de obligado cumplimiento: la Orden Circular 1/2019 obliga a proyectar con Eurocódigos los muros de la Red de Carreteras del Estado, y las verificaciones de los capítulos 4, 5 y 6, con coeficientes globales, no deben aplicarse allí. Aquí sirve solo para aprender. Las acciones y las verificaciones están separadas, para poder añadir el Eurocódigo 7.
 
 **Aplicación web:** <https://me1lopig.github.io/calculos_aplicacion/muros/>. Calcula en el navegador, sin instalar nada y sin enviar datos.
 

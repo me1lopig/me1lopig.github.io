@@ -2,19 +2,20 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zapatas: carga admisible · Germán López Pineda</title>
 <meta name="description" content="Carga admisible de zapatas aisladas B×L y corridas: hundimiento, asiento, deslizamiento y vuelco con el CTE DB-SE-C y la Guía de cimentaciones en obras de carretera. Se calcula en el navegador.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=2">
 <link rel="stylesheet" href="assets/zapatas.css?v=1">
 </head><body>
-<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 15h24v7H0z" fill="#d79a63"/><path d="M9 3h6v8h6v5H3v-5h6z" fill="#fff"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../muros/">Muros</a><a href="../taludes/">Taludes</a><a href="../taludes_roca/">Taludes en roca</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 15h24v7H0z" fill="#d79a63"/><path d="M9 3h6v8h6v5H3v-5h6z" fill="#fff"/></svg>Cálculos de aplicación</a><a href="./" aria-current="page">Zapatas</a><a href="../muros/">Muros</a><a href="../pantallas/">Pantallas</a><a href="../taludes/">Taludes</a><a href="../taludes_roca/">Taludes en roca</a><a class="otro" href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../">me1lopig.github.io</a></nav>
 <div class="fila"><div><h1>Zapatas: carga admisible</h1><p>Aisladas B×L y corridas de muro, con el CTE y con la Guía de carreteras</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
 <div class="wrap">
+<p class="academica" role="note"><strong>App académica en desarrollo.</strong> No debe usarse en cálculos profesionales.</p>
 <details id="saber" class="aviso" open><summary>Lo que conviene saber al usarla</summary><ul>
 <li><b>Manda el menor de dos valores.</b> El hundimiento, dividido por su coeficiente, y la presión que da el asiento admisible. En arenas y zapatas anchas suele mandar el asiento.</li>
 <li><b>Las cargas van sin mayorar</b> y en la cara superior de la zapata. El peso de la zapata y de las tierras los suma la app.</li>
 <li><b>En arcillas, da también la resistencia sin drenaje.</b> Si falta, solo se comprueba el largo plazo, y el corto suele ser peor.</li>
 <li><b>El asiento es elástico.</b> Vale para arenas y arcillas sobreconsolidadas. En arcillas blandas falta la consolidación, que no se calcula aquí. Con un módulo estimado, el asiento real puede ser la mitad o el doble.</li>
-<li><b>La Guía de carreteras está retirada</b> para proyectar en la Red del Estado, donde se aplica el Eurocódigo 7. Sirve para comparar, predimensionar o aprender.</li>
+<li><b>La Guía de carreteras está retirada</b> para proyectar en la Red del Estado, donde se aplica el Eurocódigo 7. Aquí sirve solo para comparar y aprender.</li>
 </ul></details>
 <div id="controls"><div id="apartados" class="fases" role="group" aria-label="Apartado"></div></div>
 <div id="warn" role="alert"></div>
@@ -53,6 +54,6 @@
 <p>Fuentes: <a href="https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5" target="_blank" rel="noopener">Navarro, colección de ejercicios de la UPCT</a>, <a href="https://ocw.ehu.eus/file.php/84/tema-7/ejercicios-tema-7.pdf" target="_blank" rel="noopener">Universidad del País Vasco, tema 7</a> y <a href="https://area.us.es/ingterreno/ingterreno/descargas/PDF/P2_4_08_01.pdf" target="_blank" rel="noopener">Universidad de Sevilla</a>. Todos usan las fórmulas del CTE.</p>
 <p><b>De la Guía no se ha encontrado un caso publicado.</b> Se comprueba con su tabla de factores de carga y con la app de <a href="../muros/">muros</a>, que da lo mismo en 2.000 casos al azar. Los asientos se comparan además con la integración directa de las deformaciones bajo la zapata.</p>
 <p><b>No incluye</b> consolidación ni fluencia, zapatas en roca, cálculo directo con el SPT, zapatas circulares, de medianera, combinadas o con la base inclinada, zapatas vecinas, armado, sismo ni estabilidad global.</p></details>
-<p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
-<script src="../muros/assets/motor.js?v=3"></script><script src="assets/motor.js?v=2"></script><script src="assets/app.js?v=2"></script>
+<p class="pie">App académica en desarrollo: no debe usarse en cálculos profesionales. Los datos no salen de tu navegador. La teoría está en los <a href="../../MS/">apuntes de Mecánica de Suelos</a>.</p></div>
+<script src="../muros/assets/motor.js?v=3"></script><script src="assets/motor.js?v=2"></script><script src="assets/app.js?v=3"></script>
 </body></html>

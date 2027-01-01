@@ -291,7 +291,7 @@ $('csv').onclick = () => {
     ...R.combinaciones.map(c => [q(c.nombre), ...modos.flatMap(k => { const x = c.comprobaciones[k]; if (!x) return ['', '', '']; return [n(x.F), n(x.exigido, 2), q(x.cumple ? 'sí' : 'no')]; })]), [],
     ['Combinación', 'V (kN/m)', 'H (kN/m)', 'M estabilizador (kNm/m)', 'M volcador (kNm/m)', 'e (m)', 'B* (m)', 'Tensión en puntera (kPa)', 'Tensión en talón (kPa)', 'Alzado M', 'Alzado V', 'Alzado N', 'Puntera M', 'Puntera V', 'Talón M', 'Talón V'].map(q),
     ...R.combinaciones.map(c => { const b = c.base, e = c.esfuerzos; return [q(c.nombre), ...[b.V, b.H, b.Mv, b.Mh, b.e ?? NaN, b.B, b.sigma?.[0] ?? NaN, b.sigma?.[1] ?? NaN, e.alzado.M, e.alzado.V, e.alzado.N, ...(b.sigma ? [e.puntera.M, e.puntera.V, e.talon.M, e.talon.V] : [NaN, NaN, NaN, NaN])].map(v => n(v))]; })];
-  descargar('muro.csv', '\ufeff' + filas.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+  descargar('muro.csv', '\ufeff"App académica en desarrollo. No debe usarse en cálculos profesionales"\r\n' + filas.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 };
 
 let previo = null; try { previo = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { /* datos guardados ilegibles */ }

@@ -81,6 +81,18 @@
    ]
   },
   {
+   "ruta": "calculos_aplicacion",
+   "titulo": "Cálculos de aplicación",
+   "desc": "Cinco apps académicas de cálculo geotécnico en el navegador, en desarrollo. No deben usarse en cálculos profesionales.",
+   "secciones": [
+    "Zapatas",
+    "Muros de contención",
+    "Pantallas",
+    "Taludes",
+    "Taludes en roca"
+   ]
+  },
+  {
    "ruta": "calculo-estructuras",
    "titulo": "Cálculo de Estructuras",
    "desc": "Material docente de cálculo de estructuras y geotecnia (Departamento de Mecánica, Universidad de Córdoba): docencia, apuntes, vídeos, software y normativa.",
