@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comprobación de muros de contención · Germán López Pineda</title>
-<meta name="description" content="Deslizamiento, vuelco, hundimiento y estabilidad global de muros de contención de hormigón según la Guía de cimentaciones en obras de carretera, con agua y sismo. Se calcula en el navegador.">
+<meta name="description" content="Deslizamiento, vuelco, hundimiento y estabilidad global de muros de contención de hormigón con el Eurocódigo 7 o la Guía de cimentaciones en obras de carretera, con agua y sismo. Se calcula en el navegador.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/lab.css?v=2">
-<link rel="stylesheet" href="assets/muros.css?v=2">
+<link rel="stylesheet" href="assets/muros.css?v=3">
 </head><body>
 <header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="../"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M8 7h10v11H8z" fill="#d79a63"/><path d="M4 3h4v15h9v4H0v-4h4z" fill="#fff"/></svg>Cálculos de aplicación</a><a href="../zapatas/">Zapatas</a><a href="./" aria-current="page">Muros</a><a href="../pantallas/">Pantallas</a><a href="../taludes/">Taludes</a><a href="../taludes_roca/">Taludes en roca</a><a class="otro" href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../">me1lopig.github.io</a></nav>
-<div class="fila"><div><h1>Comprobación de muros</h1><p>Deslizamiento, vuelco, hundimiento y estabilidad global, según la Guía de cimentaciones en obras de carretera</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
+<div class="fila"><div><h1>Comprobación de muros</h1><p>Deslizamiento, vuelco, hundimiento y estabilidad global, con el Eurocódigo 7 o la Guía de carreteras</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
 <div class="wrap">
 <p class="academica" role="note"><strong>App académica en desarrollo.</strong> No debe usarse en cálculos profesionales.</p>
-<p class="aviso norma"><b>La Guía está retirada.</b> En la Red de Carreteras del Estado, los muros se proyectan con Eurocódigos (Orden Circular 1/2019). Aquí sirve solo para aprender.</p>
+<p class="aviso norma"><b>La Guía está retirada.</b> En la Red de Carreteras del Estado, los muros se proyectan con Eurocódigos (Orden Circular 1/2019). Aquí sirve solo para aprender y comparar. En «Norma» puedes cambiar al Eurocódigo 7.</p>
 <div id="controls"><div id="combis" class="fases" role="group" aria-label="Combinación que se muestra"></div></div>
 <div id="warn" role="alert"></div>
 <main><div id="form"></div>
@@ -18,7 +18,7 @@
 <h2 id="veredicto"></h2><p id="mandan" class="sub"></p>
 <div id="fs"></div>
 <div class="dibujos">
-<div><h3>Sección <small>empujes y tensiones en kPa</small></h3><svg id="seccion" class="lamina" viewBox="0 0 560 470" role="img" aria-label="Sección del muro con el terreno, los empujes, la resultante y las tensiones en la base"></svg>
+<div><h3>Sección <small>empujes y tensiones en kPa, sin mayorar</small></h3><svg id="seccion" class="lamina" viewBox="0 0 560 470" role="img" aria-label="Sección del muro con el terreno, los empujes, la resultante y las tensiones en la base"></svg>
 <p class="leyenda"><span><i style="background:#d38b56"></i>Empuje del terreno</span><span><i style="background:#5fa9c8"></i>Agua</span><span><i class="l" style="border-color:var(--accion)"></i>Resultante y tensiones</span></p></div>
 <div class="leyes"><div><h3>Flector del alzado <small>kNm/m</small></h3><svg id="dM" class="lamina" viewBox="0 0 300 235" role="img" aria-label="Momento flector del alzado"></svg></div>
 <div><h3>Cortante del alzado <small>kN/m</small></h3><svg id="dV" class="lamina" viewBox="0 0 300 235" role="img" aria-label="Cortante del alzado"></svg></div></div></div>
@@ -27,26 +27,32 @@
 <section><h2>Todas las combinaciones</h2><div id="tabla" class="scroll" tabindex="0" role="region" aria-label="Coeficientes de todas las combinaciones"></div>
 <p class="sub">Coeficiente obtenido y, debajo, el exigido. Si la sobrecarga puede estar o no sobre el talón, se da el peor de los dos casos.</p>
 <button id="csv">Resultados CSV</button><button class="imprimir" onclick="print()">Imprimir</button></section>
+<section><h2>Las dos normas, con los mismos datos</h2><div id="normas" class="scroll" tabindex="0" role="region" aria-label="Comparación de las dos normas"></div><p class="sub">Margen: el coeficiente que sale entre el que se pide, en la combinación más ajustada. Con 1 se cumple justo. La estabilidad global no se compara aquí.</p></section>
 <section><h2>Esfuerzos para armar</h2><div id="esfuerzos" class="scroll" tabindex="0" role="region" aria-label="Esfuerzos en el alzado, la puntera y el talón"></div>
 <p class="sub">Valores característicos por metro de muro, sin mayorar, en el arranque de cada pieza. El flector es positivo si tracciona el trasdós del alzado, la cara inferior de la puntera y la superior del talón.</p></section>
 <section><h2>Cuentas de la combinación</h2><div id="cuentas"></div></section>
 </div></main>
 <details><summary>Cómo calcula</summary>
 <p><b>Empujes.</b> Coulomb por capas; con sismo, Mononobe-Okabe, con el incremento aplicado a 0,6 veces la altura. Si hay talón, el plano de empuje es el vertical que pasa por su extremo y el empuje lleva la inclinación del terreno. Sin talón, el plano es el trasdós y el rozamiento es 2/3 de φ. Puedes fijar otro δ.</p>
-<p><b>Combinaciones.</b> Casi permanente, característica y accidentales, con coeficientes de carga 1,0. La sobrecarga sobre el talón no se cuenta cuando favorece. El corto plazo se compara con el coeficiente de la combinación característica.</p>
+<p><b>Eurocódigo 7.</b> Enfoque de proyecto 2, el del anejo nacional español. Se mayoran las acciones desde el principio: 1,35 lo permanente, incluidos el empuje del terreno y el del agua, y 1,5 lo que añade la sobrecarga. Cada fuerza se cuenta como más perjudica: con la vertical favorable, los pesos y la componente vertical del empuje van sin mayorar, la sobrecarga no sujeta y la subpresión va por 1,35. La resistencia al hundimiento, con las fórmulas del anejo D, se divide por 1,85, o por 2,15 en edificación; la de deslizamiento, por 1,1, sin cohesión y, sin drenaje, con un máximo de 0,4 veces la vertical; el pasivo, por 2. El resultado ha de ser 1 o más.</p>
+<p><b>Vuelco con el Eurocódigo 7.</b> No se comprueba aparte: la excentricidad ya baja la resistencia al hundimiento, y se avisa si pasa de un tercio del ancho.</p>
+<p><b>Estabilidad global con el Eurocódigo 7.</b> Enfoque 3: la sobrecarga por 1,3 y el terreno minorado por 1,5, o por 1,8 en edificación; en las accidentales, 1,15 y 1,3. Minorar así es lo mismo que pedir ese coeficiente, y así se presenta.</p>
+<p><b>Combinaciones de la Guía.</b> Casi permanente, característica y accidentales, con coeficientes de carga 1,0. La sobrecarga sobre el talón no se cuenta cuando favorece. El corto plazo se compara con el coeficiente de la combinación característica.</p>
 <p><b>Agua.</b> Hidrostática en el trasdós. Bajo la zapata, la subpresión baja de forma lineal desde el talón hasta cero en la puntera.</p>
 <p><b>Deslizamiento (4.6).</b> Rozamiento del contacto con tg φ<sub>c</sub> = 0,8 tg φ, más la cohesión en el ancho equivalente. El pasivo solo se cuenta si lo activas, y hasta el 10 % de la fuerza horizontal.</p>
 <p><b>Vuelco (4.7).</b> Rígido, sobre la arista de la puntera, y plástico, con el eje de giro retranqueado según la presión de hundimiento.</p>
 <p><b>Hundimiento (4.5.5).</b> Brinch-Hansen con ancho equivalente, inclinación de la carga, forma y talud delante. No se cuenta la resistencia al corte de las tierras que hay sobre el plano de apoyo.</p>
 <p><b>Estabilidad global (4.4).</b> Bishop simplificado, con el <a href="../taludes/">motor de taludes</a>. Se busca el círculo de menor coeficiente entre los que pasan por debajo de toda la zapata, así que el hormigón solo cuenta por su peso. El agua del trasdós baja en línea recta bajo la zapata hasta el lado de la puntera, y con sismo se aplica a toda la masa. Se da también Morgenstern-Price en ese mismo círculo. No se buscan superficies no circulares, que pueden dar menos si hay una capa delgada y débil. Tampoco la rotura de los taludes por sí solos: para eso está la <a href="../taludes/">app de taludes</a>.</p>
-<p>El motor es el mismo que el de Python del <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/muros" target="_blank" rel="noopener">repositorio</a>, salvo la estabilidad global, que solo está en esta app. Las pruebas comparan los dos. Fórmulas y coeficientes: <a href="https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf" target="_blank" rel="noopener">Guía de cimentaciones en obras de carretera</a>, 3.ª edición, 2009.</p></details>
+<p>El motor es el mismo que el de Python del <a href="https://github.com/me1lopig/me1lopig.github.io/tree/main/calculos_aplicacion/muros" target="_blank" rel="noopener">repositorio</a>, salvo la estabilidad global, que solo está en esta app. Las pruebas comparan los dos. Fórmulas y coeficientes: <a href="https://cdn.mitma.gob.es/portal-web-drupal/carreteras/normativa/AN_UNE-EN%201997-1.pdf" target="_blank" rel="noopener">anejo nacional del Eurocódigo 7</a> y <a href="https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf" target="_blank" rel="noopener">Guía de cimentaciones en obras de carretera</a>, 3.ª edición, 2009.</p></details>
 <details id="validacion"><summary>Contraste con casos publicados y alcance</summary>
 <p>Ejercicios resueltos a mano en la colección de la UPCT. La columna «Esta app» se calcula ahora, en tu navegador.</p>
 <div id="contraste" class="scroll" tabindex="0" role="region" aria-label="Contraste con casos publicados"></div>
+<p><b>Eurocódigo 7.</b> El ejemplo europeo usa el enfoque 2*: calcula la excentricidad sin mayorar y da un margen de 1,07 al hundimiento con un coeficiente de 1,4. Aquí se mayora desde el principio, como en la guía del Ministerio, y se divide por 1,85; por eso ese muro no cumple. Se comparan los pasos comunes.</p>
 <p><b>Dónde no coincide.</b> En el problema 21, el libro da 301,8 kNm/m en el talón y aquí salen 125,7: resta la tensión del terreno donde aumenta y toma mal un brazo. En los problemas 16 y 18 hay cuentas del libro que no cuadran con sus propios datos; están explicadas en las pruebas del repositorio.</p>
 <p>Coulomb y Mononobe-Okabe se comprueban además con una cuña de tanteo, y los esfuerzos de la zapata con el equilibrio del nudo. El hundimiento se comprueba con las fórmulas y la tabla de la Guía, pero falta contrastarlo con un caso publicado.</p>
 <p>La estabilidad global se compara con un cálculo escrito aparte y con la solución exacta de un corte en arcilla; las diferencias son del 0,4 % como mucho. No he encontrado un muro publicado con todos los datos para contrastarla.</p>
+<p><b>Con el Eurocódigo 7 no se aplica</b> el Eurocódigo 8 al sismo: esa combinación es solo orientativa. Tampoco el enfoque 2* ni la excavación imprevista delante del muro.</p>
 <p><b>No incluye</b> asientos, armado, empuje de compactación, cargas en faja, empuje hidrodinámico, zapatas inclinadas ni muros de suelo reforzado.</p></details>
 <p class="pie">App académica en desarrollo: no debe usarse en cálculos profesionales. Los datos no salen de tu navegador. La teoría está en los <a href="../../MS/">apuntes de Mecánica de Suelos</a>.</p></div>
-<script src="../taludes/assets/motor.js?v=3"></script><script src="assets/motor.js?v=3"></script><script src="assets/global.js?v=2"></script><script src="assets/app.js?v=3"></script>
+<script src="../taludes/assets/motor.js?v=3"></script><script src="assets/motor.js?v=4"></script><script src="assets/global.js?v=3"></script><script src="assets/app.js?v=4"></script>
 </body></html>

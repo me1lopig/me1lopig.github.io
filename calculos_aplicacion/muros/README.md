@@ -2,9 +2,9 @@
 
 > **App académica en desarrollo. No debe usarse en cálculos profesionales.**
 
-Deslizamiento, vuelco, hundimiento y estabilidad global de muros de contención de hormigón, de gravedad o en ménsula, según la *Guía de cimentaciones en obras de carretera* (Ministerio de Fomento, 3.ª edición, 2009). Da también los esfuerzos característicos para armar.
+Deslizamiento, vuelco, hundimiento y estabilidad global de muros de contención de hormigón, de gravedad o en ménsula, con el **Eurocódigo 7** y su anejo nacional o con la *Guía de cimentaciones en obras de carretera* (Ministerio de Fomento, 3.ª edición, 2009). Da también los esfuerzos característicos para armar.
 
-> **La Guía está retirada.** El propio Ministerio avisa de que ya no es de obligado cumplimiento: la Orden Circular 1/2019 obliga a proyectar con Eurocódigos los muros de la Red de Carreteras del Estado, y las verificaciones de los capítulos 4, 5 y 6, con coeficientes globales, no deben aplicarse allí. Aquí sirve solo para aprender. Las acciones y las verificaciones están separadas, para poder añadir el Eurocódigo 7.
+> **La Guía está retirada.** El propio Ministerio avisa de que ya no es de obligado cumplimiento: la Orden Circular 1/2019 obliga a proyectar con Eurocódigos los muros de la Red de Carreteras del Estado, y las verificaciones de los capítulos 4, 5 y 6, con coeficientes globales, no deben aplicarse allí. Aquí sirve solo para aprender. La app permite comparar las dos normas.
 
 **Aplicación web:** <https://me1lopig.github.io/calculos_aplicacion/muros/>. Calcula en el navegador, sin instalar nada y sin enviar datos.
 
@@ -30,6 +30,8 @@ print(r.cumple, r.critica("deslizamiento").nombre)
 print(r.combinaciones[0].esfuerzos["alzado"]["M"])      # kNm/m
 ```
 
+Con el Eurocódigo 7: `comprobar(muro, relleno, cimiento, Acciones(...), norma="ec7", obra="otras")`; `obra` es `"otras"` (carreteras) o `"edificacion"`.
+
 kN, m, kPa y grados, por metro de muro. Profundidades desde la coronación. `x` crece desde la arista de la puntera hacia el trasdós.
 
 ## Qué se comprueba
@@ -43,6 +45,36 @@ kN, m, kPa y grados, por metro de muro. Profundidades desde la coronación. `x` 
 | Accidental: sismo | G + ψ₂ Q + sismo | 1,10 | 1,50 | 1,10 | 2,20 | 1,10 |
 
 Son los coeficientes de la tabla 6.9. Con `exigidos="reducidos"` se usan los de la 6.10, solo para obras provisionales o auxiliares, sin riesgo para las personas y con poca importancia económica.
+
+## Eurocódigo 7
+
+Enfoque de proyecto 2, el del anejo nacional [2]: se mayoran las acciones desde el principio y la resistencia se divide por un coeficiente. Resistencia entre acción, las dos de cálculo, ha de ser 1 o más.
+
+| Acción | Vertical desfavorable | Vertical favorable | Accidental |
+|---|---|---|---|
+| Pesos del muro y de las tierras | 1,35 | 1 | 1 |
+| Empuje del terreno y del agua, horizontal | 1,35 | 1,35 | 1 |
+| Empuje del terreno y del agua, vertical | 1,35 | 1 | 1 |
+| Lo que añade la sobrecarga al empuje, horizontal y vertical | 1,5 | 1,5 y 0 | 1 |
+| Sobrecarga sobre el talón | 1,5, si está | 0 | 1, si está |
+| Subpresión | 1 | 1,35 | 1 |
+
+| Resistencia | Carreteras y otras obras | Edificación |
+|---|---|---|
+| Hundimiento, anejo D | 1,85 | 2,15 |
+| Deslizamiento | 1,10 | 1,10 |
+| Pasivo, si se cuenta | 2 | 2 |
+| Estabilidad global, enfoque 3: persistente · accidental | 1,5 · 1,15 | 1,8 · 1,3 |
+
+- **Cada fuerza, como más perjudica.** Es más prudente que tratar el empuje como una sola acción: el agua y la componente vertical llevan coeficientes distintos según la combinación.
+- **Enfoque 2, no 2\*.** La excentricidad y la inclinación salen de las acciones mayoradas, como en la guía del Ministerio. Con el 2\*, que mayora al final, el hundimiento sale bastante más holgado.
+- **Deslizamiento.** 0,8·tg φ sin cohesión, aunque se dé `c_contacto`. Sin drenaje, `su` por el ancho equivalente y como mucho 0,4 veces la vertical.
+- **Sin drenaje,** el hundimiento va en tensiones totales: no se descuenta la subpresión.
+- **Peso con agua y talud delante:** los de la guía del Ministerio con Eurocódigo 7, porque el anejo D no los da.
+- **Vuelco.** No se comprueba aparte; se avisa si la excentricidad pasa de un tercio del ancho.
+- **Estabilidad global.** Sobrecarga por 1,3 y terreno minorado, que es lo mismo que exigir ese coeficiente.
+- **Sismo.** Solo orientativo: no se aplica el Eurocódigo 8-5.
+- **Esfuerzos.** Siguen sin mayorar.
 
 ## Estabilidad global
 
@@ -100,6 +132,15 @@ La estabilidad global se compara, en cinco muros y todas sus combinaciones, con 
 | | Flector del alzado y del talón | 166,4 y **301,8** kNm/m | 166,4 y **125,7** |
 | 18, dos capas con cohesión | Empuje | **121,8** kN/m | **134,1** |
 
+| Eurocódigo 7: muro en T de 6 m, talud de 20° [3] | Publicado | Este motor |
+|---|---|---|
+| Empuje horizontal y excentricidad, sin mayorar | 202 kN/m y 0,42 m | 202,8 y 0,42 |
+| Horizontal de cálculo y resistencia al deslizamiento | 274,6 y 278,4 kN/m | 275,9 y 276,0 |
+| Vertical de cálculo, desfavorable | 716,9 kN/m | 717,4 |
+| Presión de hundimiento, con las mismas cargas | 351,1 kPa | 350,7 |
+
+El ejemplo usa el enfoque 2\* y 1,4 al hundimiento, y da un margen de 1,07. Aquí, con el enfoque 2 y 1,85, ese muro no cumple. Solo se contrastan los pasos comunes: **falta un muro publicado con el enfoque 2 y los coeficientes españoles**.
+
 Diferencias, por cuentas del libro:
 
 - **21:** en el talón resta la tensión del terreno donde aumenta y toma mal un brazo.
@@ -107,6 +148,6 @@ Diferencias, por cuentas del libro:
 - **16:** el empuje coincide, pero cuenta tierras en el canto de la zapata, y el vuelco publicado, 2,54, no es el cociente de sus momentos, 2,74.
 - **20:** la fórmula escrita lleva cos² η; el resultado publicado sale con cos η, que es lo correcto.
 
-El motor de JavaScript se compara con el de Python en seis casos. **Si cambias un cálculo, cámbialo en los dos**, salvo la estabilidad global, y regenera la referencia. Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
+El motor de JavaScript se compara con el de Python en doce casos. **Si cambias un cálculo, cámbialo en los dos**, salvo la estabilidad global, y regenera la referencia. Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
 
-[1] Navarro Carrasco, S. (2022). [Colección de ejercicios de Geotecnia y cimentaciones](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5). UPCT. Guía: [PDF del Ministerio](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf).
+[1] Navarro Carrasco, S. (2022). [Colección de ejercicios de Geotecnia y cimentaciones](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5). UPCT. [2] [Anejo nacional AN/UNE-EN 1997-1](https://cdn.mitma.gob.es/portal-web-drupal/carreteras/normativa/AN_UNE-EN%201997-1.pdf). [3] Bond y otros (2013), [Eurocode 7: worked examples, EUR 26227](https://core.ac.uk/download/38632188.pdf), anejo A.4. Guía: [PDF del Ministerio](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf).

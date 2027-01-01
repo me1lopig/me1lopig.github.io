@@ -26,6 +26,16 @@ EXIGIDOS = {
     "reducidos": {"hundimiento": (2.6, 2.4, 2.1), "deslizamiento": (1.3, 1.2, 1.05),
                   "vuelco_plastico": (1.3, 1.2, 1.05), "vuelco_rigido": (1.8, 1.6, 1.4)},
 }
+# Eurocódigo 7 con el anejo nacional español: enfoque 2, resistencias entre gamma_R (tablas A.5 y A.13)
+EC7 = {
+    "obras": {"otras": {"hundimiento": 1.85, "deslizamiento": 1.1}, "edificacion": {"hundimiento": 2.15, "deslizamiento": 1.1}},
+    "pasivo": 2.0,
+    # P: pesos. E y EQ: empuje del terreno y del agua, y lo que añade la sobrecarga, horizontal y vertical.
+    # Q: sobrecarga sobre el talón. U: subpresión
+    "desfavorable": dict(P=1.35, Eh=1.35, Ev=1.35, EQh=1.5, EQv=1.5, Q=1.5, U=1.0),
+    "favorable": dict(P=1.0, Eh=1.35, Ev=1.0, EQh=1.5, EQv=0.0, Q=0.0, U=1.35),
+    "accidental": dict(P=1.0, Eh=1.0, Ev=1.0, EQh=1.0, EQv=1.0, Q=1.0, U=1.0),
+}
 NOMBRES = {"deslizamiento": "Deslizamiento", "vuelco_rigido": "Vuelco rígido",
            "vuelco_plastico": "Vuelco plástico", "hundimiento": "Hundimiento"}
 
@@ -363,6 +373,33 @@ def presion_hundimiento(cim: Cimiento, B, tan_d, H=0.0, largo=None, corto=False,
                 q=q, psi=psi, gamma=g)
 
 
+def presion_ec7(cim: Cimiento, B, H, V, largo=None, corto=False, hw=None) -> dict:
+    """Anejo D del Eurocódigo 7, con la fuerza según B. El peso con agua y el talud, como la guía
+    del Ministerio con Eurocódigo 7"""
+    phi, c = (0.0, cim.su) if corto else (cim.phi, cim.c)
+    nq, nc, ng = factores_n(phi)
+    s, t = B / largo if largo else 0.0, tan(radians(phi))
+    iq = ig = sq = 1.0
+    if phi > 0:
+        m, x = (2 + s) / (1 + s), max(0.0, 1 - H / (V + B * c / t))
+        iq, ig = x**m, x**(m + 1)
+        ic = max(0.0, iq - (1 - iq) / (nc * t))
+        sq = 1 + s * sin(radians(phi))
+        sc = (sq * nq - 1) / (nq - 1)
+    else:
+        r = H / (B * c)
+        ic, sc = 0.0 if r > 1 else (1 + sqrt(1 - r)) / 2, 1 + 0.2 * s
+    sg = 1 - 0.3 * s
+    q, psi = sobrecarga_talud(cim, B, sqrt(iq * nq), phi)
+    tq = max(0.0, 1 - 0.5 * tan(psi))**5
+    tc = max(0.0, (tq * nq - 1) / (nq - 1)) if phi > 0 else 1 - 0.4 * psi
+    gs = cim.gamma_sat - GAMMA_W
+    g = cim.gamma if hw is None else min(cim.gamma, gs + (cim.gamma - gs) * hw / (1.5 * B))
+    partes = (q * nq * iq * sq * tq, c * nc * ic * sc * tc, 0.5 * g * B * ng * ig * sg * tq)
+    return dict(p=sum(partes), partes=partes, N=(nq, nc, ng), i=(iq, ic, ig), s=(sq, sc, sg), t=(tq, tc, tq),
+                q=q, psi=psi, gamma=g)
+
+
 # ---------------------------------------------------------------- comprobaciones
 @dataclass
 class Comprobacion:
@@ -467,8 +504,11 @@ def _incremento(estatico, sismico, y0, altura, x):
 
 
 def comprobar(muro: Muro, rellenos: Sequence[Relleno], cimiento: Cimiento, acciones: Acciones = Acciones(),
-              exigidos: str = "normales") -> Resultados:
-    """Comprueba el muro en todas las combinaciones que piden los datos"""
+              exigidos: str = "normales", norma: str = "guia", obra: str = "otras") -> Resultados:
+    """Comprueba el muro en todas las combinaciones que piden los datos. norma: 'guia' o 'ec7';
+    obra, solo en el Eurocódigo 7: 'otras' (carreteras) o 'edificacion'"""
+    if norma not in ("guia", "ec7") or obra not in EC7["obras"]:
+        raise ValueError("La norma es 'guia' o 'ec7', y la obra, 'otras' o 'edificacion'")
     if exigidos not in EXIGIDOS:
         raise ValueError("Los coeficientes exigidos son 'normales' o 'reducidos'")
     capas = sorted(rellenos, key=lambda c: c.techo)
@@ -487,8 +527,84 @@ def comprobar(muro: Muro, rellenos: Sequence[Relleno], cimiento: Cimiento, accio
         lista.append(("Accidental: fallo del drenaje", 2, a.psi1, a.agua_fallo, 0.0, False))
     if a.kh > 0:
         lista.append(("Accidental: sismo", 2, a.psi2, a.agua, a.kh, False))
-    combis = [_combinacion(muro, capas, cimiento, a, EXIGIDOS[exigidos], *x) for x in lista]
-    return Resultados(muro, capas, cimiento, a, combis, _avisos(muro, capas, cimiento, a, combis))
+    if norma == "ec7":      # casi permanente y característica se juntan en la persistente, con la sobrecarga entera
+        combis = [_combinacion_ec7(muro, capas, cimiento, a, EC7["obras"][obra], "Persistente" if g < 2 and not corto else n,
+                                   0 if g < 2 else 2, 1.0 if g < 2 else psi, agua, kh, corto)
+                  for n, g, psi, agua, kh, corto in lista if n != "Casi permanente"]
+    else:
+        combis = [_combinacion(muro, capas, cimiento, a, EXIGIDOS[exigidos], *x) for x in lista]
+    return Resultados(muro, capas, cimiento, a, combis, _avisos(muro, capas, cimiento, a, combis, norma == "ec7"))
+
+
+def _combinacion_ec7(m, capas, cim, a, obra, nombre, grupo, psi, agua, kh, corto):
+    """Enfoque 2: acciones mayoradas desde el principio, cada una según empuje o sujete. Los esfuerzos
+    y los tramos siguen siendo los característicos. F: resistencia entre acción, las dos de cálculo"""
+    c = _combinacion(m, capas, cim, a, EXIGIDOS["normales"], nombre, grupo, psi, agua, kh, corto)
+    t, q = _Trasdos(m, capas, a.talud, agua), psi * a.sobrecarga
+    planos = _planos(m, t)
+    zona_q = m.B - m.x_coronacion if m.talon > 0 else 0.0
+    con_empuje = [f for s in c.tramos for f in s.fuerzas()]
+    sin_empuje = [f for s in _empuje(t, planos, 0.0, a.delta) for f in s.fuerzas()] if q > 0 else con_empuje
+    casos = [("", EC7["accidental"])] if grupo == 2 else [
+        ("vertical desfavorable", EC7["desfavorable"]), ("vertical favorable", EC7["favorable"])]
+    hipotesis = []
+    for nom, f in casos:
+        for signo in ([1, -1] if kh and a.kv else [0]):
+            kv = signo * a.kv
+            for con_q in ([False, True] if q > 0 and zona_q > 0 and f["Q"] > 0 else [False]):
+                fs = [(kh * W, f["P"] * (1 - kv) * W, x, y) for W, x, y in _pesos_muro(m) + t.tierras(0.0)]
+                if con_q:
+                    fs.append((0.0, f["Q"] * q * zona_q / cos(radians(a.talud)), m.x_coronacion + zona_q / 2, 0.0))
+                ev = [(f["Eh"] * H, f["Ev"] * V, x, y) for H, V, x, y in sin_empuje]
+                if q > 0:
+                    ev += [(k * f["EQh"] * H, k * f["EQv"] * V, x, y) for k, v in ((1, con_empuje), (-1, sin_empuje)) for H, V, x, y in v]
+                if kh:
+                    ev.append(_incremento(c.tramos, _empuje(t, planos, q, a.delta, kh, kv), 0.0, planos[0][0],
+                                          m.B if m.talon > 0 else m.x_coronacion + m.trasera / 2))
+                h = _hipotesis_ec7(m, t, cim, a, fs + ev, _suma(ev), f, con_q, corto, obra)
+                txt = [nom] if nom else []
+                if q > 0 and zona_q > 0:
+                    txt.append("sobrecarga también sobre el talón" if con_q else "sobrecarga solo detrás del muro")
+                if kv:
+                    txt.append("sismo vertical hacia " + ("arriba" if kv > 0 else "abajo"))
+                h["texto"] = ", ".join(txt)
+                hipotesis.append(h)
+    peor = {k: min(hipotesis, key=lambda h: h["F"][k]) for k in ("deslizamiento", "hundimiento")}
+    comp = {k: Comprobacion(k, h["F"][k], 1.0, h["texto"]) for k, h in peor.items()}
+    return Combinacion(nombre, grupo, comp, peor["hundimiento"], c.esfuerzos, c.tramos, hipotesis)
+
+
+def _hipotesis_ec7(m, t, cim, a, fuerzas, E, f, con_q, corto, obra):
+    U = f["U"] * t.u(0.0) * m.B / 2
+    H, Vt, Mh, Mt = _suma(fuerzas)
+
+    def apoyo(V, Mv):
+        x = (Mv - Mh) / V if V > 0 else None
+        return x, 0.0 if x is None else max(0.0, 2 * min(x, m.B - x))
+    V, Mv = Vt - U, Mt - U * 2 * m.B / 3
+    Be = apoyo(V, Mv)[1]
+    Vh, Mvh = (Vt, Mt) if corto else (V, Mv)    # sin drenaje, en tensiones totales: sin descontar la subpresión
+    x, B = apoyo(Vh, Mvh)
+    F = dict(deslizamiento=0.0, hundimiento=0.0)
+    out = dict(H=H, V=Vh, Vd=V, Mv=Mvh, Mh=Mh, U=U, E=E[:2], con_q=con_q, F=F, x=x, e=None if x is None else m.B / 2 - x, B=B,
+               tan_d=H / Vh if Vh > 0 else inf, sigma=None, contacto=0.0, hundimiento=None, p=inf, d=None, R=0.0, Rv=0.0, Rh=0.0)
+    if V > 0:
+        if a.pasivo:
+            g = cim.gamma if cim.agua is None or cim.agua >= m.tacon else cim.gamma_sat - GAMMA_W
+            kp = tan(radians(45 + (0 if corto else cim.phi) / 2))**2
+            out["R"] = min(kp * g * (cim.D + m.tacon)**2 / 2 / EC7["pasivo"], a.limite_pasivo * H)
+        tc = cim.tan_contacto
+        if tc is None:
+            tc = min(0.8 * tan(radians(cim.phi)), tan(radians(2 * cim.phi / 3)) if cim.prefabricado else inf)
+        gr = obra["deslizamiento"]
+        out["Rh"] = (min(Be * cim.su / gr, 0.4 * V) if corto else V * tc / gr) + out["R"]
+        F["deslizamiento"] = out["Rh"] / H if H > 0 else inf
+    if B > 1e-6:
+        out["hundimiento"] = presion_ec7(cim, B, H, Vh, m.largo, corto, 0.0 if t.u(0.0) > 0 else cim.agua)
+        out["p"] = Vh / B
+        out["Rv"] = out["hundimiento"]["p"] * B / obra["hundimiento"]
+        F["hundimiento"] = out["Rv"] / Vh
+    return out
 
 
 def _combinacion(m, capas, cim, a, tabla, nombre, grupo, psi, agua, kh, corto):
@@ -659,21 +775,29 @@ def _encima(tramos, y):
     return out
 
 
-def _avisos(m, capas, cim, a, combis):
+def _avisos(m, capas, cim, a, combis, ec7=False):
     out = []
     b = combis[0].base
-    if b["e"] is not None and abs(b["e"]) > m.B / 6 + 1e-9:
+    if ec7:
+        if any(h["e"] is None or abs(h["e"]) > m.B / 3 for c in combis for h in c.hipotesis):
+            out.append("Con las acciones mayoradas la excentricidad pasa de un tercio del ancho: el Eurocódigo 7 pide precauciones "
+                       "especiales, como contar con 10 cm de tolerancia en las dimensiones")
+    elif b["e"] is not None and abs(b["e"]) > m.B / 6 + 1e-9:
         out.append("En la combinación casi permanente la resultante sale del núcleo central: la Guía recomienda que quede dentro")
     if any(c.base["x"] is None or not 0 < c.base["x"] < m.B for c in combis):
         out.append("En alguna combinación la resultante cae fuera de la zapata: el muro vuelca")
     if any((c.base["hundimiento"] or {}).get("psi", 0) > radians(30) for c in combis):
         out.append("Con esta pendiente delante del muro el estudio de la estabilidad global es inexcusable")
     if a.agua_fallo is None:
-        out.append("No se estudia el fallo del drenaje: la Guía lo pide como situación accidental, salvo que se justifique otra cosa")
+        out.append("No se estudia el fallo del drenaje. Conviene hacerlo, salvo que se justifique que no puede fallar" if ec7 else
+                   "No se estudia el fallo del drenaje: la Guía lo pide como situación accidental, salvo que se justifique otra cosa")
+    if ec7 and a.kh > 0:
+        out.append("Con Eurocódigos, el sismo se comprueba con el Eurocódigo 8-5, que aquí no se aplica. Esta combinación, con acciones "
+                   "sin mayorar y las resistencias del Eurocódigo 7, es solo orientativa")
     if any(c.c > 0 for c in capas):
         t = _Trasdos(m, [replace(c, c=0.0) for c in capas], a.talud, a.agua)
         con, sin_c = (sum(f[0] for s in ts for f in s.fuerzas()) for ts in (
-            combis[0].tramos, _empuje(t, _planos(m, t), a.psi2 * a.sobrecarga, a.delta)))
+            combis[0].tramos, _empuje(t, _planos(m, t), (1.0 if ec7 else a.psi2) * a.sobrecarga, a.delta)))
         if con < 0.8 * sin_c:
             out.append(f"La cohesión del trasdós baja el empuje un {100 * (1 - con / sin_c):.0f} %, de {sin_c:.0f} a {con:.0f} kN/m. "
                        "Puede perderse con el agua o las grietas, y la Guía supone sin cohesión los rellenos artificiales: comprueba también con c = 0")
@@ -686,7 +810,7 @@ def _avisos(m, capas, cim, a, combis):
 
 def informe(r: Resultados) -> str:
     """Tabla de texto con los coeficientes de cada combinación"""
-    lin = [f"{'Combinación':32}" + "".join(f"{n:>20}" for n in NOMBRES.values())]
+    lin = [f"{'Combinación':32}" + "".join(f"{n:>20}" for n in (NOMBRES[k] for k in r.combinaciones[0].comprobaciones))]
     for c in r.combinaciones:
         lin.append(f"{c.nombre:32}" + "".join(f"{x.F:9.2f} ≥ {x.exigido:.2f} {'sí' if x.cumple else 'NO'}".rjust(20)
                                               for x in c.comprobaciones.values()))

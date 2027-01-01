@@ -32,6 +32,8 @@ CASOS = {
     "vuelca": dict(muro=dict(altura=6, coronacion=.4, base=.4, canto=.4, talon=.3), rellenos=[ARENA], cimiento=APOYO, acciones=dict(kh=.3, talud=20)),
     "excentricidad hacia el talón": dict(muro=dict(altura=1.5, coronacion=.3, base=.3, canto=.4, puntera=.1, talon=3), rellenos=[dict(ARENA, phi=42)], cimiento=dict(APOYO, talud=35, D=.4, su=40), acciones=dict(sobrecarga=5, agua_fallo=None)),
 }
+for k, obra in (("ménsula sencilla", "edificacion"), ("todo a la vez", "otras"), ("gravedad con trasdós inclinado", "otras"), ("sin zapata", "otras"), ("vuelca", "otras"), ("excentricidad hacia el talón", "edificacion")):
+    CASOS["Eurocódigo 7, " + k] = dict(CASOS[k], norma="ec7", obra=obra)
 
 
 def limpia(x):
@@ -44,7 +46,7 @@ def limpia(x):
 
 
 def resultado(d):
-    r = comprobar(Muro(**d["muro"]), [Relleno(**c) for c in d["rellenos"]], Cimiento(**d["cimiento"]), Acciones(**d["acciones"]), d.get("exigidos", "normales"))
+    r = comprobar(Muro(**d["muro"]), [Relleno(**c) for c in d["rellenos"]], Cimiento(**d["cimiento"]), Acciones(**d["acciones"]), d.get("exigidos", "normales"), d.get("norma", "guia"), d.get("obra", "otras"))
     return dict(datos=d, cumple=r.cumple, avisos=r.avisos, combinaciones=[dict(
         nombre=c.nombre, F={k: v.F for k, v in c.comprobaciones.items()}, exigido={k: v.exigido for k, v in c.comprobaciones.items()},
         hipotesis={k: v.hipotesis for k, v in c.comprobaciones.items()},

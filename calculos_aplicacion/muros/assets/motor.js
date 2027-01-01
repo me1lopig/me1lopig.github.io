@@ -8,6 +8,12 @@ const EXIGIDOS = {
   normales: {hundimiento: [3, 2.6, 2.2], deslizamiento: [1.5, 1.3, 1.1], vuelco_plastico: [1.5, 1.3, 1.1], vuelco_rigido: [2, 1.8, 1.5]},
   reducidos: {hundimiento: [2.6, 2.4, 2.1], deslizamiento: [1.3, 1.2, 1.05], vuelco_plastico: [1.3, 1.2, 1.05], vuelco_rigido: [1.8, 1.6, 1.4]}
 };
+/* Eurocódigo 7 con el anejo nacional español: enfoque 2, con resistencias entre γR (tablas A.5 y A.13). En la estabilidad global, enfoque 3:
+   sobrecarga por 1,3 y terreno minorado (tabla A.4b), que es lo mismo que exigir ese coeficiente */
+const EC7 = {obras: {otras: {nombre: 'Carreteras y otras obras', hundimiento: 1.85, deslizamiento: 1.1, global: [1.5, 1.15]}, edificacion: {nombre: 'Edificación', hundimiento: 2.15, deslizamiento: 1.1, global: [1.8, 1.3]}}, pasivo: 2, sobrecarga_global: 1.3,
+  // P: pesos · E y EQ: empuje del terreno y del agua, y lo que añade la sobrecarga, horizontal y vertical · Q: sobrecarga sobre el talón · U: subpresión
+  desfavorable: {P: 1.35, Eh: 1.35, Ev: 1.35, EQh: 1.5, EQv: 1.5, Q: 1.5, U: 1}, favorable: {P: 1, Eh: 1.35, Ev: 1, EQh: 1.5, EQv: 0, Q: 0, U: 1.35}, accidental: {P: 1, Eh: 1, Ev: 1, EQh: 1, EQv: 1, Q: 1, U: 1}};
+const MODOS = {guia: ['deslizamiento', 'vuelco_rigido', 'vuelco_plastico', 'hundimiento'], ec7: ['deslizamiento', 'hundimiento']};
 const NOMBRES = {deslizamiento: 'Deslizamiento', vuelco_rigido: 'Vuelco rígido', vuelco_plastico: 'Vuelco plástico', hundimiento: 'Hundimiento'};
 const exige = (c, t) => { if (!c) throw new Error(t); }, coma = x => String(+x.toPrecision(6)).replace('.', ',');
 const suma = v => v.reduce((s, x) => s + x, 0);
@@ -140,6 +146,14 @@ function presionHundimiento(cim, B, tanD, H = 0, largo = null, corto = false, hw
   return {p: suma(partes), partes, N: [nq, nc, ng], i: [iq, ic, ig], s: [sq, sq, sg], t: [tq, tc, tq], q, psi, gamma: g};
 }
 
+/* Anejo D del Eurocódigo 7, con la fuerza según B. El peso con agua y el talud, como la guía del Ministerio con Eurocódigo 7 */
+function presionEC7(cim, B, H, V, largo = null, corto = false, hw = null) {
+  const phi = corto ? 0 : cim.phi, c = corto ? cim.su : cim.c, [nq, nc, ng] = factoresN(phi), s = largo ? B / largo : 0, t = tan(rad(phi)), m = (2 + s) / (1 + s); let iq = 1, ic, ig = 1, sq = 1, sc;
+  if (phi > 0) { const x = max(0, 1 - H / (V + B * c / t)); iq = x ** m; ig = x ** (m + 1); ic = max(0, iq - (1 - iq) / (nc * t)); sq = 1 + s * sin(rad(phi)); sc = (sq * nq - 1) / (nq - 1); } else { const r = H / (B * c); ic = r > 1 ? 0 : (1 + sqrt(1 - r)) / 2; sc = 1 + .2 * s; }
+  const sg = 1 - .3 * s, [q, psi] = sobrecargaTalud(cim, B, sqrt(iq * nq), phi), tq = max(0, 1 - .5 * tan(psi)) ** 5, tc = phi > 0 ? max(0, (tq * nq - 1) / (nq - 1)) : 1 - .4 * psi, gs = cim.gamma_sat - GAMMA_W, g = hw === null ? cim.gamma : min(cim.gamma, gs + (cim.gamma - gs) * hw / (1.5 * B));
+  const partes = [q * nq * iq * sq * tq, c * nc * ic * sc * tc, .5 * g * B * ng * ig * sg * tq]; return {p: suma(partes), partes, N: [nq, nc, ng], i: [iq, ic, ig], s: [sq, sc, sg], t: [tq, tc, tq], q, psi, gamma: g};
+}
+
 /* ---------- Comprobaciones ---------- */
 function pesosMuro(m) {
   const y = m.canto, h = m.altura;
@@ -157,14 +171,16 @@ const terreno = ts => total(ts.filter(t => t.p1 + t.p2 > 0).flatMap(t => fuerzas
 const incremento = (est, sis, y0, alto, x) => { const a = terreno(est), b = terreno(sis); return [b[0] - a[0], b[1] - a[1], x, y0 + .6 * alto]; };
 
 function comprobar(d) {
+  const norma = d.norma ?? 'guia', obra = d.obra ?? 'otras'; exige(MODOS[norma], 'La norma es guia o ec7'); exige(EC7.obras[obra], 'La obra es otras o edificacion');
   const tabla = EXIGIDOS[d.exigidos ?? 'normales']; exige(tabla, 'Los coeficientes exigidos son normales o reducidos');
   const m = crearMuro(d.muro), a = crearAcciones(d.acciones ?? {}), capas = crearCapas(d.rellenos, a.talud), cim = crearCimiento(d.cimiento);
   const lista = [['Casi permanente', 0, a.psi2, a.agua, 0, false], ['Característica', 1, 1, a.agua, 0, false]];
   if (cim.su !== null) lista.push(['Corto plazo', 1, a.psi2, a.agua, 0, true]);
   if (a.agua_fallo !== null && a.agua_fallo < (a.agua ?? INF) && a.agua_fallo < m.H) lista.push(['Accidental: fallo del drenaje', 2, a.psi1, a.agua_fallo, 0, false]);
   if (a.kh > 0) lista.push(['Accidental: sismo', 2, a.psi2, a.agua, a.kh, false]);
-  const combinaciones = lista.map(x => combinacion(m, capas, cim, a, tabla, ...x));
-  return {muro: m, capas, cimiento: cim, acciones: a, combinaciones, avisos: avisos(m, capas, cim, a, combinaciones), cumple: combinaciones.every(c => c.cumple)};
+  // En el Eurocódigo, la casi permanente y la característica se juntan en la persistente, con la sobrecarga entera
+  const ec7 = norma === 'ec7', combinaciones = ec7 ? lista.filter(x => x[0] !== 'Casi permanente').map(([n, g, psi, ...x]) => combinacionEC7(m, capas, cim, a, EC7.obras[obra], g < 2 && !x[2] ? 'Persistente' : n, g < 2 ? 0 : 2, g < 2 ? 1 : psi, ...x)) : lista.map(x => combinacion(m, capas, cim, a, tabla, ...x));
+  return {norma, obra, muro: m, capas, cimiento: cim, acciones: a, combinaciones, avisos: avisos(m, capas, cim, a, combinaciones, ec7), cumple: combinaciones.every(c => c.cumple)};
 }
 /* Combinación con menos margen en un modo de fallo */
 const critica = (r, modo) => r.combinaciones.reduce((m, c) => { const f = x => x.comprobaciones[modo].F / x.comprobaciones[modo].exigido; return f(c) < f(m) ? c : m; });
@@ -219,6 +235,33 @@ function hipotesisDe(m, t, cim, a, estatico, sismico, planos, q, conQ, zona, kh,
   return Object.assign(out, {x, e, B: Be, tanD, sigma, contacto, hundimiento, p: Be > 1e-6 ? V / Be : INF, d: dg, R, esfuerzos: esfuerzosDe(m, t, a, q, conQ, kh, kv, sigma, uTalon, contacto)});
 }
 
+/* Eurocódigo 7, enfoque 2: acciones mayoradas desde el principio, cada una según empuje o sujete. Los esfuerzos y los empujes que se
+   dibujan siguen siendo los característicos. F: resistencia de cálculo entre la acción de cálculo */
+function combinacionEC7(m, capas, cim, a, obra, nombre, grupo, psi, agua, kh, corto) {
+  const c = combinacion(m, capas, cim, a, EXIGIDOS.normales, nombre, grupo, psi, agua, kh, corto), t = trasdos(m, capas, a.talud, agua), q = psi * a.sobrecarga, planos = planosDe(m, t), zona = m.talon > 0 ? m.B - m.x_coronacion : 0, acc = grupo === 2;
+  const conq = c.tramos.flatMap(fuerzas), sinq = q > 0 ? empujeEn(t, planos, 0, a.delta).flatMap(fuerzas) : conq, hipotesis = [];
+  for (const [nom, f] of acc ? [['', EC7.accidental]] : [['vertical desfavorable', EC7.desfavorable], ['vertical favorable', EC7.favorable]]) for (const signo of kh && a.kv ? [1, -1] : [0]) for (const conQ of q > 0 && zona > 0 && f.Q > 0 ? [false, true] : [false]) {
+    const kv = signo * a.kv, fs = [...pesosMuro(m), ...t.tierras(0)].map(([W, x, y]) => [kh * W, f.P * (1 - kv) * W, x, y]); if (conQ) fs.push([0, f.Q * q * zona / cos(rad(a.talud)), m.x_coronacion + zona / 2, 0]);
+    const ev = []; for (const [H, V, x, y] of sinq) ev.push([f.Eh * H, f.Ev * V, x, y]); if (q > 0) { for (const [H, V, x, y] of conq) ev.push([f.EQh * H, f.EQv * V, x, y]); for (const [H, V, x, y] of sinq) ev.push([-f.EQh * H, -f.EQv * V, x, y]); }
+    if (kh) ev.push(incremento(c.tramos, empujeEn(t, planos, q, a.delta, kh, kv), 0, planos[0][0], m.talon > 0 ? m.B : m.x_coronacion + m.trasera / 2));
+    const h = hipotesisEC7(m, t, cim, a, [...fs, ...ev], total(ev), f, conQ, corto, obra), txt = [nom]; if (q > 0 && zona > 0) txt.push(conQ ? 'sobrecarga también sobre el talón' : 'sobrecarga solo detrás del muro'); if (kv) txt.push('sismo vertical hacia ' + (kv > 0 ? 'arriba' : 'abajo')); h.texto = txt.filter(Boolean).join(', '); hipotesis.push(h);
+  }
+  const peor = modo => hipotesis.reduce((x, h) => h.F[modo] < x.F[modo] ? h : x), comprobaciones = {}; for (const modo of MODOS.ec7) { const h = peor(modo); comprobaciones[modo] = {modo, F: h.F[modo], exigido: 1, hipotesis: h.texto, cumple: h.F[modo] >= 1 - 1e-9}; }
+  return {...c, comprobaciones, caracteristica: c.base, base: peor('hundimiento'), desliza: peor('deslizamiento'), hipotesis, psi_global: acc ? psi : EC7.sobrecarga_global, exigido_global: obra.global[acc ? 1 : 0], cumple: Object.values(comprobaciones).every(x => x.cumple)};
+}
+function hipotesisEC7(m, t, cim, a, fs, E, f, conQ, corto, obra) {
+  const U = f.U * t.u(0) * m.B / 2, [H, Vt, Mh, Mt] = total(fs), F = {deslizamiento: 0, hundimiento: 0};
+  const apoyo = (V, Mv) => { const x = V > 0 ? (Mv - Mh) / V : null; return [x, x === null ? 0 : max(0, 2 * min(x, m.B - x))]; }, V = Vt - U, Mv = Mt - U * 2 * m.B / 3, [xe, Be] = apoyo(V, Mv);
+  // Sin drenaje el hundimiento va en tensiones totales: no se descuenta la subpresión
+  const Vh = corto ? Vt : V, Mvh = corto ? Mt : Mv, [x, B] = corto ? apoyo(Vt, Mt) : [xe, Be], out = {H, V: Vh, Vd: V, Mv: Mvh, Mh, U, E: [E[0], E[1]], conQ, F, x, e: x === null ? null : m.B / 2 - x, B, tanD: Vh > 0 ? H / Vh : INF, sigma: null, contacto: 0, hundimiento: null, p: INF, d: null, R: 0, Rv: 0, Rh: 0};
+  if (V > 0) {
+    if (a.pasivo) { const g = cim.agua === null || cim.agua >= m.tacon ? cim.gamma : cim.gamma_sat - GAMMA_W; out.R = min(tan(rad(45 + (corto ? 0 : cim.phi) / 2)) ** 2 * g * (cim.D + m.tacon) ** 2 / 2 / EC7.pasivo, a.limite_pasivo * H); }
+    const tc = cim.tan_contacto ?? min(.8 * tan(rad(cim.phi)), cim.prefabricado ? tan(rad(2 * cim.phi / 3)) : INF); out.Rh = (corto ? min(Be * cim.su / obra.deslizamiento, .4 * V) : V * tc / obra.deslizamiento) + out.R; F.deslizamiento = H > 0 ? out.Rh / H : INF;
+  }
+  if (B > 1e-6) { out.hundimiento = presionEC7(cim, B, H, Vh, m.largo, corto, t.u(0) > 0 ? 0 : cim.agua); out.p = Vh / B; out.Rv = out.hundimiento.p * B / obra.hundimiento; F.hundimiento = out.Rv / Vh; }
+  return out;
+}
+
 /* Esfuerzos característicos. M positivo tracciona el trasdós, la cara inferior de la puntera y la superior del talón */
 function esfuerzosDe(m, t, a, q, conQ, kh, kv, sigma, uTalon, contacto) {
   const delta = a.delta ?? (m.talon > 0 ? a.talud : null), plano = [m.H, m.canto, m.x_coronacion, m.x_coronacion + m.trasera, q, delta], est = t.tramos(...plano), sis = kh ? t.tramos(...plano, kh, kv) : null, ley = [], n = 40;
@@ -245,12 +288,14 @@ function esfuerzosDe(m, t, a, q, conQ, kh, kv, sigma, uTalon, contacto) {
   }
   return out;
 }
-function avisos(m, capas, cim, a, cs) {
+function avisos(m, capas, cim, a, cs, ec7 = false) {
   const out = [], b = cs[0].base, diez = atan(.1) * 180 / PI;
-  if (b.e !== null && abs(b.e) > m.B / 6 + 1e-9) out.push('En la combinación casi permanente la resultante sale del núcleo central: la Guía recomienda que quede dentro');
+  if (ec7) { if (cs.some(c => c.hipotesis.some(h => h.e === null || abs(h.e) > m.B / 3))) out.push('Con las acciones mayoradas la excentricidad pasa de un tercio del ancho: el Eurocódigo 7 pide precauciones especiales, como contar con 10 cm de tolerancia en las dimensiones'); }
+  else if (b.e !== null && abs(b.e) > m.B / 6 + 1e-9) out.push('En la combinación casi permanente la resultante sale del núcleo central: la Guía recomienda que quede dentro');
   if (cs.some(c => c.base.x === null || !(c.base.x > 0 && c.base.x < m.B))) out.push('En alguna combinación la resultante cae fuera de la zapata: el muro vuelca');
   if (cs.some(c => (c.base.hundimiento?.psi ?? 0) > rad(30))) out.push('Con esta pendiente delante del muro el estudio de la estabilidad global es inexcusable');
-  if (a.agua_fallo === null) out.push('No se estudia el fallo del drenaje: la Guía lo pide como situación accidental, salvo que se justifique otra cosa');
+  if (a.agua_fallo === null) out.push(ec7 ? 'No se estudia el fallo del drenaje. Conviene hacerlo, salvo que se justifique que no puede fallar' : 'No se estudia el fallo del drenaje: la Guía lo pide como situación accidental, salvo que se justifique otra cosa');
+  if (ec7 && a.kh > 0) out.push('Con Eurocódigos, el sismo se comprueba con el Eurocódigo 8-5, que aquí no se aplica. Esta combinación, con acciones sin mayorar y las resistencias del Eurocódigo 7, es solo orientativa');
   if (capas.some(c => c.c > 0)) {
     const t = trasdos(m, capas.map(c => ({...c, c: 0})), a.talud, cs[0].agua), [con, sin_c] = [cs[0].tramos, empujeEn(t, planosDe(m, t), cs[0].psi * a.sobrecarga, a.delta)].map(ts => suma(ts.flatMap(fuerzas).map(f => f[0])));
     if (con < .8 * sin_c) out.push('La cohesión del trasdós baja el empuje un ' + (100 * (1 - con / sin_c)).toFixed(0) + ' %, de ' + sin_c.toFixed(0) + ' a ' + con.toFixed(0) + ' kN/m. Puede perderse con el agua o las grietas, y la Guía supone sin cohesión los rellenos artificiales: comprueba también con c = 0');
@@ -260,6 +305,6 @@ function avisos(m, capas, cim, a, cs) {
   return out;
 }
 
-const API = {GAMMA_W, EXIGIDOS, NOMBRES, ka, factoresN, sobrecargaTalud, presionHundimiento, comprobar, critica};
+const API = {GAMMA_W, EXIGIDOS, EC7, MODOS, NOMBRES, presionEC7, ka, factoresN, sobrecargaTalud, presionHundimiento, comprobar, critica};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.MUROS = API;
 })(typeof window === 'undefined' ? globalThis : window);

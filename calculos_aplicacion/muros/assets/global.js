@@ -49,7 +49,7 @@ function modelo(r, combi, datos, desde) {
     for (let i = 0; i + 1 < terreno.length; i++) for (const n of [del, det]) { const [p, q] = [terreno[i], terreno[i + 1]]; if ((p[1] - n) * (q[1] - n) < 0) xs.push(p[0] + (q[0] - p[0]) * (n - p[1]) / (q[1] - p[1])); }
     agua = [...new Set(xs)].sort((a, b) => a - b).filter((x, i, v) => !i || x - v[i - 1] > 1e-7).map(x => [x, min(nivel(x), sup(x))]);
   }
-  const q = combi.psi * a.sobrecarga, cargas = q > 0 ? (a.talud ? [[desde, cima, q / cos(rad(a.talud))], [cima, x1, q]] : [[desde, x1, q]]).filter(([p, s]) => s > p).map(([p, s, v]) => ({x1: p, x2: s, q: v})) : [];
+  const q = (combi.psi_global ?? combi.psi) * a.sobrecarga, cargas = q > 0 ? (a.talud ? [[desde, cima, q / cos(rad(a.talud))], [cima, x1, q]] : [[desde, x1, q]]).filter(([p, s]) => s > p).map(([p, s, v]) => ({x1: p, x2: s, q: v})) : [];
   const M = T.crearModelo({terreno, capas, agua, sobrecargas: cargas, kh: combi.kh, kv: combi.kh ? a.kv : 0, fondo, rebanadas: 40, gamma_agua: 9.81});
   M.esquinas = [[0, 0], [B, 0], ...(m.tacon > 0 ? [[B - m.tacon_ancho, -m.tacon], [B, -m.tacon]] : [])]; M.B = B; M.quiebra = [pie, -cim.resguardo * (cim.talud > 0), cima]; M.cotas = [fondo, ...g.capas.map(c => -c.prof).filter(y => y > fondo)]; M.ancho = L; M.pendiente = desnivel;
   return M;
@@ -97,7 +97,7 @@ function buscar(M, {metodo = 'bishop', n = 16, malla = 14, semillas = []} = {}) 
 function comprobar(r, combi, datos = {}, exigidos = 'normales') {
   const m = r.muro, q = combi.psi * r.acciones.sobrecarga > 0 && m.talon > 0, casos = q ? [[m.B, 'sobrecarga solo detrás del muro'], [m.x_coronacion, 'sobrecarga también sobre el talón']] : [[m.x_coronacion, '']]; let peor = null;
   for (const [desde, hipotesis] of casos) { const M = modelo(r, combi, datos, desde), x = buscar(M); if (!peor || x.F < peor.F) peor = {...x, hipotesis, modelo: M}; }
-  const exigido = EXIGIDOS[exigidos][combi.grupo], mp = T.evalua(peor.modelo, peor.circulo, 'mp').F, {a, b} = peor.rebanadas, [x0, x1] = peor.modelo.xs;
+  const exigido = combi.exigido_global ?? EXIGIDOS[exigidos][combi.grupo], mp = T.evalua(peor.modelo, peor.circulo, 'mp').F, {a, b} = peor.rebanadas, [x0, x1] = peor.modelo.xs;
   return {...peor, modo: 'global', exigido, cumple: peor.F >= exigido - 1e-9, mp, borde: a < x0 + .02 * (x1 - x0) || b > x1 - .02 * (x1 - x0), toca: peor.rebanadas.hondo < peor.modelo.fondo + .01 * m.H};
 }
 const API = {EXIGIDOS, modelo, buscar, comprobar, engloba, tresPuntos, tangente};

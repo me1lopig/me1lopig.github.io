@@ -58,6 +58,12 @@ test('ningún círculo al azar baja del mínimo encontrado', () => {
     assert.ok(probados > 300, nombre + ': ' + probados);
   }
 });
+test('Eurocódigo 7: enfoque 3, minorar el terreno es lo mismo que exigir ese coeficiente', () => {
+  const d = {...MENSULA, norma: 'ec7', acciones: {sobrecarga: 10, agua_fallo: 4}}, r = P.comprobar(d), c = r.combinaciones[0], x = G.comprobar(r, c); assert.equal(x.exigido, 1.5); assert.equal(G.comprobar(r, r.combinaciones[1]).exigido, 1.15); assert.equal(G.comprobar({...r}, P.comprobar({...d, obra: 'edificacion'}).combinaciones[0]).exigido, 1.8);
+  // Mismo círculo con la sobrecarga por 1,3 y la resistencia de todo el terreno entre 1,5
+  const k = P.comprobar({...d, norma: 'guia', acciones: {sobrecarga: 13, agua_fallo: null}}), M = G.modelo(k, k.combinaciones[1], {}, x.hipotesis.includes('también') ? r.muro.x_coronacion : r.muro.B); cerca(T.evalua(M, x.circulo, 'bishop').F, x.F, 1e-9);
+  for (const e of M.capas) { e.c /= 1.5; e.tan /= 1.5; } cerca(T.evalua(M, x.circulo, 'bishop').F, x.F / 1.5, 1e-6);
+});
 test('efecto de cada dato y coeficientes exigidos', () => {
   const F = (d, g = {}, i = 0) => { const r = P.comprobar({...MENSULA, ...d}); return G.comprobar(r, r.combinaciones.at(i), g).F; }, base = F({});
   assert.ok(F({acciones: {sobrecarga: 40}}) < base); assert.ok(F({acciones: {sobrecarga: 10, talud: 20}}) < base); assert.ok(F({cimiento: {...APOYO, talud: 25, resguardo: 1}}) < base); assert.ok(F({}, {capas: [{...BLANDA, prof: 1}]}) < base);
