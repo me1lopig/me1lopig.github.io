@@ -1,5 +1,6 @@
-/* Zapatas aisladas B×L y corridas: hundimiento, asiento, deslizamiento, vuelco y presiones, con dos normas:
-   'cte', CTE DB-SE-C (capítulo 4 y anejo F), y 'guia', Guía de cimentaciones en obras de carretera (capítulo 4).
+/* Zapatas aisladas B×L y corridas: hundimiento, asiento, deslizamiento, vuelco y presiones, con tres normas:
+   'cte', CTE DB-SE-C (capítulo 4 y anejo F), 'guia', Guía de cimentaciones en obras de carretera (capítulo 4),
+   y 'ec7', UNE-EN 1997-1 (anejo D) con el enfoque de proyecto 2 y los coeficientes del anejo nacional español.
 
    Unidades: kN, m, kPa y grados; módulo del terreno en MPa y asientos en mm. Zapata corrida, por metro.
    B va en la dirección x y L en la y. Las cargas llegan a la cara superior de la zapata; MB y HB la inclinan hacia
@@ -11,13 +12,18 @@ const M = typeof module !== 'undefined' && module.exports ? require('../../muros
 const {sin, cos, tan, atan, asin, sqrt, exp, log, abs, max, min, hypot, PI} = Math, G = PI / 180, GW = 9.81, INF = Infinity, exige = (c, t) => { if (!c) throw new Error(t); };
 const NORMAS = {
   cte: {nombre: 'CTE DB-SE-C', situaciones: {persistente: ['Persistente o transitoria', {hundimiento: 3, deslizamiento: 1.5, vuelco: 2}], extraordinaria: ['Extraordinaria', {hundimiento: 2, deslizamiento: 1.1, vuelco: 4 / 3}]}},
-  guia: {nombre: 'Guía de carreteras', situaciones: {casi_permanente: ['Casi permanente', {hundimiento: 3, deslizamiento: 1.5, vuelco: 2, plastico: 1.5}], caracteristica: ['Característica', {hundimiento: 2.6, deslizamiento: 1.3, vuelco: 1.8, plastico: 1.3}], accidental: ['Accidental', {hundimiento: 2.2, deslizamiento: 1.1, vuelco: 1.5, plastico: 1.1}]}}
+  guia: {nombre: 'Guía de carreteras', situaciones: {casi_permanente: ['Casi permanente', {hundimiento: 3, deslizamiento: 1.5, vuelco: 2, plastico: 1.5}], caracteristica: ['Característica', {hundimiento: 2.6, deslizamiento: 1.3, vuelco: 1.8, plastico: 1.3}], accidental: ['Accidental', {hundimiento: 2.2, deslizamiento: 1.1, vuelco: 1.5, plastico: 1.1}]}},
+  // En el Eurocódigo se comparan valores de cálculo: el coeficiente exigido es 1 y los parciales van en GR (tabla A.5)
+  ec7: {nombre: 'Eurocódigo 7', situaciones: {edificacion: ['Edificación', {hundimiento: 1, deslizamiento: 1}], otras: ['Carreteras y otras obras', {hundimiento: 1, deslizamiento: 1}], europa: ['Valores recomendados en Europa', {hundimiento: 1, deslizamiento: 1}]}}
 };
 
+const GR = {edificacion: [2.15, 1.1], otras: [1.85, 1.1], europa: [1.4, 1.1]}, GF = {G: 1.35, Q: 1.5};      // resistencias [hundimiento, deslizamiento] y acciones A1
+
 /* ---------- Datos ---------- */
+/* qN y qH: parte variable de la carga vertical y de los momentos y fuerzas horizontales, en %. Solo las usa el Eurocódigo 7 */
 function crear(d) {
-  const o = {norma: 'cte', situacion: null, corrida: false, L: null, h: .5, D: 1, gamma_h: 25, tierras: true, MB: 0, ML: 0, HB: 0, HL: 0, agua: null, firme: null, talud: 0, resguardo: 0, profundidad: false, prefabricada: false, s_adm: 25, criterio: 'cte', punto: 'rigida', ...d}, n = NORMAS[o.norma]; exige(n, 'Falta elegir la norma');
-  o.situacion ??= Object.keys(n.situaciones)[0]; exige(n.situaciones[o.situacion], 'Esa situación no es de la norma elegida'); o.exigido = n.situaciones[o.situacion][1];
+  const o = {norma: 'cte', situacion: null, corrida: false, L: null, h: .5, D: 1, gamma_h: 25, tierras: true, MB: 0, ML: 0, HB: 0, HL: 0, qN: 30, qH: 30, agua: null, firme: null, talud: 0, resguardo: 0, profundidad: false, prefabricada: false, s_adm: 25, criterio: 'cte', punto: 'rigida', ...d}, n = NORMAS[o.norma]; exige(n, 'Falta elegir la norma');
+  o.situacion ??= Object.keys(n.situaciones)[0]; exige(n.situaciones[o.situacion], 'Esa situación no es de la norma elegida'); o.exigido = n.situaciones[o.situacion][1]; exige([o.qN, o.qH].every(q => q >= 0 && q <= 100), 'La parte variable de las cargas va del 0 al 100 %');
   exige(o.B > 0 && (o.corrida ? o.L === null || o.L > 0 : o.L > 0), 'Zapata: las dimensiones deben ser mayores que 0'); exige(o.h > 0 && o.D >= o.h - 1e-9, 'Zapata: el plano de apoyo no puede quedar por encima de la cara inferior; la profundidad debe ser al menos el canto');
   if (o.corrida) { o.ML = o.HL = 0; exige(o.L === null || o.L >= o.B, 'Zapata corrida: el largo debe ser al menos el ancho'); } exige(o.talud >= 0 && o.talud < 60 && o.resguardo >= 0, 'Talud: entre 0 y 60 grados');
   exige(Array.isArray(o.capas) && o.capas.length, 'Falta definir el terreno'); let t = -INF;
@@ -34,18 +40,20 @@ function sigma(o, z) {      // tensión vertical total
 const factoresN = (phi, norma) => { if (!phi) return {q: 1, c: PI + 2, g: 0}; const q = (1 + sin(phi * G)) / (1 - sin(phi * G)) * exp(PI * tan(phi * G)); return {q, c: (q - 1) / tan(phi * G), g: (norma === 'cte' ? 1.5 : 2) * (q - 1) * tan(phi * G)}; };
 /* Presión de hundimiento de una zapata equivalente b×l (l = Infinity: corrida) apoyada a la profundidad z en la capa c.
    tB y tL: tangentes de la inclinación de la carga. corto: sin drenaje, en tensiones totales */
-function hundimiento(o, c, b, l, z, {tB = 0, tL = 0, H = 0, corto = false}) {
-  const cte = o.norma === 'cte', phi = corto ? 0 : c.phi, co = corto ? c.su : c.c, N = factoresN(phi, o.norma), T = tan(phi * G), r = l === INF ? 0 : b / l, u1 = {q: 1, c: 1, g: 1}, s = {...u1}, i = {...u1}, dp = {...u1}, t = {...u1}; let q0 = sigma(o, z) - (corto ? 0 : u(o, z)), resta = 0, psi = 0;
-  if (o.prefabricada && !cte) N.g /= 2;
-  if (cte) { s.c = 1 + .2 * r; s.q = 1 + 1.5 * T * r; } else s.c = s.q = 1 + r * N.q / N.c; s.g = 1 - .3 * r;
-  const usaD = o.profundidad && o.talud === 0 && (!cte || o.D >= 2); if (usaD) { const a = atan(min(z, 2 * b) / b); dp.q = phi ? 1 + 2 * (cte ? N.q / N.c : T) * (1 - sin(phi * G)) ** 2 * a : 1; dp.c = cte ? 1 + .34 * a : 1 + 2 * N.q / N.c * (1 - sin(phi * G)) ** 2 * a; }
+function hundimiento(o, c, b, l, z, {tB = 0, tL = 0, H = 0, V = 0, corto = false}) {
+  const cte = o.norma === 'cte', ec7 = o.norma === 'ec7', phi = corto ? 0 : c.phi, co = corto ? c.su : c.c, N = factoresN(phi, o.norma), T = tan(phi * G), r = l === INF ? 0 : b / l, u1 = {q: 1, c: 1, g: 1}, s = {...u1}, i = {...u1}, dp = {...u1}, t = {...u1}; let q0 = sigma(o, z) - (corto ? 0 : u(o, z)), resta = 0, psi = 0;
+  if (o.prefabricada && o.norma === 'guia') N.g /= 2;
+  if (cte) { s.c = 1 + .2 * r; s.q = 1 + 1.5 * T * r; } else if (ec7) { s.q = 1 + r * sin(phi * G); s.c = phi ? (s.q * N.q - 1) / (N.q - 1) : 1 + .2 * r; } else s.c = s.q = 1 + r * N.q / N.c; s.g = 1 - .3 * r;
+  const usaD = o.profundidad && !ec7 && o.talud === 0 && (!cte || o.D >= 2); if (usaD) { const a = atan(min(z, 2 * b) / b); dp.q = phi ? 1 + 2 * (cte ? N.q / N.c : T) * (1 - sin(phi * G)) ** 2 * a : 1; dp.c = cte ? 1 + .34 * a : 1 + 2 * N.q / N.c * (1 - sin(phi * G)) ** 2 * a; }
   const td = hypot(tB, tL); if (!phi) { const x = l === INF ? H / (b * co) : H / (b * l * co); i.c = x > 1 ? 0 : (1 + sqrt(1 - x)) / 2; if (cte && td < .1) i.c = 1; }
+  else if (ec7) { if (H > 0) {      // el exponente depende de la dirección de la fuerza: 2 según B y 1 según L en una corrida
+    const mB = (2 + r) / (1 + r), mL = (2 * r + 1) / (r + 1), m = (mL * tL ** 2 + mB * tB ** 2) / td ** 2, x = max(0, 1 - H / (V + (l === INF ? b : b * l) * co / T)); i.q = x ** m; i.g = x ** (m + 1); i.c = max(0, i.q - (1 - i.q) / (N.c * T)); } }
   else if (!(cte && td < .1) && td > 0) { i.q = max(0, 1 - .7 * tB) ** 3 * max(0, 1 - tL); i.g = max(0, 1 - tB) ** 3 * max(0, 1 - tL); i.c = max(0, (i.q * N.q - 1) / (N.q - 1)); }
   if (o.talud > 0) {
     const be = o.talud * G; if (cte) { if (o.talud > 5) { if (corto) resta = 2 * be * co; else { t.c = exp(-2 * be * T); t.q = t.g = 1 - sin(2 * be); } } }
     else { [q0, psi] = M.sobrecargaTalud({gamma: q0 / z, gamma_sat: c.gamma_sat, D: z, talud: o.talud, resguardo: o.resguardo, agua: o.agua === null ? null : max(0, o.agua - z)}, b, sqrt(i.q * N.q), phi); t.q = t.g = max(0, 1 - .5 * tan(psi)) ** 5; t.c = phi ? max(0, (t.q * N.q - 1) / (N.q - 1)) : 1 - .4 * psi; }
   }
-  const gs = c.gamma_sat - GW, hw = o.agua === null ? INF : o.agua - z, g = hw <= 0 ? gs : hw === INF ? c.gamma : cte ? gs + min(1, hw / b) * (c.gamma - gs) : min(c.gamma, gs + .6 * (c.gamma - gs) * hw / b);
+  const gs = c.gamma_sat - GW, hw = o.agua === null ? INF : o.agua - z, g = hw <= 0 ? gs : hw === INF ? c.gamma : cte ? gs + min(1, hw / b) * (c.gamma - gs) : min(c.gamma, gs + (ec7 ? 1 / 1.5 : .6) * (c.gamma - gs) * hw / b);
   const partes = [q0 * N.q * s.q * i.q * dp.q * t.q, co * N.c * s.c * i.c * dp.c * t.c - resta, .5 * g * b * N.g * s.g * i.g * t.g]; return {q: max(0, partes[0] + partes[1] + partes[2]), partes, N, s, i, d: dp, t, q0, gamma: g, usaD, psi};
 }
 /* Todos los mecanismos: apoyo directo en su capa y, para todas las de debajo hasta la base rígida, zapata
@@ -55,8 +63,8 @@ function mecanismos(o, a, x) {
     const z = c === base ? 0 : c.techo - o.D; if (z < 0 || o.firme !== null && c.techo >= o.firme) continue;
     for (const corto of [false, true]) {
       if (corto ? c.su === null : c.phi === 0 && c.c === 0) continue; const h = hundimiento(o, c, x.b + z, x.l + z, o.D + z, {...a, corto}), A = (x.b + z) / x.b * (x.l === INF ? 1 : (x.l + z) / x.l), tot = corto ? 1 : 0, s0 = sigma(o, o.D) - (corto ? 0 : u(o, o.D)), sz = sigma(o, o.D + z) - (corto ? 0 : u(o, o.D + z));
-      const qh = z === 0 ? h.q : s0 + (h.q - sz) * A, neta = corto && o.norma === 'cte', F = o.exigido.hundimiento, adm = neta ? (qh - s0) / F + s0 : qh / F, resta = tot * u(o, o.D);      // en el CTE, sin drenaje, el coeficiente solo afecta al término de cohesión
-      v.push({capa: c.nombre, corto, z, qh: qh - resta, adm: adm - resta, detalle: h, neta, s0: s0 - resta});
+      const qh = z === 0 ? h.q : s0 + (h.q - sz) * A, neta = corto && o.norma === 'cte', F = o.norma === 'ec7' ? GR[o.situacion][0] : o.exigido.hundimiento, adm = neta ? (qh - s0) / F + s0 : qh / F, resta = tot * u(o, o.D);      // en el CTE, sin drenaje, el coeficiente solo afecta al término de cohesión
+      v.push({capa: c.nombre, corto, z, qh: qh - resta, adm: adm - resta, detalle: h, neta, s0: s0 - resta, b: x.b + z, gR: F});
     }
   }
   return v.sort((p, q) => p.adm - q.adm);
@@ -102,6 +110,7 @@ function eficaz(o, V, MB, ML) {      // zapata equivalente: b es el lado menor
 function comprobar(d) {
   const o = d.exigido && d.situacion ? d : crear(d); exige(o.N !== undefined && Number.isFinite(o.N), 'Falta la carga vertical'); const c = cargas(o), out = {o, ...c, exigido: o.exigido}; if (c.V <= 0) return {...out, flota: true, cumple: false, F: {}, v: {}};
   const x = eficaz(o, c.V, c.MB, c.ML); Object.assign(out, x); if (x.b <= 1e-6) return {...out, vuelca: true, cumple: false, F: {hundimiento: 0}, v: {}};
+  if (o.norma === 'ec7') return eurocodigo(o, c, x, out);
   const p = c.V / x.A, tB = abs(o.HB) / c.V, tL = abs(o.HL) / c.V, a = {tB: x.gira ? tL : tB, tL: x.gira ? tB : tL, H: c.H}, ms = mecanismos(o, a, x), FS = m => m.neta ? p <= m.s0 ? INF : (m.qh - m.s0) / (p - m.s0) : m.qh / p, F = {}; exige(ms.length, 'El terreno bajo la zapata no tiene resistencia definida');
   ms.forEach(m => { m.F = FS(m); }); F.hundimiento = min(...ms.map(m => m.F)); const s0 = sigma(o, o.D) - u(o, o.D), neta = p - s0, s = asiento(o, x.b, x.l, neta), qs = s0 + presionAsiento(o, x.b, x.l), base = capaEn(o, o.D);
   // Deslizamiento
@@ -111,6 +120,28 @@ function comprobar(d) {
   if (o.norma === 'guia') { const k = o.exigido.deslizamiento, q = mecanismos(o, {tB: k * a.tB, tL: k * a.tL, H: k * a.H}, x).filter(m => m.z === 0).reduce((m, z) => min(m, z.qh), INF); F.plastico = min(...fv.map(([m, l], i) => { if (!m) return INF; const w = i ? x.Be : o.corrida ? 1 : x.Le, r = q > 0 ? c.V / (2 * q * w) : INF; return max(0, c.V * (l / 2 - r) / abs(m)); })); }
   const adm = {hundimiento: ms[0].adm, asiento: qs}, v = {}; for (const k in o.exigido) if (F[k] !== undefined) v[k] = F[k] >= o.exigido[k] - 1e-9; v.asiento = s[o.punto] <= o.s_adm + 1e-6;
   return {...out, p, tB, tL, mecanismos: ms, F, v, s, neta, s0, adm, q_adm: min(adm.hundimiento, adm.asiento), manda: adm.hundimiento <= adm.asiento ? 'hundimiento' : 'asiento', resiste: r, presiones: presiones(c.V, o.B, o.corrida ? 1 : o.L, x.eB, x.eL), cumple: Object.values(v).every(Boolean)};
+}
+
+/* Eurocódigo 7, enfoque 2: acciones mayoradas desde el principio, terreno sin minorar y resistencia entre γR. Dos combinaciones, con la
+   carga vertical como desfavorable y como favorable, y siempre con los momentos y las horizontales mayorados. El agua, sin mayorar.
+   c y x: cargas y área eficaz sin mayorar, para el asiento y las presiones */
+const media = q => GF.G * (1 - q / 100) + GF.Q * q / 100;
+function combinaciones(o, c) {
+  const g = media(o.qH), Q = o.N * o.qN / 100, P = o.N - Q, MB = g * c.MB, ML = g * c.ML, HB = g * o.HB, HL = g * o.HL, f = (v, des, fav) => v * (v > 0 ? des : fav);
+  return [['Vertical desfavorable', f(P, GF.G, 1) + f(Q, GF.Q, 0) + GF.G * (c.W + c.t)], ['Vertical favorable', f(P, 1, GF.G) + f(Q, 0, GF.Q) + c.W + c.t]].map(([nombre, v]) => ({nombre, V: v - c.U, MB, ML, HB, HL, H: hypot(HB, HL)}));
+}
+function eurocodigo(o, c, x, out) {
+  const [gv, gh] = GR[o.situacion], p = c.V / x.A, base = capaEn(o, o.D), gN = media(o.qN), nulo = {F: 0, Fd: 0, Rd: 0, Rh: 0, ms: null};
+  const cs = combinaciones(o, c).map(k => {
+    if (k.V <= 0) return {...k, ...nulo}; const y = eficaz(o, k.V, k.MB, k.ML); if (y.b <= 1e-6) return {...k, ...y, ...nulo}; const tB = abs(k.HB) / k.V, tL = abs(k.HL) / k.V, q = k.V / y.A;
+    const ms = mecanismos(o, {tB: y.gira ? tL : tB, tL: y.gira ? tB : tL, H: k.H, V: k.V}, y); exige(ms.length, 'El terreno bajo la zapata no tiene resistencia definida'); ms.forEach(m => { m.F = m.adm / q; });
+    const R = []; if (base.phi > 0) R.push(['Con drenaje', k.V * min(.8 * tan(base.phi * G), o.prefabricada ? tan(base.phi * G * 2 / 3) : INF) / gh]); if (base.su !== null) R.push(['Sin drenaje', min(base.su * y.A / gh, .4 * k.V)]); if (!R.length) R.push(['Sin rozamiento', 0]); const r = R.reduce((m, v) => v[1] < m[1] ? v : m);
+    return {...k, ...y, p: q, ms, Rd: ms[0].adm * y.A, F: ms[0].F, Rh: r[1], resiste: r, Fd: k.H > 0 ? r[1] / k.H : INF};
+  }), peor = cs.reduce((a, b) => b.F < a.F ? b : a), desliza = cs.reduce((a, b) => b.Fd < a.Fd ? b : a), F = {hundimiento: peor.F, deslizamiento: desliza.Fd};
+  // Presión de servicio que agotaría la resistencia, para compararla con la del asiento y con las otras normas
+  const s0 = sigma(o, o.D) - u(o, o.D), neta = p - s0, s = asiento(o, x.b, x.l, neta), adm = {hundimiento: peor.ms ? max(0, p + (peor.Rd - peor.V) / (gN * x.A)) : 0, asiento: s0 + presionAsiento(o, x.b, x.l)}, v = {hundimiento: F.hundimiento >= 1 - 1e-9, deslizamiento: F.deslizamiento >= 1 - 1e-9, asiento: s[o.punto] <= o.s_adm + 1e-6};
+  const ms = peor.ms ?? cs.find(k => k.ms)?.ms ?? mecanismos(o, {H: 0, V: c.V}, x).map(m => ({...m, F: 0}));
+  return {...out, p, mecanismos: ms, combinaciones: cs, peor, desliza, parciales: {v: gv, h: gh, N: gN, H: media(o.qH)}, excentrica: cs.some(k => k.V <= 0 || abs(k.eB) > o.B / 3 || !o.corrida && abs(k.eL) > o.L / 3), F, v, s, neta, s0, adm, q_adm: min(adm.hundimiento, adm.asiento), manda: adm.hundimiento <= adm.asiento ? 'hundimiento' : 'asiento', resiste: desliza.resiste ?? ['Sin apoyo', 0], presiones: presiones(c.V, o.B, o.corrida ? 1 : o.L, x.eB, x.eL), cumple: Object.values(v).every(Boolean)};
 }
 
 /* Carga vertical admisible, con todas las cargas creciendo a la vez: misma excentricidad e inclinación en la coronación */
@@ -127,12 +158,12 @@ function abaco(d, {de = .5, a = 4, n = 35, centrada = true} = {}) {
   const k = d.corrida ? null : d.L / d.B, v = [], o = crear(d);
   for (let i = 0; i <= n; i++) {
     const B = de + (a - de) * i / n, L = k === null ? d.L ?? null : k * B; if (k === null && L !== null && L < B) break; const e = {...o, B, L, ...(centrada ? {MB: 0, ML: 0, HB: 0, HL: 0} : {})}, c = cargas(e), p = {B, L}; v.push(p);
-    if (centrada) { const x = {b: min(B, L ?? INF), l: L === null ? INF : max(B, L)}; p.hundimiento = mecanismos(e, {}, x)[0].adm; p.asiento = sigma(e, e.D) - u(e, e.D) + presionAsiento(e, x.b, x.l); p.N = min(p.hundimiento, p.asiento) * c.A - (c.W + c.t - c.U); }
+    if (centrada) { const x = {b: min(B, L ?? INF), l: L === null ? INF : max(B, L)}; p.hundimiento = mecanismos(e, {}, x)[0].adm; if (e.norma === 'ec7') p.hundimiento = ((p.hundimiento * c.A - GF.G * (c.W + c.t) + c.U) / media(e.qN) + c.W + c.t - c.U) / c.A; p.asiento = sigma(e, e.D) - u(e, e.D) + presionAsiento(e, x.b, x.l); p.N = min(p.hundimiento, p.asiento) * c.A - (c.W + c.t - c.U); }
     else { const r = comprobar(e); if (!r.flota && !r.vuelca) { p.hundimiento = r.adm.hundimiento; p.asiento = r.adm.asiento; p.p = r.p; p.cumple = r.cumple; } }
   }
   return v;
 }
 
-const API = {NORMAS, GW, crear, sigma, u, factoresN, hundimiento, mecanismos, asiento, presionAsiento, limite, enEsquina, presiones, cargas, comprobar, cargaAdmisible, anchoNecesario, abaco};
+const API = {NORMAS, GR, GF, media, combinaciones, GW, crear, sigma, u, factoresN, hundimiento, mecanismos, asiento, presionAsiento, limite, enEsquina, presiones, cargas, comprobar, cargaAdmisible, anchoNecesario, abaco};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.ZAPATAS = API;
 })(typeof window === 'undefined' ? globalThis : window);

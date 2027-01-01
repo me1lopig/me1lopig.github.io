@@ -2,7 +2,7 @@
 
 > **App académica en desarrollo. No debe usarse en cálculos profesionales.**
 
-Zapatas aisladas B×L y corridas de muro: presión y carga admisibles por hundimiento y por asiento, deslizamiento, vuelco, presiones en la base y ancho necesario. Con dos normas, para comparar: **CTE DB-SE-C** y ***Guía de cimentaciones en obras de carretera*** (Ministerio de Fomento, 3.ª edición, 2009).
+Zapatas aisladas B×L y corridas de muro: presión y carga admisibles por hundimiento y por asiento, deslizamiento, vuelco, presiones en la base y ancho necesario. Con tres normas, para comparar: **CTE DB-SE-C**, ***Guía de cimentaciones en obras de carretera*** (Ministerio de Fomento, 3.ª edición, 2009) y **Eurocódigo 7** (UNE-EN 1997-1, con su anejo nacional).
 
 > **La Guía está retirada** para proyectar en la Red de Carreteras del Estado, donde se aplica el Eurocódigo 7. Aquí sirve solo para comparar y aprender.
 
@@ -28,6 +28,9 @@ Z.anchoNecesario(d);                // m, con la misma relación L/B
 Z.abaco(d, {de: 0.5, a: 4});        // presión admisible según el ancho
 
 Z.comprobar({norma: 'guia', corrida: true, L: 12, B: 1.2, h: 0.5, D: 1, N: 170, capas: [{gamma: 18, phi: 30, E: 22}]});
+
+// Eurocódigo 7. qN y qH: % variable de la vertical y de momentos y horizontales
+Z.comprobar({norma: 'ec7', situacion: 'edificacion', B: 2, L: 2.5, h: 0.6, D: 1.5, N: 1100, MB: 90, HB: 60, qN: 30, qH: 30, capas: [{gamma: 18.5, phi: 33, E: 30}]}).combinaciones;   // V, H, Rd, F…
 ```
 
 kN, m, kPa y grados; `E` en MPa y asientos en mm. En la corrida, las cargas van por metro y `L` es el largo del muro (`null`, muy largo). Las cargas llegan sin mayorar a la cara superior de la zapata.
@@ -86,6 +89,23 @@ Sin drenaje:
 ```math
 i_c = \frac{1}{2}\left(1+\sqrt{1-\frac{H}{B^*L^*\,s_u}}\right)
 ```
+
+### Eurocódigo 7
+
+Enfoque de proyecto 2, el del anejo nacional: se mayoran las acciones desde el principio, no se minora el terreno y la resistencia se divide por un coeficiente.
+
+| Coeficiente | Edificación | Otras obras | Recomendado en Europa |
+|---|---|---|---|
+| Hundimiento $`\gamma_{R;v}`$ | 2,15 | 1,85 | 1,4 |
+| Deslizamiento $`\gamma_{R;h}`$ | 1,10 | 1,10 | 1,1 |
+
+- **Acciones:** 1,35 las permanentes y 1,5 las variables; las favorables, 1 y 0. El agua, sin mayorar. Se prueban dos combinaciones, con la vertical como desfavorable y como favorable, y siempre con momentos y horizontales mayorados.
+- **Resistencia, anejo D:** $`N_\gamma = 2(N_q-1)\,\mathrm{tg}\,\varphi`$, $`s_q = 1 + \mathrm{sen}\,\varphi\,B^*/L^*`$, $`s_\gamma = 1 - 0{,}3\,B^*/L^*`$, $`s_c = \frac{s_q N_q - 1}{N_q-1}`$; sin drenaje, $`s_c = 1 + 0{,}2\,B^*/L^*`$.
+- **Inclinación:** $`i_q = \left[1 - \frac{H}{V + A^* c'\,\mathrm{cotg}\,\varphi}\right]^m`$, $`i_\gamma`$ con $`m+1`$ e $`i_c = i_q - \frac{1-i_q}{N_c\,\mathrm{tg}\,\varphi}`$. El exponente va de $`m_B = \frac{2+B^*/L^*}{1+B^*/L^*}`$ a $`m_L = \frac{2+L^*/B^*}{1+L^*/B^*}`$ según la dirección de la fuerza.
+- **De la guía del Ministerio** [4], porque el anejo D no los da: el peso con agua, $`\gamma' + \frac{h_w}{1{,}5\,B^*}(\gamma-\gamma')`$, y los factores de talud.
+- **Deslizamiento:** $`0{,}8\,\mathrm{tg}\,\varphi'`$ sin cohesión; sin drenaje, $`A^* s_u`$ y como mucho $`0{,}4\,V`$.
+- **Comparación.** La presión admisible se da en valores de servicio: la que, sin mayorar, agota la resistencia de cálculo. El coeficiente global es $`\gamma_{R;v}`$ por el medio de las acciones. En edificación y con un 30 % variable, 2,15 × 1,395 = 3,0, el mismo del CTE.
+- **No incluye** situaciones accidentales ni sísmicas, coeficientes ψ ni estabilidad global.
 
 ### 3. Presión admisible por hundimiento
 
@@ -204,6 +224,15 @@ node --test calculos_aplicacion/zapatas/tests/*.test.cjs      # desde la raíz d
 | País Vasco [2], 2, asiento en el centro (mm) | 25,2 | 25,1 |
 | Sevilla [3], corrida de un muro: hundimiento y coeficiente | 353,0 · 6,14 | 353,0 · 6,14 |
 
+| Eurocódigo 7, pila en arena | Publicado [4] | Este motor |
+|---|---|---|
+| Ejemplo 4, resistencia de cálculo, combinaciones 1a y 1b (kN) | 32.600 · 32.577 | 32.643 · 32.660 |
+| 2a y 2b | 9.857 · 11.451 | 9.892 · 11.461 |
+| 3a y 3b | 15.688 · 10.329 | 15.746 · 10.354 |
+| 4a y 4b | 29.652 · 27.166 | 29.705 · 27.275 |
+| Orr (2008), sin drenaje, valores europeos: acción y resistencia | 2.178,9 · 2.203,6 | 2.178,9 · 2.203,6 |
+
+- **Ejemplo 4.** Se compara la resistencia con las acciones y el área eficaz publicadas, no la comprobación entera: la guía no detalla el reparto de las cargas.
 - **De la Guía no se ha encontrado ningún caso publicado.** Se comprueba con los factores de carga de su tabla 4.6 y con la app de [muros](../muros/), que da lo mismo en 2.000 casos al azar con talud, agua e inclinación.
 - **Asientos.** Se comparan con la integración directa de las deformaciones de Boussinesq bajo el centro, en tres capas, y con la fórmula de zapata rígida de la Guía, de la que se apartan menos de un 8 %.
 - **Asiento del ejercicio 5 del País Vasco**, arcilla de 10 m sobre roca: allí 24,9 mm y aquí 26,3 mm.
@@ -211,4 +240,4 @@ node --test calculos_aplicacion/zapatas/tests/*.test.cjs      # desde la raíz d
 
 Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`.
 
-[1] Navarro Carrasco, S. (2022). [Colección de ejercicios de Geotecnia y cimentaciones](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5). UPCT. [2] [Universidad del País Vasco, tema 7](https://ocw.ehu.eus/file.php/84/tema-7/ejercicios-tema-7.pdf). [3] [Universidad de Sevilla](https://area.us.es/ingterreno/ingterreno/descargas/PDF/P2_4_08_01.pdf). Normas: [CTE DB-SE-C, anejo F](https://normatia.com/es/normativa/cte-db-se/c-2019/anejo-f-modelos-de-referencia-para-el-calculo-de-cimentaciones-y-elementos-de-contencion/) y [Guía de cimentaciones](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf).
+[1] Navarro Carrasco, S. (2022). [Colección de ejercicios de Geotecnia y cimentaciones](https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5). UPCT. [2] [Universidad del País Vasco, tema 7](https://ocw.ehu.eus/file.php/84/tema-7/ejercicios-tema-7.pdf). [3] [Universidad de Sevilla](https://area.us.es/ingterreno/ingterreno/descargas/PDF/P2_4_08_01.pdf). [4] Ministerio de Transportes: [anejo nacional](https://cdn.mitma.gob.es/portal-web-drupal/carreteras/normativa/AN_UNE-EN%201997-1.pdf), [guía de cimentaciones superficiales con Eurocódigo 7](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/21_eurocodigos/guia_cimentaciones_con_ec7._cimentaciones_superficiales.pdf) y [ejemplos](https://cdn.mitma.gob.es/portal-web-drupal/carreteras/normativa/21_3/guia_cimentaciones_con_eurocodigo_7._ejemplos_cimentaciones_superficiales.pdf). Normas: [CTE DB-SE-C, anejo F](https://normatia.com/es/normativa/cte-db-se/c-2019/anejo-f-modelos-de-referencia-para-el-calculo-de-cimentaciones-y-elementos-de-contencion/) y [Guía de cimentaciones](https://cdn.transportes.gob.es/portal-web-transportes/carreteras/normativa_tecnica/08_geologia_geotecnia/0710401.pdf).

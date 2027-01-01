@@ -34,6 +34,24 @@ test('Guía: lo mismo que la app de muros en 2.000 casos al azar, con talud, agu
   }
 });
 
+/* ---------- Hundimiento con el Eurocódigo 7 ---------- */
+test('Eurocódigo 7: ejemplo 4 de la guía del Ministerio, ocho combinaciones', () => {
+  const o = Z.crear({norma: 'ec7', situacion: 'otras', B: 3, L: 8.5, h: 1, D: 2.5, agua: 4, capas: [{gamma: 19.6, gamma_sat: 21, phi: 35}]});
+  for (const [n, V, HB, HL, b, l, Rd, iq, ig, sq, sg] of [['1a', 12157, 90, 0, 2.88, 7.60, 32600, .987, .980, 1.218, .886], ['1b', 12157, 0, 224, 3, 7.28, 32577, .976, .958, 1.236, .876], ['2a', 6670, 688, 0, 1.23, 8.29, 9857, .816, .732, 1.085, .956], ['2b', 6670, 598, 224, 1.44, 7.71, 11451, .838, .758, 1.107, .944],
+    ['3a', 10283, 688, 0, 1.74, 7.96, 15688, .882, .823, 1.125, .935], ['3b', 7675, 688, 0, 1.31, 7.77, 10329, .840, .765, 1.097, .950], ['4a', 11362, 0, 224, 2.91, 6.87, 29652, .974, .955, 1.243, .873], ['4b', 8753, 0, 224, 2.89, 6.38, 27166, .967, .942, 1.260, .864]]) {
+    const h = Z.hundimiento(o, o.capas[0], b, l, 2.5, {tB: HB / V, tL: HL / V, H: Math.hypot(HB, HL), V}); cerca(h.q * b * l / Z.GR.otras[0], Rd, .005, n + ', Rd'); for (const [x, y] of [[h.i.q, iq], [h.i.g, ig], [h.s.q, sq], [h.s.g, sg]]) assert.ok(abs(x - y) < .0012, `${n}: ${x} y ${y}`);
+  }
+});
+test('Eurocódigo 7: ejemplo de Orr (2008), sin drenaje y con los valores europeos', () => { const r = Z.comprobar({norma: 'ec7', situacion: 'europa', B: 1.57, L: 1.57, h: .8, D: .8, gamma_h: 24, N: 1500, qN: 40, capas: [{gamma: 22, su: 200, phi: 0}]}); cerca(r.peor.V, 2178.9, 1e-4, 'Vd'); cerca(r.peor.Rd, 2203.6, 1e-4, 'Rd'); assert.ok(r.v.hundimiento); });
+test('Eurocódigo 7: combinaciones, deslizamiento y coeficiente global, a mano', () => {
+  const d = {norma: 'ec7', B: 2, L: 3, h: .5, D: 1.5, N: 600, qN: 25, qH: 100, MB: 60, HB: 90, agua: 1, capas: [{gamma: 18, gamma_sat: 20, phi: 30, E: 40}]}, r = Z.comprobar(d), [a, b] = r.combinaciones, P = 25 * .5 * 6 + 18 * 6, U = 9.81 * .5 * 6;
+  cerca(a.V, 1.35 * (450 + P) + 1.5 * 150 - U, 1e-12, 'desfavorable'); cerca(b.V, 450 + P - U, 1e-12, 'favorable'); cerca(a.eB, 1.5 * 105 / a.V, 1e-12, 'e'); cerca(r.F.deslizamiento, b.V * .8 * tan(30 * G) / 1.1 / 135, 1e-12, 'deslizamiento'); assert.equal(r.desliza.nombre, 'Vertical favorable');
+  assert.deepEqual(r.exigido, {hundimiento: 1, deslizamiento: 1}); cerca(2.15 * Z.media(30), 3, .001, 'en edificación, con un 30 % variable, equivale a 3');
+  const t = {norma: 'ec7', B: 3, L: 3, h: .5, D: .5, N: 60, HB: 150, capas: [{gamma: 19, su: 100, phi: 0}]}; cerca(Z.comprobar(t).desliza.Rh, .4 * Z.comprobar(t).desliza.V, 1e-12, 'sin drenaje, como mucho 0,4 V');
+  assert.equal(Z.comprobar({...d, N: 100, MB: 150}).F.hundimiento, 0); assert.ok(Z.comprobar({...d, qN: 0, qH: 0}).F.hundimiento > Z.comprobar({...d, qN: 100, qH: 100}).F.hundimiento);
+});
+test('Eurocódigo 7: con la fuerza según B, la corrida usa m = 2, y según L reduce menos', () => { const o = Z.crear({norma: 'ec7', corrida: true, B: 2, D: 1, capas: [{gamma: 18, phi: 30, c: 5}]}), f = x => Z.hundimiento(o, o.capas[0], 2, Infinity, 1, {H: 50, V: 400, ...x}).i, k = 1 - 50 / (400 + 2 * 5 / tan(30 * G)); cerca(f({tB: .125}).q, k ** 2, 1e-12, 'mB'); cerca(f({tB: .125}).g, k ** 3, 1e-12, 'iγ'); cerca(f({tL: .125}).q, k, 1e-12, 'mL'); });
+
 /* ---------- Asientos ---------- */
 const terreno = (E, nu, x = {}) => ({...nada, B: 1, L: 1, capas: [{gamma: 1e-9, phi: 30, E, nu}], ...x});
 test('Asientos: arcilla de la Universidad del País Vasco, ejercicio 2, y Boussinesq en la esquina', () => { cerca(Z.asiento(Z.crear(terreno(15, .5)), 3, 3, 150).centro, 25.2, .006, 'centro'); cerca(Z.enEsquina(1, 1, 1), .1752, .0005, 'm = n = 1'); cerca(Z.enEsquina(2, 3, 1), .2378, .0005, 'm = 2, n = 3'); });
@@ -63,10 +81,10 @@ test('Capa blanda debajo: manda si es débil, a cualquier profundidad', () => {
   assert.equal(mec({B: 2, L: 2, D: 1, firme: 4, capas: [{gamma: 19, phi: 36}, {techo: 5, gamma: 18, su: 5}]}).length, 1);      // por debajo de la base rígida no cuenta
 });
 test('Búsquedas: la carga admisible agota una comprobación y el ancho es el justo', () => {
-  for (const norma of ['cte', 'guia']) for (const x of [{}, {corrida: true, L: null, N: 120, MB: 10, HB: 8}, {MB: 150, HB: 60, ML: 50}]) {
+  for (const norma of ['cte', 'guia', 'ec7']) for (const x of [{}, {corrida: true, L: null, N: 120, MB: 10, HB: 8}, {MB: 150, HB: 60, ML: 50}]) {
     const d = {norma, B: 1.8, L: 2.2, h: .5, D: 1.2, N: 700, agua: 2, capas: [{gamma: 19, gamma_sat: 20.5, phi: 31, E: 25}, {techo: 3, gamma: 19, gamma_sat: 20, su: 80, c: 8, phi: 25, E: 12}], ...x}, N = Z.cargaAdmisible(d), k = N / d.N, con = f => Z.comprobar({...d, N: f * d.N, MB: f * (d.MB ?? 0), ML: f * (d.ML ?? 0), HB: f * (d.HB ?? 0)}), bien = r => r.v.hundimiento && r.v.asiento;
     assert.ok(bien(con(k * .999)) && !bien(con(k * 1.001)), `carga ${norma}`); const B = Z.anchoNecesario(d), e = B => ({...d, B, L: d.corrida ? null : B * d.L / d.B}); assert.ok(Z.comprobar(e(B)).cumple && !Z.comprobar(e(B * .998)).cumple, `ancho ${norma}`);
   }
 });
-test('Ábaco: coincide con la comprobación directa', () => { const d = {B: 2, L: 3, D: 1, N: 500, capas: [{gamma: 18, phi: 32, E: 20}]}; for (const p of Z.abaco(d, {de: 1, a: 3, n: 4})) { const N = p.N, r = Z.comprobar({...d, B: p.B, L: p.L, N}); cerca(r.p, r.q_adm, 1e-6, `B = ${p.B}`); } });
+test('Ábaco: coincide con la comprobación directa', () => { for (const norma of ['cte', 'guia', 'ec7']) for (const agua of [null, .5]) { const d = {norma, agua, B: 2, L: 3, D: 1, N: 500, capas: [{gamma: 18, phi: 32, E: 20}]}; for (const p of Z.abaco(d, {de: 1, a: 3, n: 4})) { const N = p.N, r = Z.comprobar({...d, B: p.B, L: p.L, N}); cerca(r.p, r.q_adm, 1e-6, `B = ${p.B}, ${norma}`); } } });
 test('Datos imposibles', () => { const d = {B: 2, L: 2, N: 100, capas: [{gamma: 18, phi: 30}]}; for (const x of [{B: 0}, {D: .3, h: .5}, {capas: []}, {capas: [{gamma: 18}]}, {capas: [{gamma: 18, phi: 30}, {techo: 0, gamma: 18, phi: 30}]}, {situacion: 'otra'}, {firme: .5}]) assert.throws(() => Z.comprobar({...d, ...x})); assert.equal(Z.comprobar({...d, MB: 200}).vuelca, true); assert.equal(Z.comprobar({...d, N: -500}).flota, true); });
