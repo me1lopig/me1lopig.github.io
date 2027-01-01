@@ -1,8 +1,10 @@
 # Zapatas: carga admisible
 
+> **App académica en desarrollo. No debe usarse en cálculos profesionales.**
+
 Zapatas aisladas B×L y corridas de muro: presión y carga admisibles por hundimiento y por asiento, deslizamiento, vuelco, presiones en la base y ancho necesario. Con dos normas, para comparar: **CTE DB-SE-C** y ***Guía de cimentaciones en obras de carretera*** (Ministerio de Fomento, 3.ª edición, 2009).
 
-> **La Guía está retirada** para proyectar en la Red de Carreteras del Estado, donde se aplica el Eurocódigo 7. Sirve para comparar, revisar, predimensionar o aprender.
+> **La Guía está retirada** para proyectar en la Red de Carreteras del Estado, donde se aplica el Eurocódigo 7. Aquí sirve solo para comparar y aprender.
 
 **Aplicación web:** <https://me1lopig.github.io/calculos_aplicacion/zapatas/>. Calcula en el navegador, sin instalar nada y sin enviar datos.
 

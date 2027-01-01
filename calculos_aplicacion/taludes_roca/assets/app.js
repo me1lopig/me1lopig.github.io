@@ -315,7 +315,7 @@ $('csv').onclick = () => {
   F.push([], ['SMR', 'Rotura', 'F1', 'F2', 'F3', 'F4', 'SMR, Romana', 'SMR, Tomás'].map(q), ...A.smrTodo().map(r => [q(r.nombre), q(r.tipo === 'cuna' ? 'cuña' : r.tipo), n(r.F1, 2), n(r.F2, 2), n(r.F3, 0), n(r.F4, 0), n(r.smr, 1), n(r.continua.smr, 1)]));
   const m = A.macizo().r, k = A.caida(); if (m) F.push([], ['Macizo', 'Bishop', 'Spencer', 'Cohesión equivalente (kPa)', 'Rozamiento equivalente (°)', 'Centro x (m)', 'Centro y (m)', 'Radio (m)'].map(q), [q('Rotura circular'), n(m.F), n(m.spencer ?? NaN), n(m.equivalente.c, 1), n(m.equivalente.phi, 2), ...m.circulo.map(v => n(v, 2))]);
   if (!k.e) F.push([], [q('Caída de rocas: retenidos (%)'), n(100 * (1 - k.fuera), 1)], ...k.cun.anchos.map(a => [q('Anchura para retener el ' + 100 * a.q + ' % (m)'), n(a.ancho, 2)]), ['Distancia al pie (m)', 'Bloques que pasan (%)', 'Altura del centro, 95 % (m)', 'Energía, 95 % (kJ)'].map(q), ...k.linea.filter(l => l.pasan > 0).map(l => [n(l.x, 2), n(100 * l.pasan, 1), n(l.h95, 2), n(l.E95, 1)])); const fs = A.usa(); if (fs.length) F.push([], ['Familia medida', 'Buzamiento (°)', 'Dirección (°)', 'Medidas', 'K de Fisher', 'Cono del 95 % (°)'].map(q), ...fs.map((f, i) => [q('J' + (i + 1)), n(f.buz, 1), n(f.dir, 1), f.N, n(f.K, 1), n(f.cono ?? NaN, 2)]));
-  descargar('talud-roca.csv', '\ufeff' + F.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+  descargar('talud-roca.csv', '\ufeff"App académica en desarrollo. No debe usarse en cálculos profesionales"\r\n' + F.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 };
 
 let previo = null; try { previo = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { /* datos guardados ilegibles */ }

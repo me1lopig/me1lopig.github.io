@@ -1,5 +1,7 @@
 # Taludes en roca
 
+> **App académica en desarrollo. No debe usarse en cálculos profesionales.**
+
 De las medidas de campo a la cuneta: familias de juntas, mecanismos de rotura posibles, SMR, coeficiente de seguridad de la rotura plana, de la cuña, del vuelco y del macizo fracturado, y caída de rocas.
 
 **Aplicación web:** <https://me1lopig.github.io/calculos_aplicacion/taludes_roca/>. Calcula en el navegador, sin instalar nada y sin enviar datos.

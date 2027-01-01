@@ -370,7 +370,7 @@ $('csv').onclick = () => {
   for (const f of R.fases) filas.push([q(f.nombre), n(100 * f.pasivo_movilizado, 1), ...COEF.map(([k]) => f[k] === null ? '' : n(f[k], 3))]);
   filas.push([], ['Fase', 'z (m)', 'u (mm)', 'V encima (kN/m)', 'V debajo (kN/m)', 'M (kNm/m)'].map(q));
   for (const f of R.fases) R.z.forEach((z, i) => filas.push([q(f.nombre), n(z, 3), n(1000 * f.u[i], 4), n(f.V[i], 3), n(f.V_inf[i], 3), n(f.M[i], 3)]));
-  descargar('pantalla.csv', '\ufeff' + filas.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+  descargar('pantalla.csv', '\ufeff"App académica en desarrollo. No debe usarse en cálculos profesionales"\r\n' + filas.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 };
 
 let previo = null; try { previo = JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { /* datos guardados ilegibles */ }

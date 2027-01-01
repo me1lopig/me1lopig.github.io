@@ -2,14 +2,15 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comprobación de muros de contención · Germán López Pineda</title>
 <meta name="description" content="Deslizamiento, vuelco, hundimiento y estabilidad global de muros de contención de hormigón según la Guía de cimentaciones en obras de carretera, con agua y sismo. Se calcula en el navegador.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/lab.css?v=1">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lab.css?v=2">
 <link rel="stylesheet" href="assets/muros.css?v=2">
 </head><body>
-<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="./" aria-current="page"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M8 7h10v11H8z" fill="#d79a63"/><path d="M4 3h4v15h9v4H0v-4h4z" fill="#fff"/></svg>Cálculos de aplicación</a><a href="../pantallas/">Pantallas</a><a href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../MS/">Mecánica de Suelos</a><a class="otro" href="../../">me1lopig.github.io</a></nav>
+<header class="lab"><div class="wrap"><nav id="labnav" aria-label="Sitio"><a class="casa" href="../"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M8 7h10v11H8z" fill="#d79a63"/><path d="M4 3h4v15h9v4H0v-4h4z" fill="#fff"/></svg>Cálculos de aplicación</a><a href="../zapatas/">Zapatas</a><a href="./" aria-current="page">Muros</a><a href="../pantallas/">Pantallas</a><a href="../taludes/">Taludes</a><a href="../taludes_roca/">Taludes en roca</a><a class="otro" href="../../Laboratorio_Virtual/">Laboratorio Virtual</a><a href="../../">me1lopig.github.io</a></nav>
 <div class="fila"><div><h1>Comprobación de muros</h1><p>Deslizamiento, vuelco, hundimiento y estabilidad global, según la Guía de cimentaciones en obras de carretera</p></div><div class="cinta"><div id="ejemplos" role="group" aria-label="Cargar un ejemplo"></div></div></div></div></header>
 <div class="wrap">
-<p class="aviso norma"><b>La Guía está retirada.</b> En la Red de Carreteras del Estado, los muros se proyectan con Eurocódigos (Orden Circular 1/2019). Úsala para revisar muros existentes, predimensionar o aprender.</p>
+<p class="academica" role="note"><strong>App académica en desarrollo.</strong> No debe usarse en cálculos profesionales.</p>
+<p class="aviso norma"><b>La Guía está retirada.</b> En la Red de Carreteras del Estado, los muros se proyectan con Eurocódigos (Orden Circular 1/2019). Aquí sirve solo para aprender.</p>
 <div id="controls"><div id="combis" class="fases" role="group" aria-label="Combinación que se muestra"></div></div>
 <div id="warn" role="alert"></div>
 <main><div id="form"></div>
@@ -46,6 +47,6 @@
 <p>Coulomb y Mononobe-Okabe se comprueban además con una cuña de tanteo, y los esfuerzos de la zapata con el equilibrio del nudo. El hundimiento se comprueba con las fórmulas y la tabla de la Guía, pero falta contrastarlo con un caso publicado.</p>
 <p>La estabilidad global se compara con un cálculo escrito aparte y con la solución exacta de un corte en arcilla; las diferencias son del 0,4 % como mucho. No he encontrado un muro publicado con todos los datos para contrastarla.</p>
 <p><b>No incluye</b> asientos, armado, empuje de compactación, cargas en faja, empuje hidrodinámico, zapatas inclinadas ni muros de suelo reforzado.</p></details>
-<p class="pie">Herramienta en desarrollo. No sustituye el cálculo de un proyecto. Los datos no salen de tu navegador.</p></div>
-<script src="../taludes/assets/motor.js?v=3"></script><script src="assets/motor.js?v=3"></script><script src="assets/global.js?v=2"></script><script src="assets/app.js?v=2"></script>
+<p class="pie">App académica en desarrollo: no debe usarse en cálculos profesionales. Los datos no salen de tu navegador. La teoría está en los <a href="../../MS/">apuntes de Mecánica de Suelos</a>.</p></div>
+<script src="../taludes/assets/motor.js?v=3"></script><script src="assets/motor.js?v=3"></script><script src="assets/global.js?v=2"></script><script src="assets/app.js?v=3"></script>
 </body></html>

@@ -45,6 +45,10 @@ La carpeta `laberinto-de-falken/` contiene una guía de herramientas para el cá
 
 La carpeta `calculo-estructuras/` contiene el material docente de cálculo de estructuras y geotecnia (antes en Google Sites), publicado en <https://me1lopig.github.io/calculo-estructuras/>. Tiene su propio [README](calculo-estructuras/README.md).
 
+## 📐 Cálculos de aplicación
+
+La carpeta `calculos_aplicacion/` contiene cinco apps académicas de cálculo geotécnico: zapatas, muros de contención, pantallas, taludes y taludes en roca, con portada en <https://me1lopig.github.io/calculos_aplicacion/>. Están en desarrollo y **no deben usarse en cálculos profesionales**. Cada una tiene su propio README.
+
 ## 🛠️ Tecnología
 
 HTML, CSS y JavaScript sin dependencias ni compilación. Las tarjetas están en el propio HTML, así que la web funciona y se indexa aunque JavaScript esté desactivado; el script solo añade la búsqueda y los filtros. Los iconos se definen una sola vez (`<symbol>`) y se reutilizan con `<use>`. El generador solo usa la biblioteca estándar de Python. Fuentes Sora y Outfit de Google Fonts.

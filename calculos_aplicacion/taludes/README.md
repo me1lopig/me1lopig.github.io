@@ -1,5 +1,7 @@
 # Estabilidad de taludes
 
+> **App académica en desarrollo. No debe usarse en cálculos profesionales.**
+
 Coeficiente de seguridad de un talud por equilibrio límite, con superficies circulares y rebanadas, por cinco métodos: Fellenius, Bishop simplificado, Janbu simplificado, Spencer y Morgenstern-Price.
 
 **Aplicación web:** <https://me1lopig.github.io/calculos_aplicacion/taludes/>. Calcula en el navegador, sin instalar nada y sin enviar datos.
