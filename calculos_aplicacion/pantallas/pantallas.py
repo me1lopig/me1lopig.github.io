@@ -21,14 +21,15 @@ T    carga de un apoyo, positiva si empuja la pantalla contra el terreno
      (puntal comprimido o anclaje traccionado).
 """
 
-from dataclasses import dataclass, field
-from math import cos, pi, radians, sin, sqrt
+from dataclasses import dataclass, field, replace
+from math import cos, floor, pi, radians, sin, sqrt
 from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
 GAMMA_W = 9.81
 SECO = float("inf")  # nivel freático inexistente
+MARGEN = 1.5  # por debajo de este coeficiente se avisa: pasivo, fondo y sifonamiento
 
 
 # ---------------------------------------------------------------------------
@@ -196,6 +197,9 @@ class ResultadoFase:
     apoyos                 carga horizontal por metro de cada apoyo (kN/m)
     axiles                 carga axial de cada unidad (kN)
     pasivo_movilizado      empuje / pasivo disponible bajo la excavación
+    fondo                  coeficiente frente a la rotura del fondo; None si el pie no está
+                           en un estrato sin drenaje
+    sifonamiento           peso del terreno / empuje del flujo que sube; None sin filtración
     """
     nombre: str
     excavacion: float
@@ -216,6 +220,8 @@ class ResultadoFase:
     pasivo_movilizado: float
     iteraciones: int
     avisos: List[str] = field(default_factory=list)
+    fondo: Optional[float] = None
+    sifonamiento: Optional[float] = None
 
 
 @dataclass
@@ -283,6 +289,11 @@ def newton(K, respuesta, a, tol, diverge):
         if np.all(np.abs(R) < tol):
             return a, it
     return None, it
+
+
+def _coma(x):
+    """Dos decimales, sin redondear hacia arriba"""
+    return f"{floor(x * 100 + 1e-7) / 100:.2f}".replace(".", ",")
 
 
 class _Lado:
@@ -448,6 +459,27 @@ class Calculo:
         return (-i * GAMMA_W * np.maximum(self.zg - zwt, 0),
                 i * GAMMA_W * np.maximum(self.zg - entrada, 0))
 
+    def _fondo(self, fase, zwt, zwe, q):
+        """
+        Rotura del fondo por debajo del pie, sin drenaje: 5,14 su entre la diferencia de
+        tensión vertical total a los dos lados, al nivel del pie. No cuenta la adherencia
+        ni las dimensiones de la excavación, del lado de la seguridad.
+        """
+        H = self.pantalla.longitud
+        e = [e for e in self.estratos if e.techo <= H][-1]
+        if e.drenado or fase.excavacion <= 0:
+            return None
+        neta = float((self.tension_total(0.0, zwt, q, [H]) - self.tension_total(fase.excavacion, zwe, 0.0, [H]))[0])
+        return (pi + 2) * e.c / neta if neta > 0 else None
+
+    def _sifonamiento(self, fase, zwe, extra):
+        """Peso sumergido del terreno bajo la excavación entre la presión del flujo. La menor con z"""
+        g = (extra > 0) & (self.zg > fase.excavacion) & self.dato("drenado").astype(bool)
+        if not g.any():
+            return None
+        peso = self.tension_total(fase.excavacion, zwe, 0.0) - GAMMA_W * np.maximum(self.zg - zwe, 0)
+        return float(np.min(peso[g] / extra[g]))
+
     # -- solución ----------------------------------------------------------
 
     def _fuerzas(self, a):
@@ -494,7 +526,7 @@ class Calculo:
             raise fallo
         return a, it
 
-    def _resultado(self, a, it, nombre, excavacion, avisos):
+    def _resultado(self, a, it, nombre, excavacion, avisos, fondo, sifonamiento):
         u = self.B @ a
         pt, _ = self.trasdos.empuje(u)
         pe, _ = self.excav.empuje(u)
@@ -517,10 +549,16 @@ class Calculo:
                 V[i + 1] = V_inf[i] - c.sum()
                 M[i + 1] = M[i] + V_inf[i] * (self.z[i + 1] - self.z[i]) - c @ brazo
         disponible = self.wg @ self.excav.pp
+        movil = float(self.wg @ pe / disponible) if disponible > 0 else 1.0
+        # En arcilla el reposo ya es buena parte del pasivo: se pide además que se haya gastado la mitad de lo que queda
+        reposo = self.wg @ np.minimum(self.dato("k0") * self.excav.sv, self.excav.pp)
+        if excavacion > 0 and movil > 1 / MARGEN and self.wg @ pe - reposo > 0.5 * (disponible - reposo):
+            avisos.append(f"Se moviliza el {100 * movil:.0f} % del pasivo: queda poco margen antes de que ceda el pie. "
+                          "Más empotramiento, o un apoyo más bajo, lo aumentan")
         return ResultadoFase(
             nombre, excavacion, self.z, a[0::2].copy(), V, V_inf, M, self.zg, pt, pe,
             self.trasdos.agua, self.excav.agua, self.trasdos.pa, self.excav.pp, apoyos, axiles,
-            float(self.wg @ pe / disponible) if disponible > 0 else 1.0, it, avisos)
+            movil, it, avisos, fondo, sifonamiento)
 
     def calcular(self) -> Resultados:
         """Calcula todas las fases en orden."""
@@ -542,9 +580,15 @@ class Calculo:
             self.trasdos.nueva_fase(0.0, zwt, q, extra_t)
             sifon = self.excav.nueva_fase(f.excavacion, zwe, 0.0, extra_e)
             avisos = ["Tensión efectiva nula bajo la excavación: riesgo de sifonamiento"] if sifon else []
+            fondo, flujo = self._fondo(f, zwt, zwe, q), self._sifonamiento(f, zwe, extra_e)
+            if flujo is not None and flujo < MARGEN and not sifon:
+                avisos.append(f"Poco margen frente al sifonamiento: coeficiente {_coma(flujo)}, y suele pedirse {_coma(MARGEN)}")
+            if fondo is not None and fondo < MARGEN:
+                avisos.append(f"Poco margen frente a la rotura del fondo: coeficiente {_coma(fondo)}, y suele pedirse "
+                              f"{_coma(MARGEN)}. Es una estimación simplificada: compruébala aparte")
             a, it = self._resolver(a, f.nombre)
             self._guardar(a)
-            salida.append(self._resultado(a, it, f.nombre, f.excavacion, avisos))
+            salida.append(self._resultado(a, it, f.nombre, f.excavacion, avisos, fondo, flujo))
 
             if f.instalar:
                 tesar = [p for p in f.instalar if p.pretension > 0]
@@ -555,7 +599,7 @@ class Calculo:
                     nombre = f"{f.nombre} + tesado"
                     a, it = self._resolver(a, nombre)
                     self._guardar(a)
-                    salida.append(self._resultado(a, it, nombre, f.excavacion, avisos))
+                    salida.append(self._resultado(a, it, nombre, f.excavacion, avisos, fondo, flujo))
                     for p in tesar:  # se bloquea: a partir de aquí actúa su rigidez
                         self.apoyos[p] = (nudo[p.nombre], a[2 * nudo[p.nombre]], False)
         return Resultados(salida)
@@ -564,3 +608,20 @@ class Calculo:
         u = self.B @ a
         self.trasdos.guardar(u)
         self.excav.guardar(u)
+
+
+def clava_justa(calc: Calculo, factor: float = 1.2) -> bool:
+    """
+    True si, con la clava dividida por 'factor', alguna fase se queda sin equilibrio. Hace
+    falta sobre todo en voladizo: el pie gira, trabaja hacia los dos lados y el pasivo
+    movilizado, que es una media, no avisa aunque la pantalla esté cerca del límite.
+    """
+    H, e = calc.pantalla.longitud, max(f.excavacion for f in calc.fases)
+    corta = replace(calc.pantalla, longitud=e + (H - e) / factor)
+    try:
+        Calculo(corta, calc.estratos, calc.fases, calc.agua_inicial).calcular()
+    except ValueError as x:
+        if "no hay equilibrio" not in str(x):
+            raise
+        return True
+    return False

@@ -8,7 +8,7 @@ function igual(a, b, que) {
   for (const k of Object.keys(b)) igual(a[k], b[k], que + '.' + k);
 }
 for (const [nombre, c] of Object.entries(ref)) test('igual que el motor de Python: ' + nombre, () => {
-  const r = P.comprobar(c.datos); assert.equal(r.cumple, c.cumple); assert.equal(r.avisos.length, c.avisos); assert.equal(r.combinaciones.length, c.combinaciones.length);
+  const r = P.comprobar(c.datos); assert.equal(r.cumple, c.cumple); assert.deepEqual(r.avisos, c.avisos); assert.equal(r.combinaciones.length, c.combinaciones.length);
   r.combinaciones.forEach((x, i) => {
     const b = c.combinaciones[i], h = x.base.hundimiento, v = k => Object.fromEntries(Object.entries(x.comprobaciones).map(([m, y]) => [m, y[k]]));
     igual({nombre: x.nombre, F: v('F'), exigido: v('exigido'), hipotesis: v('hipotesis'), base: x.base, partes: h && [...h.partes, h.q, h.psi], alzado: x.esfuerzos.alzado, ley: x.esfuerzos.ley.filter((_, j) => j % 8 === 0), puntera: x.esfuerzos.puntera, talon: x.esfuerzos.talon}, b, nombre + ', ' + b.nombre);

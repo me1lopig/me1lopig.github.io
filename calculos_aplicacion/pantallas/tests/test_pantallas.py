@@ -245,6 +245,49 @@ def test_aviso_de_sifonamiento():
     assert any("sifonamiento" in a for a in r.avisos)
 
 
+def test_coeficiente_de_sifonamiento():
+    """Terreno homogéneo: gradiente crítico entre el gradiente medio del recorrido"""
+    f = [Fase("1", 1, instalar=[Apoyo("P", 0.5, 1e6)]), Fase("2", 6.5, filtracion=True)]
+    r = calcula(9.5, f, [arena(c=40, gamma=16, gamma_sat=17)], agua_inicial=0)
+    i = 6.5 / (9.5 + 3)
+    assert r.fases[0].sifonamiento is None
+    assert np.isclose(r.fases[1].sifonamiento, (17 - pt.GAMMA_W) / pt.GAMMA_W / i, rtol=1e-9)
+    assert r.fases[1].sifonamiento < 1.5 and any("sifonamiento" in a for a in r.fases[1].avisos)
+
+
+def arcilla(su, **kw):
+    return arena(**{**dict(nombre="arcilla", gamma=18, gamma_sat=18, phi=0, c=su, kh=10e3, drenado=False), **kw})
+
+
+PUNTALES = [Fase("1", 2, sobrecarga=10, instalar=[Apoyo("P1", 1, 2e5)]), Fase("2", 5, instalar=[Apoyo("P2", 4.5, 2e5)]), Fase("3", 8)]
+
+
+def test_rotura_del_fondo():
+    """5,14 su / (γ h + q), y solo si el pie queda en terreno sin drenaje"""
+    r = calcula(14, PUNTALES, [arcilla(60)]).fases[-1]
+    assert np.isclose(r.fondo, (np.pi + 2) * 60 / (18 * 8 + 10), rtol=1e-9)
+    assert not any("fondo" in a for a in r.avisos)
+    r = calcula(14, PUNTALES, [arcilla(42)]).fases[-1]
+    assert r.fondo < 1.5 and any("rotura del fondo" in a for a in r.avisos)
+    assert calcula(14, PUNTALES, [arcilla(42), arena(nombre="grava", techo=12, phi=38)]).fases[-1].fondo is None
+
+
+def test_clava_justa():
+    """En voladizo, el cambio está en 1,2 veces la clava de equilibrio límite"""
+    h, limite = 4.0, voladizo_limite(4.0) - 4.0
+    justa = lambda k: pt.clava_justa(Calculo(Pantalla(h + k * limite, EI), [arena()], [Fase("1", h)]))
+    assert justa(1.18) and not justa(1.22)
+
+
+def test_aviso_de_pasivo():
+    """Avisa cerca del empotramiento límite, pero no si el empuje es casi el de reposo"""
+    avisa = lambda r: any("del pasivo" in a for a in r.avisos)
+    f = [Fase("1", 1, instalar=[Apoyo("P", 0.5, 1e5)]), Fase("2", 4)]
+    assert avisa(calcula(5.8, f).fases[-1]) and not avisa(calcula(8, f).fases[-1])
+    r = calcula(14, [Fase("1", 0.5)], [arcilla(20)]).fases[0]
+    assert r.pasivo_movilizado > 2 / 3 and not avisa(r)
+
+
 # --- datos no válidos ---------------------------------------------------------------------
 
 @pytest.mark.parametrize("fases", [

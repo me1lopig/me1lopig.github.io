@@ -16,7 +16,7 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
 import movimientos as mv
-from pantallas import SECO, Apoyo, Calculo, Estrato, Fase, Pantalla
+from pantallas import SECO, Apoyo, Calculo, Estrato, Fase, Pantalla, clava_justa
 
 
 def E(nombre, techo, gamma, gamma_sat, phi, c, kh, **kw):
@@ -56,6 +56,13 @@ CASOS = {
 CASOS["tirante con agua, Ka y Kp dados"] = dict(
     longitud=13, EI=400e3, agua=3, estratos=[E("Arena", 0, 20, 20, 32, 0, 40e3, ka=0.259, kp=5.8)],
     fases=[dict(nombre="1", excavacion=2.5, instalar=[dict(nombre="T", z=2, k=10e3, inclinacion=20)]), dict(nombre="2", excavacion=8)])
+CASOS["arcilla sin drenaje con poco margen"] = dict(
+    longitud=14, EI=600e3, estratos=[E("Arcilla", 0, 18, 18, 0, 40, 10e3, drenado=False)],
+    fases=[dict(nombre="1", excavacion=2, instalar=[dict(nombre="P1", z=1, k=2e5)]),
+           dict(nombre="2", excavacion=5, instalar=[dict(nombre="P2", z=4.5, k=2e5)]), dict(nombre="3", excavacion=8)])
+CASOS["filtración con poco margen"] = dict(
+    longitud=9.5, EI=600e3, agua=0, estratos=[E("Limo", 0, 16, 17, 30, 40, 30e3)],
+    fases=[dict(nombre="1", excavacion=1, instalar=[dict(nombre="P", z=0.5, k=1e6)]), dict(nombre="2", excavacion=6.5, filtracion=True)])
 MOV = dict(area=0.6, E=20e6, gamma=25, ancho=25, largo=50)
 
 
@@ -79,12 +86,12 @@ def caso(d):
                                cargas={r.fases[-1].nombre: 150}, gamma=MOV["gamma"])
     paso = slice(None, None, 9)
     return dict(
-        datos=d, nudos=len(r.z),
+        datos=d, nudos=len(r.z), clava_justa=clava_justa(calc),
         fases=[dict(nombre=f.nombre, u=lista(f.u[paso]), V=lista(f.V[paso]), V_inf=lista(f.V_inf[paso]),
                     M=lista(f.M[paso]), pt=lista(f.empuje_trasdos[paso]), pe=lista(f.empuje_excavacion[paso]),
                     ut=lista(f.agua_trasdos[paso]), ue=lista(f.agua_excavacion[paso]),
                     apoyos={k: float(x) for k, x in f.apoyos.items()}, axiles={k: float(x) for k, x in f.axiles.items()},
-                    pasivo=f.pasivo_movilizado, avisos=len(f.avisos)) for f in r.fases],
+                    pasivo=f.pasivo_movilizado, fondo=f.fondo, sifonamiento=f.sifonamiento, avisos=f.avisos) for f in r.fases],
         M=[lista(e[paso]) for e in r.envolvente("M")],
         modulos=modulos, fuste=fuste,
         asientos=dict(envolvente=lista(a.envolvente[::40]), formas=list(a.formas.values()), edificio=lista(a.edificio(3, 13))),

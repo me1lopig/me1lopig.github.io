@@ -65,7 +65,7 @@ v = movimiento_vertical(calc, res, area=0.45, E=20e6, fuste={"Arena": (10e3, 50)
 
 - **Los tres son independientes.** El levantamiento no mueve la pantalla ni reduce los asientos, y el descenso de la pantalla no aumenta los asientos del trasdós.
 - **Asientos:** no incluyen los de ejecutar la pantalla, rebajar el freático o las vibraciones. El perfil sale de casos en su mayoría en arcillas blandas.
-- **Levantamiento:** es una estimación alta y está medido desde el inicio de la obra; lo que se mide en el fondo ya excavado es menor. No comprueba la rotura del fondo.
+- **Levantamiento:** es una estimación alta y está medido desde el inicio de la obra; lo que se mide en el fondo ya excavado es menor. La rotura del fondo se estima aparte.
 - **Vertical:** no incluye rozamiento negativo.
 
 ## Validación
@@ -112,7 +112,7 @@ Los casos de [4] se resuelven a mano por equilibrio límite, con Rankine y el pa
 
 **Coincidir con otro programa no es acertar:** en Blas Infante, el movimiento calculado, con Rido o con este motor, es entre 1,4 y 2,1 veces el medido en las tres últimas fases. Falta contrastar con medidas una pantalla con varios apoyos.
 
-El motor de JavaScript se compara con el de Python en seis casos, con una diferencia admitida de 0,001 %. **Si cambias un cálculo, cámbialo en los dos** y regenera la referencia:
+El motor de JavaScript se compara con el de Python en ocho casos, con una diferencia admitida de 0,001 %. **Si cambias un cálculo, cámbialo en los dos** y regenera la referencia:
 
 ```bash
 python tests/gen_referencia.py                               # resultados de Python en tests/referencia.json
@@ -129,4 +129,8 @@ Al cambiar un archivo `.css` o `.js`, sube su `?v=` en `index.html`. `../assets/
 - **Agua.** Hidrostática a cada lado si no se indica nada, válido si el pie está en terreno impermeable. En terreno permeable usa `filtracion=True`: el flujo reduce el pasivo.
 - **Arcillas a corto plazo.** Con `drenado=False` el empuje activo puede ser nulo en los primeros metros. Usa `k_min` para fijar un mínimo.
 - **Pilotes separados.** El terreno se trata como continuo entre pilotes.
-- **No incluye** armado, estabilidad global, rotura del fondo ni sobrecargas en faja.
+- **Rotura del fondo** (`fondo`). Solo con el pie en terreno sin drenaje: 5,14·su entre la diferencia de tensión total a los dos lados, al nivel del pie. Sin adherencia, dimensiones de la excavación ni capas de debajo del pie.
+- **Sifonamiento** (`sifonamiento`). Solo con `filtracion=True`: peso sumergido entre la presión del flujo, con el gradiente medio del recorrido.
+- **Avisos.** Con un coeficiente menor de 1,5 en los dos anteriores, o con más de dos tercios del pasivo movilizados y la mitad de lo que quedaba desde el reposo.
+- **Clava** (`clava_justa`). Repite el cálculo con la clava dividida por 1,2 y dice si se pierde el equilibrio. En voladizo es lo que avisa: con un 19 % más de clava que la límite, el pasivo movilizado no llega al 50 %, porque el pie gira y trabaja hacia los dos lados.
+- **No incluye** armado, estabilidad global, subpresión sobre una capa impermeable ni sobrecargas en faja.

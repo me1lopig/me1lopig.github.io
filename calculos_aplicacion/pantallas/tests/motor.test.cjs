@@ -11,7 +11,7 @@ function igual(a, b, que, rel = 1e-5, escala = Math.max(...b.map(Math.abs), 1e-9
 
 for (const [nombre, c] of Object.entries(ref.casos)) test('igual que el motor de Python: ' + nombre, () => {
   const r = P.calcular(c.datos);
-  assert.equal(r.z.length, c.nudos);
+  assert.equal(r.z.length, c.nudos); assert.equal(P.clavaJusta(c.datos), c.clava_justa);
   assert.deepEqual(r.fases.map(f => f.nombre), c.fases.map(f => f.nombre));
   r.fases.forEach((f, i) => {
     const b = c.fases[i], t = nombre + ', ' + f.nombre + ', ', V = Math.max(...b.V.map(Math.abs), ...b.V_inf.map(Math.abs));
@@ -21,7 +21,7 @@ for (const [nombre, c] of Object.entries(ref.casos)) test('igual que el motor de
     igual(cada(f.agua_trasdos), b.ut, t + 'agua del trasdós'); igual(cada(f.agua_excavacion), b.ue, t + 'agua de la excavación');
     assert.deepEqual(Object.keys(f.apoyos), Object.keys(b.apoyos));
     if (Object.keys(b.apoyos).length) { igual(Object.values(f.apoyos), Object.values(b.apoyos), t + 'apoyos', 1e-5, Math.max(1, ...Object.values(b.apoyos))); igual(Object.values(f.axiles), Object.values(b.axiles), t + 'axiles', 1e-5, Math.max(1, ...Object.values(b.axiles))); }
-    igual([f.pasivo_movilizado], [b.pasivo], t + 'pasivo'); assert.equal(f.avisos.length, b.avisos, t + 'avisos');
+    igual([f.pasivo_movilizado], [b.pasivo], t + 'pasivo'); assert.deepEqual(f.avisos, b.avisos, t + 'avisos'); for (const k of ['fondo', 'sifonamiento']) b[k] === null ? assert.equal(f[k], null, t + k) : igual([f[k]], [b[k]], t + k);
   });
   P.envolvente(r, 'M').forEach((e, i) => igual(cada(e), c.M[i], 'envolvente'));
   const a = P.asientosTrasdos(r, .8), e = a.edificio(3, 13);

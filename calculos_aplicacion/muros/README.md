@@ -68,7 +68,7 @@ G.comprobar(r, r.combinaciones[0], {capas: [{nombre: 'Arcilla', prof: 2, gamma: 
 ## Hipótesis que conviene tener presentes
 
 - **Plano de empuje.** Con talón, el vertical por su extremo, con el empuje paralelo al terreno. Sin talón, el trasdós, con δ = 2/3 φ. `delta` lo cambia.
-- **Capas y cohesión.** La Guía no trata el trasdós estratificado. Aquí la presión de cada capa es K·σ'v − 2c·√K, sin tracciones.
+- **Capas y cohesión.** La Guía no trata el trasdós estratificado. Aquí la presión de cada capa es K·σ'v − 2c·√K, sin tracciones. Avisa si la cohesión quita más del 20 % del empuje.
 - **Sobrecarga.** Por metro cuadrado de superficie del terreno. Con talón se calcula con ella solo detrás y también encima, y se da el peor resultado. `psi1` y `psi2` valen 1 si no se indican, del lado de la seguridad.
 - **Agua.** Hidrostática en el trasdós y subpresión lineal, nula en la puntera. No hay filtración ni agua por encima del plano de apoyo en el lado de la puntera.
 - **Sismo.** Mononobe-Okabe con el incremento a 0,6 H e inercia del muro y de las tierras sobre el talón. Sin empuje hidrodinámico. Si el talud no es estable con el sismo, se usa el criterio del Eurocódigo 8-5.

@@ -45,7 +45,7 @@ label.corto{font-size:14px}
 .leyenda{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--gris);margin:4px 0 0}
 .leyenda i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px}
 .leyenda i.l{height:0;border-top:2px solid;vertical-align:4px}
-#meters{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:16px}
+#meters{grid-template-columns:repeat(var(--n,6),minmax(0,1fr));margin-top:16px}
 #meters article,#meters article:nth-child(n){border-radius:0;padding:8px 12px}
 #meters article:first-child{border-radius:4px 0 0 4px}#meters article:last-child{border-radius:0 4px 4px 0}
 #avisos{margin:12px 0 0}

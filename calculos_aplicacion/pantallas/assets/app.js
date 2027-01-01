@@ -144,7 +144,7 @@ function calcular() {
   const era = valido; valido = !!r;
   document.body.classList.toggle('sin-datos', !valido); $('experiment').inert = !valido; $('fases').inert = !valido;
   if (!valido) return;
-  const antes = R; R = r;
+  const antes = R; R = r; R.justa = intenta(() => P.clavaJusta(entrada()))[0] === true;
   if (!antes || !era && sel >= R.fases.length || antes.fases.length !== R.fases.length) sel = R.fases.length - 1;
   const m = D.mov, c = capas(), [, area] = eiArea();
   A = intenta(() => P.asientosTrasdos(R, m.relacion));
@@ -266,20 +266,22 @@ const tabla = (cols, filas) => '<table><thead><tr>' + cols.map(c => '<th scope="
 const cortante = f => Math.max(amax(f.V), amax(f.V_inf));
 const cifras = f => [fmt(1000 * maxi(f.u)), fmt(Math.max(0, maxi(f.M)), 0), fmt(Math.min(0, mini(f.M)), 0), fmt(cortante(f), 0)];
 const u2 = (t, u) => t + '<small>' + u + '</small>', COL = [u2('Mov. máx.', 'mm'), u2('M intradós', 'kNm/m'), u2('M trasdós', 'kNm/m'), u2('V máx.', 'kN/m')];
+const COEF = [['fondo', 'Rotura del fondo'], ['sifonamiento', 'Sifonamiento']], coef = x => x === null ? '—' : x > 99 ? '> 99' : fmt(Math.floor(x * 100 + 1e-7) / 100, 2);
 function pintar() {
-  const f = R.fases[sel];
+  const f = R.fases[sel], CO = COEF.filter(([k]) => R.fases.some(g => g[k] !== null));
   $('fases').innerHTML = R.fases.map((x, i) => '<button type="button" data-fase="' + i + '" class="' + (i === sel ? 'on' : '') + '" aria-pressed="' + (i === sel) + '">' + esc(x.nombre) + '</button>').join('');
   const t = $('fases'), b = t.querySelector('.on'); t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2;
   $('vistas').innerHTML = ['Fase seleccionada', 'Envolvente de todas las fases'].map((v, i) => '<button type="button" data-vista="' + i + '" class="' + (i === vista ? 'on' : '') + '" aria-pressed="' + (i === vista) + '">' + v + '</button>').join('');
   seccion(f); empujes(f); diagrama('dU', 'u', f); diagrama('dV', 'V', f); diagrama('dM', 'M', f); lectura(null);
   const c = cifras(f), ap = Object.entries(f.apoyos).sort((a, b) => b[1] - a[1])[0];
-  $('meters').innerHTML = [['Movimiento máx.', c[0], 'mm'], ['Flector intradós', c[1], 'kNm/m'], ['Flector trasdós', c[2], 'kNm/m'], ['Cortante máx.', c[3], 'kN/m'], ['Pasivo movilizado', fmt(100 * f.pasivo_movilizado, 0), '%'], ap ? [esc(ap[0]), fmt(ap[1], 0), 'kN/m'] : ['Apoyos', '—', '']].map(([l, v, u]) => '<article>' + l + '<strong>' + v + ' <small>' + u + '</small></strong></article>').join('');
-  $('avisos').textContent = f.avisos.map(a => a + '.').join('\n');
+  $('meters').innerHTML = [['Movimiento máx.', c[0], 'mm'], ['Flector intradós', c[1], 'kNm/m'], ['Flector trasdós', c[2], 'kNm/m'], ['Cortante máx.', c[3], 'kN/m'], ['Pasivo movilizado', fmt(100 * f.pasivo_movilizado, 0), '%'], ap ? [esc(ap[0]), fmt(ap[1], 0), 'kN/m'] : ['Apoyos', '—', ''], ...COEF.filter(([k]) => f[k] !== null).map(([k, t]) => [t, coef(f[k]), ''])].map(([l, v, u]) => '<article>' + l + '<strong>' + v + ' <small>' + u + '</small></strong></article>').join('');
+  $('meters').style.setProperty('--n', $('meters').children.length > 6 ? 4 : 6);
+  $('avisos').textContent = [...(R.justa ? ['La clava es justa: dividida por 1,2, alguna fase se queda sin equilibrio'] : []), ...f.avisos].map(a => a + '.').join('\n');
   const nom = D.apoyos.map(a => a.nombre), mx = P.cargaMaximaApoyos(R), celdas = v => v.map(x => '<td class="fijo">' + x + '</td>').join('');
   const carga = (g, n) => { const a = D.apoyos.find(a => a.nombre === n), t = g.apoyos[n]; return t === undefined ? '—' : fmt(t, 0) + (a.separacion !== 1 || a.tipo === 'anclaje' ? '<small>' + fmt(g.axiles[n], 0) + ' kN por unidad</small>' : ''); };
   const env = q => P.envolvente(R, q);
-  $('tabla').innerHTML = tabla(['Fase', ...COL, u2('Pasivo', 'movilizado'), ...nom.map(n => u2(esc(n), 'kN/m'))], [...R.fases.map((g, i) => '<tr' + (i === sel ? ' aria-current="true"' : '') + '><td class="fijo"><button type="button" data-fase="' + i + '">' + esc(g.nombre) + '</button></td>' + celdas([...cifras(g), fmt(100 * g.pasivo_movilizado, 0) + ' %', ...nom.map(n => carga(g, n))]) + '</tr>'),
-    '<tr><td class="fijo"><b>Envolvente</b></td>' + celdas([fmt(1000 * maxi(env('u')[1])), fmt(Math.max(0, maxi(env('M')[1])), 0), fmt(Math.min(0, mini(env('M')[0])), 0), fmt(maxi(R.fases.map(cortante)), 0), fmt(100 * maxi(R.fases.map(g => g.pasivo_movilizado)), 0) + ' %', ...nom.map(n => mx[n] === undefined ? '—' : fmt(mx[n], 0))].map(x => '<b>' + x + '</b>')) + '</tr>']);
+  $('tabla').innerHTML = tabla(['Fase', ...COL, u2('Pasivo', 'movilizado'), ...CO.map(([, t]) => u2(t, 'coeficiente')), ...nom.map(n => u2(esc(n), 'kN/m'))], [...R.fases.map((g, i) => '<tr' + (i === sel ? ' aria-current="true"' : '') + '><td class="fijo"><button type="button" data-fase="' + i + '">' + esc(g.nombre) + '</button></td>' + celdas([...cifras(g), fmt(100 * g.pasivo_movilizado, 0) + ' %', ...CO.map(([k]) => coef(g[k])), ...nom.map(n => carga(g, n))]) + '</tr>'),
+    '<tr><td class="fijo"><b>Envolvente</b></td>' + celdas([fmt(1000 * maxi(env('u')[1])), fmt(Math.max(0, maxi(env('M')[1])), 0), fmt(Math.min(0, mini(env('M')[0])), 0), fmt(maxi(R.fases.map(cortante)), 0), fmt(100 * maxi(R.fases.map(g => g.pasivo_movilizado)), 0) + ' %', ...CO.map(([k]) => coef(mini(R.fases.map(g => g[k]).filter(x => x !== null)))), ...nom.map(n => mx[n] === undefined ? '—' : fmt(mx[n], 0))].map(x => '<b>' + x + '</b>')) + '</tr>']);
   if ($('detalle').open) valores();
 }
 function sensibilidad() {
@@ -364,6 +366,8 @@ function descargar(nombre, texto, tipo) { const a = document.createElement('a');
 $('csv').onclick = () => {
   const n = (v, d) => v.toFixed(d).replace('.', ','), limpio = s => /^[=+\-@\t]/.test(s) ? "'" + s : s, q = s => '"' + limpio(s).replace(/"/g, '""') + '"', filas = [['Cálculo de pantallas. Valores característicos por metro de pantalla'].map(q), [], ['Fase', 'Apoyo', 'Carga horizontal (kN/m)', 'Axil de cada unidad (kN)'].map(q)];
   for (const f of R.fases) for (const a in f.apoyos) filas.push([q(f.nombre), q(a), n(f.apoyos[a], 2), n(f.axiles[a], 2)]);
+  filas.push([], ['Fase', 'Pasivo movilizado (%)', 'Coeficiente, rotura del fondo', 'Coeficiente, sifonamiento'].map(q));
+  for (const f of R.fases) filas.push([q(f.nombre), n(100 * f.pasivo_movilizado, 1), ...COEF.map(([k]) => f[k] === null ? '' : n(f[k], 3))]);
   filas.push([], ['Fase', 'z (m)', 'u (mm)', 'V encima (kN/m)', 'V debajo (kN/m)', 'M (kNm/m)'].map(q));
   for (const f of R.fases) R.z.forEach((z, i) => filas.push([q(f.nombre), n(z, 3), n(1000 * f.u[i], 4), n(f.V[i], 3), n(f.V_inf[i], 3), n(f.M[i], 3)]));
   descargar('pantalla.csv', '\ufeff' + filas.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
