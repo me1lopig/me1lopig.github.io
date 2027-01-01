@@ -37,7 +37,7 @@ kN, m, kPa y grados, por metro de ancho. Las líneas son puntos `[x, y]` con x c
 - **Agua.** Hidrostática bajo la línea freática, o rᵤ por capa. Por encima del terreno, agua libre que pesa y empuja. No calcula filtraciones.
 - **Sismo.** kₕ hacia fuera del talud y kᵥ en el sentido peor.
 - **Grieta.** El círculo acaba en su fondo; el agua de la grieta empuja con ½ γw h².
-- **Círculos descartados.** m_α < 0,05, más de la mitad de las bases en tracción, menos del espesor mínimo (5 % de la altura si no se indica) o por debajo de la base del modelo.
+- **Círculos descartados.** m_α < 0,05, más de la mitad de las bases en tracción, menos del espesor mínimo (5 % de la altura si no se indica) o con el arco por debajo de la base del modelo. Solo cuenta el arco que corta el terreno, no el círculo entero.
 - **Varias soluciones en Spencer y Morgenstern-Price.** Se toma la que menos tracción exige entre rebanadas, y se rechaza si la hay en el pie.
 - **φ = 0.** Si las fuerzas no cierran, se da el coeficiente por momentos (`soloMomentos`). xslope descarta esos círculos, y su mínimo puede ser más alto.
 - **Taludes muy inclinados con cohesión.** Spencer y Morgenstern-Price pueden no tener solución en el círculo crítico. La aplicación lo compara con Bishop y no da ese resultado por bueno.

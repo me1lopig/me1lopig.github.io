@@ -73,7 +73,7 @@ function patron(valor, p, F, d, tol) { let g = 0; while (max(...d) > tol && g++ 
 /* Tres familias, según lo que limita el círculo: libre, apoyado en una esquina de la zapata y tangente a una capa o a la base */
 function buscar(M, {metodo = 'bishop', n = 16, malla = 14, semillas = []} = {}) {
   const [x0, x1] = M.xs, {B} = M, en = x => [x, T.altura(M.terreno, x)]; let total = 0;
-  const valor = (c, k = n) => { if (!c || !(c[2] > 0) || c[1] - c[2] < M.fondo - 1e-7 || !engloba(M, c)) return Infinity; total++; const x = T.evalua(M, c, metodo, k), r = x.rebanadas; return x.F === null || r.a > 1e-6 || r.b < B - 1e-6 ? Infinity : x.F; };
+  const valor = (c, k = n) => { if (!c || !(c[2] > 0) || !engloba(M, c)) return Infinity; total++; const x = T.evalua(M, c, metodo, k), r = x.rebanadas; return x.F === null || r.a > 1e-6 || r.b < B - 1e-6 ? Infinity : x.F; };
   const dentro = p => p[0] > x0 && p[0] < 0 && p[1] > B && p[1] < x1, libre = p => dentro(p) && p[2] < 0 ? tresPuntos(en(p[0]), [B / 2, p[2]], en(p[1])) : null;
   const familias = [[libre, true], ...M.esquinas.map(e => [p => dentro(p) ? tresPuntos(en(p[0]), e, en(p[1])) : null]), ...M.cotas.map(y => [p => dentro(p) ? tangente(en(p[0]), en(p[1]), y + 1e-7) : null])];
   const reparte = (a, b, extra) => { const v = extra.filter(x => x > min(a, b) + 1e-6 && x < max(a, b) - 1e-6); for (let i = 0; i <= malla; i++) v.push(a + (b - a) * (.003 + .99 * (i / malla) ** 1.8)); return v; };
@@ -98,7 +98,7 @@ function comprobar(r, combi, datos = {}, exigidos = 'normales') {
   const m = r.muro, q = combi.psi * r.acciones.sobrecarga > 0 && m.talon > 0, casos = q ? [[m.B, 'sobrecarga solo detrás del muro'], [m.x_coronacion, 'sobrecarga también sobre el talón']] : [[m.x_coronacion, '']]; let peor = null;
   for (const [desde, hipotesis] of casos) { const M = modelo(r, combi, datos, desde), x = buscar(M); if (!peor || x.F < peor.F) peor = {...x, hipotesis, modelo: M}; }
   const exigido = EXIGIDOS[exigidos][combi.grupo], mp = T.evalua(peor.modelo, peor.circulo, 'mp').F, {a, b} = peor.rebanadas, [x0, x1] = peor.modelo.xs;
-  return {...peor, modo: 'global', exigido, cumple: peor.F >= exigido - 1e-9, mp, borde: a < x0 + .02 * (x1 - x0) || b > x1 - .02 * (x1 - x0), toca: peor.circulo[1] - peor.circulo[2] < peor.modelo.fondo + .01 * m.H};
+  return {...peor, modo: 'global', exigido, cumple: peor.F >= exigido - 1e-9, mp, borde: a < x0 + .02 * (x1 - x0) || b > x1 - .02 * (x1 - x0), toca: peor.rebanadas.hondo < peor.modelo.fondo + .01 * m.H};
 }
 const API = {EXIGIDOS, modelo, buscar, comprobar, engloba, tresPuntos, tangente};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.GLOBAL = API;

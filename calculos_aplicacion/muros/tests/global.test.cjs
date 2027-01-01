@@ -52,7 +52,7 @@ test('ningún círculo al azar baja del mínimo encontrado', () => {
   for (const [nombre, [d, g]] of Object.entries({...CASOS, 'capa blanda delgada': [MENSULA, {capas: [{...BLANDA, prof: 1.5, phi: 12, c: 0}, {...BLANDA, prof: 2, phi: 38, c: 0}]}]})) {
     const r = P.comprobar(d), x = G.comprobar(r, r.combinaciones[0], g), M = x.modelo, en = x => [x, T.altura(M.terreno, x)]; let probados = 0;
     for (let i = 0; i < 6000; i++) {
-      const c = G.tresPuntos(en(M.xs[0] * azar() ** 3), [M.B * azar(), M.fondo * azar() ** 1.5], en(M.B + (M.xs[1] - M.B) * azar() ** 3)); if (!c || c[1] - c[2] < M.fondo || !G.engloba(M, c)) continue;
+      const c = G.tresPuntos(en(M.xs[0] * azar() ** 3), [M.B * azar(), M.fondo * azar() ** 1.5], en(M.B + (M.xs[1] - M.B) * azar() ** 3)); if (!c || !G.engloba(M, c)) continue;
       const y = T.evalua(M, c, 'bishop'); if (y.F !== null && y.rebanadas.a <= 0 && y.rebanadas.b >= M.B) { probados++; assert.ok(y.F > x.F * .999, `${nombre}: ${y.F} por debajo de ${x.F}`); }
     }
     assert.ok(probados > 300, nombre + ': ' + probados);
