@@ -95,7 +95,7 @@ En el CTE, sin drenaje, el coeficiente solo divide el término de cohesión: $`q
 
 ### 4. Varias capas
 
-Se comprueba la capa de apoyo y cada capa cuyo techo esté a una profundidad $`z < 1{,}5\,B^*`$ bajo la base. En ese techo se calcula $`q_{h,z}`$ para una zapata ficticia de $`(B^*+z)\times(L^*+z)`$, y se pasa a la base de la real:
+Se comprueba la capa de apoyo y todas las que haya por debajo, hasta la base rígida, a cualquier profundidad. En el techo de cada una, a una profundidad $`z`$ bajo la base, se calcula $`q_{h,z}`$ para una zapata ficticia de $`(B^*+z)\times(L^*+z)`$, y se pasa a la base de la real:
 
 ```math
 q_h = \sigma_0(D) + \bigl[q_{h,z} - \sigma_0(D+z)\bigr]\,\frac{(B^*+z)(L^*+z)}{B^*\,L^*}

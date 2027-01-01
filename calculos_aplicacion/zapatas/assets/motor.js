@@ -48,11 +48,11 @@ function hundimiento(o, c, b, l, z, {tB = 0, tL = 0, H = 0, corto = false}) {
   const gs = c.gamma_sat - GW, hw = o.agua === null ? INF : o.agua - z, g = hw <= 0 ? gs : hw === INF ? c.gamma : cte ? gs + min(1, hw / b) * (c.gamma - gs) : min(c.gamma, gs + .6 * (c.gamma - gs) * hw / b);
   const partes = [q0 * N.q * s.q * i.q * dp.q * t.q, co * N.c * s.c * i.c * dp.c * t.c - resta, .5 * g * b * N.g * s.g * i.g * t.g]; return {q: max(0, partes[0] + partes[1] + partes[2]), partes, N, s, i, d: dp, t, q0, gamma: g, usaD, psi};
 }
-/* Todos los mecanismos: apoyo directo en su capa y, para las de debajo que empiezan a menos de 1,5 B*, zapata ficticia
-   repartida 2V:1H en su techo. Cada uno se da como presión en la base de la zapata */
+/* Todos los mecanismos: apoyo directo en su capa y, para todas las de debajo hasta la base rígida, zapata
+   ficticia repartida 2V:1H en su techo. Cada uno se da como presión en la base de la zapata */
 function mecanismos(o, a, x) {
   const base = capaEn(o, o.D), v = []; for (const c of o.capas) {
-    const z = c === base ? 0 : c.techo - o.D; if (z < 0 || z > 1.5 * x.b || o.firme !== null && c.techo >= o.firme) continue;
+    const z = c === base ? 0 : c.techo - o.D; if (z < 0 || o.firme !== null && c.techo >= o.firme) continue;
     for (const corto of [false, true]) {
       if (corto ? c.su === null : c.phi === 0 && c.c === 0) continue; const h = hundimiento(o, c, x.b + z, x.l + z, o.D + z, {...a, corto}), A = (x.b + z) / x.b * (x.l === INF ? 1 : (x.l + z) / x.l), tot = corto ? 1 : 0, s0 = sigma(o, o.D) - (corto ? 0 : u(o, o.D)), sz = sigma(o, o.D + z) - (corto ? 0 : u(o, o.D + z));
       const qh = z === 0 ? h.q : s0 + (h.q - sz) * A, neta = corto && o.norma === 'cte', F = o.exigido.hundimiento, adm = neta ? (qh - s0) / F + s0 : qh / F, resta = tot * u(o, o.D);      // en el CTE, sin drenaje, el coeficiente solo afecta al término de cohesión

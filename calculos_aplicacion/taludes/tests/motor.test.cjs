@@ -23,6 +23,13 @@ test('Taylor: número de estabilidad γHF/c con φ = 0', () => {
   for (const [b, N] of [[90, 3.83], [75, 4.57], [60, 5.24]]) { const m = P.crearModelo(talud(10, b, {c: 40}, {rebanadas: 60})); cerca(P.buscar(m, 'bishop').F * 200 / 40, N, .005, b + '°'); }
   const m = P.crearModelo(talud(10, 30, {c: 40}, {fondo: -60, terreno: [[-80, 0], [0, 0], [17.32, 10], [100, 10]]})); cerca(P.buscar(m, 'bishop').F * 200 / 40, 5.52, .015, 'círculo profundo');
 });
+test('base del modelo a la cota del pie: no descarta los círculos que salen por el pie', () => {
+  // Con φ = 0 y un corte vertical, el crítico pasa por el pie; el punto más bajo del círculo entero queda 4 m más abajo, fuera del terreno
+  const v = P.crearModelo(talud(10, 90, {c: 50}, {fondo: 0, rebanadas: 60})); cerca(P.buscar(v, 'bishop').F * 200 / 50, 3.83, .005, 'Taylor');
+  for (const [b, c, phi] of [[70, 30, 25], [80, 30, 30], [90, 40, 20]]) { const F = fondo => P.buscar(P.crearModelo(talud(10, b, {c, phi}, {fondo})), 'bishop'), x = F(0); cerca(x.F, F(-15).F, .003, b + '°'); assert.ok(x.rebanadas.every(s => s.yb >= -1e-6)); }
+  // Un arco que sí baja de la base se sigue descartando
+  assert.equal(P.evalua(P.crearModelo(talud(10, 45, {c: 40}, {fondo: 0})), [3, 15, 17], 'bishop').F, null);
+});
 
 /* ---------- Comprobaciones independientes ---------- */
 test('φ = 0: el momento de la cohesión a lo largo del arco', () => {

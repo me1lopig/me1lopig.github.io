@@ -51,7 +51,7 @@ let obrero = null, turno = 0, clave = '', MAC = {}, espera = 0, queM = 'gsi', av
 const datosM = d => ({H: d.H, beta: d.beta, sup: d.sup, gamma: d.gamma, q: d.q, agua: (d.nf ?? d.agua) / 100, kh: d.kh, kv: d.kv, sci: d.sci, gsi: d.gsi, mi: d.mi, D: d.dano});
 function encarga(d, op) {       // promesa con el resultado; si no hay hilo aparte, se calcula aquí
   return new Promise((si, no) => {
-    if (obrero === null) try { obrero = new Worker('assets/obrero.js?v=1'); obrero.onmessage = ({data: {id, r, e}}) => { const q = cola.get(id); cola.delete(id); if (q) e ? q.no(new Error(e)) : q.si(r); }; obrero.onerror = () => { obrero = false; const v = [...cola.values()]; cola.clear(); for (const q of v) aqui(q); }; } catch (e) { obrero = false; }
+    if (obrero === null) try { obrero = new Worker('assets/obrero.js?v=2'); obrero.onmessage = ({data: {id, r, e}}) => { const q = cola.get(id); cola.delete(id); if (q) e ? q.no(new Error(e)) : q.si(r); }; obrero.onerror = () => { obrero = false; const v = [...cola.values()]; cola.clear(); for (const q of v) aqui(q); }; } catch (e) { obrero = false; }
     const q = {si, no, d, op}; if (obrero) { cola.set(++turno, q); obrero.postMessage({id: turno, d, op}); } else aqui(q);
   });
 }

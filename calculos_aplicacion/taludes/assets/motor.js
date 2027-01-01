@@ -82,9 +82,11 @@ function extremos(m, xc, yc, R) {       // tramo del terreno que queda dentro de
   return mejor;
 }
 function rebanadas(m, [xc, yc, R], signoKv = 1, n = m.n) {
-  if (!(R > 0) || yc - R < m.fondo - 1e-6) return null;
+  if (!(R > 0)) return null;
   const e = extremos(m, xc, yc, R); if (!e) return null;
   const s = e.izquierda ? 1 : -1, arco = x => yc - sqrt(max(0, R * R - (x - xc) ** 2)); let {a, b} = e, grieta = false;
+  // La base del modelo limita el arco que corta el terreno, no el círculo entero: su punto más bajo puede quedar fuera del talud
+  const hondo = arco(min(max(xc, a), b)); if (hondo < m.fondo - 1e-6) return null;
   if (m.grieta > 0) {       // la superficie acaba en la grieta, por el lado alto
     const f = x => altura(m.terreno, x) - arco(x) - m.grieta; let alto = s > 0 ? b : a, bajo = null;
     for (let i = 1; i <= 60; i++) { const x = alto + (s > 0 ? a - b : b - a) * i / 60; if (f(x) >= 0) { bajo = x; break; } } if (bajo === null) return null;
@@ -116,7 +118,7 @@ function rebanadas(m, [xc, yc, R], signoKv = 1, n = m.n) {
   }
   if (s < 0) out.reverse(); if (!out.length) return null;
   if (grieta && m.agua_grieta > 0) { const r = out.at(-1), T = m.gw * m.agua_grieta ** 2 / 2, y = (s > 0 ? r.y2 : r.y1) + m.agua_grieta / 3; r.H += T; r.MH += T * (yc - y); r.T = T; }
-  out.izquierda = s > 0; out.a = a; out.b = b; out.espesor = espesor; out.volcador = out.reduce((q, r) => q + r.V * r.bx + r.MH, 0); out.circulo = [xc, yc, R]; out.grieta = grieta;
+  out.izquierda = s > 0; out.a = a; out.b = b; out.hondo = hondo; out.espesor = espesor; out.volcador = out.reduce((q, r) => q + r.V * r.bx + r.MH, 0); out.circulo = [xc, yc, R]; out.grieta = grieta;
   return out;
 }
 
@@ -226,7 +228,7 @@ function patron(valor, p, F, d, mueve, tol) {
 function buscar(m, metodo, {n = 20, malla = 26, flechas = 9, semillas = [], filtro = null} = {}) {
   const [a, b] = m.zona, H = m.H; exige(b > a, 'La zona de búsqueda está vacía'); let total = 0, validos = 0;
   const valor = c => {
-    if (!c || !(c[2] > 0) || c[1] - c[2] < m.fondo - 1e-9) return Infinity; total++; const x = evalua(m, c, metodo, n), r = x.rebanadas; if (x.F === null || r.espesor < m.espesor || r.a < a - 1e-9 || r.b > b + 1e-9 || filtro && !filtro(r)) return Infinity;
+    if (!c || !(c[2] > 0)) return Infinity; total++; const x = evalua(m, c, metodo, n), r = x.rebanadas; if (x.F === null || r.espesor < m.espesor || r.a < a - 1e-9 || r.b > b + 1e-9 || filtro && !filtro(r)) return Infinity;
     if (abs(altura(m.terreno, r.a) - altura(m.terreno, r.b)) < .05 * H) return Infinity; validos++; return x.F;
   };
   const porP = p => p[0] < a || p[1] > b || p[1] - p[0] < 1e-3 * H || p[2] < .005 || p[2] > 1.2 ? Infinity : valor(porPuntos(m, ...p)), porT = p => valor([p[0], p[1], p[1] - p[2]]);
@@ -254,7 +256,7 @@ function mapa(m, metodo, [x0, x1], [y0, y1], nx = 25, ny = 19, radios = 14) {
   const z = [], [ymin] = m.ys, cotas = cotasDe(m, ...m.zona);
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
     const x = x0 + (x1 - x0) * i / nx, y = y0 + (y1 - y0) * j / ny; let F = Infinity, R = null, d = Infinity; for (let k = 0; k + 1 < m.terreno.length; k++) { const [p, q] = [m.terreno[k], m.terreno[k + 1]], t = max(0, min(1, ((x - p[0]) * (q[0] - p[0]) + (y - p[1]) * (q[1] - p[1])) / ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2))); d = min(d, hypot(p[0] + t * (q[0] - p[0]) - x, p[1] + t * (q[1] - p[1]) - y)); }
-    const r1 = y - m.fondo, rs = [...cotas.map(c => y - c - 1e-7 * m.H), ...m.terreno.map(p => hypot(p[0] - x, p[1] - y) * (1 + 1e-7))].filter(r => r > d && r <= r1); if (r1 > d) for (let k = 1; k < radios; k++) rs.push(d + (r1 - d) * (k / radios) ** 1.3);
+    const r1 = y - m.fondo, rs = [...cotas.map(c => y - c - 1e-7 * m.H), ...m.terreno.map(p => hypot(p[0] - x, p[1] - y) * (1 + 1e-7))].filter(r => r > d); if (r1 > d) for (let k = 1; k < radios; k++) rs.push(d + (r1 - d) * (k / radios) ** 1.3);
     for (const r of rs) { const e = evalua(m, [x, y, r], metodo, 14); if (e.F !== null && e.F < F && e.rebanadas.espesor >= m.espesor && e.rebanadas.a >= m.zona[0] && e.rebanadas.b <= m.zona[1]) { F = e.F; R = r; } }
     z.push({x, y, F: F === Infinity ? null : F, R});
   }

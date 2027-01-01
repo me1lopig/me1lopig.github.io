@@ -54,9 +54,13 @@ test('Cuentas a mano: cargas, deslizamiento y vuelco en las dos normas', () => {
   const d = {B: 2, L: 3, h: .5, D: 1.5, N: 600, MB: 60, HB: 90, agua: 1, capas: [{gamma: 18, gamma_sat: 20, phi: 30, E: 40}]}, a = Z.comprobar(d), g = Z.comprobar({...d, norma: 'guia'}), V = 600 + 25 * .5 * 6 + 18 * 6 - 9.81 * .5 * 6; cerca(a.V, V, 1e-12, 'V'); cerca(a.eB, (60 + 45) / V, 1e-12, 'e'); cerca(a.p, V / ((2 - 2 * a.eB) * 3), 1e-12, 'p');
   cerca(a.F.deslizamiento, V * tan(22.5 * G) / 90, 1e-12, 'δ = 3/4 φ'); cerca(g.F.deslizamiento, V * .8 * tan(30 * G) / 90, 1e-12, 'Guía'); cerca(a.F.vuelco, V * 1 / 105, 1e-12, 'vuelco'); assert.ok(g.F.plastico < g.F.vuelco); assert.equal(a.F.plastico, undefined);
 });
-test('Capa blanda debajo: manda si es débil y deja de contar por debajo de 1,5 B', () => {
+test('Capa blanda debajo: manda si es débil, a cualquier profundidad', () => {
   const c = su => [{nombre: 'Arena', gamma: 19, phi: 36}, {nombre: 'Arcilla', techo: 2.5, gamma: 18, su}], r = su => mec({B: 2, L: 2, D: 1, capas: c(su)})[0]; assert.equal(r(20).capa, 'Arcilla'); assert.equal(r(400).capa, 'Arena');
-  cerca(r(20).qh, 19 + (20 * (Math.PI + 2) * 1.2) * 3.5 ** 2 / 4, 1e-9, 'reparto 2V:1H'); assert.equal(mec({B: 1, L: 1, D: 1, capas: [{gamma: 19, phi: 36}, {techo: 2.6, gamma: 18, su: 5}]}).length, 1);
+  cerca(r(20).qh, 19 + (20 * (Math.PI + 2) * 1.2) * 3.5 ** 2 / 4, 1e-9, 'reparto 2V:1H');
+  // Al bajar la capa el coeficiente sube poco a poco, sin saltos, hasta que manda la de apoyo
+  const F = techo => Z.comprobar({B: 2, L: 2, h: .5, D: 1, N: 1200, capas: [{nombre: 'Grava', gamma: 20, phi: 38, E: 60}, {nombre: 'Arcilla', techo, gamma: 17, su: 15}]}); cerca(F(4).F.hundimiento, 1.912, .001, 'a 1,5 B'); cerca(F(4.01).F.hundimiento, 1.920, .001, 'algo más abajo'); assert.equal(F(4.01).v.hundimiento, false); assert.equal(F(30).mecanismos[0].capa, 'Grava');
+  for (let t = 1.5, a = F(1.45).F.hundimiento; t < 12; t += .05) { const b = F(t).F.hundimiento; assert.ok(b >= a - 1e-9 && b < 1.08 * a, `salto a ${t} m: ${a} y ${b}`); a = b; }
+  assert.equal(mec({B: 2, L: 2, D: 1, firme: 4, capas: [{gamma: 19, phi: 36}, {techo: 5, gamma: 18, su: 5}]}).length, 1);      // por debajo de la base rígida no cuenta
 });
 test('Búsquedas: la carga admisible agota una comprobación y el ancho es el justo', () => {
   for (const norma of ['cte', 'guia']) for (const x of [{}, {corrida: true, L: null, N: 120, MB: 10, HB: 8}, {MB: 150, HB: 60, ML: 50}]) {
