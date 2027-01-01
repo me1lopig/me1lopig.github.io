@@ -10,7 +10,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const CAPA = {nombre: 'Relleno', techo: 0, gamma: 19, gamma_sat: 21, phi: 32, c: 0}, HONDA = {nombre: 'Capa profunda', prof: 3, gamma: 19, gamma_sat: 20, phi: 28, c: 0, su: null};
 const BASE = {muro: {altura: 5, coronacion: .35, base: .5, canto: .6, puntera: .9, talon: 2.6, desplome: 0, gamma: 25, tacon: 0, tacon_ancho: .4, largo: null}, rellenos: [CAPA],
   cimiento: {gamma: 19.5, gamma_sat: 21, phi: 34, c: 0, su: null, D: .8, agua: null, prefabricado: false, tan_contacto: null, c_contacto: null, talud: 0, resguardo: 1},
-  acciones: {sobrecarga: 10, psi1: 1, psi2: 1, talud: 0, delta: null, agua: null, agua_fallo: null, kh: 0, kv: 0, pasivo: false, limite_pasivo: .1}, global: {baja: null, sube: null, fondo: null}, exigidos: 'normales'};
+  acciones: {sobrecarga: 10, psi1: 1, psi2: 1, talud: 0, delta: null, agua: null, agua_fallo: null, kh: 0, kv: 0, pasivo: false, limite_pasivo: .1}, global: {baja: null, sube: null, fondo: null}, exigidos: 'normales', norma: 'guia', obra: 'otras'}, NORMAS = {guia: 'Guía de carreteras', ec7: 'Eurocódigo 7'};
 const EJEMPLOS = {
   'Ménsula': {muro: {altura: 5.4, coronacion: .35, base: .55, canto: .6, puntera: 1, talon: 2.3}, acciones: {agua_fallo: 4}},
   'Gravedad': {muro: {altura: 3, coronacion: .6, base: 1.35, canto: .5, puntera: .3, talon: 0, desplome: .15, gamma: 23}, rellenos: [{phi: 34}], cimiento: {phi: 36}, acciones: {sobrecarga: 5, agua_fallo: 2.5}},
@@ -26,7 +26,10 @@ const CASOS = [
   ['Problema 20: Mononobe-Okabe con 0,12 g', {muro: {altura: 5, coronacion: 1, base: 1, canto: 0, puntera: 0, talon: 0}, rellenos: arena(17, 30), acciones: {sobrecarga: 0, talud: 10, delta: 20, kh: .12}},
     [['Empuje sin sismo (kN/m)', 72.25, r => Math.hypot(...r.combinaciones[0].base.E), 2], ['Empuje con sismo (kN/m)', 97.05, r => Math.hypot(...r.combinaciones.at(-1).base.E), 2]]],
   ['Problema 21: muro completo de 6 m', {muro: {altura: 5.5, coronacion: .7, base: .7, canto: .5, puntera: .8, talon: 3}, rellenos: arena(18, 30), cimiento: {gamma: 18, gamma_sat: 20, phi: 30, D: 0, tan_contacto: .364}, acciones: {sobrecarga: 0}},
-    [['Deslizamiento', 1.51, r => car(r).comprobaciones.deslizamiento.F, 2], ['Vuelco rígido', 5.22, r => car(r).comprobaciones.vuelco_rigido.F, 2], ['Tensión máx. (kPa)', 129.26, r => car(r).base.sigma[0], 2], ['Tensión mín. (kPa)', 70.52, r => car(r).base.sigma[1], 2], ['Flector del alzado (kNm/m)', 166.38, r => car(r).esfuerzos.alzado.M, 2]]]
+    [['Deslizamiento', 1.51, r => car(r).comprobaciones.deslizamiento.F, 2], ['Vuelco rígido', 5.22, r => car(r).comprobaciones.vuelco_rigido.F, 2], ['Tensión máx. (kPa)', 129.26, r => car(r).base.sigma[0], 2], ['Tensión mín. (kPa)', 70.52, r => car(r).base.sigma[1], 2], ['Flector del alzado (kNm/m)', 166.38, r => car(r).esfuerzos.alzado.M, 2]]],
+  ['Eurocódigo 7: muro en T de 6 m con talud de 20°', {norma: 'ec7', muro: {altura: 6, coronacion: .7, base: .7, canto: .8, puntera: .95, talon: 2.25}, rellenos: arena(19, 32.5), cimiento: {gamma: 19, gamma_sat: 19, phi: 32.5, D: .8, tan_contacto: Math.tan(rad(30))}, acciones: {sobrecarga: 5, talud: 20}},
+    [['Empuje horizontal sin mayorar (kN/m)', 202, r => r.combinaciones[0].caracteristica.E[0], 1], ['Excentricidad sin mayorar (m)', .42, r => r.combinaciones[0].caracteristica.e, 2], ['Horizontal de cálculo (kN/m)', 274.6, r => r.combinaciones[0].desliza.H, 1], ['Resistencia al deslizamiento (kN/m)', 278.4, r => r.combinaciones[0].desliza.Rh, 1],
+      ['Presión de hundimiento sin minorar (kPa)', 351.1, () => P.presionEC7({gamma: 19, gamma_sat: 19, phi: 32.5, c: 0, D: .8, talud: 0, agua: null}, 3.06, 202, 530.5).p, 1]], ['Bond (2013), informe europeo EUR 26227', 'https://core.ac.uk/download/38632188.pdf']]
 ];
 /* Completa y limpia unos datos: solo pasan las claves conocidas, con su tipo. Sirve también para archivos abiertos */
 function limpiar(d, base) {
@@ -45,7 +48,7 @@ function normal(d) {
   const o = limpiar(d, BASE); o.rellenos = (Array.isArray(d.rellenos) ? d.rellenos : [{}]).slice(0, 10).map(x => limpiar(x, CAPA));
   if (!o.rellenos.length) o.rellenos = [{...CAPA}];
   o.global.capas = (Array.isArray(d.global?.capas) ? d.global.capas : []).slice(0, 6).map(x => limpiar(x, HONDA));
-  o.rellenos[0].techo = 0; if (!P.EXIGIDOS[o.exigidos]) o.exigidos = 'normales';
+  o.rellenos[0].techo = 0; if (!P.EXIGIDOS[o.exigidos]) o.exigidos = 'normales'; if (!NORMAS[o.norma]) o.norma = 'guia'; if (!P.EC7.obras[o.obra]) o.obra = 'otras';
   return o;
 }
 /* tanda: número del último cálculo. La estabilidad global llega después, y se descarta si los datos han cambiado */
@@ -80,12 +83,13 @@ function fichaHonda(e, i) {
 }
 function formulario(abrir) {
   const abiertas = new Set([...document.querySelectorAll('#form details[open]')].map(d => d.dataset.id)); if (abrir) abiertas.add(abrir);
-  $('form').innerHTML =
+  const ec7 = D.norma === 'ec7';
+  $('form').innerHTML = '<section><h2>Norma</h2>' + sele('Se comprueba con', 'norma', Object.entries(NORMAS)) + (ec7 ? sele('Coeficientes', 'obra', Object.entries(P.EC7.obras).map(([k, v]) => [k, v.nombre])) + '<p class="sub">Los del anejo nacional español.</p>' : '') + '</section>' +
     '<section><h2>Muro</h2>' + dos(num('Altura del alzado (m)', 'muro.altura', .2, 30), num('Espesor en coronación (m)', 'muro.coronacion', .05, 10)) + dos(num('Espesor en el arranque (m)', 'muro.base', .05, 20), num('Canto de la zapata (m)', 'muro.canto', 0, 10)) + dos(num('Puntera (m)', 'muro.puntera', 0, 20), num('Talón (m)', 'muro.talon', 0, 30)) +
     '<p class="sub">Altura total ' + corto(D.muro.altura + D.muro.canto) + ' m · zapata de ' + corto(D.muro.puntera + D.muro.base + D.muro.talon) + ' m</p>' +
     ficha('m', 'Más del muro', resumenTacon(), num('Desplome del intradós, de abajo arriba (m)', 'muro.desplome', 0, 10) + dos(num('Tacón, profundidad (m)', 'muro.tacon', 0, 5), num('Tacón, ancho (m)', 'muro.tacon_ancho', .05, 10)) + dos(num('Peso del muro (kN/m³)', 'muro.gamma', 10, 30), num('Longitud del muro (m)', 'muro.largo', .5, 10000, {opt: true, ph: 'indefinida'}))) + '</section>' +
     '<section><h2>Terreno del trasdós</h2><p class="sub">Profundidades desde la coronación.</p>' + D.rellenos.map(fichaCapa).join('') + '<button type="button" data-mas>Añadir capa</button>' + dos(num('Talud del terreno (°)', 'acciones.talud', 0, 49), num('δ en el plano de empuje (°)', 'acciones.delta', 0, 49, {opt: true, ph: 'automático'})) + '</section>' +
-    '<section><h2>Sobrecarga y agua</h2>' + num('Sobrecarga en el trasdós (kPa)', 'acciones.sobrecarga', 0, 1000) + dos(num('Fracción frecuente ψ₁', 'acciones.psi1', 0, 1), num('Casi permanente ψ₂', 'acciones.psi2', 0, 1)) + '<p class="sub">Con 1 se cuenta entera en todas las combinaciones, del lado de la seguridad.</p>' +
+    '<section><h2>Sobrecarga y agua</h2>' + num('Sobrecarga en el trasdós (kPa)', 'acciones.sobrecarga', 0, 1000) + dos(num('Fracción frecuente ψ₁', 'acciones.psi1', 0, 1), num('Casi permanente ψ₂', 'acciones.psi2', 0, 1)) + '<p class="sub">' + (ec7 ? 'En la situación persistente la sobrecarga cuenta entera y por 1,5. ψ₁ se usa si falla el drenaje, y ψ₂, con sismo.' : 'Con 1 se cuenta entera en todas las combinaciones, del lado de la seguridad.') + '</p>' +
     num('Agua con el drenaje funcionando, prof. (m)', 'acciones.agua', 0, 100, {opt: true, ph: 'sin agua'}) + num('Agua si falla el drenaje, prof. (m)', 'acciones.agua_fallo', 0, 100, {opt: true, ph: 'no se estudia'}) + '</section>' +
     '<section><h2>Terreno de apoyo</h2>' + dos(num('φ (°)', 'cimiento.phi', 0, 50), num('c (kPa)', 'cimiento.c', 0, 5000)) + dos(num('γ (kN/m³)', 'cimiento.gamma', 5, 30), num('γ saturado (kN/m³)', 'cimiento.gamma_sat', 5, 30)) + dos(num('Tierras delante, D (m)', 'cimiento.D', 0, 20), num('Agua bajo la zapata, a (m)', 'cimiento.agua', 0, 200, {opt: true, ph: 'sin agua'})) + num('Resistencia sin drenaje s<sub>u</sub> (kPa)', 'cimiento.su', 1, 5000, {opt: true, ph: 'sin corto plazo'}) +
     ficha('c', 'Contacto y pasivo', resumenContacto(), si('Zapata prefabricada', 'cimiento.prefabricado') + dos(num('tg φ<sub>c</sub> del contacto', 'cimiento.tan_contacto', 0, 2, {opt: true, ph: 'automático'}), num('c del contacto (kPa)', 'cimiento.c_contacto', 0, 5000, {opt: true, ph: 'automático'})) + si('Contar el pasivo de delante, hasta el 10 %', 'acciones.pasivo')) +
@@ -93,14 +97,14 @@ function formulario(abrir) {
     '<section><h2>Estabilidad global</h2><p class="sub">Estos datos solo cuentan en esta comprobación. Añade aquí las capas que haya por debajo del terreno de apoyo: una blanda puede mandar.</p>' + D.global.capas.map(fichaHonda).join('') + (D.global.capas.length < 6 ? '<button type="button" data-honda>Añadir capa profunda</button>' : '') +
     ficha('g', 'Alcance del perfil', resumenAlcance(), dos(num('Desnivel del talud de delante (m)', 'global.baja', .1, 500, {opt: true, ph: 'dos veces H'}), num('Desnivel del talud del trasdós (m)', 'global.sube', .1, 500, {opt: true, ph: 'dos veces H'})) + num('Base firme bajo la zapata, a (m)', 'global.fondo', .1, 500, {opt: true, ph: 'automática'}) + '<p class="sub">Los desniveles cuentan si hay talud en ese lado. Ningún círculo atraviesa la base firme, por ejemplo la roca.</p>') + '</section>' +
     '<section><h2>Sismo</h2>' + dos(num('k<sub>h</sub>, horizontal', 'acciones.kh', 0, .49), num('k<sub>v</sub>, vertical', 'acciones.kv', 0, .49)) + '<p class="sub">Aceleración de cálculo entre g, ya con la reducción que admita tu norma. Con 0 no se estudia.</p></section>' +
-    '<section><h2>Coeficientes exigidos</h2>' + sele('Tabla de la Guía', 'exigidos', [['normales', 'Normales (tabla 6.9)'], ['reducidos', 'Reducidos (tabla 6.10)']]) + '<p class="sub">Los reducidos son solo para obras provisionales o auxiliares, sin riesgo para las personas y con poca importancia económica.</p></section>' +
+    (ec7 ? '' : '<section><h2>Coeficientes exigidos</h2>' + sele('Tabla de la Guía', 'exigidos', [['normales', 'Normales (tabla 6.9)'], ['reducidos', 'Reducidos (tabla 6.10)']]) + '<p class="sub">Los reducidos son solo para obras provisionales o auxiliares, sin riesgo para las personas y con poca importancia económica.</p></section>') +
     '<section class="no-imprimir"><h2>Archivo</h2><button type="button" id="guardar">Guardar datos</button><button type="button" id="abrir">Abrir datos</button><input id="archivo" type="file" accept=".json,application/json" hidden></section>';
   for (const d of document.querySelectorAll('#form details')) d.open = abiertas.has(d.dataset.id);
 }
 function titulos() {     // actualiza los resúmenes sin rehacer el formulario, para no perder el cursor
   const pon = (id, s, t) => { const d = document.querySelector('[data-id="' + id + '"] summary'); if (!d) return; if (t !== undefined) d.firstChild.textContent = t; d.querySelector('small').innerHTML = s; };
   D.rellenos.forEach((e, i) => pon('e' + i, resumenCapa(e), e.nombre)); pon('m', resumenTacon()); pon('c', resumenContacto()); pon('t', resumenTalud()); D.global.capas.forEach((e, i) => pon('h' + i, resumenHonda(e), e.nombre)); pon('g', resumenAlcance());
-  document.querySelector('#form section .sub').textContent = 'Altura total ' + corto(D.muro.altura + D.muro.canto) + ' m · zapata de ' + corto(D.muro.puntera + D.muro.base + D.muro.talon) + ' m';
+  document.querySelector('#form section:nth-of-type(2) .sub').textContent = 'Altura total ' + corto(D.muro.altura + D.muro.canto) + ' m · zapata de ' + corto(D.muro.puntera + D.muro.base + D.muro.talon) + ' m';
 }
 
 /* ---------- Cálculo ---------- */
@@ -119,9 +123,9 @@ function calcular() {
 function estabilidad(t) {
   const r = R, hechas = new Map(); let i = 0; pendiente = true; r.fallo = null; r.global = [];
   const sigue = () => {
-    if (t !== tanda) return; const c = r.combinaciones[i], clave = [c.psi * r.acciones.sobrecarga, c.agua, c.kh, c.corto].join(); let x = hechas.get(clave);
+    if (t !== tanda) return; const c = r.combinaciones[i], clave = [(c.psi_global ?? c.psi) * r.acciones.sobrecarga, c.agua, c.kh, c.corto].join(); let x = hechas.get(clave);
     if (!x) { const [y, e] = intenta(() => G.comprobar(r, c, D.global, D.exigidos)); if (e) { r.fallo = e; pendiente = false; return pintar(); } hechas.set(clave, x = y); }
-    const exigido = G.EXIGIDOS[D.exigidos][c.grupo]; r.global[i] = {...x, exigido, cumple: x.F >= exigido - 1e-9};
+    const exigido = c.exigido_global ?? G.EXIGIDOS[D.exigidos][c.grupo]; r.global[i] = {...x, exigido, cumple: x.F >= exigido - 1e-9};
     if (++i < r.combinaciones.length) return setTimeout(sigue, 0);
     r.combinaciones.forEach((c, j) => { const {F, exigido, hipotesis, cumple} = r.global[j]; c.comprobaciones.global = {modo: 'global', F, exigido, hipotesis, cumple}; c.cumple = c.cumple && cumple; }); r.cumple = r.combinaciones.every(c => c.cumple); pendiente = false; pintar();
   };
@@ -139,7 +143,7 @@ const area = (v, c, x = '') => '<polygon points="' + pts(v) + '" fill="' + c + '
 const texto = (x, y, s, a = 'start', cl = '') => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + a + '" class="' + cl + '">' + s + '</text>';
 
 function seccion(c) {
-  const m = R.muro, cim = R.cimiento, tb = Math.tan(rad(R.acciones.talud)), tw = Math.tan(rad(cim.talud)), W = 560, Hs = 470, b = c.base;
+  const m = R.muro, cim = R.cimiento, tb = Math.tan(rad(R.acciones.talud)), tw = Math.tan(rad(cim.talud)), W = 560, Hs = 470, b = c.caracteristica ?? c.base;
   const izq = -Math.max(.42 * m.H, .5), diag = .42 * m.H, der = m.B + diag + .18 * m.H, sup = x => m.H + Math.max(0, x - m.x_coronacion) * tb, bajo = -Math.max(.36 * m.H, m.tacon + .1 * m.H), alto = sup(der) + .09 * m.H;
   const k = Math.min(W / (der - izq), Hs / (alto - bajo)), ox = (W - k * (der - izq)) / 2, X = x => ox + k * (x - izq), Y = y => Hs - (Hs - k * (alto - bajo)) / 2 - k * (y - bajo), T = v => v.map(([x, y]) => [X(x), Y(y)]);
   const x0 = X(izq), x1 = X(der), yb = Y(bajo), suelo = x => cim.D - Math.max(0, -x - cim.resguardo) * (cim.talud ? tw : 0), pf = m.puntera + m.desplome * .5;
@@ -211,7 +215,7 @@ function ley(id, q, ls) {
 const tabla = (cols, filas) => '<table><thead><tr>' + cols.map(c => '<th scope="col">' + c + '</th>').join('') + '</tr></thead><tbody>' + filas.join('') + '</tbody></table>';
 const fila = v => '<tr>' + v.map(x => '<td>' + x + '</td>').join('') + '</tr>', u2 = (t, u) => t + '<small>' + u + '</small>';
 const marca = ok => ok ? '✓' : '✗', listar = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' y ' + v.at(-1);
-const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
+const mayus = s => s.charAt(0).toUpperCase() + s.slice(1), modos = r => [...P.MODOS[r.norma], 'global'];
 function pintar() {
   const c = R.combinaciones[sel], fallan = R.combinaciones.flatMap(x => Object.values(x.comprobaciones).filter(y => !y.cumple).map(y => y.modo));
   $('combis').innerHTML = R.combinaciones.map((x, i) => '<button type="button" data-combi="' + i + '" class="' + (i === sel ? 'on' : '') + (x.cumple ? '' : ' mal') + '" aria-pressed="' + (i === sel) + '">' + marca(x.cumple) + ' ' + mayus(x.nombre.replace('Accidental: ', '')) + '</button>').join('');
@@ -223,14 +227,28 @@ function pintar() {
     const w = Math.min(1, x.F / x.exigido / 2) * 200;
     return '<article class="' + (x.cumple ? '' : 'mal') + '">' + NOM[x.modo] + '<strong>' + coef(x.F) + '</strong><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><rect y="3" width="200" height="6" fill="#fff"/><rect y="3" width="' + w.toFixed(1) + '" height="6" fill="var(--' + (x.cumple ? 'accion' : 'aviso') + ')"/><rect x="99" width="2" height="12" fill="var(--tinta)"/></svg><small><b>' + marca(x.cumple) + (x.cumple ? ' Cumple' : ' No cumple') + '</b> · mínimo ' + fmt(x.exigido, 2) + '</small></article>';
   }).join('');
+  $('fs').style.setProperty('--n', modos(R).length);
   if (!c.comprobaciones.global) $('fs').innerHTML += '<article class="' + (R.fallo ? 'mal' : '') + '">' + NOM.global + '<strong>' + (R.fallo ? '—' : '…') + '</strong><small>' + (R.fallo ? 'Sin calcular' : 'Calculando') + '</small></article>';
-  global(c); seccion(c); ley('dM', 'M', c.esfuerzos.ley); ley('dV', 'V', c.esfuerzos.ley);
+  normas(); global(c); seccion(c); ley('dM', 'M', c.esfuerzos.ley); ley('dV', 'V', c.esfuerzos.ley);
   $('avisos').textContent = R.avisos.filter(a => R.fallo || !/estabilidad global/.test(a)).map(a => a + '.').join('\n');
-  $('tabla').innerHTML = tabla(['Combinación', ...Object.values(NOM)], R.combinaciones.map((x, i) => '<tr' + (i === sel ? ' aria-current="true"' : '') + '><td><button type="button" data-combi="' + i + '">' + x.nombre + '</button></td>' + Object.keys(NOM).map(k => x.comprobaciones[k]).map(y => !y ? '<td class="fijo">' + (R.fallo ? '—' : '…') + '</td>' : '<td class="fijo"><b class="' + (y.cumple ? 'bien' : 'mal') + '">' + marca(y.cumple) + '</b> ' + coef(y.F) + '<small>≥ ' + fmt(y.exigido, 2) + '</small></td>').join('') + '</tr>'));
-  $('esfuerzos').innerHTML = tabla(['Combinación', u2('Alzado M', 'kNm/m'), u2('Alzado V', 'kN/m'), u2('Alzado N', 'kN/m'), u2('Puntera M', 'kNm/m'), u2('Puntera V', 'kN/m'), u2('Talón M', 'kNm/m'), u2('Talón V', 'kN/m')], R.combinaciones.map((x, i) => { const e = x.esfuerzos; return '<tr' + (i === sel ? ' aria-current="true"' : '') + '><td>' + x.nombre + '</td>' + [e.alzado.M, e.alzado.V, e.alzado.N, e.puntera.M, e.puntera.V, e.talon.M, e.talon.V].map(v => '<td>' + (x.base.sigma ? fmt(v) : '—') + '</td>').join('') + '</tr>'; }));
+  $('tabla').innerHTML = tabla(['Combinación', ...modos(R).map(k => NOM[k])], R.combinaciones.map((x, i) => '<tr' + (i === sel ? ' aria-current="true"' : '') + '><td><button type="button" data-combi="' + i + '">' + x.nombre + '</button></td>' + modos(R).map(k => x.comprobaciones[k]).map(y => !y ? '<td class="fijo">' + (R.fallo ? '—' : '…') + '</td>' : '<td class="fijo"><b class="' + (y.cumple ? 'bien' : 'mal') + '">' + marca(y.cumple) + '</b> ' + coef(y.F) + '<small>≥ ' + fmt(y.exigido, 2) + '</small></td>').join('') + '</tr>'));
+  $('esfuerzos').innerHTML = tabla(['Combinación', u2('Alzado M', 'kNm/m'), u2('Alzado V', 'kN/m'), u2('Alzado N', 'kN/m'), u2('Puntera M', 'kNm/m'), u2('Puntera V', 'kN/m'), u2('Talón M', 'kNm/m'), u2('Talón V', 'kN/m')], R.combinaciones.map((x, i) => { const e = x.esfuerzos; return '<tr' + (i === sel ? ' aria-current="true"' : '') + '><td>' + x.nombre + '</td>' + [e.alzado.M, e.alzado.V, e.alzado.N, e.puntera.M, e.puntera.V, e.talon.M, e.talon.V].map(v => '<td>' + ((x.caracteristica ?? x.base).sigma ? fmt(v) : '—') + '</td>').join('') + '</tr>'; }));
   cuentas(c);
 }
+/* Margen de cada norma, el coeficiente entre el exigido, en su combinación más ajustada. Sin la estabilidad global, que tarda más */
+function normas() {
+  const v = Object.keys(NORMAS).map(k => k === R.norma ? R : intenta(() => P.comprobar(entrada({...D, norma: k})))[0]), f = (t, g) => '<tr><td>' + t + '</td>' + v.map(r => '<td class="fijo' + (r === R ? ' on' : '') + '">' + (r ? g(r) : '—') + '</td>').join('') + '</tr>';
+  const m = k => r => { const x = P.critica(r, k), y = x.comprobaciones[k], z = y.F / y.exigido; return '<b class="' + (y.cumple ? 'bien' : 'mal') + '">' + marca(y.cumple) + ' ' + coef(z) + '</b><small>' + coef(y.F) + ' entre ' + fmt(y.exigido, 2) + ', ' + x.nombre.toLowerCase().replace('accidental: ', '') + '</small>'; };
+  $('normas').innerHTML = tabla(['Margen', ...Object.values(NORMAS)], [f('Deslizamiento', m('deslizamiento')), f('Hundimiento', m('hundimiento')), f('Vuelco rígido', r => r.norma === 'ec7' ? 'no se comprueba aparte' : m('vuelco_rigido')(r))]);
+}
+function cuentas7(c) {
+  const o = P.EC7.obras[R.obra], g = r => fmt(r * 180 / Math.PI, 1) + '°', b = c.base, h = b.hundimiento, hs = c.hipotesis, col = h => { const [a, ...b] = (h.texto || 'acciones sin mayorar').split(', '); return u2(mayus(a), b.join(', ')); };
+  const filas = [['Vertical V<sub>d</sub>', x => fmt(x.V)], ['Horizontal H<sub>d</sub>', x => fmt(x.H)], ['Empuje de cálculo, horizontal y vertical', x => fmt(x.E[0]) + ' y ' + fmt(x.E[1])], ['Subpresión', x => fmt(x.U)], ['Excentricidad (m)', x => x.e === null ? '—' : fmt(x.e, 2)], ['Ancho equivalente B* (m)', x => fmt(x.B, 2)], ['Resistencia al deslizamiento', x => fmt(x.Rh)], ['<b>Resistencia entre H<sub>d</sub></b>', x => '<b>' + coef(x.F.deslizamiento) + '</b>'], ['Resistencia al hundimiento', x => fmt(x.Rv)], ['<b>Resistencia entre V<sub>d</sub></b>', x => '<b>' + coef(x.F.hundimiento) + '</b>']];
+  $('cuentas').innerHTML = '<div class="factores"><h3>Valores de cálculo <small>kN/m</small></h3><div class="scroll" tabindex="0" role="region" aria-label="Valores de cálculo">' + tabla(['Magnitud', ...hs.map(col)], filas.map(([t, f]) => fila([t, ...hs.map(f)]))) + '</div><p class="sub">Resistencias ya divididas por ' + fmt(o.deslizamiento, 2) + ' al deslizar y por ' + fmt(o.hundimiento, 2) + ' al hundimiento.' + (c.corto ? ' Sin drenaje, el hundimiento va en tensiones totales, sin descontar la subpresión.' : '') + '</p></div>' +
+    (h ? '<div class="factores"><h3>Factores del anejo D</h3><div class="scroll" tabindex="0" role="region" aria-label="Factores de hundimiento">' + tabla(['Término', 'N', 'i, inclinación', 's, forma', 't, talud', u2('Aporta', 'kPa')], ['Sobrecarga (q)', 'Cohesión (c)', 'Peso (γ)'].map((t, j) => fila([t, fmt(h.N[j], 1), fmt(h.i[j], 3), fmt(h.s[j], 3), fmt(h.t[j], 3), fmt(h.partes[j], 0)]))) + '</div><p class="sub">Presión de hundimiento ' + fmt(h.p, 0) + ' kPa, sin dividir · q = ' + fmt(h.q) + ' kPa · γ = ' + fmt(h.gamma) + ' kN/m³' + (h.psi ? ' · ψ = ' + g(h.psi) : '') + '.' + (b.texto ? ' Con ' + b.texto + '.' : '') + '</p></div>' : '');
+}
 function cuentas(c) {
+  if (R.norma === 'ec7') return cuentas7(c);
   const b = c.base, h = b.hundimiento, m = R.muro, g = r => fmt(r * 180 / Math.PI, 1) + '°', par = c.comprobaciones.hundimiento.hipotesis;
   const T1 = [['Vertical efectiva V', fmt(b.V) + ' kN/m'], ['Horizontal H', fmt(b.H) + ' kN/m'], ['Empuje, horizontal y vertical', fmt(b.E[0]) + ' y ' + fmt(b.E[1]) + ' kN/m'], ['Subpresión', fmt(b.U) + ' kN/m'], ['Momento estabilizador', fmt(b.Mv) + ' kNm/m'], ['Momento volcador', fmt(b.Mh) + ' kNm/m'], ['Resistencia adicional R', fmt(b.R) + ' kN/m']];
   const T2 = [['Excentricidad e', b.e === null ? '—' : fmt(b.e, 2) + ' m'], ['Núcleo central, B/6', fmt(m.B / 6, 2) + ' m'], ['Ancho equivalente B*', fmt(b.B, 2) + ' m'], ['Tensión en puntera y talón', b.sigma ? fmt(b.sigma[0], 0) + ' y ' + fmt(b.sigma[1], 0) + ' kPa' : '—'], ['Presión media p<sub>v</sub>', fmt(b.p, 0) + ' kPa'], ['Presión de hundimiento p<sub>vh</sub>', h ? fmt(h.p, 0) + ' kPa' : '—'], ['Retranqueo del eje de giro d', b.d === null || b.d === Infinity ? '—' : fmt(b.d, 2) + ' m']];
@@ -241,9 +259,9 @@ function cuentas(c) {
 
 /* Contraste con casos publicados. Se calcula al abrir el apartado */
 function contraste() {
-  $('contraste').innerHTML = tabla(['Caso', 'Magnitud', 'Publicado', 'Esta app', 'Diferencia'], CASOS.flatMap(([t, d, v], i) => {
+  $('contraste').innerHTML = tabla(['Caso', 'Magnitud', 'Publicado', 'Esta app', 'Diferencia'], CASOS.flatMap(([t, d, v, fu = UPCT], i) => {
     const [r, e] = intenta(() => P.comprobar(entrada(normal(d))));
-    return v.map(([m, pub, lee, n], j) => { const x = r ? lee(r) : NaN, dif = 100 * (x / pub - 1); return '<tr>' + (j ? '' : '<td rowspan="' + v.length + '"><b>' + t + '</b><small><a href="' + UPCT[1] + '" target="_blank" rel="noopener">' + UPCT[0] + '</a></small><button type="button" data-caso="' + i + '">Cargar este caso</button></td>') + '<td class="fijo mag">' + m + '</td><td class="fijo">' + fmt(pub, n) + '</td><td class="fijo">' + (e || fmt(x, n)) + '</td><td class="fijo">' + (dif >= .05 ? '+' : '') + fmt(dif, 1) + ' %</td></tr>'; });
+    return v.map(([m, pub, lee, n], j) => { const x = r ? lee(r) : NaN, dif = 100 * (x / pub - 1); return '<tr>' + (j ? '' : '<td rowspan="' + v.length + '"><b>' + t + '</b><small><a href="' + fu[1] + '" target="_blank" rel="noopener">' + fu[0] + '</a></small><button type="button" data-caso="' + i + '">Cargar este caso</button></td>') + '<td class="fijo mag">' + m + '</td><td class="fijo">' + fmt(pub, n) + '</td><td class="fijo">' + (e || fmt(x, n)) + '</td><td class="fijo">' + (dif >= .05 ? '+' : '') + fmt(dif, 1) + ' %</td></tr>'; });
   }));
 }
 
@@ -258,7 +276,7 @@ function propio() { if (ejemplo) { ejemplo = ''; for (const b of $('ejemplos').c
 $('form').addEventListener('input', e => {
   const c = e.target, p = c.dataset.p; if (!p) return; propio();
   if (c.type === 'checkbox') escribir(p, c.checked);
-  else if (c.tagName === 'SELECT') escribir(p, c.value);
+  else if (c.tagName === 'SELECT') { escribir(p, c.value); if (p === 'norma') { formulario(); document.querySelector('[data-p="norma"]').focus(); return calcular(); } }
   else if (c.type === 'text') { const v = c.value.trim(); c.setAttribute('aria-invalid', !v); if (!v) { $('warn').textContent = 'El nombre no puede quedar vacío.'; return; } escribir(p, v); }
   else { const vacio = c.value === '', mal = c.validity.badInput || !c.validity.valid || vacio && !('opt' in c.dataset); c.setAttribute('aria-invalid', mal); if (!mal) escribir(p, vacio ? null : +c.value); }
   titulos(); pronto();
@@ -286,11 +304,11 @@ $('validacion').ontoggle = () => { if ($('validacion').open && !$('contraste').i
 function descargar(nombre, texto, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], {type: tipo})); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
 $('csv').onclick = () => {
   if (!valido) return;
-  const n = (v, d = 3) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '', q = s => '"' + String(s).replace(/"/g, '""') + '"', modos = Object.keys(NOM);
-  const filas = [[q('Comprobación de muros según la Guía de cimentaciones en obras de carretera (retirada). Por metro de muro')], [], ['Combinación', ...modos.flatMap(k => [NOM[k], 'Exigido', 'Cumple'])].map(q),
-    ...R.combinaciones.map(c => [q(c.nombre), ...modos.flatMap(k => { const x = c.comprobaciones[k]; if (!x) return ['', '', '']; return [n(x.F), n(x.exigido, 2), q(x.cumple ? 'sí' : 'no')]; })]), [],
+  const n = (v, d = 3) => Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '', q = s => '"' + String(s).replace(/"/g, '""') + '"', mod = modos(R);
+  const filas = [[q('Comprobación de muros según ' + (R.norma === 'ec7' ? 'el Eurocódigo 7, con el anejo nacional español. Resultantes en valores de cálculo; esfuerzos, sin mayorar' : 'la Guía de cimentaciones en obras de carretera (retirada)') + '. Por metro de muro')], [], ['Combinación', ...mod.flatMap(k => [NOM[k], 'Exigido', 'Cumple'])].map(q),
+    ...R.combinaciones.map(c => [q(c.nombre), ...mod.flatMap(k => { const x = c.comprobaciones[k]; if (!x) return ['', '', '']; return [n(x.F), n(x.exigido, 2), q(x.cumple ? 'sí' : 'no')]; })]), [],
     ['Combinación', 'V (kN/m)', 'H (kN/m)', 'M estabilizador (kNm/m)', 'M volcador (kNm/m)', 'e (m)', 'B* (m)', 'Tensión en puntera (kPa)', 'Tensión en talón (kPa)', 'Alzado M', 'Alzado V', 'Alzado N', 'Puntera M', 'Puntera V', 'Talón M', 'Talón V'].map(q),
-    ...R.combinaciones.map(c => { const b = c.base, e = c.esfuerzos; return [q(c.nombre), ...[b.V, b.H, b.Mv, b.Mh, b.e ?? NaN, b.B, b.sigma?.[0] ?? NaN, b.sigma?.[1] ?? NaN, e.alzado.M, e.alzado.V, e.alzado.N, ...(b.sigma ? [e.puntera.M, e.puntera.V, e.talon.M, e.talon.V] : [NaN, NaN, NaN, NaN])].map(v => n(v))]; })];
+    ...R.combinaciones.map(c => { const b = c.base, e = c.esfuerzos; return [q(c.nombre), ...[b.V, b.H, b.Mv, b.Mh, b.e ?? NaN, b.B, b.sigma?.[0] ?? NaN, b.sigma?.[1] ?? NaN, e.alzado.M, e.alzado.V, e.alzado.N, ...((c.caracteristica ?? b).sigma ? [e.puntera.M, e.puntera.V, e.talon.M, e.talon.V] : [NaN, NaN, NaN, NaN])].map(v => n(v))]; })];
   descargar('muro.csv', '\ufeff"App académica en desarrollo. No debe usarse en cálculos profesionales"\r\n' + filas.map(f => f.join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 };
 

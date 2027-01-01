@@ -8,6 +8,7 @@ Pruebas del motor de muros: soluciones exactas, cuña de tanteo, tablas de la Gu
     https://repositorio.upct.es/entities/publication/ae5c5624-a420-4dd7-94c3-dd197314cba5
 """
 
+import math
 import sys
 from math import atan, cos, exp, hypot, pi, radians, sin, tan
 from pathlib import Path
@@ -15,6 +16,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import muros
 from muros import (EXIGIDOS, GAMMA_W, Acciones, Cimiento, Muro, Relleno, comprobar, factores_n, informe, ka,
                    presion_hundimiento, sobrecarga_talud)
 
@@ -220,6 +222,59 @@ def test_mas_altura_menos_seguridad():
     for modo in F[0]:
         v = [f[modo].F for f in F]
         assert v == sorted(v, reverse=True)
+
+
+EC7_MURO, EC7_RELLENO = Muro(6, 0.7, 0.7, 0.8, 0.95, 2.25), [Relleno("Relleno", 0, 19, 19, 32.5)]
+EC7_APOYO = Cimiento(19, 19, 32.5, D=0.8, tan_contacto=math.tan(math.radians(30)))
+
+
+def test_ec7_informe_europeo():
+    """Muro en T del informe EUR 26227 (Bond, 2013), anejo A.4: los pasos comunes a los enfoques 2 y 2*"""
+    r = comprobar(EC7_MURO, EC7_RELLENO, EC7_APOYO, Acciones(sobrecarga=5, talud=20, agua_fallo=None), norma="ec7")
+    c = r.combinaciones[0]
+    d = next(h for h in c.hipotesis if h["texto"] == c.comprobaciones["deslizamiento"].hipotesis)
+    assert "vertical favorable" in d["texto"]
+    assert d["H"] == pytest.approx(274.6, rel=0.01) and d["Rh"] == pytest.approx(278.4, rel=0.01)
+    v = next(h for h in c.hipotesis if h["texto"].startswith("vertical desfavorable, sobrecarga solo"))
+    assert v["V"] == pytest.approx(716.9, rel=0.002)
+    q = muros.presion_ec7(EC7_APOYO, 3.06, 202, 530.5)
+    assert q["p"] == pytest.approx(351.1, rel=0.002) and q["N"][0] == pytest.approx(24.6, rel=0.003)
+
+
+def test_ec7_a_mano():
+    """Muro sin talón ni rozamiento en el trasdós: las cuentas caben en unas líneas"""
+    m, H = Muro(4, 2, 2, 0), 4.0
+    r = comprobar(m, [Relleno("R", 0, 18, 20, 30)], Cimiento(19, 21, 36, su=150), Acciones(sobrecarga=10, delta=0, agua_fallo=1), norma="ec7", obra="edificacion")
+    W, E, Q = 25 * 2 * H, 18 * H**2 / 2 / 3, 10 * H / 3
+    c = r.combinaciones[0]
+    assert [x.nombre for x in r.combinaciones] == ["Persistente", "Corto plazo", "Accidental: fallo del drenaje"]
+    des, fav = c.hipotesis
+    assert des["V"] == pytest.approx(1.35 * W) and fav["V"] == pytest.approx(W)
+    assert fav["H"] == des["H"] == pytest.approx(1.35 * E + 1.5 * Q)
+    assert fav["e"] == pytest.approx((1.35 * E * H / 3 + 1.5 * Q * H / 2) / W)
+    assert fav["F"]["deslizamiento"] == pytest.approx(W * 0.8 * math.tan(math.radians(36)) / 1.1 / fav["H"])
+    p = muros.presion_ec7(r.cimiento, fav["B"], fav["H"], W)["p"]
+    assert fav["F"]["hundimiento"] == pytest.approx(p / 2.15 / (W / fav["B"]))
+    assert r.combinaciones[1].hipotesis[1]["Rh"] == pytest.approx(min(150 * fav["B"] / 1.1, 0.4 * W))
+    # Fallo del drenaje: sin mayorar, con el agua a 1 m y la subpresión triangular
+    a, u = r.combinaciones[2].hipotesis[0], muros.GAMMA_W * 3
+    assert a["U"] == pytest.approx(u * 2 / 2) and a["V"] == pytest.approx(W - u)
+    # En la combinación persistente favorable, el agua va por 1,35 al empujar y al levantar
+    w = comprobar(m, [Relleno("R", 0, 18, 20, 30)], Cimiento(19, 21, 36), Acciones(delta=0, agua=1, agua_fallo=None), norma="ec7").combinaciones[0].hipotesis
+    assert w[1]["V"] == pytest.approx(W - 1.35 * u) and w[0]["V"] == pytest.approx(1.35 * W - u)
+
+
+def test_ec7_sin_drenaje_en_totales():
+    """El hundimiento sin drenaje no descuenta la subpresión; el deslizamiento, sí"""
+    r = comprobar(EC7_MURO, EC7_RELLENO, Cimiento(19, 20, 25, su=100), Acciones(agua=3, agua_fallo=None), norma="ec7")
+    for h in r.combinaciones[1].hipotesis:
+        assert h["V"] == pytest.approx(h["Vd"] + h["U"]) and h["U"] > 0
+
+
+def test_ec7_datos():
+    for mal in (dict(norma="otra"), dict(norma="ec7", obra="otra")):
+        with pytest.raises(ValueError):
+            comprobar(EC7_MURO, EC7_RELLENO, EC7_APOYO, **mal)
 
 
 def test_aviso_de_cohesion():

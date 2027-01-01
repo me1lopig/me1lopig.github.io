@@ -50,7 +50,7 @@ tbody button{min-height:0;border:0;padding:0;margin:0;background:none;color:var(
 .leyenda i.l{height:0;border-top:3px solid;vertical-align:3px}
 #veredicto{font-size:26px;margin-bottom:2px}#mandan{margin-top:0}
 .fases .mal{color:var(--aviso)}.fases .mal.on{border-color:var(--aviso)}
-#fs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:10px}
+#fs{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:3px;margin-top:10px}
 #fs article{background:var(--suave);padding:10px 12px 12px;font-size:14.5px}
 #fs article.mal{background:var(--aviso-fondo)}
 #fs strong{display:block;font:600 30px/1.15 var(--titular);font-variant-numeric:tabular-nums}
@@ -74,3 +74,5 @@ h2 small{font:400 15px "Fira Sans",system-ui,sans-serif;color:var(--gris);margin
   .lamina text{font-size:17px}.leyes .lamina text{font-size:21px}
 }
 @media print{#controls{position:static}.fases,#form button{display:none!important}main{display:block}}
+#cuentas th{white-space:normal}#cuentas .factores td:first-child{min-width:190px}
+#normas td.on{background:var(--suave)}
